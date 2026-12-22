@@ -1,0 +1,1039 @@
+# en_more_A2_B1: lessons added in 2.07. Format: Grammar.java
+
+=== en-another-other
+level: A2
+cat: pronouns
+since: 2.07
+title.fa: فرق another و other: another cup، the other shoe، others
+title.en: another, other, the other, others
+title.de: another, other, the other, others: noch ein, andere, die anderen
+keys: another, other, the other, others, the others, another one, each other, یکی دیگر, دیگر, دیگری, بقیه, آن یکی, فرق another و other, فرق other و others, یکی دیگر به انگلیسی, بقیه به انگلیسی, another or other, other or others, noch ein, ein anderer, andere, die anderen
+words: another, other, others
+see: en-quantifiers, en-reflexive, en-indefinite-pronouns
+after: en-indefinite-pronouns
+--- fa
+وقتی از یک چیز یا آدم «دیگر» حرف می‌زنیم، دو سؤال مهم است: یکی است یا چند تا؟ معلوم است کدام است یا نه؟
+
+• کلمه‌ی another یعنی «یکی دیگر» و بعد از آن اسم مفرد می‌آید: another cup.
+• قبل از اسم جمع یا غیرقابل‌شمارش other می‌گوییم: other shops، other food.
+• وقتی معلوم است منظورمان کدام است، the other یا my other می‌گوییم: the other shoe (آن یکی کفش).
+• وقتی اسم را نمی‌آوریم، جمعِ other می‌شود others: Some people like tea, others like coffee. عبارت the others یعنی «بقیه».
+
+قبل از عدد هم another می‌آید، چون همه‌ی آن مدت یا مقدار را یک چیز حساب می‌کنیم: another ten minutes. ولی each other معنی دیگری دارد: «همدیگر».
+
+اشتباه رایج: در فارسی می‌گوییم «کتاب دیگری می‌خواهم». برای همین بعضی‌ها قبل از اسم مفرد هم other می‌گویند: I want other book → I want another book.
+
+اشتباه رایج: بعضی‌ها وقتی اسم جمع است، به other هم s اضافه می‌کنند: the others students → the other students.
+--- en
+To talk about a different or an additional person or thing, ask two questions: is it one or more than one? Is it clear which one?
+
+• another = one more, or a different one. A singular noun follows: another cup.
+• Before a plural or uncountable noun we say other: other shops, other food.
+• When it is clear which one we mean, we say the other or my other: the other shoe.
+• Without a noun, the plural of other is others: Some people like tea, others like coffee. the others means "the rest".
+
+another also goes before a number, because we see the whole time or amount as one thing: another ten minutes. But each other has a different meaning: They help each other (he helps her and she helps him).
+
+Common mistake: Persian says "کتاب دیگری", without a word for "a", so learners use other before a singular noun: I want other book → I want another book.
+
+Common mistake: an s on other before a plural noun: the others students → the other students.
+--- de
+Wenn man von einer anderen oder weiteren Person oder Sache spricht, sind zwei Fragen wichtig: Ist es eine oder sind es mehrere? Ist klar, welche gemeint ist?
+
+• another = noch ein oder ein anderer. Danach steht ein Nomen im Singular: another cup.
+• Vor einem Nomen im Plural oder einem unzählbaren Nomen sagt man other: other shops, other food.
+• Wenn klar ist, was gemeint ist, sagt man the other oder my other: the other shoe (der andere Schuh).
+• Ohne Nomen lautet der Plural others: Some people like tea, others like coffee. the others bedeutet „die anderen, die übrigen“.
+
+another steht auch vor einer Zahl, weil man die ganze Zeit oder Menge als eine Einheit sieht: another ten minutes (noch zehn Minuten). each other hat eine andere Bedeutung: „einander“.
+
+Typischer Fehler: Im Persischen sagt man „کتاب دیگری“, ohne ein Wort für „ein“. Deshalb steht oft other vor einem Nomen im Singular: I want other book → I want another book.
+
+Typischer Fehler: ein s an other vor einem Nomen im Plural: the others students → the other students.
+--- summary.fa
+• قبل از اسم مفرد another می‌آید: another cup
+• قبل از اسم جمع یا غیرقابل‌شمارش other می‌آید: other shops
+• وقتی معلوم است منظورمان کدام است، the other می‌گوییم: the other shoe
+• بدون اسم، شکل جمع others است و the others یعنی «بقیه».
+--- summary.en
+• another + singular noun: another cup
+• other + plural or uncountable noun: other shops
+• the other when it is clear which one: the other shoe
+• Without a noun, the plural is others; the others = the rest.
+--- summary.de
+• another + Nomen im Singular: another cup
+• other + Nomen im Plural oder unzählbares Nomen: other shops
+• the other, wenn klar ist, was gemeint ist: the other shoe
+• Ohne Nomen heißt der Plural others; the others = die übrigen.
+--- table
+ | one | more than one
+any, with a noun | *another* book | *other* books
+a certain one, with a noun | *the other* book | *the other* books
+any, without a noun | *another* one | *others*
+a certain one, without a noun | *the other* one | *the others*
+--- examples
+Would you like *another* cup of tea? | یک فنجان چای دیگر می‌خوری؟ | Möchtest du noch eine Tasse Tee?
+I can't find my *other* shoe. | آن یکی کفشم را پیدا نمی‌کنم. | Ich finde meinen anderen Schuh nicht.
+I have two sisters. One lives in Isfahan, *the other* in Berlin. | دو خواهر دارم. یکی در اصفهان زندگی می‌کند و آن یکی در برلین. | Ich habe zwei Schwestern. Eine wohnt in Isfahan, die andere in Berlin.
+Some people love winter, *others* hate it. | بعضی‌ها عاشق زمستان‌اند و بعضی دیگر از آن متنفرند. | Manche lieben den Winter, andere hassen ihn.
+The bus is late. We have to wait *another* ten minutes. | اتوبوس دیر کرده است. باید ده دقیقه‌ی دیگر هم صبر کنیم. | Der Bus hat Verspätung. Wir müssen noch zehn Minuten warten.
+Where are *the others*? – They've already gone home. | بقیه کجا هستند؟ – رفته‌اند خانه. | Wo sind die anderen? – Sie sind schon nach Hause gegangen.
+I don't like this colour. Do you have *another* one? | این رنگ را دوست ندارم. یکی دیگر دارید؟ | Diese Farbe gefällt mir nicht. Haben Sie noch eine andere?
+Are there any *other* questions? | سؤال دیگری هم هست؟ | Gibt es noch andere Fragen?
+The bank is on *the other* side of the street. | بانک آن طرف خیابان است. | Die Bank ist auf der anderen Straßenseite.
+Only Sara is here. *The other* children are in the garden. | فقط سارا اینجاست. بچه‌های دیگر در حیاط‌اند. | Nur Sara ist hier. Die anderen Kinder sind im Garten.
+My brother and I often help *each other*. | من و برادرم خیلی وقت‌ها به هم کمک می‌کنیم. | Mein Bruder und ich helfen einander oft.
+
+=== en-each-every
+level: A2
+cat: pronouns
+since: 2.07
+title.fa: فرق each، every و all: هر اتاق، همه‌ی اتاق‌ها
+title.en: each, every and all: each room, every day, all the rooms
+title.de: each, every und all: jeder und alle
+keys: each, every, all, each of, every day, everyday, every other day, all day, هر, همه, هر روز, هر کدام, یک روز در میان, تمام روز, روزمره, فرق each و every, فرق every day و everyday, همه به انگلیسی, هر دو هفته یک بار به انگلیسی, each or every, every or all, everyday or every day, jeder, jede, alle, jeden Tag, alle zwei Wochen
+words: each, every, everyday, all
+see: en-quantifiers, en-indefinite-pronouns, en-both-either-neither
+after: en-quantifiers
+--- fa
+«هر» در انگلیسی هم each می‌شود و هم every. بعد از هر دو، اسم و فعل مفرد می‌آید: Every child needs love. Each room has a balcony.
+
+• با every به کل گروه فکر می‌کنیم و با each به تک‌تکشان. خیلی وقت‌ها هر دو درست است، ولی وقتی فقط دو تا هست، each می‌گوییم: in each hand.
+• بعد از each می‌توانیم of بیاوریم، بعد از every نه: each of us. کلمه‌ی each آخر جمله هم می‌آید: They cost two euros each (دانه‌ای دو یورو).
+• بعد از all اسم جمع یا غیرقابل‌شمارش می‌آید: all the rooms، all the food.
+• برای فاصله‌ی زمانی every می‌گوییم: every ten minutes، every other day (یک روز در میان).
+
+عبارت every day یعنی «هر روز». ولی everyday (سرهم) صفت است، یعنی «روزمره»: everyday life.
+
+اشتباه رایج: بعضی‌ها بعد از every اسم و فعل جمع می‌آورند: Every students have a book → Every student has a book.
+
+اشتباه رایج: بعضی‌ها «هر روز» را با all می‌گویند: I work all days → I work every day. عبارت all day یعنی «تمام روز».
+--- en
+Persian "هر" is both each and every in English. After both, the noun and the verb are singular: Every child needs love. Each room has a balcony.
+
+• every looks at the whole group, each at the members one by one. Very often both are right. But when there are only two, we say each: in each hand.
+• each can take of, every cannot: each of us. each can also come at the end: They cost two euros each.
+• all goes with a plural or uncountable noun: all the rooms, all the food.
+• For regular intervals we say every: every ten minutes, every other day (= every second day).
+
+every day (two words) says how often. But everyday (one word) is an adjective and means "normal, daily": everyday life.
+
+Common mistake: a plural noun and verb after every: Every students have a book → Every student has a book.
+
+Common mistake: all days for "هر روز": I work all days → I work every day. all day means "the whole day".
+--- de
+„Jeder“ heißt im Englischen each oder every. Nach beiden stehen Nomen und Verb im Singular: Every child needs love. Each room has a balcony.
+
+• every meint die ganze Gruppe, each jeden Einzelnen. Sehr oft ist beides richtig. Sind es aber nur zwei, sagt man each: in each hand.
+• Nach each kann of stehen, nach every nicht: each of us. each steht auch am Satzende: They cost two euros each (= pro Stück).
+• all steht mit einem Nomen im Plural oder einem unzählbaren Nomen: all the rooms, all the food.
+• Für regelmäßige Abstände nimmt man every: every ten minutes (alle zehn Minuten), every other day (jeden zweiten Tag).
+
+every day (zwei Wörter) bedeutet „jeden Tag“. everyday (ein Wort) ist aber ein Adjektiv und bedeutet „alltäglich“: everyday life.
+
+Typischer Fehler: Nomen und Verb im Plural nach every: Every students have a book → Every student has a book.
+
+Typischer Fehler: all days für „jeden Tag“: I work all days → I work every day. all day bedeutet „den ganzen Tag“.
+--- summary.fa
+• بعد از each و every اسم مفرد و فعل مفرد می‌آید: Every child needs love.
+• بعد از each می‌شود of آورد: each of us
+• بعد از all اسم جمع یا غیرقابل‌شمارش می‌آید: all the rooms
+• عبارت every day یعنی «هر روز» و everyday یعنی «روزمره».
+--- summary.en
+• each and every take a singular noun and a singular verb: Every child needs love.
+• each can take of: each of us
+• all goes with a plural or uncountable noun: all the rooms
+• every day says how often; everyday is an adjective: everyday life
+--- summary.de
+• Nach each und every stehen Nomen und Verb im Singular: Every child needs love.
+• Nach each kann of stehen: each of us
+• all steht mit einem Nomen im Plural oder einem unzählbaren Nomen: all the rooms
+• every day = jeden Tag; everyday = alltäglich
+--- table
+word | followed by | example
+every | singular noun | *every day*
+each | singular noun | *each room*
+each of | us, you, them or the / my + plural noun | *each of* us
+all | plural or uncountable noun | *all* the rooms
+every + number | plural noun | *every two* weeks
+every other | singular noun | *every other* day
+--- examples
+I drink tea *every* morning. | هر روز صبح چای می‌خورم. | Ich trinke jeden Morgen Tee.
+*Every* child in our class speaks two languages. | همه‌ی بچه‌های کلاس ما دو زبان بلدند. | Jedes Kind in unserer Klasse spricht zwei Sprachen.
+*Each of* us paid ten euros. | هر کدام از ما ده یورو داد. | Jeder von uns hat zehn Euro bezahlt.
+The bus comes *every* ten minutes. | اتوبوس هر ده دقیقه یک بار می‌آید. | Der Bus kommt alle zehn Minuten.
+She goes running *every other* day. | او یک روز در میان می‌دود. | Sie geht jeden zweiten Tag laufen.
+*All* the windows are open. | همه‌ی پنجره‌ها بازند. | Alle Fenster sind offen.
+The tickets cost eight euros *each*. | بلیت‌ها دانه‌ای هشت یورو است. | Die Karten kosten je acht Euro.
+Cooking is part of my *everyday* life. | آشپزی بخشی از زندگی روزمره‌ی من است. | Kochen gehört zu meinem Alltag.
+There are four flats on *each* floor. | در هر طبقه چهار آپارتمان هست. | Auf jeder Etage gibt es vier Wohnungen.
+He had a heavy bag in *each* hand. | در هر دستش یک کیف سنگین بود. | Er hatte in jeder Hand eine schwere Tasche.
+Every room *has* a balcony. | هر اتاق یک بالکن دارد. | Jedes Zimmer hat einen Balkon.
+
+=== en-still-yet-already
+level: A2
+cat: adverbs
+since: 2.07
+title.fa: «هنوز» و «دیگر» در انگلیسی: still، yet، already، any more
+title.en: still, yet, already, any more, no longer
+title.de: still, yet, already, any more, no longer: noch, schon, nicht mehr
+keys: still, yet, already, any more, anymore, any longer, no longer, not yet, هنوز, هنوز نه, دیگر, دیگر نه, قبلاً, فرق still و yet, هنوز به انگلیسی, دیگر به انگلیسی, جای yet در جمله, still or yet, yet or already, noch, noch nicht, schon, nicht mehr
+words: still, yet, already, anymore, any more, no longer, any longer
+see: en-past-simple-vs-present-perfect, en-present-perfect, en-adverbs-frequency
+after: en-past-simple-vs-present-perfect
+--- fa
+با این قیدها می‌گوییم چیزی ادامه دارد، هنوز پیش نیامده یا دیگر تمام شده است.
+
+• قید still یعنی «هنوز» و نشان می‌دهد چیزی ادامه دارد. جایش قبل از فعل اصلی و بعد از be است: She still lives here. He's still at work.
+• «هنوز» در جمله‌ی منفی معمولاً yet است و آخر جمله می‌آید: I'm not ready yet. در سؤال هم yet می‌گوییم: Is lunch ready yet?
+• قید already یعنی چیزی زودتر از انتظار پیش آمده است. جایش معمولاً مثل still است: It's already dark (دیگر تاریک شده است).
+• «دیگر» در جمله‌ی منفی any more (در آمریکا anymore) یا any longer است و آخر جمله می‌آید: He doesn't work here any more.
+• عبارت no longer هم یعنی «دیگر نه»، ولی رسمی‌تر است و فعلش مثبت می‌ماند: He no longer works here.
+
+اشتباه رایج: بعضی‌ها still را بعد از haven't می‌آورند: I haven't still eaten → I haven't eaten yet. جمله‌ی I still haven't eaten هم درست است.
+
+اشتباه رایج: بعضی‌ها «دیگر» را already ترجمه می‌کنند: I don't smoke already → I don't smoke any more.
+--- en
+These adverbs say that something is going on, has not happened so far, or is over.
+
+• still = it is going on. It goes before the main verb and after be: She still lives here. He's still at work.
+• In a negative sentence, Persian "هنوز" is usually yet, at the end: I'm not ready yet. We also use yet in questions: Is lunch ready yet?
+• already = sooner than we expected. It usually stands in the same place as still: It's already dark.
+• not … any more (American: anymore) or not … any longer = it was so before, but not now. It goes at the end: He doesn't work here any more.
+• no longer means the same, but is more formal. The verb stays positive: He no longer works here.
+
+Common mistake: still after haven't: I haven't still eaten → I haven't eaten yet. I still haven't eaten is right too.
+
+Common mistake: already for "دیگر": I don't smoke already → I don't smoke any more.
+--- de
+Diese Adverbien sagen, dass etwas andauert, bis jetzt nicht passiert ist oder vorbei ist.
+
+• still = (immer) noch, etwas dauert an. Es steht vor dem Vollverb und nach be: She still lives here. He's still at work.
+• „Noch nicht“ heißt meist not … yet, mit yet am Satzende: I'm not ready yet. Auch in Fragen steht yet (= schon): Is lunch ready yet?
+• already = schon, früher als erwartet. Es steht meist an derselben Stelle wie still: It's already dark.
+• not … any more (amerikanisch: anymore) oder not … any longer = nicht mehr, am Satzende: He doesn't work here any more.
+• no longer bedeutet dasselbe, ist aber formeller. Das Verb bleibt positiv: He no longer works here.
+
+Typischer Fehler: still nach haven't: I haven't still eaten → I haven't eaten yet. Auch I still haven't eaten ist richtig.
+
+Typischer Fehler: already für „nicht mehr“, weil das persische „دیگر“ beides sein kann: I don't smoke already → I don't smoke any more.
+--- summary.fa
+• برای چیزی که ادامه دارد still می‌گوییم: She still lives here.
+• «هنوز نه» می‌شود not … yet و yet آخر جمله می‌آید: I'm not ready yet.
+• برای چیزی که زودتر از انتظار پیش آمده است already می‌گوییم: It's already dark.
+• «دیگر نه» می‌شود not … any more یا no longer: He doesn't work here any more.
+--- summary.en
+• still = it is going on: She still lives here.
+• not … yet = not so far, with yet at the end: I'm not ready yet.
+• already = sooner than expected: It's already dark.
+• not … any more or no longer = it is over: He doesn't work here any more.
+--- summary.de
+• still = (immer) noch: She still lives here.
+• not … yet = noch nicht, mit yet am Satzende: I'm not ready yet.
+• already = schon: It's already dark.
+• not … any more oder no longer = nicht mehr: He doesn't work here any more.
+--- table
+word | meaning | example
+still | it is going on | She *still* lives here.
+not … yet | not so far | I'm *not* ready *yet*.
+already | sooner than expected | It's *already* dark.
+not … any more | before, but not now | He does*n't* work here *any more*.
+no longer | before, but not now | He *no longer* works here.
+--- examples
+Is it *still* raining? | هنوز باران می‌آید؟ | Regnet es noch?
+I'm not ready *yet*. Give me five minutes. | هنوز آماده نیستم. پنج دقیقه صبر کن. | Ich bin noch nicht fertig. Gib mir fünf Minuten.
+It's only five o'clock, but it's *already* dark. | تازه ساعت پنج است، ولی هوا دیگر تاریک شده است. | Es ist erst fünf Uhr, aber es ist schon dunkel.
+My parents *still* live in the same house. | پدر و مادرم هنوز در همان خانه زندگی می‌کنند. | Meine Eltern wohnen immer noch im selben Haus.
+Has she called you *yet*? | به تو زنگ زده است یا هنوز نه؟ | Hat sie dich schon angerufen?
+He doesn't live here *any more*. | او دیگر اینجا زندگی نمی‌کند. | Er wohnt nicht mehr hier.
+I've *already* seen this film. Let's watch something else. | این فیلم را قبلاً دیده‌ام. بیا یک چیز دیگر ببینیم. | Ich habe diesen Film schon gesehen. Lass uns etwas anderes anschauen.
+She's *no longer* my boss. | او دیگر رئیس من نیست. | Sie ist nicht mehr meine Chefin.
+It's late, but the children *are still* awake. | دیروقت است، ولی بچه‌ها هنوز بیدارند. | Es ist spät, aber die Kinder sind noch wach.
+We can't go in. The museum isn't open *yet*. | نمی‌توانیم برویم تو. موزه هنوز باز نشده است. | Wir können nicht hinein. Das Museum ist noch nicht offen.
+I don't want to wait *any longer*. | دیگر نمی‌خواهم منتظر بمانم. | Ich will nicht länger warten.
+
+=== en-exclamations
+level: A2
+cat: sentences
+since: 2.07
+title.fa: جمله‌ی تعجبی: What a nice house! How nice!
+title.en: Exclamations: What a nice house! How nice!
+title.de: Ausrufe: What a nice house! How nice!
+keys: exclamation, exclamations, what a, what an, how nice, what a pity, what a day, علامت تعجب, جمله تعجبی, تعجب, چه, چقدر, چه خانه قشنگی به انگلیسی, چه حیف به انگلیسی, چقدر قشنگ به انگلیسی, فرق what و how در تعجب, what or how, what a or how, Ausruf, Ausrufesatz, was für ein, wie schön, wie schade
+see: en-so-such, en-countable, en-articles
+after: en-so-such
+--- fa
+وقتی از چیزی خوشمان می‌آید، ناراحت می‌شویم یا تعجب می‌کنیم، در فارسی می‌گوییم «چه خانه‌ی قشنگی!» یا «چقدر قشنگ!». در انگلیسی اگر اسم داشته باشیم، What می‌گوییم و اگر اسم نداشته باشیم، How.
+
+• قبل از اسم مفرد What a یا What an می‌آید: What a nice house!
+• قبل از اسم جمع یا غیرقابل‌شمارش What بدون a می‌آید: What nice people! What terrible weather!
+• بعد از How صفت یا قید می‌آید، بدون اسم: How nice!
+
+بعد از این‌ها می‌شود فاعل و فعل را هم آورد. ترتیبشان مثل جمله‌ی معمولی است، نه مثل سؤال: What a nice house you have! How tall he is!
+
+اشتباه رایج: بعضی‌ها How را قبل از اسم می‌آورند یا a را جا می‌اندازند: How nice house! → What a nice house! What good idea! → What a good idea!
+
+اشتباه رایج: بعضی‌ها جمله را مثل سؤال می‌سازند: What a big garden do you have! → What a big garden you have!
+
+نکته: در گفتار به جای How tall he is! بیشتر می‌گوییم He's so tall!
+--- en
+When something makes us happy, sad or surprised, we can say it with an exclamation. With a noun we use What, without a noun How.
+
+• What a or What an + singular noun: What a nice house!
+• What alone + plural or uncountable noun: What nice people! What terrible weather!
+• How + adjective or adverb, without a noun: How nice!
+
+A subject and a verb can follow. Their order is that of a normal sentence, not of a question: What a nice house you have! How tall he is!
+
+Common mistake: How before a noun, or no a: How nice house! → What a nice house! What good idea! → What a good idea!
+
+Common mistake: the word order of a question: What a big garden do you have! → What a big garden you have!
+
+Note: in everyday speech He's so tall! is more usual than How tall he is!
+--- de
+Wenn uns etwas freut, ärgert oder überrascht, können wir das mit einem Ausruf sagen. Mit einem Nomen steht What, ohne Nomen How.
+
+• What a oder What an + Nomen im Singular (= was für ein): What a nice house!
+• What allein + Nomen im Plural oder unzählbares Nomen: What nice people! What terrible weather!
+• How + Adjektiv oder Adverb, ohne Nomen (= wie): How nice!
+
+Danach können Subjekt und Verb folgen. Sie stehen wie im normalen Satz, nicht wie in der Frage: What a nice house you have! How tall he is!
+
+Typischer Fehler: How vor einem Nomen oder ein fehlendes a: How nice house! → What a nice house! What good idea! → What a good idea!
+
+Typischer Fehler: die Wortstellung der Frage: What a big garden do you have! → What a big garden you have!
+
+Hinweis: Im Gespräch sagt man statt How tall he is! häufiger He's so tall!
+--- summary.fa
+• قبل از اسم مفرد What a یا What an می‌آید: What a nice house!
+• قبل از اسم جمع یا غیرقابل‌شمارش What بدون a می‌آید: What nice people!
+• وقتی اسم نیست، How + صفت می‌گوییم: How nice!
+• ترتیب جمله مثل سؤال نیست: What a nice house you have!
+--- summary.en
+• What a or What an + singular noun: What a nice house!
+• What without a + plural or uncountable noun: What nice people!
+• How + adjective, without a noun: How nice!
+• No question word order: What a nice house you have!
+--- summary.de
+• What a oder What an + Nomen im Singular: What a nice house!
+• What ohne a + Nomen im Plural oder unzählbares Nomen: What nice people!
+• How + Adjektiv, ohne Nomen: How nice!
+• Keine Wortstellung wie in der Frage: What a nice house you have!
+--- table
+what follows | first word | example
+singular noun | What a | *What a* nice day!
+singular noun, first sound a vowel | What an | *What an* old car!
+plural noun | What | *What* friendly people!
+uncountable noun | What | *What* terrible weather!
+only an adjective | How | *How* beautiful!
+only an adverb | How | *How* fast!
+--- examples
+*What a* beautiful day! Let's go to the lake. | چه روز قشنگی! بیا برویم کنار دریاچه. | Was für ein schöner Tag! Lass uns an den See fahren.
+*What an* awful noise! Can you close the window? | چه سروصدای بدی! می‌شود پنجره را ببندی؟ | Was für ein schrecklicher Lärm! Kannst du das Fenster zumachen?
+*What* lovely flowers! Thank you. | چه گل‌های قشنگی! ممنونم. | Was für schöne Blumen! Danke.
+*What* terrible weather! Let's stay at home. | چه هوای بدی! بیا خانه بمانیم. | Was für ein schreckliches Wetter! Bleiben wir zu Hause.
+*How* kind of you! Thank you very much. | چقدر لطف دارید! خیلی ممنون. | Wie nett von Ihnen! Vielen Dank.
+*How* cute! Is that your cat? | چقدر بامزه است! گربه‌ی توست؟ | Wie süß! Ist das deine Katze?
+What a big garden *you have*! | چه باغ بزرگی دارید! | Was für einen großen Garten Sie haben!
+*How* tall your son is! | پسرتان چقدر قدبلند است! | Wie groß Ihr Sohn ist!
+*What a* pity! We're not at home on Saturday. | چه حیف! ما شنبه خانه نیستیم. | Wie schade! Wir sind am Samstag nicht zu Hause.
+What nice neighbours *they are*! | چه همسایه‌های خوبی هستند! | Was für nette Nachbarn das sind!
+*How* quickly the children are growing! | بچه‌ها چقدر زود بزرگ می‌شوند! | Wie schnell die Kinder groß werden!
+
+=== en-comparison-adverbs
+level: A2
+cat: adverbs
+since: 2.07
+title.fa: مقایسه با قید: faster، better، more carefully
+title.en: Comparing adverbs: faster, better, more carefully
+title.de: Steigerung der Adverbien: faster, better, more carefully
+keys: comparison of adverbs, comparative adverbs, faster, harder, earlier, better, worse, more carefully, as quickly as, as fast as, the hardest, مقایسه قیدها, قید تفضیلی, سریع‌تر, زودتر, بهتر به انگلیسی, سریع‌تر از را چطور بگویم, more quickly or quicker, better or more well, Steigerung, Adverbien steigern, schneller, besser, früher
+words: faster, harder, earlier
+see: en-comparatives, en-adverbs
+after: en-adverbs
+--- fa
+وقتی می‌گوییم کسی کاری را بهتر یا سریع‌تر از دیگری انجام می‌دهد، قید لازم داریم، نه صفت: She works harder than me.
+
+• قیدهایی که با ‎-ly‎ از صفت ساخته می‌شوند more می‌گیرند: carefully → more carefully.
+• قیدهای کوتاه مثل صفت پسوند ‎-er‎ می‌گیرند: fast → faster، hard → harder، early → earlier. ولی often می‌شود more often.
+• دو قید مهم بی‌قاعده‌اند: well → better، badly → worse.
+• وقتی دو نفر یا دو چیز برابرند، قید ساده را بین as … as می‌گذاریم: I can't run as fast as you.
+• برای «از همه …تر» the most یا ‎-est‎ می‌آید: the most carefully، the hardest. قیدِ well می‌شود the best.
+
+اشتباه رایج: بعضی‌ها بعد از فعل صفت می‌آورند: Please drive more careful → Please drive more carefully.
+
+اشتباه رایج: بعضی‌ها دو نشانه‌ی مقایسه را با هم می‌آورند: He runs more faster than me → He runs faster than me.
+
+نکته: در گفتار به جای more quickly و more slowly خیلی وقت‌ها quicker و slower می‌گویند.
+--- en
+When we say that somebody does something better or faster than somebody else, we compare adverbs, not adjectives: She works harder than me.
+
+• Adverbs made from an adjective with -ly take more: carefully → more carefully.
+• Short adverbs take -er, like adjectives: fast → faster, hard → harder, early → earlier. But often becomes more often.
+• Two common ones are irregular: well → better, badly → worse.
+• When two people or things are equal, the simple adverb stands between as … as: I can't run as fast as you.
+• For the highest degree use the most or -est: the most carefully, the hardest. well becomes the best.
+
+Common mistake: an adjective after the verb: Please drive more careful → Please drive more carefully.
+
+Common mistake: two signs of comparison together: He runs more faster than me → He runs faster than me.
+
+Note: in everyday speech people often say quicker and slower for more quickly and more slowly.
+--- de
+Wenn jemand etwas besser oder schneller macht als ein anderer, steigert man das Adverb, nicht das Adjektiv: She works harder than me.
+
+• Adverbien, die mit -ly aus einem Adjektiv gebildet sind, stehen mit more: carefully → more carefully.
+• Kurze Adverbien bekommen -er, wie Adjektive: fast → faster, hard → harder, early → earlier. Aber often wird zu more often.
+• Zwei häufige sind unregelmäßig: well → better, badly → worse.
+• Sind zwei Personen oder Dinge gleich, steht das einfache Adverb zwischen as … as: I can't run as fast as you.
+• Für „am …sten“ steht the most oder -est: the most carefully, the hardest. Zu well gehört the best.
+
+Typischer Fehler: ein Adjektiv nach dem Verb: Please drive more careful → Please drive more carefully.
+
+Typischer Fehler: doppelte Steigerung: He runs more faster than me → He runs faster than me.
+
+Hinweis: Im Gespräch sagt man statt more quickly und more slowly oft quicker und slower.
+--- summary.fa
+• قیدهای ‎-ly‎ با more مقایسه می‌شوند: more carefully
+• قیدهای کوتاه ‎-er‎ می‌گیرند: faster، harder، earlier
+• دو قید مهم بی‌قاعده‌اند: well → better، badly → worse
+• برای برابری as … as می‌گوییم: as fast as you
+--- summary.en
+• Adverbs in -ly take more: more carefully
+• Short adverbs take -er: faster, harder, earlier
+• Irregular: well → better, badly → worse
+• Equal: as … as: as fast as you
+--- summary.de
+• Adverbien auf -ly mit more: more carefully
+• Kurze Adverbien mit -er: faster, harder, earlier
+• Unregelmäßig: well → better, badly → worse
+• Gleich: as … as (so … wie): as fast as you
+--- table
+base | comparative | superlative
+quickly | *more* quickly | *the most* quickly
+carefully | *more* carefully | *the most* carefully
+fast | fast*er* | *the* fast*est*
+hard | hard*er* | *the* hard*est*
+early | earl*ier* | *the* earl*iest*
+well | *better* | *the best*
+badly | *worse* | *the worst*
+--- examples
+My sister drives *more carefully* than me. | خواهرم از من بااحتیاط‌تر رانندگی می‌کند. | Meine Schwester fährt vorsichtiger als ich.
+I have to get up *earlier* tomorrow. | فردا باید زودتر بیدار شوم. | Morgen muss ich früher aufstehen.
+Reza cooks *better* than me. | رضا از من بهتر آشپزی می‌کند. | Reza kocht besser als ich.
+You get there *faster* by train. | با قطار سریع‌تر می‌رسی. | Mit dem Zug bist du schneller da.
+I can't type *as quickly as* you. | نمی‌توانم به سرعت تو تایپ کنم. | Ich kann nicht so schnell tippen wie du.
+Please eat *more slowly*. | لطفاً آهسته‌تر غذا بخور. | Iss bitte langsamer.
+We played *worse* than last week. | بدتر از هفته‌ی پیش بازی کردیم. | Wir haben schlechter gespielt als letzte Woche.
+You'll have to work *harder* this year. | امسال باید سخت‌تر کار کنی. | Du musst dieses Jahr härter arbeiten.
+I can't hear you. Come a bit *closer*. | صدایت را نمی‌شنوم. کمی نزدیک‌تر بیا. | Ich höre dich nicht. Komm ein bisschen näher.
+We stayed *longer* than we wanted. | بیشتر از آنچه می‌خواستیم ماندیم. | Wir sind länger geblieben, als wir wollten.
+Who in your family sings *the best*? | در خانواده‌ی شما کی از همه بهتر آواز می‌خواند؟ | Wer singt in eurer Familie am besten?
+
+=== en-ing-subject
+level: A2
+cat: verbs
+since: 2.07
+title.fa: فعل در نقش فاعل: Swimming is fun، It's easy to learn
+title.en: An action as the subject: Swimming is fun, It's easy to learn
+title.de: Eine Tätigkeit als Subjekt: Swimming is fun, It's easy to learn
+keys: gerund as subject, ing as subject, -ing at the beginning, swimming is, it's easy to, it's hard to, it's nice of you, it's important to, مصدر به عنوان فاعل, اسم مصدر, فاعل جمله, شنا کردن خوب است به انگلیسی, سخت است که به انگلیسی, لطف داری به انگلیسی, to swim or swimming, of you or for you, Gerundium als Subjekt, Infinitiv als Subjekt, Schwimmen ist gesund, es ist leicht zu, nett von dir
+see: en-gerund-infinitive-basic, en-gerund-infinitive, en-word-order
+after: en-gerund-infinitive-basic
+--- fa
+گاهی فاعل جمله یک کار است، مثل «شنا کردن» در «شنا کردن خوب است». در انگلیسی چنین فعلی ‎-ing‎ می‌گیرد: Swimming is good for you.
+
+• این فاعل مفرد است، حتی اگر بعد از آن اسم جمع بیاید: Eating vegetables is healthy.
+• برای منفی کردن، not را قبل از آن می‌آوریم: Not sleeping enough makes you tired.
+• در گفتار خیلی وقت‌ها با It's + صفت شروع می‌کنیم و کار را با to می‌گوییم: It's easy to learn. شخص را با for می‌آوریم: It's hard for me to get up early.
+• وقتی از رفتار کسی تعریف یا انتقاد می‌کنیم، به جای for کلمه‌ی of می‌آید: It's nice of you to help.
+
+اشتباه رایج: بعضی‌ها فعل ساده را فاعل می‌کنند: Swim is good for you → Swimming is good for you. جمله‌ی To swim is good غلط نیست، ولی در گفتار طبیعی به گوش نمی‌رسد.
+
+اشتباه رایج: فارسی برای it کلمه‌ای ندارد («سخت است که …»). برای همین بعضی‌ها آن را جا می‌اندازند: Is hard to learn → It's hard to learn.
+--- en
+Sometimes the subject of a sentence is an action. In English the verb then takes -ing: Swimming is good for you.
+
+• This subject is singular, even when a plural noun follows it: Eating vegetables is healthy.
+• In the negative, not goes before it: Not sleeping enough makes you tired.
+• In speech we very often start with It's + adjective and name the action with to: It's easy to learn. The person goes with for: It's hard for me to get up early.
+• When we praise or criticise what somebody does, we say of instead of for: It's nice of you to help.
+
+Common mistake: the base verb as the subject: Swim is good for you → Swimming is good for you. To swim is good is not wrong, but it does not sound natural in everyday speech.
+
+Common mistake: no it, because Persian has no word for it ("سخت است که …"): Is hard to learn → It's hard to learn.
+--- de
+Manchmal ist das Subjekt eines Satzes eine Tätigkeit, wie „Schwimmen“ in „Schwimmen ist gesund“. Im Englischen bekommt das Verb dann -ing: Swimming is good for you.
+
+• Dieses Subjekt steht im Singular, auch wenn ein Nomen im Plural folgt: Eating vegetables is healthy.
+• Verneint wird mit not davor: Not sleeping enough makes you tired.
+• Im Gespräch beginnt man sehr oft mit It's + Adjektiv und nennt die Tätigkeit mit to: It's easy to learn. Die Person steht mit for: It's hard for me to get up early.
+• Wenn man lobt oder kritisiert, was jemand tut, steht of statt for: It's nice of you to help.
+
+Typischer Fehler: die Grundform als Subjekt: Swim is good for you → Swimming is good for you. To swim is good ist nicht falsch, klingt aber im Alltag unnatürlich.
+
+Typischer Fehler: it fehlt, weil es im Persischen kein Wort dafür gibt („سخت است که …“): Is hard to learn → It's hard to learn.
+--- summary.fa
+• وقتی یک کار فاعل جمله است، فعل ‎-ing‎ می‌گیرد: Swimming is good for you.
+• فعل جمله مفرد است: Eating vegetables is healthy.
+• در گفتار It's + صفت + to رایج است: It's easy to learn.
+• درباره‌ی رفتار کسی of می‌گوییم: It's nice of you to help.
+--- summary.en
+• An action as the subject takes -ing: Swimming is good for you.
+• The verb after it is singular: Eating vegetables is healthy.
+• Very common in speech: It's + adjective + to: It's easy to learn.
+• About somebody's behaviour: of: It's nice of you to help.
+--- summary.de
+• Eine Tätigkeit als Subjekt steht mit -ing: Swimming is good for you.
+• Das Verb danach steht im Singular: Eating vegetables is healthy.
+• Im Gespräch sehr häufig: It's + Adjektiv + to: It's easy to learn.
+• Über das Verhalten einer Person: of: It's nice of you to help.
+--- table
+pattern | example
+-ing form | *Cooking* is fun.
+-ing form + object | *Learning a language* takes time.
+not + -ing form | *Not knowing* is hard.
+It's + adjective + to | *It's easy to* learn.
+It's + adjective + for + person + to | *It's hard for me to* wait.
+It's + adjective + of + person + to | *It's kind of you to* call.
+--- examples
+*Swimming* is good for your back. | شنا کردن برای کمر خوب است. | Schwimmen ist gut für den Rücken.
+*Learning* a language takes time. | یاد گرفتن زبان وقت می‌برد. | Eine Sprache zu lernen braucht Zeit.
+*Living* in a big city is expensive. | زندگی در شهر بزرگ گران است. | In einer Großstadt zu leben ist teuer.
+Eating vegetables *is* good for you. | خوردن سبزیجات برای سلامتی خوب است. | Gemüse zu essen ist gesund.
+Is *driving* in London difficult? | رانندگی در لندن سخت است؟ | Ist Autofahren in London schwierig?
+*Finding* a flat here isn't easy. | اینجا خانه پیدا کردن آسان نیست. | Hier eine Wohnung zu finden ist nicht leicht.
+*Not sleeping* enough makes you tired. | کم‌خوابی آدم را خسته می‌کند. | Zu wenig zu schlafen macht müde.
+It's hard for me *to get up* early. | زود بیدار شدن برایم سخت است. | Es fällt mir schwer, früh aufzustehen.
+*It's* dangerous to cycle without a light. | دوچرخه‌سواری بدون چراغ خطرناک است. | Es ist gefährlich, ohne Licht Rad zu fahren.
+It's nice *of you* to help us. | لطف می‌کنید که به ما کمک می‌کنید. | Es ist nett von Ihnen, uns zu helfen.
+Is it easy *for children* to learn a new language? | یاد گرفتن زبان جدید برای بچه‌ها آسان است؟ | Ist es für Kinder leicht, eine neue Sprache zu lernen?
+
+=== en-during-for-while
+level: A2
+cat: prepositions
+since: 2.07
+title.fa: فرق during، for و while؛ فرق until و by
+title.en: during, for or while? until or by?
+title.de: during, for oder while? until oder by?
+keys: during, for, while, until, till, by, during or while, during or for, by or until, در طول, به مدت, وقتی که, در حالی که, تا, حداکثر تا, فرق during و while, فرق during و for, فرق by و until, تا جمعه به انگلیسی, تا کی, während, lang, bis, spätestens bis, bis Freitag
+words: during, while, until
+see: en-past-continuous, en-future-time-clauses, en-prepositions-time-place, en-past-simple-vs-present-perfect
+after: en-future-time-clauses
+--- fa
+با این پنج کلمه از زمان حرف می‌زنیم، ولی معنی‌شان و چیزی که بعد از آن‌ها می‌آید فرق دارد.
+
+• بعد از during اسم می‌آید. با آن می‌گوییم چیزی چه وقت پیش آمد: I fell asleep during the film.
+• بعد از while جمله می‌آید، یعنی فاعل و فعل: I fell asleep while I was reading.
+• بعد از for مدت زمان می‌آید. با آن می‌گوییم کاری چقدر طول می‌کشد: We talked for two hours.
+
+برای «تا» در انگلیسی دو کلمه هست:
+• کلمه‌ی until نشان می‌دهد کاری تا زمان مشخصی ادامه دارد: The shop is open until six.
+• کلمه‌ی by یعنی «حداکثر تا آن وقت». کار ممکن است زودتر هم تمام شود: Please answer by Friday.
+
+اشتباه رایج: بعضی‌ها قبل از مدت زمان during می‌گویند: We waited during two hours → We waited for two hours.
+
+اشتباه رایج: بعضی‌ها بعد از during جمله می‌آورند: during I was cooking → while I was cooking.
+
+اشتباه رایج: بعضی‌ها برای مهلت هم until می‌گویند: I must pay until Monday → I must pay by Monday.
+--- en
+These five words are about time, but they differ in meaning and in what follows them.
+
+• during + noun says when something happened: I fell asleep during the film.
+• while + a clause, that is subject and verb: I fell asleep while I was reading.
+• for + a length of time says how long something lasts: We talked for two hours.
+
+English has two words for Persian "تا":
+• until: something goes on up to that time: The shop is open until six.
+• by = at that time or earlier, but not later: Please answer by Friday.
+
+Common mistake: during before a length of time: We waited during two hours → We waited for two hours.
+
+Common mistake: a clause after during: during I was cooking → while I was cooking.
+
+Common mistake: until for a deadline: I must pay until Monday → I must pay by Monday.
+--- de
+Diese fünf Wörter drücken Zeit aus, aber sie unterscheiden sich in der Bedeutung und darin, was danach steht.
+
+• during + Nomen sagt, wann etwas passiert ist (während des Films): I fell asleep during the film.
+• while + Satz, also Subjekt und Verb (während ich las): I fell asleep while I was reading.
+• for + Zeitraum sagt, wie lange etwas dauert (zwei Stunden lang): We talked for two hours.
+
+Für „bis“ hat das Englische zwei Wörter:
+• until: Etwas dauert bis zu diesem Zeitpunkt an: The shop is open until six.
+• by = spätestens bis, es kann auch früher sein: Please answer by Friday.
+
+Typischer Fehler: during vor einem Zeitraum: We waited during two hours → We waited for two hours.
+
+Typischer Fehler: ein Satz nach during: during I was cooking → while I was cooking.
+
+Typischer Fehler: until für eine Frist: I must pay until Monday → I must pay by Monday.
+--- summary.fa
+• بعد از during اسم می‌آید: during the film. بعد از while جمله می‌آید: while I was reading.
+• بعد از for مدت زمان می‌آید: for two hours
+• کلمه‌ی until یعنی کار تا زمان مشخصی ادامه دارد: open until six
+• کلمه‌ی by یعنی حداکثر تا آن وقت: Please answer by Friday.
+--- summary.en
+• during + noun: during the film; while + subject and verb: while I was reading
+• for + a length of time: for two hours
+• until = it goes on up to then: open until six
+• by = then or earlier: Please answer by Friday.
+--- summary.de
+• during + Nomen: during the film; while + Subjekt und Verb: while I was reading
+• for + Zeitraum: for two hours
+• until = es dauert bis dahin an: open until six
+• by = spätestens bis: Please answer by Friday.
+--- table
+word | followed by | example
+during | a noun | *during* the lesson
+while | subject + verb | *while* I was asleep
+for | a length of time | *for* three days
+until | the time when it stops | *until* six o'clock
+by | the latest possible time | *by* Friday
+--- examples
+My phone rang *during* the lesson. | وسط کلاس تلفنم زنگ زد. | Mein Handy hat während des Unterrichts geklingelt.
+*While* I was having a shower, someone rang the bell. | وقتی داشتم دوش می‌گرفتم، یک نفر زنگ در را زد. | Während ich duschte, hat jemand geklingelt.
+We waited *for* two hours. | دو ساعت منتظر ماندیم. | Wir haben zwei Stunden gewartet.
+She stayed in bed *until* noon. | تا ظهر در رختخواب ماند. | Sie ist bis mittags im Bett geblieben.
+I have to finish this report *by* Friday. | این گزارش را باید حداکثر تا جمعه تمام کنم. | Ich muss diesen Bericht bis Freitag fertig haben.
+The children slept *during* the flight. | بچه‌ها در طول پرواز خوابیدند. | Die Kinder haben während des Fluges geschlafen.
+Can you feed the cat *while* we're away? | وقتی ما نیستیم، می‌توانی به گربه غذا بدهی؟ | Kannst du die Katze füttern, während wir weg sind?
+My parents are staying with us *for* a week. | پدر و مادرم یک هفته پیش ما می‌مانند. | Meine Eltern bleiben eine Woche bei uns.
+The swimming pool is open *until* nine o'clock. | استخر تا ساعت نه باز است. | Das Schwimmbad hat bis neun Uhr geöffnet.
+You must be at the airport *by* six. | باید حداکثر تا ساعت شش در فرودگاه باشی. | Du musst spätestens um sechs am Flughafen sein.
+It rained a lot *during* the night. | دیشب خیلی باران آمد. | In der Nacht hat es viel geregnet.
+
+=== en-could-able-managed
+level: B1
+cat: verbs
+since: 2.07
+title.fa: «توانستم» در انگلیسی: could، was able to، managed to
+title.en: could, was able to or managed to?
+title.de: could, was able to oder managed to?
+keys: could, was able to, were able to, managed to, manage, couldn't, wasn't able to, will be able to, be able to, ability in the past, توانستم, می‌توانستم, موفق شدم, نتوانستم, توانستن, فرق could و was able to, توانستم به انگلیسی, could or was able to, could or managed to, managed to or could, konnte, es geschafft haben, gelingen, Fähigkeit
+words: able, manage
+see: en-can, en-modals-possibility, en-modals-past
+after: en-modals-possibility
+--- fa
+«توانستم» دو معنی دارد: یا کاری را بلد بودم، یا در موقعیتی مشخص موفق شدم. انگلیسی این دو را جدا می‌کند.
+
+• برای توانایی کلی در گذشته could می‌گوییم: She could read when she was four.
+• وقتی یک بار از پس کاری برآمدیم، was able to یا managed to می‌گوییم: We managed to open the door. فعل manage نشان می‌دهد کار سخت بود.
+• در جمله‌ی منفی couldn't برای هر دو درست است: I couldn't find my keys.
+• با فعل‌هایی مثل see، hear و feel در موقعیتی مشخص هم could می‌گوییم: We could hear the sea.
+
+فعل can آینده و حال کامل ندارد. به جایش be able to می‌آید: I'll be able to walk soon. I haven't been able to sleep.
+
+اشتباه رایج: بعضی‌ها «توانستم» را همیشه could ترجمه می‌کنند: It was late, but I could get a taxi → It was late, but I was able to get a taxi.
+
+اشتباه رایج: بعضی‌ها بعد از manage فعل را با ‎-ing‎ می‌آورند: I managed finding it → I managed to find it.
+--- en
+"توانستن" in the past has two meanings: we had a general ability, or we succeeded on one occasion. English keeps the two apart.
+
+• General ability in the past: could: She could read when she was four.
+• Success on one occasion: was / were able to or managed to: We managed to open the door. manage shows that it was difficult.
+• In the negative, couldn't is right for both: I couldn't find my keys.
+• With verbs like see, hear and feel, could is right for one occasion too: We could hear the sea.
+
+can has no future and no present perfect; be able to takes its place: I'll be able to walk soon. I haven't been able to sleep.
+
+Common mistake: could for every "توانستم": It was late, but I could get a taxi → It was late, but I was able to get a taxi.
+
+Common mistake: -ing after manage: I managed finding it → I managed to find it.
+--- de
+„Konnte“ hat zwei Bedeutungen: Man hatte eine allgemeine Fähigkeit, oder etwas ist einmal gelungen. Das Englische unterscheidet die beiden.
+
+• Allgemeine Fähigkeit in der Vergangenheit: could: She could read when she was four.
+• Einmal gelungen: was / were able to oder managed to: We managed to open the door. manage (es schaffen) zeigt, dass es schwierig war.
+• Verneint passt couldn't für beides: I couldn't find my keys.
+• Bei Verben wie see, hear und feel ist could auch für einen einzelnen Moment richtig: We could hear the sea.
+
+can hat keine Zukunft und kein present perfect; dafür steht be able to: I'll be able to walk soon. I haven't been able to sleep.
+
+Typischer Fehler: could für jedes „konnte“: It was late, but I could get a taxi → It was late, but I was able to get a taxi.
+
+Typischer Fehler: -ing nach manage: I managed finding it → I managed to find it.
+--- summary.fa
+• برای توانایی کلی در گذشته could می‌گوییم: She could read when she was four.
+• برای موفقیت در موقعیتی مشخص was able to یا managed to می‌آید: We managed to find it.
+• شکل منفی couldn't برای هر دو درست است: I couldn't find my keys.
+• آینده را با will be able to می‌گوییم: I'll be able to walk soon.
+--- summary.en
+• General ability in the past: could: She could read when she was four.
+• Success on one occasion: was able to or managed to: We managed to find it.
+• The negative couldn't is right for both: I couldn't find my keys.
+• Future: will be able to: I'll be able to walk soon.
+--- summary.de
+• Allgemeine Fähigkeit in der Vergangenheit: could: She could read when she was four.
+• Einmal gelungen: was able to oder managed to: We managed to find it.
+• Verneint passt couldn't für beides: I couldn't find my keys.
+• Zukunft: will be able to: I'll be able to walk soon.
+--- table
+ | form | example
+an ability in the past | could | I *could* swim at five.
+one time, it worked | was able to | She *was able to* get a ticket.
+one time, difficult | managed to | We *managed to* open the door.
+it did not work | couldn't | I *couldn't* find my keys.
+in the future | will be able to | You*'ll be able to* walk soon.
+up to now | have been able to | I *haven't been able to* sleep.
+--- examples
+My grandfather *could* speak four languages. | پدربزرگم می‌توانست به چهار زبان حرف بزند. | Mein Großvater konnte vier Sprachen sprechen.
+The key was stuck, but in the end we *managed to* open the door. | کلید گیر کرده بود، ولی بالاخره توانستیم در را باز کنیم. | Der Schlüssel klemmte, aber am Ende haben wir es geschafft, die Tür zu öffnen.
+I looked everywhere, but I *couldn't* find my glasses. | همه جا را گشتم، ولی نتوانستم عینکم را پیدا کنم. | Ich habe überall gesucht, aber ich konnte meine Brille nicht finden.
+Luckily, she *was able to* get a ticket for the last train. | خوشبختانه توانست برای آخرین قطار بلیت بگیرد. | Zum Glück konnte sie noch eine Fahrkarte für den letzten Zug bekommen.
+It was so quiet that we *could hear* the sea. | آن‌قدر ساکت بود که صدای دریا را می‌شنیدیم. | Es war so still, dass wir das Meer hören konnten.
+How did you *manage to* find us? | چطور توانستی ما را پیدا کنی؟ | Wie hast du es geschafft, uns zu finden?
+You'll *be able to* walk again in a few weeks. | چند هفته‌ی دیگر دوباره می‌توانی راه بروی. | In ein paar Wochen wirst du wieder laufen können.
+I haven't *been able to* reach him today. | امروز نتوانسته‌ام با او تماس بگیرم. | Ich konnte ihn heute noch nicht erreichen.
+When I was little, I *couldn't* say the letter "r". | بچه که بودم، نمی‌توانستم حرف «ر» را بگویم. | Als ich klein war, konnte ich das „r“ nicht aussprechen.
+The snow was deep, but everyone *was able to* get home. | برف سنگین بود، ولی همه توانستند به خانه برسند. | Es lag viel Schnee, aber alle konnten nach Hause kommen.
+*Could* you read before you started school? | قبل از اینکه به مدرسه بروی، خواندن بلد بودی؟ | Konntest du schon lesen, bevor du in die Schule kamst?
+
+=== en-like-as
+level: B1
+cat: prepositions
+since: 2.07
+title.fa: فرق like و as: What's he like? He works as a waiter
+title.en: like and as: What's he like? He works as a waiter
+title.de: like und as: What's he like? He works as a waiter
+keys: like, as, look like, sound like, feel like, taste like, what's it like, what is he like, what does he look like, as if, as though, as I said, مثل, شبیه, شبیه بودن, به عنوان, انگار, همان‌طور که, به نظر رسیدن, فرق like و as, فرق how is و what is like, چه شکلی است به انگلیسی, چه‌جور آدمی است به انگلیسی, like or as, wie, als, aussehen wie, wie ist er so
+words: like, as
+see: en-adverbs, en-question-words
+after: en-so-such-too-enough
+--- fa
+کلمه‌ی like همیشه فعل «دوست داشتن» نیست. خیلی وقت‌ها یعنی «مثلِ» یا «شبیهِ».
+
+• با What's … like? می‌پرسیم کسی یا چیزی چطور است: What's your boss like? – She's friendly. سؤال What does she look like? فقط درباره‌ی ظاهر است و How is she? درباره‌ی حال او.
+• بعد از look، sound، feel، smell و taste صفت مستقیم می‌آید، ولی قبل از اسم like لازم است: You look tired. You look like your father.
+• کلمه‌ی like شباهت را نشان می‌دهد و as شغل یا نقش واقعی را: He swims like a fish. He works as a waiter.
+• قبل از جمله as می‌آید: As I said, we're closed. در گفتار like I said هم می‌گویند.
+• برای «انگار» as if می‌گوییم: He talks as if he knows everything.
+
+اشتباه رایج: بعضی‌ها درباره‌ی ظاهر با How می‌پرسند، چون در فارسی «چطور» می‌گوییم: How does she look like? → What does she look like?
+
+اشتباه رایج: بعضی‌ها قبل از صفت هم like می‌آورند: It smells like good → It smells good.
+--- en
+like is not only the verb. Very often it means "similar to".
+
+• What's … like? asks about character or quality: What's your boss like? – She's friendly. What does she look like? asks only about appearance, and How is she? about her health or mood.
+• After look, sound, feel, smell and taste an adjective stands alone, but a noun needs like: You look tired. You look like your father.
+• like shows similarity, as a real job or role: He swims like a fish. He works as a waiter.
+• Before a clause we use as: As I said, we're closed. In informal speech people also say like I said.
+• as if gives an impression: He talks as if he knows everything.
+
+Common mistake: a question about appearance with How, because Persian asks "چطور": How does she look like? → What does she look like?
+
+Common mistake: like before an adjective: It smells like good → It smells good.
+--- de
+like ist nicht nur das Verb „mögen“. Sehr oft bedeutet es „wie, ähnlich wie“.
+
+• What's … like? fragt nach Charakter oder Eigenschaften: What's your boss like? – She's friendly. What does she look like? fragt nur nach dem Aussehen und How is she? danach, wie es ihr geht.
+• Nach look, sound, feel, smell und taste steht ein Adjektiv allein, vor einem Nomen braucht man like: You look tired. You look like your father.
+• like zeigt eine Ähnlichkeit (wie), as einen wirklichen Beruf oder eine Rolle (als): He swims like a fish. He works as a waiter.
+• Vor einem Satz steht as: As I said, we're closed. Umgangssprachlich sagt man auch like I said.
+• as if bedeutet „als ob“: He talks as if he knows everything.
+
+Typischer Fehler: die Frage nach dem Aussehen mit How, weil man im Persischen „چطور“ (wie) sagt: How does she look like? → What does she look like?
+
+Typischer Fehler: like vor einem Adjektiv: It smells like good → It smells good.
+--- summary.fa
+• سؤال What's … like? درباره‌ی ویژگی‌هاست و What does … look like? درباره‌ی ظاهر.
+• قبل از صفت like نمی‌آید: You look tired. قبل از اسم می‌آید: You look like your father.
+• کلمه‌ی like یعنی «مثلِ» و as شغل یا نقش را نشان می‌دهد: He works as a waiter.
+• قبل از جمله as می‌آید: As I said, …
+--- summary.en
+• What's … like? asks about qualities, What does … look like? about appearance.
+• No like before an adjective: You look tired. But before a noun: You look like your father.
+• like = similar to; as = in the job or role of: He works as a waiter.
+• Before a clause: as: As I said, …
+--- summary.de
+• What's … like? fragt nach Eigenschaften, What does … look like? nach dem Aussehen.
+• Vor einem Adjektiv kein like: You look tired. Aber vor einem Nomen: You look like your father.
+• like = ähnlich wie; as = als (Beruf, Rolle): He works as a waiter.
+• Vor einem Satz steht as: As I said, …
+--- table
+pattern | meaning | example
+What's … like? | character, quality | *What's* Berlin *like*?
+What does … look like? | appearance | *What does* he *look like*?
+How is …? | health, mood | *How is* your mother?
+look + adjective | impression | You *look tired*.
+look like + noun | similar appearance | You *look like* your sister.
+like + noun | similar to | She sings *like* a bird.
+as + noun | real job or role | He works *as* a waiter.
+as + clause | in the way that | *as* I said
+--- examples
+What's your new teacher *like*? – Very patient. | معلم جدیدت چه‌جور آدمی است؟ – خیلی صبور. | Wie ist deine neue Lehrerin so? – Sehr geduldig.
+What does your brother *look like*? – He's tall and has a beard. | برادرت چه شکلی است؟ – قدبلند است و ریش دارد. | Wie sieht dein Bruder aus? – Er ist groß und hat einen Bart.
+How *is* your grandmother? – Much better, thanks. | حال مادربزرگت چطور است؟ – خیلی بهتر است، ممنون. | Wie geht es deiner Oma? – Viel besser, danke.
+She *looks like* her mother. | شبیه مادرش است. | Sie sieht aus wie ihre Mutter.
+You *look tired*. Go to bed. | خسته به نظر می‌رسی. برو بخواب. | Du siehst müde aus. Geh ins Bett.
+This tea tastes *like* soap! | این چای مزه‌ی صابون می‌دهد! | Dieser Tee schmeckt wie Seife!
+What does it *feel like* to live abroad? | زندگی کردن در خارج چه حسی دارد؟ | Wie fühlt es sich an, im Ausland zu leben?
+My cousin works *as* a guide in Shiraz. | دخترخاله‌ام در شیراز راهنمای تور است. | Meine Cousine arbeitet als Reiseführerin in Schiras.
+My grandfather still swims *like* a fish. | پدربزرگم هنوز مثل ماهی شنا می‌کند. | Mein Opa schwimmt immer noch wie ein Fisch.
+*As* I said, the meeting starts at nine. | همان‌طور که گفتم، جلسه ساعت نه شروع می‌شود. | Wie gesagt, die Besprechung fängt um neun an.
+He talks *as if* he knows everything. | طوری حرف می‌زند که انگار همه‌چیز را می‌داند. | Er redet, als ob er alles wüsste.
+
+=== en-prefer-rather
+level: B1
+cat: verbs
+since: 2.07
+title.fa: ترجیح دادن: prefer، would prefer، would rather
+title.en: Preferences: prefer, would prefer, would rather
+title.de: Vorlieben: prefer, would prefer, would rather
+keys: prefer, would prefer, would rather, 'd rather, I'd rather, prefer to, rather than, I'd rather not, preference, rather you, ترجیح دادن, ترجیح می‌دهم, ترجیح می‌دهم نه, ترجیح می‌دهم به انگلیسی, فرق prefer و would rather, prefer to or than, prefer doing or to do, would rather or would prefer, lieber, lieber mögen, vorziehen, ich möchte lieber, mir wäre lieber
+words: prefer, rather
+see: en-gerund-infinitive, en-would-like, en-wish
+after: en-gerund-infinitive
+--- fa
+با prefer می‌گوییم به طور کلی چه چیزی را بیشتر دوست داریم. برای موقعیتی مشخص would prefer یا would rather می‌آید.
+
+• وقتی با prefer مقایسه می‌کنیم، اسم یا فعلِ ‎-ing‎ می‌آید و «به» می‌شود to: I prefer tea to coffee. I prefer walking to driving.
+• بعد از would prefer فعل با to می‌آید: I'd prefer to stay at home tonight.
+• بعد از would rather فعل ساده می‌آید، بدون to. برای مقایسه than می‌گوییم: I'd rather walk than take the bus.
+• برای منفی کردن، not قبل از فعل دوم می‌آید: I'd rather not go. I'd prefer not to go.
+
+وقتی می‌خواهیم کس دیگری کاری بکند، بعد از would rather معمولاً فاعل و گذشته‌ی ساده می‌آید، ولی منظور حال یا آینده است: I'd rather you came tomorrow.
+
+اشتباه رایج: بعضی‌ها بعد از prefer کلمه‌ی than می‌آورند: I prefer tea than coffee → I prefer tea to coffee.
+
+اشتباه رایج: بعضی‌ها بعد از rather هم to یا don't می‌آورند: I'd rather to stay → I'd rather stay. I'd rather don't go → I'd rather not go.
+--- en
+prefer says what we like better in general. For one particular situation we use would prefer or would rather.
+
+• When we compare with prefer, we use nouns or -ing, joined by to: I prefer tea to coffee. I prefer walking to driving.
+• would prefer + to + verb: I'd prefer to stay at home tonight.
+• would rather + base verb without to, and than for the comparison: I'd rather walk than take the bus.
+• In the negative, not goes before the second verb: I'd rather not go. I'd prefer not to go.
+
+When we want somebody else to do something, a subject and usually the past simple follow would rather, but the meaning is present or future: I'd rather you came tomorrow.
+
+Common mistake: than after prefer: I prefer tea than coffee → I prefer tea to coffee.
+
+Common mistake: to or don't after rather: I'd rather to stay → I'd rather stay. I'd rather don't go → I'd rather not go.
+--- de
+Mit prefer sagt man, was man allgemein lieber mag. Für eine bestimmte Situation nimmt man would prefer oder would rather (würde lieber).
+
+• Beim Vergleich mit prefer stehen Nomen oder -ing, verbunden mit to: I prefer tea to coffee. I prefer walking to driving.
+• would prefer + to + Verb: I'd prefer to stay at home tonight.
+• would rather + Grundform ohne to, und than für den Vergleich: I'd rather walk than take the bus.
+• Verneint steht not vor dem zweiten Verb: I'd rather not go. I'd prefer not to go.
+
+Soll jemand anders etwas tun, folgen auf would rather ein Subjekt und meist das past simple, gemeint ist aber Gegenwart oder Zukunft: I'd rather you came tomorrow (Mir wäre es lieber, wenn du morgen kommst).
+
+Typischer Fehler: than nach prefer: I prefer tea than coffee → I prefer tea to coffee.
+
+Typischer Fehler: to oder don't nach rather: I'd rather to stay → I'd rather stay. I'd rather don't go → I'd rather not go.
+--- summary.fa
+• برای سلیقه‌ی کلی prefer … to می‌گوییم: I prefer tea to coffee.
+• بعد از would prefer فعل با to می‌آید: I'd prefer to stay.
+• بعد از would rather فعل ساده می‌آید و مقایسه با than است: I'd rather walk than drive.
+• شکل منفی: I'd rather not go.
+--- summary.en
+• In general: prefer … to: I prefer tea to coffee.
+• would prefer + to + verb: I'd prefer to stay.
+• would rather + base verb, comparison with than: I'd rather walk than drive.
+• Negative: I'd rather not go.
+--- summary.de
+• Allgemein: prefer … to: I prefer tea to coffee.
+• would prefer + to + Verb: I'd prefer to stay.
+• would rather + Grundform, Vergleich mit than: I'd rather walk than drive.
+• Verneint: I'd rather not go.
+--- table
+pattern | followed by | example
+prefer | noun + to + noun | I *prefer* tea *to* coffee.
+prefer | -ing + to + -ing | I *prefer* walking *to* driving.
+would prefer | to + verb | I'*d prefer to* wait.
+would rather | base verb | I'*d rather* wait.
+would rather | base verb + than + base verb | I'*d rather* walk *than* drive.
+would rather not | base verb | I'*d rather not* say.
+would rather + person | past simple | I'*d rather you* waited.
+--- examples
+My parents prefer the mountains *to* the sea. | پدر و مادرم کوه را به دریا ترجیح می‌دهند. | Meine Eltern mögen die Berge lieber als das Meer.
+She prefers *reading* to watching TV. | کتاب خواندن را به تماشای تلویزیون ترجیح می‌دهد. | Sie liest lieber, als fernzusehen.
+Which one do you *prefer*, the red one or the blue one? | کدام را ترجیح می‌دهی، قرمز یا آبی؟ | Welches magst du lieber, das rote oder das blaue?
+Would you prefer *to sit* inside or outside? | ترجیح می‌دهید داخل بنشینید یا بیرون؟ | Möchten Sie lieber drinnen oder draußen sitzen?
+I'd rather *stay* at home tonight. | امشب ترجیح می‌دهم خانه بمانم. | Ich würde heute Abend lieber zu Hause bleiben.
+We'd rather walk *than* wait for the bus. | ترجیح می‌دهیم پیاده برویم تا اینکه منتظر اتوبوس بمانیم. | Wir gehen lieber zu Fuß, als auf den Bus zu warten.
+"Shall we eat out?" – "I'd *rather not*. I'm tired." | «برویم بیرون غذا بخوریم؟» – «ترجیح می‌دهم نرویم. خسته‌ام.» | „Wollen wir essen gehen?“ – „Lieber nicht. Ich bin müde.“
+I'd prefer *not to talk* about it. | ترجیح می‌دهم درباره‌اش حرف نزنم. | Ich möchte lieber nicht darüber sprechen.
+Would you *rather* go by train or by car? | ترجیح می‌دهی با قطار بروی یا با ماشین؟ | Möchtest du lieber mit dem Zug oder mit dem Auto fahren?
+I'd rather you *came* tomorrow, not today. | ترجیح می‌دهم فردا بیایی، نه امروز. | Mir wäre es lieber, wenn du morgen kommst, nicht heute.
+My boss would rather we *worked* at the office. | رئیسم ترجیح می‌دهد در شرکت کار کنیم. | Meinem Chef wäre es lieber, wenn wir im Büro arbeiten.
+
+=== en-so-neither
+level: B1
+cat: sentences
+since: 2.07
+title.fa: «من هم همین‌طور»: So do I، Neither do I
+title.en: So do I, Neither do I: agreeing and disagreeing
+title.de: So do I, Neither do I: „Ich auch“ und „Ich auch nicht“
+keys: so do I, neither do I, nor do I, so am I, so have I, neither can I, me too, me neither, I do too, I don't either, same here, من هم همین‌طور, من هم, من هم نه, منم همینطور, من هم همین‌طور به انگلیسی, من هم نه به انگلیسی, فرق so do i و so am i, me too or me neither, so or neither, ich auch, ich auch nicht, short agreement
+words: neither, nor
+see: en-both-either-neither, en-question-tags, en-ellipsis-substitution
+after: en-both-either-neither
+--- fa
+وقتی حرف کسی درباره‌ی ما هم درست است، در فارسی می‌گوییم «من هم همین‌طور». در انگلیسی این جواب به فعل جمله‌ی اول بستگی دارد.
+
+• در جواب جمله‌ی مثبت So + فعل کمکی + فاعل می‌آید: "I'm tired." "So am I."
+• در جواب جمله‌ی منفی Neither (یا Nor) + فعل کمکی + فاعل می‌آید: "I can't swim." "Neither can I."
+• فعل کمکی همان فعل کمکی جمله‌ی اول است. اگر جمله فعل کمکی ندارد، do، does یا did می‌گوییم: "I saw it." "So did I."
+• در گفتار این‌ها هم رایج‌اند: Me too، I do too؛ برای منفی: Me neither، I don't either.
+• اگر برای ما برعکس است، می‌گوییم: "I like fish." "I don't." – "I don't like fish." "I do."
+
+اشتباه رایج: بعضی‌ها فاعل را قبل از فعل کمکی می‌آورند: Neither I do → Neither do I.
+
+اشتباه رایج: بعضی‌ها همیشه do می‌گویند. در جواب "I was ill" این درست نیست: So do I → So was I.
+
+اشتباه رایج: بعضی‌ها در جواب جمله‌ی منفی هم Me too می‌گویند: Me too → Me neither.
+--- en
+When what somebody says is also true for us, Persian usually just says "من هم همین‌طور". In English the answer depends on the verb of the first sentence.
+
+• After a positive sentence: So + auxiliary + subject: "I'm tired." "So am I."
+• After a negative sentence: Neither (or Nor) + auxiliary + subject: "I can't swim." "Neither can I."
+• The auxiliary is the one from the first sentence. If there is none, we use do, does or did: "I saw it." "So did I."
+• Also common in speech: Me too, I do too; for the negative: Me neither, I don't either.
+• If the opposite is true for us, we say: "I like fish." "I don't." – "I don't like fish." "I do."
+
+Common mistake: the subject before the auxiliary: Neither I do → Neither do I.
+
+Common mistake: do in every answer. After "I was ill" it is wrong: So do I → So was I.
+
+Common mistake: Me too after a negative sentence: Me too → Me neither.
+--- de
+Wenn das, was jemand sagt, auch für uns stimmt, sagt man auf Deutsch „Ich auch“ oder „Ich auch nicht“. Im Englischen richtet sich die Antwort nach dem Verb des ersten Satzes.
+
+• Nach einem positiven Satz: So + Hilfsverb + Subjekt: "I'm tired." "So am I."
+• Nach einem verneinten Satz: Neither (oder Nor) + Hilfsverb + Subjekt: "I can't swim." "Neither can I."
+• Man nimmt das Hilfsverb des ersten Satzes. Gibt es keins, steht do, does oder did: "I saw it." "So did I."
+• Im Gespräch auch häufig: Me too, I do too; verneint: Me neither, I don't either.
+• Ist es bei uns umgekehrt, sagt man: "I like fish." "I don't." – "I don't like fish." "I do."
+
+Typischer Fehler: das Subjekt vor dem Hilfsverb: Neither I do → Neither do I.
+
+Typischer Fehler: do in jeder Antwort. Nach "I was ill" ist das falsch: So do I → So was I.
+
+Typischer Fehler: Me too nach einem verneinten Satz: Me too → Me neither.
+--- summary.fa
+• در جواب جمله‌ی مثبت می‌گوییم: So do I. So am I. یا Me too.
+• در جواب جمله‌ی منفی می‌گوییم: Neither do I. Neither am I. یا Me neither.
+• فعل کمکی همان فعل کمکی جمله‌ی اول است. اگر جمله فعل کمکی ندارد، do، does یا did می‌آید.
+• اگر برای ما برعکس است، می‌گوییم: I don't. یا I do.
+--- summary.en
+• After a positive sentence: So do I. So am I. Or: Me too.
+• After a negative sentence: Neither do I. Neither am I. Or: Me neither.
+• Use the auxiliary of the first sentence, or else do, does, did.
+• If the opposite is true: I don't. / I do.
+--- summary.de
+• Nach einem positiven Satz: So do I. So am I. Oder: Me too.
+• Nach einem verneinten Satz: Neither do I. Neither am I. Oder: Me neither.
+• Man nimmt das Hilfsverb des ersten Satzes, sonst do, does, did.
+• Ist es umgekehrt: I don't. / I do.
+--- table
+ | the same for me | the opposite for me
+I'm hungry | *So am* I | I'm *not*
+I like tea | *So do* I | I *don't*
+I was late | *So was* I | I *wasn't*
+I went home | *So did* I | I *didn't*
+I've finished | *So have* I | I *haven't*
+I can't swim | *Neither can* I | I *can*
+I don't smoke | *Neither do* I | I *do*
+I didn't sleep | *Neither did* I | I *did*
+--- examples
+"I'm really cold." – "*So am I*. Let's go inside." | «خیلی سردم است.» – «من هم همین‌طور. برویم تو.» | „Mir ist richtig kalt.“ – „Mir auch. Gehen wir rein.“
+"I don't like this music." – "*Neither do I*." | «از این آهنگ خوشم نمی‌آید.» – «من هم خوشم نمی‌آید.» | „Ich mag diese Musik nicht.“ – „Ich auch nicht.“
+"I work at weekends." – "So *does* my wife." | «من آخر هفته‌ها کار می‌کنم.» – «همسر من هم همین‌طور.» | „Ich arbeite am Wochenende.“ – „Meine Frau auch.“
+"I've never been to Paris." – "Neither *have* I." | «من هیچ‌وقت پاریس نرفته‌ام.» – «من هم نرفته‌ام.» | „Ich war noch nie in Paris.“ – „Ich auch nicht.“
+"We went to the sea last summer." – "*So did we*." | «ما تابستان پارسال رفتیم دریا.» – «ما هم همین‌طور.» | „Wir waren letzten Sommer am Meer.“ – „Wir auch.“
+"I can't hear anything." – "Neither *can* I." | «من هیچ صدایی نمی‌شنوم.» – «من هم نمی‌شنوم.» | „Ich kann nichts hören.“ – „Ich auch nicht.“
+"I love spicy food." – "I *don't*. It's too hot for me." | «من عاشق غذای تندم.» – «من نه. برایم زیادی تند است.» | „Ich liebe scharfes Essen.“ – „Ich nicht. Es ist mir zu scharf.“
+"I don't understand the question." – "I *do*. She wants our address." | «سؤال را نمی‌فهمم.» – «من می‌فهمم. نشانی ما را می‌خواهد.» | „Ich verstehe die Frage nicht.“ – „Ich schon. Sie will unsere Adresse.“
+"My parents are retired." – "*So are mine*." | «پدر و مادر من بازنشسته‌اند.» – «پدر و مادر من هم همین‌طور.» | „Meine Eltern sind in Rente.“ – „Meine auch.“
+"I'd like a coffee." – "So *would* I." | «من قهوه می‌خواهم.» – «من هم همین‌طور.» | „Ich hätte gern einen Kaffee.“ – „Ich auch.“
+"I haven't got any money on me." – "Me *neither*." | «پول همراهم نیست.» – «من هم همین‌طور.» | „Ich habe kein Geld dabei.“ – „Ich auch nicht.“
+
+=== en-friend-of-mine
+level: B1
+cat: pronouns
+since: 2.07
+title.fa: «یکی از دوستانم»، «اتاق خودم»: a friend of mine، my own room
+title.en: a friend of mine, my own room, on my own
+title.de: a friend of mine, my own room, on my own
+keys: a friend of mine, of mine, of yours, of hers, own, my own, on my own, by myself, by my own, of my own, double possessive, double genitive, یکی از دوستانم, یکی از دوست‌های من, مال خودم, اتاق خودم, تنها, تنهایی, یکی از دوستانم به انگلیسی, اتاق خودم به انگلیسی, فرق on my own و by myself, ein Freund von mir, mein eigenes Zimmer, eigen, allein
+words: own
+see: en-pronouns-possessive, en-possessive-s, en-reflexive
+after: en-so-neither
+--- fa
+در انگلیسی a و my کنار هم نمی‌آیند. «یکی از دوستانم» می‌شود a friend of mine یا one of my friends.
+
+• بعد از of یکی از این ضمیرهای ملکی می‌آید: mine، yours، his، hers، ours، theirs. به جای a می‌شود two، some یا that هم گفت: that dog of theirs.
+• اگر اسم شخص را بگوییم، معمولاً ‎'s‎ می‌گیرد: a cousin of Sara's.
+• کلمه‌ی own یعنی «مالِ خود» و قبل از آن my، your یا مانند آن لازم است: my own room.
+• عبارت‌های on my own و by myself یعنی «تنها» یا «بدون کمک»: She lives on her own. Did you do it by yourself?
+
+اشتباه رایج: بعضی‌ها کلمه‌به‌کلمه از فارسی ترجمه می‌کنند: a my friend → a friend of mine. a friend of me → a friend of mine.
+
+اشتباه رایج: بعضی‌ها قبل از own فقط an می‌گذارند: I have an own room → I have my own room.
+
+اشتباه رایج: بعضی‌ها on my own و by myself را با هم اشتباه می‌گیرند: I live by my own → I live on my own.
+--- en
+In English a and my do not stand together. We say a friend of mine or one of my friends.
+
+• After of comes one of these possessive pronouns: mine, yours, his, hers, ours, theirs. Instead of a we can also say two, some or that: that dog of theirs.
+• When we name the person, the name usually takes 's: a cousin of Sara's.
+• own says that something belongs to this person and nobody else. It needs my, your and so on before it: my own room.
+• on my own and by myself both mean "alone" or "without help": She lives on her own. Did you do it by yourself?
+
+Common mistake: a word-for-word translation: a my friend → a friend of mine. a friend of me → a friend of mine.
+
+Common mistake: only an before own: I have an own room → I have my own room.
+
+Common mistake: mixing up on my own and by myself: I live by my own → I live on my own.
+--- de
+Im Englischen stehen a und my nicht nebeneinander. „Ein Freund von mir“ heißt a friend of mine oder one of my friends.
+
+• Nach of steht eines dieser Possessivpronomen: mine, yours, his, hers, ours, theirs. Statt a kann auch two, some oder that stehen: that dog of theirs.
+• Nennt man die Person beim Namen, steht meist 's: a cousin of Sara's.
+• own bedeutet „eigen“ und braucht my, your usw. vor sich: my own room.
+• on my own und by myself bedeuten beide „allein“ oder „ohne Hilfe“: She lives on her own. Did you do it by yourself?
+
+Typischer Fehler: eine Wort-für-Wort-Übersetzung: a my friend → a friend of mine. a friend of me → a friend of mine.
+
+Typischer Fehler: nur an vor own, wie „ein eigenes Zimmer“: I have an own room → I have my own room.
+
+Typischer Fehler: on my own und by myself werden vermischt: I live by my own → I live on my own.
+--- summary.fa
+• «یکی از دوستانم» می‌شود a friend of mine، نه a my friend.
+• بعد از of یکی از ضمیرهای mine، yours، his، hers، ours یا theirs می‌آید.
+• قبل از own کلمه‌ای مثل my یا your لازم است: my own room
+• عبارت‌های on my own و by myself یعنی «تنها» یا «بدون کمک».
+--- summary.en
+• a friend of mine, not a my friend
+• After of: mine, yours, his, hers, ours, theirs
+• own needs my, your and so on: my own room
+• on my own = by myself = alone or without help
+--- summary.de
+• a friend of mine (ein Freund von mir), nicht a my friend
+• Nach of: mine, yours, his, hers, ours, theirs
+• own braucht my, your usw.: my own room (mein eigenes Zimmer)
+• on my own = by myself = allein oder ohne Hilfe
+--- table
+ | a friend | alone, with on | alone, with by
+my | a friend of *mine* | on *my own* | by *myself*
+your | a friend of *yours* | on *your own* | by *yourself*
+his | a friend of *his* | on *his own* | by *himself*
+her | a friend of *hers* | on *her own* | by *herself*
+our | a friend of *ours* | on *our own* | by *ourselves*
+their | a friend of *theirs* | on *their own* | by *themselves*
+--- examples
+A friend *of mine* works at the airport. | یکی از دوستانم در فرودگاه کار می‌کند. | Ein Freund von mir arbeitet am Flughafen.
+Is Laura a colleague *of yours*? | لورا همکار توست؟ | Ist Laura eine Kollegin von dir?
+Two friends *of ours* are getting married in June. | دو نفر از دوستانمان ماه ژوئن ازدواج می‌کنند. | Zwei Freunde von uns heiraten im Juni.
+Nima is a cousin *of Sara's*. | نیما یکی از پسرخاله‌های ساراست. | Nima ist ein Cousin von Sara.
+That dog *of theirs* barks all night. | آن سگشان تمام شب پارس می‌کند. | Ihr Hund da bellt die ganze Nacht.
+I'd love to have *my own* room. | خیلی دلم می‌خواهد اتاق خودم را داشته باشم. | Ich hätte so gern mein eigenes Zimmer.
+We grow *our own* vegetables. | سبزی‌هایمان را خودمان می‌کاریم. | Wir bauen unser eigenes Gemüse an.
+Last year she started *her own* company. | او پارسال شرکت خودش را راه انداخت. | Letztes Jahr hat sie ihre eigene Firma gegründet.
+My grandmother lives *on her own*. | مادربزرگم تنها زندگی می‌کند. | Meine Großmutter lebt allein.
+Did you paint the whole flat *by yourself*? | کل خانه را تنهایی رنگ کردی؟ | Hast du die ganze Wohnung allein gestrichen?
+I don't like going to the cinema *on my own*. | دوست ندارم تنها بروم سینما. | Ich gehe nicht gern allein ins Kino.

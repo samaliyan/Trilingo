@@ -52,6 +52,7 @@ public final class GrammarExtrasTest {
         nodes();
         placement();
         certificate();
+        certificateKept();
         fileAndBackup();
         realLessons();
         combinedStreak();
@@ -440,6 +441,34 @@ public final class GrammarExtrasTest {
         // a later review does not change the date
         p.reviewed("a2-0", 1, 1, T0 + 5 * DAY);
         eq(T0 + 3 * DAY, p.certificate("A2", Lang.DE, a2).date, "a later review: the same date");
+    }
+
+    /** A certificate earned stays when a version adds lessons to the level, also in the file and the backup. */
+    static void certificateKept() {
+        List<Grammar.Lesson> a2 = new ArrayList<>(Placement.of(lessons(), "A2"));
+        GrammarProgress p = fresh(UTC);
+        for (int i = 0; i < 3; i++) p.finish("a2-" + i, 3, 3, T0 + i * DAY);
+        a2.get(3).since = "2.07";
+        String before = p.toJson();                      // a file from before certificates were kept
+        GrammarProgress.Certificate c = p.certificate("A2", Lang.DE, a2);
+        ok(c != null, "finished before the fourth lesson came: earned");
+        eq(3, c.lessons, "for the lessons there were");
+        eq(T0 + 2 * DAY, c.date, "with its date");
+        GrammarProgress back = fresh(UTC);
+        back.merge(p.toJson());
+        c = back.certificate("A2", Lang.DE, a2);
+        ok(c != null && c.lessons == 3 && c.stars == 9 && c.date == T0 + 2 * DAY, "kept in the file and the backup");
+        p.finish("a2-3", 1, 3, T0 + 9 * DAY);
+        c = p.certificate("A2", Lang.DE, a2);
+        eq(4, c.lessons, "the new lesson done too: the whole level");
+        eq(T0 + 9 * DAY, c.date, "its new date");
+        // someone who starts now needs every lesson
+        GrammarProgress n = fresh(UTC);
+        eq(null, n.certificate("A2", Lang.DE, a2), "nothing done");
+        for (int i = 0; i < 3; i++) n.finish("a2-" + i, 3, 3, T0 + i * DAY);
+        eq(null, n.certificate("A2", Lang.DE, a2), "one lesson left: none");
+        n.merge(before);
+        ok(n.certificate("A2", Lang.DE, a2) != null, "an old backup is looked at once");
     }
 
     /** One streak: a day with words (the notebook's log) or grammar counts; neither log is changed. */

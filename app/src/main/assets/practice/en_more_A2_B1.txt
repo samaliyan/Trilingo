@@ -1,0 +1,581 @@
+# en_more_A2_B1: what the exercises of these lessons need besides the text. Format: PracticeData.java
+
+=== en-another-other
+right: I need another chair. | یک صندلی دیگر لازم دارم.
+wrong: I need other chair.
+wrong: I need an another chair.
+why.fa: قبل از اسم مفرد another می‌گوییم. این کلمه an را در خودش دارد و دیگر a یا an نمی‌گیرد.
+why.en: Before a singular noun use another; an is already part of it.
+why.de: Vor einem Nomen im Singular steht another; an steckt schon darin.
+
+right: The other students are in the library. | دانشجوهای دیگر در کتابخانه‌اند.
+wrong: The others students are in the library.
+wrong: The another students are in the library.
+why.fa: قبل از اسم جمع other می‌آید، بدون s. بعد از the هم another نمی‌گوییم.
+why.en: Before a noun other has no s, and another does not go with the or a plural.
+why.de: Vor einem Nomen hat other kein s; another steht nicht mit the oder einem Plural.
+
+right: We stayed for another two weeks. | دو هفته‌ی دیگر هم ماندیم.
+wrong: We stayed for other two weeks.
+wrong: We stayed for another two week.
+why.fa: قبل از عدد another می‌آید و اسم بعد از عدد جمع است: another two weeks.
+why.en: Before a number use another, and the noun after two is plural.
+why.de: Vor einer Zahl steht another, und das Nomen nach two steht im Plural.
+
+right: Some shops are open, others are closed. | بعضی مغازه‌ها بازند و بعضی دیگر بسته.
+wrong: Some shops are open, other are closed.
+wrong: Some shops are open, another are closed.
+why.fa: در بخش دوم اسم نیامده است و منظور چند مغازه است، پس others می‌گوییم.
+why.en: There is no noun after it and we mean several shops, so others.
+why.de: Es folgt kein Nomen, und gemeint sind mehrere Geschäfte, also others.
+
+right: Do you have any other ideas? | فکر دیگری هم داری؟
+wrong: Do you have any others ideas?
+wrong: Do you have any another ideas?
+why.fa: قبل از اسم جمع (ideas) کلمه‌ی other بدون s می‌آید.
+why.en: Before a plural noun (ideas) use other, without s.
+why.de: Vor einem Nomen im Plural (ideas) steht other, ohne s.
+
+also: Would you like ___ cup of tea? | one more | a second
+also: I have two sisters. One lives in Isfahan, ___ in Berlin. | the other one | the other sister | and the other | and the other one
+also: Some people love winter, ___ hate it. | other people | some | some people | and others | while others | but others
+also: The bus is late. We have to wait ___ ten minutes. | for another
+also: Where are ___? – They've already gone home. | the rest | the other people | the other ones | all the others
+also: I don't like this colour. Do you have ___ one? | a different
+also: Are there any ___ questions? | more | further
+also: The bank is on ___ side of the street. | the opposite
+also: Only Sara is here. ___ children are in the garden. | All the other | The rest of the
+also: My brother and I often help ___. | one another
+
+=== en-each-every
+right: Every student has a locker. | هر دانش‌آموز یک کمد دارد.
+wrong: Every students have a locker.
+wrong: Every student have a locker.
+why.fa: بعد از every هم اسم مفرد می‌آید و هم فعل مفرد: student has.
+why.en: After every both the noun and the verb are singular: student has.
+why.de: Nach every stehen Nomen und Verb im Singular: student has.
+
+right: Each of my brothers has a car. | هر کدام از برادرهایم یک ماشین دارد.
+wrong: Every of my brothers has a car.
+wrong: Each my brothers has a car.
+why.fa: قبل از my و اسم جمع each of می‌گوییم. بعد از every کلمه‌ی of نمی‌آید.
+why.en: Before my + plural noun use each of; every does not take of.
+why.de: Vor my + Plural steht each of; nach every steht kein of.
+
+right: I go to the gym every day. | هر روز می‌روم باشگاه.
+wrong: I go to the gym all days.
+wrong: I go to the gym every days.
+why.fa: «هر روز» می‌شود every day و اسم بعد از every مفرد است.
+why.en: For something that happens daily say every day, with a singular noun.
+why.de: „Jeden Tag“ heißt every day, mit dem Nomen im Singular.
+
+right: All the children are asleep. | همه‌ی بچه‌ها خواب‌اند.
+wrong: All the child is asleep.
+wrong: Every the children are asleep.
+why.fa: کلمه‌ی child قابل‌شمارش است و بعد از all جمع می‌شود: children. کلمه‌ی every قبل از the نمی‌آید.
+why.en: Child is countable, so after all it is plural: children; every does not stand before the.
+why.de: Child ist zählbar, also steht nach all der Plural children; every steht nicht vor the.
+
+right: We meet every two weeks. | هر دو هفته یک بار همدیگر را می‌بینیم.
+wrong: We meet all two weeks.
+wrong: We meet every two week.
+why.fa: فاصله‌ی زمانی را با every می‌گوییم و اسم بعد از two جمع است.
+why.en: Regular intervals take every, and after two the noun is plural.
+why.de: Regelmäßige Abstände nennt man mit every, und nach two steht der Plural.
+
+also: I drink tea ___ morning. | each
+also: ___ child in our class speaks two languages. | Each | Every single
+also: ___ us paid ten euros. | Every one of | Each one of
+also: She goes running ___ day. | every second
+also: ___ the windows are open. | All of
+also: The tickets cost eight euros ___. | apiece
+also: Cooking is part of my ___ life. | daily | day-to-day
+also: There are four flats on ___ floor. | every
+also: He had a heavy bag in ___ hand. | either
+also: Every room ___ a balcony. | has got
+hint: ___ us paid ten euros. | not "all"
+
+=== en-still-yet-already
+right: I haven't finished yet. | هنوز کارم تمام نشده است.
+wrong: I yet haven't finished.
+wrong: I haven't still finished.
+why.fa: «هنوز» در این جمله‌ی منفی yet است و آخر جمله می‌آید.
+why.en: "Not so far" is not … yet, with yet at the end.
+why.de: „Noch nicht“ heißt not … yet, mit yet am Satzende.
+
+right: Does your sister still work here? | خواهرت هنوز اینجا کار می‌کند؟
+wrong: Does your sister yet work here?
+wrong: Does still your sister work here?
+why.fa: کار ادامه دارد، پس still می‌گوییم، بعد از فاعل و قبل از فعل اصلی.
+why.en: It is about something going on, so still, after the subject and before the main verb.
+why.de: Etwas dauert an, also still, nach dem Subjekt und vor dem Vollverb.
+
+right: We don't live in Tehran any more. | ما دیگر در تهران زندگی نمی‌کنیم.
+wrong: We don't more live in Tehran.
+wrong: We don't live in Tehran no longer.
+why.fa: «دیگر» در جمله‌ی منفی any more است. عبارت no longer خودش منفی است و با don't نمی‌آید.
+why.en: After don't use any more; no longer is negative itself and does not go with don't.
+why.de: Nach don't steht any more; no longer ist selbst verneint und steht nicht mit don't.
+
+right: She no longer eats meat. | او دیگر گوشت نمی‌خورد.
+wrong: She eats no longer meat.
+wrong: She doesn't eat no longer meat.
+why.fa: عبارت no longer قبل از فعل اصلی می‌آید و فعل مثبت می‌ماند.
+why.en: No longer goes before the main verb, and the verb stays positive.
+why.de: No longer steht vor dem Vollverb, und das Verb bleibt positiv.
+
+right: I've already paid the bill. | صورت‌حساب را قبلاً پرداخت کرده‌ام.
+wrong: I've paid already the bill.
+wrong: I've paid yet the bill.
+why.fa: قید already بین have و اسم مفعول می‌آید، نه بین فعل و مفعول.
+why.en: Already goes between have and the participle, not between the verb and its object.
+why.de: Already steht zwischen have und dem Partizip, nicht zwischen Verb und Objekt.
+
+also: Has she called you ___? | already
+also: He doesn't live here ___. | anymore | any longer
+also: I don't want to wait ___. | any more | anymore
+
+=== en-exclamations
+right: What a good idea! | چه فکر خوبی!
+wrong: What good idea!
+wrong: How good idea!
+why.fa: کلمه‌ی idea اسم مفرد قابل‌شمارش است، پس What a می‌گوییم.
+why.en: Idea is a singular countable noun, so it takes What a.
+why.de: Idea ist ein zählbares Nomen im Singular, also What a.
+
+right: What lovely children! | چه بچه‌های نازنینی!
+wrong: What a lovely children!
+wrong: How lovely children!
+why.fa: کلمه‌ی children جمع است، پس What بدون a می‌آید.
+why.en: Children is plural, so use What without a.
+why.de: Children ist Plural, also steht What ohne a.
+
+right: What good news! | چه خبر خوبی!
+wrong: What a good news!
+wrong: How good news!
+why.fa: کلمه‌ی news در انگلیسی غیرقابل‌شمارش است و a نمی‌گیرد.
+why.en: News is uncountable in English, so there is no a.
+why.de: News ist im Englischen unzählbar, also ohne a.
+
+right: What a fast car you have! | چه ماشین سریعی داری!
+wrong: What a fast car do you have!
+wrong: What fast car you have!
+why.fa: جمله‌ی تعجبی سؤال نیست، پس do ندارد. قبل از fast car هم a لازم است.
+why.en: An exclamation is not a question, so no do; car also needs a.
+why.de: Ein Ausruf ist keine Frage, also ohne do; car braucht außerdem a.
+
+right: How expensive this hotel is! | این هتل چقدر گران است!
+wrong: How this hotel is expensive!
+wrong: What expensive this hotel is!
+why.fa: صفت بلافاصله بعد از How می‌آید و بعد فاعل و فعل: How expensive this hotel is!
+why.en: The adjective comes right after How, then subject and verb.
+why.de: Das Adjektiv steht direkt nach How, dann Subjekt und Verb.
+
+also: ___ beautiful day! Let's go to the lake. | Such a | It's a | It's such a
+also: ___ awful noise! Can you close the window? | Such an
+also: ___ lovely flowers! Thank you. | Such
+also: ___ terrible weather! Let's stay at home. | Such | It's such | It's
+also: ___ kind of you! Thank you very much. | So | Very | It's very | That's so | It's so | That's very
+also: ___ cute! Is that your cat? | So | Very | It's so | That's so
+also: What a big garden ___! | you've got | you have got
+also: ___ pity! We're not at home on Saturday. | It's a | That's a | Such a
+hint: What a big garden ___! | have
+hint: What nice neighbours ___! | be
+
+=== en-comparison-adverbs
+right: This printer works faster than the old one. | این چاپگر سریع‌تر از قبلی کار می‌کند.
+wrong: This printer works more faster than the old one.
+wrong: This printer works more fast than the old one.
+why.fa: قید fast کوتاه است و فقط ‎-er‎ می‌گیرد: faster.
+why.en: Fast is a short adverb and takes only -er: faster.
+why.de: Fast ist ein kurzes Adverb und bekommt nur -er: faster.
+
+right: Could you explain it more clearly? | می‌شود واضح‌تر توضیحش بدهید؟
+wrong: Could you explain it clearlier?
+wrong: Could you explain it more clear?
+why.fa: قید لازم است (clearly) و قیدهایی که به ‎-ly‎ ختم می‌شوند more می‌گیرند.
+why.en: We need the adverb clearly, and adverbs in -ly take more.
+why.de: Hier braucht man das Adverb clearly, und Adverbien auf -ly stehen mit more.
+
+right: You play chess better than my brother. | از برادرم بهتر شطرنج بازی می‌کنی.
+wrong: You play chess more well than my brother.
+wrong: You play chess more better than my brother.
+why.fa: شکل مقایسه‌ی well می‌شود better، بدون more.
+why.en: The comparative of well is better, without more.
+why.de: Der Komparativ von well ist better, ohne more.
+
+right: Today we finished earlier than yesterday. | امروز کارمان زودتر از دیروز تمام شد.
+wrong: Today we finished more earlier than yesterday.
+wrong: Today we finished earlier from yesterday.
+why.fa: شکل earlier خودش یعنی «زودتر» و «از» در مقایسه than است.
+why.en: Earlier is already the comparative, and we compare with than.
+why.de: Earlier ist schon der Komparativ, und verglichen wird mit than.
+
+right: I don't run as fast as you. | من به سرعت تو نمی‌دوم.
+wrong: I don't run as faster as you.
+wrong: I don't run as fast than you.
+why.fa: بین as … as قید ساده می‌آید: as fast as.
+why.en: Between as … as the adverb stays simple: as fast as.
+why.de: Zwischen as … as steht das Adverb in der Grundform: as fast as.
+
+hint: My sister drives ___ than me. | carefully
+hint: I have to get up ___ tomorrow. | early
+hint: Reza cooks ___ than me. | well
+hint: You get there ___ by train. | fast
+hint: I can't type ___ you. | quickly
+hint: Please eat ___. | slowly
+hint: We played ___ than last week. | badly
+hint: You'll have to work ___ this year. | hard
+hint: I can't hear you. Come a bit ___. | close
+hint: We stayed ___ than we wanted. | long
+hint: Who in your family sings ___? | well
+also: You get there ___ by train. | quicker | more quickly
+also: I can't type ___ you. | so quickly as | as fast as
+also: Please eat ___. | slower
+also: I can't hear you. Come a bit ___. | nearer
+also: We stayed ___ than we wanted. | for longer
+also: Who in your family sings ___? | best
+skip: badly · comparative
+skip: badly · superlative
+
+=== en-ing-subject
+right: Cooking for ten people is hard work. | آشپزی برای ده نفر کار سختی است.
+wrong: Cook for ten people is hard work.
+wrong: Cooking for ten people are hard work.
+why.fa: وقتی کار فاعل جمله است، فعل ‎-ing‎ می‌گیرد و فعل بعد از آن مفرد است.
+why.en: An action as the subject takes -ing, and the verb after it is singular.
+why.de: Eine Tätigkeit als Subjekt steht mit -ing, und das Verb danach im Singular.
+
+right: It's important to drink enough water. | مهم است که به اندازه‌ی کافی آب بخوریم.
+wrong: Is important to drink enough water.
+wrong: It's important drink enough water.
+why.fa: جمله به it احتیاج دارد و بعد از صفت، فعل با to می‌آید.
+why.en: The sentence needs it, and after the adjective comes to + verb.
+why.de: Der Satz braucht it, und nach dem Adjektiv steht to + Verb.
+
+right: Reading old letters makes me sad. | خواندن نامه‌های قدیمی ناراحتم می‌کند.
+wrong: Reading old letters make me sad.
+wrong: Read old letters makes me sad.
+why.fa: فاعل reading است، نه letters. پس فعل مفرد است: makes.
+why.en: The subject is reading, not letters, so the verb is singular: makes.
+why.de: Das Subjekt ist reading, nicht letters, also steht makes im Singular.
+
+right: It was kind of her to call. | لطف کرد که زنگ زد.
+wrong: It was kind from her to call.
+wrong: It was kind of she to call.
+why.fa: درباره‌ی رفتار کسی of می‌گوییم و بعد از آن ضمیر مفعولی می‌آید: of her.
+why.en: About somebody's behaviour we say of, with the object form: of her.
+why.de: Über das Verhalten einer Person steht of mit der Objektform: of her.
+
+right: It's difficult for children to sit still. | آرام نشستن برای بچه‌ها سخت است.
+wrong: It's difficult for children sit still.
+wrong: It's difficult children to sit still.
+why.fa: شخص با for می‌آید و کار با to: for children to sit.
+why.en: The person goes with for, the action with to: for children to sit.
+why.de: Die Person steht mit for, die Tätigkeit mit to: for children to sit.
+
+hint: ___ a flat here isn't easy. | find
+hint: ___ a language takes time. | learn
+hint: ___ in a big city is expensive. | live
+hint: ___ enough makes you tired. | not, sleep
+hint: It's hard for me ___ early. | get up
+hint: ___ dangerous to cycle without a light. | -
+hint: Is it easy ___ to learn a new language? | children
+hint: It's nice ___ to help us. | you
+also: ___ a language takes time. | Studying
+
+=== en-during-for-while
+right: I lived in Vienna for two years. | دو سال در وین زندگی کردم.
+wrong: I lived in Vienna during two years.
+wrong: I lived in Vienna while two years.
+why.fa: کلمه‌ی two years مدت زمان است، پس قبل از آن for می‌آید.
+why.en: Two years is a length of time, so use for.
+why.de: Two years ist ein Zeitraum, also steht for.
+
+right: He broke his leg during the holidays. | در تعطیلات پایش شکست.
+wrong: He broke his leg while the holidays.
+wrong: He broke his leg during he was on holiday.
+why.fa: بعد از during اسم می‌آید (the holidays) و بعد از while جمله.
+why.en: During takes a noun (the holidays), while takes a clause.
+why.de: Nach during steht ein Nomen (the holidays), nach while ein Satz.
+
+right: She called while I was sleeping. | وقتی خواب بودم، زنگ زد.
+wrong: She called during I was sleeping.
+wrong: She called while I sleeping.
+why.fa: بعد از while جمله‌ی کامل می‌آید، با فاعل و فعل: I was sleeping.
+why.en: While takes a full clause with subject and verb: I was sleeping.
+why.de: Nach while steht ein ganzer Satz mit Subjekt und Verb: I was sleeping.
+
+right: Please pay the bill by Monday. | لطفاً صورت‌حساب را حداکثر تا دوشنبه پرداخت کنید.
+wrong: Please pay the bill until Monday.
+wrong: Please pay the bill to Monday.
+why.fa: منظور «حداکثر تا دوشنبه» است، پس by می‌گوییم.
+why.en: It means "on Monday at the latest", so use by.
+why.de: Gemeint ist „spätestens am Montag“, also by.
+
+right: Let's wait until Sara comes. | بیا صبر کنیم تا سارا بیاید.
+wrong: Let's wait by Sara comes.
+wrong: Let's wait until that Sara comes.
+why.fa: صبر کردن تا آن لحظه ادامه دارد، پس until می‌گوییم. بعد از آن that نمی‌آید.
+why.en: The waiting goes on up to that moment, so until, without that.
+why.de: Das Warten dauert bis zu diesem Moment, also until, ohne that.
+
+also: My phone rang ___ the lesson. | in | in the middle of
+also: ___ I was having a shower, someone rang the bell. | When | As | Just as
+also: She stayed in bed ___ noon. | till
+also: The children slept ___ the flight. | on | throughout | through
+also: Can you feed the cat ___ we're away? | when
+also: The swimming pool is open ___ nine o'clock. | till
+also: It rained a lot ___ the night. | in | through | throughout
+hint: My phone rang ___ the lesson. | not "in"
+hint: The children slept ___ the flight. | not "on"
+hint: It rained a lot ___ the night. | not "in"
+
+=== en-could-able-managed
+right: We managed to find a cheap hotel. | موفق شدیم یک هتل ارزان پیدا کنیم.
+wrong: We managed find a cheap hotel.
+wrong: We managed finding a cheap hotel.
+why.fa: بعد از manage فعل با to می‌آید: managed to find.
+why.en: Manage takes to + verb: managed to find.
+why.de: Nach manage steht to + Verb: managed to find.
+
+right: I won't be able to come on Sunday. | یکشنبه نمی‌توانم بیایم.
+wrong: I won't can come on Sunday.
+wrong: I won't be able come on Sunday.
+why.fa: فعل can بعد از will نمی‌آید. به جایش be able to می‌گوییم.
+why.en: Can does not follow will; use be able to instead.
+why.de: Can steht nicht nach will; dafür nimmt man be able to.
+
+right: She could read when she was four. | چهارساله که بود، خواندن بلد بود.
+wrong: She could to read when she was four.
+wrong: She can read when she was four.
+why.fa: توانایی در گذشته را با could می‌گوییم و بعد از آن فعل ساده بدون to می‌آید.
+why.en: An ability in the past is could, followed by the base verb without to.
+why.de: Eine Fähigkeit in der Vergangenheit ist could, danach die Grundform ohne to.
+
+right: We weren't able to buy tickets. | نتوانستیم بلیت بخریم.
+wrong: We didn't able to buy tickets.
+wrong: We weren't able buy tickets.
+why.fa: کلمه‌ی able صفت است، پس با be می‌آید و بعد از آن to: weren't able to.
+why.en: Able is an adjective: it needs be, and to after it: weren't able to.
+why.de: Able ist ein Adjektiv: davor steht be, danach to: weren't able to.
+
+right: I couldn't open the window. | نتوانستم پنجره را باز کنم.
+wrong: I didn't could open the window.
+wrong: I couldn't opened the window.
+why.fa: فعل could با not منفی می‌شود، بدون did، و بعد از آن فعل ساده می‌آید.
+why.en: Could takes not, without did, and then the base verb.
+why.de: Could wird mit not verneint, ohne did; danach steht die Grundform.
+
+hint: The key was stuck, but in the end we ___ open the door. | manage
+hint: How did you ___ find us? | manage
+hint: It was so quiet that we ___ the sea. | can, hear
+hint: ___ you read before you started school? | can
+hint: You'll ___ walk again in a few weeks. | able
+hint: I haven't ___ reach him today. | able
+also: My grandfather ___ speak four languages. | was able to
+also: The key was stuck, but in the end we ___ open the door. | were able to
+also: I looked everywhere, but I ___ find my glasses. | wasn't able to | didn't manage to | was unable to
+also: Luckily, she ___ get a ticket for the last train. | managed to
+also: It was so quiet that we ___ the sea. | were able to hear
+also: I haven't ___ reach him today. | managed to
+also: When I was little, I ___ say the letter "r". | wasn't able to | was unable to
+also: The snow was deep, but everyone ___ get home. | managed to
+hint: Luckily, she ___ get a ticket for the last train. | able
+hint: The snow was deep, but everyone ___ get home. | able
+skip: an ability in the past · form
+skip: one time, it worked · form
+skip: one time, difficult · form
+
+=== en-like-as
+right: What does your sister look like? | خواهرت چه شکلی است؟
+wrong: How does your sister look like?
+wrong: What does your sister look?
+why.fa: درباره‌ی ظاهر با What … look like? می‌پرسیم، نه با How.
+why.en: To ask about appearance we say What … look like?, not How.
+why.de: Nach dem Aussehen fragt man mit What … look like?, nicht mit How.
+
+right: The soup smells good. | سوپ بوی خوبی می‌دهد.
+wrong: The soup smells like good.
+wrong: The soup smells goodly.
+why.fa: بعد از smell صفت تنها می‌آید، بدون like.
+why.en: After smell the adjective stands alone, without like.
+why.de: Nach smell steht das Adjektiv allein, ohne like.
+
+right: You look like a film star. | شبیه ستاره‌های سینما شده‌ای.
+wrong: You look as a film star.
+wrong: You look like as a film star.
+why.fa: منظور شباهت است، پس قبل از اسم look like می‌گوییم.
+why.en: This is about similarity, so look like before the noun.
+why.de: Es geht um Ähnlichkeit, also look like vor dem Nomen.
+
+right: As you know, we're moving in May. | همان‌طور که می‌دانی، ماه مه اسباب‌کشی می‌کنیم.
+wrong: How you know, we're moving in May.
+wrong: As like you know, we're moving in May.
+why.fa: «همان‌طور که» قبل از جمله as است.
+why.en: Before the clause "you know" we say as.
+why.de: Vor dem Satz „you know“ steht as.
+
+right: What was the weather like? | هوا چطور بود؟
+wrong: How was the weather like?
+wrong: How the weather was like?
+why.fa: این سؤال با What شروع می‌شود و like آخرش می‌آید: What was … like?
+why.en: This question starts with What and ends in like: What was … like?
+why.de: Diese Frage beginnt mit What und endet mit like: What was … like?
+
+also: You ___. Go to bed. | seem tired | look exhausted
+also: She ___ her mother. | is like | resembles | takes after
+also: This tea tastes ___ soap! | of | just like
+also: My grandfather still swims ___ a fish. | just like
+also: ___ I said, the meeting starts at nine. | Like | Just as
+also: He talks ___ he knows everything. | as though | like
+hint: What does your brother ___? – He's tall and has a beard. | look
+hint: She ___ her mother. | look
+hint: You ___. Go to bed. | look, tired
+hint: What does it ___ to live abroad? | feel
+
+=== en-prefer-rather
+right: I prefer trains to planes. | قطار را به هواپیما ترجیح می‌دهم.
+wrong: I prefer trains than planes.
+wrong: I prefer trains from planes.
+why.fa: وقتی با prefer مقایسه می‌کنیم، «به» می‌شود to، نه than.
+why.en: With prefer we compare with to, not than.
+why.de: Bei prefer vergleicht man mit to, nicht mit than.
+
+right: I'd rather wait here. | ترجیح می‌دهم همین‌جا منتظر بمانم.
+wrong: I'd rather to wait here.
+wrong: I'd rather waiting here.
+why.fa: بعد از would rather فعل ساده می‌آید، بدون to و بدون ‎-ing‎.
+why.en: Would rather takes the base verb, without to and without -ing.
+why.de: Nach would rather steht die Grundform, ohne to und ohne -ing.
+
+right: We'd rather not talk about money. | ترجیح می‌دهیم درباره‌ی پول حرف نزنیم.
+wrong: We'd rather don't talk about money.
+wrong: We'd rather not to talk about money.
+why.fa: شکل منفی would rather not + فعل ساده است.
+why.en: The negative is would rather not + base verb.
+why.de: Verneint heißt es would rather not + Grundform.
+
+right: He prefers working alone to working in a team. | تنها کار کردن را به کار گروهی ترجیح می‌دهد.
+wrong: He prefers working alone than working in a team.
+wrong: He prefers working alone from working in a team.
+why.fa: با prefer دو کار را هم با to مقایسه می‌کنیم: working … to working.
+why.en: Two activities are compared with to as well: working … to working.
+why.de: Auch zwei Tätigkeiten vergleicht man mit to: working … to working.
+
+right: I'd rather you paid in cash. | ترجیح می‌دهم نقد پرداخت کنید.
+wrong: I'd rather you to pay in cash.
+wrong: I'd rather you paying in cash.
+why.fa: وقتی کار را کس دیگری می‌کند، بعد از would rather فاعل و گذشته‌ی ساده می‌آید: you paid.
+why.en: After would rather + another person comes the past simple: you paid.
+why.de: Nach would rather + einer anderen Person steht das past simple: you paid.
+
+also: My parents prefer the mountains ___ the sea. | over
+also: Which one do you ___, the red one or the blue one? | like better | like more
+also: Would you prefer ___ inside or outside? | sitting
+also: I'd rather ___ at home tonight. | be
+also: "Shall we eat out?" – "I'd ___. I'm tired." | prefer not to | rather not go
+also: I'd prefer ___ about it. | not to speak
+also: Would you ___ go by train or by car? | prefer to | sooner
+hint: She prefers ___ to watching TV. | read
+hint: I'd rather ___ at home tonight. | stay
+hint: Would you prefer ___ inside or outside? | sit
+hint: "Shall we eat out?" – "I'd ___. I'm tired." | -
+hint: I'd prefer ___ about it. | not, talk
+hint: I'd rather you ___ tomorrow, not today. | come
+hint: My boss would rather we ___ at the office. | work
+hint: Which one do you ___, the red one or the blue one? | -
+
+=== en-so-neither
+right: "I'm from Iran." – "So am I." | «من اهل ایرانم.» – «من هم همین‌طور.»
+wrong: "I'm from Iran." – "So do I."
+wrong: "I'm from Iran." – "So I'm."
+why.fa: فعل جمله‌ی اول am است، پس جواب هم am دارد: So am I.
+why.en: The verb of the first sentence is am, so the answer takes am too.
+why.de: Das Verb im ersten Satz ist am, also steht auch in der Antwort am.
+
+right: "I don't eat fish." – "Neither do I." | «من ماهی نمی‌خورم.» – «من هم نمی‌خورم.»
+wrong: "I don't eat fish." – "Neither I do."
+wrong: "I don't eat fish." – "Neither don't I."
+why.fa: بعد از Neither فعل کمکی قبل از فاعل می‌آید و دیگر منفی نمی‌شود.
+why.en: After Neither the auxiliary comes before the subject, without not.
+why.de: Nach Neither steht das Hilfsverb vor dem Subjekt, ohne not.
+
+right: "I saw the film." – "So did I." | «من فیلم را دیدم.» – «من هم دیدم.»
+wrong: "I saw the film." – "So do I."
+wrong: "I saw the film." – "So saw I."
+why.fa: فعل saw گذشته است و فعل کمکی ندارد، پس did می‌گوییم.
+why.en: Saw is past and there is no auxiliary, so we use did.
+why.de: Saw ist Vergangenheit und es gibt kein Hilfsverb, also did.
+
+right: "I haven't eaten yet." – "Neither have I." | «من هنوز غذا نخورده‌ام.» – «من هم نخورده‌ام.»
+wrong: "I haven't eaten yet." – "Neither do I."
+wrong: "I haven't eaten yet." – "So have I."
+why.fa: جمله منفی است و فعل کمکی‌اش have است، پس می‌گوییم Neither have I.
+why.en: The sentence is negative and its auxiliary is have, so Neither have I.
+why.de: Der Satz ist verneint, und sein Hilfsverb ist have, also Neither have I.
+
+right: "Leila speaks Arabic." – "So does her brother." | «لیلا عربی بلد است.» – «برادرش هم همین‌طور.»
+wrong: "Leila speaks Arabic." – "So do her brother."
+wrong: "Leila speaks Arabic." – "So is her brother."
+why.fa: جمله‌ی اول فعل کمکی ندارد و brother سوم شخص است، پس does می‌گوییم.
+why.en: There is no auxiliary, and her brother is third person singular, so does.
+why.de: Es gibt kein Hilfsverb, und her brother ist dritte Person Singular, also does.
+
+also: "I'm really cold." – "___. Let's go inside." | Me too | I am too | Same here
+also: "I don't like this music." – "___." | Nor do I | Me neither | I don't either | Nor me | Same here
+also: "We went to the sea last summer." – "___." | We did too | Us too | Same here
+also: "I don't understand the question." – "I ___. She wants our address." | understand | understand it
+also: "My parents are retired." – "___." | Mine are too | Mine too | So are my parents
+hint: "I work at weekends." – "So ___ my wife." | -
+hint: "I've never been to Paris." – "Neither ___ I." | -
+hint: "I can't hear anything." – "Neither ___ I." | -
+hint: "I love spicy food." – "I ___. It's too hot for me." | -
+hint: "I don't understand the question." – "I ___. She wants our address." | -
+hint: "I'd like a coffee." – "So ___ I." | -
+hint: "I'm really cold." – "___. Let's go inside." | -
+hint: "My parents are retired." – "___." | -
+hint: "We went to the sea last summer." – "___." | -
+
+=== en-friend-of-mine
+right: A friend of mine lives in Canada. | یکی از دوستانم در کانادا زندگی می‌کند.
+wrong: A my friend lives in Canada.
+wrong: A friend of me lives in Canada.
+why.fa: کلمه‌های a و my کنار هم نمی‌آیند و بعد از of ضمیر ملکی لازم است: of mine.
+why.en: A and my do not stand together, and of takes the possessive pronoun mine.
+why.de: A und my stehen nicht zusammen, und nach of steht das Possessivpronomen mine.
+
+right: My son has his own computer. | پسرم کامپیوتر خودش را دارد.
+wrong: My son has an own computer.
+wrong: My son has a his own computer.
+why.fa: قبل از own صفت ملکی می‌آید (his)، بدون a یا an.
+why.en: Before own we need a word like his, and no a or an.
+why.de: Vor own steht ein Wort wie his, ohne a oder an.
+
+right: She travelled to Japan on her own. | تنهایی به ژاپن سفر کرد.
+wrong: She travelled to Japan on herself.
+wrong: She travelled to Japan by her own.
+why.fa: برای «تنها» on her own یا by herself می‌گوییم.
+why.en: For "alone" we say on her own or by herself.
+why.de: Für „allein“ sagt man on her own oder by herself.
+
+right: We met some friends of hers. | با چند نفر از دوستانش آشنا شدیم.
+wrong: We met some friends of her.
+wrong: We met some her friends.
+why.fa: بعد از some نمی‌شود her آورد. ضمیر ملکی hers بعد از of می‌آید.
+why.en: Some and her do not stand together; the pronoun after of is hers.
+why.de: Some und her stehen nicht zusammen; nach of steht hers.
+
+right: Is Tom a friend of your brother's? | تام یکی از دوستان برادرت است؟
+wrong: Is Tom a your brother's friend?
+wrong: Is Tom a friend your brother's?
+why.fa: کلمه‌های a و your کنار هم نمی‌آیند، پس اول a friend می‌گوییم و بعد of.
+why.en: A and your do not stand together, so first a friend and then of.
+why.de: A und your stehen nicht zusammen, also zuerst a friend und dann of.
+
+also: Nima is a cousin ___. | of Sara
+also: My grandmother lives ___. | by herself | alone | all alone | all by herself
+also: Did you paint the whole flat ___? | on your own | alone | yourself | all by yourself
+also: I don't like going to the cinema ___. | by myself | alone
+also: We grow ___ vegetables. | all our own
+hint: Nima is a cousin ___. | Sara

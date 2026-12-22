@@ -134,9 +134,9 @@ final class SoundTips {
         ENGLISH.put("u-ue", "For ü, say “ee” and round your lips as for “oo”, keeping the tongue forward. For u the tongue goes back.");
         ENGLISH.put("o-oe", "o is said with the tongue back. For ö, hold the tongue as for “e” and round your lips as for “o”.");
         ENGLISH.put("i-ue", "i is “ee” with spread lips. For ü, say the same “ee” but round your lips and push them forward.");
-        ENGLISH.put("short-long", "Say a short vowel quickly, with the next consonant firm; hold a long vowel longer. A double letter (tt, ll) usually follows a short vowel.");
+        ENGLISH.put("short-long", "Say a short vowel quickly, with the next consonant firm; hold a long vowel longer. In German the short vowel is also a little more open and relaxed (Bett, Beet). A double letter (tt, ll) usually follows a short vowel.");
         ENGLISH.put("ch-sch", "sch is “sh” with rounded lips. ch after a, o, u, au is like Persian “kh”; after all other vowels (e, i, ä, ö, ü, ei, eu), after l, n, r (Milch, durch) and in -chen it is a soft breath with the tongue high, lips not rounded. chs sounds like ks (sechs).");
-        ENGLISH.put("z-s", "German z is “ts”: the tongue first stops the air, then “s”. A single s before a vowel (Sonne, Rose) sounds like English z; ss and ß always sound like s.");
+        ENGLISH.put("z-s", "German z is “ts”: the tongue first stops the air, then “s”. A single s at the start of a word before a vowel, or between vowels (Sonne, Rose), sounds like English z; ss and ß always sound like s.");
         ENGLISH.put("h", "German h at the start is only a soft breath, never “kh”. A word starting with a vowel starts clean, without a breath.");
         ENGLISH.put("ei-ie", "ei is said like English “eye” (mein, drei); do not say it like the “ay” of “day”. ie is a long “ee”, as in “see” (Miene, vier). Follow the second letter: ei sounds “eye”, ie sounds “ee”.");
         ENGLISH.put("ei-eu", "ei is like “eye”, with the lips not rounded (nein, Feier). eu and äu are one sound, like the “oy” of “boy”: start with a rounded “o” and glide to “ee” (neun, Häuser). Do not read äu as “eye”.");
@@ -145,7 +145,7 @@ final class SoundTips {
         ENGLISH.put("g-k", "German k comes with a strong puff of air; g is soft, with no puff, and always the g of “go”, never the j of “jam”. At the end of a word or syllable g sounds like k (Tag, Weg, Zug), and -ig at the end like -ich (billig, zwanzig): to spell it, think of the plural (Tage → Tag with g).");
         ENGLISH.put("th-s", "For th, put the tip of your tongue lightly between your teeth and let the air out. For s the tongue stays behind the teeth.");
         ENGLISH.put("th-t", "For th the tongue is between the teeth and the air flows on. For t the tongue stops the air behind the upper teeth, then lets it go.");
-        ENGLISH.put("th-d", "Here th is voiced: the tongue is between the teeth and your throat hums. For d the tongue stops the air behind the teeth.");
+        ENGLISH.put("th-d", "Here th is voiced: the tongue is between the teeth and your throat hums. For d the tongue stops the air behind the teeth. For z the tongue stays behind the teeth and the air flows on.");
         ENGLISH.put("w-v", "For w, round your lips as for a short “oo” and do not touch them with your teeth. For v, the upper teeth rest on the lower lip.");
         ENGLISH.put("i-ee", "Short i (ship) is short and relaxed, between “ee” and “e”. Long ee (sheep) is a long “ee” with spread lips.");
         ENGLISH.put("e-a", "e in bed is like Persian “e”. a in bad is close to Persian “a”: open your mouth wider and drop your jaw.");

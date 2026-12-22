@@ -69,6 +69,10 @@ final class GrammarProgress {
     private final Map<String, State> lessons = new LinkedHashMap<>();
     private final File file;
     private boolean migrated;
+    /** The certificates earned, by language and level ("de A1"): one earned stays when a later version adds lessons to the level. */
+    private final Map<String, Certificate> earned = new java.util.TreeMap<>();
+    /** The levels already looked at for a certificate earned before lessons were added to them ({@link Grammar.Lesson#since}). */
+    private final java.util.Set<String> looked = new java.util.TreeSet<>();
     String suggestId;
     int suggestCount;
     long suggestAt;
@@ -612,9 +616,28 @@ final class GrammarProgress {
 
     /**
      * The certificate of a level ({@code level}, e.g. "A1" or "B2 / C1") with its lessons {@code ls}, or null
-     * while a lesson of it is not done.
+     * while a lesson of it is not done. One earned is kept: lessons that a later version adds do not take it away; a level
+     * finished before this was kept is recognised once, by its lessons without the added ones.
      */
     Certificate certificate(String level, Lang lang, List<Grammar.Lesson> ls) {
+        if (ls.isEmpty()) return null;
+        String key = lang.code + " " + level;
+        Certificate now = finished(level, lang, ls), kept = earned.get(key);
+        boolean change = looked.add(key);
+        if (now == null && kept == null && change) {
+            List<Grammar.Lesson> before = new ArrayList<>();
+            for (Grammar.Lesson l : ls) if (l.since.isEmpty()) before.add(l);
+            now = finished(level, lang, before);
+        }
+        if (now != null && (kept == null || now.date != kept.date || now.lessons != kept.lessons || now.known != kept.known || now.stars != kept.stars)) {
+            earned.put(key, now);
+            change = true;
+        }
+        if (change) save();
+        return now != null ? now : kept;
+    }
+
+    private Certificate finished(String level, Lang lang, List<Grammar.Lesson> ls) {
         if (!allDone(ls)) return null;
         long date = 0;
         int stars = 0, known = 0;
@@ -653,7 +676,7 @@ final class GrammarProgress {
     /**
      * The certificates earned in one language, by level ({@link #LEVEL_PARTS}) with the lessons {@code all} of
      * that language: a level whose lessons are all done, with at least one star (a level only marked as known
-     * by "Find my level" earned none, as on the Grammar screen). Read only.
+     * by "Find my level" earned none, as on the Grammar screen).
      */
     List<Certificate> certificates(Lang lang, List<Grammar.Lesson> all) {
         List<Certificate> out = new ArrayList<>();
@@ -703,6 +726,19 @@ final class GrammarProgress {
                     .append(",\"t\":").append(x.time).append(",\"r\":").append(x.right).append('}');
         }
         b.append(']');
+        if (!looked.isEmpty()) b.append(",\"looked\":").append(Json.quote(String.join("\n", looked)));
+        if (!earned.isEmpty()) {
+            b.append(",\"certs\":[");
+            boolean firstCert = true;
+            for (Certificate c : earned.values()) {
+                if (!firstCert) b.append(',');
+                firstCert = false;
+                b.append("{\"l\":").append(Json.quote(c.lang.code)).append(",\"lv\":").append(Json.quote(c.level))
+                        .append(",\"t\":").append(c.date).append(",\"n\":").append(c.lessons)
+                        .append(",\"k\":").append(c.known).append(",\"s\":").append(c.stars).append('}');
+            }
+            b.append(']');
+        }
         b.append(",\"lessons\":{");
         boolean first = true;
         for (Map.Entry<String, State> e : lessons.entrySet()) {
@@ -745,6 +781,17 @@ final class GrammarProgress {
             Mistake mk = new Mistake(Json.str(x, "l"), q, Json.str(x, "g"), Json.str(x, "c"), (long) Json.num(x, "t", 0));
             mk.right = Math.max(0, (int) Json.num(x, "r", 0));
             if (mistakes.size() < MISTAKES) mistakes.add(mk);
+        }
+        String seen = Json.str(m, "looked");
+        if (seen != null) for (String x : seen.split("\n")) if (!x.isEmpty()) looked.add(x);
+        List<Object> cs = Json.arr(m, "certs");
+        if (cs != null) for (Object o : cs) {
+            Map<String, Object> x = Json.obj(o);
+            Lang l = x == null ? null : Lang.of(Json.str(x, "l"));
+            String lv = x == null ? null : Json.str(x, "lv");
+            int n = x == null ? 0 : (int) Json.num(x, "n", 0);
+            if (l == null || lv == null || n <= 0) continue;
+            earned.put(l.code + " " + lv, new Certificate(lv, l, (long) Json.num(x, "t", 0), n, (int) Json.num(x, "k", 0), (int) Json.num(x, "s", 0)));
         }
         Map<String, Object> ls = Json.obj(m.get("lessons"));
         if (ls == null) return;
@@ -807,6 +854,12 @@ final class GrammarProgress {
             if (lose.opened > win.opened) win.opened = lose.opened;
             lessons.put(e.getKey(), win);
         }
+        // a certificate both have: the one with more stars; a backup from before they were kept is looked at once more
+        for (Map.Entry<String, Certificate> e : other.earned.entrySet()) {
+            Certificate mine = earned.get(e.getKey());
+            if (mine == null || e.getValue().stars > mine.stars) earned.put(e.getKey(), e.getValue());
+        }
+        if (other.looked.isEmpty()) looked.clear();
         if (other.migrated) migrated = true;
         if (suggestId == null && other.suggestId != null) {
             suggestId = other.suggestId;

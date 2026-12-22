@@ -52,10 +52,15 @@ final class LearnPath {
 
     /** The path of a level with {@code units} word units and {@code lessons} grammar lessons. */
     static List<Item> of(int units, int lessons) {
+        return of(units, lessons, units);
+    }
+
+    /** As above with the lessons spread over the first {@code over} units only: at A1 the lessons go with the units by theme. */
+    static List<Item> of(int units, int lessons, int over) {
         List<Item> out = new ArrayList<>(units + lessons);
         int j = 0;
         for (int u = 0; u < units; u++) {
-            while (j < lessons && slot(j, units, lessons) <= u) out.add(new Item(GRAMMAR, j++));
+            while (j < lessons && slot(j, Math.min(over, units), lessons) <= u) out.add(new Item(GRAMMAR, j++));
             out.add(new Item(UNIT, u));
         }
         while (j < lessons) out.add(new Item(GRAMMAR, j++));

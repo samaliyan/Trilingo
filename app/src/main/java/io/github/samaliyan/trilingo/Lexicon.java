@@ -21,6 +21,8 @@ final class Lexicon {
     private static volatile Nouns nouns;
     private static volatile Phrasal phrasal;
     private static volatile Grammar grammar;
+    private static volatile PlacementQuestions placement;
+    private static volatile CourseThemes themes;
     /** The loading thread is done, with or without every list. */
     private static volatile boolean finished;
     private static volatile Levels enLevels, deLevels;
@@ -110,7 +112,10 @@ final class Lexicon {
                 } catch (RuntimeException e) {
                     // a damaged list: the app goes on without it, and no screen waits for it forever
                 }
+                themes = read(() -> CourseThemes.read(am.open("course_themes.txt")));      // none: the most common words first
                 grammar = readGrammar(am);
+                PlacementQuestions test = read(() -> PlacementQuestions.read(am.open("placement.txt")));
+                placement = test == null ? new PlacementQuestions(new ArrayList<>()) : test;
             } catch (OutOfMemoryError e) {
                 // too little memory for the lists: the app goes on without what was not loaded yet
             } finally {
@@ -237,8 +242,19 @@ final class Lexicon {
         return grammar;
     }
 
+    /** The themes of Learn's first units, or null (while loading, or when they could not be read). */
+    static CourseThemes themes() {
+        return themes;
+    }
+
+    /** The questions of "Find my level" (none when they could not be read), or null while loading. */
+    static PlacementQuestions placement() {
+        return placement;
+    }
+
     /** The files of assets/practice ({@link PracticeData}). */
-    static final String[] PRACTICE = {"de_A1", "de_A2", "de_B1", "de_B2_C1", "en_A1", "en_A2", "en_B1", "en_B2_C1"};
+    static final String[] PRACTICE = {"de_A1", "de_A2", "de_B1", "de_B2_C1", "en_A1", "en_A2", "en_B1", "en_B2_C1",
+            "de_A1_next", "de_more", "en_more_A2_B1", "en_more_B2_C1"};
 
     private static Grammar readGrammar(AssetManager am) {
         List<Grammar.Lesson> all = new ArrayList<>();
@@ -261,6 +277,8 @@ final class Lexicon {
         }
         try {
             Grammar g = new Grammar(all);
+            List<String> order = read(() -> Grammar.orderIds(am.open("grammar_order.txt")));
+            if (order != null) g.order(order);
             for (String f : PRACTICE) {
                 Map<String, PracticeData.Extra> data = read(() -> PracticeData.parse(am.open("practice/" + f + ".txt")));
                 if (data != null) g.practice(data);

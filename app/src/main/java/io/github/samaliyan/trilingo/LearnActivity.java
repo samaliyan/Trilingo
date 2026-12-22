@@ -471,9 +471,10 @@ public final class LearnActivity extends Activity {
         Words words = Lexicon.words(l);
         Dict dict = Lexicon.dict(l);
         Nouns nouns = Lexicon.nouns();
+        CourseThemes themes = Lexicon.themes();
         Net.run(() -> {
             try {
-                return Course.entries(l, lv, levels, words, dict, nouns, Lexicon::mainlyVerb);
+                return Course.entries(l, lv, levels, words, dict, nouns, Lexicon::mainlyVerb, themes);
             } catch (OutOfMemoryError | StackOverflowError x) {
                 return null;                             // the answer must still come, or "Loading" stays
             }
@@ -566,7 +567,8 @@ public final class LearnActivity extends Activity {
         box.addView(th);
         TextView tt = ui.text(22, ui.text, Ui.MEDIUM);
         tt.setText(day.finished ? getString(R.string.learn_level_finished, level())
-                : allDone ? getString(R.string.learn_today_done_title) : getString(R.string.learn_today_title, level(), cur + 1));
+                : allDone ? getString(R.string.learn_today_done_title)
+                : getString(R.string.learn_today_title, level(), unitTitle(cur, cur < day.units.size() ? day.units.get(cur) : new ArrayList<>())));
         box.addView(tt, Page.full(ui.dp(4), ui.dp(8)));
         Grammar.Lesson stepLesson = day.grammarToday != null ? day.grammarToday : day.nextGrammar;
         for (int i = 0; i < steps.size(); i++) {
@@ -1017,7 +1019,7 @@ public final class LearnActivity extends Activity {
         LinearLayout texts = new LinearLayout(this);
         texts.setOrientation(LinearLayout.VERTICAL);
         TextView t = ui.line(16, ui.text, Ui.MEDIUM);
-        t.setText(getString(R.string.learn_unit, i + 1));
+        t.setText(unitTitle(i, u));
         texts.addView(t);
         StringBuilder w = new StringBuilder();
         for (int k = 0; k < Math.min(4, u.size()); k++) w.append(k > 0 ? ", " : "").append(u.get(k).display);
@@ -1031,7 +1033,7 @@ public final class LearnActivity extends Activity {
         TextView count = ui.line(13, current ? ui.accent : ui.sub, Ui.MEDIUM);
         count.setText(getString(R.string.learn_unit_count, done, u.size()));
         r.addView(count);
-        r.setContentDescription(getString(R.string.learn_unit, i + 1) + ". " + w + ". "
+        r.setContentDescription(unitTitle(i, u) + ". " + w + ". "
                 + getString(R.string.learn_unit_count, done, u.size()) + (open ? "" : ". " + getString(R.string.learn_unit_locked_short)));
         r.setOnClickListener(v -> {
             if (!open) {
@@ -1053,9 +1055,15 @@ public final class LearnActivity extends Activity {
                 Toast.makeText(this, R.string.learn_nothing_now, Toast.LENGTH_LONG).show();
                 return;
             }
-            run(ex, getString(R.string.learn_unit, i + 1));
+            run(ex, unitTitle(i, u));
         });
         return r;
+    }
+
+    /** "Unit 4 · Family", or "Unit 60" where no theme has most of its words. */
+    private String unitTitle(int i, List<Course.Entry> u) {
+        String theme = CourseThemes.title(u);
+        return theme.isEmpty() ? getString(R.string.learn_unit, i + 1) : getString(R.string.learn_unit_theme, i + 1, theme);
     }
 
     private static boolean inUnit(Course.WordState s, List<Course.Entry> u) {

@@ -542,7 +542,7 @@ type_text "Freund"
 wait_result 20
 back        # keyboard
 scroll_to "closed word family" "^Word family: .*freundlich.*Collapsed"
-expect "the family's words" "^Freundschaft, .*freundlich"
+wait_for "the family's words" "^Freundschaft, .*freundlich" 10     # the page may still move: the picture arrives
 expect_not "no rows while closed" "^freundlich$"
 shot 03j2_family_closed 0.5
 tap "closed word family" "^Word family: .*Collapsed"
@@ -783,6 +783,21 @@ sleep 1
 expect "first placement question" "^Question 1$"
 expect "not known: I don't know yet" "^I don't know yet$"
 shot 03q4_placement_question 1
+# 2.07: Back in the test is no end of it: it goes on at the same question
+tap "I don't know yet" "^I don't know yet$"
+sleep 0.6
+[ -z "$(nfind n "^Next$")" ] && adb shell input swipe 540 1400 540 700 300 && sleep 0.5
+tap Next
+sleep 1
+expect "second placement question" "^Question 2$"
+back
+sleep 1
+expect "the test can go on" "^Continue the test$"
+expect "or start again" "^Start again$"
+shot 03q4b_placement_continue 1
+tap "Continue the test"
+sleep 1
+expect "it goes on at its question" "^Question 2$"
 for i in $(seq 1 90); do
   [ -n "$(nfind r "^Your level$")" ] && break
   p=$(nfind n "^Next$"); if [ -n "$p" ]; then adb shell input tap $p; sleep 1; continue; fi
@@ -1360,7 +1375,7 @@ tab Learn
 wait_for "today's lesson" "^Today's lesson$" 20
 # --- one course begin: today's steps (new words first), and the path with word units and grammar lessons
 expect "today: new words first" "^New words: \d+ · unit 1, to do$"
-scroll_to "units" "^Unit 1$" && log "ok: sees 'units'"
+scroll_to "units by theme" "^Unit 1 · Hello!$" && log "ok: sees 'units by theme'"
 scroll_to "a grammar lesson on the path" "^Grammar lesson: .*" && log "ok: a grammar lesson on the path"
 scroll_top
 expect_not "no separate grammar section" "^Grammar of your level$"

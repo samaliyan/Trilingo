@@ -708,7 +708,7 @@ see: de-sound-diphthongs, de-sound-sp-st
 • حرف w همان «و»ِ فارسی است (دندان‌های بالا روی لب پایین)، نه w انگلیسی: Wasser، wohnen، Wien، zwei.
 • حرف j «ی» خوانده می‌شود: ja، Jahr، Junge، Januar. در چند کلمه‌ی قرضی «ج» است: Job، Jeans.
 • حرف z و حرف‌های tz «تس» خوانده می‌شوند: Zeit، zehn، Zimmer، Platz، jetzt.
-• حرف s پیش از مصوت «ز» است: Sonne، sieben، Rose. ولی ss و ß «س» خوانده می‌شوند: Wasser، Straße، heißen.
+• حرف s در اول کلمه پیش از مصوت، و بین دو مصوت، «ز» است: Sonne، sieben، Rose. ولی ss و ß «س» خوانده می‌شوند: Wasser، Straße، heißen.
 • در qu اول «ک» را می‌گوییم و بلافاصله بعد از آن «و»ِ فارسی را: Quark، Qualität، bequem.
 • حرف ä مثل «اِ» است. در Äpfel کوتاه است و در Käse و Mädchen کشیده.
 • آلمانی‌ها r را در آغاز هجا بیشتر در ته حلق می‌گویند، نزدیک به «غ»ِ نرم فارسی: rot، Brot، Frau. اگر «ر» فارسی را بگویید هم حرفتان را می‌فهمند.
@@ -725,7 +725,7 @@ Persian speakers, especially those who know English, often read some German lett
 • w = English v (upper teeth on the lower lip), not English w: Wasser, wohnen, Wien, zwei.
 • j = English y: ja, Jahr, Junge, Januar. In a few loan words it is "j" as in English: Job, Jeans.
 • z and tz = "ts": Zeit, zehn, Zimmer, Platz, jetzt.
-• s before a vowel = z: Sonne, sieben, Rose. ss and ß = s: Wasser, Straße, heißen.
+• s before a vowel at the start of a word, and between vowels = z: Sonne, sieben, Rose. ss and ß = s: Wasser, Straße, heißen.
 • qu = k + v: Quark, Qualität, bequem.
 • ä is like the e in "bed": short in Äpfel, long in Käse and Mädchen.
 • r at the start of a syllable is usually said at the back of the throat, close to a soft Persian "gh": rot, Brot, Frau. A rolled r is understood too.
@@ -742,7 +742,7 @@ Manche deutschen Buchstaben lesen Persischsprachige, besonders mit Englischkennt
 • w = [v] (obere Zähne auf der Unterlippe), nicht wie englisches w: Wasser, wohnen, Wien, zwei.
 • j = [j]: ja, Jahr, Junge, Januar. In einigen Fremdwörtern wie im Englischen: Job, Jeans.
 • z und tz = [ts]: Zeit, zehn, Zimmer, Platz, jetzt.
-• s vor einem Vokal = [z]: Sonne, sieben, Rose. ss und ß = [s]: Wasser, Straße, heißen.
+• s am Wortanfang vor einem Vokal und zwischen Vokalen = [z]: Sonne, sieben, Rose. ss und ß = [s]: Wasser, Straße, heißen.
 • qu = [kv]: Quark, Qualität, bequem.
 • ä klingt wie offenes e: kurz in Äpfel, lang in Käse und Mädchen.
 • r am Silbenanfang spricht man meistens hinten im Rachen, ähnlich wie ein weiches persisches „gh“: rot, Brot, Frau. Ein gerolltes r versteht man auch.

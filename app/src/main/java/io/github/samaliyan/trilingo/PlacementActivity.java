@@ -1,7 +1,7 @@
 package io.github.samaliyan.trilingo;
 
 import android.app.Activity;
-import android.app.AlertDialog;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.view.View;
@@ -10,16 +10,20 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Random;
 import java.util.Set;
 
 /**
- * "Find my level": about 15 grammar questions from A1 up to B2, two to four per level ({@link Placement}),
- * from different lessons of each level ("I don't know yet" counts as wrong: a guess should not pass a level).
+ * "Find my level": about 15 questions on grammar and words from A1 up to B2, two to four per level ({@link Placement},
+ * {@link PlacementQuestions}; "I don't know yet" counts as wrong: a guess should not pass a level). A test left in the
+ * middle is kept for {@value #KEEP_DAYS} days and goes on where it was.
  * The learner chooses whether the result becomes their level of that language (Learn's path follows it,
  * {@link Profile#setLevel}) or the level stays; the grammar lessons of the levels passed can be marked as known
  * (done, without stars), and the first lesson of the level started.
@@ -33,15 +37,22 @@ public final class PlacementActivity extends Activity {
     private Store store;
     private GrammarProgress progress;
     private Lang lang, explain;
-    private Exercises exercises;
     private Placement test;
     private final Random random = new Random();
-    /** Lessons already asked (one question per lesson while the level has others). */
-    private final Set<String> asked = new HashSet<>();
+    /** The questions asked in this test ({@link PlacementQuestions.Item#key}). */
+    private final Set<String> asked = new LinkedHashSet<>();
+    /** The question on the screen, not answered yet, and the order of its answers; "" when there is none. */
+    private String open = "";
+    private long order;
     /** The result of this test was made the learner's level (once per test), or the learner kept their level. */
     private boolean levelSet, levelKept;
+    /** The result of this test was on the screen: the test is done. */
+    private boolean seen;
     /** Lessons answered wrong in this test: not marked as known, listed to brush up. */
-    private final Set<String> missed = new java.util.LinkedHashSet<>();
+    private final Set<String> missed = new LinkedHashSet<>();
+    /** The tests kept by language: "de" the one not finished, "asked_de" the questions of the last one. */
+    private static final String PREFS = "placement", ASKED = "asked_";
+    private static final int KEEP_DAYS = 7;
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
@@ -55,22 +66,14 @@ public final class PlacementActivity extends Activity {
         // made anew (a rotation, dark mode): the language chosen and the test so far stay
         Lang was = saved == null ? null : Lang.of(saved.getString("lang"));
         if (was == Lang.EN || was == Lang.DE) lang = was;
-        Placement kept = saved == null ? null : Placement.restore(saved.getIntArray("test"));
-        if (kept != null) {
-            ArrayList<String> ids = saved.getStringArrayList("asked");
-            if (ids != null) asked.addAll(ids);
-            ArrayList<String> wrong = saved.getStringArrayList("missed");
-            if (wrong != null) missed.addAll(wrong);
-            levelSet = saved.getBoolean("levelSet");
-            levelKept = saved.getBoolean("levelKept");
-        }
+        String kept = saved == null ? null : saved.getString("test");
         page = new Page(this, ui, getString(R.string.gx_find_level));
         TextView wait = ui.text(15, ui.sub, Ui.REGULAR);
         wait.setText(R.string.loading);
         page.content.addView(wait);
         Lexicon.load(this, () -> runOnUiThread(() -> {
             if (isDestroyed()) return;
-            if (kept != null && Lexicon.grammar() != null) resume(kept);
+            if (kept != null && Lexicon.grammar() != null && take(kept)) next();
             else intro();
         }));
     }
@@ -78,25 +81,83 @@ public final class PlacementActivity extends Activity {
     @Override protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
         out.putString("lang", lang.code);
+        if (test != null) out.putString("test", written());
+    }
+
+    @Override protected void onStop() {
+        super.onStop();
+        keep();
+    }
+
+    /** Keeps a test whose result was not shown yet (and forgets one that is done), so that it can go on later. */
+    private void keep() {
         if (test == null) return;
-        out.putIntArray("test", test.save());
-        out.putStringArrayList("asked", new ArrayList<>(asked));
-        out.putStringArrayList("missed", new ArrayList<>(missed));
-        out.putBoolean("levelSet", levelSet);
-        out.putBoolean("levelKept", levelKept);
+        SharedPreferences.Editor e = getSharedPreferences(PREFS, MODE_PRIVATE).edit();
+        if (seen) e.remove(lang.code).putString(ASKED + lang.code, new JSONArray(asked).toString());
+        else if (test.answered() > 0) e.putString(lang.code, written());
+        e.apply();
     }
 
-    /** Goes on with a kept test: the result when it is over, else a question of its level (the answers count). */
-    private void resume(Placement kept) {
-        exercises = newExercises(Lexicon.grammar());
-        test = kept;
-        next();
+    /** The test as a text: see {@link #take}. */
+    private String written() {
+        try {
+            JSONArray n = new JSONArray();
+            for (int i : test.save()) n.put(i);
+            return new JSONObject().put("test", n).put("asked", new JSONArray(asked)).put("missed", new JSONArray(missed))
+                    .put("open", open).put("order", order).put("levelSet", levelSet).put("levelKept", levelKept)
+                    .put("at", System.currentTimeMillis()).toString();
+        } catch (JSONException e) {
+            return "";
+        }
     }
 
-    /** The exercises of the test: tap answers only (GrammarQuiz), no typing, listening or transform cards. */
-    private Exercises newExercises(Grammar g) {
-        return new Exercises(g, Lexicon.nouns(), Lexicon.germanLevels(), Lexicon.words(Lang.DE), random)
-                .allow(Exercises.Question.CHOICE, Exercises.Question.ORDER, Exercises.Question.ARTICLE);
+    /** Goes back to a test as {@link #written} gave it; false when the text is not one. */
+    private boolean take(String text) {
+        try {
+            JSONObject o = new JSONObject(text);
+            Placement was = placement(o);
+            if (was == null) return false;
+            test = was;
+            asked.clear();
+            asked.addAll(list(o.optJSONArray("asked")));
+            missed.clear();
+            missed.addAll(list(o.optJSONArray("missed")));
+            open = o.optString("open");
+            order = o.optLong("order");
+            levelSet = o.optBoolean("levelSet");
+            levelKept = o.optBoolean("levelKept");
+            seen = false;
+            return true;
+        } catch (JSONException e) {
+            return false;
+        }
+    }
+
+    private static Placement placement(JSONObject o) {
+        JSONArray n = o.optJSONArray("test");
+        int[] numbers = new int[n == null ? 0 : n.length()];
+        for (int i = 0; i < numbers.length; i++) numbers[i] = n.optInt(i, -1);
+        return Placement.restore(numbers);
+    }
+
+    private static List<String> list(JSONArray a) {
+        List<String> out = new ArrayList<>();
+        for (int i = 0; a != null && i < a.length(); i++) out.add(a.optString(i));
+        return out;
+    }
+
+    /** The kept test of the language, or null: none, done, or too long ago. */
+    private String unfinished() {
+        String text = getSharedPreferences(PREFS, MODE_PRIVATE).getString(lang.code, "");
+        if (text.isEmpty()) return null;
+        try {
+            JSONObject o = new JSONObject(text);
+            Placement was = placement(o);
+            long age = System.currentTimeMillis() - o.optLong("at");
+            return was == null || age < 0 || age > KEEP_DAYS * Progress.DAY ? null : text;
+        } catch (JSONException e) {
+            return null;
+        }
     }
 
     private List<Grammar.Lesson> all() {
@@ -144,16 +205,39 @@ public final class PlacementActivity extends Activity {
             langs.addView(chip, lp);
         }
         c.addView(langs, Page.full(ui.dp(18), ui.dp(18)));
-        TextView start = ui.pill(getString(R.string.gx_placement_start), true);
-        start.setOnClickListener(v -> begin());
-        c.addView(start, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(50)));
+        String kept = unfinished();
+        if (kept != null) {
+            TextView on = ui.pill(getString(R.string.gx_placement_continue), true);
+            on.setOnClickListener(Ui.once(v -> {
+                if (take(kept)) next();
+                else begin();
+            }));
+            c.addView(on, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(50)));
+        }
+        TextView start = ui.pill(getString(kept == null ? R.string.gx_placement_start : R.string.gx_placement_anew), kept == null);
+        start.setOnClickListener(Ui.once(v -> begin()));
+        LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(50));
+        sp.topMargin = kept == null ? 0 : ui.dp(8);
+        c.addView(start, sp);
     }
 
     private void begin() {
-        Grammar g = Lexicon.grammar();
-        if (g == null) return;
-        exercises = newExercises(g);
+        // the test given up is forgotten, but its questions are not asked again at once
+        SharedPreferences p = getSharedPreferences(PREFS, MODE_PRIVATE);
+        String old = p.getString(lang.code, "");
+        if (!old.isEmpty()) {
+            SharedPreferences.Editor e = p.edit().remove(lang.code);
+            try {
+                JSONArray n = new JSONObject(old).optJSONArray("asked");
+                if (n != null) e.putString(ASKED + lang.code, n.toString());
+            } catch (JSONException damaged) {
+                // nothing to keep of it
+            }
+            e.apply();
+        }
         test = new Placement();
+        open = "";
+        seen = false;
         asked.clear();
         missed.clear();
         levelSet = false;
@@ -162,47 +246,49 @@ public final class PlacementActivity extends Activity {
     }
 
     @Override public void onBackPressed() {
-        if (test != null && !test.over()) {          // Back in the test: asked first, then to the start
-            new AlertDialog.Builder(this, ui.dialogTheme())
-                    .setMessage(R.string.gx_placement_leave)
-                    .setPositiveButton(R.string.gx_placement_leave_yes, (d, w) -> {
-                        if (!isFinishing() && !isDestroyed() && test != null && !test.over()) intro();
-                    })
-                    .setNegativeButton(R.string.learn_keep_going, null)
-                    .show();
+        if (test != null && !seen) {                 // Back in the test: to its start, where it can go on
+            if (test.over()) {                       // (after the last answer: its result)
+                next();
+                return;
+            }
+            keep();
+            intro();
             return;
         }
         super.onBackPressed();
     }
 
-    /** A question of the current level: from a lesson of it not asked yet, with practice questions first. */
-    private Exercises.Question question(String level) {
-        List<Grammar.Lesson> ls = Placement.of(all(), level);
-        Collections.shuffle(ls, random);
-        List<Grammar.Lesson> order = new ArrayList<>();
-        for (Grammar.Lesson l : ls) if (!asked.contains(l.id) && exercises.hasPractice(l)) order.add(l);
-        for (Grammar.Lesson l : ls) if (!asked.contains(l.id) && !order.contains(l)) order.add(l);
-        for (Grammar.Lesson l : ls) if (!order.contains(l)) order.add(l);
-        for (Grammar.Lesson l : order) {
-            List<Exercises.Question> qs = exercises.practice(l, 1);
-            if (qs.isEmpty()) continue;
-            asked.add(l.id);
-            return qs.get(0);
-        }
-        return null;
-    }
-
     private void next() {
+        PlacementQuestions all = Lexicon.placement();
         while (!test.over()) {
-            Exercises.Question q = question(test.level());
-            if (q == null) {
+            String level = test.level();
+            PlacementQuestions.Item i = all == null ? null : open.isEmpty() ? null : all.get(open);
+            if (i == null && all != null) {
+                int at = Placement.index(level);
+                i = all.next(lang, level, test.right(at) + test.wrong(at), asked, before(), random);
+                order = random.nextLong();
+            }
+            if (i == null) {
                 test.noQuestions();
                 break;
             }
-            show(q);
+            open = i.key();
+            asked.add(open);
+            show(i.question(order));
             return;
         }
+        seen = true;
+        keep();
         result();
+    }
+
+    /** The questions of the last test: asked again only when a level has no others. */
+    private Set<String> before() {
+        try {
+            return new LinkedHashSet<>(list(new JSONArray(getSharedPreferences(PREFS, MODE_PRIVATE).getString(ASKED + lang.code, "[]"))));
+        } catch (JSONException e) {
+            return new LinkedHashSet<>();
+        }
     }
 
     private void show(Exercises.Question q) {
@@ -222,6 +308,7 @@ public final class PlacementActivity extends Activity {
             if (counted[0]) return;
             counted[0] = true;
             test.answer(ok);
+            open = "";
             if (!ok && q.lessonId != null) missed.add(q.lessonId);
             unsure.setVisibility(View.GONE);
             next.setVisibility(View.VISIBLE);
@@ -237,6 +324,7 @@ public final class PlacementActivity extends Activity {
             if (counted[0] || page.content.indexOfChild(unsure) < 0) return;
             counted[0] = true;
             test.answer(false);
+            open = "";
             if (q.lessonId != null) missed.add(q.lessonId);
             next();
         });

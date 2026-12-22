@@ -1,0 +1,562 @@
+# The units of Learn at A1 by theme, in teaching order: eight words a line, spelled as the dictionary has them (nouns without
+# article). The words of the level that no line has come after them, most common first. "+ word = English | Persian" (German
+# words) or "+ word = German | Persian" (English words): the meaning taught here, for a word the dictionary does not have, or
+# has with other meanings a beginner does not need yet (Mutter: a nut); with its article where the noun list has two. Read by CourseThemes.java
+
+=== de A1
+Hello!: hallo, tschüss, ja, nein, danke, bitte, Entschuldigung, gut
+About me: heißen, Name, sein, haben, kommen, wohnen, sprechen, deutsch
+Questions: wie, wo, woher, wann, warum, wohin, Frage, Antwort
+Family: Familie, Vater, Mutter, Sohn, Tochter, Bruder, Schwester, Kind
+People: Mann, Frau, Junge, Mädchen, Freund, Freundin, Eltern, Geschwister
+Numbers 1 to 8: eins, zwei, drei, vier, fünf, sechs, sieben, acht
+Everyday verbs: gehen, machen, arbeiten, lernen, essen, trinken, schlafen, spielen
+Small words: nicht, auch, sehr, hier, da, jetzt, noch, schon
+Numbers from 9: neun, zehn, elf, zwölf, zwanzig, hundert, tausend, Nummer
+Days of the week: Tag, Montag, Dienstag, Mittwoch, Donnerstag, Freitag, Samstag, Sonntag
+On a form: Vorname, Nachname, Alter, Land, Formular, Ausweis, ledig, verheiratet
+Numbers 13 to 21: dreizehn, vierzehn, fünfzehn, sechzehn, siebzehn, achtzehn, neunzehn, einundzwanzig
+What time is it?: Uhr, Stunde, Minute, heute, morgen, gestern, halb, Viertel
+Parts of the day: Morgen, Vormittag, Mittag, Nachmittag, Abend, Nacht, früh, spät
+Numbers 30 to 90: dreißig, vierzig, fünfzig, sechzig, siebzig, achtzig, neunzig, null
+Drinks: Wasser, Kaffee, Tee, Milch, Saft, Bier, Wein, Tasse
+Food: Brot, Brötchen, Butter, Käse, Ei, Wurst, Zucker, Salz
+More verbs: sagen, sehen, wissen, geben, nehmen, finden, helfen, bleiben
+Can, must, want: können, müssen, wollen, sollen, dürfen, mögen, möchten, brauchen
+More food: Reis, Fleisch, Fisch, Suppe, Nudel, Kartoffel, Gemüse, Obst
+Fruit and vegetables: Apfel, Banane, Orange, Zitrone, Tomate, Gurke, Zwiebel, Salat
+Eating out: Restaurant, Speisekarte, bestellen, bezahlen, Rechnung, Kellner, Hunger, Durst
+Shopping: einkaufen, kaufen, kosten, Geld, Euro, Cent, teuer, billig
+In the shops: Supermarkt, Markt, Bäckerei, Kasse, Kilo, Flasche, Stück, Tasche
+More family: Großmutter, Großvater, Oma, Opa, Tante, Onkel, Großeltern, Cousin
+Colours: Farbe, rot, blau, grün, gelb, schwarz, weiß, braun
+Clothes: Hose, Hemd, Kleid, Jacke, Mantel, Pullover, T-Shirt, Schuh
+What to wear: Kleidung, Rock, Bluse, Jeans, Mütze, Größe, anziehen, tragen
+At home: Haus, Wohnung, Zimmer, Küche, Bad, Schlafzimmer, Wohnzimmer, Balkon
+Furniture: Tisch, Stuhl, Bett, Schrank, Sofa, Lampe, Fenster, Tür
+Big or small?: groß, klein, neu, alt, schön, hässlich, schlecht, richtig
+House and garden: Miete, mieten, Garten, Keller, Treppe, Kühlschrank, Herd, aufräumen
+My day: aufstehen, duschen, frühstücken, kochen, fernsehen, Frühstück, Mittagessen, Abendessen
+In town: Stadt, Straße, Platz, Park, Kirche, Museum, Kino, Bank
+Places: Krankenhaus, Toilette, Post, Café, Schwimmbad, Dorf, Geschäft, Theater
+The way: links, rechts, geradeaus, Ampel, Kreuzung, Haltestelle, weit, suchen
+Getting around: Auto, Bus, Zug, Fahrrad, U-Bahn, Straßenbahn, Taxi, Flugzeug
+Fast or slow?: jung, lang, kurz, schnell, langsam, leicht, schwer, laut
+By train and plane: Bahnhof, Flughafen, Fahrkarte, Ticket, fahren, fliegen, einsteigen, aussteigen
+Holidays: Reise, reisen, Koffer, Hotel, Urlaub, Pass, Abfahrt, Ankunft
+The body: Kopf, Auge, Ohr, Nase, Mund, Hand, Fuß, Haar
+Arms and legs: Körper, Arm, Bein, Bauch, Rücken, Hals, Zahn, Finger
+At the doctor's: Arzt, Ärztin, krank, gesund, Fieber, wehtun, Apotheke, Tablette
+Weather: Wetter, Sonne, Regen, Schnee, regnen, warm, kalt, heiß
+Nature: Himmel, Wolke, Wind, schneien, Berg, Wald, See, Meer
+January to June: Monat, Januar, Februar, März, April, Mai, Juni, Jahr
+July to December: Juli, August, September, Oktober, November, Dezember, Datum, Geburtstag
+The year: Jahreszeit, Frühling, Sommer, Herbst, Winter, Woche, Wochenende, Weihnachten
+Jobs: Beruf, Lehrer, Lehrerin, Verkäufer, Verkäuferin, Koch, Köchin, Polizist
+At work: Arbeit, Büro, Firma, Chef, Chefin, Kollege, Kollegin, Computer
+In class: Schule, Klasse, Kurs, Schüler, Buch, Heft, Stift, Papier
+Homework: Student, Studentin, Hausaufgabe, Übung, üben, Fehler, Seite, Pause
+Languages: Sprache, Wort, lesen, schreiben, hören, verstehen, fragen, antworten
+Staying in touch: Telefon, Handy, anrufen, Telefonnummer, Brief, Adresse, E-Mail, Internet
+Hobbies: Hobby, Musik, Sport, Fußball, schwimmen, tanzen, singen, wandern
+Free time: Freizeit, Film, Konzert, Party, treffen, besuchen, einladen, feiern
+How are you?: glücklich, traurig, müde, nett, lustig, ruhig, wunderschön, langweilig
+Animals and plants: Tier, Hund, Katze, Vogel, Pferd, Kuh, Baum, Blume
++ Hose = trousers, pants | شلوار
++ Pullover = sweater, pullover | پلیور
++ Nudel = pasta, noodle | ماکارونی، نودل
++ Gurke = cucumber | خیار
++ Zwiebel = onion | پیاز
++ Haltestelle = stop (bus, tram) | ایستگاه (اتوبوس، تراموا)
++ E-Mail = e-mail | ایمیل
++ bitte = please, you're welcome | لطفاً، خواهش می‌کنم
++ heißen = be called | نام داشتن
++ sein = be | بودن
++ haben = have | داشتن
++ wohnen = live | زندگی کردن، ساکن بودن
++ wie = how | چطور، چگونه
++ wo = where | کجا
++ wohin = where to | به کجا
++ Mutter = mother | مادر
++ Vater = father | پدر
++ Bruder = brother | برادر
++ Schwester = sister | خواهر
++ Kind = child | بچه، کودک
++ Mann = man, husband | مرد، شوهر
++ Mädchen = girl | دختر، دختربچه
++ gehen = go, walk | رفتن، راه رفتن
++ arbeiten = work | کار کردن
++ spielen = play | بازی کردن، ساز زدن
++ sehr = very | خیلی، بسیار
++ da = there, here | آنجا، اینجا
++ jetzt = now | حالا، الان
++ noch = still, yet | هنوز
++ Uhr = clock, watch, o'clock | ساعت
++ Stunde = hour | ساعت (شصت دقیقه)
++ heute = today | امروز
++ Viertel = quarter | ربع، یک‌چهارم
++ Vormittag = morning (before noon) | پیش از ظهر
++ Abend = evening | عصر، سرِ شب
++ Kaffee = coffee | قهوه
++ Milch = milk | شیر (نوشیدنی)
++ Bier = beer | آبجو
++ Käse = cheese | پنیر
++ die Orange = orange | پرتقال
++ Zucker = sugar | شکر
++ können = can, be able to | توانستن، بلد بودن
++ wollen = want | خواستن
++ dürfen = may, be allowed to | اجازه داشتن
++ mögen = like | دوست داشتن
++ Reis = rice | برنج
++ Fleisch = meat | گوشت
++ Fisch = fish | ماهی
++ Rechnung = bill | صورت‌حساب
++ bestellen = order | سفارش دادن
++ kosten = cost | قیمت داشتن
++ Geld = money | پول
++ Kasse = checkout, cash desk | صندوق فروشگاه
++ Flasche = bottle | بطری
++ Stück = piece | تکه، دانه
++ blau = blue | آبی
++ braun = brown | قهوه‌ای
++ Kleid = dress | پیراهن زنانه
++ Rock = skirt | دامن
++ Mütze = cap, woolly hat | کلاه
++ Größe = size | اندازه، سایز
++ anziehen = put on | پوشیدن
++ tragen = wear, carry | به تن داشتن، حمل کردن
++ Haus = house | خانه
++ Zimmer = room | اتاق
++ Küche = kitchen | آشپزخانه
++ Bad = bathroom | حمام
++ Schrank = cupboard, wardrobe | کمد
++ Sofa = sofa | مبل، کاناپه
++ Herd = cooker, stove | اجاق گاز
++ kochen = cook | آشپزی کردن، پختن
++ frühstücken = have breakfast | صبحانه خوردن
++ Stadt = city, town | شهر
++ Platz = square, place, seat | میدان، جا
++ Kino = cinema | سینما
++ weit = far | دور
++ suchen = look for | دنبال چیزی گشتن
++ Kreuzung = crossroads, intersection | چهارراه، تقاطع
++ Zug = train | قطار
++ laut = loud, noisy | پرسروصدا، با صدای بلند
++ fliegen = fly | پرواز کردن
++ einsteigen = get on, get in | سوار شدن
++ aussteigen = get off, get out | پیاده شدن
++ Pass = passport | گذرنامه، پاسپورت
++ Abfahrt = departure | حرکت، زمان حرکت
++ Fuß = foot | پا (از مچ به پایین)
++ Bauch = stomach, belly | شکم
++ Rücken = back | کمر، پشت
++ Zahn = tooth | دندان
++ wehtun = hurt | درد کردن
++ gesund = healthy | سالم
++ Koch = cook | آشپز
++ Köchin = cook (woman) | آشپز (زن)
++ Verkäufer = salesman, shop assistant | فروشنده
++ Verkäuferin = saleswoman, shop assistant | فروشنده (زن)
++ Lehrer = teacher | معلم
++ Lehrerin = teacher (woman) | معلم (زن)
++ Kollegin = colleague (woman) | همکار (زن)
++ Chefin = boss (woman) | رئیس (زن)
++ Ärztin = doctor (woman) | پزشک (زن)
++ Büro = office | دفتر کار، اداره
++ Firma = company | شرکت
++ Klasse = class | کلاس
++ Kurs = course | دوره‌ی آموزشی، دوره
++ Schüler = pupil, student | دانش‌آموز
++ Buch = book | کتاب
++ Heft = exercise book, notebook | دفتر
++ der Stift = pen, pencil | خودکار، مداد
++ Papier = paper | کاغذ
++ Wort = word | کلمه، واژه
++ hören = hear, listen | شنیدن، گوش دادن
++ verstehen = understand | فهمیدن
++ fragen = ask | پرسیدن، سؤال کردن
++ schwimmen = swim | شنا کردن
++ wandern = hike | در طبیعت پیاده‌روی کردن، کوه‌پیمایی کردن
++ treffen = meet | ملاقات کردن، دیدن
++ besuchen = visit | به دیدن کسی رفتن
++ einladen = invite | دعوت کردن
++ glücklich = happy | خوشحال، خوشبخت
++ nett = nice | مهربان، خوش‌برخورد
++ lustig = funny | خنده‌دار، بامزه
++ Pferd = horse | اسب
++ Konzert = concert | کنسرت
++ das Alter = age | سن
++ Land = country | کشور
++ geben = give | دادن
++ nehmen = take | برداشتن، گرفتن
++ finden = find | پیدا کردن
++ bleiben = stay | ماندن
++ sehen = see | دیدن
++ schlecht = bad | بد
++ die Post = post office, mail | پست، اداره‌ی پست
++ Geschäft = shop, business | مغازه، کسب‌وکار
++ Schwimmbad = swimming pool | استخر
++ Himmel = sky | آسمان
++ Wind = wind | باد
++ Berg = mountain | کوه
++ der See = lake | دریاچه
++ Seite = page, side | صفحه، طرف
++ Pause = break | استراحت، زنگ تفریح
++ Fehler = mistake | اشتباه
++ Theater = theatre | تئاتر
++ sieben = seven | هفت
++ schon = already | دیگر، از قبل
++ Saft = juice | آب‌میوه
++ Entschuldigung = excuse me, sorry | ببخشید
++ nein = no | نه، خیر
++ gut = good, well | خوب
++ kommen = come | آمدن
++ Großvater = grandfather | پدربزرگ
++ Oma = grandma, granny | مادربزرگ، مامان‌بزرگ
++ null = zero | صفر
++ Krankenhaus = hospital | بیمارستان
++ Toilette = toilet | دستشویی، توالت
++ Ausweis = ID card | کارت شناسایی
++ hässlich = ugly | زشت
++ richtig = right, correct | درست، صحیح
++ machen = do, make | انجام دادن، کردن، درست کردن
++ teuer = expensive | گران
++ billig = cheap | ارزان
++ Hund = dog | سگ
++ Tier = animal | حیوان
++ Kühlschrank = fridge, refrigerator | یخچال
++ Banane = banana | موز
++ Auto = car | ماشین، اتومبیل
++ Flugzeug = plane, airplane | هواپیما
++ Weihnachten = Christmas | کریسمس
++ Internet = internet | اینترنت
++ Fahrrad = bicycle, bike | دوچرخه
++ traurig = sad | غمگین، ناراحت
++ Übung = exercise, practice | تمرین
+
+=== en A1
+Hello!: hello, hi, yes, no, please, thanks, sorry, goodbye
+About me: be, have, name, live, come, speak, age, city
+Questions: how, when, why, where, ask, answer, question, know
+Family: family, father, mother, son, daughter, brother, sister, baby
+People: man, woman, boy, girl, friend, husband, wife, child
+Numbers 1 to 8: one, two, three, four, five, six, seven, eight
+Everyday verbs: go, do, make, eat, drink, sleep, work, play
+Small words: not, too, very, here, there, now, also, really
+Numbers from 9: nine, ten, eleven, twelve, twenty, thirty, hundred, number
+Days of the week: day, Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday
+Numbers 13 to 19: thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, thousand
+What time is it?: time, hour, minute, clock, today, tomorrow, yesterday, half
+Parts of the day: morning, afternoon, evening, night, early, late, always, never
+Numbers 40 to 90: forty, fifty, sixty, seventy, eighty, ninety, first, second
+Drinks: water, coffee, tea, milk, juice, cup, glass, bottle
+Food: food, bread, butter, cheese, egg, meat, fish, chicken
+More verbs: say, see, use, give, take, find, help, study
+Can, must, want: can, must, want, need, like, love, should, will
+More food: rice, soup, salad, sandwich, sugar, cake, chocolate, pizza
+Fruit and vegetables: fruit, apple, orange, banana, vegetable, tomato, potato, carrot
+Eating out: restaurant, waiter, menu, order, pay, hungry, delicious, dinner
+Shopping: shop, buy, sell, money, price, cheap, expensive, bag
+More family: grandfather, grandmother, uncle, aunt, cousin, parent, married, single
+Colours: color, red, blue, green, yellow, black, white, brown
+Clothes: clothes, shirt, dress, skirt, jacket, coat, shoe, hat
+What to wear: wear, trousers, jeans, sock, sweater, pocket, size, pair
+At home: house, room, kitchen, bathroom, bedroom, garden, door, window
+Furniture: table, chair, bed, sofa, cupboard, shelf, mirror, lamp
+Big or small?: big, small, new, old, good, bad, hot, cold
+My day: wake, wash, shower, breakfast, lunch, cook, clean, watch
+In town: street, park, school, church, bank, hospital, supermarket, library
+Places: country, village, town, museum, cinema, theater, toilet, market
+The way: left, right, straight, corner, near, far, bridge, map
+Getting around: car, bus, train, plane, bicycle, taxi, ship, truck
+Fast or slow?: young, long, short, fast, slow, easy, difficult, heavy
+Travelling: travel, trip, airport, station, ticket, hotel, holiday, camera
+The body: body, head, face, eye, ear, nose, mouth, hair
+Arms and legs: arm, hand, finger, leg, foot, tooth, neck, back
+At the doctor's: doctor, nurse, sick, healthy, medicine, headache, fever, hurt
+Weather: weather, sun, rain, snow, wind, cloud, sunny, rainy
+January to June: month, January, February, March, April, May, June, birthday
+July to December: July, August, September, October, November, December, year, date
+The year: season, spring, summer, autumn, winter, week, weekend, party
+Jobs: job, teacher, driver, engineer, singer, farmer, worker, actor
+At work: office, business, computer, meeting, desk, busy, start, finish
+In class: class, student, lesson, book, notebook, pen, pencil, homework
+Languages: language, word, sentence, read, write, listen, learn, understand
+Staying in touch: phone, call, message, letter, email, address, send, talk
+Hobbies: hobby, music, sport, football, swim, dance, sing, guitar
+Free time: movie, picture, game, concert, meet, visit, enjoy, relax
+How are you?: happy, sad, tired, angry, funny, nice, bored, afraid
+Animals and plants: animal, dog, cat, bird, horse, cow, tree, flower
++ trousers = Hose | شلوار
++ sweater = Pullover | پلیور
++ weather = Wetter | هوا، آب‌وهوا
++ bored = gelangweilt | بی‌حوصله، کسل
++ hello = hallo | سلام
++ hi = hallo | سلام (خودمانی)
++ no = nein | نه، خیر
++ please = bitte | لطفاً
++ thanks = danke | ممنون، مرسی
++ sorry = Entschuldigung, tut mir leid | ببخشید، متأسفم
++ goodbye = auf Wiedersehen, tschüss | خداحافظ
++ be = sein | بودن
++ have = haben | داشتن
++ name = Name | اسم، نام
++ live = leben, wohnen | زندگی کردن
++ come = kommen | آمدن
++ speak = sprechen | صحبت کردن، حرف زدن
++ age = Alter | سن
++ how = wie | چطور، چگونه
++ when = wann, wenn | چه وقت، کی، وقتی که
++ why = warum | چرا
++ where = wo, wohin | کجا
++ ask = fragen | پرسیدن
++ answer = Antwort, antworten | جواب، جواب دادن
++ question = Frage | سؤال، پرسش
++ know = wissen, kennen | دانستن، شناختن
++ mother = Mutter | مادر
++ father = Vater | پدر
++ son = Sohn | پسر، فرزند پسر
++ brother = Bruder | برادر
++ baby = Baby | نوزاد، بچه
++ boy = Junge | پسر، پسربچه
++ man = Mann | مرد
++ husband = Mann, Ehemann | شوهر
++ seven = sieben | هفت
++ eight = acht | هشت
++ nine = neun | نُه
++ ten = zehn | ده
++ twenty = zwanzig | بیست
++ drink = trinken, Getränk | نوشیدن، نوشیدنی
++ eat = essen | خوردن
++ make = machen | درست کردن، ساختن
++ sleep = schlafen, Schlaf | خوابیدن، خواب
++ work = arbeiten, Arbeit | کار کردن، کار
++ play = spielen | بازی کردن، ساز زدن
++ too = auch, zu | هم، بیش از حد
++ very = sehr | خیلی، بسیار
++ now = jetzt | حالا، الان
++ really = wirklich | واقعاً
++ hundred = hundert | صد
++ number = Zahl, Nummer | عدد، شماره
++ time = Zeit | وقت، زمان
++ hour = Stunde | ساعت (شصت دقیقه)
++ minute = Minute | دقیقه
++ clock = Uhr | ساعت دیواری، ساعت
++ today = heute | امروز
++ yesterday = gestern | دیروز
++ evening = Abend | عصر، سرِ شب
++ night = Nacht | شب
++ early = früh | زود
++ late = spät | دیر
++ never = nie, niemals | هرگز، هیچ‌وقت
++ water = Wasser | آب
++ coffee = Kaffee | قهوه
++ milk = Milch | شیر (نوشیدنی)
++ juice = Saft | آبمیوه
++ cup = Tasse | فنجان
++ glass = Glas | لیوان، شیشه
++ bottle = Flasche | بطری
++ bread = Brot | نان
++ butter = Butter | کره (خوراکی)
++ cheese = Käse | پنیر
++ egg = Ei | تخم‌مرغ
++ meat = Fleisch | گوشت
++ fish = Fisch | ماهی
++ chicken = Huhn, Hähnchen | مرغ
++ can = können | توانستن
++ must = müssen | باید، مجبور بودن
++ want = wollen | خواستن
++ need = brauchen | نیاز داشتن، لازم داشتن
++ like = mögen, gern haben | دوست داشتن، از چیزی خوش آمدن
++ love = lieben, Liebe | عاشق بودن، عشق
++ should = sollte, sollen | بهتر است، باید (توصیه)
++ will = werden | فعل کمکی زمان آینده
++ cake = Kuchen, Torte | کیک
++ sandwich = Sandwich, belegtes Brot | ساندویچ
++ chocolate = Schokolade | شکلات
++ fruit = Obst, Frucht | میوه
++ orange = Orange, orange | پرتقال، نارنجی
++ banana = Banane | موز
++ vegetable = Gemüse | سبزیجات، سبزی
++ tomato = Tomate | گوجه‌فرنگی
++ menu = Speisekarte | منو، فهرست غذا
++ order = bestellen, Bestellung | سفارش دادن، سفارش
++ pay = bezahlen, zahlen | پول دادن، پرداخت کردن
++ hungry = hungrig | گرسنه
++ shop = Laden, Geschäft | مغازه، فروشگاه
++ sell = verkaufen | فروختن
++ cheap = billig | ارزان
++ bag = Tasche, Tüte | کیف، کیسه
++ color = Farbe | رنگ
++ blue = blau | آبی
++ green = grün | سبز
++ yellow = gelb | زرد
++ black = schwarz | سیاه، مشکی
++ white = weiß | سفید
++ brown = braun | قهوه‌ای
++ dress = Kleid | پیراهن زنانه
++ skirt = Rock | دامن
++ coat = Mantel | پالتو
++ shoe = Schuh | کفش
++ wear = tragen | پوشیدن، به تن داشتن
++ jeans = Jeans | شلوار جین
++ pocket = Tasche, Hosentasche | جیب
++ pair = Paar | جفت
++ room = Zimmer, Raum | اتاق
++ garden = Garten | باغ، باغچه
++ window = Fenster | پنجره
++ table = Tisch | میز
++ chair = Stuhl | صندلی
++ bed = Bett | تخت، تختخواب
++ cupboard = Schrank | کمد، کابینت
++ shelf = Regal | قفسه، طاقچه
++ mirror = Spiegel | آینه
++ good = gut | خوب
++ bad = schlecht | بد
++ hot = heiß | داغ، گرم
++ cold = kalt | سرد
++ wake = aufwachen, wecken | بیدار شدن، بیدار کردن
++ wash = waschen | شستن
++ shower = Dusche, duschen | دوش، دوش گرفتن
++ lunch = Mittagessen | ناهار
++ cook = kochen, Koch | آشپزی کردن، پختن، آشپز
++ clean = sauber, putzen | تمیز، تمیز کردن
++ watch = ansehen, Armbanduhr | تماشا کردن، ساعت مچی
++ school = Schule | مدرسه
++ bank = Bank | بانک
++ library = Bibliothek | کتابخانه
++ left = links | چپ، سمت چپ
++ right = rechts, richtig | راست، درست
++ straight = geradeaus, gerade | مستقیم، صاف
++ corner = Ecke | نبش خیابان، گوشه
++ near = nah, in der Nähe | نزدیک
++ far = weit | دور
++ bridge = Brücke | پل
++ map = Karte, Stadtplan | نقشه
++ train = Zug | قطار
++ plane = Flugzeug | هواپیما
++ bicycle = Fahrrad | دوچرخه
++ taxi = Taxi | تاکسی
++ ship = Schiff | کشتی
++ short = kurz, klein | کوتاه، قدکوتاه
++ fast = schnell | سریع، تند
++ slow = langsam | آهسته، کند
++ travel = reisen | سفر کردن
++ trip = Reise, Ausflug | سفر، گردش
++ station = Bahnhof, Station | ایستگاه
++ ticket = Fahrkarte, Ticket | بلیت
++ holiday = Urlaub, Feiertag | تعطیلات، روز تعطیل
++ camera = Kamera | دوربین
++ body = Körper | بدن
++ head = Kopf | سر
++ face = Gesicht | صورت، چهره
++ eye = Auge | چشم
++ ear = Ohr | گوش
++ nose = Nase | بینی، دماغ
++ mouth = Mund | دهان
++ hand = Hand | دست
++ leg = Bein | پا (از ران تا مچ)
++ foot = Fuß | پا (از مچ به پایین)
++ back = Rücken, zurück | کمر، پشت، به عقب
++ doctor = Arzt, Ärztin | پزشک، دکتر
++ nurse = Krankenpfleger, Krankenschwester | پرستار
++ sick = krank | بیمار، مریض
++ healthy = gesund | سالم، تندرست
++ medicine = Medikament, Medizin | دارو، پزشکی
++ headache = Kopfschmerzen | سردرد
++ fever = Fieber | تب
++ hurt = wehtun, verletzen | درد کردن، آسیب زدن
++ snow = Schnee, schneien | برف، برف آمدن
++ wind = Wind | باد
++ cloud = Wolke | ابر
++ sunny = sonnig | آفتابی
++ date = Datum, Verabredung | تاریخ، قرار ملاقات
++ season = Jahreszeit | فصل
++ spring = Frühling | بهار
++ party = Party, Feier | مهمانی، جشن
++ driver = Fahrer, Fahrerin | راننده
++ engineer = Ingenieur, Ingenieurin | مهندس
++ singer = Sänger, Sängerin | خواننده
++ farmer = Bauer, Bäuerin | کشاورز
++ worker = Arbeiter, Arbeiterin | کارگر
++ actor = Schauspieler | بازیگر، هنرپیشه
++ meeting = Besprechung, Treffen | جلسه، ملاقات
++ desk = Schreibtisch | میز کار، میز تحریر
++ busy = beschäftigt | مشغول، شلوغ
++ finish = beenden, fertig machen | تمام کردن
++ class = Klasse, Unterricht | کلاس
++ lesson = Unterricht, Lektion | درس، جلسه‌ی درس
++ book = Buch | کتاب
++ notebook = Heft, Notizbuch | دفتر، دفترچه
++ pen = Kugelschreiber, Stift | خودکار، قلم
++ pencil = Bleistift | مداد
++ language = Sprache | زبان
++ word = Wort | کلمه، واژه
++ sentence = Satz | جمله
++ read = lesen | خواندن
++ write = schreiben | نوشتن
++ listen = zuhören, hören | گوش دادن
++ learn = lernen | یاد گرفتن
++ understand = verstehen | فهمیدن
++ call = anrufen, rufen | زنگ زدن، صدا زدن
++ letter = Brief, Buchstabe | نامه، حرف الفبا
++ address = Adresse | آدرس، نشانی
++ talk = sprechen, reden | حرف زدن، صحبت کردن
++ hobby = Hobby | سرگرمی
++ music = Musik | موسیقی، موزیک
++ sport = Sport | ورزش
++ football = Fußball | فوتبال
++ picture = Bild, Foto | عکس، تصویر
++ game = Spiel | بازی
++ relax = sich entspannen | استراحت کردن، آرام شدن
++ angry = wütend, böse | عصبانی، خشمگین
++ funny = lustig, komisch | خنده‌دار، بامزه
++ afraid = ängstlich | ترسیده
++ cat = Katze | گربه
++ horse = Pferd | اسب
++ cow = Kuh | گاو
++ flower = Blume | گل
++ fifty = fünfzig | پنجاه
++ first = erste, zuerst | اول، اولین
++ second = zweite, Sekunde | دوم، ثانیه
++ say = sagen | گفتن
++ see = sehen | دیدن
++ use = benutzen | استفاده کردن
++ give = geben | دادن
++ take = nehmen | گرفتن، برداشتن
++ find = finden | پیدا کردن
++ help = helfen | کمک کردن
++ study = lernen, studieren | درس خواندن
++ single = ledig | مجرد
++ country = Land | کشور
++ town = Stadt | شهر، شهر کوچک
++ cinema = Kino | سینما
++ theater = Theater | تئاتر
++ toilet = Toilette | دستشویی، توالت
++ market = Markt | بازار
++ uncle = Onkel | عمو، دایی
++ aunt = Tante | خاله، عمه
++ cousin = Cousin, Cousine | دخترعمو، پسرعمو، دخترخاله، پسرخاله و مانند این‌ها
++ parent = Vater oder Mutter | پدر یا مادر
++ grandfather = Großvater | پدربزرگ
++ grandmother = Großmutter | مادربزرگ
++ two = zwei | دو
++ one = eins, ein | یک
++ village = Dorf | روستا، ده
++ door = Tür | در
++ friend = Freund, Freundin | دوست
++ bedroom = Schlafzimmer | اتاق خواب
++ winter = Winter | زمستان
++ autumn = Herbst | پاییز
++ summer = Sommer | تابستان
++ truck = Lastwagen, LKW | کامیون
++ car = Auto, Wagen | ماشین، اتومبیل
++ airport = Flughafen | فرودگاه
++ animal = Tier | حیوان، جانور
++ sad = traurig | غمگین، ناراحت
++ movie = Film | فیلم
++ money = Geld | پول
++ price = Preis | قیمت
++ neck = Hals, Nacken | گردن
++ expensive = teuer | گران
++ church = Kirche | کلیسا

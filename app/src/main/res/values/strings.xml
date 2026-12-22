@@ -1056,7 +1056,7 @@
     <string name="learn">Learn</string>
     <string name="learn_today">Today\'s lesson</string>
     <string name="learn_today_done">Today\'s lesson · done</string>
-    <string name="learn_today_title">%1$s · Unit %2$d</string>
+    <string name="learn_today_title">%1$s · %2$s</string>
     <string name="learn_today_done_title">Well done. Practise more?</string>
     <string name="learn_step_words">New words: %1$d · unit %2$d</string>
     <string name="learn_step_grammar">Grammar: \u2068%1$s\u2069</string>
@@ -1089,6 +1089,7 @@
     <string name="learn_units_done">%1$d earlier steps</string>
     <string name="learn_units_more">%1$d more steps in this level</string>
     <string name="learn_unit">Unit %1$d</string>
+    <string name="learn_unit_theme">Unit %1$d · %2$s</string>
     <string name="learn_unit_count">%1$d/%2$d</string>
     <string name="learn_unit_locked">Unit %1$d comes first: some of its words are still new.</string>
     <string name="learn_unit_locked_short">Not open yet</string>
@@ -1225,6 +1226,10 @@
         <item quantity="other">Streak: %1$d days in a row</item>
     </plurals>
     <string name="gx_level_complete">%1$s complete</string>
+    <plurals name="gx_level_new">
+        <item quantity="one">%1$d new lesson</item>
+        <item quantity="other">%1$d new lessons</item>
+    </plurals>
     <string name="gx_certificate">Certificate</string>
     <string name="gx_certificate_desc">Certificate for %1$s</string>
     <string name="gx_cert_head">Certificate of completion</string>
@@ -1298,8 +1303,8 @@
     <string name="gx_find_level_title">Not sure where to start?</string>
     <string name="gx_find_level_note">A short test finds your level.</string>
     <string name="gx_placement_title">Which level are you?</string>
-    <string name="gx_placement_note">About 15 questions, from A1 up to B2. Two wrong answers in a level end the test. Then you can mark the lessons below your level as known and start at the right lesson.</string>
-    <string name="gx_placement_note_fa">این آزمون حدود ۱۵ سؤال از سطح A1 تا B2 دارد. اگر در یک سطح دو جواب غلط بدهید، آزمون تمام می‌شود و برنامه سطح مناسب شما را پیشنهاد می‌کند.</string>
+    <string name="gx_placement_note">About 15 questions on grammar and words, from A1 up to B2. Two wrong answers in a level end the test. Then you can mark the lessons below your level as known and start at the right lesson.</string>
+    <string name="gx_placement_note_fa">این آزمون حدود ۱۵ سؤال گرامر و واژه از سطح A1 تا B2 دارد. اگر در یک سطح دو جواب غلط بدهید، آزمون تمام می‌شود و برنامه سطح مناسب شما را پیشنهاد می‌کند.</string>
     <string name="gx_placement_start">Start the test</string>
     <string name="gx_placement_progress">Find my level · %1$d</string>
     <string name="gx_placement_level">Level %1$s · %2$s</string>
@@ -1322,8 +1327,8 @@
     <string name="gx_placement_keep">Keep %1$s</string>
     <string name="gx_placement_kept">Your %1$s level stays %2$s. You can change it in Me.</string>
     <string name="gx_placement_dont_know">I don\'t know yet</string>
-    <string name="gx_placement_leave">Leave the test? Your answers so far are lost.</string>
-    <string name="gx_placement_leave_yes">Leave</string>
+    <string name="gx_placement_continue">Continue the test</string>
+    <string name="gx_placement_anew">Start again</string>
     <!-- phase34: one My mistakes (words and grammar), one streak, the full Progress screen -->
     <string name="mx_title_n">My mistakes · %1$d</string>
     <string name="mx_words">Words</string>

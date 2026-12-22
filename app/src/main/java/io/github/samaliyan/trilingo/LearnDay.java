@@ -95,13 +95,21 @@ final class LearnDay {
     /** The first step not done, or -1. */
     final int open;
 
+    /** The units the grammar lessons are spread over: those by theme (A1) and half of the others; all where no unit has a theme. */
+    static int over(List<Course.Entry> words, int units) {
+        int themed = 0;
+        for (Course.Entry e : words) if (!e.theme.isEmpty()) themed++;
+        int first = themed / Course.UNIT;
+        return first == 0 ? units : first + (units - first) / 2;
+    }
+
     LearnDay(Course course, Lang l, List<Course.Entry> level, List<Grammar.Lesson> lessons, GrammarProgress gp, Today t, long now) {
         course.newDay(l, now);
         course.settle(l, level, t.card);
         words = course.arranged(l, level, t.formerly);
         units = Course.units(words);
         cur = course.currentUnit(l, units);
-        path = LearnPath.of(units.size(), lessons.size());
+        path = LearnPath.of(units.size(), lessons.size(), over(words, units.size()));
         here = LearnPath.current(path, cur);
         met = course.introduced(l, words);
         allMet = met >= words.size();

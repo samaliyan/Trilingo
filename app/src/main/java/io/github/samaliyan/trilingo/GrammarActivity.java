@@ -418,7 +418,10 @@ public final class GrammarActivity extends Activity {
             medal.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
             badge.addView(medal, new LinearLayout.LayoutParams(ui.dp(18), ui.dp(18)));
             TextView bt = ui.line(13, GrammarViews.green(ui), Ui.MEDIUM);
-            bt.setText(getString(R.string.gx_level_complete, level));
+            // earned before lessons were added to the level: how many of them wait
+            int left = ls.size() - done;
+            bt.setText(left <= 0 ? getString(R.string.gx_level_complete, level)
+                    : getResources().getQuantityString(R.plurals.gx_level_new, left, left));
             LinearLayout.LayoutParams btp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             btp.leftMargin = ui.dp(6);
             badge.addView(bt, btp);

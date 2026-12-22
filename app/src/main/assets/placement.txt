@@ -1,0 +1,108 @@
+# "Find my level": the questions of the test (PlacementQuestions).
+# == language level
+# question | right answer | three wrong ones | the lesson it asks about ("word": vocabulary, no lesson)
+# Every question has exactly one right answer; a wrong one is what a learner of the level below would say.
+
+== de A1
+Ich ___ aus dem Iran. | komme | kommst | kommt | kommen | de-present-regular
+___ heißt du? – Ich heiße Sara. | Wie | Wer | Was | Wo | de-questions
+Wo ist ___ Tisch? | der | die | das | den | de-gender-articles
+Ich habe ___ Bruder. | einen | ein | eine | einem | de-nominative-accusative
+Am Samstag ___. | gehe ich schwimmen | ich gehe schwimmen | ich schwimmen gehe | gehe schwimmen ich | de-word-order-v2
+Mein Bruder ___ am Abend gern Filme. | sieht | seht | sehen | siehst | de-present-stem-change
+Ich muss morgen früh ___. | aufstehen | stehe auf | aufgestanden | stehen auf | de-modal-verbs
+Hast du keinen Hunger? – ___, ich habe großen Hunger. | Doch | Ja | Nein | Nicht | de-ja-nein-doch
+Meine Mutter und mein Vater sind meine ___. | Eltern | Geschwister | Kinder | Freunde | word
+Das Wetter ist schlecht. Ich nehme den ___ mit. | Regenschirm | Kühlschrank | Bahnhof | Löffel | word
+Ich habe Durst. Ich möchte etwas ___. | trinken | essen | schlafen | lesen | word
+
+== de A2
+Gestern ___ wir nach Hamburg gefahren. | sind | haben | werden | hat | de-perfekt
+Ich helfe ___ in der Küche. | meiner Mutter | meine Mutter | meinen Mutter | mein Mutter | de-dative-verbs
+Ich komme heute nicht, ___. | weil ich krank bin | weil ich bin krank | denn ich krank bin | weil bin ich krank | de-weil-dass
+Köln ist ___ als Bonn. | größer | großer | mehr groß | am größten | de-comparison
+Das Bild hängt ___ Wand. | an der | an die | an den | an das | de-two-way-prepositions
+Wir freuen ___ auf die Ferien. | uns | euch | sich | wir | de-reflexive-verbs
+Ich weiß nicht, ___ er heute kommt. | ob | wenn | als | denn | de-wenn-ob
+Ich suche einen ___ Mantel. | warmen | warmer | warme | warmem | de-adj-endings-mixed
+Der Zug hat zehn Minuten ___. | Verspätung | Abfahrt | Fahrplan | Gleis | word
+Ich habe morgen keine Zeit. Können wir den Termin ___? | verschieben | verlieren | vergleichen | verstehen | word
+Die Wohnung ist zu teuer. Wir zahlen 1200 Euro ___ im Monat. | Miete | Treppe | Adresse | Tür | word
+
+== de B1
+Das ist der Mann, ___ ich gestern geholfen habe. | dem | den | der | dessen | de-relative-clauses
+Wenn ich mehr Zeit ___, würde ich öfter kochen. | hätte | habe | hatte | hat | de-konjunktiv2
+Er geht früh ins Bett, ___ morgen fit zu sein. | um | damit | für | weil | de-um-zu-damit
+Das Haus ___ 1950 gebaut. | wurde | hat | hatte | würde | de-passive
+Ich interessiere mich sehr ___ Geschichte. | für | an | auf | über | de-verbs-prepositions
+___ ich gestern nach Hause kam, war niemand da. | Als | Wenn | Wann | Ob | de-temporal-clauses
+Wegen ___ sind wir zu Hause geblieben. | des schlechten Wetters | das schlechte Wetter | der schlechte Wetter | den schlechten Wetter | de-prep-genitive
+Können Sie mir sagen, ___? | wo der Bahnhof ist | wo ist der Bahnhof | wo der Bahnhof | ist wo der Bahnhof | de-indirect-questions
+Mit 45 von 100 Punkten hat sie die Prüfung leider nicht ___. | bestanden | verstanden | entstanden | gestanden | word
+Er hat seine Stelle verloren und ist jetzt ___. | arbeitslos | berufstätig | neugierig | großzügig | word
+Entschuldigung, ich habe mich ___. Ich finde mein Hotel nicht mehr. | verlaufen | verspätet | vertragen | verliebt | word
+
+== de B2
+Hätte ich das gewusst, ___ ich nicht gekommen. | wäre | hätte | würde | war | de-konjunktiv2-past
+___ er wenig verdient, gibt er viel Geld aus. | Obwohl | Trotzdem | Dennoch | Trotz | de-concessive
+Es regnete stark, ___ das Spiel nicht stattfand. | sodass | deshalb | trotzdem | daher | de-causal-connectors
+Der Minister sagte, er ___ keine andere Wahl. | habe | haben | hast | gehabt | de-konjunktiv1
+Der Vertrag ist bis Freitag ___. | zu unterschreiben | unterschreiben | zu unterschrieben | unterschreibend | de-passive-alternatives
+Wegen der ständig ___ Preise sparen viele Familien. | steigenden | gestiegene | steigende | zu steigen | de-participles-adjectives
+Man spart Energie, ___ man das Licht ausmacht. | indem | damit | trotzdem | deshalb | de-indem
+Eigentlich hätte ich den Bericht gestern ___. | schreiben müssen | müssen schreiben | schreiben gemusst | geschrieben müssen | de-konjunktiv2-past
+Die Regierung will ___ gegen die Luftverschmutzung ergreifen. | Maßnahmen | Maßstäbe | Mängel | Merkmale | word
+Sein Argument hat mich nicht ___. | überzeugt | übertrieben | überlegt | übersetzt | word
+Die Zahl der Unfälle ist ___, von 300 auf 180. | zurückgegangen | gestiegen | angewachsen | geblieben | word
+
+== en A1
+My sister ___ a teacher. | is | are | am | be | en-be
+___ you like coffee? | Do | Does | Are | Is | en-questions-do
+He ___ in a bank. | works | work | working | is work | en-present-simple
+There ___ two windows in my room. | are | is | be | have | en-there-is
+I have ___ old car. | an | a | some | any | en-articles
+___ book is this? – It's Tom's. | Whose | Who | Where | When | en-question-words
+We can't ___ to the party. | come | to come | coming | comes | en-can
+The meeting is ___ Monday. | on | in | at | to | en-prepositions-time-place
+I'm thirsty. Can I have some ___? | water | bread | shoes | rain | word
+My mother's brother is my ___. | uncle | aunt | cousin | grandfather | word
+It's very cold. Put on your ___. | coat | window | plate | ticket | word
+
+== en A2
+I ___ to the cinema last night. | went | go | have gone | was go | en-past-simple
+She has ___ been to London. | never | ago | yet | last year | en-present-perfect
+This bag is ___ than that one. | cheaper | more cheap | cheapest | cheap | en-comparatives
+I was cooking when the phone ___. | rang | rings | ring | has rung | en-past-continuous
+You ___ smoke here. It's forbidden. | mustn't | don't have to | needn't | wouldn't | en-modals-obligation
+I enjoy ___ to music. | listening | to listen | listen | listened | en-gerund-infinitive-basic
+I'll call you when I ___ home. | get | will get | got | getting | en-future-time-clauses
+He plays the piano very ___. | well | good | goodly | nice | en-adverbs
+I'd like to ___ this book. Where do I pay? | buy | sell | write | lend | word
+The film was so ___ that I fell asleep. | boring | exciting | funny | famous | word
+You need a ___ to travel to another country. | passport | receipt | recipe | postcard | word
+
+== en B1
+If I ___ more money, I would travel more. | had | have | would have | has | en-conditional-2
+The bridge ___ in 1890. | was built | built | has been built | is building | en-passive
+That's the woman ___ son plays football with mine. | whose | who | which | who's | en-relative-clauses
+I've been living here ___ 2015. | since | for | from | during | en-present-perfect-continuous
+She told me ___ late. | not to be | don't be | not being | to don't be | en-reported-questions-commands
+When we got there, the film ___. | had already started | has already started | already starts | is already started | en-past-perfect
+I'm not used to ___ up so early. | getting | get | got | gets | en-used-to
+You've met my brother, ___? | haven't you | didn't you | don't you | aren't you | en-question-tags
+Smoking is bad for you. You should ___. | give it up | put it on | turn it up | pick it up | word
+The flight was ___ because of the storm. | cancelled | refused | denied | forgiven | word
+She has a lot of ___: she has worked at three schools. | experience | experiment | expert | expense | word
+
+== en B2
+If she had left earlier yesterday, she ___ the train. | would have caught | would catch | had caught | will have caught | en-conditional-3-mixed
+I wish I ___ that yesterday. | hadn't said | didn't say | haven't said | wouldn't say | en-wish
+He ___ have left: his car is still here. | can't | mustn't | doesn't | isn't | en-modals-past
+We had the roof ___ last month. | repaired | repair | to repair | repairing | en-causative
+___ it was raining, they went for a walk. | Although | Despite | However | In spite | en-linking-contrast
+By next June I ___ here for ten years. | will have worked | will work | have worked | am working | en-future-continuous-perfect
+You can borrow my car ___ you bring it back by six. | as long as | unless | in case | otherwise | en-if-alternatives
+He was accused ___ the money. | of stealing | to steal | for stealing | that he stole | en-reporting-patterns
+The company plans to ___ fifty new workers. | take on | take off | take up | take after | word
+The new law will ___ into force in May. | come | make | do | get | word
+His story was so ___ that nobody believed it. | far-fetched | convincing | straightforward | reliable | word

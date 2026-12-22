@@ -116,7 +116,7 @@ final class CourseWords {
             {"yes", "ja", "بله، آره"}, {"no", "nein", "نه، خیر"},
             {"Monday", "Montag", "دوشنبه"}, {"Tuesday", "Dienstag", "سه‌شنبه"}, {"Wednesday", "Mittwoch", "چهارشنبه"},
             {"Thursday", "Donnerstag", "پنج‌شنبه"}, {"Friday", "Freitag", "جمعه"}, {"Saturday", "Samstag", "شنبه"},
-            {"Sunday", "Sonntag", "یک‌شنبه"}, {"January", "Januar", "ژانویه"}, {"February", "Februar", "فوریه"},
+            {"Sunday", "Sonntag", "یکشنبه"}, {"January", "Januar", "ژانویه"}, {"February", "Februar", "فوریه"},
             {"March", "März", "مارس (ماه)"}, {"April", "April", "آوریل"}, {"May", "Mai", "مه (ماه)"}, {"June", "Juni", "ژوئن"},
             {"July", "Juli", "ژوئیه"}, {"August", "August", "اوت (ماه)"}, {"September", "September", "سپتامبر"},
             {"October", "Oktober", "اکتبر"}, {"November", "November", "نوامبر"}, {"December", "Dezember", "دسامبر"}};
@@ -168,7 +168,7 @@ final class CourseWords {
 
     /** The meaning of an added word that is not taken from the dictionary (as a saved word keeps it), or null. */
     static String meaning(Lang l, String word) {
-        if (l == Lang.EN) for (String[] m : MEANINGS_EN) if (m[0].equals(word)) return m[1] + "\n" + m[2];
+        if (l == Lang.EN) for (String[] m : MEANINGS_EN) if (m[0].equals(word)) return m[2] + "\n" + m[1];      // Persian first, as the dictionary has it
         return null;
     }
 

@@ -1,0 +1,933 @@
+# en_more_B2_C1: lessons added in 2.07. Format: Grammar.java
+=== en-relative-prepositions
+level: B2
+cat: sentences
+since: 2.07
+title.fa: حرف اضافه در جمله‌ی موصولی: in which، to whom، most of whom
+title.en: Relative clauses with prepositions: in which, to whom, most of whom
+title.de: Relativsätze mit Präposition: in which, to whom, most of whom
+keys: in which, to whom, for which, with whom, on which, at which, most of whom, some of which, both of whom, two of whom, the reason why, whom, preposition at the end, relative clause with preposition, جمله موصولی با حرف اضافه, که در آن به انگلیسی, کسی که با او به انگلیسی, که بیشترشان به انگلیسی, whom یعنی چه, in that یا in which, جای حرف اضافه در جمله موصولی, Relativsatz mit Präposition, in dem, mit dem, von denen, der Grund warum
+words: whom
+see: en-relative-clauses, en-relative-non-defining, en-wh-ever
+after: en-wh-ever
+--- fa
+گاهی فعل جمله‌ی موصولی حرف اضافه می‌خواهد، مثل live in. این حرف اضافه دو جا می‌آید:
+
+• در انگلیسی روزمره آخر جمله‌ی موصولی می‌ماند و who، which یا that معمولاً حذف می‌شود: the house they live in.
+• در نوشته‌ی رسمی قبل از which (چیز) یا whom (شخص) می‌آید: the house in which they live، the man to whom I spoke.
+
+برای «بیشترشان» یا «دو نفرشان» می‌گوییم most of یا two of و بعد whom یا which: She has three brothers, two of whom live abroad.
+
+کلمه‌ی why بعد از the reason اختیاری است: the reason (why) I'm calling.
+
+اشتباه رایج: بعضی‌ها بعد از حرف اضافه that می‌آورند: the town in that I was born → the town in which I was born.
+
+اشتباه رایج: بعضی‌ها مثل فارسی («که در آن») it اضافه می‌کنند: the house we lived in it → the house we lived in.
+
+اشتباه رایج: بعضی‌ها دو جمله را با them وصل می‌کنند: He has two sons, both of them are doctors → He has two sons, both of whom are doctors.
+--- en
+Sometimes the verb of a relative clause needs a preposition, as in live in. It has two possible places:
+
+• In everyday English it stays at the end of the relative clause, and who, which or that is usually left out: the house they live in.
+• In formal writing it comes before which (things) or whom (people): the house in which they live, the man to whom I spoke.
+
+For "most of them" or "two of them" use most of or two of + whom or which: She has three brothers, two of whom live abroad.
+
+After the reason, why is optional: the reason (why) I'm calling.
+
+Common mistake: that after a preposition: the town in that I was born → the town in which I was born.
+
+Common mistake: an extra it, as in Persian: the house we lived in it → the house we lived in.
+
+Common mistake: joining two sentences with them: He has two sons, both of them are doctors → He has two sons, both of whom are doctors.
+--- de
+Manchmal braucht das Verb im Relativsatz eine Präposition, z. B. live in. Sie kann an zwei Stellen stehen:
+
+• Im Alltag bleibt sie am Ende des Relativsatzes, und who, which oder that fällt meist weg: the house they live in.
+• In formellen Texten steht sie vor which (Sachen) oder whom (Personen): the house in which they live, the man to whom I spoke.
+
+Für „von denen die meisten / zwei“ sagt man most of oder two of + whom oder which: She has three brothers, two of whom live abroad.
+
+Nach the reason kann why stehen oder wegfallen: the reason (why) I'm calling.
+
+Typischer Fehler: that nach einer Präposition: the town in that I was born → the town in which I was born.
+
+Typischer Fehler: ein überflüssiges it, wie im Persischen: the house we lived in it → the house we lived in.
+
+Typischer Fehler: zwei Sätze mit them verbinden: He has two sons, both of them are doctors → He has two sons, both of whom are doctors.
+--- summary.fa
+• در انگلیسی روزمره حرف اضافه آخر جمله‌ی موصولی می‌ماند: the house they live in.
+• در نوشته‌ی رسمی حرف اضافه قبل از which یا whom می‌آید، نه قبل از that: the house in which they live.
+• برای بخشی از یک گروه most of / two of + whom یا which می‌گوییم: three brothers, two of whom live abroad.
+--- summary.en
+• In everyday English the preposition stays at the end of the relative clause: the house they live in.
+• In formal writing it comes before which or whom, never before that: the house in which they live.
+• For part of a group use most of / two of + whom or which: three brothers, two of whom live abroad.
+--- summary.de
+• Im Alltag bleibt die Präposition am Ende des Relativsatzes: the house they live in.
+• Formell steht sie vor which oder whom, nie vor that: the house in which they live.
+• Für einen Teil einer Gruppe: most of / two of + whom oder which: three brothers, two of whom live abroad.
+--- table
+verb | everyday | formal
+live in | the house they live *in* | the house *in which* they live
+speak to | the man I spoke *to* | the man *to whom* I spoke
+wait for | the letter I waited *for* | the letter *for which* I waited
+work with | the people I work *with* | the people *with whom* I work
+rely on | the friends we rely *on* | the friends *on whom* we rely
+--- examples
+The village *in which* he grew up no longer exists. | روستایی که در آن بزرگ شد دیگر وجود ندارد. | Das Dorf, in dem er aufgewachsen ist, gibt es nicht mehr.
+The colleague *to whom* I sent the file is on holiday. | همکاری که فایل را برایش فرستادم در مرخصی است. | Der Kollege, dem ich die Datei geschickt habe, ist im Urlaub.
+The bus we were waiting *for* never came. | اتوبوسی که منتظرش بودیم اصلاً نیامد. | Der Bus, auf den wir gewartet haben, kam nie.
+Is this the flat you told me *about*? | این همان آپارتمانی است که درباره‌اش به من گفته بودی؟ | Ist das die Wohnung, von der du mir erzählt hast?
+We interviewed ten people, *most of whom* had no experience. | با ده نفر مصاحبه کردیم که بیشترشان تجربه‌ای نداشتند. | Wir haben zehn Leute interviewt, von denen die meisten keine Erfahrung hatten.
+Leila lent me five books, *two of which* I've already read. | لیلا پنج کتاب به من امانت داد که دو تایشان را تا حالا خوانده‌ام. | Leila hat mir fünf Bücher geliehen, von denen ich zwei schon gelesen habe.
+The hotel had several pools, *some of which* were closed. | هتل چند استخر داشت که بعضی‌هایشان بسته بودند. | Das Hotel hatte mehrere Pools, von denen einige geschlossen waren.
+My aunt has two daughters, *both of whom* study medicine. | عمه‌ام دو دختر دارد که هر دویشان پزشکی می‌خوانند. | Meine Tante hat zwei Töchter, die beide Medizin studieren.
+The tools *with which* they worked were very old. | ابزارهایی که با آن‌ها کار می‌کردند خیلی قدیمی بود. | Die Werkzeuge, mit denen sie arbeiteten, waren sehr alt.
+It is a decision *for which* nobody wants to take responsibility. | تصمیمی است که هیچ‌کس نمی‌خواهد مسئولیتش را قبول کند. | Es ist eine Entscheidung, für die niemand die Verantwortung übernehmen will.
+The reason *why* I'm calling is your application. | دلیل اینکه زنگ زده‌ام، درخواست کار شماست. | Der Grund, warum ich anrufe, ist Ihre Bewerbung.
+
+=== en-articles-general
+level: B2
+cat: articles
+since: 2.07
+title.fa: حرف تعریف در جمله‌های کلی: life، the life of a sailor، the rich
+title.en: Articles in general statements: life, the life of a sailor, the rich
+title.de: Artikel bei allgemeinen Aussagen: life, the life of a sailor, the rich
+keys: articles in general statements, generic article, abstract nouns, no article, zero article, life or the life, the rich, the poor, the unemployed, the elderly, the + adjective, society, nature, happiness, جمله‌ی کلی در انگلیسی, اسم انتزاعی, the قبل از اسم انتزاعی, life یا the life, پولدارها به انگلیسی, بیکارها به انگلیسی, کی the لازم نیست, dogs یا the dogs, abstrakte Nomen, Nullartikel, allgemeine Aussage, die Reichen, die Armen
+see: en-articles, en-articles-places, en-countable
+after: en-linking-contrast
+--- fa
+در انگلیسی حرف تعریف نشان می‌دهد که کلی حرف می‌زنیم یا درباره‌ی یک چیز مشخص:
+
+• وقتی کلی حرف می‌زنیم، اسم جمع و اسم غیرقابل‌شمارش حرف تعریف نمی‌گیرند: Dogs are loyal. Life is short.
+• وقتی با of یا جمله‌ی موصولی می‌گوییم منظورمان کدام است، معمولاً the می‌آید: the life of a sailor. اگر فقط صفت بیاید، the لازم نیست: modern life.
+• اسم مفرد با a / an هم می‌تواند کلی باشد: A child needs love. برای گونه‌های جانوران و اختراع‌ها the هم درست است: The tiger is in danger.
+• ترکیب the + صفت یعنی همه‌ی آدم‌های آن گروه و فعلش جمع است: The rich pay more tax. برای یک نفر می‌گوییم a rich man.
+
+اشتباه رایج: بعضی‌ها در جمله‌ی کلی هم قبل از life، love یا happiness حرف the می‌آورند: The life is beautiful → Life is beautiful.
+
+اشتباه رایج: بعضی‌ها a را جا می‌اندازند، چون فارسی حرف تعریف ندارد: She has good job → She has a good job.
+
+اشتباه رایج: بعضی‌ها در ترکیب the + صفت به صفت ‎-s‎ اضافه می‌کنند: the poors → the poor.
+--- en
+In English the article shows whether we are speaking in general or about one particular thing:
+
+• In general statements, plural and uncountable nouns have no article: Dogs are loyal. Life is short.
+• When of or a relative clause says which one we mean, we usually need the: the life of a sailor. With just an adjective there is no the: modern life.
+• A singular noun with a / an can be general too: A child needs love. For species and inventions the is also possible: The tiger is in danger.
+• the + adjective means all the people of that group and takes a plural verb: The rich pay more tax. One person is a rich man.
+
+Common mistake: the before life, love or happiness in general statements: The life is beautiful → Life is beautiful.
+
+Common mistake: leaving out a, because Persian needs no article: She has good job → She has a good job.
+
+Common mistake: a plural -s on the adjective: the poors → the poor.
+--- de
+Im Englischen zeigt der Artikel, ob man allgemein oder über etwas Bestimmtes spricht, oft anders als im Deutschen:
+
+• Allgemein stehen Nomen im Plural und unzählbare Nomen ohne Artikel: Dogs are loyal. Life is short (= Das Leben ist kurz).
+• Sagt of oder ein Relativsatz, was genau gemeint ist, braucht man meist the: the life of a sailor. Steht nur ein Adjektiv dabei, kommt kein the: modern life.
+• Auch ein Nomen im Singular mit a / an kann allgemein sein: A child needs love. Bei Tierarten und Erfindungen geht auch the: The tiger is in danger.
+• the + Adjektiv meint die ganze Gruppe, das Verb steht im Plural: The rich pay more tax. Eine Person: a rich man.
+
+Typischer Fehler: the vor life, love oder happiness in allgemeinen Aussagen: The life is beautiful → Life is beautiful.
+
+Typischer Fehler: a fehlt, weil das Persische keinen Artikel braucht: She has good job → She has a good job.
+
+Typischer Fehler: ein Plural-s am Adjektiv: the poors → the poor.
+--- summary.fa
+• در جمله‌ی کلی، اسم جمع و اسم غیرقابل‌شمارش حرف تعریف نمی‌گیرند: Life is short. I love dogs.
+• وقتی می‌گوییم منظورمان کدام است، the می‌آید: the life of a sailor.
+• ترکیب the + صفت یعنی یک گروه از آدم‌ها و فعلش جمع است: The rich pay more tax.
+• اسم مفرد قابل‌شمارش تنها نمی‌آید و کلمه‌ای مثل a یا the می‌خواهد: She has a good job.
+--- summary.en
+• In general statements, plural and uncountable nouns have no article: Life is short. I love dogs.
+• When we say which one we mean, use the: the life of a sailor.
+• the + adjective is a group of people with a plural verb: The rich pay more tax.
+• A singular countable noun does not stand alone: She has a good job.
+--- summary.de
+• Allgemein haben Nomen im Plural und unzählbare Nomen keinen Artikel: Life is short. I love dogs.
+• Ist gesagt, was genau gemeint ist, steht the: the life of a sailor.
+• the + Adjektiv ist eine Gruppe von Menschen mit Verb im Plural: The rich pay more tax.
+• Ein zählbares Nomen im Singular steht nicht allein: She has a good job.
+--- table
+noun | in general | one in particular
+life | *Life* is short. | *the life* of a sailor
+dogs | I love *dogs*. | *the dogs* next door
+money | *Money* isn't everything. | *the money* you lent me
+history | *History* is my subject. | *the history* of Iran
+coffee | *Coffee* keeps me awake. | *the coffee* in this cup
+--- examples
+*Life* is full of surprises. | زندگی پر از غافلگیری است. | Das Leben ist voller Überraschungen.
+He wrote a book about *the life* of a nurse. | کتابی درباره‌ی زندگی یک پرستار نوشت. | Er hat ein Buch über das Leben einer Krankenschwester geschrieben.
+My little sister is afraid of *dogs*. | خواهر کوچکم از سگ می‌ترسد. | Meine kleine Schwester hat Angst vor Hunden.
+*The dogs* next door bark at everyone. | سگ‌های خانه‌ی بغلی به همه پارس می‌کنند. | Die Hunde von nebenan bellen jeden an.
+You can't buy *happiness*. | خوشبختی را نمی‌شود خرید. | Glück kann man nicht kaufen.
+After only two weeks in Shiraz, she found *a good job*. | فقط دو هفته بعد از آمدنش به شیراز کار خوبی پیدا کرد. | Nach nur zwei Wochen in Schiras hat sie eine gute Stelle gefunden.
+*The unemployed* receive money from the state. | بیکارها از دولت پول می‌گیرند. | Arbeitslose bekommen Geld vom Staat.
+That restaurant is so expensive that only *the rich* eat there. | آن رستوران آن‌قدر گران است که فقط پولدارها آنجا غذا می‌خورند. | Das Restaurant ist so teuer, dass nur Reiche dort essen.
+Who invented *the telephone*? | تلفن را چه کسی اختراع کرد؟ | Wer hat das Telefon erfunden?
+*A* child learns a new language faster than an adult. | بچه زبان جدید را زودتر از آدم بزرگ یاد می‌گیرد. | Ein Kind lernt eine neue Sprache schneller als ein Erwachsener.
+Are you interested in *modern art*? | به هنر مدرن علاقه دارید؟ | Interessieren Sie sich für moderne Kunst?
+*The history* of this city goes back two thousand years. | تاریخ این شهر به دو هزار سال پیش برمی‌گردد. | Die Geschichte dieser Stadt reicht zweitausend Jahre zurück.
+
+=== en-reporting-patterns
+level: B2
+cat: verbs
+since: 2.07
+title.fa: نقل قول با فعل‌های دقیق‌تر: accuse، deny، refuse، suggest، apologise
+title.en: Reporting verbs and their patterns: accuse, deny, refuse, suggest, apologise
+title.de: Redewiedergabe mit genauen Verben: accuse, deny, refuse, suggest, apologise
+keys: reporting verbs, verb patterns, accuse of, blame for, apologise for, deny doing, admit doing, insist on, suggest doing, suggest that, warn not to, threaten to, refuse to, promise to, encourage to, offer to, پیشنهاد کرد به انگلیسی, متهم کردن به انگلیسی, عذرخواهی کرد به انگلیسی, انکار کردن, قول داد به انگلیسی, تهدید کردن, suggest me to go, بعد از suggest چه می‌آید, beschuldigen, leugnen, sich weigern, vorschlagen, sich entschuldigen
+words: accuse, blame, apologise, apologize, deny, admit, insist, suggest, warn, threaten, refuse, promise, encourage
+see: en-reported-speech, en-reported-questions-commands, en-gerund-after-prepositions, en-subjunctive
+after: en-causative
+--- fa
+به جای said می‌شود فعل دقیق‌تری آورد: قول داد، تهدید کرد، انکار کرد. هر فعل ساختار خودش را دارد:
+
+• بعد از promise، threaten و refuse فعل با to می‌آید: She refused to answer.
+• بعد از warn و encourage شخص + to می‌آید: He encouraged me to apply. She warned us not to swim there.
+• بعد از deny، admit، suggest، apologise for و insist on فعل ‎-ing‎ می‌گیرد: He denied taking the money. She apologised for being late.
+• در accuse … of و blame … for شخص قبل از حرف اضافه می‌آید: They accused him of lying.
+
+بعد از deny، admit، suggest، insist و promise جمله با that هم درست است: She suggested that we take a taxi.
+
+اشتباه رایج: بعضی‌ها «به من پیشنهاد کرد بروم» را کلمه‌به‌کلمه ترجمه می‌کنند: He suggested me to go → He suggested that I go.
+
+اشتباه رایج: بعضی‌ها بعد از accuse به جای of کلمه‌ی to می‌آورند: They accused him to steal → They accused him of stealing.
+
+اشتباه رایج: بعضی‌ها to را بعد از apologise جا می‌اندازند: I apologised her → I apologised to her.
+--- en
+Instead of said you can use a verb that tells us what the person did: promised, threatened, denied. Each verb has its own pattern:
+
+• promise, threaten and refuse + to: She refused to answer.
+• warn and encourage + person + to: He encouraged me to apply. She warned us not to swim there.
+• deny, admit, suggest, apologise for and insist on + -ing: He denied taking the money. She apologised for being late.
+• With accuse … of and blame … for, the person comes before the preposition: They accused him of lying.
+
+After deny, admit, suggest, insist and promise a that-clause is correct too: She suggested that we take a taxi.
+
+Common mistake: a person + to after suggest, translated word for word from Persian: He suggested me to go → He suggested that I go.
+
+Common mistake: to after accuse, which needs of: They accused him to steal → They accused him of stealing.
+
+Common mistake: no to between apologise and the person: I apologised her → I apologised to her.
+--- de
+Statt said kann man ein Verb nehmen, das sagt, was jemand getan hat: versprochen, gedroht, bestritten. Jedes Verb hat sein eigenes Muster:
+
+• promise, threaten und refuse + to: She refused to answer.
+• warn und encourage + Person + to: He encouraged me to apply. She warned us not to swim there.
+• deny, admit, suggest, apologise for und insist on + -ing: He denied taking the money. She apologised for being late.
+• Bei accuse … of und blame … for steht die Person vor der Präposition: They accused him of lying.
+
+Nach deny, admit, suggest, insist und promise ist auch ein that-Satz richtig: She suggested that we take a taxi.
+
+Typischer Fehler: Person + to nach suggest, wörtlich aus dem Persischen: He suggested me to go → He suggested that I go.
+
+Typischer Fehler: to nach accuse, das of braucht: They accused him to steal → They accused him of stealing.
+
+Typischer Fehler: Zwischen apologise und der Person fehlt to: I apologised her → I apologised to her.
+--- summary.fa
+• بعد از promise، threaten و refuse فعل با to می‌آید: She refused to answer.
+• بعد از deny، admit، suggest و بعد از حرف اضافه فعل ‎-ing‎ می‌گیرد: He denied taking it. She insisted on paying.
+• شخص بعد از warn، encourage، accuse و blame بدون حرف اضافه می‌آید: They accused him of lying.
+• بعد از suggest ساختار «شخص + to» نمی‌آید: He suggested that I go.
+--- summary.en
+• promise, threaten and refuse + to: She refused to answer.
+• deny, admit, suggest and all prepositions + -ing: He denied taking it. She insisted on paying.
+• After warn, encourage, accuse and blame the person follows directly: They accused him of lying.
+• No person + to after suggest: He suggested that I go.
+--- summary.de
+• promise, threaten und refuse + to: She refused to answer.
+• deny, admit, suggest und alle Präpositionen + -ing: He denied taking it. She insisted on paying.
+• Nach warn, encourage, accuse und blame folgt die Person direkt: They accused him of lying.
+• Nach suggest nie Person + to: He suggested that I go.
+--- table
+base | what follows | example
+refuse | to do | He *refused to pay* the bill.
+encourage | someone to do | They *encouraged me to apply* for it.
+deny | doing | She *denied taking* the money.
+insist | on doing | He *insisted on driving* us home.
+accuse | someone of doing | They *accused him of lying*.
+blame | someone for doing | She *blamed me for losing* it.
+apologise | for doing | He *apologised for shouting* at us.
+--- examples
+My uncle refused *to lend* me his car. | عمویم حاضر نشد ماشینش را به من قرض بدهد. | Mein Onkel weigerte sich, mir sein Auto zu leihen.
+They accused him *of stealing* the documents. | او را متهم کردند که مدارک را دزدیده است. | Sie beschuldigten ihn, die Unterlagen gestohlen zu haben.
+She apologised *for arriving* so late. | عذرخواهی کرد که این‌قدر دیر رسیده است. | Sie entschuldigte sich dafür, dass sie so spät gekommen war.
+Our neighbour insisted *on paying* for the damage. | همسایه‌مان اصرار کرد که پول خسارت را بدهد. | Unser Nachbar bestand darauf, den Schaden zu bezahlen.
+The driver denied *using* his phone. | راننده انکار کرد که از گوشی‌اش استفاده کرده است. | Der Fahrer bestritt, sein Handy benutzt zu haben.
+Sara suggested *meeting* at the station. | سارا پیشنهاد کرد در ایستگاه همدیگر را ببینیم. | Sara schlug vor, dass wir uns am Bahnhof treffen.
+The manager admitted *making* a mistake. | مدیر قبول کرد که اشتباه کرده است. | Der Manager gab zu, einen Fehler gemacht zu haben.
+The guide warned us *not to drink* the water. | راهنما به ما هشدار داد که آن آب را نخوریم. | Der Reiseleiter warnte uns davor, das Wasser zu trinken.
+He threatened *to call* the police. | تهدید کرد که به پلیس زنگ می‌زند. | Er drohte, die Polizei zu rufen.
+My teacher encouraged me *to apply* for the scholarship. | معلمم تشویقم کرد که برای بورسیه اقدام کنم. | Meine Lehrerin ermutigte mich, mich um das Stipendium zu bewerben.
+Ali blamed his sister *for breaking* the vase. | علی شکستن گلدان را گردن خواهرش انداخت. | Ali gab seiner Schwester die Schuld daran, dass die Vase kaputt war.
+You promised *not to tell* anyone! | قول داده بودی به کسی نگویی! | Du hast versprochen, es niemandem zu sagen!
+
+=== en-worth-no-point
+level: B2
+cat: verbs
+since: 2.07
+title.fa: ارزش، فایده، سختی و احتمال: worth doing، no point in doing، can't help doing، likely to
+title.en: worth doing, no point in doing, can't help doing, likely to
+title.de: worth doing, no point in doing, can't help doing, likely to: Wert, Sinn, Mühe, Wahrscheinlichkeit
+keys: worth doing, worth it, not worth, no use, no good, no point in, there's no point, have trouble doing, have difficulty doing, can't help doing, spend time doing, waste time doing, bound to, likely to, ارزش دیدن دارد به انگلیسی, ارزشش را دارد به انگلیسی, فایده ندارد به انگلیسی, نتوانستم جلوی خنده‌ام را بگیرم, به احتمال زیاد, worth to see یا worth seeing, وقت گذاشتن به انگلیسی, es lohnt sich, es hat keinen Sinn, Schwierigkeiten haben, nicht anders können, bestimmt, wahrscheinlich
+words: worth, bound, likely, unlikely
+see: en-gerund-infinitive, en-gerund-after-prepositions, en-modals-possibility
+after: en-reporting-patterns
+--- fa
+این عبارت‌ها ارزش، فایده، سختی یا احتمال یک کار را نشان می‌دهند. بعد از بیشترشان فعل ‎-ing‎ می‌گیرد:
+
+• عبارت be worth یعنی «ارزش داشتن»: The museum is worth visiting.
+• عبارت‌های it's no use، it's no good و there's no point (in) یعنی «فایده‌ای ندارد»: There's no point (in) waiting.
+• عبارت have trouble / difficulty یعنی کاری را به‌سختی انجام دادن: I had trouble finding the house.
+• عبارت can't help یعنی «نمی‌توانم جلوی خودم را بگیرم»: I couldn't help laughing.
+• بعد از spend یا waste + زمان هم همین‌طور است: She spends hours reading.
+
+ولی بعد از bound (حتماً) و likely (به احتمال زیاد) فعل با to می‌آید: It's bound to rain. He's likely to be late.
+
+اشتباه رایج: بعضی‌ها بعد از worth کلمه‌ی to یا ضمیر اضافه می‌آورند: The film is worth to see it → The film is worth seeing.
+
+اشتباه رایج: بعضی‌ها بعد از spend + زمان هم to می‌آورند: I spent an hour to write it → I spent an hour writing it.
+
+نکته: برای «ارزشش را دارد» می‌گوییم It's worth it.
+--- en
+These expressions are about the value, use, difficulty and probability of doing something. Most of them are followed by -ing:
+
+• be worth = be good or useful enough: The museum is worth visiting.
+• it's no use, it's no good and there's no point (in) = it won't help: There's no point (in) waiting.
+• have trouble / difficulty = do something with effort: I had trouble finding the house.
+• can't help = be unable to stop yourself: I couldn't help laughing.
+• spend or waste + time works in the same way: She spends hours reading.
+
+But bound (= certain) and likely (= probable) are followed by to: It's bound to rain. He's likely to be late.
+
+Common mistake: to or an extra pronoun after worth: The film is worth to see it → The film is worth seeing.
+
+Common mistake: to after spend + time: I spent an hour to write it → I spent an hour writing it.
+
+Note: without a verb we say It's worth it.
+--- de
+Bei diesen Wendungen geht es um Wert, Sinn, Mühe und Wahrscheinlichkeit. Nach den meisten steht -ing:
+
+• be worth = sich lohnen: The museum is worth visiting.
+• it's no use, it's no good und there's no point (in) = es hat keinen Sinn: There's no point (in) waiting.
+• have trouble / difficulty = Mühe haben: I had trouble finding the house.
+• can't help = nicht anders können: I couldn't help laughing.
+• Genauso nach spend oder waste + Zeit: She spends hours reading.
+
+Nach bound (= bestimmt) und likely (= wahrscheinlich) steht aber to: It's bound to rain. He's likely to be late.
+
+Typischer Fehler: to oder ein überflüssiges Pronomen nach worth: The film is worth to see it → The film is worth seeing.
+
+Typischer Fehler: to nach spend + Zeit: I spent an hour to write it → I spent an hour writing it.
+
+Hinweis: Ohne Verb sagt man It's worth it (= Es lohnt sich).
+--- summary.fa
+• بعد از worth، no use، no point (in)، have trouble و can't help فعل ‎-ing‎ می‌گیرد: The museum is worth visiting.
+• بعد از spend / waste + زمان هم همین‌طور است: She spends hours reading.
+• بعد از bound و likely فعل با to می‌آید: It's bound to rain.
+--- summary.en
+• worth, no use, no point (in), have trouble and can't help + -ing: The museum is worth visiting.
+• spend / waste + time + -ing: She spends hours reading.
+• bound and likely + to: It's bound to rain.
+--- summary.de
+• worth, no use, no point (in), have trouble und can't help + -ing: The museum is worth visiting.
+• spend / waste + Zeit + -ing: She spends hours reading.
+• bound und likely + to: It's bound to rain.
+--- table
+expression | next verb | example
+be worth | -ing | It's *worth trying*.
+it's no use | -ing | It's *no use crying*.
+there's no point in | -ing | There's *no point in waiting*.
+have trouble | -ing | I *have trouble sleeping*.
+can't help | -ing | I *couldn't help smiling*.
+spend time | -ing | He *spends hours cooking*.
+be bound | to + verb | She's *bound to win*.
+be likely | to + verb | It's *likely to snow*.
+--- examples
+The castle is worth *visiting*, even in winter. | قلعه ارزش دیدن دارد، حتی در زمستان. | Die Burg ist einen Besuch wert, sogar im Winter.
+It's *no use* calling him now; he's asleep. | الان زنگ زدن به او فایده‌ای ندارد. خواب است. | Es hat keinen Zweck, ihn jetzt anzurufen. Er schläft.
+There's no point *in asking* her; she doesn't know either. | پرسیدن از او فایده‌ای ندارد. او هم نمی‌داند. | Es hat keinen Sinn, sie zu fragen. Sie weiß es auch nicht.
+I had trouble *finding* a parking space. | به‌سختی جای پارک پیدا کردم. | Ich hatte Mühe, einen Parkplatz zu finden.
+Do you have difficulty *hearing* people on the phone? | پشت تلفن صدای بقیه را سخت می‌شنوید؟ | Haben Sie Schwierigkeiten, andere am Telefon zu verstehen?
+Mina couldn't help *laughing* when she saw my hat. | مینا وقتی کلاهم را دید نتوانست جلوی خنده‌اش را بگیرد. | Mina musste einfach lachen, als sie meinen Hut sah.
+My son spends hours *building* model planes. | پسرم ساعت‌ها وقتش را صرف ساختن ماکت هواپیما می‌کند. | Mein Sohn baut stundenlang Modellflugzeuge.
+We wasted the whole morning *looking* for my passport. | کل صبحمان با گشتن دنبال گذرنامه‌ام تلف شد. | Wir haben den ganzen Morgen mit der Suche nach meinem Pass vergeudet.
+He never studies, so he's bound *to fail* the exam. | اصلاً درس نمی‌خواند، پس حتماً در امتحان رد می‌شود. | Er lernt nie, also fällt er bestimmt durch die Prüfung.
+Trains are likely *to be* late tomorrow because of the snow. | فردا به خاطر برف به احتمال زیاد قطارها تأخیر دارند. | Wegen des Schnees haben die Züge morgen wahrscheinlich Verspätung.
+Is it worth *repairing* this old laptop? | می‌ارزد این لپ‌تاپ قدیمی را تعمیر کنیم؟ | Lohnt es sich, diesen alten Laptop zu reparieren?
+The climb was hard, but the view was *worth it*. | بالا رفتن سخت بود، ولی منظره‌اش ارزشش را داشت. | Der Aufstieg war anstrengend, aber die Aussicht war es wert.
+
+=== en-agreement
+level: B2
+cat: verbs
+since: 2.07
+title.fa: فعل مفرد یا جمع؟ a number of … are، the number of … is، one of the … is
+title.en: Singular or plural verb? a number of … are, the number of … is, one of the … is
+title.de: Verb im Singular oder Plural? a number of … are, the number of … is, one of the … is
+keys: subject-verb agreement, singular or plural verb, a number of, the number of, one of the, everyone is, everyone are, neither nor, either of, police are, news is, team is or are, collective nouns, two years is, هماهنگی فاعل و فعل, مطابقت فعل و فاعل, فعل مفرد یا جمع در انگلیسی, فرق a number of و the number of, police is یا police are, everyone is یا are, news مفرد است یا جمع, Kongruenz, Subjekt und Verb, Verb im Singular, die Polizei, eine Reihe von, die Zahl der
+words: police, news, everyone, everybody, maths, politics
+see: en-both-either-neither, en-indefinite-pronouns, en-countable
+after: en-articles-general
+--- fa
+گاهی از ظاهر فاعل معلوم نیست فعلش مفرد است یا جمع:
+
+• عبارت a number of (تعدادی) فعل جمع می‌گیرد و the number of (تعدادِ) فعل مفرد: A number of people are waiting. The number of users is growing.
+• بعد از everyone، nobody، each و one of the + اسم جمع فعل مفرد می‌آید: One of the windows is broken. در نوشته‌ی رسمی either of و neither of هم همین‌طورند.
+• در neither … nor فعل با اسم نزدیک‌تر هماهنگ می‌شود: Neither Tom nor his parents were there.
+• کلمه‌های news و maths و مقدار زمان یا پول مفردند، ولی police جمع است: Two years is a long time. The police are here.
+• کلمه‌هایی مثل team در آمریکا معمولاً فعل مفرد می‌گیرند و در بریتانیا مفرد یا جمع: The team is / are playing well.
+
+اشتباه رایج: بعضی‌ها فعل را با اسم جمعِ کنارش هماهنگ می‌کنند، نه با one: One of my friends live here → One of my friends lives here.
+
+اشتباه رایج: بعضی‌ها با everyone، مثل «همه» در فارسی، فعل جمع می‌آورند: Everyone are here → Everyone is here.
+--- en
+It is not always clear whether a subject needs a singular or a plural verb:
+
+• a number of (= some) takes a plural verb, the number of (= the figure) a singular one: A number of people are waiting. The number of users is growing.
+• everyone, nobody, each and one of the + plural noun take a singular verb: One of the windows is broken. In formal writing so do either of and neither of.
+• With neither … nor the verb agrees with the nearer noun: Neither Tom nor his parents were there.
+• news, maths and an amount of time or money count as singular, but police is plural: Two years is a long time. The police are here.
+• Words like team are usually singular in American English, singular or plural in British English: The team is / are playing well.
+
+Common mistake: the verb goes with one, not with the plural noun next to it: One of my friends live here → One of my friends lives here.
+
+Common mistake: a plural verb after everyone, as in Persian: Everyone are here → Everyone is here.
+--- de
+Manchmal sieht man dem Subjekt nicht an, ob das Verb im Singular oder im Plural steht:
+
+• a number of = einige, Verb im Plural; the number of = die Zahl der, Verb im Singular: A number of people are waiting. The number of users is growing.
+• Nach everyone, nobody, each und one of the + Nomen im Plural steht der Singular: One of the windows is broken. Formell gilt das auch für either of und neither of.
+• Bei neither … nor richtet sich das Verb nach dem näheren Nomen: Neither Tom nor his parents were there.
+• news, maths, Zeitspannen und Geldbeträge gelten als Singular, police ist Plural: Two years is a long time. The police are here.
+• Wörter wie team haben im amerikanischen Englisch meist den Singular, im britischen beides: The team is / are playing well.
+
+Typischer Fehler: Das Verb gehört zu one, nicht zum Plural daneben: One of my friends live here → One of my friends lives here.
+
+Typischer Fehler: ein Verb im Plural nach everyone, wie im Persischen: Everyone are here → Everyone is here.
+--- summary.fa
+• بعد از a number of فعل جمع می‌آید و بعد از the number of فعل مفرد: A number of people are waiting.
+• بعد از one of the، everyone و each فعل مفرد می‌آید: One of the windows is broken.
+• کلمه‌ی news مفرد است و police جمع: The police are here.
+• مدت زمان و مبلغ پول یک مقدار حساب می‌شوند و فعل مفرد می‌گیرند: Two years is a long time.
+--- summary.en
+• a number of + plural verb, the number of + singular verb: A number of people are waiting.
+• one of the, everyone and each + singular verb: One of the windows is broken.
+• news is singular, police is plural: The police are here.
+• Time and money count as one amount: Two years is a long time.
+--- summary.de
+• a number of + Verb im Plural, the number of + Verb im Singular: A number of people are waiting.
+• one of the, everyone und each + Verb im Singular: One of the windows is broken.
+• news ist Singular, police ist Plural: The police are here.
+• Zeitspannen und Geldbeträge gelten als Singular: Two years is a long time.
+--- table
+subject | verb | example
+a number of … | plural | A number of guests *are* late.
+the number of … | singular | The number of guests *is* small.
+one of the … | singular | One of the guests *is* ill.
+everyone | singular | Everyone *is* tired.
+the police | plural | The police *are* coming.
+the news | singular | The news *is* bad.
+two years | singular | Two years *is* a long time.
+--- examples
+A number of flights *were* cancelled yesterday because of the storm. | دیروز به خاطر طوفان تعدادی از پروازها لغو شد. | Gestern wurden wegen des Sturms einige Flüge gestrichen.
+The number of tourists in our town *is* growing every year. | تعداد گردشگرهای شهرمان هر سال بیشتر می‌شود. | Die Zahl der Touristen in unserer Stadt wächst jedes Jahr.
+There is a new speed limit, and *the number* of accidents has fallen. | محدودیت سرعت تازه‌ای گذاشته‌اند و تعداد تصادف‌ها کم شده است. | Es gibt ein neues Tempolimit, und die Zahl der Unfälle ist gesunken.
+One of my colleagues *speaks* Japanese. | یکی از همکارانم ژاپنی بلد است. | Eine meiner Kolleginnen spricht Japanisch.
+Everyone in my family *likes* football. | در خانواده‌ی ما همه فوتبال دوست دارند. | In meiner Familie mögen alle Fußball.
+The police *have* arrested two men. | پلیس دو مرد را دستگیر کرده است. | Die Polizei hat zwei Männer festgenommen.
+Two weeks *isn't* enough for such a long trip. | دو هفته برای چنین سفر طولانی‌ای کافی نیست. | Zwei Wochen sind für so eine lange Reise nicht genug.
+Ten euros *is* a lot of money for a sandwich. | ده یورو برای یک ساندویچ خیلی زیاد است. | Zehn Euro sind viel Geld für ein Sandwich.
+Neither of the lifts *works*. | هیچ‌کدام از دو آسانسور کار نمی‌کند. | Keiner der beiden Aufzüge funktioniert.
+Neither my parents nor my brother *eats* meat. | نه پدر و مادرم گوشت می‌خورند، نه برادرم. | Weder meine Eltern noch mein Bruder essen Fleisch.
+Our team *is* playing at home tonight, so the trains will be full. | تیم ما امشب در زمین خودش بازی دارد و قطارها شلوغ می‌شوند. | Unsere Mannschaft spielt heute Abend zu Hause, da werden die Züge voll sein.
+Maths *was* my favourite subject at school. | در مدرسه ریاضی را از همه‌ی درس‌ها بیشتر دوست داشتم. | Mathe war in der Schule mein Lieblingsfach.
+
+=== en-gradable-adjectives
+level: B2
+cat: adjectives
+since: 2.07
+title.fa: صفت‌های معمولی و صفت‌های خیلی قوی: very good، absolutely perfect
+title.en: Gradable and extreme adjectives: very good, absolutely perfect
+title.de: Steigerbare und extreme Adjektive: very good, absolutely perfect
+keys: gradable adjectives, non-gradable adjectives, extreme adjectives, absolute adjectives, strong adjectives, intensifiers, adverbs of degree, absolutely, completely, totally, utterly, extremely, fairly, quite, very or absolutely, very perfect, exhausted, freezing, صفت قوی, صفت درجه‌پذیر, خیلی عالی به انگلیسی, کاملاً به انگلیسی, نسبتاً به انگلیسی, quite یعنی چه, فرق very و absolutely, steigerbare Adjektive, extreme Adjektive, völlig, ziemlich, total
+words: absolutely, completely, totally, utterly, extremely, fairly, quite, exhausted, freezing, enormous
+see: en-so-such-too-enough, en-adverbs, en-comparison-advanced
+after: en-emphatic-do
+--- fa
+بعضی صفت‌ها کم و زیاد دارند و بعضی خودشان یعنی «خیلی خیلی» یا «صد درصد». هر گروه قید خودش را می‌خواهد:
+
+• قبل از صفت‌های معمولی (cold، tired، good) می‌گوییم very، extremely، fairly یا a bit: I'm very tired.
+• قبل از صفت‌های خیلی قوی (freezing، exhausted، perfect) و صفت‌های صفر یا صد (empty، impossible) می‌گوییم absolutely، completely، totally یا utterly: I'm absolutely exhausted.
+• کلمه‌ی really برای هر دو گروه درست است: really tired، really exhausted.
+• کلمه‌ی quite دو معنی دارد. قبل از صفت معمولی یعنی «نسبتاً» (quite good) و قبل از صفت قوی یعنی «کاملاً» (quite impossible). در انگلیسی آمریکایی quite good بیشتر یعنی «خیلی خوب».
+
+هر قیدی هم با هر صفت قوی نمی‌آید. مثلاً می‌گوییم absolutely wonderful، ولی completely empty. قید utterly بیشتر با صفت‌های منفی می‌آید: utterly useless.
+
+اشتباه رایج: در فارسی «خیلی عالی» درست است. برای همین بعضی‌ها قبل از صفت قوی هم very می‌گویند: very perfect → absolutely perfect.
+
+اشتباه رایج: بعضی‌ها absolutely را قبل از صفت معمولی هم می‌آورند: absolutely cold → very cold.
+--- en
+Some adjectives can be more or less; others already mean "very, very …" or "100 per cent". Each group needs its own adverbs:
+
+• Before ordinary adjectives (cold, tired, good) we say very, extremely, fairly or a bit: I'm very tired.
+• Before extreme adjectives (freezing, exhausted, perfect) and all-or-nothing adjectives (empty, impossible) we say absolutely, completely, totally or utterly: I'm absolutely exhausted.
+• really is right with both groups: really tired, really exhausted.
+• quite has two meanings: "fairly" before an ordinary adjective (quite good), "completely" before a strong one (quite impossible). In American English quite good is closer to "very good".
+
+Not every adverb fits every strong adjective. For example, we say absolutely wonderful but completely empty. utterly is mostly used for negative ideas: utterly useless.
+
+Common mistake: very before a strong adjective, as Persian allows: very perfect → absolutely perfect.
+
+Common mistake: absolutely before an ordinary adjective: absolutely cold → very cold.
+--- de
+Manche Adjektive kann man abstufen, andere bedeuten schon „sehr, sehr …“ oder „hundertprozentig“. Jede Gruppe hat ihre eigenen Adverbien:
+
+• Vor normalen Adjektiven (cold, tired, good) steht very, extremely, fairly oder a bit: I'm very tired.
+• Vor extremen Adjektiven (freezing, exhausted, perfect) und solchen, die ganz oder gar nicht gelten (empty, impossible), steht absolutely, completely, totally oder utterly: I'm absolutely exhausted.
+• really passt zu beiden Gruppen: really tired, really exhausted.
+• quite hat zwei Bedeutungen: „ziemlich“ vor einem normalen Adjektiv (quite good), „völlig“ vor einem starken (quite impossible). Im amerikanischen Englisch heißt quite good eher „sehr gut“.
+
+Nicht jedes Adverb passt zu jedem starken Adjektiv: Man sagt absolutely wonderful, aber completely empty. utterly steht meist bei Negativem: utterly useless.
+
+Typischer Fehler: very vor einem starken Adjektiv: very perfect → absolutely perfect.
+
+Typischer Fehler: absolutely vor einem normalen Adjektiv: absolutely cold → very cold.
+--- summary.fa
+• قبل از صفت معمولی very، extremely، fairly یا a bit می‌آید: I'm very tired.
+• قبل از صفت خیلی قوی absolutely، completely یا totally می‌آید: I'm absolutely exhausted.
+• کلمه‌ی really برای هر دو گروه درست است.
+• عبارت quite good یعنی «نسبتاً خوب»، ولی quite impossible یعنی «کاملاً غیرممکن».
+--- summary.en
+• very, extremely, fairly or a bit before ordinary adjectives: I'm very tired.
+• absolutely, completely or totally before extreme adjectives: I'm absolutely exhausted.
+• really is right with both groups.
+• quite good = fairly good, but quite impossible = completely impossible.
+--- summary.de
+• very, extremely, fairly oder a bit vor normalen Adjektiven: I'm very tired.
+• absolutely, completely oder totally vor extremen Adjektiven: I'm absolutely exhausted.
+• really passt zu beiden Gruppen.
+• quite good = ziemlich gut, aber quite impossible = völlig unmöglich.
+--- table
+adjective | extreme adjective | example
+cold | freezing | It's *absolutely freezing* today.
+hot | boiling | This tea is *absolutely boiling*.
+tired | exhausted | We were *completely exhausted*.
+hungry | starving | I'm *absolutely starving*.
+big | enormous | Their dog is *absolutely enormous*.
+small | tiny | The room is *absolutely tiny*.
+dirty | filthy | My boots are *absolutely filthy*.
+--- examples
+Close the window, please! It's absolutely *freezing* in here. | لطفاً پنجره را ببند! اینجا آدم یخ می‌زند. | Mach bitte das Fenster zu! Hier drin ist es eiskalt.
+After the long climb the children were absolutely *exhausted*. | بچه‌ها بعد از آن کوهنوردی طولانی از پا افتاده بودند. | Nach dem langen Aufstieg waren die Kinder völlig erschöpft.
+When's dinner? I'm absolutely *starving*! | شام کی حاضر می‌شود؟ دارم از گرسنگی می‌میرم! | Wann gibt es Essen? Ich sterbe vor Hunger!
+From the plane the houses looked absolutely *tiny*. | خانه‌ها از داخل هواپیما خیلی خیلی کوچک به نظر می‌رسیدند. | Vom Flugzeug aus sahen die Häuser winzig aus.
+The flat is *a bit* small for four people. | این آپارتمان برای چهار نفر کمی کوچک است. | Die Wohnung ist für vier Personen ein bisschen klein.
+Be careful, the soup is *very* hot. | مواظب باش، سوپ خیلی داغ است. | Vorsicht, die Suppe ist sehr heiß.
+It's *absolutely* impossible to park here on a Saturday. | شنبه‌ها اینجا جای پارک پیدا کردن کاملاً غیرممکن است. | Samstags ist es absolut unmöglich, hier zu parken.
+Everyone had left and the office was *completely* empty. | همه رفته بودند و دفتر کاملاً خالی بود. | Alle waren gegangen, und das Büro war völlig leer.
+The film was *quite* good, but the book is better. | فیلم نسبتاً خوب بود، ولی کتابش بهتر است. | Der Film war ganz gut, aber das Buch ist besser.
+You're *quite* right, and I'm sorry. | کاملاً حق با توست. معذرت می‌خواهم. | Du hast völlig recht, und es tut mir leid.
+His advice was utterly *useless*. | نصیحتش به هیچ دردی نخورد. | Sein Rat war völlig nutzlos.
+
+=== en-word-formation
+level: B2
+cat: other
+since: 2.07
+title.fa: کلمه‌سازی با پیشوند و پسوند: decide، decision، indecisive
+title.en: Word formation with prefixes and suffixes: decide, decision, indecisive
+title.de: Wortbildung mit Vor- und Nachsilben: decide, decision, indecisive
+keys: word formation, prefix, prefixes, suffix, suffixes, word family, word families, use of english, negative prefixes, un-, in-, im-, il-, ir-, dis-, mis-, over-, under-, re-, -ness, -ity, -ment, -tion, -ship, -ful, -less, -able, پیشوند و پسوند در انگلیسی, کلمه‌سازی, خانواده‌ی کلمه, متضاد صفت در انگلیسی, unpossible یا impossible, ساختن اسم از فعل, Wortbildung, Vorsilbe, Nachsilbe, Wortfamilie, Gegenteil
+see: en-ed-ing-adjectives, en-adverbs, en-nominalisation-hedging
+after: en-ellipsis-substitution
+--- fa
+با پیشوند و پسوند از یک کلمه یک خانواده می‌سازیم: decide (تصمیم گرفتن)، decision (تصمیم)، decisive (قاطع)، indecisive (مردد).
+
+پیشوند معنی را عوض می‌کند:
+• پیشوندهای un-‎، dis-‎ و in-‎ معنی را منفی می‌کنند: unhappy، dishonest، inactive. پیشوند in-‎ قبل از m و p به im-‎، قبل از l به il-‎ و قبل از r به ir-‎ تبدیل می‌شود: impossible، illegal، irregular.
+• پیشوند mis-‎ یعنی «اشتباه»، over-‎ یعنی «بیش از حد»، under-‎ یعنی «کمتر از حد» و re-‎ یعنی «دوباره»: misunderstand، overwork، underpaid، rewrite.
+
+پسوند نوع کلمه را عوض می‌کند:
+• اسم: ‎-ness‎، ‎-ity‎، ‎-ment‎، ‎-tion‎، ‎-ship‎: kindness، ability، payment، education، friendship.
+• صفت: ‎-ful‎ (دارای)، ‎-less‎ (بدونِ)، ‎-able‎ (شدنی): careful، careless، washable.
+• فعل: ‎-ise‎ یا ‎-ize‎ و ‎-en‎: modernise، widen.
+
+در آزمون Use of English اول ببینید جای خالی اسم می‌خواهد، صفت یا فعل. بعد ببینید معنی مثبت است یا منفی.
+
+اشتباه رایج: بعضی‌ها پیشوند منفی را اشتباه می‌گویند. آن را با خود صفت یاد بگیرید: unpossible → impossible.
+
+اشتباه رایج: بعضی‌ها اسم را به جای صفت می‌آورند: He is very success → He is very successful.
+--- en
+Prefixes and suffixes turn one word into a family: decide, decision, decisive, indecisive.
+
+A prefix changes the meaning:
+• un-, dis- and in- make a word negative: unhappy, dishonest, inactive. in- becomes im- before m and p, il- before l and ir- before r: impossible, illegal, irregular.
+• mis- = wrongly, over- = too much, under- = too little, re- = again: misunderstand, overwork, underpaid, rewrite.
+
+A suffix changes the kind of word:
+• nouns: -ness, -ity, -ment, -tion, -ship: kindness, ability, payment, education, friendship.
+• adjectives: -ful (with), -less (without), -able (can be done): careful, careless, washable.
+• verbs: -ise or -ize, and -en: modernise, widen.
+
+In a Use of English test, first see whether the gap needs a noun, an adjective or a verb. Then see whether the meaning is positive or negative.
+
+Common mistake: the wrong negative prefix. Learn it together with the adjective: unpossible → impossible.
+
+Common mistake: a noun instead of an adjective: He is very success → He is very successful.
+--- de
+Mit Vor- und Nachsilben wird aus einem Wort eine ganze Familie: decide, decision, decisive, indecisive.
+
+Eine Vorsilbe ändert die Bedeutung:
+• un-, dis- und in- verneinen: unhappy, dishonest, inactive. in- wird vor m und p zu im-, vor l zu il- und vor r zu ir-: impossible, illegal, irregular.
+• mis- = falsch, over- = zu viel, under- = zu wenig, re- = noch einmal: misunderstand, overwork, underpaid, rewrite.
+
+Eine Nachsilbe ändert die Wortart:
+• Nomen: -ness, -ity, -ment, -tion, -ship: kindness, ability, payment, education, friendship.
+• Adjektive: -ful (mit), -less (ohne), -able (wie -bar): careful, careless, washable.
+• Verben: -ise oder -ize und -en: modernise, widen.
+
+In einer Use-of-English-Aufgabe prüft man zuerst, ob die Lücke ein Nomen, ein Adjektiv oder ein Verb braucht, dann, ob die Bedeutung positiv oder negativ ist.
+
+Typischer Fehler: die falsche negative Vorsilbe. Man lernt sie am besten mit dem Adjektiv: unpossible → impossible.
+
+Typischer Fehler: Nomen statt Adjektiv: He is very success → He is very successful.
+--- summary.fa
+• پیشوند معنی را عوض می‌کند: possible → impossible، understand → misunderstand.
+• پسوند نوع کلمه را عوض می‌کند: kind → kindness، care → careful، wide → widen.
+• در جای خالی اول نوع کلمه را پیدا کنید و بعد ببینید معنی مثبت است یا منفی.
+--- summary.en
+• A prefix changes the meaning: possible → impossible, understand → misunderstand.
+• A suffix changes the kind of word: kind → kindness, care → careful, wide → widen.
+• In a gap, first find the kind of word, then see whether the meaning is positive or negative.
+--- summary.de
+• Eine Vorsilbe ändert die Bedeutung: possible → impossible, understand → misunderstand.
+• Eine Nachsilbe ändert die Wortart: kind → kindness, care → careful, wide → widen.
+• Bei einer Lücke zuerst die Wortart bestimmen, dann prüfen, ob die Bedeutung positiv oder negativ ist.
+--- table
+base | noun | adjective | opposite
+decide | deci*sion* | deci*sive* | *in*decisive
+succeed | succe*ss* | success*ful* | *un*successful
+rely | reliabil*ity* | reli*able* | *un*reliable
+obey | obedi*ence* | obedi*ent* | *dis*obedient
+think | thought | thought*ful* | thought*less*
+tolerate | toler*ance* | toler*ant* | *in*tolerant
+--- examples
+It was the hardest *decision* of my life. | سخت‌ترین تصمیم زندگی‌ام بود. | Es war die schwerste Entscheidung meines Lebens.
+Our new boss is so *indecisive* that every meeting takes hours. | رئیس جدیدمان آن‌قدر مردد است که هر جلسه ساعت‌ها طول می‌کشد. | Unser neuer Chef ist so unentschlossen, dass jede Besprechung Stunden dauert.
+Sorry, I think I *misunderstood* your message. | ببخشید، فکر کنم پیامت را اشتباه فهمیدم. | Entschuldige, ich glaube, ich habe deine Nachricht falsch verstanden.
+It is *illegal* to drive without a licence. | رانندگی بدون گواهینامه غیرقانونی است. | Es ist verboten, ohne Führerschein zu fahren.
+Their *friendship* began at primary school. | دوستی‌شان از دبستان شروع شد. | Ihre Freundschaft begann in der Grundschule.
+I'll never forget your *kindness*. | مهربانی شما را هیچ‌وقت فراموش نمی‌کنم. | Ihre Freundlichkeit werde ich nie vergessen.
+Many nurses feel *overworked* and *underpaid*. | خیلی از پرستارها احساس می‌کنند کارشان بیش از حد زیاد و حقوقشان خیلی کم است. | Viele Pflegekräfte fühlen sich überarbeitet und unterbezahlt.
+They're going to *widen* the road next year. | سال آینده جاده را پهن‌تر می‌کنند. | Nächstes Jahr wird die Straße verbreitert.
+How *careless* of me! I left the keys in the door. | چقدر بی‌دقتم! کلیدها را روی در جا گذاشتم. | Wie unvorsichtig von mir! Ich habe den Schlüssel in der Tür stecken lassen.
+The school concert was a great *success*. | کنسرت مدرسه موفقیت بزرگی بود. | Das Schulkonzert war ein großer Erfolg.
+You should *rewrite* the last paragraph. | باید پاراگراف آخر را دوباره بنویسی. | Du solltest den letzten Absatz neu schreiben.
+Her *ability* to stay calm is impressive. | توانایی‌اش در حفظ آرامش تحسین‌برانگیز است. | Ihre Fähigkeit, ruhig zu bleiben, ist beeindruckend.
+
+=== en-trends-data
+level: B2
+cat: other
+since: 2.07
+title.fa: توصیف آمار و نمودار: rise by 10%، an increase in، peak at، account for
+title.en: Describing figures and trends: rise by 10%, an increase in, peak at, account for
+title.de: Zahlen und Trends beschreiben: rise by 10%, an increase in, peak at, account for
+keys: describing trends, describing graphs, describing data, figures, statistics, ielts writing task 1, rise, fall, increase, decrease, drop, rise by, an increase in, an increase of, sharply, steadily, slightly, peak at, remain stable, account for, raise or rise, توصیف نمودار, رایتینگ آیلتس, آمار به انگلیسی, افزایش و کاهش به انگلیسی, ده درصد افزایش به انگلیسی, فرق rise و raise, Diagramm beschreiben, Statistik, um zehn Prozent, steigen, sinken, der Anstieg
+words: rise, increase, decrease, peak, sharply, steadily, slightly
+see: en-comparison-advanced, en-past-simple-vs-present-perfect, en-adverbs
+after: en-comparison-advanced
+--- fa
+در آیلتس و گزارش‌های کاری باید بگویید عددها چطور عوض شده‌اند. این الگوها به کارتان می‌آید:
+
+• بعد از فعل، by اندازه‌ی تغییر را نشان می‌دهد و to عدد نهایی را: Sales rose by 10% to 220.
+• بعد از اسم، in موضوع را نشان می‌دهد و of اندازه را: a rise in prices، an increase of 10%.
+• شدت تغییر را با قید یا صفت می‌گوییم: rise sharply (به‌شدت)، steadily (پیوسته)، slightly (کمی)، a sharp rise.
+• عبارت peak at یعنی «به اوج رسیدن»، remain stable یعنی «ثابت ماندن» و account for یعنی «سهمی از کل را تشکیل دادن»: Rent accounts for 40% of their costs.
+• برای مقایسه می‌گوییم twice as many visitors as in 2010.
+
+برای زمانی که تمام شده، گذشته‌ی ساده می‌آید و برای تغییر تا امروز، حال کامل: In 2020 sales fell. Since then they have risen.
+
+اشتباه رایج: بعضی‌ها «بالا رفتن» را raise می‌گویند. ولی raise یعنی «بالا بردن» و مفعول می‌خواهد: Prices raised → Prices rose.
+
+اشتباه رایج: بعضی‌ها «افزایش قیمت‌ها» را کلمه‌به‌کلمه با of می‌گویند: an increase of prices → an increase in prices.
+--- en
+In IELTS and in reports you have to say how figures have changed. You need these patterns:
+
+• After a verb, by gives the size of the change and to the final figure: Sales rose by 10% to 220.
+• After a noun, in gives the topic and of the size: a rise in prices, an increase of 10%.
+• An adverb or an adjective says how big or fast the change is: rise sharply, steadily, slightly, a sharp rise.
+• peak at = reach the highest point, remain stable = not change, account for = be a part of the whole: Rent accounts for 40% of their costs.
+• For comparisons we say twice as many visitors as in 2010.
+
+Use the past simple for a finished time and the present perfect for a change up to now: In 2020 sales fell. Since then they have risen.
+
+Common mistake: raise needs an object; without one use rise: Prices raised → Prices rose.
+
+Common mistake: of before the topic, as in Persian: an increase of prices → an increase in prices.
+--- de
+In der IELTS-Prüfung und in Berichten muss man sagen, wie sich Zahlen verändert haben. Dafür braucht man diese Muster:
+
+• Nach dem Verb nennt by die Größe der Veränderung (= um) und to den Endwert (= auf): Sales rose by 10% to 220.
+• Nach dem Nomen nennt in das Thema und of die Größe: a rise in prices, an increase of 10%.
+• Ein Adverb oder Adjektiv sagt, wie stark oder schnell: rise sharply (stark), steadily (stetig), slightly (leicht), a sharp rise.
+• peak at = den Höchststand erreichen, remain stable = gleich bleiben, account for = einen Anteil ausmachen: Rent accounts for 40% of their costs.
+• Vergleiche: twice as many visitors as in 2010.
+
+Für eine abgeschlossene Zeit steht das past simple, für eine Veränderung bis heute das present perfect: In 2020 sales fell. Since then they have risen.
+
+Typischer Fehler: raise (erhöhen) braucht ein Objekt; „steigen“ heißt rise: Prices raised → Prices rose.
+
+Typischer Fehler: of vor dem Thema, wie im Persischen: an increase of prices → an increase in prices.
+--- summary.fa
+• بعد از فعل، by اندازه‌ی تغییر را نشان می‌دهد و to عدد نهایی را: Sales rose by 10% to 220.
+• بعد از اسم، in موضوع را نشان می‌دهد و of اندازه را: a rise in prices، an increase of 10%.
+• با فعل قید می‌آید و با اسم صفت: rise sharply، a sharp rise.
+• برای سالی که تمام شده است گذشته‌ی ساده می‌آید و با since حال کامل: Sales have risen since 2020.
+--- summary.en
+• After a verb, by is the size of the change and to the final figure: Sales rose by 10% to 220.
+• After a noun, in is the topic and of the size: a rise in prices, an increase of 10%.
+• Adverb with a verb, adjective with a noun: rise sharply, a sharp rise.
+• Past simple with a past year, present perfect with since: Sales have risen since 2020.
+--- summary.de
+• Nach dem Verb nennt by die Größe der Veränderung, to den Endwert: Sales rose by 10% to 220.
+• Nach dem Nomen nennt in das Thema, of die Größe: a rise in prices, an increase of 10%.
+• Beim Verb steht ein Adverb, beim Nomen ein Adjektiv: rise sharply, a sharp rise.
+• Vergangenes Jahr mit past simple, since mit present perfect: Sales have risen since 2020.
+--- table
+ | verb | noun
+10% more | rise *by* 10% | a rise *of* 10%
+now at 500 | rise *to* 500 | a rise *to* 500
+a lot and fast | rise *sharply* | a *sharp* rise
+without a break | rise *steadily* | a *steady* rise
+only a little | rise *slightly* | a *slight* rise
+the highest point | *peak at* 500 | a *peak of* 500
+--- examples
+Rents in our city rose *by* 8% last year. | اجاره‌ها در شهر ما پارسال ۸ درصد بالا رفت. | Die Mieten in unserer Stadt sind letztes Jahr um 8 % gestiegen.
+The number of members fell from 900 *to* 600. | تعداد اعضا کم شد و از ۹۰۰ به ۶۰۰ نفر رسید. | Die Zahl der Mitglieder sank von 900 auf 600.
+There has been a big increase *in* online sales. | فروش اینترنتی خیلی بیشتر شده است. | Der Onlinehandel hat stark zugenommen.
+The bank expects a rise *of* about five per cent. | بانک افزایشی حدود پنج درصد را پیش‌بینی می‌کند. | Die Bank erwartet einen Anstieg von etwa fünf Prozent.
+Petrol prices have risen *sharply* since March. | قیمت بنزین از ماه مارس به‌شدت بالا رفته است. | Die Benzinpreise sind seit März stark gestiegen.
+Temperatures *peaked at* 41 degrees on Thursday. | دمای هوا پنج‌شنبه به اوج خود، یعنی ۴۱ درجه، رسید. | Am Donnerstag erreichten die Temperaturen mit 41 Grad ihren Höchststand.
+Unemployment has remained *stable* for three years. | نرخ بیکاری سه سال است که ثابت مانده است. | Die Arbeitslosigkeit ist seit drei Jahren stabil.
+Food *accounts for* a third of our monthly budget. | یک‌سوم بودجه‌ی ماهانه‌ی ما خرج خوراک می‌شود. | Lebensmittel machen ein Drittel unseres Monatsbudgets aus.
+There are *twice as many* cyclists here as ten years ago. | تعداد دوچرخه‌سوارها اینجا دو برابر ده سال پیش است. | Hier gibt es doppelt so viele Radfahrer wie vor zehn Jahren.
+Exports *fell* slightly in 2023. | صادرات در سال ۲۰۲۳ کمی پایین آمد. | Die Exporte gingen 2023 leicht zurück.
+Since 2020 the company's profits *have doubled*. | از سال ۲۰۲۰ تا حالا سود شرکت دو برابر شده است. | Seit 2020 hat sich der Gewinn der Firma verdoppelt.
+After a *slight* rise in spring, prices are falling again. | قیمت‌ها در بهار کمی بالا رفت، ولی حالا دوباره پایین می‌آید. | Nach einem leichten Anstieg im Frühling sinken die Preise wieder.
+
+=== en-nominalisation-hedging
+level: C1
+cat: sentences
+since: 2.07
+title.fa: سبک دانشگاهی: the government's decision، tend to، it could be argued that
+title.en: Academic style: the government's decision, tend to, it could be argued that
+title.de: Akademischer Stil: the government's decision, tend to, it could be argued that
+keys: academic style, academic writing, nominalisation, nominalization, noun phrases, hedging, cautious language, tend to, appear to, seem to, may well, is likely to, it could be argued that, to some extent, formal writing, ielts writing task 2, essay, سبک رسمی انگلیسی, متن دانشگاهی, نوشتن مقاله به انگلیسی, تبدیل فعل به اسم, تا حدی به انگلیسی, می‌شود گفت که به انگلیسی, احتیاط در نوشته‌ی علمی, akademischer Stil, Nominalstil, Nominalisierung, vorsichtig formulieren, in gewissem Maße
+words: tend
+see: en-passive-reporting, en-word-formation, en-modals-possibility
+after: en-passive-reporting
+--- fa
+در مقاله و رایتینگ آیلتس، دو ابزار متن را فشرده‌تر و دقیق‌تر می‌کند: عبارت اسمی و ادعای محتاطانه.
+
+در اسم‌سازی (nominalisation) از فعل یا صفت اسم می‌سازیم تا در همان جمله چیز تازه‌ای درباره‌اش بگوییم: The government decided to raise taxes. → The government's decision to raise taxes led to protests.
+• فاعل با ‎'s‎ یا of به اسم وصل می‌شود: the government's decision، the growth of cities.
+• بعد از بعضی اسم‌ها to یا حرف اضافه‌ی خاصی می‌آید: her refusal to answer، the demand for housing.
+
+با احتیاط در ادعا (hedging) نشان می‌دهید حرفتان کاملاً قطعی نیست:
+• فعل tend to یعنی «معمولاً» و appear to یعنی «به نظر می‌رسد»: Children tend to copy adults.
+• عبارت‌های may well و is likely to یعنی «به احتمال زیاد»: Prices are likely to rise.
+• عبارت it could be argued that یعنی «می‌شود گفت که» و to some extent یعنی «تا حدی».
+
+زیاده‌روی نکنید. ردیف کردن اسم‌ها متن را سنگین می‌کند و برای هر ادعا یک نشانه‌ی احتیاط کافی است.
+
+اشتباه رایج: بعضی‌ها با tend فعل be هم می‌آورند: People are tend to forget → People tend to forget.
+
+اشتباه رایج: بعضی‌ها به جای اسم، شکل ‎-ing‎ را می‌آورند: the growing of cities → the growth of cities.
+
+اشتباه رایج: بعضی‌ها بدون دلیل حکم کلی می‌دهند: Phones make children lazy → Phones may make some children less active.
+--- en
+In essays, two tools make a text more compact and more exact: noun phrases and careful claims.
+
+Nominalisation turns a verb or an adjective into a noun, so that the same sentence can say something new about it: The government decided to raise taxes. → The government's decision to raise taxes led to protests.
+• The subject joins the noun with 's or of: the government's decision, the growth of cities.
+• Some nouns take to or a preposition of their own: her refusal to answer, the demand for housing.
+
+Hedging shows that your claim is not 100 per cent certain:
+• tend to = usually do, appear to = seem to: Children tend to copy adults.
+• may well and is likely to = probably will: Prices are likely to rise.
+• it could be argued that = there are reasons for saying that; to some extent = partly.
+
+Don't overdo it. Long chains of nouns make a text heavy, and one sign of caution per claim is enough.
+
+Common mistake: be before tend, which is a verb itself: People are tend to forget → People tend to forget.
+
+Common mistake: an -ing form where a proper noun form exists: the growing of cities → the growth of cities.
+
+Common mistake: a sweeping statement without evidence: Phones make children lazy → Phones may make some children less active.
+--- de
+In Aufsätzen machen zwei Mittel den Text knapper und genauer: Nominalgruppen und vorsichtige Aussagen.
+
+Bei der Nominalisierung wird aus einem Verb oder Adjektiv ein Nomen, über das derselbe Satz etwas Neues sagen kann: The government decided to raise taxes. → The government's decision to raise taxes led to protests.
+• Das Subjekt steht mit 's oder of beim Nomen: the government's decision, the growth of cities.
+• Manche Nomen haben to oder eine eigene Präposition: her refusal to answer, the demand for housing.
+
+Hedging zeigt, dass eine Aussage nicht hundertprozentig sicher ist:
+• tend to = neigen zu, meist tun; appear to = scheinen: Children tend to copy adults.
+• may well und is likely to = wahrscheinlich: Prices are likely to rise.
+• it could be argued that = man könnte sagen, dass; to some extent = in gewissem Maße.
+
+Man soll es nicht übertreiben: Lange Ketten von Nomen machen den Text schwer, und ein Zeichen der Vorsicht pro Aussage genügt.
+
+Typischer Fehler: be vor tend, das selbst ein Verb ist: People are tend to forget → People tend to forget.
+
+Typischer Fehler: eine -ing-Form, obwohl es ein eigenes Nomen gibt: the growing of cities → the growth of cities.
+
+Typischer Fehler: ein Pauschalurteil ohne Beleg: Phones make children lazy → Phones may make some children less active.
+--- summary.fa
+• با عبارت اسمی یک جمله را در جمله‌ی دیگر جا می‌دهیم: The government's decision led to protests.
+• برای ادعای محتاطانه tend to، appear to، may well و is likely to می‌گوییم: Children tend to copy adults.
+• عبارت it could be argued that یعنی «می‌شود گفت که» و to some extent یعنی «تا حدی».
+• برای هر ادعا یک نشانه‌ی احتیاط کافی است.
+--- summary.en
+• A noun phrase packs one clause into another: The government's decision led to protests.
+• For careful claims use tend to, appear to, may well and is likely to: Children tend to copy adults.
+• it could be argued that introduces a possible view; to some extent = partly.
+• One sign of caution per claim is enough.
+--- summary.de
+• Eine Nominalgruppe packt einen Satz in einen anderen: The government's decision led to protests.
+• Vorsichtige Aussagen: tend to, appear to, may well und is likely to: Children tend to copy adults.
+• it could be argued that nennt eine mögliche Meinung; to some extent = in gewissem Maße.
+• Ein Zeichen der Vorsicht pro Aussage genügt.
+--- table
+base | noun | noun phrase
+decide | decision | their *decision* to sell the house
+grow | growth | the rapid *growth* of the city
+refuse | refusal | her *refusal* to sign the contract
+fail | failure | the *failure* of the peace talks
+respond | response | the public *response* to the crisis
+analyse | analysis | a careful *analysis* of the results
+able | ability | the *ability* to learn from mistakes
+--- table
+absolute claim | careful claim
+This proves that … | This *suggests* that …
+All students … | *Most* students *tend to* …
+It is … | It *appears to be* …
+It will … | It *is likely to* …
+Clearly, … | *It could be argued that* …
+--- examples
+The *decision* to close the school led to angry protests. | تصمیم به تعطیل کردن مدرسه اعتراض‌های شدیدی به دنبال داشت. | Die Entscheidung, die Schule zu schließen, führte zu wütenden Protesten.
+The rapid *growth* of our cities has created new problems. | رشد سریع شهرهایمان مشکلات تازه‌ای به وجود آورده است. | Das schnelle Wachstum unserer Städte hat neue Probleme geschaffen.
+The minister's *refusal* to answer surprised the journalists. | وزیر حاضر نشد جواب بدهد و همین خبرنگارها را غافلگیر کرد. | Die Weigerung des Ministers zu antworten überraschte die Journalisten.
+The *failure* of the peace talks came as no surprise. | شکست مذاکرات صلح کسی را غافلگیر نکرد. | Das Scheitern der Friedensgespräche war keine Überraschung.
+Young children *tend to* copy their parents. | بچه‌های کوچک معمولاً از پدر و مادرشان تقلید می‌کنند. | Kleine Kinder neigen dazu, ihre Eltern nachzuahmen.
+The new treatment *appears to* be effective. | به نظر می‌رسد درمان جدید مؤثر است. | Die neue Behandlung scheint wirksam zu sein.
+These results *may well* change the way we treat the disease. | این نتایج به احتمال زیاد شیوه‌ی درمان این بیماری را عوض می‌کند. | Diese Ergebnisse könnten durchaus die Behandlung der Krankheit verändern.
+It could *be argued* that cars have no place in city centres. | می‌شود گفت که مرکز شهر جای ماشین نیست. | Man könnte sagen, dass Autos in Innenstädten nichts zu suchen haben.
+*To some extent*, the critics are right. | تا حدی حق با منتقدان است. | In gewissem Maße haben die Kritiker recht.
+Regular exercise is *likely to* reduce this risk. | ورزش منظم به احتمال زیاد این خطر را کمتر می‌کند. | Regelmäßiger Sport verringert dieses Risiko wahrscheinlich.
+The survey *suggests* that most people prefer to work from home. | از این نظرسنجی این‌طور برمی‌آید که بیشتر مردم ترجیح می‌دهند از خانه کار کنند. | Die Umfrage deutet darauf hin, dass die meisten lieber von zu Hause arbeiten.
+
+=== en-formal-linkers
+level: C1
+cat: sentences
+since: 2.07
+title.fa: کلمه‌های ربط رسمی: hence، thereby، whereby، albeit، notwithstanding، insofar as
+title.en: Formal linking words: hence, thereby, whereby, albeit, notwithstanding, insofar as
+title.de: Formelle Konnektoren: hence, thereby, whereby, albeit, notwithstanding, insofar as
+keys: formal linking words, formal connectors, hence, thus, thereby, whereby, albeit, notwithstanding, insofar as, in so far as, in that, whereas, academic linkers, register, کلمه‌های ربط رسمی, کلمات ربط پیشرفته, hence یعنی چه, thereby یعنی چه, whereby یعنی چه, albeit یعنی چه, فرق thereby و whereby, تا جایی که به انگلیسی, از این نظر که به انگلیسی, formelle Konnektoren, wodurch, wenn auch, ungeachtet, insofern als, somit
+words: hence, thus, thereby, whereby, albeit, notwithstanding, insofar
+see: en-linking-contrast, en-discourse-markers, en-participle-clauses, en-nominalisation-hedging
+after: en-nominalisation-hedging
+--- fa
+این کلمه‌ها بیشتر در متن دانشگاهی، حقوقی و اداری می‌آیند. باید بدانید بعد از هر کدام چه می‌آید.
+
+نتیجه و روش:
+• کلمه‌های hence و thus یعنی «بنابراین». بعد از نقطه یا نقطه‌ویرگول جمله‌ی کاملی را شروع می‌کنند: The sample was small; thus, the results are uncertain. بعد از hence می‌شود فقط یک اسم هم آورد: He grew up in Vienna, hence his accent.
+• کلمه‌ی thereby یعنی «به این ترتیب» و معمولاً با ‎-ing‎ می‌آید: They cut costs, thereby saving the company.
+• کلمه‌ی whereby یعنی «که بر اساس آن» و بعدش جمله می‌آید: a system whereby students help each other.
+
+تضاد و محدودیت:
+• کلمه‌ی albeit یعنی «هرچند». بعد از آن صفت، قید یا عبارتی کوتاه می‌آید: a useful, albeit expensive, tool.
+• کلمه‌ی notwithstanding یعنی «با وجودِ» و قبل یا بعد از اسم می‌آید: notwithstanding the rain / the rain notwithstanding.
+• عبارت insofar as یعنی «تا جایی که»، in that یعنی «از این نظر که» و whereas یعنی «در حالی که». بعد از هر سه، جمله می‌آید: The two plans differ in that one is cheaper.
+
+در گفتار و ایمیل دوستانه به جای این‌ها so، although، despite و while بگویید.
+
+اشتباه رایج: بعضی‌ها بعد از albeit جمله‌ی کامل می‌آورند که امروزه معمول نیست: albeit it was expensive → although it was expensive.
+
+اشتباه رایج: بعضی‌ها بعد از notwithstanding کلمه‌ی of می‌آورند: notwithstanding of the rain → notwithstanding the rain.
+--- en
+You meet these words mainly in academic, legal and official texts. The important thing is what follows each of them.
+
+Result and method:
+• hence and thus mean "therefore". After a full stop or a semicolon they introduce a full clause: The sample was small; thus, the results are uncertain. hence can also be followed by just a noun: He grew up in Vienna, hence his accent.
+• thereby means "in this way" and usually takes -ing: They cut costs, thereby saving the company.
+• whereby means "by which" or "according to which" and is followed by a clause: a system whereby students help each other.
+
+Contrast and limits:
+• albeit means "although" and is followed by an adjective, an adverb or a short phrase: a useful, albeit expensive, tool.
+• notwithstanding means "despite" and stands before or after the noun: notwithstanding the rain / the rain notwithstanding.
+• insofar as (= to the extent that), in that (= in the respect that) and whereas (= while) are followed by a clause: The two plans differ in that one is cheaper.
+
+In conversation and friendly e-mails say so, although, despite and while instead.
+
+Common mistake: a full clause after albeit, which is not usual today: albeit it was expensive → although it was expensive.
+
+Common mistake: of after notwithstanding: notwithstanding of the rain → notwithstanding the rain.
+--- de
+Diese Wörter stehen vor allem in wissenschaftlichen, juristischen und amtlichen Texten. Wichtig ist, was jeweils folgt.
+
+Folge und Methode:
+• hence und thus = daher, somit. Nach Punkt oder Semikolon leiten sie einen ganzen Satz ein: The sample was small; thus, the results are uncertain. Nach hence kann auch nur ein Nomen stehen: He grew up in Vienna, hence his accent.
+• thereby = dadurch, meist mit -ing: They cut costs, thereby saving the company.
+• whereby = wonach, bei dem, gefolgt von einem Satz: a system whereby students help each other.
+
+Gegensatz und Einschränkung:
+• albeit = wenn auch, gefolgt von Adjektiv, Adverb oder einer kurzen Wortgruppe: a useful, albeit expensive, tool.
+• notwithstanding = trotz, ungeachtet, vor oder nach dem Nomen: notwithstanding the rain / the rain notwithstanding.
+• insofar as (= soweit), in that (= insofern als) und whereas (= während) stehen mit einem Satz: The two plans differ in that one is cheaper.
+
+Im Gespräch und in privaten E-Mails sagt man stattdessen so, although, despite und while.
+
+Typischer Fehler: ein ganzer Satz nach albeit, heute nicht mehr üblich: albeit it was expensive → although it was expensive.
+
+Typischer Fehler: of nach notwithstanding: notwithstanding of the rain → notwithstanding the rain.
+--- summary.fa
+• کلمه‌های hence و thus نتیجه را نشان می‌دهند: The sample was small; thus, the results are uncertain.
+• بعد از thereby معمولاً ‎-ing‎ می‌آید و بعد از whereby جمله: They cut costs, thereby saving the company.
+• بعد از albeit صفت یا عبارت کوتاه می‌آید و notwithstanding کنار اسم: useful, albeit expensive.
+• بعد از insofar as، in that و whereas جمله می‌آید.
+--- summary.en
+• hence and thus show a result: The sample was small; thus, the results are uncertain.
+• thereby usually takes -ing, whereby a clause: They cut costs, thereby saving the company.
+• albeit takes an adjective or a short phrase, notwithstanding goes with a noun: useful, albeit expensive.
+• insofar as, in that and whereas are followed by a clause.
+--- summary.de
+• hence und thus zeigen eine Folge: The sample was small; thus, the results are uncertain.
+• thereby steht meist mit -ing, whereby mit einem Satz: They cut costs, thereby saving the company.
+• albeit steht mit Adjektiv oder kurzer Wortgruppe, notwithstanding beim Nomen: useful, albeit expensive.
+• Nach insofar as, in that und whereas folgt ein Satz.
+--- table
+ | everyday words | what follows | example
+thus | so | full sentence | *Thus*, the plan failed.
+thereby | in this way | -ing form | …, *thereby saving* time.
+whereby | by which | clause | a rule *whereby* no one pays more
+albeit | although | adjective | a good, *albeit* long, film
+notwithstanding | despite | noun | *notwithstanding* the cost
+insofar as | as far as | clause | *insofar as* it is possible
+whereas | while | clause | …, *whereas* mine is old.
+--- examples
+The new road avoids the centre, *thereby* reducing traffic. | جاده‌ی جدید از مرکز شهر رد نمی‌شود و به این ترتیب ترافیک را کم می‌کند. | Die neue Straße führt am Zentrum vorbei und verringert dadurch den Verkehr.
+The minister resigned, thereby *avoiding* a scandal. | وزیر استعفا داد و به این ترتیب جلوی رسوایی را گرفت. | Der Minister trat zurück und vermied dadurch einen Skandal.
+It was a victory, *albeit* a small one. | پیروزی بود، هرچند کوچک. | Es war ein Sieg, wenn auch ein kleiner.
+They have an agreement *whereby* she works from home on Fridays. | توافقی دارند که بر اساس آن او جمعه‌ها از خانه کار می‌کند. | Sie haben eine Vereinbarung, nach der sie freitags von zu Hause arbeitet.
+His mother is Spanish, *hence* his perfect accent. | مادرش اسپانیایی است و لهجه‌ی بی‌نقصش هم از همین‌جاست. | Seine Mutter ist Spanierin, daher sein perfekter Akzent.
+Few people took part in the study; *thus*, the results must be treated with caution. | افراد کمی در این پژوهش شرکت کردند. بنابراین باید با احتیاط به نتایجش نگاه کرد. | An der Studie nahmen nur wenige teil; daher sind die Ergebnisse mit Vorsicht zu betrachten.
+*Notwithstanding* the bad reviews, the film was a huge success. | با وجود نقدهای منفی، فیلم خیلی موفق بود. | Trotz der schlechten Kritiken war der Film ein Riesenerfolg.
+The weather *notwithstanding*, it was a wonderful trip. | با وجود هوای بد، سفر فوق‌العاده‌ای بود. | Ungeachtet des Wetters war es eine wunderbare Reise.
+The two methods differ *in that* one requires no equipment. | این دو روش از این نظر با هم فرق دارند که یکی به هیچ وسیله‌ای نیاز ندارد. | Die beiden Methoden unterscheiden sich darin, dass die eine keine Geräte erfordert.
+We will support you *insofar as* our budget allows. | تا جایی که بودجه‌مان اجازه بدهد از شما حمایت می‌کنیم. | Wir werden Sie unterstützen, soweit unser Budget es erlaubt.
+Cities are growing fast, *whereas* many villages are losing their young people. | شهرها به‌سرعت بزرگ می‌شوند، در حالی که خیلی از روستاها جوان‌هایشان را از دست می‌دهند. | Die Städte wachsen schnell, während viele Dörfer ihre jungen Leute verlieren.

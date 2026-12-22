@@ -27,6 +27,11 @@ final class Placement {
         return over ? null : LEVELS[level];
     }
 
+    /** The place of a level in {@link #LEVELS}, or -1. */
+    static int index(String level) {
+        return Arrays.asList(LEVELS).indexOf(level);
+    }
+
     boolean over() {
         return over;
     }

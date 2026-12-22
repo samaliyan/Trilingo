@@ -917,6 +917,8 @@ public final class LearnTest {
         eq("[G0, U0, U1, U2, G1, U3, U4, U5, G2, U6, U7, U8]", LearnPath.of(9, 3).toString(), "3 lessons in 9 units");
         eq("[G0, U0, G1, U1, G2, U2, G3, U3]", LearnPath.of(4, 4).toString(), "as many lessons as units");
         eq("[G0, G1, U0, G2, G3, U1]", LearnPath.of(2, 4).toString(), "more lessons than units: two in a row");
+        eq("[G0, U0, G1, U1, G2, U2, U3, U4, U5, U6, U7, U8]", LearnPath.of(9, 3, 3).toString(), "over the first units (A1: those by theme)");
+        eq("[G0, U0, G1, U1]", LearnPath.of(2, 2, 9).toString(), "never over more units than there are");
         eq("[U0, U1]", LearnPath.of(2, 0).toString(), "no grammar: the units alone");
         eq("[G0, G1]", LearnPath.of(0, 2).toString(), "no units: the grammar alone");
         eq("[]", LearnPath.of(0, 0).toString(), "nothing");

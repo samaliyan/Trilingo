@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.07 — 2026-12-22
+
+- **The first units of A1 have a theme**: "Unit 4 · Family". German begins with 58 units and English with 52: greetings, family, numbers, the days of the week, food, clothes, the body, getting around, jobs and more, with everyday words that were missing or came much later (Hose, Gurke, Haltestelle, Rechnung; trousers, weather, foot). Each of these words shows the meaning a beginner needs, not every meaning it has. Words you have already met stay where they were.
+- **47 new grammar lessons** on what was missing between A1 and C1, German and English, each with its own exercises.
+- **The A1 lessons come in teaching order**, close to the words they go with: verbs, questions, word order, articles, the accusative, modal and separable verbs first; the Dativ and the Perfekt later. Finished lessons and stars stay.
+- **A certificate you have earned stays**, also when new lessons are added to its level; the Grammar page says how many are new.
+- **"Find my level" has its own test**: 88 questions written for it, on the grammar and the words of each level. "I don't know yet" is an answer too. The test can be left and goes on where you were, and a second test asks other questions.
+
 ## 2.06 — 2026-12-22
 
 - **Grammar questions are about the lesson and fair**:

@@ -1,0 +1,966 @@
+# de_A1_next: lessons added in 2.07. Format: Grammar.java
+
+=== de-a1-dieser
+level: A1
+cat: pronouns
+since: 2.07
+title.fa: «این» در آلمانی: dieser، diese، dieses، diesen
+title.en: This and these: dieser, diese, dieses, diesen
+title.de: Auf etwas zeigen: dieser, diese, dieses, diesen
+keys: dieser, diese, dieses, diesen, this, these, این, این‌ها, این به آلمانی, dieser oder diese, dieser یا diese, dieser یا diesen, das hier, das da, der hier, اشاره کردن, نشان دادن در مغازه, zeigen, pointing, this one, این یکی, Demonstrativartikel A1
+words: dieser, diese, dieses, diesen
+see: de-demonstratives, de-gender-articles, de-nominative-accusative, de-welcher-was-fuer
+--- fa
+کلمه‌ی dieser یعنی «این». وقتی چیزی را نشان می‌دهیم، dieser را به جای حرف تعریف می‌آوریم. پسوندش شبیه حرف‌های آخر der، die و das است:
+• مذکر: der Pulli → dieser Pulli
+• مؤنث: die Jacke → diese Jacke
+• خنثی: das Hemd → dieses Hemd
+• جمع: die Schuhe → diese Schuhe (این کفش‌ها)
+
+در حالت Akkusativ (حالت مفعولی) فقط مذکر عوض می‌شود: den → diesen. بقیه عوض نمی‌شوند. مثلاً: Dieser Pulli ist schön. Ich nehme diesen Pulli. Ich nehme diese Jacke.
+
+راه ساده‌تری هم هست. به آن چیز اشاره کنید و بدون گفتن اسمش بگویید das hier (این) یا das da (آن): Ich nehme das hier, bitte. این‌طور لازم نیست جنس اسم را بدانید.
+
+اشتباه رایج: «این» در فارسی همیشه یک شکل دارد، برای همین بعضی‌ها dieser را برای همه‌ی اسم‌ها به کار می‌برند: Dieser Jacke ist schön. → Diese Jacke ist schön.
+
+اشتباه رایج: بعضی‌ها در حالت مفعولی هم dieser می‌گویند: Ich nehme dieser Pulli. → Ich nehme diesen Pulli.
+--- en
+dieser means "this", in the plural "these". When we point at something, it takes the place of the article. Its endings are like the ends of der, die and das:
+• masculine: der Pulli → dieser Pulli
+• feminine: die Jacke → diese Jacke
+• neuter: das Hemd → dieses Hemd
+• plural: die Schuhe → diese Schuhe (these shoes)
+
+In the accusative only the masculine changes: den → diesen. The others stay the same: Dieser Pulli ist schön. Ich nehme diesen Pulli. Ich nehme diese Jacke.
+
+There is an easier way, too. Point at the thing and say, without a noun, das hier (this) or das da (that): Ich nehme das hier, bitte. Then you need not know the noun's gender.
+
+Common mistake: one form for every noun: Dieser Jacke ist schön. → Diese Jacke ist schön.
+
+Common mistake: dieser for the object, too: Ich nehme dieser Pulli. → Ich nehme diesen Pulli.
+--- de
+Mit dieser zeigt man auf etwas. Es steht an der Stelle des Artikels und hat ähnliche Endungen wie der, die und das:
+• maskulin: der Pulli → dieser Pulli
+• feminin: die Jacke → diese Jacke
+• neutral: das Hemd → dieses Hemd
+• Plural: die Schuhe → diese Schuhe
+
+Im Akkusativ ändert sich nur das Maskulinum: den → diesen. Die anderen Formen bleiben gleich: Dieser Pulli ist schön. Ich nehme diesen Pulli. Ich nehme diese Jacke.
+
+Es geht auch einfacher. Man zeigt auf die Sache und sagt ohne Nomen das hier oder das da: Ich nehme das hier, bitte. Dann muss man das Genus nicht kennen.
+
+Typischer Fehler: eine Form für alle Nomen: Dieser Jacke ist schön. → Diese Jacke ist schön.
+
+Typischer Fehler: dieser auch für das Objekt: Ich nehme dieser Pulli. → Ich nehme diesen Pulli.
+--- summary.fa
+• کلمه‌ی dieser مثل حرف تعریف عوض می‌شود: der → dieser، die → diese، das → dieses، جمع → diese.
+• در Akkusativ فقط مذکر عوض می‌شود: den → diesen. مثلاً: Ich nehme diesen Pulli.
+• وقتی اسم چیزی را نمی‌گویید، das hier کافی است: Ich nehme das hier.
+--- summary.en
+• dieser changes like the article: der → dieser, die → diese, das → dieses, plural → diese.
+• In the accusative only the masculine changes: den → diesen: Ich nehme diesen Pulli.
+• Without a noun, das hier is enough: Ich nehme das hier.
+--- summary.de
+• dieser ändert sich wie der Artikel: der → dieser, die → diese, das → dieses, Plural → diese.
+• Im Akkusativ ändert sich nur das Maskulinum: den → diesen: Ich nehme diesen Pulli.
+• Ohne Nomen reicht das hier: Ich nehme das hier.
+--- table
+ | Nominativ | Akkusativ
+der Pulli | *dieser* | *diesen*
+die Jacke | *diese* | *diese*
+das Hemd | *dieses* | *dieses*
+die Schuhe (Plural) | *diese* | *diese*
+--- examples
+*Dieser* Kuchen schmeckt sehr gut. | این کیک خیلی خوشمزه است. | This cake tastes very good.
+Ist *dieser* Platz frei? | این صندلی خالی است؟ | Is this seat free?
+*Diese* Jacke ist zu klein für mich. | این کاپشن برایم کوچک است. | This jacket is too small for me.
+Was kostet *dieses* Brot? | این نان چند است؟ | How much is this bread?
+*Dieses* Zimmer ist sehr hell. | این اتاق خیلی روشن است. | This room is very bright.
+*Diese* Tomaten kommen aus Spanien. | این گوجه‌فرنگی‌ها از اسپانیا می‌آیند. | These tomatoes come from Spain.
+Wir nehmen *diesen* Tisch. | این میز را برمی‌داریم. | We'll take this table.
+Verstehst du *dieses* Wort? | این کلمه را می‌فهمی؟ | Do you understand this word?
+Ich möchte *diese* Schuhe anprobieren. | می‌خواهم این کفش‌ها را امتحان کنم. | I'd like to try on these shoes.
+Brauchst du *diesen* Stift? | این خودکار را لازم داری؟ | Do you need this pen?
+*Dieser* Bus fährt zum Bahnhof. | این اتوبوس به ایستگاه قطار می‌رود. | This bus goes to the station.
+Ich nehme *das hier*, bitte. | این یکی را می‌خواهم، لطفاً. | I'll take this one, please.
+
+=== de-a1-ohne-fuer
+level: A1
+cat: prepositions
+since: 2.07
+title.fa: حروف اضافه‌ی für، ohne، gegen، um و durch
+title.en: für, ohne, gegen, um, durch: always with the accusative
+title.de: für, ohne, gegen, um, durch: immer mit Akkusativ
+keys: für, ohne, gegen, um, durch, for, without, against, around, through, برای, بدون, ضد, دور, از میان, für mich, für dich, ohne Zucker, ohne mich, برای من به آلمانی, بدون شکر به آلمانی, قرص سردرد به آلمانی, Tabletten gegen, für den oder für der, بعد از für, بعد از ohne
+words: für, ohne, gegen, um, durch
+see: de-prep-accusative, de-nominative-accusative, de-a1-pronouns-akk-dat, de-a1-dativ-prep
+--- fa
+بعد از für، ohne، gegen، um و durch همیشه حالت Akkusativ (حالت مفعولی) می‌آید. پس فقط حرف تعریف مذکر عوض می‌شود: der → den، ein → einen، mein → meinen. ضمیر هم شکل مفعولی می‌گیرد: für mich، ohne dich.
+
+این معنی‌ها را زیاد لازم دارید:
+• کلمه‌ی für یعنی «برای»: Der Kaffee ist für meinen Vater.
+• کلمه‌ی ohne یعنی «بدون». اسم خوراکی‌ها بعد از آن معمولاً حرف تعریف ندارد: Tee ohne Zucker.
+• کلمه‌ی gegen یعنی «ضدِ» یا «مقابلِ»: Tabletten gegen Husten (قرص سرفه).
+• کلمه‌ی um یعنی «دورِ»: um den Tisch. با ساعت، زمان دقیق را نشان می‌دهد: um acht Uhr.
+• کلمه‌ی durch یعنی «از میانِ»: Wir gehen durch den Park.
+
+اشتباه رایج: در فارسی بعد از «برای» چیزی عوض نمی‌شود، برای همین بعضی‌ها mein را بدون پسوند می‌گذارند: Das ist für mein Bruder. → Das ist für meinen Bruder.
+
+اشتباه رایج: در فارسی می‌گوییم «قرص برای سردرد»، ولی در آلمانی دارو «ضدِ» درد است: Tabletten für Kopfschmerzen → Tabletten gegen Kopfschmerzen.
+--- en
+für, ohne, gegen, um and durch always take the accusative. So only the masculine article changes: der → den, ein → einen, mein → meinen. Pronouns take their object form, too: für mich, ohne dich.
+
+These are the meanings you need most:
+• für = for: Der Kaffee ist für meinen Vater.
+• ohne = without. Food and drink usually have no article after it: Tee ohne Zucker.
+• gegen = against: Tabletten gegen Husten (tablets for a cough).
+• um = around: um den Tisch. With a clock time it gives the exact time: um acht Uhr.
+• durch = through: Wir gehen durch den Park.
+
+Common mistake: mein without its ending after für: Das ist für mein Bruder. → Das ist für meinen Bruder.
+
+Common mistake: für with medicine; in German it works against the pain: Tabletten für Kopfschmerzen → Tabletten gegen Kopfschmerzen.
+--- de
+Nach für, ohne, gegen, um und durch steht immer der Akkusativ. Deshalb ändert sich nur der maskuline Artikel: der → den, ein → einen, mein → meinen. Auch Pronomen stehen im Akkusativ: für mich, ohne dich.
+
+Diese Bedeutungen braucht man oft:
+• für: Der Kaffee ist für meinen Vater.
+• ohne: Wörter für Essen und Trinken stehen danach meistens ohne Artikel: Tee ohne Zucker.
+• gegen: Tabletten gegen Husten.
+• um (im Kreis): um den Tisch. Mit der Uhrzeit nennt es die genaue Zeit: um acht Uhr.
+• durch: Wir gehen durch den Park.
+
+Typischer Fehler: mein ohne Endung nach für: Das ist für mein Bruder. → Das ist für meinen Bruder.
+
+Typischer Fehler: für bei Medikamenten; sie wirken gegen die Schmerzen: Tabletten für Kopfschmerzen → Tabletten gegen Kopfschmerzen.
+--- summary.fa
+• بعد از für، ohne، gegen، um و durch همیشه Akkusativ می‌آید: für meinen Vater، durch den Park.
+• ضمیرِ بعد از آن‌ها هم شکل مفعولی می‌گیرد: für mich، ohne dich.
+• خوراکی‌ها بعد از ohne معمولاً حرف تعریف ندارند: Tee ohne Zucker.
+--- summary.en
+• für, ohne, gegen, um and durch always take the accusative: für meinen Vater, durch den Park.
+• Pronouns after them take the object form: für mich, ohne dich.
+• Food and drink usually have no article after ohne: Tee ohne Zucker.
+--- summary.de
+• Nach für, ohne, gegen, um und durch steht immer der Akkusativ: für meinen Vater, durch den Park.
+• Auch Pronomen stehen danach im Akkusativ: für mich, ohne dich.
+• Wörter für Essen und Trinken stehen nach ohne meistens ohne Artikel: Tee ohne Zucker.
+--- table
+ | Präposition | mit Akkusativ
+for · برای | *für* | für *meinen* Vater
+without · بدون | *ohne* | ohne *meinen* Hund
+against · ضدِ | *gegen* | gegen *den* Husten
+around · دورِ | *um* | um *den* Tisch
+through · از میانِ | *durch* | durch *den* Park
+--- examples
+Das Geschenk ist für *meinen* Bruder. | این هدیه برای برادرم است. | The present is for my brother.
+Ich trinke Tee *ohne* Zucker. | چای را بدون شکر می‌خورم. | I drink tea without sugar.
+Eine Pizza *ohne* Käse, bitte. | یک پیتزای بدون پنیر، لطفاً. | A pizza without cheese, please.
+Hast du kurz Zeit *für* mich? | چند دقیقه برای من وقت داری؟ | Do you have a moment for me?
+Ohne *dich* gehe ich nicht ins Kino. | بدون تو به سینما نمی‌روم. | I'm not going to the cinema without you.
+Wir gehen *durch* den Wald. | از میان جنگل رد می‌شویم. | We're walking through the forest.
+Die Kinder sitzen *um* den Tisch. | بچه‌ها دور میز نشسته‌اند. | The children are sitting around the table.
+Haben Sie etwas *gegen* Husten? | چیزی برای سرفه دارید؟ | Do you have something for a cough?
+Wir spielen morgen *gegen* Köln. | فردا مقابل تیم کلن بازی می‌کنیم. | We're playing against Cologne tomorrow.
+Ich kaufe Blumen für *meine* Mutter. | برای مادرم گل می‌خرم. | I'm buying flowers for my mother.
+Sie fährt ohne *ihren* Mann nach Wien. | او بدون شوهرش به وین می‌رود. | She's going to Vienna without her husband.
+Der Bus fährt *durch* die Stadt. | اتوبوس از وسط شهر رد می‌شود. | The bus goes through the town.
+
+=== de-a1-wo-neben
+level: A1
+cat: prepositions
+since: 2.07
+title.fa: جای چیزها: neben، hinter، vor، unter، über، zwischen
+title.en: Where is it? neben, hinter, vor, unter, über, zwischen
+title.de: Wo ist es? neben, hinter, vor, unter, über, zwischen
+keys: neben, hinter, vor, unter, über, zwischen, auf, an, next to, behind, in front of, under, above, between, کنار, پشت, جلوی, زیر, بالای, بین, روی میز به آلمانی, کنار خانه به آلمانی, Wo ist, Wo steht, stehen liegen hängen, neben dem, vor der Tür, wo ist es
+words: neben, hinter, vor, unter, über, zwischen, auf
+see: de-two-way-prepositions, de-a1-dativ-prep, de-place-prepositions, de-a1-dativ-mein
+--- fa
+با neben (کنارِ)، unter (زیرِ) و بقیه‌ی کلمه‌های جدول می‌گوییم که چیزی کجاست. وقتی به Wo? (کجا؟) جواب می‌دهیم، اسم بعد از این کلمه‌ها در حالت Dativ می‌آید و حرف تعریفش عوض می‌شود:
+• مذکر و خنثی: der / das → dem: neben dem Schrank، unter dem Sofa
+• مؤنث: die → der: vor der Tür
+• حرف تعریف نامعین: ein → einem، eine → einer: unter einem Baum
+
+بعد از zwischen (بینِ) دو اسم می‌آید و حرف تعریف هر دو عوض می‌شود: zwischen dem Bett und der Tür.
+
+به جای sein اغلب این سه فعل را می‌شنوید:
+• برای چیز ایستاده stehen می‌گوییم: Die Flasche steht auf dem Tisch.
+• برای چیز خوابیده liegen می‌گوییم: Das Buch liegt auf dem Stuhl.
+• برای چیز آویزان hängen می‌گوییم: Das Bild hängt an der Wand.
+
+اشتباه رایج: بعضی‌ها حرف تعریف را عوض نمی‌کنند: Der Hund ist unter der Tisch. → Der Hund ist unter dem Tisch.
+
+اشتباه رایج: بعضی‌ها برای دیوار هم auf می‌گویند، ولی اینجا an لازم است: Das Bild hängt auf der Wand. → Das Bild hängt an der Wand.
+--- en
+neben (next to), unter (under) and the other words in the table say where something is. In the answer to Wo? (where?) the noun after them is in the dative, and its article changes:
+• masculine and neuter: der / das → dem: neben dem Schrank, unter dem Sofa
+• feminine: die → der: vor der Tür
+• indefinite article: ein → einem, eine → einer: unter einem Baum
+
+After zwischen (between) come two things, and both articles change: zwischen dem Bett und der Tür.
+
+Instead of sein you often hear these three verbs:
+• stehen for things that stand upright: Die Flasche steht auf dem Tisch.
+• liegen for things that lie flat: Das Buch liegt auf dem Stuhl.
+• hängen for things that hang: Das Bild hängt an der Wand.
+
+Common mistake: leaving the article as it is: Der Hund ist unter der Tisch. → Der Hund ist unter dem Tisch.
+
+Common mistake: auf for things on a wall; German uses an: Das Bild hängt auf der Wand. → Das Bild hängt an der Wand.
+--- de
+neben, unter und die anderen Wörter in der Tabelle sagen, wo etwas ist. In der Antwort auf Wo? steht das Nomen danach im Dativ, und der Artikel ändert sich:
+• maskulin und neutral: der / das → dem: neben dem Schrank, unter dem Sofa
+• feminin: die → der: vor der Tür
+• unbestimmter Artikel: ein → einem, eine → einer: unter einem Baum
+
+Nach zwischen kommen zwei Dinge, und beide Artikel ändern sich: zwischen dem Bett und der Tür.
+
+Statt sein hört man oft diese drei Verben:
+• stehen für Dinge, die aufrecht sind: Die Flasche steht auf dem Tisch.
+• liegen für Dinge, die flach sind: Das Buch liegt auf dem Stuhl.
+• hängen für Dinge, die hängen: Das Bild hängt an der Wand.
+
+Typischer Fehler: Der Artikel bleibt gleich: Der Hund ist unter der Tisch. → Der Hund ist unter dem Tisch.
+
+Typischer Fehler: auf bei der Wand; richtig ist an: Das Bild hängt auf der Wand. → Das Bild hängt an der Wand.
+--- summary.fa
+• در جواب Wo? بعد از neben، hinter، vor، unter، über و zwischen حالت Dativ می‌آید.
+• حرف تعریف این‌طور عوض می‌شود: der / das → dem، die → der: neben dem Haus، vor der Tür.
+• برای چیز ایستاده stehen، برای چیز خوابیده liegen و برای چیز آویزان hängen می‌گوییم.
+--- summary.en
+• In the answer to Wo? the dative follows neben, hinter, vor, unter, über and zwischen.
+• The article changes: der / das → dem, die → der: neben dem Haus, vor der Tür.
+• stehen for upright things, liegen for flat things, hängen for hanging things.
+--- summary.de
+• In der Antwort auf Wo? steht nach neben, hinter, vor, unter, über und zwischen der Dativ.
+• Der Artikel ändert sich: der / das → dem, die → der: neben dem Haus, vor der Tür.
+• stehen: aufrecht, liegen: flach, hängen: an der Wand oder an der Decke.
+--- table
+ | Präposition | mit Dativ
+next to · کنارِ | *neben* | neben *dem* Haus
+in front of · جلوی | *vor* | vor *der* Tür
+behind · پشتِ | *hinter* | hinter *dem* Sofa
+under · زیرِ | *unter* | unter *dem* Bett
+above · بالای | *über* | über *dem* Tisch
+between · بینِ | *zwischen* | zwischen *dem* Bett und *der* Tür
+on (a chair) · روی صندلی | *auf* | auf *dem* Stuhl
+on (a wall) · روی دیوار | *an* | an *der* Wand
+--- examples
+Die Apotheke ist *neben* dem Supermarkt. | داروخانه کنار سوپرمارکت است. | The pharmacy is next to the supermarket.
+Der Bus hält vor *der* Schule. | اتوبوس جلوی مدرسه می‌ایستد. | The bus stops in front of the school.
+Deine Schuhe sind *unter* dem Bett. | کفش‌هایت زیر تخت است. | Your shoes are under the bed.
+*Hinter* dem Haus ist ein Garten. | پشت خانه یک باغچه هست. | There's a garden behind the house.
+*Über* dem Sofa hängt ein Bild. | بالای مبل یک تابلو آویزان است. | There's a picture hanging above the sofa.
+Die Bank ist *zwischen* der Post und dem Kino. | بانک بین اداره‌ی پست و سینماست. | The bank is between the post office and the cinema.
+Dein Handy liegt *auf* dem Stuhl. | گوشی‌ات روی صندلی است. | Your phone is on the chair.
+Der Kalender hängt *an* der Wand. | تقویم روی دیوار است. | The calendar is on the wall.
+Ich warte vor *dem* Kino. | جلوی سینما منتظرم. | I'm waiting in front of the cinema.
+Im Kurs sitze ich neben *einer* Frau aus Syrien. | در کلاس کنار یک خانم اهل سوریه می‌نشینم. | In class I sit next to a woman from Syria.
+Die Milch steht *im* Kühlschrank. | شیر توی یخچال است. | The milk is in the fridge.
+Der Parkplatz ist hinter *dem* Bahnhof. | پارکینگ پشت ایستگاه قطار است. | The car park is behind the station.
+
+=== de-a1-haette-gern
+level: A1
+cat: sentences
+since: 2.07
+title.fa: خرید و سفارش مؤدبانه: Ich hätte gern …
+title.en: Shopping and ordering politely: Ich hätte gern …
+title.de: Höflich einkaufen und bestellen: Ich hätte gern …
+keys: hätte gern, ich hätte gern, ich möchte, ich nehme, könnte ich, könnte ich haben, was kostet, was kosten, sonst noch etwas, das ist alles, bestellen, einkaufen, order, ordering, shopping, restaurant, café, سفارش دادن, سفارش غذا, خرید کردن, در رستوران, در کافه, در مغازه, صورت‌حساب, Rechnung, قیمت پرسیدن, می‌خواستم, I'd like, the bill please, چند است به آلمانی
+words: hätte, hätten, hätte gern, bestellen
+see: de-a1-moechte-wuerde, de-gern-moegen, de-quantities, de-nominative-accusative, de-konjunktiv-polite
+--- fa
+در مغازه، کافه و رستوران با این جمله‌ها مؤدبانه خرید می‌کنیم و سفارش می‌دهیم:
+• برای «… می‌خواستم» می‌گوییم Ich hätte gern … یا Ich möchte …: Ich hätte gern einen Kaffee.
+• وقتی انتخابمان را کرده‌ایم، می‌گوییم Ich nehme …: Ich nehme die Suppe.
+• برای درخواست می‌گوییم Könnte ich … haben? مثلاً: Könnte ich bitte die Rechnung haben?
+• قیمت را با kosten می‌پرسیم: Was kostet das Brot? (مفرد) Was kosten die Äpfel? (جمع)
+
+فعلاً hätte (با wir: hätten) و könnte را همراه همین جمله‌ها حفظ کنید.
+
+چیزی که می‌خواهید در حالت Akkusativ (حالت مفعولی) است. پس برای مذکر einen یا den می‌گوییم.
+
+فروشنده اغلب می‌پرسد: Sonst noch etwas? (چیز دیگری هم می‌خواهید؟). اگر نمی‌خواهید، بگویید: Nein, danke, das ist alles.
+
+اشتباه رایج: بعضی‌ها برای اسم مذکر هم ein می‌گویند: Ich hätte gern ein Kaffee. → Ich hätte gern einen Kaffee.
+
+اشتباه رایج: «می‌خواهم» در فارسی عادی است، ولی Ich will در مغازه مؤدبانه نیست: Ich will einen Tee. → Ich hätte gern einen Tee.
+--- en
+In a shop, a café or a restaurant these sentences are polite:
+• For "I'd like …" say Ich hätte gern … or Ich möchte …: Ich hätte gern einen Kaffee.
+• When you have made your choice, say Ich nehme …: Ich nehme die Suppe.
+• For a request say Könnte ich … haben? For example: Könnte ich bitte die Rechnung haben?
+• Ask for the price with kosten: Was kostet das Brot? (singular) Was kosten die Äpfel? (plural)
+
+For now, just learn hätte (with wir: hätten) and könnte with these sentences.
+
+The thing you want is in the accusative. So with a masculine noun say einen or den.
+
+The shop assistant often asks: Sonst noch etwas? (Anything else?) If you want nothing more, say: Nein, danke, das ist alles.
+
+Common mistake: ein with a masculine noun, too: Ich hätte gern ein Kaffee. → Ich hätte gern einen Kaffee.
+
+Common mistake: Ich will is not polite in a shop: Ich will einen Tee. → Ich hätte gern einen Tee.
+--- de
+Im Geschäft, im Café und im Restaurant sind diese Sätze höflich:
+• Einen Wunsch sagt man mit Ich hätte gern … oder Ich möchte …: Ich hätte gern einen Kaffee.
+• Wenn man gewählt hat, sagt man Ich nehme …: Ich nehme die Suppe.
+• Für eine Bitte sagt man Könnte ich … haben? Zum Beispiel: Könnte ich bitte die Rechnung haben?
+• Nach dem Preis fragt man mit kosten: Was kostet das Brot? (Singular) Was kosten die Äpfel? (Plural)
+
+Lernen Sie hätte (mit wir: hätten) und könnte erst einmal mit diesen Sätzen.
+
+Was man haben möchte, steht im Akkusativ. Beim Maskulinum sagt man also einen oder den.
+
+Im Geschäft hört man oft: Sonst noch etwas? Wenn man nichts mehr braucht, antwortet man: Nein, danke, das ist alles.
+
+Typischer Fehler: ein auch beim Maskulinum: Ich hätte gern ein Kaffee. → Ich hätte gern einen Kaffee.
+
+Typischer Fehler: Ich will ist im Geschäft nicht höflich: Ich will einen Tee. → Ich hätte gern einen Tee.
+--- summary.fa
+• با این جمله‌ها مؤدبانه سفارش می‌دهیم: Ich hätte gern …، Ich möchte …، Ich nehme …، Könnte ich … haben?
+• چیزی که می‌خواهیم در Akkusativ می‌آید: Ich hätte gern einen Kaffee.
+• قیمت را این‌طور می‌پرسیم: Was kostet das Brot? Was kosten die Äpfel?
+• آخر خرید می‌گوییم: Nein, danke, das ist alles.
+--- summary.en
+• Polite ways to order: Ich hätte gern …, Ich möchte …, Ich nehme …, Könnte ich … haben?
+• The thing you want is in the accusative: Ich hätte gern einen Kaffee.
+• The price: Was kostet das Brot? Was kosten die Äpfel?
+• When you are done: Nein, danke, das ist alles.
+--- summary.de
+• Höflich bestellen: Ich hätte gern …, Ich möchte …, Ich nehme …, Könnte ich … haben?
+• Was man haben möchte, steht im Akkusativ: Ich hätte gern einen Kaffee.
+• Der Preis: Was kostet das Brot? Was kosten die Äpfel?
+• Am Ende sagt man: Nein, danke, das ist alles.
+--- table
+ | Ich hätte gern … | Ich nehme … | Was …?
+der Salat | *einen* | *den* | *kostet*
+die Suppe | *eine* | *die* | *kostet*
+das Eis | *ein* | *das* | *kostet*
+die Äpfel (Plural) | – | *die* | *kosten*
+--- examples
+Ich *hätte gern* ein Wasser. | یک آب می‌خواستم. | I'd like a water.
+Ich hätte gern *einen* Tomatensalat. | یک سالاد گوجه‌فرنگی می‌خواستم. | I'd like a tomato salad.
+Wir *hätten* gern zwei Stück Kuchen. | دو تکه کیک می‌خواستیم. | We'd like two pieces of cake.
+Ich *nehme* den Fisch mit Reis. | من ماهی با برنج می‌خواهم. | I'll have the fish with rice.
+Was *kostet* der Käse? | پنیر چند است؟ | How much is the cheese?
+Was *kosten* die Bananen? | موزها چند است؟ | How much are the bananas?
+*Könnte* ich bitte die Speisekarte haben? | می‌شود لطفاً منو را بیاورید؟ | Could I have the menu, please?
+Könnte ich bitte ein Glas Wasser *haben*? | می‌شود لطفاً یک لیوان آب به من بدهید؟ | Could I have a glass of water, please?
+*Sonst* noch etwas? – Ja, ein Kilo Äpfel, bitte. | چیز دیگری هم می‌خواهید؟ – بله، یک کیلو سیب، لطفاً. | Anything else? – Yes, a kilo of apples, please.
+Sonst noch etwas? – Nein, danke, das ist *alles*. | چیز دیگری هم می‌خواهید؟ – نه، ممنون، همین. | Anything else? – No, thanks, that's all.
+Was hätten Sie *gern*? – Drei Brötchen, bitte. | چه میل دارید؟ – سه تا نان کوچک، لطفاً. | What would you like? – Three bread rolls, please.
+
+=== de-a1-schon-noch
+level: A1
+cat: adverbs
+since: 2.07
+title.fa: «دیگر، هنوز، تازه»: schon، noch، nicht mehr، erst
+title.en: Already, still, not yet: schon, noch, noch nicht, nicht mehr, erst
+title.de: schon, noch, noch nicht, nicht mehr, erst
+keys: schon, noch, noch nicht, nicht mehr, erst, noch ein, kein mehr, immer noch, already, still, yet, not yet, no longer, not any more, only, another, هنوز, هنوز نه, دیگر نه, دیگر, تازه, یکی دیگر, فرق schon و noch, فرق noch nicht و nicht mehr, یک چای دیگر به آلمانی, schon oder noch
+words: schon, noch, erst, noch nicht, nicht mehr
+see: de-negation, de-ja-nein-doch, de-frequency, de-time-date
+--- fa
+با این کلمه‌ها می‌گوییم چیزی شروع شده، ادامه دارد یا تمام شده است:
+• کلمه‌ی schon نشان می‌دهد که چیزی شروع شده است، اغلب زودتر از انتظار: Das Baby schläft schon. (بچه دیگر خوابیده است.)
+• کلمه‌ی noch یعنی «هنوز»: Ich wohne noch in Köln.
+• عبارت noch nicht یعنی «هنوز نه» و nicht mehr یعنی «دیگر نه»: Ich bin noch nicht müde. Ich bin nicht mehr müde.
+• کلمه‌ی erst قبل از زمان یعنی «تازه»: Es ist erst acht Uhr. Der Film beginnt erst um neun.
+
+این سؤال‌ها و جواب‌ها جفت‌اند:
+• Bist du schon fertig? – Nein, noch nicht.
+• Wohnst du noch in Köln? – Nein, nicht mehr.
+
+همراه اسم، «یکی دیگر» می‌شود noch ein و «دیگر … نداریم» می‌شود kein … mehr: Noch einen Tee, bitte! Wir haben kein Brot mehr.
+
+اشتباه رایج: بعضی‌ها nicht را قبل از noch می‌آورند: Ich bin nicht noch fertig. → Ich bin noch nicht fertig.
+
+اشتباه رایج: کلمه‌ی ‎ander-‎ یعنی «از نوع دیگر»، نه «یکی دیگر»: Einen anderen Tee, bitte! → Noch einen Tee, bitte!
+--- en
+These words say that something has begun, is going on or is over:
+• schon = already: something has begun, often sooner than expected: Das Baby schläft schon.
+• noch = still: Ich wohne noch in Köln.
+• noch nicht = not yet, nicht mehr = not any more: Ich bin noch nicht müde. Ich bin nicht mehr müde.
+• erst with a time = only, not until: Es ist erst acht Uhr. Der Film beginnt erst um neun.
+
+Questions and answers go in pairs:
+• Bist du schon fertig? – Nein, noch nicht.
+• Wohnst du noch in Köln? – Nein, nicht mehr.
+
+With a noun, "another" is noch ein, and "no … left" is kein … mehr: Noch einen Tee, bitte! Wir haben kein Brot mehr.
+
+Common mistake: nicht before noch: Ich bin nicht noch fertig. → Ich bin noch nicht fertig.
+
+Common mistake: ander- means a different kind, not "one more": Einen anderen Tee, bitte! → Noch einen Tee, bitte!
+--- de
+Diese Wörter sagen, dass etwas angefangen hat, weitergeht oder zu Ende ist:
+• schon: Etwas hat angefangen, oft früher als gedacht: Das Baby schläft schon.
+• noch: Etwas geht weiter: Ich wohne noch in Köln.
+• noch nicht (es kommt später) und nicht mehr (es ist vorbei): Ich bin noch nicht müde. Ich bin nicht mehr müde.
+• erst mit einer Zeit: Es ist noch nicht später, oder etwas beginnt nicht früher: Es ist erst acht Uhr. Der Film beginnt erst um neun.
+
+Fragen und Antworten passen zusammen:
+• Bist du schon fertig? – Nein, noch nicht.
+• Wohnst du noch in Köln? – Nein, nicht mehr.
+
+Mit einem Nomen sagt man noch ein (eins dazu) und kein … mehr (es ist nichts mehr da): Noch einen Tee, bitte! Wir haben kein Brot mehr.
+
+Typischer Fehler: nicht vor noch: Ich bin nicht noch fertig. → Ich bin noch nicht fertig.
+
+Typischer Fehler: ander- bedeutet eine andere Sorte, nicht eins dazu: Einen anderen Tee, bitte! → Noch einen Tee, bitte!
+--- summary.fa
+• اگر سؤال schon دارد، جواب منفی noch nicht است: Bist du schon fertig? – Nein, noch nicht.
+• اگر سؤال noch دارد، جواب منفی nicht mehr است: Wohnst du noch in Köln? – Nein, nicht mehr.
+• کلمه‌ی erst قبل از زمان یعنی «تازه»: Es ist erst acht Uhr.
+• برای «یکی دیگر» noch ein و برای «دیگر … نداریم» kein … mehr می‌گوییم.
+--- summary.en
+• A question with schon, a no with noch nicht: Bist du schon fertig? – Nein, noch nicht.
+• A question with noch, a no with nicht mehr: Wohnst du noch in Köln? – Nein, nicht mehr.
+• erst with a time means "only" or "not until": Es ist erst acht Uhr.
+• noch ein = another one, kein … mehr = no … left.
+--- summary.de
+• Frage mit schon, Antwort mit noch nicht: Bist du schon fertig? – Nein, noch nicht.
+• Frage mit noch, Antwort mit nicht mehr: Wohnst du noch in Köln? – Nein, nicht mehr.
+• erst mit einer Zeit: noch nicht später oder nicht früher: Es ist erst acht Uhr.
+• noch ein: eins dazu; kein … mehr: Es ist nichts mehr da.
+--- table
+ | Wort | Beispiel
+already · دیگر | *schon* | *schon* fertig
+still · هنوز | *noch* | *noch* zu Hause
+not yet · هنوز نه | *noch nicht* | *noch nicht* fertig
+not any more · دیگر نه | *nicht mehr* | *nicht mehr* krank
+only (time) · تازه | *erst* | *erst* acht Uhr
+another · یکی دیگر | *noch ein* | *noch ein* Tee
+no … left · دیگر نداریم | *kein … mehr* | *kein* Brot *mehr*
+--- examples
+Ist das Essen schon fertig? – Nein, *noch nicht*. | غذا حاضر شده؟ – نه، هنوز نه. | Is dinner ready yet? – No, not yet.
+Arbeitest du noch bei der Post? – Nein, *nicht mehr*. | هنوز در اداره‌ی پست کار می‌کنی؟ – نه، دیگر آنجا کار نمی‌کنم. | Do you still work at the post office? – No, not any more.
+Es ist *schon* elf Uhr, ich gehe ins Bett. | دیگر ساعت یازده شده، می‌روم بخوابم. | It's already eleven o'clock, I'm going to bed.
+Es ist *erst* sechs Uhr, wir haben Zeit. | تازه ساعت شش است، وقت داریم. | It's only six o'clock, we have time.
+Die Kinder schlafen *noch*. | بچه‌ها هنوز خواب‌اند. | The children are still asleep.
+Ich habe *noch nicht* bezahlt. | هنوز حساب نکرده‌ام. | I haven't paid yet.
+Mein Opa fährt *nicht mehr* Auto. | پدربزرگم دیگر رانندگی نمی‌کند. | My grandpa doesn't drive any more.
+Wir haben *keine* Milch mehr. | دیگر شیر نداریم. | We have no milk left.
+*Noch* einen Kaffee, bitte! | یک قهوه‌ی دیگر، لطفاً! | Another coffee, please!
+Unser Sohn ist *erst* zwei Jahre alt. | پسرمان تازه دو سالش است. | Our son is only two years old.
+Meine Tochter kann *schon* lesen. | دخترم دیگر خواندن بلد است. | My daughter can already read.
+Möchtest du *noch* ein Stück Kuchen? | یک تکه کیک دیگر می‌خواهی؟ | Would you like another piece of cake?
+
+=== de-a1-sehr-viel
+level: A1
+cat: adverbs
+since: 2.07
+title.fa: «خیلی» به آلمانی: sehr یا viel؟
+title.en: sehr or viel? very, much, many
+title.de: sehr oder viel?
+keys: sehr, viel, viele, zu viel, zu viele, wie viel, wie viele, very, much, many, a lot, too much, too many, خیلی, زیاد, زیادی, خیلی به آلمانی, فرق sehr و viel, sehr oder viel, viel oder viele, danke sehr, خیلی ممنون, خیلی کار دارم, چقدر, چند تا
+words: sehr, viel, viele, zu viel, zu viele
+see: de-adjectives-sein, de-alle-viele-ich-auch, de-quantities, de-gern-moegen
+--- fa
+«خیلی» در فارسی همه‌جا یک کلمه است، ولی در آلمانی باید بین sehr و viel انتخاب کنیم. به کلمه‌ی بعد از آن نگاه کنید:
+• قبل از صفت و قید sehr می‌گوییم: sehr müde، sehr gut.
+• قبل از اسم نشمردنی (مفرد) viel می‌گوییم: viel Arbeit، viel Zeit.
+• قبل از اسم جمع viele می‌گوییم: viele Freunde، viele Bücher.
+
+اگر «خیلی» به فعل مربوط است، معنی مهم است:
+• برای مقدار viel می‌گوییم: Ich arbeite viel. Er schläft viel.
+• برای احساس، علاقه و تشکر sehr می‌گوییم: Das gefällt mir sehr. Ich liebe dich sehr. Danke sehr! (ولی با اسم: Vielen Dank!)
+
+برای «بیش از اندازه» zu و برای سؤال wie را قبل از viel می‌آوریم: zu viel Zucker، zu viele Leute. Wie viel Geld? (چقدر پول؟) Wie viele Kinder? (چند تا بچه؟)
+
+اشتباه رایج: «خیلی کار دارم» را بعضی‌ها با sehr می‌گویند، ولی Arbeit اسم است: Ich habe sehr Arbeit. → Ich habe viel Arbeit.
+
+اشتباه رایج: بعضی‌ها قبل از صفت viel می‌گذارند: Das Haus ist viel schön. → Das Haus ist sehr schön.
+--- en
+Persian has one word for "very", "much" and "many", but in German you choose between sehr and viel. Look at the next word:
+• Before an adjective or adverb use sehr: sehr müde, sehr gut.
+• Before an uncountable noun (singular) use viel: viel Arbeit, viel Zeit.
+• Before a plural noun use viele: viele Freunde, viele Bücher.
+
+With a verb, look at the meaning:
+• For an amount use viel: Ich arbeite viel. Er schläft viel.
+• For feelings, liking and thanks use sehr: Das gefällt mir sehr. Ich liebe dich sehr. Danke sehr! (But with the noun: Vielen Dank!)
+
+Put zu before viel for "too much" and wie for a question: zu viel Zucker, zu viele Leute. Wie viel Geld? (How much money?) Wie viele Kinder? (How many children?)
+
+Common mistake: sehr before a noun: Ich habe sehr Arbeit. → Ich habe viel Arbeit.
+
+Common mistake: viel before an adjective: Das Haus ist viel schön. → Das Haus ist sehr schön.
+--- de
+Im Persischen gibt es nur ein Wort, im Deutschen wählt man zwischen sehr und viel. Wichtig ist das nächste Wort:
+• Vor einem Adjektiv oder Adverb steht sehr: sehr müde, sehr gut.
+• Vor einem Nomen, das man nicht zählt (Singular), steht viel: viel Arbeit, viel Zeit.
+• Vor einem Nomen im Plural steht viele: viele Freunde, viele Bücher.
+
+Bei einem Verb ist die Bedeutung wichtig:
+• Für die Menge sagt man viel: Ich arbeite viel. Er schläft viel.
+• Für Gefühle und Dank sagt man sehr: Das gefällt mir sehr. Ich liebe dich sehr. Danke sehr! (Aber mit dem Nomen: Vielen Dank!)
+
+Vor viel steht zu für eine zu große Menge und wie für eine Frage: zu viel Zucker, zu viele Leute. Wie viel Geld? Wie viele Kinder?
+
+Typischer Fehler: sehr vor einem Nomen: Ich habe sehr Arbeit. → Ich habe viel Arbeit.
+
+Typischer Fehler: viel vor einem Adjektiv: Das Haus ist viel schön. → Das Haus ist sehr schön.
+--- summary.fa
+• قبل از صفت sehr می‌آید، قبل از اسم مفرد viel و قبل از اسم جمع viele: sehr gut، viel Zeit، viele Freunde.
+• با فعل، برای مقدار viel و برای احساس و تشکر sehr می‌گوییم: Ich arbeite viel. Danke sehr!
+• «بیش از اندازه» می‌شود zu viel و zu viele. «چقدر» می‌شود wie viel و «چند تا» wie viele.
+--- summary.en
+• sehr before an adjective, viel before a singular noun, viele before a plural noun: sehr gut, viel Zeit, viele Freunde.
+• With a verb: viel for an amount, sehr for feelings and thanks: Ich arbeite viel. Danke sehr!
+• zu viel / zu viele = too much / too many; wie viel / wie viele = how much / how many.
+--- summary.de
+• sehr vor Adjektiven, viel vor Nomen im Singular, viele vor Nomen im Plural: sehr gut, viel Zeit, viele Freunde.
+• Beim Verb: viel für die Menge, sehr für Gefühle und Dank: Ich arbeite viel. Danke sehr!
+• zu viel und zu viele: eine zu große Menge; wie viel und wie viele: Fragen nach der Menge.
+--- table
+ | Wort | Beispiel
+adjective · صفت | *sehr* | *sehr* müde
+singular noun · اسم مفرد | *viel* | *viel* Arbeit
+plural noun · اسم جمع | *viele* | *viele* Freunde
+verb, amount · فعل، مقدار | *viel* | *viel* schlafen
+verb, feeling · فعل، احساس | *sehr* | *sehr* lieben
+too much · بیش از اندازه | *zu viel* | *zu viel* Zucker
+--- examples
+Deine Wohnung ist *sehr* schön. | آپارتمانت خیلی قشنگ است. | Your flat is very nice.
+Sie spricht *sehr* gut Deutsch. | او خیلی خوب آلمانی صحبت می‌کند. | She speaks German very well.
+Ich habe heute *viel* Arbeit. | امروز خیلی کار دارم. | I have a lot of work today.
+Meine Schwester hat *viele* Bücher. | خواهرم خیلی کتاب دارد. | My sister has a lot of books.
+Mein Vater arbeitet *viel*. | پدرم خیلی کار می‌کند. | My father works a lot.
+Die Stadt gefällt mir *sehr*. | از این شهر خیلی خوشم می‌آید. | I like the town very much.
+Er liebt seine Kinder *sehr*. | او بچه‌هایش را خیلی دوست دارد. | He loves his children very much.
+Danke *sehr* für die Blumen! | بابت گل‌ها خیلی ممنونم! | Thank you very much for the flowers!
+Im Kaffee ist *zu viel* Zucker. | شکر این قهوه بیش از اندازه است. | There's too much sugar in the coffee.
+Hier sind *zu viele* Leute, ich gehe nach Hause. | اینجا بیش از حد آدم هست، من می‌روم خانه. | There are too many people here, I'm going home.
+Wie *viele* Kinder haben Sie? | چند تا بچه دارید؟ | How many children do you have?
+Wie *viel* Geld brauchst du? | چقدر پول لازم داری؟ | How much money do you need?
+
+=== de-a1-kennen-wissen
+level: A1
+cat: verbs
+since: 2.07
+title.fa: شناختن، دانستن، بلد بودن: kennen، wissen یا können؟
+title.en: To know: kennen, wissen or können?
+title.de: kennen, wissen oder können?
+keys: kennen, wissen, können, know, to know, شناختن, دانستن, بلد بودن, ich weiß nicht, ich weiß es nicht, weißt du, kennst du, نمی‌دانم به آلمانی, می‌شناسم به آلمانی, آلمانی بلدم به آلمانی, فرق kennen و wissen, kennen oder wissen, ich kann Deutsch, wissen Konjugation, صرف wissen
+words: kennen, wissen, weiß, weißt, wisst, kenne, kennst, kennt
+see: de-modal-verbs, de-present-stem-change, de-present-regular, de-a1-pronouns-akk-dat
+--- fa
+در آلمانی برای «شناختن»، «دانستن» و «بلد بودن» سه فعل جدا داریم:
+• فعل kennen یعنی «شناختن» و برای آدم‌ها، جاها و چیزهای آشناست: Ich kenne Sara. Kennst du Berlin?
+• فعل wissen یعنی «دانستن» و برای خبر و اطلاعات است. بعد از آن اغلب es، das یا یک جمله می‌آید: Ich weiß es nicht. Weißt du, wo Ali wohnt? در بخش wo Ali wohnt فعل به آخر می‌رود.
+• فعل können یعنی «بلد بودن» و برای زبان و مهارت است: Ich kann Deutsch. Sie kann gut kochen.
+
+فعل wissen در مفرد شکل خاصی دارد: ich weiß، du weißt، er weiß. با ich و er پسوند نمی‌گیرد، درست مثل ich kann و er kann.
+
+اشتباه رایج: در فارسی «آلمانی می‌دانم» هم می‌گوییم، ولی در آلمانی برای زبان wissen نمی‌گوییم: Ich weiß Deutsch. → Ich kann Deutsch.
+
+اشتباه رایج: بعضی‌ها با er پسوند ‎-t‎ می‌گذارند: Er weißt es nicht. → Er weiß es nicht.
+
+اشتباه رایج: بعضی‌ها قبل از یک جمله kennen می‌آورند: Ich kenne nicht, wo er ist. → Ich weiß nicht, wo er ist.
+--- en
+German has three verbs for "to know":
+• kennen = to be familiar with people, places and things: Ich kenne Sara. Kennst du Berlin?
+• wissen = to know a fact or a piece of information. After it often comes es, das or a whole clause: Ich weiß es nicht. Weißt du, wo Ali wohnt? In that clause the verb stands at the end.
+• können = to know how to do something, for languages and skills: Ich kann Deutsch. Sie kann gut kochen.
+
+wissen has special forms in the singular: ich weiß, du weißt, er weiß. ich and er have no ending, just like ich kann and er kann.
+
+Common mistake: wissen for a language: Ich weiß Deutsch. → Ich kann Deutsch.
+
+Common mistake: a -t with er: Er weißt es nicht. → Er weiß es nicht.
+
+Common mistake: kennen before a clause: Ich kenne nicht, wo er ist. → Ich weiß nicht, wo er ist.
+--- de
+Diese drei Verben sind leicht zu verwechseln:
+• kennen: Eine Person, ein Ort oder eine Sache ist nicht neu für mich: Ich kenne Sara. Kennst du Berlin?
+• wissen: Man hat eine Information. Danach steht oft es, das oder ein Nebensatz: Ich weiß es nicht. Weißt du, wo Ali wohnt? Im Nebensatz steht das Verb am Ende.
+• können: Man hat etwas gelernt, zum Beispiel eine Sprache: Ich kann Deutsch. Sie kann gut kochen.
+
+wissen hat im Singular besondere Formen: ich weiß, du weißt, er weiß. Bei ich und er gibt es keine Endung, genau wie bei ich kann und er kann.
+
+Typischer Fehler: wissen bei Sprachen: Ich weiß Deutsch. → Ich kann Deutsch.
+
+Typischer Fehler: ein -t bei er: Er weißt es nicht. → Er weiß es nicht.
+
+Typischer Fehler: kennen vor einem Nebensatz: Ich kenne nicht, wo er ist. → Ich weiß nicht, wo er ist.
+--- summary.fa
+• فعل kennen برای آدم، جا و چیز آشناست: Ich kenne Sara.
+• فعل wissen برای خبر و اطلاعات است: Ich weiß es nicht. Weißt du, wo Ali wohnt?
+• فعل können برای زبان و مهارت است: Ich kann Deutsch.
+• شکل‌های مفرد wissen این‌ها هستند: ich weiß، du weißt، er weiß.
+--- summary.en
+• kennen: people, places and things you are familiar with: Ich kenne Sara.
+• wissen: facts and information: Ich weiß es nicht. Weißt du, wo Ali wohnt?
+• können: languages and skills: Ich kann Deutsch.
+• The singular of wissen: ich weiß, du weißt, er weiß.
+--- summary.de
+• kennen: Personen, Orte und Dinge: Ich kenne Sara.
+• wissen: Informationen: Ich weiß es nicht. Weißt du, wo Ali wohnt?
+• können: Sprachen und was man gelernt hat: Ich kann Deutsch.
+• wissen im Singular: ich weiß, du weißt, er weiß.
+--- table
+Person | kennen | wissen | können
+ich | kenne | *weiß* | *kann*
+du | kennst | *weißt* | *kannst*
+er / sie / es | kennt | *weiß* | *kann*
+wir | kennen | wissen | können
+ihr | kennt | *wisst* | könnt
+sie / Sie | kennen | wissen | können
+--- examples
+*Kennst* du Frau Weber? | خانم وبر را می‌شناسی؟ | Do you know Ms Weber?
+Ich *kenne* die Stadt gut. | این شهر را خوب می‌شناسم. | I know the town well.
+Meine Eltern *kennen* meine Lehrerin. | پدر و مادرم معلمم را می‌شناسند. | My parents know my teacher.
+*Kennt* ihr dieses Spiel? | بچه‌ها، این بازی را می‌شناسید؟ | Do you know this game?
+Wo ist der Schlüssel? – Ich *weiß* es nicht. | کلید کجاست؟ – نمی‌دانم. | Where's the key? – I don't know.
+*Weißt* du, wo der Bahnhof ist? | می‌دانی ایستگاه قطار کجاست؟ | Do you know where the station is?
+*Wissen* Sie, wie spät es ist? | می‌دانید ساعت چند است؟ | Do you know what time it is?
+Mein Mann *weiß* das schon. | شوهرم این را از قبل می‌داند. | My husband already knows that.
+Das *wissen* wir nicht. | ما این را نمی‌دانیم. | We don't know that.
+Unsere Tochter *kann* schon schwimmen. | دخترمان دیگر شنا بلد است. | Our daughter can already swim.
+*Kannst* du Englisch? | انگلیسی بلدی؟ | Do you know any English?
+Ich *kann* nicht Rad fahren. | دوچرخه‌سواری بلد نیستم. | I can't ride a bike.
+
+=== de-a1-jeder-jemand
+level: A1
+cat: pronouns
+since: 2.07
+title.fa: هر، همه، کسی، هیچ‌کس، چیزی: jeder، alle، jemand، niemand، etwas
+title.en: Every, all, someone, nobody, something: jeder, alle, jemand, niemand, etwas
+title.de: jeder, alle, jemand, niemand, etwas, nichts
+keys: jeder, jede, jedes, jeden, jeden Tag, alle, jemand, niemand, etwas, nichts, man, every, everybody, someone, somebody, nobody, something, nothing, هر, هر روز به آلمانی, هر کس, همه, کسی, یک نفر, هیچ‌کس, چیزی, هیچ‌چیز, jeder oder alle, فرق jeder و alle
+words: jeder, jede, jedes, jeden, jemand, niemand, etwas, nichts, alle
+see: de-indefinite-pronouns, de-alle-viele-ich-auch, de-es-gibt-man, de-a1-dieser
+--- fa
+کلمه‌ی jeder یعنی «هر» و اسم بعد از آن همیشه مفرد است. پسوندش شبیه حرف‌های آخر der، die و das است: jeder Mann، jede Frau، jedes Kind. در Akkusativ برای مذکر jeden می‌گوییم، مثلاً در «هر روز»: Ich lerne jeden Tag.
+
+کلمه‌ی alle یعنی «همه‌ی» و بعد از آن اسم جمع می‌آید. فعل هم جمع است: Jedes Kind lernt. Alle Kinder lernen.
+
+وقتی نمی‌گوییم دقیقاً چه کسی یا چه چیزی، این کلمه‌ها را لازم داریم:
+• کلمه‌ی jemand یعنی «کسی، یک نفر» و niemand یعنی «هیچ‌کس».
+• کلمه‌ی etwas یعنی «چیزی» و nichts یعنی «هیچ‌چیز».
+فعل با jemand و niemand مفرد است: Jemand kommt. وقتی منظورمان مردم به طور کلی است، man می‌گوییم: Hier spricht man Deutsch.
+
+اشتباه رایج: «هیچ‌کس» در فارسی با فعل منفی می‌آید، ولی niemand و nichts خودشان جمله را منفی می‌کنند: Niemand ist nicht da. → Niemand ist da.
+
+اشتباه رایج: بعضی‌ها «هر روز» را با jeder یا jede می‌گویند: Ich lerne jede Tag. → Ich lerne jeden Tag.
+--- en
+jeder means "every", and the noun after it is always singular. Its endings are like the ends of der, die and das: jeder Mann, jede Frau, jedes Kind. In the masculine accusative it is jeden, for example in "every day": Ich lerne jeden Tag.
+
+alle means "all", and the noun after it is plural. The verb is plural, too: Jedes Kind lernt. Alle Kinder lernen.
+
+When we don't say exactly who or what, we need these words:
+• jemand (someone) ↔ niemand (nobody)
+• etwas (something) ↔ nichts (nothing)
+The verb with jemand and niemand is singular: Jemand kommt. For people in general use man: Hier spricht man Deutsch.
+
+Common mistake: a second negative; niemand and nichts already make the sentence negative: Niemand ist nicht da. → Niemand ist da.
+
+Common mistake: jeder or jede in "every day": Ich lerne jede Tag. → Ich lerne jeden Tag.
+--- de
+Nach jeder steht das Nomen immer im Singular. Die Endungen sind ähnlich wie bei der, die und das: jeder Mann, jede Frau, jedes Kind. Im Akkusativ heißt es beim Maskulinum jeden, zum Beispiel in jeden Tag: Ich lerne jeden Tag.
+
+Nach alle steht das Nomen im Plural. Auch das Verb steht im Plural: Jedes Kind lernt. Alle Kinder lernen.
+
+Wenn man nicht genau sagt, wer oder was, braucht man diese Wörter:
+• jemand (eine Person) ↔ niemand (keine Person)
+• etwas (eine Sache) ↔ nichts (keine Sache)
+Das Verb steht bei jemand und niemand im Singular: Jemand kommt. Für die Leute allgemein benutzt man das Wort „man“: Hier spricht man Deutsch.
+
+Typischer Fehler: eine zweite Negation; niemand und nichts sind schon negativ: Niemand ist nicht da. → Niemand ist da.
+
+Typischer Fehler: jeder oder jede mit Tag: Ich lerne jede Tag. → Ich lerne jeden Tag.
+--- summary.fa
+• بعد از jeder / jede / jedes (هر) اسم مفرد و بعد از alle (همه‌ی) اسم جمع می‌آید: jedes Kind، alle Kinder.
+• «هر روز» می‌شود jeden Tag.
+• کلمه‌ی jemand یعنی «کسی»، niemand «هیچ‌کس»، etwas «چیزی» و nichts «هیچ‌چیز».
+• با niemand و nichts دیگر nicht نمی‌آید: Niemand ist da.
+--- summary.en
+• jeder / jede / jedes (every) + singular noun, alle (all) + plural noun: jedes Kind, alle Kinder.
+• "Every day" is jeden Tag.
+• jemand = someone, niemand = nobody, etwas = something, nichts = nothing.
+• No nicht with niemand and nichts: Niemand ist da.
+--- summary.de
+• jeder / jede / jedes + Nomen im Singular, alle + Nomen im Plural: jedes Kind, alle Kinder.
+• Mit Tag im Akkusativ: jeden Tag.
+• jemand ↔ niemand für Personen, etwas ↔ nichts für Sachen.
+• Bei niemand und nichts steht kein nicht: Niemand ist da.
+--- table
+ | Wort | Beispiel
+every · هر | *jeder* | *jeder* Mann
+all · همه‌ی | *alle* | *alle* Kinder
+someone · کسی | *jemand* | *Jemand* kommt
+nobody · هیچ‌کس | *niemand* | *Niemand* kommt
+something · چیزی | *etwas* | Ich sehe *etwas*
+nothing · هیچ‌چیز | *nichts* | Ich sehe *nichts*
+people in general · مردم | *man* | *Man* spricht Deutsch
+--- examples
+Er trinkt *jeden* Tag drei Tassen Tee. | او هر روز سه فنجان چای می‌خورد. | He drinks three cups of tea every day.
+*Jedes* Kind bekommt ein Eis. | هر بچه یک بستنی می‌گیرد. | Every child gets an ice cream.
+*Jede* Wohnung hat einen Balkon. | هر آپارتمان یک بالکن دارد. | Every flat has a balcony.
+*Jeder* Zug hält hier. | هر قطاری اینجا می‌ایستد. | Every train stops here.
+*Alle* Geschäfte sind heute zu. | امروز همه‌ی مغازه‌ها بسته‌اند. | All the shops are closed today.
+Hallo, ist da *jemand*? | سلام، کسی آنجاست؟ | Hello, is anybody there?
+*Jemand* ist an der Tür. | کسی دم در است. | Someone's at the door.
+*Niemand* wohnt in dem Haus. | هیچ‌کس در آن خانه زندگی نمی‌کند. | Nobody lives in that house.
+Heute arbeitet *niemand*. | امروز هیچ‌کس کار نمی‌کند. | Nobody is working today.
+Möchtest du *etwas* essen? | می‌خواهی چیزی بخوری؟ | Would you like something to eat?
+Ich höre *nichts*, es ist zu laut. | هیچ‌چیز نمی‌شنوم، سروصدا خیلی زیاد است. | I can't hear anything, it's too loud.
+In Österreich spricht *man* Deutsch. | در اتریش آلمانی صحبت می‌کنند. | People speak German in Austria.
+
+=== de-a1-dativ-mein
+level: A1
+cat: cases
+since: 2.07
+title.fa: پسوند ein، kein و mein در Dativ: mit meinem Bruder، mit meiner Mutter
+title.en: ein, kein and mein in the dative: mit meinem Bruder, mit meiner Mutter
+title.de: ein, kein und mein im Dativ: mit meinem Bruder, mit meiner Mutter
+keys: meinem, meiner, meinen, einem, einer, keinem, keiner, deinem, deiner, mit meinem Bruder, mit meiner Mutter, bei meinen Eltern, zu einer Ärztin, mit meinem oder meinen, mein im Dativ, با برادرم به آلمانی, با مادرم به آلمانی, پیش پدر و مادرم, بعد از mit, meinem یا meiner, پسوندهای mein, my in the dative
+words: meinem, meiner, deinem, deiner, einem, einer, keinem, keiner
+see: de-a1-dativ-prep, de-possessive, de-dative, de-article-declension, de-prep-dative
+--- fa
+برای گفتن «با برادرم» یا «پیش مادرم» به حالت Dativ نیاز داریم. بعد از mit (با)، bei (پیشِ)، von (از)، zu (پیشِ، به)، nach (بعد از)، aus (از) و seit (از … پیش) همیشه Dativ می‌آید.
+
+کلمه‌های ein، kein، mein، dein، sein، ihr، unser و euer در Dativ همه یک نوع پسوند می‌گیرند:
+• مذکر و خنثی ‎-em‎: mit meinem Bruder، mit einem Kind
+• مؤنث ‎-er‎: mit meiner Mutter، zu einer Ärztin
+• جمع ‎-en‎: bei meinen Eltern
+
+حرف آخر این پسوندها همان حرف آخر dem، der و den است.
+
+در جمع، خود اسم هم ‎-n‎ می‌گیرد: meine Kinder → mit meinen Kindern. اگر جمع اسم به ‎-n‎ یا ‎-s‎ ختم شود، عوض نمی‌شود: mit meinen Freundinnen. کلمه‌ی ein جمع ندارد، برای همین اسم تنها می‌آید: mit Freunden.
+
+اشتباه رایج: بعضی‌ها به جای Dativ شکل Akkusativ را می‌گویند: Ich spreche mit meinen Bruder. → Ich spreche mit meinem Bruder.
+
+اشتباه رایج: بعضی‌ها با اسم مؤنث meine را عوض نمی‌کنند: Ich wohne bei meine Mutter. → Ich wohne bei meiner Mutter.
+--- en
+To say "with my brother" or "at my mother's", you need the dative. It always comes after mit (with), bei (at someone's), von (from, of), zu (to), nach (after), aus (from, out of) and seit (since, for).
+
+ein, kein, mein, dein, sein, ihr, unser and euer all take the same endings in the dative:
+• masculine and neuter -em: mit meinem Bruder, mit einem Kind
+• feminine -er: mit meiner Mutter, zu einer Ärztin
+• plural -en: bei meinen Eltern
+
+The last letter of these endings is the last letter of dem, der and den.
+
+In the plural the noun takes -n, too: meine Kinder → mit meinen Kindern. If the plural already ends in -n or -s, it does not change: mit meinen Freundinnen. ein has no plural, so the noun stands alone: mit Freunden.
+
+Common mistake: the accusative form instead of the dative: Ich spreche mit meinen Bruder. → Ich spreche mit meinem Bruder.
+
+Common mistake: meine unchanged before a feminine noun: Ich wohne bei meine Mutter. → Ich wohne bei meiner Mutter.
+--- de
+Für „mit meinem Bruder“ oder „bei meiner Mutter“ braucht man den Dativ. Er steht immer nach mit, bei, von, zu, nach, aus und seit.
+
+ein, kein, mein, dein, sein, ihr, unser und euer haben im Dativ die gleichen Endungen:
+• maskulin und neutral -em: mit meinem Bruder, mit einem Kind
+• feminin -er: mit meiner Mutter, zu einer Ärztin
+• Plural -en: bei meinen Eltern
+
+Der letzte Buchstabe ist der gleiche wie bei dem, der und den.
+
+Im Plural bekommt auch das Nomen ein -n: meine Kinder → mit meinen Kindern. Endet der Plural schon auf -n oder -s, bleibt er gleich: mit meinen Freundinnen. ein hat keinen Plural, das Nomen steht dann allein: mit Freunden.
+
+Typischer Fehler: die Form im Akkusativ statt im Dativ: Ich spreche mit meinen Bruder. → Ich spreche mit meinem Bruder.
+
+Typischer Fehler: meine bleibt beim Femininum gleich: Ich wohne bei meine Mutter. → Ich wohne bei meiner Mutter.
+--- summary.fa
+• بعد از mit، bei، von، zu، nach، aus و seit همیشه Dativ می‌آید.
+• پسوند مذکر و خنثی ‎-em‎، مؤنث ‎-er‎ و جمع ‎-en‎ است: meinem Bruder، meiner Mutter، meinen Eltern.
+• در جمع خود اسم هم ‎-n‎ می‌گیرد: mit meinen Kindern.
+--- summary.en
+• The dative always comes after mit, bei, von, zu, nach, aus and seit.
+• Masculine and neuter -em, feminine -er, plural -en: meinem Bruder, meiner Mutter, meinen Eltern.
+• In the plural the noun takes -n, too: mit meinen Kindern.
+--- summary.de
+• Nach mit, bei, von, zu, nach, aus und seit steht immer der Dativ.
+• Maskulin und neutral -em, feminin -er, Plural -en: meinem Bruder, meiner Mutter, meinen Eltern.
+• Im Plural bekommt auch das Nomen ein -n: mit meinen Kindern.
+--- table
+ | ein | mein | unser
+maskulin (Dativ) | *einem* | *meinem* | *unserem*
+feminin (Dativ) | *einer* | *meiner* | *unserer*
+neutral (Dativ) | *einem* | *meinem* | *unserem*
+Plural (Dativ) | – | *meinen* | *unseren*
+--- examples
+Ich wohne bei *meinen* Eltern. | پیش پدر و مادرم زندگی می‌کنم. | I live with my parents.
+Er spielt mit *seinem* Bruder Tennis. | او با برادرش تنیس بازی می‌کند. | He plays tennis with his brother.
+Am Samstag gehe ich mit *meiner* Schwester ins Kino. | شنبه با خواهرم به سینما می‌روم. | On Saturday I'm going to the cinema with my sister.
+Das ist ein Foto von *meinem* Opa. | این عکس پدربزرگم است. | This is a photo of my grandpa.
+Wir fahren zu *unserer* Tante. | پیش عمه‌مان می‌رویم. | We're going to our aunt's.
+Arbeitest du bei *einer* Bank? | در یک بانک کار می‌کنی؟ | Do you work for a bank?
+Der Brief ist von *einem* Freund. | این نامه از طرف یک دوست است. | The letter is from a friend.
+Kommst du mit *deinen* Kindern? | با بچه‌هایت می‌آیی؟ | Are you coming with your children?
+Ich muss morgen zu *einer* Ärztin. | فردا باید پیش یک خانم دکتر بروم. | I have to go to a (woman) doctor tomorrow.
+Seit *einem* Monat lerne ich Deutsch. | یک ماه است که آلمانی یاد می‌گیرم. | I've been learning German for a month.
+Sprechen Sie bitte mit *Ihrem* Arzt. | لطفاً با دکترتان صحبت کنید. | Please speak to your doctor.
+Wohnt ihr noch bei *eurer* Oma? | هنوز پیش مادربزرگتان زندگی می‌کنید؟ | Do you still live with your grandma?
+
+=== de-a1-reflexiv
+level: A1
+cat: verbs
+since: 2.07
+title.fa: فعل‌هایی با mich، dich، sich: sich freuen، sich treffen
+title.en: First reflexive verbs: sich freuen, sich treffen, sich setzen
+title.de: Erste reflexive Verben: sich freuen, sich treffen, sich setzen
+keys: sich, sich freuen, sich treffen, sich waschen, sich anziehen, sich setzen, sich vorstellen, ich freue mich, wir treffen uns, setzen Sie sich, mich, dich, uns, euch, meet, get dressed, sit down, introduce yourself, خوشحال شدن, قرار گذاشتن, لباس پوشیدن, نشستن, خود را معرفی کردن, sich یعنی چه, فعل با sich
+words: sich, freuen, treffen, vorstellen, setzen, waschen, anziehen
+see: de-reflexive-verbs, de-a1-pronouns-akk-dat, de-separable-verbs, de-word-order-v2
+--- fa
+بعضی فعل‌ها یک ضمیر کوچک همراه دارند. در واژه‌نامه آن‌ها را با sich می‌بینید:
+• فعل‌های sich freuen (خوشحال بودن)، sich treffen (همدیگر را دیدن) و sich setzen (نشستن)
+• فعل‌های sich waschen (خود را شستن)، sich anziehen (لباس پوشیدن) و sich vorstellen (خود را معرفی کردن)
+
+این ضمیر با فاعل عوض می‌شود: ich → mich، du → dich، wir → uns، ihr → euch. برای er، sie، es و Sie همان sich می‌ماند.
+
+جای ضمیر معمولاً بعد از فعل است: Ich freue mich. اگر ضمیر فاعلی (مثل wir یا du) بعد از فعل بیاید، mich، dich و بقیه بعد از آن می‌آیند: Heute treffen wir uns. Freust du dich? در فعل‌های جداشدنی، پیشوند به آخر جمله می‌رود: Ich ziehe mich an.
+
+اشتباه رایج: «خوشحالم» در فارسی ضمیر جدا ندارد، برای همین بعضی‌ها mich را جا می‌اندازند: Ich freue sehr. → Ich freue mich sehr.
+
+اشتباه رایج: بعضی‌ها با همه‌ی فاعل‌ها sich می‌گویند: Wir treffen sich um acht. → Wir treffen uns um acht.
+--- en
+Some verbs have a little pronoun with them. In the dictionary you see them with sich:
+• sich freuen (to be happy), sich treffen (to meet), sich setzen (to sit down)
+• sich waschen (to wash), sich anziehen (to get dressed), sich vorstellen (to introduce yourself)
+
+The pronoun changes with the subject: ich → mich, du → dich, wir → uns, ihr → euch. With er, sie, es and Sie it stays sich.
+
+It usually stands after the verb: Ich freue mich. If a subject pronoun comes after the verb, mich, dich and the others follow it: Heute treffen wir uns. Freust du dich? With separable verbs the prefix stays at the end: Ich ziehe mich an.
+
+Common mistake: leaving out mich: Ich freue sehr. → Ich freue mich sehr.
+
+Common mistake: sich with every subject: Wir treffen sich um acht. → Wir treffen uns um acht.
+--- de
+Manche Verben haben ein kleines Pronomen bei sich. Im Wörterbuch stehen sie mit sich:
+• sich freuen, sich treffen, sich setzen
+• sich waschen, sich anziehen, sich vorstellen
+
+Das Pronomen ändert sich mit dem Subjekt: ich → mich, du → dich, wir → uns, ihr → euch. Bei er, sie, es und Sie bleibt es sich.
+
+Es steht meistens nach dem Verb: Ich freue mich. Kommt ein Pronomen als Subjekt nach dem Verb, stehen mich, dich usw. dahinter: Heute treffen wir uns. Freust du dich? Bei trennbaren Verben bleibt die Vorsilbe am Ende: Ich ziehe mich an.
+
+Typischer Fehler: mich fehlt: Ich freue sehr. → Ich freue mich sehr.
+
+Typischer Fehler: sich bei jedem Subjekt: Wir treffen sich um acht. → Wir treffen uns um acht.
+--- summary.fa
+• بعضی فعل‌ها با sich می‌آیند: sich freuen، sich treffen، sich setzen.
+• ضمیر با فاعل عوض می‌شود: ich → mich، du → dich، wir → uns، ihr → euch. برای بقیه sich می‌گوییم.
+• ضمیر بعد از فعل و بعد از ضمیر فاعلی می‌آید: Ich freue mich. Heute treffen wir uns.
+--- summary.en
+• Some verbs come with sich: sich freuen, sich treffen, sich setzen.
+• The pronoun changes: ich → mich, du → dich, wir → uns, ihr → euch, all others sich.
+• It stands after the verb and after a subject pronoun: Ich freue mich. Heute treffen wir uns.
+--- summary.de
+• Manche Verben stehen mit sich: sich freuen, sich treffen, sich setzen.
+• Das Pronomen ändert sich: ich → mich, du → dich, wir → uns, ihr → euch, sonst sich.
+• Es steht nach dem Verb und nach einem Pronomen als Subjekt: Ich freue mich. Heute treffen wir uns.
+--- table
+Person | sich freuen | sich anziehen
+ich | freue *mich* | ziehe *mich* an
+du | freust *dich* | ziehst *dich* an
+er / sie / es | freut *sich* | zieht *sich* an
+wir | freuen *uns* | ziehen *uns* an
+ihr | freut *euch* | zieht *euch* an
+sie / Sie | freuen *sich* | ziehen *sich* an
+--- examples
+Danke für das Geschenk, ich freue *mich*! | ممنون بابت هدیه، خیلی خوشحال شدم! | Thank you for the present, I'm so pleased!
+Morgen kommt Oma. Freust du *dich*? | فردا مادربزرگ می‌آید. خوشحالی؟ | Grandma's coming tomorrow. Are you happy?
+Heute Abend treffen wir *uns* im Park. | امشب همدیگر را در پارک می‌بینیم. | We're meeting in the park this evening.
+Wann trefft ihr *euch*? | کی همدیگر را می‌بینید؟ | When are you meeting?
+Anna und Tom *treffen sich* im Café. | آنا و تام همدیگر را در کافه می‌بینند. | Anna and Tom are meeting at the café.
+Ich ziehe *mich* schnell an. | زود لباس می‌پوشم. | I'll get dressed quickly.
+Zieh *dich* warm an, es ist kalt! | لباس گرم بپوش، هوا سرد است! | Wrap up warm, it's cold!
+Die Kinder waschen *sich* vor dem Schlafen. | بچه‌ها قبل از خواب خودشان را می‌شویند. | The children wash before bed.
+Bitte setzen Sie *sich*! | بفرمایید بنشینید! | Please sit down!
+Sie *setzt sich* ans Fenster. | او کنار پنجره می‌نشیند. | She sits down by the window.
+Ich stelle *mich* kurz vor: Ich heiße Nima. | خیلی کوتاه خودم را معرفی می‌کنم: اسمم نیماست. | Let me briefly introduce myself: my name is Nima.
+
+=== de-sound-ss-eszett
+level: A1
+cat: other
+since: 2.07
+title.fa: با ss بنویسیم یا ß؟ essen، Straße، heißen
+title.en: ss or ß? essen, Straße, heißen
+title.de: ss oder ß? essen, Straße, heißen
+keys: ß, ss, Eszett, scharfes s, sharp s, ss oder ß, ß oder ss, dass, daß, Strasse, STRASSE, ẞ, ß schreiben, ß Tastatur, املا, تلفظ, املای ß, حرف ß, ß چطور خوانده می‌شود, ß روی صفحه‌کلید, Rechtschreibung, spelling, Schweiz ss
+see: de-sound-vowel-length, de-sound-letters, de-sound-final-devoicing, de-alphabet-spelling
+--- fa
+حرف‌های ß و ss هر دو «س» خوانده می‌شوند. برای انتخاب بین این دو به مصوت قبل از آن‌ها گوش کنید:
+• بعد از مصوت بلند ß می‌نویسیم: Straße، groß، Fuß.
+• بعد از ei، au، äu و eu هم ß می‌نویسیم: heißen، weiß، draußen.
+• بعد از مصوت کوتاه ss می‌نویسیم: essen، Wasser، dass.
+پس در Fuß (پا) مصوت بلند است و در Fluss (رودخانه) کوتاه.
+
+یک s تنها بین دو مصوت «ز» خوانده می‌شود: lesen، Käse. ولی در آخر کلمه «س» خوانده می‌شود. آنجا شکل جمع کمک می‌کند: در Häuser «ز» می‌شنویم، پس می‌نویسیم Haus. در Füße «س» می‌شنویم، پس می‌نویسیم Fuß. چند کلمه‌ی کوتاه هم فقط یک s دارند: das، was، aus.
+
+با حروف بزرگ هم STRASSE درست است و هم STRAẞE. در سوئیس به جای ß دو تا s می‌نویسند. در گوشی انگشتتان را روی s نگه دارید تا ß بیاید. اگر نشد، ss بنویسید.
+
+اشتباه رایج: بعضی‌ها به جای ß حرف B می‌نویسند، چون شبیه هم‌اند: StraBe → Straße.
+
+اشتباه رایج: بعضی‌ها بعد از مصوت کوتاه هم ß می‌نویسند: Waßer → Wasser.
+--- en
+ß and ss are both said as a sharp s. To choose between them, listen to the vowel before them:
+• After a long vowel write ß: Straße, groß, Fuß.
+• After ei, au, äu and eu write ß, too: heißen, weiß, draußen.
+• After a short vowel write ss: essen, Wasser, dass.
+So the vowel is long in Fuß (foot) and short in Fluss (river).
+
+A single s between two vowels sounds like English z: lesen, Käse. At the end of a word it is a sharp s. There the plural helps: Häuser has a z sound, so we write Haus. But Füße has a sharp s, so we write Fuß. A few short words also have only one s: das, was, aus.
+
+In capital letters both STRASSE and STRAẞE are right. In Switzerland people write ss instead of ß. On a phone, hold down the s key to get ß. If that does not work, write ss.
+
+Common mistake: ß looks like B, but it is said as s: StraBe → Straße.
+
+Common mistake: ß does not follow a short vowel: Waßer → Wasser.
+--- de
+ß und ss spricht man beide als scharfes s. Welche Schreibung richtig ist, zeigt der Vokal davor:
+• Nach einem langen Vokal schreibt man ß: Straße, groß, Fuß.
+• Auch nach ei, au, äu und eu schreibt man ß: heißen, weiß, draußen.
+• Nach einem kurzen Vokal schreibt man ss: essen, Wasser, dass.
+Also ist der Vokal in Fuß lang und in Fluss kurz.
+
+Ein einzelnes s zwischen zwei Vokalen ist weich: lesen, Käse. Am Wortende ist es scharf. Dort hilft der Plural: Häuser hat ein weiches s, also schreibt man Haus. Aber Füße hat ein scharfes s, also schreibt man Fuß. Einige kurze Wörter haben auch nur ein s: das, was, aus.
+
+In Großbuchstaben sind STRASSE und STRAẞE richtig. In der Schweiz schreibt man statt ß ss. Auf dem Handy hält man die Taste s lange gedrückt, dann kommt ß. Wenn das nicht geht, schreibt man ss.
+
+Typischer Fehler: ß sieht aus wie B, aber man spricht es als s: StraBe → Straße.
+
+Typischer Fehler: Nach einem kurzen Vokal steht kein ß: Waßer → Wasser.
+--- summary.fa
+• بعد از مصوت بلند و بعد از ei، au، äu و eu حرف ß می‌آید: Straße، heißen.
+• بعد از مصوت کوتاه ss می‌آید: essen، Wasser.
+• یک s تنها بین دو مصوت «ز» است: lesen، Käse.
+• اگر ß ندارید، ss بنویسید. در سوئیس هم ss می‌نویسند.
+--- summary.en
+• ß after a long vowel and after ei, au, äu and eu: Straße, heißen.
+• ss after a short vowel: essen, Wasser.
+• A single s between two vowels sounds like z: lesen, Käse.
+• No ß on your keyboard? Write ss, as people do in Switzerland.
+--- summary.de
+• ß nach einem langen Vokal und nach ei, au, äu und eu: Straße, heißen.
+• ss nach einem kurzen Vokal: essen, Wasser.
+• Ein einzelnes s zwischen zwei Vokalen ist weich: lesen, Käse.
+• Ohne ß auf der Tastatur schreibt man ss, in der Schweiz auch.
+--- table
+Wort | Vokal | s-Laut | Schreibung
+Straße | lang | scharf | *ß*
+Fuß | lang | scharf | *ß*
+heißen | ei | scharf | *ß*
+draußen | au | scharf | *ß*
+essen | kurz | scharf | *ss*
+Fluss | kurz | scharf | *ss*
+Wasser | kurz | scharf | *ss*
+lesen | lang | weich | *s*
+--- examples
+Die Straße ist sehr lang. | خیابان خیلی طولانی است. | The street is very long.
+Mein Fuß tut weh. | پایم درد می‌کند. | My foot hurts.
+Wir essen heute Fisch. | امروز ماهی می‌خوریم. | We're having fish today.
+Das Wasser ist zu heiß. | آب بیش از حد داغ است. | The water is too hot.
+Draußen ist es kalt. | بیرون سرد است. | It's cold outside.
+Unsere Klasse ist groß. | کلاس ما بزرگ است. | Our class is big.
+Das Kleid ist weiß. | لباس سفید است. | The dress is white.
+Der Kuchen ist sehr süß. | کیک خیلی شیرین است. | The cake is very sweet.
+Der Schlüssel ist in der Tasche. | کلید توی کیف است. | The key is in the bag.
+Der Fluss ist nicht tief. | رودخانه عمیق نیست. | The river isn't deep.
+Viele Grüße aus Hamburg! | سلام فراوان از هامبورگ! | Best wishes from Hamburg!

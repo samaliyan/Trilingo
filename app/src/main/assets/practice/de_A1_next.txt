@@ -1,0 +1,415 @@
+# de_A1_next: what the exercises of these lessons need besides the text. Format: PracticeData.java
+
+=== de-a1-dieser
+hint: ___ Kuchen schmeckt sehr gut. | dies-
+hint: Ist ___ Platz frei? | dies-
+hint: ___ Jacke ist zu klein für mich. | dies-
+hint: Was kostet ___ Brot? | dies-
+hint: ___ Zimmer ist sehr hell. | dies-
+hint: ___ Tomaten kommen aus Spanien. | dies-
+hint: Wir nehmen ___ Tisch. | dies-
+hint: Verstehst du ___ Wort? | dies-
+hint: Ich möchte ___ Schuhe anprobieren. | dies-
+hint: Brauchst du ___ Stift? | dies-
+hint: ___ Bus fährt zum Bahnhof. | dies-
+skip: Ich nehme ___, bitte.
+right: Diese Lampe kostet hundert Euro. | این چراغ صد یورو است.
+wrong: Dieser Lampe kostet hundert Euro.
+wrong: Dieses Lampe kostet hundert Euro.
+why.fa: اسم Lampe مؤنث است (die Lampe)، پس diese می‌گوییم.
+why.en: Lampe is feminine (die Lampe), so it is diese.
+why.de: Lampe ist feminin (die Lampe), also heißt es diese.
+right: Ich kaufe diesen Rucksack. | این کوله‌پشتی را می‌خرم.
+wrong: Ich kaufe dieser Rucksack.
+wrong: Ich kaufe dieses Rucksack.
+why.fa: اسم der Rucksack اینجا مفعول است (den Rucksack)، پس diesen می‌گوییم.
+why.en: der Rucksack is the object here (den Rucksack), so it is diesen.
+why.de: der Rucksack ist hier das Objekt (den Rucksack), also heißt es diesen.
+right: Dieses Haus hat zehn Zimmer. | این خانه ده اتاق دارد.
+wrong: Dieser Haus hat zehn Zimmer.
+wrong: Diese Haus hat zehn Zimmer.
+why.fa: اسم Haus خنثی است (das Haus)، پس dieses می‌گوییم.
+why.en: Haus is neuter (das Haus), so it is dieses.
+why.de: Haus ist neutral (das Haus), also heißt es dieses.
+right: Diese Äpfel sind sehr süß. | این سیب‌ها خیلی شیرین‌اند.
+wrong: Dieser Äpfel sind sehr süß.
+wrong: Dieses Äpfel sind sehr süß.
+why.fa: کلمه‌ی Äpfel جمع است و در جمع diese می‌گوییم.
+why.en: Äpfel is plural, and in the plural it is diese.
+why.de: Äpfel ist Plural, und im Plural heißt es diese.
+right: Suchst du diese Tasche? | دنبال این کیف می‌گردی؟
+wrong: Suchst du diesen Tasche?
+wrong: Suchst du dieser Tasche?
+why.fa: در حالت مفعولی فقط مذکر عوض می‌شود. اسم die Tasche مؤنث است و diese می‌ماند.
+why.en: Only the masculine changes for the object; die Tasche is feminine, so it stays diese.
+why.de: Beim Objekt ändert sich nur das Maskulinum; die Tasche ist feminin, also bleibt diese.
+
+=== de-a1-ohne-fuer
+hint: Haben Sie etwas ___ Husten? | nicht für
+also: Die Kinder sitzen ___ den Tisch. | rund um
+right: Ich koche heute für meinen Onkel. | امروز برای عمویم غذا می‌پزم.
+wrong: Ich koche heute für mein Onkel.
+wrong: Ich koche heute für meinem Onkel.
+why.fa: بعد از für حالت Akkusativ می‌آید و Onkel مذکر است: für meinen Onkel.
+why.en: für takes the accusative, and Onkel is masculine: für meinen Onkel.
+why.de: Nach für steht der Akkusativ, und Onkel ist maskulin: für meinen Onkel.
+right: Wir fahren nicht ohne dich. | بدون تو نمی‌رویم.
+wrong: Wir fahren nicht ohne du.
+wrong: Wir fahren nicht ohne dir.
+why.fa: بعد از ohne ضمیر شکل Akkusativ می‌گیرد: du → dich.
+why.en: After ohne the pronoun is in the accusative: du → dich.
+why.de: Nach ohne steht das Pronomen im Akkusativ: du → dich.
+right: Die Katze läuft durch den Garten. | گربه از میان باغچه رد می‌شود.
+wrong: Die Katze läuft durch der Garten.
+wrong: Die Katze läuft durch dem Garten.
+why.fa: بعد از durch حالت Akkusativ می‌آید: der Garten → durch den Garten.
+why.en: durch takes the accusative: der Garten → durch den Garten.
+why.de: Nach durch steht der Akkusativ: der Garten → durch den Garten.
+right: Ist der Brief für mich? | این نامه برای من است؟
+wrong: Ist der Brief für ich?
+wrong: Ist der Brief für mir?
+why.fa: بعد از für ضمیر شکل Akkusativ می‌گیرد: ich → mich.
+why.en: After für the pronoun is in the accusative: ich → mich.
+why.de: Nach für steht das Pronomen im Akkusativ: ich → mich.
+right: Einen Salat ohne Tomaten, bitte. | یک سالاد بدون گوجه‌فرنگی، لطفاً.
+wrong: Einen Salat ohne keine Tomaten, bitte.
+wrong: Einen Salat ohne nicht Tomaten, bitte.
+why.fa: کلمه‌ی ohne خودش منفی است و بعد از آن kein یا nicht نمی‌آید.
+why.en: ohne is negative already, so you do not add kein or nicht.
+why.de: ohne ist schon negativ, danach braucht man kein zweites negatives Wort.
+
+=== de-a1-wo-neben
+hint: Die Apotheke ist ___ dem Supermarkt. | next to
+also: Die Milch steht ___ Kühlschrank. | in dem
+right: Der Spielplatz ist hinter dem Hotel. | زمین بازی پشت هتل است.
+wrong: Der Spielplatz ist hinter das Hotel.
+wrong: Der Spielplatz ist hinter der Hotel.
+why.fa: این جمله جواب Wo? است، پس Dativ می‌آید: das Hotel → hinter dem Hotel.
+why.en: The question is Wo?, so the dative: das Hotel → hinter dem Hotel.
+why.de: Man fragt Wo?, also Dativ: das Hotel → hinter dem Hotel.
+right: Die Flasche steht neben der Lampe. | بطری کنار چراغ است.
+wrong: Die Flasche steht neben die Lampe.
+wrong: Die Flasche steht neben dem Lampe.
+why.fa: برای جای چیزها Dativ لازم است و Lampe مؤنث است: die Lampe → neben der Lampe.
+why.en: For a place you need the dative, and Lampe is feminine: neben der Lampe.
+why.de: Für einen Ort braucht man den Dativ, und Lampe ist feminin: neben der Lampe.
+right: Wir wohnen über einer Bäckerei. | ما بالای یک نانوایی زندگی می‌کنیم.
+wrong: Wir wohnen über eine Bäckerei.
+wrong: Wir wohnen über einem Bäckerei.
+why.fa: با wohnen می‌پرسیم Wo? و Dativ می‌آید: eine Bäckerei → über einer Bäckerei.
+why.en: With wohnen we ask Wo?, so the dative: eine Bäckerei → über einer Bäckerei.
+why.de: Bei wohnen fragt man Wo?, also Dativ: eine Bäckerei → über einer Bäckerei.
+right: Der Tisch steht zwischen dem Sofa und der Tür. | میز بین مبل و در است.
+wrong: Der Tisch steht zwischen dem Sofa und die Tür.
+wrong: Der Tisch steht zwischen das Sofa und die Tür.
+why.fa: بعد از zwischen حرف تعریف هر دو اسم عوض می‌شود: dem Sofa، der Tür.
+why.en: After zwischen both articles change: dem Sofa, der Tür.
+why.de: Nach zwischen ändern sich beide Artikel: dem Sofa, der Tür.
+right: Die Uhr hängt an der Wand. | ساعت روی دیوار است.
+wrong: Die Uhr hängt auf der Wand.
+wrong: Die Uhr hängt an die Wand.
+why.fa: برای دیوار an می‌گوییم، و با Wo? حالت Dativ می‌آید: an der Wand.
+why.en: For a wall German uses an, and Wo? takes the dative: an der Wand.
+why.de: Bei der Wand sagt man an, und auf Wo? folgt der Dativ: an der Wand.
+
+=== de-a1-haette-gern
+hint: Ich ___ ein Wasser. | haben, höflich
+also: Ich ___ ein Wasser. | hätte gerne | möchte | möchte gern | möchte gerne
+hint: Wir ___ gern zwei Stück Kuchen. | haben, höflich
+also: Wir ___ gern zwei Stück Kuchen. | möchten
+hint: ___ ich bitte die Speisekarte haben? | können, höflich
+also: ___ ich bitte die Speisekarte haben? | Kann | Dürfte | Darf
+also: Könnte ich bitte ein Glas Wasser ___? | bekommen
+also: Was hätten Sie ___? – Drei Brötchen, bitte. | gerne
+hint: ___ noch etwas? – Ja, ein Kilo Äpfel, bitte. | else
+also: ___ noch etwas? – Ja, ein Kilo Äpfel, bitte. | Möchten Sie | Brauchen Sie | Wollen Sie | Wünschen Sie | Hätten Sie gern
+right: Ich hätte gern einen Orangensaft. | یک آب‌پرتقال می‌خواستم.
+wrong: Ich hätte gern ein Orangensaft.
+wrong: Ich hätte gern einem Orangensaft.
+why.fa: چیزی که می‌خواهیم در Akkusativ است: der Orangensaft → einen Orangensaft.
+why.en: What you want is in the accusative: der Orangensaft → einen Orangensaft.
+why.de: Was man haben möchte, steht im Akkusativ: der Orangensaft → einen Orangensaft.
+right: Könnte ich bitte das Salz haben? | می‌شود لطفاً نمک را بدهید؟
+wrong: Könnte ich bitte haben das Salz?
+wrong: Könnte ich bitte das Salz habe?
+why.fa: بعد از könnte فعل دوم به شکل مصدر در آخر جمله می‌آید: haben.
+why.en: After könnte the second verb is an infinitive at the end: haben.
+why.de: Nach könnte steht das zweite Verb im Infinitiv am Ende: haben.
+right: Was kosten die Birnen? | گلابی‌ها چند است؟
+wrong: Was kostet die Birnen?
+wrong: Was kostest die Birnen?
+why.fa: کلمه‌ی Birnen جمع است، پس فعل هم جمع است: kosten.
+why.en: Birnen is plural, so the verb is plural, too: kosten.
+why.de: Birnen ist Plural, also steht auch das Verb im Plural: kosten.
+right: Wir hätten gern zwei Kaffee, bitte. | دو تا قهوه می‌خواستیم، لطفاً.
+wrong: Wir hätte gern zwei Kaffee, bitte.
+wrong: Wir hättet gern zwei Kaffee, bitte.
+why.fa: با wir پسوند ‎-en‎ می‌آید: wir hätten.
+why.en: With wir the ending is -en: wir hätten.
+why.de: Bei wir ist die Endung -en: wir hätten.
+right: Ich nehme den Schokoladenkuchen, bitte. | من کیک شکلاتی می‌خواهم، لطفاً.
+wrong: Ich nehme der Schokoladenkuchen, bitte.
+wrong: Ich nehme dem Schokoladenkuchen, bitte.
+why.fa: بعد از nehmen حالت Akkusativ می‌آید: der Kuchen → den Kuchen.
+why.en: nehmen takes the accusative: der Kuchen → den Kuchen.
+why.de: Nach nehmen steht der Akkusativ: der Kuchen → den Kuchen.
+
+=== de-a1-schon-noch
+also: Es ist ___ elf Uhr, ich gehe ins Bett. | bereits
+also: Meine Tochter kann ___ lesen. | bereits
+also: Es ist ___ sechs Uhr, wir haben Zeit. | gerade | gerade erst | gerade mal
+also: Unser Sohn ist ___ zwei Jahre alt. | gerade | gerade erst | gerade mal
+also: Die Kinder schlafen ___. | immer noch | noch immer
+also: Ich habe ___ bezahlt. | immer noch nicht | noch immer nicht
+right: Der Kaffee ist noch nicht fertig. | قهوه هنوز آماده نیست.
+wrong: Der Kaffee ist nicht noch fertig.
+wrong: Der Kaffee noch nicht ist fertig.
+why.fa: «هنوز نه» یک عبارت ثابت است: اول noch و بعد nicht.
+why.en: "Not yet" is a fixed phrase: first noch, then nicht.
+why.de: Der Ausdruck ist fest: zuerst noch, dann nicht.
+right: Ich rauche nicht mehr. | دیگر سیگار نمی‌کشم.
+wrong: Ich rauche mehr nicht.
+wrong: Ich nicht mehr rauche.
+why.fa: برای «دیگر نه» nicht mehr می‌گوییم، به همین ترتیب و بعد از فعل.
+why.en: "Not any more" is nicht mehr, in this order and after the verb.
+why.de: Es heißt nicht mehr, in dieser Reihenfolge und nach dem Verb.
+right: Wir haben kein Brot mehr. | دیگر نان نداریم.
+wrong: Wir haben kein mehr Brot.
+wrong: Wir haben mehr kein Brot.
+why.fa: اسم بین kein و mehr می‌آید: kein Brot mehr.
+why.en: The noun stands between kein and mehr: kein Brot mehr.
+why.de: Das Nomen steht zwischen kein und mehr: kein Brot mehr.
+right: Ist Papa schon da? – Nein, noch nicht. | بابا آمده؟ – نه، هنوز نه.
+wrong: Ist Papa schon da? – Nein, schon nicht.
+wrong: Ist Papa schon da? – Nein, nicht noch.
+why.fa: وقتی سؤال schon دارد، جواب منفی noch nicht است.
+why.en: The negative answer to a question with schon is noch nicht.
+why.de: Die negative Antwort auf eine Frage mit schon ist noch nicht.
+right: Der Kurs beginnt erst um zehn Uhr. | کلاس تازه ساعت ده شروع می‌شود.
+wrong: Der Kurs erst um zehn Uhr beginnt.
+wrong: Der Kurs erst beginnt um zehn Uhr.
+why.fa: فعل در جایگاه دوم می‌آید و erst بعد از آن، درست قبل از زمان: beginnt erst um zehn Uhr.
+why.en: The verb comes second; erst follows it, right before the time: beginnt erst um zehn Uhr.
+why.de: Das Verb steht auf Position 2, danach kommt erst direkt vor der Zeit: beginnt erst um zehn Uhr.
+
+=== de-a1-sehr-viel
+also: Deine Wohnung ist ___ schön. | so | richtig | wirklich | total | echt
+also: Sie spricht ___ gut Deutsch. | so | richtig | wirklich | total | echt
+also: Ich habe heute ___ Arbeit. | sehr viel | so viel
+also: Meine Schwester hat ___ Bücher. | sehr viele | so viele
+also: Mein Vater arbeitet ___. | sehr viel | so viel
+also: Die Stadt gefällt mir ___. | sehr gut
+also: Er liebt seine Kinder ___. | so sehr
+also: Danke ___ für die Blumen! | schön | vielmals
+also: Im Kaffee ist ___ Zucker. | viel zu viel
+also: Hier sind ___ Leute, ich gehe nach Hause. | viel zu viele
+right: Ich bin heute sehr müde. | امروز خیلی خسته‌ام.
+wrong: Ich bin heute viel müde.
+wrong: Ich bin heute viele müde.
+why.fa: کلمه‌ی müde صفت است و قبل از صفت sehr می‌گوییم.
+why.en: müde is an adjective, and before an adjective we say sehr.
+why.de: müde ist ein Adjektiv, und vor einem Adjektiv steht sehr.
+right: Wir haben nicht viel Zeit. | خیلی وقت نداریم.
+wrong: Wir haben nicht sehr Zeit.
+wrong: Wir haben nicht viele Zeit.
+why.fa: کلمه‌ی Zeit اسم مفرد است و قبل از آن viel می‌آید.
+why.en: Zeit is a singular noun, so it takes viel.
+why.de: Zeit ist ein Nomen im Singular, davor steht viel.
+right: In Berlin wohnen viele Menschen. | در برلین آدم‌های زیادی زندگی می‌کنند.
+wrong: In Berlin wohnen vielen Menschen.
+wrong: In Berlin wohnen sehr Menschen.
+why.fa: کلمه‌ی Menschen جمع است و قبل از اسم جمع viele می‌آید.
+why.en: Menschen is plural, and before a plural noun we say viele.
+why.de: Menschen ist Plural, und vor einem Nomen im Plural steht viele.
+right: Mein Sohn schläft viel. | پسرم خیلی می‌خوابد.
+wrong: Mein Sohn schläft sehr.
+wrong: Mein Sohn viel schläft.
+why.fa: اینجا مقدار خواب مهم است، پس viel می‌گوییم و آن را بعد از فعل می‌آوریم.
+why.en: This is about the amount of sleep, so it is viel, and it comes after the verb.
+why.de: Hier geht es um die Menge, also viel, und es steht nach dem Verb.
+right: Das Bild gefällt meiner Mutter sehr. | مادرم از این عکس خیلی خوشش می‌آید.
+wrong: Das Bild gefällt meiner Mutter viel.
+wrong: Das Bild sehr gefällt meiner Mutter.
+why.fa: فعل gefallen احساس را نشان می‌دهد، پس با آن sehr می‌آید، نه viel.
+why.en: gefallen is about a feeling, so it goes with sehr, not viel.
+why.de: gefallen drückt ein Gefühl aus, deshalb steht sehr, nicht viel.
+
+=== de-a1-kennen-wissen
+hint: ___ du Frau Weber? | -
+hint: Ich ___ die Stadt gut. | -
+hint: Meine Eltern ___ meine Lehrerin. | -
+hint: ___ ihr dieses Spiel? | -
+hint: Wo ist der Schlüssel? – Ich ___ es nicht. | -
+hint: ___ du, wo der Bahnhof ist? | -
+hint: ___ Sie, wie spät es ist? | -
+hint: Mein Mann ___ das schon. | -
+hint: Das ___ wir nicht. | -
+hint: Unsere Tochter ___ schon schwimmen. | -
+hint: ___ du Englisch? | -
+hint: Ich ___ nicht Rad fahren. | -
+also: ___ du Englisch? | Sprichst
+right: Ich kenne deinen Bruder nicht. | برادرت را نمی‌شناسم.
+wrong: Ich weiß deinen Bruder nicht.
+wrong: Ich kann deinen Bruder nicht.
+why.fa: برای آدم‌ها «شناختن» لازم است: kennen.
+why.en: For people we need kennen, not wissen or können.
+why.de: Bei Personen sagt man kennen, nicht wissen oder können.
+right: Weißt du, wann der Kurs beginnt? | می‌دانی کلاس کی شروع می‌شود؟
+wrong: Kennst du, wann der Kurs beginnt?
+wrong: Kannst du, wann der Kurs beginnt?
+why.fa: اینجا منظور «دانستن» است و بعد از فعل یک جمله می‌آید، پس wissen لازم است.
+why.en: A clause with information follows, so we need wissen.
+why.de: Es folgt ein Nebensatz mit einer Information, also braucht man wissen.
+right: Sie weiß die Antwort. | او جواب را می‌داند.
+wrong: Sie weißt die Antwort.
+wrong: Sie wisst die Antwort.
+why.fa: فعل wissen با er و sie (او) پسوند ندارد: sie weiß.
+why.en: With er and sie (she) wissen has no ending: sie weiß.
+why.de: Bei er und sie (Singular) hat wissen keine Endung: sie weiß.
+right: Mein Bruder kann gut Deutsch. | برادرم خوب آلمانی بلد است.
+wrong: Mein Bruder weiß gut Deutsch.
+wrong: Mein Bruder kennt gut Deutsch.
+why.fa: برای زبان «بلد بودن» لازم است: können.
+why.en: For languages we say können.
+why.de: Bei Sprachen sagt man können.
+right: Kennen Sie Hamburg? | هامبورگ را می‌شناسید؟
+wrong: Wissen Sie Hamburg?
+why.fa: برای شهرها و جاهایی که با آن‌ها آشناییم، kennen می‌گوییم.
+why.en: For towns and places you are familiar with, say kennen.
+why.de: Bei Städten und Orten sagt man kennen.
+
+=== de-a1-jeder-jemand
+also: Er trinkt ___ Tag drei Tassen Tee. | pro | am
+also: Hallo, ist da ___? | wer | irgendjemand | irgendwer
+also: ___ ist an der Tür. | Irgendjemand | Irgendwer
+also: ___ wohnt in dem Haus. | Keiner
+also: Heute arbeitet ___. | keiner
+also: Möchtest du ___ essen? | was
+also: Ich höre ___, es ist zu laut. | gar nichts
+hint: In Österreich spricht ___ Deutsch. | die Leute dort
+right: Sie geht jeden Montag schwimmen. | او هر دوشنبه می‌رود شنا.
+wrong: Sie geht jeder Montag schwimmen.
+wrong: Sie geht jede Montag schwimmen.
+why.fa: روز هفته مذکر است و اینجا در Akkusativ می‌آید: jeden Montag.
+why.en: Days are masculine, and here they are in the accusative: jeden Montag.
+why.de: Wochentage sind maskulin und stehen hier im Akkusativ: jeden Montag.
+right: Jedes Zimmer hat ein Fenster. | هر اتاق یک پنجره دارد.
+wrong: Jede Zimmer hat ein Fenster.
+wrong: Jedes Zimmer haben ein Fenster.
+why.fa: بعد از jedes اسم مفرد می‌آید، پس فعل هم مفرد است: das Zimmer → jedes Zimmer hat.
+why.en: After jedes the noun is singular, and so is the verb: jedes Zimmer hat.
+why.de: Nach jedes steht das Nomen im Singular, auch das Verb: jedes Zimmer hat.
+right: Niemand versteht mich. | هیچ‌کس حرفم را نمی‌فهمد.
+wrong: Niemand verstehen mich.
+wrong: Niemanden versteht mich.
+why.fa: کلمه‌ی niemand اینجا فاعل است و فعلش مفرد است: niemand versteht.
+why.en: niemand is the subject here, and its verb is singular: niemand versteht.
+why.de: niemand ist hier das Subjekt, und das Verb steht im Singular: niemand versteht.
+right: Alle Fenster sind offen. | همه‌ی پنجره‌ها بازند.
+wrong: Alle Fenster ist offen.
+wrong: Jede Fenster sind offen.
+why.fa: بعد از alle اسم و فعل جمع می‌آیند: alle Fenster sind.
+why.en: After alle the noun and the verb are plural: alle Fenster sind.
+why.de: Nach alle stehen Nomen und Verb im Plural: alle Fenster sind.
+
+=== de-a1-dativ-mein
+hint: Arbeitest du bei ___ Bank? | eine Bank
+hint: Der Brief ist von ___ Freund. | ein Freund
+hint: Ich muss morgen zu ___ Ärztin. | eine Ärztin
+hint: Seit ___ Monat lerne ich Deutsch. | ein Monat
+right: Ich spreche morgen mit meinem Chef. | فردا با رئیسم صحبت می‌کنم.
+wrong: Ich spreche morgen mit meinen Chef.
+wrong: Ich spreche morgen mit mein Chef.
+why.fa: بعد از mit حالت Dativ می‌آید و Chef مذکر است: mit meinem Chef.
+why.en: mit takes the dative, and Chef is masculine: mit meinem Chef.
+why.de: Nach mit steht der Dativ, und Chef ist maskulin: mit meinem Chef.
+right: Lisa wohnt bei ihrer Schwester. | لیزا پیش خواهرش زندگی می‌کند.
+wrong: Lisa wohnt bei ihre Schwester.
+wrong: Lisa wohnt bei ihrem Schwester.
+why.fa: بعد از bei حالت Dativ می‌آید و Schwester مؤنث است: bei ihrer Schwester.
+why.en: bei takes the dative, and Schwester is feminine: bei ihrer Schwester.
+why.de: Nach bei steht der Dativ, und Schwester ist feminin: bei ihrer Schwester.
+right: Er fährt mit seinen Freunden nach Italien. | او با دوستانش به ایتالیا می‌رود.
+wrong: Er fährt mit seine Freunde nach Italien.
+wrong: Er fährt mit seinen Freunde nach Italien.
+why.fa: در Dativ جمع هم ضمیر ‎-en‎ می‌گیرد و هم اسم ‎-n‎: seinen Freunden.
+why.en: In the dative plural both change: -en on the possessive, -n on the noun: seinen Freunden.
+why.de: Im Dativ Plural ändern sich beide: -en beim Artikel, -n beim Nomen: seinen Freunden.
+right: Das Paket kommt von einer Freundin. | این بسته از طرف یک دوست است.
+wrong: Das Paket kommt von eine Freundin.
+wrong: Das Paket kommt von einem Freundin.
+why.fa: بعد از von حالت Dativ می‌آید و Freundin مؤنث است: von einer Freundin.
+why.en: von takes the dative, and Freundin is feminine: von einer Freundin.
+why.de: Nach von steht der Dativ, und Freundin ist feminin: von einer Freundin.
+right: Wir gehen morgen zu unserem Lehrer. | فردا پیش معلممان می‌رویم.
+wrong: Wir gehen morgen zu unser Lehrer.
+wrong: Wir gehen morgen zu unseren Lehrer.
+why.fa: بعد از zu حالت Dativ می‌آید و Lehrer مذکر است: zu unserem Lehrer.
+why.en: zu takes the dative, and Lehrer is masculine: zu unserem Lehrer.
+why.de: Nach zu steht der Dativ, und Lehrer ist maskulin: zu unserem Lehrer.
+
+=== de-a1-reflexiv
+hint: Anna und Tom ___ im Café. | sich treffen
+hint: Sie ___ ans Fenster. | sich setzen, eine Frau
+right: Wir freuen uns sehr. | خیلی خوشحالیم.
+wrong: Wir freuen sehr.
+wrong: Wir freuen sich sehr.
+why.fa: فعل sich freuen همیشه ضمیر لازم دارد و ضمیر wir می‌شود uns.
+why.en: sich freuen needs its pronoun, and with wir it is uns.
+why.de: sich freuen braucht ein Pronomen, und bei wir heißt es uns.
+right: Morgen trifft er sich mit Paul. | فردا با پاول قرار دارد.
+wrong: Morgen trifft sich er mit Paul.
+wrong: Morgen er trifft sich mit Paul.
+why.fa: فعل در جایگاه دوم می‌آید، بعد ضمیر فاعلی er و بعد از آن sich.
+why.en: The verb comes second, then the subject er, and after it sich.
+why.de: Das Verb steht auf Position 2, danach kommt er und dann sich.
+right: Ich wasche mich am Morgen. | صبح‌ها خودم را می‌شویم.
+wrong: Ich wasche sich am Morgen.
+wrong: Ich mich wasche am Morgen.
+why.fa: ضمیر ich می‌شود mich و بعد از فعل می‌آید.
+why.en: With ich the pronoun is mich, and it stands after the verb.
+why.de: Bei ich heißt das Pronomen mich, und es steht nach dem Verb.
+right: Setz dich bitte! | لطفاً بنشین!
+wrong: Setz dir bitte!
+wrong: Setz sich bitte!
+why.fa: وقتی به یک نفر (du) می‌گوییم بنشیند، ضمیر dich لازم است.
+why.en: When you tell one person (du) to sit down, you need dich.
+why.de: Bei der Aufforderung an du braucht man dich.
+right: Zieht ihr euch jetzt an? | حالا لباس می‌پوشید؟
+wrong: Zieht ihr sich jetzt an?
+wrong: Zieht euch ihr jetzt an?
+why.fa: ضمیر ihr می‌شود euch و بعد از فاعل می‌آید.
+why.en: With ihr the pronoun is euch, and it comes after the subject.
+why.de: Bei ihr heißt das Pronomen euch, und es steht nach dem Subjekt.
+
+=== de-sound-ss-eszett
+right: Das Wasser kocht schon. | آب دیگر جوش آمده است.
+wrong: Das Waßer kocht schon.
+wrong: Das Waser kocht schon.
+why.fa: مصوت a اینجا کوتاه است، پس بعد از آن ss می‌نویسیم: Wasser.
+why.en: The a is short here, so ss follows: Wasser.
+why.de: Das a ist hier kurz, also schreibt man ss: Wasser.
+right: Mein Vater heißt Omid. | اسم پدرم امید است.
+wrong: Mein Vater heist Omid.
+wrong: Mein Vater heiBt Omid.
+why.fa: بعد از ei صدای «س» را با ß می‌نویسیم: heißt.
+why.en: After ei the sharp s is written ß: heißt.
+why.de: Nach ei schreibt man das scharfe s als ß: heißt.
+right: Wir essen immer um acht. | همیشه ساعت هشت غذا می‌خوریم.
+wrong: Wir eßen immer um acht.
+wrong: Wir esen immer um acht.
+why.fa: مصوت e اینجا کوتاه است، پس ss می‌نویسیم: essen.
+why.en: The e is short here, so we write ss: essen.
+why.de: Das e ist hier kurz, also schreibt man ss: essen.
+right: Der Käse ist sehr gut. | این پنیر خیلی خوب است.
+wrong: Der Käße ist sehr gut.
+wrong: Der Kässe ist sehr gut.
+why.fa: اینجا بین دو مصوت «ز» می‌شنویم، پس فقط یک s می‌نویسیم: Käse.
+why.en: Between the vowels you hear a z sound, so there is only one s: Käse.
+why.de: Zwischen den Vokalen hört man ein weiches s, also nur ein s: Käse.
+right: Unsere Straße ist sehr ruhig. | خیابان ما خیلی آرام است.
+wrong: Unsere Strase ist sehr ruhig.
+wrong: Unsere StraBe ist sehr ruhig.
+why.fa: مصوت a اینجا بلند است و بعد از آن «س» می‌شنویم، پس ß می‌نویسیم: Straße.
+why.en: The a is long and a sharp s follows, so we write ß: Straße.
+why.de: Das a ist lang, und danach hört man ein scharfes s, also ß: Straße.

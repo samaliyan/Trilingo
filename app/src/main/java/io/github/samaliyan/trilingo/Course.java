@@ -17,8 +17,8 @@ import java.util.Map;
 import java.util.Random;
 
 /**
- * The learning plan: a course through the words of a level (German or English A1 … C1), most common first,
- * in units of {@value #UNIT} words. Every day a lesson is built for the learner:
+ * The learning plan: a course through the words of a level (German or English A1 … C1), at A1 by theme first
+ * ({@link CourseThemes}), then most common first, in units of {@value #UNIT} words. Every day a lesson is built for the learner:
  * <ol>
  * <li>words due for review (the course's and the learner's own saved words);</li>
  * <li>weak words: the ones with mistakes, practised the way they went wrong (the article, the spelling, the
@@ -291,6 +291,8 @@ final class Course {
     static final class Entry {
         final String word, display, back;
         final boolean noun, verb;
+        /** The theme of its unit ({@link CourseThemes}), or "". */
+        String theme = "";
 
         Entry(String word, String display, String back, boolean noun, boolean verb) {
             this.word = word;
@@ -307,18 +309,33 @@ final class Course {
      */
     static List<Entry> entries(Lang l, String level, Levels lv, Words w, Dict d, Nouns nouns,
                                java.util.function.BiPredicate<Lang, String> verb) {
+        return entries(l, level, lv, w, d, nouns, verb, null);
+    }
+
+    /** As above, the words of the level's themes first (unit by unit), then the others, most common first. */
+    static List<Entry> entries(Lang l, String level, Levels lv, Words w, Dict d, Nouns nouns,
+                               java.util.function.BiPredicate<Lang, String> verb, CourseThemes themes) {
         List<Entry> out = new ArrayList<>();
         if (lv == null || d == null) return out;
+        // the words of the themes, in their order; those the level's list does not have are added
+        Map<String, Object[]> themed = new LinkedHashMap<>();
+        if (themes != null) for (CourseThemes.Theme t : themes.of(l, level)) for (String x : t.words)
+            themed.putIfAbsent(WordState.key(l, x), new Object[]{x, t.title, themed.size()});
         // the list's words, and those every beginner needs that it or the word kinds leave out (ja, yes, Monday)
         List<String> added = CourseWords.extra(l, level), list = new ArrayList<>(lv.words(level));
         list.addAll(added);
+        java.util.Set<String> has = new java.util.HashSet<>();
+        for (Object[] t : themed.values()) has.add((String) t[0]);
+        has.removeAll(added);
+        list.addAll(list.size() - added.size(), has);                     // (once more in the list does no harm: the first counts)
+        int themedFrom = list.size() - added.size() - has.size();
         List<Object[]> ranked = new ArrayList<>();
         for (int i = 0; i < list.size(); i++) {
             String x = list.get(i);
-            boolean extra = i >= list.size() - added.size();
+            boolean extra = i >= themedFrom, inTheme = extra && i < themedFrom + has.size();
             int r = w == null ? -1 : w.rank(x);
             if (extra) r = CourseWords.place(x, r);
-            String own = extra ? CourseWords.meaning(l, x) : null;
+            String own = inTheme ? themes.meaning(l, x) : extra ? CourseWords.meaning(l, x) : null;
             if (own != null) {
                 ranked.add(new Object[]{x, own, r < 0 ? Integer.MAX_VALUE : r});
                 continue;
@@ -334,7 +351,7 @@ final class Course {
             r = w == null ? -1 : w.rank(e.word);
             if (extra) r = CourseWords.place(x, r);
             // (without the word ranks nothing is known to be rare)
-            if (!CourseWords.taught(l, level, e.word, w == null ? 0 : r)) continue;
+            if (!inTheme && !CourseWords.taught(l, level, e.word, w == null ? 0 : r)) continue;
             ranked.add(new Object[]{e.word, back, r < 0 ? Integer.MAX_VALUE : r});
         }
         ranked.sort((a, b) -> Integer.compare((Integer) a[2], (Integer) b[2]));
@@ -351,7 +368,25 @@ final class Course {
                     && (verb == null || verb.test(l, word)) && Conjugation.of(l, word.toLowerCase(Locale.ROOT)) != null;
             out.add(new Entry(word, display, (String) r[1], noun, v));
         }
-        return out;
+        if (themed.isEmpty()) return out;
+        List<Entry> first = new ArrayList<>(Collections.nCopies(themed.size(), (Entry) null)), rest = new ArrayList<>();
+        for (Entry e : out) {
+            Object[] t = themed.get(WordState.key(l, e.word));
+            if (t == null) {
+                rest.add(e);
+                continue;
+            }
+            String own = themes.meaning(l, e.word);                       // what a beginner needs of it, not every meaning
+            String article = themes.withArticle(l, e.word);
+            // (dress is taught as das Kleid here: no question about its forms as a verb)
+            boolean noun = e.noun || article != null, v = e.verb && !(l == Lang.EN && own != null && Character.isUpperCase(own.charAt(own.indexOf('\n') + 1)));
+            Entry x = own == null ? e : new Entry(e.word, article == null ? e.display : article, own, noun, v);
+            x.theme = (String) t[1];
+            first.set((Integer) t[2], x);
+        }
+        first.removeIf(e -> e == null);
+        first.addAll(rest);
+        return first;
     }
 
     /** Forms of articles and pronouns the level lists keep as words; they are learned in sentences. */
@@ -966,7 +1001,7 @@ final class Course {
     /**
      * What may be typed for a word asked by its meaning: as it is shown; an English verb with "to" or without; a German noun
      * the course keeps without its article (two genders: der/das Teil; or no singular: die Leute) with each of its articles,
-     * and one saved with its article (der See, die Kinder) without it.
+     * and one saved or shown with its article (der See, die Kinder, der Stift) without it.
      */
     static List<String> accepted(WordState s, Nouns nouns) {
         List<String> ok = new ArrayList<>();
@@ -974,8 +1009,8 @@ final class Course {
         if (s.lang == Lang.EN && s.verb && !s.display.startsWith("to ")) ok.add("to " + s.display);
         if (s.lang == Lang.EN && s.display.startsWith("to ") && s.display.length() > 3) ok.add(s.display.substring(3));
         String bare = Notebook.bareNoun(s.lang, s.word);
-        if (!s.noun && !bare.equals(s.word)) ok.add(bare);
-        if (s.lang == Lang.DE && !s.noun && nouns != null && !s.word.isEmpty() && Character.isUpperCase(s.word.charAt(0))) {
+        if (!s.noun && !ok.contains(bare)) ok.add(bare);
+        if (s.lang == Lang.DE && !s.noun && s.display.equals(s.word) && nouns != null && !s.word.isEmpty() && Character.isUpperCase(s.word.charAt(0))) {
             Nouns.Info n = nouns.exact(s.word);
             if (n != null && n.noun.equals(s.word)) for (String a : n.articles().split(" / ")) if (!a.isEmpty()) ok.add(a + " " + s.word);
         }

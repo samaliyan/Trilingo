@@ -1,0 +1,676 @@
+# de_more: what the exercises of these lessons need besides the text. Format: PracticeData.java
+
+=== de-hin-her
+right: Wo fahrt ihr im Sommer hin? | تابستان کجا می‌روید؟
+wrong: Wohin fahrt ihr im Sommer hin?
+wrong: Wo ihr fahrt im Sommer hin?
+why.fa: کلمه‌ی wohin دو تکه شده است: Wo در اول و hin در آخر جمله. فعل در جایگاه دوم می‌ماند.
+why.en: wohin is split here: Wo at the start, hin at the end, and the verb stays in second position.
+why.de: wohin ist hier getrennt: Wo steht am Anfang, hin am Ende, das Verb auf Position 2.
+
+right: Wo kommt dein Lehrer her? | معلمت اهل کجاست؟
+wrong: Wo kommt dein Lehrer aus?
+wrong: Wo dein Lehrer kommt her?
+why.fa: برای پرسیدن «اهل کجا» woher یا wo … her می‌گوییم، نه wo … aus.
+why.en: To ask where someone is from, use woher or wo … her, not wo … aus.
+why.de: Nach der Herkunft fragt man mit woher oder wo … her, nicht mit wo … aus.
+
+right: Bringt die Stühle bitte hierher! | لطفاً صندلی‌ها را بیاورید اینجا!
+wrong: Bringt die Stühle bitte hier!
+wrong: Bringt die Stühle bitte in hier!
+why.fa: صندلی‌ها به اینجا می‌آیند، پس hier برای نشان دادن جهت کافی نیست و hierher لازم است.
+why.en: The chairs are moved towards us; hier only names a place, so we need hierher.
+why.de: Die Stühle kommen zu uns; hier nennt nur den Ort, also braucht man hierher.
+
+right: Kannst du den Karton dorthin stellen? | می‌توانی این کارتن را بگذاری آنجا؟
+wrong: Kannst du den Karton zu dort stellen?
+wrong: Kannst du den Karton hin dort stellen?
+why.fa: «به آنجا» یک کلمه است: dorthin. حرف اضافه قبل از dort نمی‌آید.
+why.en: "(To) there" is one word, dorthin; there is no preposition before dort.
+why.de: Die Richtung heißt in einem Wort dorthin; vor dort steht hier keine Präposition.
+
+right: Ich gehe kurz raus. | یک لحظه می‌روم بیرون.
+wrong: Ich rausgehe kurz.
+wrong: Ich gehe kurz außen.
+why.fa: کلمه‌ی raus جهت را نشان می‌دهد و مثل پیشوند فعل جداشدنی آخر جمله می‌آید.
+why.en: raus shows the direction and stands at the end, like the prefix of a separable verb.
+why.de: raus nennt die Richtung und steht am Ende wie das Präfix eines trennbaren Verbs.
+
+also: Komm mal ___, ich zeige dir etwas. | hierher | rüber | herüber
+also: Morgen ist das Straßenfest. Gehst du auch ___? | dahin | dorthin
+also: Das neue Café ist toll, wir gehen oft ___. | dahin | hin
+also: Stell den Stuhl bitte ___. | hierhin | her
+also: Es ist kalt draußen, komm schnell ___! | herein | ins Haus
+also: Die Kinder wollen ___ in den Garten. | hinaus | nach draußen
+also: Der Aufzug ist kaputt, wir müssen zu Fuß ___. | hinauf | hoch | nach oben
+also: Fall nicht die Treppe ___! | hinunter | herunter
+also: Geh nicht bei Rot ___! | hinüber | über die Straße
+hint: Der Mann ging langsam in das alte Haus ___. | geschriebene Form
+also: Der Mann ging langsam in das alte Haus ___. | rein
+
+=== de-wann-wenn
+right: Wenn ich krank bin, bleibe ich im Bett. | وقتی مریضم، توی تخت می‌مانم.
+wrong: Wann ich krank bin, bleibe ich im Bett.
+wrong: Wenn ich krank bin, ich bleibe im Bett.
+why.fa: اینجا زمان را نمی‌پرسیم، پس «وقتی» می‌شود wenn. بعد از ویرگول هم فعل می‌آید.
+why.en: Nobody asks for the time here, so "when" is wenn; after the comma comes the verb.
+why.de: Hier fragt niemand nach der Zeit, also wenn; nach dem Komma steht das Verb.
+
+right: Weißt du, wann das Konzert anfängt? | می‌دانی کنسرت کی شروع می‌شود؟
+wrong: Weißt du, wenn das Konzert anfängt?
+wrong: Weißt du, wann fängt das Konzert an?
+why.fa: زمان را می‌پرسیم، پس wann لازم است. وسط جمله فعل به آخر می‌رود: anfängt.
+why.en: We ask for the time, so wann; inside a sentence the verb goes to the end: anfängt.
+why.de: Man fragt nach der Zeit, also wann; mitten im Satz steht das Verb am Ende: anfängt.
+
+right: Immer wenn ich Zwiebeln schneide, muss ich weinen. | هر وقت پیاز خرد می‌کنم، اشکم درمی‌آید.
+wrong: Immer wann ich Zwiebeln schneide, muss ich weinen.
+wrong: Immer als ich Zwiebeln schneide, muss ich weinen.
+why.fa: «هر وقت» در آلمانی immer wenn است، چون این اتفاق بارها تکرار می‌شود.
+why.en: "Every time" is immer wenn, because it happens again and again.
+why.de: Etwas passiert jedes Mal wieder, also heißt es immer wenn.
+
+right: Bis wann muss ich den Kurs bezahlen? | تا کی باید پول کلاس را بدهم؟
+wrong: Bis wenn muss ich den Kurs bezahlen?
+wrong: Bis wann ich muss den Kurs bezahlen?
+why.fa: این یک سؤال درباره‌ی زمان است: Bis wann? در سؤال مستقیم فعل درست بعد از آن می‌آید.
+why.en: This is a direct question about time: Bis wann?, and the verb comes right after it.
+why.de: Das ist eine direkte Frage nach der Zeit: Bis wann?, und das Verb steht gleich danach.
+
+right: Wenn das Wetter schön ist, grillen wir im Garten. | اگر هوا خوب باشد، توی باغچه کباب درست می‌کنیم.
+wrong: Wann das Wetter schön ist, grillen wir im Garten.
+wrong: Wenn ist das Wetter schön, grillen wir im Garten.
+why.fa: این یک شرط است (اگر)، پس wenn لازم است و فعل در آخر آن بخش می‌آید.
+why.en: This is a condition (if), so wenn, and the verb stands at the end of that part.
+why.de: Das ist eine Bedingung (falls), also wenn, und das Verb steht am Ende dieses Teils.
+
+also: ___ fängt der Film an? | Um wie viel Uhr
+also: Weißt du, ___ die Bibliothek schließt? | um wie viel Uhr
+also: Frag bitte den Arzt, ___ du wieder arbeiten darfst. | ab wann
+also: ___ du Lust hast, gehen wir schwimmen. | Falls
+also: Ruf mich bitte an, ___ du zu Hause bist. | sobald
+also: ___ ich müde bin, mache ich eine Pause. | Immer wenn
+also: ___ es schneit, haben die Züge oft Verspätung. | Immer wenn
+
+=== de-nominalised-infinitive
+right: Beim Lernen brauche ich Ruhe. | موقع درس خواندن به سکوت نیاز دارم.
+wrong: Bei Lernen ich brauche Ruhe.
+wrong: Während Lernen brauche ich Ruhe.
+why.fa: «موقعِ» با مصدر می‌شود beim (= bei dem) و فعل brauche در جایگاه دوم می‌آید.
+why.en: "While" with an infinitive is beim (= bei dem), and the verb brauche stands second.
+why.de: Mit einem Infinitiv sagt man beim (= bei dem), und das Verb brauche steht auf Position 2.
+
+right: Das Parken ist hier verboten. | پارک کردن اینجا ممنوع است.
+wrong: Der Parken ist hier verboten.
+wrong: Die Parken ist hier verboten.
+why.fa: مصدری که اسم شده است همیشه خنثی است: das Parken.
+why.en: An infinitive used as a noun is always neuter: das Parken.
+why.de: Ein Infinitiv, der als Nomen steht, ist immer neutral: das Parken.
+
+right: Ich habe nichts zum Schreiben dabei. | چیزی برای نوشتن همراهم نیست.
+wrong: Ich habe nichts für schreiben dabei.
+wrong: Ich habe nichts zum zu schreiben dabei.
+why.fa: هدف را با zum + مصدر می‌گوییم. نه für لازم است و نه یک zu دیگر.
+why.en: The purpose is zum + infinitive, without für and without a second zu.
+why.de: Den Zweck nennt man mit zum + Infinitiv, ohne für und ohne ein zweites zu.
+
+right: Vom vielen Lachen tut mir der Bauch weh. | از بس خندیدم، دلم درد گرفت.
+wrong: Von viel lachen tut mir der Bauch weh.
+wrong: Vom viele Lachen tut mir der Bauch weh.
+why.fa: مصدر اینجا اسم است: vom = von dem، صفت پسوند ‎-en‎ می‌گیرد و Lachen با حرف بزرگ می‌آید.
+why.en: Lachen is a noun here: vom = von dem, the adjective ends in -en, and it has a capital letter.
+why.de: Lachen ist hier ein Nomen: vom = von dem, das Adjektiv endet auf -en, und man schreibt es groß.
+
+right: Beim Aufräumen habe ich deinen Ring gefunden. | موقع مرتب کردن خانه انگشترت را پیدا کردم.
+wrong: Beim aufzuräumen habe ich deinen Ring gefunden.
+wrong: Beim aufgeräumt habe ich deinen Ring gefunden.
+why.fa: بعد از beim خود مصدر می‌آید، بدون zu. فعل جداشدنی هم یک کلمه می‌ماند: Aufräumen.
+why.en: After beim comes the plain infinitive without zu; a separable verb stays one word: Aufräumen.
+why.de: Nach beim steht der Infinitiv ohne zu; ein trennbares Verb bleibt ein Wort: Aufräumen.
+
+hint: ___ spricht mein Vater nicht gern. | während er isst
+also: ___ spricht mein Vater nicht gern. | Während des Essens
+hint: Ich habe mich ___ verbrannt. | während ich gekocht habe
+also: Ich habe mich ___ verbrannt. | während des Kochens
+hint: Ist das Wasser hier ___? | trinken
+hint: ___ nehme ich lieber einen Bleistift. | um zu schreiben
+also: ___ nehme ich lieber einen Bleistift. | Fürs Schreiben | Für das Schreiben
+hint: Mir tut der Rücken ___ weh. | weil ich so viel sitze
+also: Mir tut der Rücken ___ weh. | vom vielen Sitzen | vom langen Sitzen
+hint: ___ macht mir in der Gruppe mehr Spaß. | lernen
+also: ___ macht mir in der Gruppe mehr Spaß. | Lernen
+hint: ___ habe ich vor zwei Jahren aufgegeben. | rauchen
+hint: ___ darf man nicht telefonieren. | während man Auto fährt
+also: ___ darf man nicht telefonieren. | Während des Autofahrens | Beim Fahren | Während der Fahrt
+hint: Nach dem ___ trinke ich zuerst ein Glas Wasser. | wenn ich aufgestanden bin
+also: Nach dem ___ trinke ich zuerst ein Glas Wasser. | Aufwachen
+hint: Mein Bruder hat keine Zeit ___. | einkaufen
+also: Mein Bruder hat keine Zeit ___. | einzukaufen | fürs Einkaufen | für das Einkaufen
+hint: Kinder lernen viel ___. | während sie spielen
+also: Kinder lernen viel ___. | während des Spielens
+
+=== de-einander
+right: Wir müssen öfter miteinander reden. | باید بیشتر با هم حرف بزنیم.
+wrong: Wir müssen öfter mit einander reden.
+wrong: Wir müssen öfter einander reden.
+why.fa: فعل reden حرف اضافه‌ی mit می‌گیرد و mit به einander می‌چسبد: miteinander.
+why.en: reden goes with mit, and mit joins einander in one word: miteinander.
+why.de: reden steht mit mit, und die Präposition bildet mit einander ein Wort: miteinander.
+
+right: Die zwei Hunde haben Angst voreinander. | این دو سگ از هم می‌ترسند.
+wrong: Die zwei Hunde haben Angst voneinander.
+wrong: Die zwei Hunde haben Angst voreinandern.
+why.fa: کلمه‌ی Angst حرف اضافه‌ی vor می‌گیرد، پس voreinander درست است. کلمه‌ی einander پسوند نمی‌گیرد.
+why.en: Angst goes with vor, so it is voreinander; einander takes no ending.
+why.de: Angst steht mit vor, also voreinander; einander bekommt keine Endung.
+
+right: Lea und Tom interessieren sich füreinander. | لئا و تام به هم علاقه دارند.
+wrong: Lea und Tom interessieren füreinander.
+wrong: Lea und Tom interessieren sich einander für.
+why.fa: فعل sich interessieren ضمیر sich را نگه می‌دارد و حرف اضافه‌ی für به اول einander می‌چسبد.
+why.en: sich interessieren keeps its sich, and the preposition für comes before einander.
+why.de: sich interessieren behält sein sich, und die Präposition für steht vor einander.
+
+right: Die Häuser stehen hier dicht nebeneinander. | خانه‌ها اینجا نزدیک هم‌اند.
+wrong: Die Häuser stehen hier dicht einander neben.
+wrong: Die Häuser stehen hier dicht neben sich.
+why.fa: «کنار هم» در آلمانی یک کلمه است: neben + einander. اینجا sich درست نیست.
+why.en: "Next to each other" is one word, neben + einander; sich does not work here.
+why.de: Es ist ein Wort aus neben und einander; sich passt hier nicht.
+
+right: Meine Großeltern lieben sich sehr. | پدربزرگ و مادربزرگم همدیگر را خیلی دوست دارند.
+wrong: Meine Großeltern lieben ihnen sehr.
+wrong: Meine Großeltern lieben miteinander sehr.
+why.fa: فعل lieben حرف اضافه ندارد، پس برای «همدیگر» ضمیر sich کافی است.
+why.en: lieben has no preposition, so sich is enough for "each other".
+why.de: lieben hat keine Präposition, also genügt sich.
+
+also: Im Flugzeug sitzen wir leider nicht ___. | beieinander | zusammen | beisammen
+also: Lena und ich kennen ___ seit der Schulzeit. | einander
+also: Die Nachbarn helfen ___ oft bei der Gartenarbeit. | einander | sich gegenseitig
+also: Die Patienten kommen ___ dran. | hintereinander | der Reihe nach
+also: Stellt euch bitte ___ an! | in einer Reihe
+
+=== de-vorbei-entlang
+right: Der Bus fährt an unserem Haus vorbei. | اتوبوس از جلوی خانه‌ی ما رد می‌شود.
+wrong: Der Bus fährt von unserem Haus vorbei.
+wrong: Der Bus fährt an unser Haus vorbei.
+why.fa: «از کنارِ» می‌شود an … vorbei و بعد از an حالت Dativ می‌آید: an unserem Haus.
+why.en: "Past" is an … vorbei, and an takes the dative here: an unserem Haus.
+why.de: Es heißt an … vorbei, und an steht hier mit dem Dativ: an unserem Haus.
+
+right: Gehen Sie diesen Weg entlang! | از همین راه بروید!
+wrong: Gehen Sie dieser Weg entlang!
+wrong: Gehen Sie entlang dieser Weg!
+why.fa: کلمه‌ی entlang بعد از اسم می‌آید و اسم در Akkusativ است: diesen Weg entlang.
+why.en: entlang stands behind the noun, and the noun is in the accusative: diesen Weg entlang.
+why.de: entlang steht hinter dem Nomen, und das Nomen steht im Akkusativ: diesen Weg entlang.
+
+right: Mein Kollege sitzt mir gegenüber. | همکارم روبه‌روی من می‌نشیند.
+wrong: Mein Kollege sitzt mich gegenüber.
+wrong: Mein Kollege sitzt gegenüber ich.
+why.fa: کلمه‌ی gegenüber حالت Dativ می‌گیرد و ضمیر قبل از آن می‌آید: mir gegenüber.
+why.en: gegenüber takes the dative, and a pronoun comes before it: mir gegenüber.
+why.de: gegenüber steht mit dem Dativ, und ein Pronomen steht davor: mir gegenüber.
+
+right: Fahren Sie bis zur nächsten Kreuzung. | تا چهارراه بعدی بروید.
+wrong: Fahren Sie bis zu die nächste Kreuzung.
+wrong: Fahren Sie bis der nächsten Kreuzung.
+why.fa: قبل از اسمی که حرف تعریف دارد bis zu می‌گوییم و Dativ می‌آید: bis zur Kreuzung.
+why.en: Before a noun with an article you use bis zu with the dative: bis zur Kreuzung.
+why.de: Vor einem Nomen mit Artikel steht bis zu mit dem Dativ: bis zur Kreuzung.
+
+right: Der Weg führt um das ganze Schloss herum. | این راه دورتادور قصر می‌رود.
+wrong: Der Weg führt um dem ganzen Schloss herum.
+wrong: Der Weg führt an das ganze Schloss herum.
+why.fa: «دورِ» می‌شود um … herum و بعد از um حالت Akkusativ می‌آید: um das Schloss.
+why.en: "Around" is um … herum, and um takes the accusative: um das Schloss.
+why.de: Es heißt um … herum, und um steht mit dem Akkusativ: um das Schloss.
+
+hint: Fahren Sie die Hauptstraße ___, dann sehen Sie den Bahnhof. | along
+also: Fahren Sie die Hauptstraße ___, dann sehen Sie den Bahnhof. | lang
+hint: Laufen Sie ___ Ampel und fragen Sie dort noch einmal. | as far as, die
+also: Laufen Sie ___ Ampel und fragen Sie dort noch einmal. | bis zu der
+also: Der Bus fährt ___ die Altstadt. | mitten durch
+also: Das Hotel liegt direkt ___ dem Rathaus. | gegenüber von
+hint: Abends laufen viele Leute ___ entlang. | der Kanal
+also: Abends laufen viele Leute ___ entlang. | am Kanal
+hint: Geh durch ___, das ist kürzer. | der Park
+hint: Wir sind schon wieder an der Ausfahrt ___! | vorbeifahren
+
+=== de-haben-sein-zu
+right: Die Rechnung ist sofort zu bezahlen. | صورت‌حساب باید فوراً پرداخت شود.
+wrong: Die Rechnung hat sofort zu bezahlen.
+wrong: Die Rechnung ist sofort bezahlen.
+why.fa: صورت‌حساب خودش پول نمی‌دهد، بلکه باید پرداخت شود. پس sein + zu لازم است.
+why.en: The bill does not pay anything itself; something must be done to it, so sein + zu.
+why.de: Die Rechnung bezahlt nichts selbst; mit ihr muss etwas getan werden, also sein + zu.
+
+right: Ihr müsst euch bis Montag anmelden. | باید تا دوشنبه ثبت‌نام کنید.
+wrong: Ihr braucht euch bis Montag anzumelden.
+wrong: Ihr müsst euch bis Montag anzumelden.
+why.fa: در جمله‌ی مثبت برای «باید» müssen می‌گوییم، و بعد از müssen کلمه‌ی zu نمی‌آید.
+why.en: In a positive sentence "must" is müssen, not brauchen, and müssen has no zu.
+why.de: Im bejahten Satz steht müssen, nicht brauchen, und nach müssen steht kein zu.
+
+right: Er scheint uns nicht zu kennen. | انگار ما را نمی‌شناسد.
+wrong: Er scheint uns nicht kennen.
+wrong: Er scheint uns nicht kennt.
+why.fa: بعد از scheinen فعل دوم به شکل zu + مصدر می‌آید: zu kennen.
+why.en: After scheinen the second verb is zu + infinitive: zu kennen.
+why.de: Nach scheinen steht das zweite Verb als zu + Infinitiv: zu kennen.
+
+right: Das alte Dach droht einzustürzen. | خطر این هست که سقف قدیمی فرو بریزد.
+wrong: Das alte Dach droht zu einstürzen.
+wrong: Das alte Dach droht einstürzen.
+why.fa: فعل einstürzen جداشدنی است، پس zu بین پیشوند و فعل می‌آید: einzustürzen.
+why.en: einstürzen is separable, so zu goes between the prefix and the verb: einzustürzen.
+why.de: einstürzen ist trennbar, also steht zu zwischen Präfix und Verb: einzustürzen.
+
+right: Wir haben noch einiges zu besprechen. | هنوز چند موضوع هست که باید درباره‌شان حرف بزنیم.
+wrong: Wir sind noch einiges zu besprechen.
+wrong: Wir haben noch einiges besprechen.
+why.fa: فاعل (wir) خودش باید کار را انجام بدهد، پس haben + zu درست است.
+why.en: The subject (wir) has to do it itself, so haben + zu is right.
+why.de: Das Subjekt (wir) soll selbst handeln, also haben + zu.
+
+also: Gegen den Lärm ist leider nichts ___. | zu tun
+hint: Ich habe heute noch drei E-Mails ___. | beantworten
+hint: Der Mietvertrag ist bis Freitag ___. | zurückschicken
+hint: Mein Großvater ___ nach dem Mittagessen eine Stunde zu schlafen. | pflegen
+hint: Alle Geräte ___ nach dem Gebrauch auszuschalten. | haben / sein?
+hint: Der Unterschied ___ mit bloßem Auge kaum zu erkennen. | haben / sein?
+also: Hast du vor dem Urlaub noch viel ___? | zu tun
+hint: Hast du vor dem Urlaub noch viel ___? | erledigen
+
+=== de-noun-prepositions
+right: Er hat großes Interesse an dieser Stelle. | خیلی به این شغل علاقه دارد.
+wrong: Er hat großes Interesse zu dieser Stelle.
+wrong: Er hat großes Interesse an diese Stelle.
+why.fa: کلمه‌ی Interesse حرف اضافه‌ی an را با Dativ می‌گیرد: an dieser Stelle.
+why.en: Interesse goes with an and the dative: an dieser Stelle.
+why.de: Interesse steht mit an und dem Dativ: an dieser Stelle.
+
+right: Meine Schwester hat Angst vor großen Hunden. | خواهرم از سگ‌های بزرگ می‌ترسد.
+wrong: Meine Schwester hat Angst von großen Hunden.
+wrong: Meine Schwester hat Angst vor große Hunde.
+why.fa: «ترس از» در آلمانی Angst vor است و بعد از آن Dativ می‌آید: vor großen Hunden.
+why.en: "Fear of" is Angst vor, with the dative: vor großen Hunden.
+why.de: Angst steht mit vor und dem Dativ: vor großen Hunden.
+
+right: Der Bericht über den Unfall war sehr kurz. | گزارش درباره‌ی تصادف خیلی کوتاه بود.
+wrong: Der Bericht über dem Unfall war sehr kurz.
+wrong: Der Bericht auf den Unfall war sehr kurz.
+why.fa: کلمه‌ی Bericht با über می‌آید و über به معنی «درباره‌ی» Akkusativ می‌گیرد: den Unfall.
+why.en: Bericht goes with über, and über meaning "about" takes the accusative: den Unfall.
+why.de: Bericht steht mit über; in der Bedeutung „zum Thema“ folgt der Akkusativ: den Unfall.
+
+right: Kinder haben Anspruch auf einen Kitaplatz. | بچه‌ها حق دارند جایی در مهدکودک داشته باشند.
+wrong: Kinder haben Anspruch zu einem Kitaplatz.
+wrong: Kinder haben Anspruch auf einem Kitaplatz.
+why.fa: کلمه‌ی Anspruch حرف اضافه‌ی auf را با Akkusativ می‌گیرد: auf einen Kitaplatz.
+why.en: Anspruch goes with auf and the accusative: auf einen Kitaplatz.
+why.de: Anspruch steht mit auf und dem Akkusativ: auf einen Kitaplatz.
+
+right: Die Hoffnung auf einen Sieg war klein. | امید به پیروزی کم بود.
+wrong: Die Hoffnung an einen Sieg war klein.
+wrong: Die Hoffnung auf einem Sieg war klein.
+why.fa: کلمه‌ی Hoffnung مثل فعل hoffen با auf + Akkusativ می‌آید: auf einen Sieg.
+why.en: Like the verb hoffen, Hoffnung goes with auf and the accusative: auf einen Sieg.
+why.de: Wie das Verb hoffen steht Hoffnung mit auf und dem Akkusativ: auf einen Sieg.
+
+also: Viele junge Leute haben Interesse ___ Politik. | für
+
+=== de-trends-figures
+right: Der Eintritt ist von acht auf zehn Euro gestiegen. | قیمت بلیت ورودی از هشت به ده یورو رسیده است.
+wrong: Der Eintritt ist von acht zu zehn Euro gestiegen.
+wrong: Der Eintritt hat von acht auf zehn Euro gestiegen.
+why.fa: نتیجه را با auf می‌گوییم، نه zu. فعل steigen هم Perfekt را با sein می‌سازد.
+why.en: The result takes auf, not zu, and steigen forms the Perfekt with sein.
+why.de: Das Ergebnis steht mit auf, nicht mit zu, und steigen bildet das Perfekt mit sein.
+
+right: Der Anteil der Radfahrer ist noch klein. | سهم دوچرخه‌سوارها هنوز کم است.
+wrong: Der Anteil der Radfahrer sind noch klein.
+wrong: Der Anteil die Radfahrer ist noch klein.
+why.fa: فاعل جمله der Anteil است و مفرد است، پس فعل هم مفرد می‌آید: ist.
+why.en: The subject is der Anteil, which is singular, so the verb is singular too: ist.
+why.de: Das Subjekt ist der Anteil, also Singular, und das Verb heißt ist.
+
+right: Die Höhe des Turms beträgt 150 Meter. | ارتفاع برج ۱۵۰ متر است.
+wrong: Die Höhe des Turms beträgt bei 150 Meter.
+wrong: Die Höhe des Turms betragt 150 Meter.
+why.fa: بعد از betragen عدد بدون حرف اضافه می‌آید. شکل er/sie/es آن اوملاوت دارد: beträgt.
+why.en: After betragen the number comes without a preposition; its form for er/sie/es is beträgt.
+why.de: Nach betragen steht die Zahl ohne Präposition; die Form für er/sie/es ist beträgt.
+
+right: Die Zahl der Unfälle hat sich halbiert. | تعداد تصادف‌ها نصف شده است.
+wrong: Die Zahl der Unfälle haben sich halbiert.
+wrong: Die Zahl der Unfälle ist sich halbiert.
+why.fa: فاعل die Zahl مفرد است. فعل‌هایی که sich دارند هم Perfekt را با haben می‌سازند: hat sich halbiert.
+why.en: die Zahl is singular, and verbs with sich form the Perfekt with haben: hat sich halbiert.
+why.de: die Zahl ist Singular, und Verben mit sich bilden das Perfekt mit haben: hat sich halbiert.
+
+right: Vierzig Prozent der Schüler lernen Spanisch. | چهل درصد دانش‌آموزان اسپانیایی یاد می‌گیرند.
+wrong: Vierzig Prozent der Schüler lernt Spanisch.
+wrong: Vierzig Prozente der Schüler lernen Spanisch.
+why.fa: فعل اینجا جمع است (lernen)، ولی خود کلمه‌ی Prozent بعد از عدد جمع بسته نمی‌شود.
+why.en: The verb is plural here (lernen), but the word Prozent itself has no plural ending after a number.
+why.de: Das Verb steht hier im Plural (lernen), aber Prozent bekommt nach einer Zahl keine Pluralendung.
+
+also: Sechzig Prozent der Angestellten ___ mit dem Auto zur Arbeit. | kommen
+hint: Es kamen ___ 100 Gäste, genau waren es 97. | etwas weniger als
+also: Es kamen ___ 100 Gäste, genau waren es 97. | fast | beinahe | nahezu | annähernd
+hint: Die Fahrt dauert ___ zwei Stunden, meistens zwei Stunden und zehn Minuten. | etwas mehr als
+also: Die Fahrt dauert ___ zwei Stunden, meistens zwei Stunden und zehn Minuten. | über | etwas über | mehr als
+hint: Der ___ der Frauen in der Firma ist gestiegen. | in Prozent
+also: Der ___ der Frauen in der Firma ist gestiegen. | Prozentsatz | Prozentanteil
+hint: Nachts ___ die Temperaturen hier oft unter null. | nach unten gehen
+also: Nachts ___ die Temperaturen hier oft unter null. | fallen | gehen
+
+=== de-comma
+right: Der Kuchen, den du gebacken hast, schmeckt toll. | کیکی که پخته‌ای خیلی خوشمزه است.
+wrong: Der Kuchen, den du gebacken hast schmeckt toll.
+wrong: Der Kuchen den du gebacken hast, schmeckt toll.
+why.fa: جمله‌ی موصولی وسط جمله آمده است، پس هم قبل از آن ویرگول لازم است و هم بعد از آن.
+why.en: The relative clause stands in the middle, so it needs a comma before and after it.
+why.de: Der Relativsatz steht in der Mitte, also braucht er davor und danach ein Komma.
+
+right: Am Wochenende besuchen wir meine Eltern. | آخر هفته به دیدن پدر و مادرم می‌رویم.
+wrong: Am Wochenende, besuchen wir meine Eltern.
+wrong: Am Wochenende besuchen wir, meine Eltern.
+why.fa: عبارت زمان بخشی از همین جمله است و در آلمانی بعد از آن ویرگول نمی‌گذاریم.
+why.en: The time phrase is part of the clause; in German no comma follows it.
+why.de: Die Zeitangabe gehört zum Satz; nach ihr steht im Deutschen kein Komma.
+
+right: Ich hoffe, dass der Schlüssel noch da ist. | امیدوارم کلید هنوز آنجا باشد.
+wrong: Ich hoffe dass der Schlüssel noch da ist.
+wrong: Ich hoffe dass, der Schlüssel noch da ist.
+why.fa: ویرگول قبل از dass می‌آید، نه بعد از آن، چون dass اولین کلمه‌ی جمله‌ی وابسته است.
+why.en: The comma stands before dass, not after it, because dass opens the subordinate clause.
+why.de: Das Komma steht vor dass, nicht danach, denn mit dass beginnt der Nebensatz.
+
+right: Sie lernt jeden Tag, um die Prüfung zu schaffen. | هر روز درس می‌خواند تا در امتحان قبول شود.
+wrong: Sie lernt jeden Tag um die Prüfung zu schaffen.
+wrong: Sie lernt jeden Tag um, die Prüfung zu schaffen.
+why.fa: قبل از گروه مصدری با um … zu ویرگول لازم است.
+why.en: An infinitive group with um … zu needs a comma before um.
+why.de: Vor einer Infinitivgruppe mit um … zu muss ein Komma stehen.
+
+right: Weil der Bus nicht kam, nahmen wir ein Taxi. | چون اتوبوس نیامد، تاکسی گرفتیم.
+wrong: Weil der Bus nicht kam nahmen wir ein Taxi.
+wrong: Weil der Bus nicht kam nahmen wir, ein Taxi.
+why.fa: جمله‌ی وابسته اول آمده است و بعد از آن، قبل از فعل جمله‌ی اصلی، ویرگول لازم است.
+why.en: The subordinate clause comes first; a comma stands at its end, before the main verb.
+why.de: Der Nebensatz steht vorne; an seinem Ende, vor dem Verb des Hauptsatzes, steht ein Komma.
+
+hint: Ich ___ du recht hast. | wissen + dass, Komma?
+hint: Wenn es ___ wir hier. | regnen + bleiben, Komma?
+hint: Der Zug, der aus Köln ___ Verspätung. | kommen + haben, Komma?
+hint: Die Wohnung, die wir gestern gesehen ___ zu klein. | haben + sein, Komma?
+hint: Er verließ das ___ etwas zu sagen. | das Zimmer + ohne, Komma?
+hint: Sie hat ___ Pass mitzunehmen. | vergessen + ihr, Komma?
+hint: Ich freue mich ___ wiederzusehen. | darauf + du, Komma?
+hint: Das Restaurant ist ___ gemütlich. | klein + aber, Komma?
+hint: Nach dem ___ wir spazieren. | das Essen + gehen, Komma?
+hint: Letzten ___ wir in Italien gezeltet. | der Sommer + haben, Komma?
+hint: Ich ___ du deckst den Tisch. | kochen + und, Komma?
+also: Ich ___ du deckst den Tisch. | koche, und
+
+=== de-genitive-verbs
+right: Das Dach bedarf dringend einer Reparatur. | سقف به تعمیر فوری نیاز دارد.
+wrong: Das Dach bedarf dringend eine Reparatur.
+wrong: Das Dach bedürft dringend einer Reparatur.
+why.fa: فعل bedürfen با Genitiv می‌آید: einer Reparatur. شکل er/sie/es آن bedarf است.
+why.en: bedürfen takes the genitive: einer Reparatur; its form for er/sie/es is bedarf.
+why.de: bedürfen steht mit dem Genitiv: einer Reparatur; die Form für er/sie/es ist bedarf.
+
+right: Bist du dir der Folgen bewusst? | از عواقبش آگاهی؟
+wrong: Bist du dich der Folgen bewusst?
+wrong: Bist du dir die Folgen bewusst?
+why.fa: با sich bewusst sein ضمیر در Dativ است (dir) و موضوع در Genitiv (der Folgen).
+why.en: With sich bewusst sein the pronoun is dative (dir) and the thing genitive (der Folgen).
+why.de: Bei sich bewusst sein steht das Pronomen im Dativ (dir) und die Sache im Genitiv (der Folgen).
+
+right: Wir gedenken heute der Verstorbenen. | امروز یاد درگذشتگان را گرامی می‌داریم.
+wrong: Wir gedenken heute an die Verstorbenen.
+wrong: Wir gedenken heute die Verstorbenen.
+why.fa: فعل gedenken حرف اضافه ندارد و با Genitiv می‌آید. فقط denken حرف اضافه‌ی an می‌گیرد.
+why.en: gedenken has no preposition and takes the genitive; only denken goes with an.
+why.de: gedenken steht ohne Präposition mit dem Genitiv; nur denken steht mit an.
+
+right: Das Fahrrad ist seinen Preis wert. | این دوچرخه به قیمتش می‌ارزد.
+wrong: Das Fahrrad ist seinem Preis wert.
+wrong: Das Fahrrad ist wert seinen Preis.
+why.fa: صفت wert برای قیمت و مقدار Akkusativ می‌گیرد و بعد از اسم می‌آید: seinen Preis wert.
+why.en: For prices and amounts wert takes the accusative and stands after the noun: seinen Preis wert.
+why.de: Bei Preisen und Mengen steht wert mit dem Akkusativ und hinter dem Nomen: seinen Preis wert.
+
+right: Die Firma bedient sich moderner Methoden. | شرکت از روش‌های مدرن استفاده می‌کند.
+wrong: Die Firma bedient moderner Methoden.
+wrong: Die Firma bedient sich moderne Methoden.
+why.fa: برای «استفاده کردن» sich bedienen می‌گوییم و چیزی که استفاده می‌شود در Genitiv می‌آید: moderner Methoden.
+why.en: "Make use of" is sich bedienen, and the thing used is in the genitive: moderner Methoden.
+why.de: In der Bedeutung „benutzen“ heißt es sich bedienen mit Genitiv: moderner Methoden.
+
+also: Diese Behauptung bedarf ___. | der Erklärung
+hint: Kranke Menschen bedürfen ___. | besonders, Pflege
+also: Kranke Menschen bedürfen ___. | einer besonderen Pflege | der besonderen Pflege
+hint: Die Autorin bedient sich ___, um Spannung zu erzeugen. | ein Trick
+also: Die Autorin bedient sich ___, um Spannung zu erzeugen. | eines Kniffs
+also: Wir sind uns ___ bewusst. | dieser Verantwortung | unserer Verantwortung
+hint: Er war sich ___ zu sicher. | er, der Sieg
+also: Er war sich ___ zu sicher. | seines Siegs | des Sieges | des Siegs
+hint: Der Blick von oben war ___ wert. | weit, der Weg
+hint: Niemand hielt ihn ___ für fähig. | solch-, die Tat
+also: Niemand hielt ihn ___ für fähig. | so einer Tat
+
+=== de-connectors-c1
+right: Sie kommt nicht mit, zumal sie morgen früh aufstehen muss. | با ما نمی‌آید، به‌خصوص که فردا باید زود بیدار شود.
+wrong: Sie kommt nicht mit, zumal sie muss morgen früh aufstehen.
+wrong: Sie kommt nicht mit, zumal muss sie morgen früh aufstehen.
+why.fa: کلمه‌ی zumal جمله‌ی وابسته می‌سازد، پس فعل صرف‌شده (muss) آخر می‌آید.
+why.en: zumal opens a subordinate clause, so the conjugated verb (muss) comes last.
+why.de: zumal leitet einen Nebensatz ein, also steht das konjugierte Verb (muss) am Ende.
+
+right: Soweit ich mich erinnere, war er Arzt. | تا جایی که یادم می‌آید، پزشک بود.
+wrong: Soweit ich mich erinnere, er war Arzt.
+wrong: Soweit ich erinnere mich, war er Arzt.
+why.fa: در بخش soweit فعل به آخر می‌رود و جمله‌ی اصلی بعد از ویرگول با فعل شروع می‌شود: war er.
+why.en: In the soweit clause the verb is last, and the main clause then starts with its verb: war er.
+why.de: Im Satz mit soweit steht das Verb am Ende, danach beginnt der Hauptsatz mit dem Verb: war er.
+
+right: Ich kann nicht singen, geschweige denn tanzen. | آواز خواندن بلد نیستم، چه برسد به رقصیدن.
+wrong: Ich kann gut singen, geschweige denn tanzen.
+wrong: Ich kann nicht singen, geschweige denn ich tanzen kann.
+why.fa: عبارت geschweige denn بعد از جمله‌ی منفی می‌آید و اینجا فقط مصدر tanzen را اضافه می‌کند.
+why.en: geschweige denn follows a negative clause and here only adds the infinitive tanzen.
+why.de: geschweige denn folgt auf einen verneinten Satz und ergänzt hier nur den Infinitiv tanzen.
+
+right: Ich bin um acht da, es sei denn, der Zug hat Verspätung. | ساعت هشت آنجا هستم، مگر اینکه قطار تأخیر داشته باشد.
+wrong: Ich bin um acht da, es sei denn, der Zug Verspätung hat.
+wrong: Ich bin um acht da, es ist denn, der Zug hat Verspätung.
+why.fa: بعد از es sei denn ترتیب جمله‌ی اصلی می‌آید و خود این عبارت ثابت است: sei، نه ist.
+why.en: After es sei denn comes main-clause order, and the phrase itself is fixed: sei, not ist.
+why.de: Nach es sei denn folgt die Wortstellung des Hauptsatzes, und die Wendung ist fest: sei, nicht ist.
+
+right: Je nachdem, wie spät es ist, laufe oder fahre ich. | بسته به اینکه ساعت چند باشد، پیاده می‌روم یا با ماشین.
+wrong: Je nachdem, wie spät ist es, laufe oder fahre ich.
+wrong: Je nach, wie spät es ist, laufe oder fahre ich.
+why.fa: قبل از یک جمله je nachdem می‌گوییم و فعل آن جمله به آخر می‌رود: wie spät es ist.
+why.en: Before a clause it is je nachdem, and the verb of that clause comes last: wie spät es ist.
+why.de: Vor einem Satz heißt es je nachdem, und in diesem Satz steht das Verb am Ende: wie spät es ist.
+
+also: Ich nehme den Zug, ___ die Fahrkarte heute nur die Hälfte kostet. | zumal da | vor allem weil | besonders weil | insbesondere weil | vor allem da | besonders da
+also: Wir sollten das Angebot annehmen, ___ wir keine bessere Idee haben. | zumal da | vor allem weil | besonders weil | insbesondere weil | vor allem da | besonders da
+hint: Die Lösung ist ___ gut, als sie wenig kostet. | in dieser Hinsicht
+also: Die Lösung ist ___ gut, als sie wenig kostet. | insoweit
+hint: Die Lösung ist insofern gut, ___ sie wenig kostet. | -
+also: ___ ich weiß, ist das Amt freitags geschlossen. | Soviel
+hint: Er spricht kaum Englisch, ___ Französisch. | -
+also: Er spricht kaum Englisch, ___ Französisch. | geschweige | und erst recht kein | und schon gar kein
+hint: Im Moment habe ich keine Zeit zum Essen, ___ zum Kochen. | -
+also: Im Moment habe ich keine Zeit zum Essen, ___ zum Kochen. | geschweige | und erst recht nicht | und schon gar nicht
+also: ___, wie viel Verkehr ist, brauche ich 20 bis 40 Minuten. | Abhängig davon
+also: Mein Bruder liebt Großstädte, ___ ich lieber auf dem Land lebe. | während | wogegen
+hint: Wir essen draußen, ___, es regnet. | -
+also: Wir essen draußen, ___, es regnet. | außer
+hint: Das Seminar findet statt, es sei denn, dass sich zu wenige Leute ___. | Anmeldung
+also: Das Seminar findet statt, es sei denn, dass sich zu wenige Leute ___. | einschreiben | eintragen | angemeldet haben
+
+=== de-w-auch-immer
+right: Was auch immer sie kocht, es schmeckt gut. | هر چه بپزد، خوشمزه می‌شود.
+wrong: Was auch immer kocht sie, es schmeckt gut.
+wrong: Alles auch immer sie kocht, es schmeckt gut.
+why.fa: کلمه‌ی پرسشی was با auch immer می‌آید و فعل به آخر آن بخش می‌رود: sie kocht.
+why.en: The question word was goes with auch immer, and the verb stands at the end: sie kocht.
+why.de: Das Fragewort was steht mit auch immer, und das Verb kommt ans Ende: sie kocht.
+
+right: Egal, was er sagt, niemand glaubt ihm. | هر چه بگوید، کسی حرفش را باور نمی‌کند.
+wrong: Egal, was sagt er, niemand glaubt ihm.
+wrong: Egal, jedes er sagt, niemand glaubt ihm.
+why.fa: بعد از egal کلمه‌ی پرسشی می‌آید و فعل مثل سؤال غیرمستقیم آخر است: was er sagt.
+why.en: egal is followed by a question word, and the verb comes last as in an indirect question: was er sagt.
+why.de: Nach egal folgt ein Fragewort, und das Verb steht wie in der indirekten Frage am Ende: was er sagt.
+
+right: Wie klein die Wohnung auch ist, ich nehme sie. | این آپارتمان هر چقدر هم که کوچک باشد، می‌گیرمش.
+wrong: Wie die Wohnung klein auch ist, ich nehme sie.
+wrong: Wie klein ist die Wohnung auch, ich nehme sie.
+why.fa: صفت بلافاصله بعد از wie می‌آید و فعل به آخر آن بخش می‌رود: Wie klein … auch ist.
+why.en: The adjective follows wie directly, and the verb stands at the end: Wie klein … auch ist.
+why.de: Das Adjektiv steht direkt nach wie und das Verb am Ende: Wie klein … auch ist.
+
+right: Wen du auch fragst, alle sagen dasselbe. | از هر کس که بپرسی، همه همین را می‌گویند.
+wrong: Wer du auch fragst, alle sagen dasselbe.
+wrong: Wem du auch fragst, alle sagen dasselbe.
+why.fa: فعل fragen با Akkusativ می‌آید، پس کلمه‌ی پرسشی هم Akkusativ است: wen.
+why.en: fragen takes the accusative, so the question word is accusative too: wen.
+why.de: fragen steht mit dem Akkusativ, also auch das Fragewort: wen.
+
+right: Wo ich auch wohne, ich finde schnell Freunde. | هر جا که زندگی کنم، زود دوست پیدا می‌کنم.
+wrong: Wo ich wohne auch, ich finde schnell Freunde.
+wrong: Überall ich wohne, ich finde schnell Freunde.
+why.fa: «هر جا که» می‌شود wo … auch، و فعل wohne آخر این بخش می‌آید.
+why.en: "Wherever" is wo … auch, and the verb wohne stands at the end of this part.
+why.de: Hier braucht man wo … auch, und das Verb wohne steht am Ende dieses Teils.
+
+also: ___ anruft, ich bin nicht da. | Wer immer | Egal, wer | Egal wer
+also: Was du ___ tust, ich stehe hinter dir. | auch immer
+also: ___ er sich versteckt, wir finden ihn. | Wo immer | Egal, wo | Egal wo
+also: Wie teuer die Karten ___ sind, ich will das Konzert sehen. | auch immer
+also: ___ du kommst, bei uns ist immer jemand zu Hause. | Egal wann | Wann auch immer | Wann immer | Ganz egal, wann | Ganz gleich, wann
+also: Wohin wir ___ reisen, meine Mutter macht sich Sorgen. | auch immer
+also: Die Ärztin hilft jedem, ___ er ist. | egal wer | wer auch immer | ganz egal, wer | ganz gleich, wer
+hint: Wer auch immer das geschrieben ___, soll sich bitte melden. | haben
+hint: Was auch passieren ___, wir bleiben Freunde. | mögen
+hint: Wie dem auch ___, wir müssen heute eine Lösung finden. | sein
+
+=== de-nominal-verbal
+right: Durch tägliches Training wurde sie schneller. | با تمرین روزانه سریع‌تر شد.
+wrong: Durch täglich trainieren wurde sie schneller.
+wrong: Indem tägliches Training wurde sie schneller.
+why.fa: قبل از اسم حرف اضافه‌ی durch می‌آید و قید به صفت تبدیل می‌شود: tägliches Training.
+why.en: A noun needs the preposition durch, and the adverb becomes an adjective: tägliches Training.
+why.de: Vor einem Nomen steht die Präposition durch, und das Adverb wird zum Adjektiv: tägliches Training.
+
+right: Seit seiner Rückkehr arbeitet er in Bonn. | از وقتی برگشته است، در بن کار می‌کند.
+wrong: Seitdem seiner Rückkehr arbeitet er in Bonn.
+wrong: Seit er Rückkehr arbeitet er in Bonn.
+why.fa: قبل از اسم فقط seit می‌آید و فاعل er به ضمیر ملکی تبدیل می‌شود: seiner Rückkehr.
+why.en: Before a noun use seit, and the subject er becomes a possessive: seiner Rückkehr.
+why.de: Vor einem Nomen steht seit, und das Subjekt er wird zum Possessivartikel: seiner Rückkehr.
+
+right: Aus Neugier öffnete sie den Brief. | از روی کنجکاوی نامه را باز کرد.
+wrong: Weil Neugier öffnete sie den Brief.
+wrong: Aus neugierig öffnete sie den Brief.
+why.fa: بعد از حرف اضافه اسم لازم است، نه صفت: Neugier. کلمه‌ی weil فقط قبل از جمله می‌آید.
+why.en: A preposition needs a noun, not an adjective: Neugier; weil only opens a clause.
+why.de: Nach der Präposition steht ein Nomen, kein Adjektiv: Neugier; weil leitet nur einen Satz ein.
+
+right: Die Reparatur des Daches durch die Firma dauert lange. | تعمیر سقف به دست این شرکت خیلی طول می‌کشد.
+wrong: Die Reparatur das Dach durch die Firma dauert lange.
+wrong: Die Reparatur des Daches durch der Firma dauert lange.
+why.fa: مفعول در Genitiv می‌آید (des Daches) و انجام‌دهنده با durch (durch die Firma).
+why.en: The object is in the genitive (des Daches), the doer comes with durch (durch die Firma).
+why.de: Das Objekt steht im Genitiv (des Daches), der Handelnde mit durch (durch die Firma).
+
+right: Bis zur Eröffnung des Museums bleibt noch viel zu tun. | تا افتتاح موزه هنوز کار زیادی مانده است.
+wrong: Bis die Eröffnung des Museums bleibt noch viel zu tun.
+wrong: Bis zur Eröffnung das Museum bleibt noch viel zu tun.
+why.fa: قبل از اسمی که حرف تعریف دارد، bis به zu + Dativ نیاز دارد. کلمه‌ی Museum هم در Genitiv می‌آید.
+why.en: Before a noun with an article bis needs zu + dative; the museum is in the genitive.
+why.de: Vor einem Nomen mit Artikel braucht bis noch zu + Dativ; das Museum steht im Genitiv.
+
+hint: ___ hat er seine Aussprache verbessert. | indem er regelmäßig übte
+also: ___ hat er seine Aussprache verbessert. | Durch regelmäßige Übung | Durch das regelmäßige Üben
+hint: ___ vor Fehlern sagt sie im Unterricht wenig. | weil sie Angst hat
+also: ___ vor Fehlern sagt sie im Unterricht wenig. | Aus Furcht | Wegen ihrer Angst | Wegen der Angst
+hint: ___ nach Wien sehen wir uns selten. | seit sie umgezogen ist
+also: ___ nach Wien sehen wir uns selten. | Seit dem Umzug
+hint: ___ findet das Konzert in der Halle statt. | wenn es regnet
+also: ___ findet das Konzert in der Halle statt. | Bei Regenwetter | Im Fall von Regen | Im Falle von Regen
+hint: Er bekam die Stelle trotz ___. | fehlen, Erfahrung
+also: Er bekam die Stelle trotz ___. | seiner fehlenden Erfahrung | der fehlenden Erfahrung
+hint: ___ der Ferien bleibt die Bibliothek geschlossen. | bis die Ferien enden
+also: ___ der Ferien bleibt die Bibliothek geschlossen. | Bis zum Schluss | Bis Ende | Bis zum Ablauf
+hint: Wir rechnen ___. | Preise, steigen
+also: Wir rechnen ___. | mit einem Preisanstieg | mit Preissteigerungen | mit höheren Preisen
+hint: ___ hätte ich das nicht geschafft. | wenn er nicht geholfen hätte
+also: ___ hätte ich das nicht geschafft. | Ohne ihn
+also: ___ er lange gesucht hatte, fand er den Schlüssel nicht. | Obgleich | Obschon | Wenngleich
+hint: ___ man kürzer duscht, spart man viel Wasser. | durch kürzeres Duschen
+also: ___ man kürzer duscht, spart man viel Wasser. | Dadurch, dass | Wenn
+
+=== de-text-reference
+right: Der Umsatz ist gesunken. Dies hat mehrere Gründe. | فروش کم شده است. این موضوع چند دلیل دارد.
+wrong: Der Umsatz ist gesunken. Diese hat mehrere Gründe.
+wrong: Der Umsatz ist gesunken. Diesem hat mehrere Gründe.
+why.fa: این کلمه به کل جمله‌ی قبل برمی‌گردد، نه به یک اسم مؤنث. برای همین dies درست است.
+why.en: The word refers to the whole sentence before, not to a feminine noun, so it is dies.
+why.de: Gemeint ist der ganze Satz davor, kein feminines Nomen, deshalb heißt es dies.
+
+right: Es schneite stark. Infolgedessen fielen viele Züge aus. | برف سنگینی می‌بارید. در نتیجه خیلی از قطارها لغو شدند.
+wrong: Es schneite stark. Infolgedessen viele Züge fielen aus.
+wrong: Es schneite stark. Infolgedessen viele Züge ausfielen.
+why.fa: کلمه‌ی infolgedessen قید است و جایگاه اول را پر می‌کند. پس فعل بلافاصله بعد از آن می‌آید.
+why.en: infolgedessen is an adverb and fills the first position, so the verb follows at once.
+why.de: infolgedessen ist ein Adverb und besetzt Position 1, also folgt sofort das Verb.
+
+right: Lea und Jan sind eingeladen, Letzterer kommt aber nicht. | لئا و یان دعوت شده‌اند، ولی دومی نمی‌آید.
+wrong: Lea und Jan sind eingeladen, Letzteren kommt aber nicht.
+wrong: Lea und Jan sind eingeladen, Letzteres kommt aber nicht.
+why.fa: منظور یان است: مذکر و فاعل جمله. پس Nominativ مذکر لازم است: Letzterer.
+why.en: Jan is meant: masculine and the subject, so the masculine nominative Letzterer is needed.
+why.de: Gemeint ist Jan, maskulin und Subjekt, also steht der Nominativ Letzterer.
+
+right: Hiermit kündige ich meinen Vertrag zum Jahresende. | بدین وسیله قراردادم را برای پایان سال فسخ می‌کنم.
+wrong: Hiermit ich kündige meinen Vertrag zum Jahresende.
+wrong: Mit hier kündige ich meinen Vertrag zum Jahresende.
+why.fa: کلمه‌ی hiermit یک کلمه است و جایگاه اول را پر می‌کند. فعل بعد از آن می‌آید.
+why.en: hiermit is one word and fills the first position; the verb comes next.
+why.de: hiermit ist ein Wort und besetzt Position 1; danach steht das Verb.
+
+right: Ein solches Angebot lehnt man nicht ab. | چنین پیشنهادی را رد نمی‌کنند.
+wrong: Ein solche Angebot lehnt man nicht ab.
+wrong: Solches ein Angebot lehnt man nicht ab.
+why.fa: کلمه‌ی solch بعد از ein پسوند صفت می‌گیرد. اسم Angebot خنثی است: ein solches Angebot.
+why.en: After ein, solch takes an adjective ending; Angebot is neuter: ein solches Angebot.
+why.de: Nach ein bekommt solch die Adjektivendung; Angebot ist neutral: ein solches Angebot.
+
+also: Viele Filialen schließen. ___ trifft vor allem ältere Kunden. | Das
+hint: Es kommen weniger Touristen. ___ hat mehrere Gründe. | dies-, zurückgehen
+also: Es kommen weniger Touristen. ___ hat mehrere Gründe. | Der Rückgang
+hint: Wir haben einen Laptop und ein Tablet; ___ ist leider kaputt. | das zweite
+also: Wir haben einen Laptop und ein Tablet; ___ ist leider kaputt. | Das Letztere | Dieses
+hint: Herr Blum und Frau Roth kandidieren. ___ ist bereits Mitglied des Vorstands. | Herr Blum
+also: Herr Blum und Frau Roth kandidieren. ___ ist bereits Mitglied des Vorstands. | Der Erstere | Der Erstgenannte | Der Erste
+also: ___ Fehler dürfen nicht noch einmal passieren. | Solche | Solcherlei | Derlei
+hint: Ein ___ Fall ist mir noch nie begegnet. | solch-
+also: Ein ___ Fall ist mir noch nie begegnet. | derartiger
+hint: ___ bestätige ich den Empfang Ihres Schreibens. | mit diesem Brief
+hint: Die Stadt plant ein neues Theater. ___ fehlen noch zwei Millionen Euro. | für dieses Projekt
+also: Die Stadt plant ein neues Theater. ___ fehlen noch zwei Millionen Euro. | Dafür | Dazu | Hierzu
+also: Der Fluss trat über die Ufer. ___ mussten viele Straßen gesperrt werden. | Demzufolge | Deshalb | Daher | Deswegen | Darum | Folglich | Somit | Aus diesem Grund | In der Folge
+hint: Bitte beachten Sie die oben ___ Fristen. | nennen
+also: Bitte beachten Sie die oben ___ Fristen. | erwähnten | aufgeführten | angegebenen
+hint: Zu ___ Zeit gab es im Dorf noch keinen Strom. | jen-
+also: Zu ___ Zeit gab es im Dorf noch keinen Strom. | dieser | der

@@ -51,9 +51,15 @@ public final class GrammarTest {
         Arrays.sort(files);
         List<Grammar.Lesson> all = new ArrayList<>();
         for (int i = 0; i < files.length; i++) all.addAll(Grammar.parse(new FileInputStream(files[i]), i * 1000));
-        Grammar g = new Grammar(all);
+        List<String> order = Grammar.orderIds(new FileInputStream(ASSETS + "grammar_order.txt"));
+        Grammar g = new Grammar(all).order(order);
 
         // ---------------------------------------------------------------- content
+        // 2.07: the levels of grammar_order.txt are listed whole, each lesson once
+        Set<String> listed = new java.util.HashSet<>();
+        for (String id : order) ok(listed.add(id), "grammar_order.txt: twice " + id);
+        for (String id : order) ok(g.get(id) != null, "grammar_order.txt: no lesson " + id);
+        for (Grammar.Lesson l : all) if (l.level.equals("A1")) ok(listed.contains(l.id), "grammar_order.txt: A1 lesson not listed: " + l.id);
         List<String> problems = g.problems();
         for (String p : problems) System.out.println("PROBLEM: " + p);
         eq(0, problems.size(), "lessons have no problems");
@@ -77,7 +83,7 @@ public final class GrammarTest {
             }
         // order: German A1 first, levels ascending
         List<Grammar.Lesson> deL = g.of(Lang.DE);
-        eq("de-pronouns-sein-haben", deL.get(0).id, "first German lesson");
+        eq("de-alphabet-spelling", deL.get(0).id, "first German lesson");
         for (int i = 1; i < deL.size(); i++) ok(deL.get(i - 1).levelIndex() <= deL.get(i).levelIndex(), "levels ascending at " + deL.get(i).id);
         // text has no stray markup and Persian has no Arabic letter forms
         for (Grammar.Lesson l : g.all()) {

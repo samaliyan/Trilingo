@@ -30,6 +30,10 @@ import java.util.Set;
  * words: fernsehen, anrufen …     words that link a looked-up word to this lesson (exact)
  * tags: de-sep-verb               word kinds that link to this lesson (see {@link #tagsFor})
  * see: de-word-order              related lessons
+ * after: de-questions             where it stands: right behind this lesson of its level (else as in the files; a level
+ *                                 listed in assets/grammar_order.txt stands in that order: {@link #order})
+ * since: 2.07                     the version that added it, for a lesson added to a level (a certificate earned before stays:
+ *                                 {@link GrammarProgress#certificate})
  * --- fa | --- en | --- de        explanation: paragraphs (blank line between), "• " bullets
  * --- table                       rows "a | b | c", the first row is the header; a lesson may have several
  *                                 tables (another "--- table"): the first is the one exercises use
@@ -54,7 +58,7 @@ final class Grammar {
             "away", "back", "over", "around", "round", "through", "along", "after", "into", "about", "across", "forward", "by", "apart"));
 
     static final class Lesson {
-        String id, level = "", cat = "";
+        String id, level = "", cat = "", after = "", since = "";
         Lang lang;                                     // the language the lesson teaches
         final Map<Lang, String> title = new EnumMap<>(Lang.class);
         final Map<Lang, List<String>> body = new EnumMap<>(Lang.class);
@@ -109,6 +113,45 @@ final class Grammar {
             c = Integer.compare(a.levelIndex(), b.levelIndex());
             return c != 0 ? c : Integer.compare(a.order, b.order);
         });
+        // the lessons that name their place, in their own order (a chain of them stays a chain)
+        for (Lesson l : new ArrayList<>(lessons)) {
+            Lesson before = l.after.isEmpty() ? null : byId.get(l.after);
+            if (before == null || before == l || before.lang != l.lang || !before.level.equals(l.level)) continue;
+            lessons.remove(l);
+            int at = lessons.indexOf(before) + 1;
+            while (at < lessons.size() && l.after.equals(lessons.get(at).after) && lessons.get(at).order < l.order) at++;
+            lessons.add(at, l);
+        }
+    }
+
+    /**
+     * Puts the lessons of a level in the order of these ids (assets/grammar_order.txt): the lessons of a level stand where
+     * their level stands, those not listed behind the listed ones.
+     */
+    Grammar order(List<String> ids) {
+        Map<String, Integer> place = new HashMap<>();
+        for (String id : ids) place.putIfAbsent(id, place.size());
+        lessons.sort((a, b) -> {
+            int c = a.lang.compareTo(b.lang);
+            if (c != 0) return c;
+            c = Integer.compare(a.levelIndex(), b.levelIndex());
+            if (c != 0) return c;
+            // (a stable sort: those not listed keep their order)
+            return Integer.compare(place.getOrDefault(a.id, Integer.MAX_VALUE), place.getOrDefault(b.id, Integer.MAX_VALUE));
+        });
+        return this;
+    }
+
+    /** The ids of assets/grammar_order.txt: one a line, "#" starts a comment. */
+    static List<String> orderIds(InputStream in) throws IOException {
+        List<String> out = new ArrayList<>();
+        try (BufferedReader r = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8))) {
+            for (String line; (line = r.readLine()) != null; ) {
+                String id = line.replaceFirst("#.*", "").trim();
+                if (!id.isEmpty()) out.add(id);
+            }
+        }
+        return out;
     }
 
     /** Gives the lessons what their exercises need besides the text ({@link PracticeData#parse}). */
@@ -184,6 +227,8 @@ final class Grammar {
                 switch (k) {
                     case "level": cur.level = v; break;
                     case "cat": cur.cat = v; break;
+                    case "after": cur.after = v; break;
+                    case "since": cur.since = v; break;
                     case "title.fa": cur.title.put(Lang.FA, v); break;
                     case "title.en": cur.title.put(Lang.EN, v); break;
                     case "title.de": cur.title.put(Lang.DE, v); break;
@@ -283,6 +328,8 @@ final class Grammar {
                 int cols = t.isEmpty() ? 0 : t.get(0).length;
                 for (String[] row : t) if (row.length != cols) p.add(l.id + ": table row has " + row.length + " cells, header " + cols);
             }
+            if (!l.after.isEmpty() && (!byId.containsKey(l.after) || !byId.get(l.after).level.equals(l.level)))
+                p.add(l.id + ": after " + l.after + ", no lesson of its level");
             for (String s : l.see) if (!byId.containsKey(s)) p.add(l.id + ": see unknown lesson " + s);
             if (!l.summary.isEmpty()) for (Lang e : EXPLAIN) {
                 List<String> sum = l.summary.get(e);

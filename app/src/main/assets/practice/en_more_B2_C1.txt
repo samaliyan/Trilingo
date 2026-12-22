@@ -1,0 +1,507 @@
+# en_more_B2_C1: what the exercises of these lessons need besides the text. Format: PracticeData.java
+=== en-relative-prepositions
+right: The company for which she works is moving to Leeds. | شرکتی که در آن کار می‌کند به لیدز منتقل می‌شود.
+wrong: The company for that she works is moving to Leeds.
+wrong: The company which she works is moving to Leeds.
+why.fa: عبارت work for حرف اضافه دارد و بعد از for کلمه‌ی which می‌آید، نه that.
+why.en: work for keeps its preposition, and for is followed by which, not that.
+why.de: work for behält seine Präposition, und nach for steht which, nicht that.
+
+right: The woman to whom we spoke was very helpful. | خانمی که با او صحبت کردیم خیلی کمک کرد.
+wrong: The woman to which we spoke was very helpful.
+wrong: The woman to that we spoke was very helpful.
+why.fa: برای شخص بعد از حرف اضافه whom می‌آید. کلمه‌ی which برای چیزهاست و that بعد از حرف اضافه نمی‌آید.
+why.en: After a preposition we use whom for a person; which is for things, and that is not possible.
+why.de: Bei Personen steht nach einer Präposition whom; which ist für Sachen, und that geht hier nicht.
+
+right: This is the room my brother and I slept in. | این همان اتاقی است که من و برادرم در آن خوابیدیم.
+wrong: This is the room my brother and I slept in it.
+wrong: This is the room in that my brother and I slept.
+why.fa: کلمه‌ی room همان چیزی است که در آن خوابیدیم. پس it اضافه است و بعد از in هم that نمی‌آید.
+why.en: room already belongs to in, so it is extra; and in cannot be followed by that.
+why.de: room gehört schon zu in, deshalb ist it zu viel; nach in kann auch kein that stehen.
+
+right: Omid has three cats, all of which are black. | امید سه گربه دارد که همه‌شان سیاه‌اند.
+wrong: Omid has three cats, all of that are black.
+wrong: Omid has three cats, which all of them are black.
+why.fa: برای «که همه‌شان» درباره‌ی حیوان و چیز all of which می‌گوییم و them اضافه نمی‌آوریم.
+why.en: For animals and things it is all of which, with no extra them.
+why.de: Bei Tieren und Sachen heißt es all of which, ohne ein zusätzliches them.
+
+right: The reason why she left is still unclear. | هنوز معلوم نیست به چه دلیلی رفت.
+wrong: The reason because she left is still unclear.
+wrong: The reason for that she left is still unclear.
+why.fa: بعد از the reason کلمه‌ی why یا that می‌آید، نه because. بعد از حرف اضافه (for) هم that نمی‌آید.
+why.en: the reason takes why or that, not because; and that cannot follow a preposition such as for.
+why.de: Nach the reason steht why oder that, nicht because; und nach einer Präposition wie for steht kein that.
+
+also: The village ___ he grew up no longer exists. | where
+also: Is this the flat you told me ___? | of
+also: We interviewed ten people, ___ had no experience. | the majority of whom | of whom most | and most of them
+also: Leila lent me five books, ___ I've already read. | of which two
+also: The hotel had several pools, ___ were closed. | several of which | of which some | and some of them | but some of them
+also: My aunt has two daughters, ___ study medicine. | who both | and both of them | and they both
+also: The reason ___ I'm calling is your application. | that | for which
+
+=== en-articles-general
+right: In my job, time is money. | در شغل من وقت طلاست.
+wrong: In my job, the time is money.
+wrong: In my job, time is a money.
+why.fa: اینجا time و money کلی هستند و غیرقابل‌شمارش، پس نه the می‌گیرند و نه a.
+why.en: time and money are general and uncountable here, so they take neither the nor a.
+why.de: time und money sind hier allgemein und unzählbar, also weder the noch a.
+
+right: We love spending time in nature. | ما خیلی دوست داریم در طبیعت وقت بگذرانیم.
+wrong: We love spending time in the nature.
+wrong: We love spending time in a nature.
+why.fa: کلمه‌ی nature به معنی «طبیعت» حرف تعریف نمی‌گیرد.
+why.en: nature in the sense of trees, animals and landscape has no article.
+why.de: nature im Sinn von „die Natur“ steht im Englischen ohne Artikel.
+
+right: The elderly need more support. | سالمندان به حمایت بیشتری نیاز دارند.
+wrong: The elderlies need more support.
+wrong: The elderly needs more support.
+why.fa: ترکیب the elderly یعنی همه‌ی سالمندان. صفت ‎-s‎ نمی‌گیرد، ولی فعلش جمع است.
+why.en: the elderly means all old people: no -s on the adjective, but a plural verb.
+why.de: the elderly meint alle alten Menschen: kein -s am Adjektiv, aber ein Verb im Plural.
+
+right: The life of a farmer is not easy. | زندگی کشاورز آسان نیست.
+wrong: Life of a farmer is not easy.
+wrong: The life of farmer is not easy.
+why.fa: عبارت of a farmer می‌گوید منظور کدام زندگی است، پس the لازم است. کلمه‌ی farmer هم a می‌خواهد.
+why.en: of a farmer says which life we mean, so it needs the; and farmer needs a.
+why.de: of a farmer sagt, welches Leben gemeint ist, also the; und farmer braucht a.
+
+right: It was a difficult decision for all of us. | برای همه‌ی ما تصمیم سختی بود.
+wrong: It was difficult decision for all of us.
+wrong: It was a difficult decisions for all of us.
+why.fa: کلمه‌ی decision مفرد و قابل‌شمارش است و بدون a نمی‌آید.
+why.en: decision is singular and countable, so it cannot stand without a.
+why.de: decision ist zählbar und Singular, deshalb braucht es a.
+
+also: After only two weeks in Shiraz, she found ___. | a good position | a great job | good work
+also: That restaurant is so expensive that only ___ eat there. | the wealthy | rich people | wealthy people
+also: Who invented ___? | the phone
+also: ___ child learns a new language faster than an adult. | Every | Any | Each
+also: ___ receive money from the state. | Unemployed people | The jobless | Jobless people
+
+=== en-reporting-patterns
+right: My sister suggested going by train. | خواهرم پیشنهاد کرد با قطار برویم.
+wrong: My sister suggested me to go by train.
+wrong: My sister suggested to go by train.
+why.fa: بعد از suggest فعل ‎-ing‎ می‌گیرد یا جمله با that می‌آید، نه to.
+why.en: suggest is followed by -ing or a that-clause, not by to.
+why.de: Nach suggest steht -ing oder ein that-Satz, nicht to.
+
+right: Nina accused me of reading her emails. | نینا مرا متهم کرد که ایمیل‌هایش را خوانده‌ام.
+wrong: Nina accused me to read her emails.
+wrong: Nina accused me for reading her emails.
+why.fa: فعل accuse حرف اضافه‌ی of و بعد فعل ‎-ing‎ می‌خواهد.
+why.en: accuse takes of + -ing.
+why.de: accuse steht mit of + -ing.
+
+right: The boys denied breaking the window. | پسرها انکار کردند که پنجره را شکسته‌اند.
+wrong: The boys denied to break the window.
+wrong: The boys denied from breaking the window.
+why.fa: بعد از deny فعل بدون حرف اضافه ‎-ing‎ می‌گیرد: denied breaking.
+why.en: deny is followed directly by -ing: denied breaking.
+why.de: Nach deny folgt direkt -ing: denied breaking.
+
+right: My parents warned me not to trust him. | پدر و مادرم به من هشدار دادند که به او اعتماد نکنم.
+wrong: My parents warned me don't trust him.
+wrong: My parents warned me that not trust him.
+why.fa: وقتی هشدار کسی را نقل می‌کنیم، بعد از شخص not to + شکل ساده‌ی فعل می‌آید.
+why.en: After warn + person, a negative warning is not to + base form.
+why.de: Nach warn + Person steht bei einer Verneinung not to + Grundform.
+
+right: I apologised to her for being rude. | بابت بی‌ادبی‌ام از او عذرخواهی کردم.
+wrong: I apologised her for being rude.
+wrong: I apologised to her for be rude.
+why.fa: قبل از شخص to می‌آید و بعد از for فعل ‎-ing‎ می‌گیرد: apologise to her for being.
+why.en: The person needs to, and for needs -ing: apologise to her for being.
+why.de: Vor der Person steht to, und nach for steht -ing: apologise to her for being.
+
+hint: My uncle refused ___ me his car. | lend
+hint: They accused him ___ the documents. | steal
+hint: She apologised ___ so late. | arrive
+hint: Our neighbour insisted ___ for the damage. | preposition, pay
+hint: The driver denied ___ his phone. | use
+hint: Sara suggested ___ at the station. | one word: meet
+hint: The manager admitted ___ a mistake. | make
+hint: The guide warned us ___ the water. | not, drink
+hint: He threatened ___ the police. | call
+hint: My teacher encouraged me ___ for the scholarship. | apply
+hint: Ali blamed his sister ___ the vase. | break
+hint: You promised ___ anyone! | not, tell
+also: My uncle refused ___ me his car. | to loan
+also: They accused him ___ the documents. | of having stolen
+also: She apologised ___ so late. | for having arrived | for being | for coming
+also: The driver denied ___ his phone. | having used | that he used | that he had used | that he was using | he had used | he used
+also: The manager admitted ___ a mistake. | having made | to making | to having made | he had made | she had made | that he had made | that she had made
+also: The guide warned us ___ the water. | against drinking
+also: He threatened ___ the police. | that he would call | he would call
+also: Ali blamed his sister ___ the vase. | for having broken
+also: You promised ___ anyone! | never to tell | you wouldn't tell | that you wouldn't tell
+
+=== en-worth-no-point
+right: This book is worth reading twice. | این کتاب ارزش دو بار خواندن را دارد.
+wrong: This book is worth to read twice.
+wrong: This book is worth reading it twice.
+why.fa: بعد از worth فعل ‎-ing‎ می‌گیرد. کتاب خودش فاعل جمله است و it لازم نیست.
+why.en: worth takes -ing, and it is not needed because the book is already the subject.
+why.de: Nach worth steht -ing; it ist überflüssig, weil das Buch schon Subjekt ist.
+
+right: There's no point in complaining about the weather. | گله کردن از هوا فایده‌ای ندارد.
+wrong: There's no point in complain about the weather.
+wrong: It isn't point in complaining about the weather.
+why.fa: عبارت there's no point in ثابت است و بعد از in فعل ‎-ing‎ می‌گیرد.
+why.en: The fixed phrase is there's no point in + -ing.
+why.de: Die feste Wendung ist there's no point in + -ing.
+
+right: I couldn't help smiling at the baby. | نتوانستم به بچه لبخند نزنم.
+wrong: I couldn't help to smile at the baby.
+wrong: I couldn't to help smiling at the baby.
+why.fa: عبارت can't help یعنی «نمی‌توانم جلوی خودم را بگیرم» و بعد از آن فعل ‎-ing‎ می‌گیرد.
+why.en: can't help in the sense of "can't stop yourself" is followed by -ing.
+why.de: can't help im Sinn von „nicht anders können“ steht mit -ing.
+
+right: We spent two hours looking for a hotel. | دو ساعت دنبال هتل گشتیم.
+wrong: We spent two hours to look for a hotel.
+wrong: We spent two hours for look a hotel.
+why.fa: بعد از spend + زمان فعل ‎-ing‎ می‌گیرد: spent two hours looking.
+why.en: After spend + time the verb takes -ing: spent two hours looking.
+why.de: Nach spend + Zeit steht das Verb mit -ing: spent two hours looking.
+
+right: The new rules are bound to cause problems. | قانون‌های جدید حتماً دردسرساز می‌شوند.
+wrong: The new rules are bound causing problems.
+wrong: The new rules are bound that cause problems.
+why.fa: بعد از be bound فعل با to می‌آید: bound to cause.
+why.en: be bound is followed by to + base form: bound to cause.
+why.de: Nach be bound steht to + Grundform: bound to cause.
+
+hint: The castle is worth ___, even in winter. | visit
+hint: There's no point ___ her; she doesn't know either. | ask
+hint: I had trouble ___ a parking space. | find
+hint: Do you have difficulty ___ people on the phone? | hear
+hint: Mina couldn't help ___ when she saw my hat. | laugh
+hint: My son spends hours ___ model planes. | build
+hint: We wasted the whole morning ___ for my passport. | look
+hint: He never studies, so he's bound ___ the exam. | fail
+hint: Trains are likely ___ late tomorrow because of the snow. | be
+hint: Is it worth ___ this old laptop? | repair
+also: The castle is worth ___, even in winter. | a visit | seeing
+also: It's ___ calling him now; he's asleep. | no good | pointless | useless | not worth | a waste of time
+also: There's no point ___ her; she doesn't know either. | asking
+also: I had trouble ___ a parking space. | in finding
+also: Do you have difficulty ___ people on the phone? | in hearing | understanding
+also: Mina couldn't help ___ when she saw my hat. | but laugh
+also: My son spends hours ___ model planes. | making
+also: We wasted the whole morning ___ for my passport. | searching | hunting
+also: Trains are likely ___ late tomorrow because of the snow. | to run
+also: Is it worth ___ this old laptop? | fixing
+also: The climb was hard, but the view was ___. | well worth it | worth the effort | worth the climb | worth the trouble
+
+=== en-agreement
+right: The number of students has doubled. | تعداد دانشجوها دو برابر شده است.
+wrong: The number of students have doubled.
+wrong: The number of student has doubled.
+why.fa: در the number of فاعل خودِ «تعداد» است، پس فعل مفرد می‌آید. اسم بعد از of جمع است.
+why.en: In the number of … the subject is number, so the verb is singular; the noun after of is plural.
+why.de: Bei the number of … ist number das Subjekt, also Singular; das Nomen nach of steht im Plural.
+
+right: One of these keys opens the back door. | یکی از این کلیدها در پشتی را باز می‌کند.
+wrong: One of these keys open the back door.
+wrong: One of these key opens the back door.
+why.fa: فعل با one هماهنگ می‌شود و مفرد است، ولی اسم بعد از one of جمع است.
+why.en: The verb goes with one and is singular, but the noun after one of is plural.
+why.de: Das Verb gehört zu one und steht im Singular, das Nomen nach one of aber im Plural.
+
+right: The news was a shock to all of us. | آن خبر همه‌مان را شوکه کرد.
+wrong: The news were a shock to all of us.
+wrong: A news was a shock to all of us.
+why.fa: کلمه‌ی news با اینکه ‎-s‎ دارد مفرد و غیرقابل‌شمارش است: فعلش مفرد است و a نمی‌گیرد.
+why.en: news ends in -s but is singular and uncountable: a singular verb and no a.
+why.de: news endet auf -s, ist aber Singular und unzählbar: Verb im Singular und kein a.
+
+right: Everybody wants to sit by the window. | همه می‌خواهند کنار پنجره بنشینند.
+wrong: Everybody want to sit by the window.
+wrong: Everybody are wanting to sit by the window.
+why.fa: کلمه‌ی everybody یعنی «همه»، ولی فعلش مفرد است: wants.
+why.en: everybody means all the people, but its verb is singular: wants.
+why.de: everybody meint alle, das Verb steht aber im Singular: wants.
+
+right: The police are looking for a witness. | پلیس دنبال یک شاهد می‌گردد.
+wrong: The police is looking for a witness.
+wrong: The polices are looking for a witness.
+why.fa: کلمه‌ی police خودش جمع است: فعلش جمع می‌آید و ‎-s‎ نمی‌گیرد.
+why.en: police is already plural: it takes a plural verb and no -s.
+why.de: police ist schon Plural: Verb im Plural und kein -s.
+
+hint: Everyone in my family ___ football. | like
+hint: The police ___ arrested two men. | have
+hint: Two weeks ___ enough for such a long trip. | not, be
+hint: Neither of the lifts ___. | work
+also: Everyone in my family ___ football. | loves
+also: Neither of the lifts ___. | work | is working | are working
+also: Our team ___ playing at home tonight, so the trains will be full. | are
+also: A number of flights ___ cancelled yesterday because of the storm. | got
+
+=== en-gradable-adjectives
+right: Their new house is absolutely enormous. | خانه‌ی جدیدشان بی‌نهایت بزرگ است.
+wrong: Their new house is very enormous.
+wrong: Their new house is extremely enormous.
+why.fa: کلمه‌ی enormous خودش یعنی «خیلی بزرگ». صفت قوی absolutely می‌گیرد، نه very.
+why.en: enormous already means "very big"; such a strong adjective takes absolutely, not very.
+why.de: enormous heißt schon „sehr groß“; so ein starkes Adjektiv steht mit absolutely, nicht mit very.
+
+right: The meeting was very long today. | جلسه‌ی امروز خیلی طولانی بود.
+wrong: The meeting was absolutely long today.
+wrong: The meeting was much long today.
+why.fa: کلمه‌ی long صفت معمولی است و very می‌گیرد. کلمه‌ی much قبل از صفت تفضیلی می‌آید: much longer.
+why.en: long is an ordinary adjective, so it takes very; much goes with comparatives: much longer.
+why.de: long ist ein normales Adjektiv und steht mit very; much passt zum Komparativ: much longer.
+
+right: These two keys are completely identical. | این دو کلید کاملاً عین هم‌اند.
+wrong: These two keys are very identical.
+wrong: These two keys are extremely identical.
+why.fa: دو کلید یا عین هم‌اند یا نیستند. صفت صفر یا صد completely می‌گیرد، نه very.
+why.en: Two keys are either identical or not; an all-or-nothing adjective takes completely, not very.
+why.de: Zwei Schlüssel sind identisch oder nicht; so ein Adjektiv steht mit completely, nicht mit very.
+
+right: My room is a bit small, but it's bright. | اتاقم کمی کوچک است، ولی نورگیر است.
+wrong: My room is completely small, but it's bright.
+wrong: My room is utterly small, but it's bright.
+why.fa: کلمه‌ی small کم و زیاد دارد، پس با قیدهایی مثل a bit و very می‌آید: a bit small.
+why.en: small can be more or less, so it takes a word of degree: a bit small or very small.
+why.de: small ist steigerbar und braucht ein Gradwort: a bit small oder very small.
+
+right: It was absolutely freezing last night. | دیشب هوا یخبندان بود.
+wrong: It was very freezing last night.
+wrong: It was absolutely freeze last night.
+why.fa: صفت freezing یعنی «خیلی سرد»، پس absolutely می‌گیرد. خود صفت هم ‎-ing‎ دارد.
+why.en: freezing means "very cold", so it takes absolutely; and the adjective ends in -ing.
+why.de: freezing heißt „sehr kalt“ und steht mit absolutely; das Adjektiv endet auf -ing.
+
+hint: Close the window, please! It's absolutely ___ in here. | one word: very cold
+hint: After the long climb the children were absolutely ___. | one word: very tired
+hint: When's dinner? I'm absolutely ___! | one word: very hungry
+hint: From the plane the houses looked absolutely ___. | one word: very small
+hint: The flat is ___ small for four people. | -
+hint: His advice was utterly ___. | use
+also: After the long climb the children were absolutely ___. | shattered | knackered | drained | spent
+also: When's dinner? I'm absolutely ___! | famished | ravenous | starved
+also: From the plane the houses looked absolutely ___. | minute | minuscule
+also: The flat is ___ small for four people. | a little | a little bit | slightly | somewhat | a tad
+also: Be careful, the soup is ___ hot. | really | extremely | incredibly | so | terribly | awfully | boiling | piping
+also: It's ___ impossible to park here on a Saturday. | completely | totally | utterly | quite | simply | just
+also: Everyone had left and the office was ___ empty. | totally | absolutely | entirely | utterly | quite
+also: The film was ___ good, but the book is better. | fairly | pretty | rather | reasonably | relatively
+also: You're ___ right, and I'm sorry. | absolutely | completely | totally | perfectly | entirely
+also: His advice was utterly ___. | worthless
+
+=== en-word-formation
+right: Her success surprised the whole class. | موفقیتش همه‌ی کلاس را غافلگیر کرد.
+wrong: Her succeed surprised the whole class.
+wrong: Her successful surprised the whole class.
+why.fa: بعد از her اسم لازم است: success. کلمه‌ی succeed فعل است و successful صفت.
+why.en: After her we need the noun success; succeed is a verb and successful an adjective.
+why.de: Nach her braucht man das Nomen success; succeed ist ein Verb, successful ein Adjektiv.
+
+right: Leaving the baby alone was irresponsible. | تنها گذاشتن بچه کار غیرمسئولانه‌ای بود.
+wrong: Leaving the baby alone was inresponsible.
+wrong: Leaving the baby alone was unresponsible.
+why.fa: پیشوند منفی in-‎ قبل از r به ir-‎ تبدیل می‌شود: irresponsible.
+why.en: The negative prefix in- becomes ir- before r: irresponsible.
+why.de: Die negative Vorsilbe in- wird vor r zu ir-: irresponsible.
+
+right: We need to make a quick decision. | باید سریع تصمیم بگیریم.
+wrong: We need to make a quick decide.
+wrong: We need to make a quick decisive.
+why.fa: بعد از a quick اسم لازم است و اسم decide می‌شود decision.
+why.en: After a quick we need a noun, and the noun of decide is decision.
+why.de: Nach a quick braucht man ein Nomen, und das Nomen zu decide ist decision.
+
+right: My colleagues were very helpful on my first day. | همکارانم روز اول خیلی کمکم کردند.
+wrong: My colleagues were very help on my first day.
+wrong: My colleagues were very helpfully on my first day.
+why.fa: بعد از were very صفت لازم است. با ‎-ful‎ از help صفت می‌سازیم: helpful.
+why.en: After were very we need an adjective: help + -ful = helpful.
+why.de: Nach were very braucht man ein Adjektiv: help + -ful = helpful.
+
+right: Swimming can strengthen your back. | شنا می‌تواند کمرتان را قوی کند.
+wrong: Swimming can strong your back.
+wrong: Swimming can strongen your back.
+why.fa: بعد از can فعل لازم است. فعلِ strong از اسم strength ساخته می‌شود: strengthen.
+why.en: After can we need a verb; the verb for strong is made from strength: strengthen.
+why.de: Nach can braucht man ein Verb; zu strong wird es aus strength gebildet: strengthen.
+
+hint: It was the hardest ___ of my life. | decide
+hint: Our new boss is so ___ that every meeting takes hours. | decide
+hint: Sorry, I think I ___ your message. | understand
+hint: It is ___ to drive without a licence. | legal
+hint: Their ___ began at primary school. | friend
+hint: I'll never forget your ___. | kind
+hint: Many nurses feel ___ and underpaid. | work
+hint: Many nurses feel overworked and ___. | pay
+hint: They're going to ___ the road next year. | wide
+hint: How ___ of me! I left the keys in the door. | care
+hint: The school concert was a great ___. | succeed
+hint: You should ___ the last paragraph. | write
+hint: Her ___ to stay calm is impressive. | able
+also: Sorry, I think I ___ your message. | have misunderstood
+
+=== en-trends-data
+right: Unemployment fell by two per cent. | بیکاری دو درصد کم شد.
+wrong: Unemployment fell with two per cent.
+wrong: Unemployment fell of two per cent.
+why.fa: بعد از فعل، اندازه‌ی تغییر را با by می‌گوییم: fell by two per cent.
+why.en: After a verb, the size of the change takes by: fell by two per cent.
+why.de: Nach dem Verb steht die Größe der Veränderung mit by: fell by two per cent.
+
+right: There was a sharp rise in food prices. | قیمت مواد غذایی به‌شدت بالا رفت.
+wrong: There was a sharply rise in food prices.
+wrong: There was a sharp risen in food prices.
+why.fa: اینجا rise اسم است و قبل از اسم صفت می‌آید، نه قید: a sharp rise.
+why.en: rise is a noun here, so it takes the adjective sharp, not the adverb sharply.
+why.de: rise ist hier ein Nomen und steht mit dem Adjektiv sharp, nicht mit dem Adverb sharply.
+
+right: House prices rose again last year. | پارسال قیمت خانه باز هم بالا رفت.
+wrong: House prices raised again last year.
+wrong: House prices were risen again last year.
+why.fa: برای «بالا رفتن» rise می‌گوییم و گذشته‌اش rose است. فعل raise مفعول می‌خواهد.
+why.en: Prices rise by themselves (past: rose); raise needs an object.
+why.de: Preise steigen: rise, Vergangenheit rose; raise braucht ein Objekt.
+
+right: Twice as many people came this year. | امسال دو برابر پارسال آدم آمد.
+wrong: Twice as much people came this year.
+wrong: Twice many people came this year.
+why.fa: کلمه‌ی people جمع است، پس many می‌آید و ساختارش twice as many است.
+why.en: people is plural, so it takes many, and the pattern is twice as many.
+why.de: people ist Plural und steht mit many; das Muster ist twice as many.
+
+right: In 2015, exports fell sharply. | در سال ۲۰۱۵ صادرات به‌شدت کم شد.
+wrong: In 2015, exports have fallen sharply.
+wrong: In 2015, exports fell sharp.
+why.fa: سال ۲۰۱۵ تمام شده است و گذشته‌ی ساده می‌خواهد. با فعل هم قید sharply می‌آید.
+why.en: 2015 is a finished time, so use the past simple; and a verb takes the adverb sharply.
+why.de: 2015 ist abgeschlossen, also past simple; und beim Verb steht das Adverb sharply.
+
+hint: Petrol prices have risen ___ since March. | sharp
+hint: Temperatures ___ 41 degrees on Thursday. | peak
+hint: Food ___ a third of our monthly budget. | account
+hint: After a ___ rise in spring, prices are falling again. | slightly
+also: The number of members fell from 900 ___ 600. | down to
+also: Petrol prices have risen ___ since March. | steeply | dramatically | significantly | rapidly | considerably
+also: Temperatures ___ 41 degrees on Thursday. | reached a peak of | hit a peak of
+also: Unemployment has remained ___ for three years. | constant | steady | unchanged | the same | level | static | flat
+also: Food ___ a third of our monthly budget. | makes up | takes up
+also: There are ___ cyclists here as ten years ago. | two times as many
+also: Exports ___ slightly in 2023. | dropped | decreased | declined | dipped
+also: After a ___ rise in spring, prices are falling again. | small | modest | minor
+
+=== en-nominalisation-hedging
+right: Older people tend to go to bed early. | آدم‌های مسن معمولاً زود می‌خوابند.
+wrong: Older people are tend to go to bed early.
+wrong: Older people tend going to bed early.
+why.fa: کلمه‌ی tend خودش فعل است: are نمی‌خواهد و بعدش to می‌آید.
+why.en: tend is itself the verb: no are before it, and to after it.
+why.de: tend ist selbst das Verb: kein are davor, und danach to.
+
+right: Her decision to resign surprised us all. | تصمیمش برای استعفا همه‌مان را غافلگیر کرد.
+wrong: Her decide to resign surprised us all.
+wrong: Her decision resign surprised us all.
+why.fa: بعد از her اسم لازم است (decision) و بعد از این اسم فعل با to می‌آید.
+why.en: After her we need the noun decision, and decision is followed by to.
+why.de: Nach her steht das Nomen decision, und darauf folgt to.
+
+right: It could be argued that homework is useless. | می‌شود گفت که تکلیف شب بی‌فایده است.
+wrong: It could be argue that homework is useless.
+wrong: It could argued that homework is useless.
+why.fa: این عبارت مجهول است: could be + اسم مفعول.
+why.en: The phrase is passive: could be + past participle.
+why.de: Die Wendung steht im Passiv: could be + Partizip.
+
+right: The study appears to confirm this idea. | به نظر می‌رسد این پژوهش همین نظر را تأیید می‌کند.
+wrong: The study appears confirming this idea.
+wrong: The study is appeared to confirm this idea.
+why.fa: فعل appear به معنی «به نظر رسیدن» مجهول نمی‌شود و بعدش to می‌آید.
+why.en: appear in the sense of seem is not passive and is followed by to.
+why.de: appear im Sinn von „scheinen“ steht nicht im Passiv, danach folgt to.
+
+right: The steady growth of tourism worries some residents. | رشد پیوسته‌ی گردشگری بعضی از ساکنان را نگران می‌کند.
+wrong: The steady grow of tourism worries some residents.
+wrong: The steadily growth of tourism worries some residents.
+why.fa: اسم grow می‌شود growth و قبل از اسم صفت می‌آید، نه قید: steady growth.
+why.en: The noun of grow is growth, and a noun takes an adjective, not an adverb: steady growth.
+why.de: Das Nomen zu grow ist growth, und davor steht ein Adjektiv, kein Adverb: steady growth.
+
+hint: The ___ to close the school led to angry protests. | decide
+hint: The rapid ___ of our cities has created new problems. | grow
+hint: The minister's ___ to answer surprised the journalists. | refuse
+hint: The ___ of the peace talks came as no surprise. | fail
+hint: Young children ___ copy their parents. | tend
+hint: The new treatment ___ be effective. | appear
+hint: These results ___ change the way we treat the disease. | modal verb + well
+hint: Regular exercise is ___ reduce this risk. | = will probably
+hint: The survey ___ that most people prefer to work from home. | not: proves
+also: Young children ___ copy their parents. | usually | often | generally | typically | normally
+also: The new treatment ___ be effective. | seems to
+also: These results ___ change the way we treat the disease. | might well | could well | may very well | will probably | are likely to
+also: It could ___ that cars have no place in city centres. | be said | be claimed
+also: ___, the critics are right. | To a certain extent | To an extent | To some degree | To a certain degree | To a degree | Up to a point | In part
+also: Regular exercise is ___ reduce this risk. | very likely to | most likely to
+also: The survey ___ that most people prefer to work from home. | indicates | shows | implies
+
+=== en-formal-linkers
+right: She passed the exam, albeit with difficulty. | در امتحان قبول شد، هرچند به‌سختی.
+wrong: She passed the exam, despite with difficulty.
+wrong: She passed the exam, albeit of difficulty.
+why.fa: بعد از albeit یک عبارت کوتاه می‌آید: with difficulty. بعد از despite فقط اسم می‌آید.
+why.en: albeit can be followed by a short phrase such as with difficulty; despite needs a noun.
+why.de: Nach albeit kann eine kurze Wortgruppe wie with difficulty stehen; despite braucht ein Nomen.
+
+right: The bank lowered its fees, thereby attracting new customers. | بانک کارمزدهایش را کم کرد و به این ترتیب مشتری‌های تازه‌ای جذب کرد.
+wrong: The bank lowered its fees, thereby attract new customers.
+wrong: The bank lowered its fees, whereby attracting new customers.
+why.fa: بعد از thereby فعل ‎-ing‎ می‌گیرد. بعد از whereby جمله‌ی کامل لازم است.
+why.en: thereby is followed by -ing here; whereby would need a full clause.
+why.de: Nach thereby steht hier -ing; whereby bräuchte einen ganzen Satz.
+
+right: The school has a scheme whereby parents can borrow books. | مدرسه طرحی دارد که بر اساس آن پدر و مادرها می‌توانند کتاب امانت بگیرند.
+wrong: The school has a scheme whereby parents borrowing books.
+wrong: The school has a scheme thereby parents can borrow books.
+why.fa: کلمه‌ی whereby یعنی «که بر اساس آن» و بعدش جمله با فعل صرف‌شده می‌آید.
+why.en: whereby means "by which" and is followed by a clause with a full verb.
+why.de: whereby heißt „nach dem / bei dem“, danach folgt ein Satz mit konjugiertem Verb.
+
+right: Notwithstanding the delay, we arrived on time. | با وجود تأخیر، به موقع رسیدیم.
+wrong: Notwithstanding of the delay, we arrived on time.
+wrong: Albeit the delay, we arrived on time.
+why.fa: قبل از اسم notwithstanding بدون of می‌آید. کلمه‌ی albeit اول جمله قبل از اسم به کار نمی‌رود.
+why.en: Before a noun use notwithstanding without of; albeit cannot introduce the delay like this.
+why.de: Vor einem Nomen steht notwithstanding ohne of; albeit kann the delay so nicht einleiten.
+
+right: The two phones differ in that one has a better camera. | فرق این دو گوشی این است که یکی دوربین بهتری دارد.
+wrong: The two phones differ in one has a better camera.
+wrong: The two phones differ in because one has a better camera.
+why.fa: عبارت in that یعنی «از این نظر که» و قبل از جمله هر دو کلمه‌اش لازم است.
+why.en: in that means "in the respect that"; both words are needed before the clause.
+why.de: in that heißt „insofern, als“; vor dem Satz braucht man beide Wörter.
+
+hint: The minister resigned, thereby ___ a scandal. | avoid
+hint: Cities are growing fast, ___ many villages are losing their young people. | contrast
+also: The new road avoids the centre, ___ reducing traffic. | thus | hence
+also: It was a victory, ___ a small one. | although | though | but | if | even if
+also: They have an agreement ___ she works from home on Fridays. | under which | by which | according to which | in which | where | that
+also: His mother is Spanish, ___ his perfect accent. | thus | which explains
+also: Few people took part in the study; ___, the results must be treated with caution. | hence | therefore | consequently | accordingly | as a result | as a consequence | for this reason | so
+also: ___ the bad reviews, the film was a huge success. | Despite | In spite of | Regardless of | For all
+also: The weather ___, it was a wonderful trip. | aside
+also: The two methods differ ___ one requires no equipment. | insofar as | in so far as | inasmuch as | because
+also: We will support you ___ our budget allows. | as far as | so far as | in so far as | as much as | to the extent that | to the extent
+also: Cities are growing fast, ___ many villages are losing their young people. | while | whilst | but | yet | although | though
+skip: thus · everyday words
+skip: thereby · everyday words
+skip: whereas · everyday words
+skip: thus · what follows
+skip: albeit · what follows

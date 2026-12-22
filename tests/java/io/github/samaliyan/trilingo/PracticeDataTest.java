@@ -33,7 +33,7 @@ public final class PracticeDataTest {
         File[] files = new File(ASSETS + "grammar").listFiles((d, n) -> n.endsWith(".txt"));
         Arrays.sort(files);
         for (int i = 0; i < files.length; i++) all.addAll(Grammar.parse(new FileInputStream(files[i]), i * 1000));
-        Grammar g = new Grammar(all);
+        Grammar g = new Grammar(all).order(Grammar.orderIds(new FileInputStream(ASSETS + "grammar_order.txt")));
         for (String f : Lists.FILES) if (new File(ASSETS + "practice/" + f + ".txt").exists())
             g.practice(PracticeData.parse(new FileInputStream(ASSETS + "practice/" + f + ".txt")));
         return g;
@@ -41,7 +41,8 @@ public final class PracticeDataTest {
 
     /** The files the app reads (Lexicon.PRACTICE; that class needs Android). */
     static final class Lists {
-        static final String[] FILES = {"de_A1", "de_A2", "de_B1", "de_B2_C1", "en_A1", "en_A2", "en_B1", "en_B2_C1"};
+        static final String[] FILES = {"de_A1", "de_A2", "de_B1", "de_B2_C1", "en_A1", "en_A2", "en_B1", "en_B2_C1",
+                "de_A1_next", "de_more", "en_more_A2_B1", "en_more_B2_C1"};
     }
 
     /** A gap of one of the lesson's examples. */
@@ -91,7 +92,7 @@ public final class PracticeDataTest {
                         ok(all.add(w), id + ": the same sentence again: " + w);
                         ok(!w.contains("*") && !w.contains("|"), id + ": plain text only: " + w);
                         // (a difference of capitals or commas alone is too small to see, but in lessons about them)
-                        ok(!fold(w).equals(fold(c.right)), id + ": the same words in the same order: " + w);
+                        ok(id.equals("de-comma") || !fold(w).equals(fold(c.right)), id + ": the same words in the same order: " + w);
                         for (String[] ex : l.examples) ok(!ex[0].equals(w), id + ": wrong here, an example there: " + w);
                     }
                     ok(!c.right.contains("*"), id + ": plain text only: " + c.right);

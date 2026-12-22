@@ -257,8 +257,12 @@ public final class ProgressActivity extends Activity {
         TextView t = ui.line(14, ui.text, Ui.MEDIUM);
         t.setText(getString(R.string.progress_by_level, lang.label));
         b.addView(t);
+        CourseThemes themes = Lexicon.themes();
         Map<String, Integer> by = Lexicon.levels(lang) == null ? java.util.Collections.emptyMap()
-                : Store.course(this).learnedByLevel(lang, w -> Lexicon.level(w, lang));
+                : Store.course(this).learnedByLevel(lang, w -> {
+                    String theme = themes == null ? null : themes.level(lang, w);       // taught there, whatever the word list says
+                    return theme != null ? theme : Lexicon.level(w, lang);
+                });
         StringBuilder desc = new StringBuilder(t.getText());
         if (by.isEmpty()) {
             TextView none = ui.text(13, ui.sub, Ui.REGULAR);

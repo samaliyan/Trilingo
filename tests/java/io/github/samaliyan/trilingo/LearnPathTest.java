@@ -26,11 +26,13 @@ public final class LearnPathTest {
     private static final Map<Lang, Words> WORDS = new EnumMap<>(Lang.class);
     private static final Map<Lang, Levels> LEVELS = new EnumMap<>(Lang.class);
     private static Nouns nouns;
+    private static CourseThemes themes;
     private static Grammar grammar;
 
     static void load() throws Exception {
         java.util.TimeZone.setDefault(java.util.TimeZone.getTimeZone("Europe/Berlin"));
         nouns = Nouns.read(new FileInputStream(A + "de_nouns.txt"));
+        themes = CourseThemes.read(new FileInputStream(A + "course_themes.txt"));
         for (Lang l : new Lang[]{Lang.DE, Lang.EN}) {
             DICT.put(l, Dict.read(l, new FileInputStream(A + "dict_" + l.code + ".txt")));
             WORDS.put(l, Words.read(l, new FileInputStream(A + "words_" + l.code + ".txt")));
@@ -76,7 +78,54 @@ public final class LearnPathTest {
             if (e == null) return false;
             for (List<Lookup.Sense> senses : e.targets.values()) if (!senses.isEmpty()) return "verb".equalsIgnoreCase(senses.get(0).pos);
             return false;
-        });
+        }, themes);
+    }
+
+    /** The units of A1 by theme: every word of the file is taught, in its unit, with a meaning and an article. */
+    static void themes() {
+        for (Lang l : new Lang[]{Lang.DE, Lang.EN}) {
+            List<CourseThemes.Theme> all = themes.of(l, "A1");
+            ok(all.size() >= 45, l + ": themes: " + all.size());
+            Map<String, String> where = new HashMap<>();
+            for (CourseThemes.Theme t : all) {
+                eq(Course.UNIT, t.words.size(), l + " " + t.title + ": a whole unit");
+                for (String w : t.words) eq(null, where.put(w, t.title), l + " " + t.title + ": " + w + " in one unit only");
+            }
+            List<List<Course.Entry>> units = Course.units(entries(l, "A1"));
+            for (int i = 0; i < all.size(); i++) {
+                List<String> words = new ArrayList<>();
+                for (Course.Entry e : units.get(i)) {
+                    words.add(e.word);
+                    String[] back = e.back.split("\n");
+                    String own = themes.meaning(l, e.word);
+                    ok(own == null || own.equals(e.back), "the meaning of the theme: " + e.word + ": " + e.back);
+                    ok(back.length == 2 && !back[0].trim().isEmpty() && !back[1].trim().isEmpty(), "both meanings: " + e.word + ": " + e.back);
+                    if (l == Lang.DE && e.word.length() > 1 && Character.isUpperCase(e.word.charAt(0)) && !e.word.matches("Geschwister|Eltern|Großeltern"))
+                        ok(e.display.matches("(der|die|das)(/(der|die|das))? .+") && e.noun, "with its article: " + e.display);
+                }
+                eq(all.get(i).words, words, l + " unit " + (i + 1));
+                eq(all.get(i).title, CourseThemes.title(units.get(i)), "its title");
+            }
+            for (int i = all.size(); i < units.size(); i++) eq("", CourseThemes.title(units.get(i)), "no theme after the themes");
+        }
+        for (Course.Entry e : entries(Lang.EN, "A2")) eq("", e.theme, "none at A2");
+        for (Course.Entry e : entries(Lang.DE, "A1")) if (e.word.equals("Stift")) {
+            eq("der Stift", e.display, "with the article of its meaning");
+            Course.WordState s = new Course(null).candidate(Lang.DE, e.word, e.display, e.back, e.noun, e.verb);
+            ok(e.noun, "a noun like the others");
+            eq(java.util.Arrays.asList("der Stift"), Course.accepted(s, nouns), "typed as der Tisch is, not das Stift");
+        }
+        for (Course.Entry e : entries(Lang.EN, "A1")) if (e.word.equals("dress")) ok(!e.verb, "dress, das Kleid: not asked as a verb");
+        eq("A1", themes.level(Lang.DE, "Speisekarte"), "taught at A1");
+        eq(null, themes.level(Lang.DE, "Regierung"), "in no theme");
+        // a unit mixed with words met before: its title is that of most of its words
+        List<Course.Entry> de = entries(Lang.DE, "A1"), mix = new ArrayList<>(de.subList(0, 3));
+        mix.addAll(de.subList(24, 29));
+        eq("Family", CourseThemes.title(mix), "five of eight words");
+        mix = new ArrayList<>(de.subList(0, 3));
+        mix.addAll(de.subList(8, 11));
+        mix.addAll(de.subList(24, 26));
+        eq("", CourseThemes.title(mix), "no theme has half of them");
     }
 
     static void words() {
@@ -101,10 +150,7 @@ public final class LearnPathTest {
         ok(!by.get("enA2").contains("adulterer"), "nor a rare one under A2");
         for (String x : new String[]{"whole", "though", "boss", "worried", "lost", "dead"}) ok(by.get("enA2").contains(x), "English A2 teaches " + x);
         for (String x : new String[]{"recht", "wohl", "eben", "halt"}) ok(by.get("deA2").contains(x), "German A2 teaches " + x);
-        // the days and the months are not in the list of common words: early all the same, and together
-        List<String> en = names(entries(Lang.EN, "A1"));
-        ok(en.indexOf("Monday") / Course.UNIT < 20 && en.indexOf("Sunday") - en.indexOf("Monday") == 6, "the days: unit " + (en.indexOf("Monday") / Course.UNIT + 1));
-        ok(en.indexOf("January") / Course.UNIT < 35 && en.indexOf("December") - en.indexOf("January") == 11, "the months: unit " + (en.indexOf("January") / Course.UNIT + 1));
+        themes();
         ok(by.get("deB1").contains("Seele"), "the other levels as before");
         // the noun that is meant, not the rare word with the same letters in small ones
         String[][] nouns = {{"A1", "Ei", "تخم‌مرغ"}, {"A1", "Regen", "باران"}, {"A1", "Wagen", "ماشین"}, {"A1", "Licht", "نور"}, {"A1", "Klasse", "کلاس"},
