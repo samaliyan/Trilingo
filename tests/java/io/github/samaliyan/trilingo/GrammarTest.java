@@ -734,8 +734,9 @@ public final class GrammarTest {
         eq(Arrays.asList(5), Prose.persianStarts("Haus\ndu را برای دوستان و خانواده به کار می‌برند."), "only the Persian paragraph");
         for (String t : new String[]{"das Haus = خانه", "I am going home (دارم می‌روم).", "Hello, how are you?",
                 "سلام به همه‌ی دوستان Haus", "", Prose.RLM + "du را برای دوستان و خانواده به کار می‌برند.",
-                // an English label before a Persian title (the strings carry the mark)
-                Prose.LRM + "Grammar quiz: ضمیرهای شخصی و فعل‌های sein و haben"})
+                // an English label before Persian
+                "Grammar quiz: ضمیرهای شخصی و فعل‌های sein و haben", "Not quite: خوشم می‌آید (از مزه‌اش)، خوشمزه است",
+                "Lektion 3 · خوردن و نوشیدن در خانه و رستوران"})
             ok(Prose.persianStarts(t).isEmpty(), "no mark needed: " + t);
 
         List<String> all = new ArrayList<>();

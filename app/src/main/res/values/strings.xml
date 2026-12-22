@@ -704,8 +704,8 @@
     <string name="correct">Correct!</string>
     <string name="wrong">Not quite.</string>
     <string name="score">%1$d of %2$d correct</string>
-    <!-- \u200E: an English label stays left to right when the title after it is Persian; the title is isolated (\u2068…\u2069) -->
-    <string name="open_lesson">\u200ELesson: \u2068%1$s\u2069</string>
+    <!-- a title that may be Persian after an English label is isolated (\u2068…\u2069), so it reads as one piece -->
+    <string name="open_lesson">Lesson: \u2068%1$s\u2069</string>
     <string name="order_hint">Tap the words in the right order</string>
     <string name="order_desc">Your sentence. Tap to take back the last word</string>
 
@@ -1032,7 +1032,7 @@
     <string name="learn_today_title">%1$s · Unit %2$d</string>
     <string name="learn_today_done_title">Well done. Practise more?</string>
     <string name="learn_step_words">New words: %1$d · unit %2$d</string>
-    <string name="learn_step_grammar">\u200EGrammar: \u2068%1$s\u2069</string>
+    <string name="learn_step_grammar">Grammar: \u2068%1$s\u2069</string>
     <string name="learn_step_review">Review · words: %1$d · grammar: %2$d</string>
     <string name="learn_step_review_done">Review</string>
     <string name="learn_step_weak">Weak spots · words: %1$d</string>
@@ -1631,7 +1631,7 @@
         <item quantity="other">Learn the new words: %d left</item>
     </plurals>
     <string name="class_before_words_done">No new words left to learn</string>
-    <string name="class_before_grammar">\u200ERead the grammar: \u2068%1$s\u2069</string>
+    <string name="class_before_grammar">Read the grammar: \u2068%1$s\u2069</string>
     <plurals name="class_after_review">
         <item quantity="one">Review this Lektion\'s folder: %d word due</item>
         <item quantity="other">Review this Lektion\'s folder: %d words due</item>
@@ -1639,7 +1639,7 @@
     <string name="class_after_review_done">Review: nothing in this Lektion\'s folder is due now</string>
     <string name="class_after_review_all">Review your saved words (this Lektion\'s words are in other folders)</string>
     <string name="class_after_review_none">Review the words (learn some first)</string>
-    <string name="class_after_quiz">\u200EGrammar quiz: \u2068%1$s\u2069</string>
+    <string name="class_after_quiz">Grammar quiz: \u2068%1$s\u2069</string>
     <string name="class_after_writing">Do the writing task</string>
     <string name="class_after_writing_done">Writing task checked</string>
     <string name="class_words_status">%1$d of %2$d known · %3$d in your saved words</string>

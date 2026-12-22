@@ -70,8 +70,10 @@ final class Services {
 
     /** @param sl source code or "auto" */
     static String googleUrl(String q, String sl, Lang tl) {
-        // dt=md: the dictionary's definitions, which only real words have (quokka), see WordCheck
-        return "https://translate.googleapis.com/translate_a/single?client=gtx&dj=1&dt=md&hl=en&ie=UTF-8&oe=UTF-8"
+        // dt=md, for one word: its definitions, which only real words have (quokka), see WordCheck
+        boolean word = q.trim().split("\\s+").length == 1;
+        return "https://translate.googleapis.com/translate_a/single?client=gtx&dj=1" + (word ? "&dt=md" : "")
+                + "&hl=en&ie=UTF-8&oe=UTF-8"
                 + "&sl=" + sl + "&tl=" + tl.code + "&dt=t&dt=bd&dt=qc&q=" + enc(q);
     }
 

@@ -461,28 +461,33 @@ final class GrammarProgress {
         String q = mistakeKey(question);
         if (q.isEmpty() || correct == null || correct.trim().isEmpty()) return;
         Mistake old = mistake(q);
-        replacedAt = mistakes.indexOf(old);
-        replaced = old;
         if (old != null) mistakes.remove(old);
-        kept = new Mistake(lessonId, q, given == null ? "" : given.trim(), correct.trim(), time);
-        mistakes.add(0, kept);
+        Mistake m = new Mistake(lessonId, q, given == null ? "" : given.trim(), correct.trim(), time);
+        mistakes.add(0, m);
+        kept.put(q, new Mistake[]{m, old});
         while (mistakes.size() > MISTAKES) mistakes.remove(mistakes.size() - 1);
         save();
     }
 
-    /** The mistake kept last, and the one of the same question it took the place of (null: none). */
-    private Mistake kept, replaced;
-    private int replacedAt;
+    /** The mistakes just kept, by question (a page has several), each with the older one it took the place of (null: none). */
+    private final Map<String, Mistake[]> kept = new java.util.LinkedHashMap<String, Mistake[]>() {
+        @Override protected boolean removeEldestEntry(Map.Entry<String, Mistake[]> e) {
+            return size() > 100;
+        }
+    };
 
     /**
      * "My order is right too": the mistake just kept for {@code question} was none. It leaves the list, and an
      * older one of the same question is back at its place.
      */
     void rightAfterAll(String question) {
-        if (kept == null || !kept.question.equals(mistakeKey(question)) || !mistakes.remove(kept)) return;
-        kept = null;
-        if (replaced != null) mistakes.add(Math.min(replacedAt, mistakes.size()), replaced);
-        replaced = null;
+        Mistake[] k = kept.remove(mistakeKey(question));
+        if (k == null || !mistakes.remove(k[0])) return;
+        if (k[1] != null) {
+            int at = 0;
+            while (at < mistakes.size() && mistakes.get(at).time > k[1].time) at++;
+            mistakes.add(at, k[1]);
+        }
         save();
     }
 

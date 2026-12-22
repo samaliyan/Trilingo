@@ -852,6 +852,8 @@ public final class LearnTest {
         eq(Arrays.asList("We'd better", "We had better"), Exercises.variants("We'd better", Lang.EN), "we had better");
         eq(Arrays.asList("She's finished", "She is finished", "She has finished"), Exercises.variants("She's finished", Lang.EN), "is or has");
         eq(Arrays.asList("He's tall", "He is tall"), Exercises.variants("He's tall", Lang.EN), "never: he has tall");
+        eq(Arrays.asList("I'd have gone", "I would have gone"), Exercises.variants("I'd have gone", Lang.EN), "would have, never had have");
+        eq(Arrays.asList("he's married", "he is married"), Exercises.variants("he's married", Lang.EN), "married is no action here");
         eq(Arrays.asList("I'd never seen", "I had never seen"), Exercises.variants("I'd never seen", Lang.EN), "had");
         eq(Arrays.asList("the dog's"), Exercises.variants("the dog's", Lang.EN), "a genitive is no short form");
         eq(Arrays.asList("is not allowed", "isn't allowed"), Exercises.variants("is not allowed", Lang.EN), "the short form of a long one");

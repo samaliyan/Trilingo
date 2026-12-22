@@ -109,9 +109,27 @@ final class CommonMistake {
         return out;
     }
 
+    private static final Set<String> SUBJECT = new HashSet<>(java.util.Arrays.asList("ich", "du", "er", "sie", "es", "wir", "ihr", "man"));
+
+    /** What a word is for the order of a German sentence: a subject, a small word itself, a verb form; null: any other word. */
+    private static String part(String w) {
+        return SUBJECT.contains(w) ? "SUBJECT" : SMALL.contains(w) ? w : GermanVerbs.isKnownForm(w) ? "VERB" : null;
+    }
+
+    /** The parts that stand the other way round ("heute ich gehe" for "heute gehe ich": the subject before the verb). */
+    private static Set<String> turned(List<String> wrong, List<String> right) {
+        Set<String> out = new HashSet<>();
+        for (int i = 0; i < wrong.size(); i++) for (int j = i + 1; j < wrong.size(); j++) {
+            if (right.indexOf(wrong.get(i)) <= right.indexOf(wrong.get(j))) continue;
+            String a = part(wrong.get(i)), b = part(wrong.get(j));
+            if (a != null && b != null) out.add(a + " " + b);
+        }
+        return out;
+    }
+
     /** One "wrong → right" of a note: the words only its wrong side has, those only its right side has, and whether only the order differs. */
     private static final class Fix {
-        final Set<String> wrong, right, wrongPairs, rightPairs;
+        final Set<String> wrong, right, wrongPairs, rightPairs, turned;
         final boolean order;
 
         Fix(List<String> l, List<String> r) {
@@ -122,6 +140,7 @@ final class CommonMistake {
             wrong.removeAll(r);
             right.removeAll(l);
             order = l.size() > 1 && l.size() == r.size() && wrong.isEmpty() && right.isEmpty() && !l.equals(r);
+            turned = order ? turned(l, r) : new HashSet<>();
         }
     }
 
@@ -155,9 +174,9 @@ final class CommonMistake {
 
     /**
      * Of {@code notes}, the one about the mistake made: one of its "wrong → right" examples puts right what the
-     * answer had wrong. A word that says something by itself (spricht, gone) has to be on its right side; for a
-     * small word (der, an, is) the one given has to be on its wrong side too; words only in another order need an
-     * example of word order. null when none is about it, and for another sentence altogether (a sentence heard).
+     * answer had wrong: the right word is on its right side, and the one given on its wrong side. Words
+     * only in another order need an example with two of the same words side by side, or the same parts of a sentence the
+     * other way round. null when none is about it, and for another sentence altogether (a sentence heard).
      */
     static String best(List<String> notes, String right, String given) {
         List<String> r = words(right), g = words(given);
@@ -174,9 +193,10 @@ final class CommonMistake {
             for (Fix f : fixes(n)) {
                 if (order) {
                     if (!f.order) continue;
-                    int same = 1;                              // the nearer the example, the better (Heute ich gehe)
+                    int same = 0;                              // the nearer the example, the better (Heute ich gehe)
                     for (String x : pairs(g)) if (!pairs(r).contains(x) && f.wrongPairs.contains(x)) same++;
                     for (String x : pairs(r)) if (!pairs(g).contains(x) && f.rightPairs.contains(x)) same++;
+                    for (String x : turned(g, r)) if (f.turned.contains(x)) same++;
                     score = Math.max(score, same);
                     continue;
                 }
@@ -186,7 +206,7 @@ final class CommonMistake {
                     else k++;
                 }
                 for (String x : wrong) if (f.wrong.contains(x)) w++;
-                if (k > 0 || small > 0 && w > 0) score = Math.max(score, 2 * k + small + 2 * w);
+                if (k + small > 0 && w > 0 || k > 0 && g.isEmpty()) score = Math.max(score, 2 * k + small + 2 * w);
             }
             if (score > top) {
                 top = score;

@@ -832,7 +832,10 @@ final class Exercises {
         x = x.replaceAll("(?i)n't\\b", " not").replaceAll("(?i)'re\\b", " are").replaceAll("(?i)'ve\\b", " have")
                 .replaceAll("(?i)'ll\\b", " will")
                 .replaceAll("(?i)\\b(" + SHORT_IS + ")'s\\b(?= (been|got|had|become|gone to)\\b)", "$1 has")
-                .replaceAll("(?i)\\b(I|you|he|she|it|we|they|who|that|there)'d\\b(?= (better|been|had)\\b)", "$1 had");
+                .replaceAll("(?i)\\b(I|you|he|she|it|we|they|who|that|there)'d\\b(?= (better|been|had)\\b)", "$1 had")
+                .replaceAll("(?i)\\b(I|you|he|she|it|we|they|who|that|there)'d\\b(?= have\\b)", "$1 would")
+                // married is no action here: he is married, not he has married
+                .replaceAll("(?i)\\b(" + SHORT_IS + ")'s\\b(?= (married|tired|interested|bored|worried|divorced)\\b)", "$1 is");
         // what is still short may be two things (He's finished: is or has; I'd gone: had, I'd go: would): both count
         for (String is : new String[]{" is", " has"}) for (String would : new String[]{" would", " had"}) {
             String y = x.replaceAll("(?i)\\b(" + SHORT_IS + ")'s\\b", "$1" + is);
@@ -888,7 +891,7 @@ final class Exercises {
             if (best == null || AUX.contains(best) && !AUX.contains(inf)) best = inf;
         }
         if (best == null) return "";
-        if (lang == Lang.DE && w.length == 1) {
+        if (lang == Lang.DE && (w.length == 1 || w.length == 2 && w[1].matches("Sie|sie|er|es|ich|du|wir|ihr|man"))) {
             // Ich sehe abends fern: the verb is fernsehen, not sehen
             String clause = plain.substring(m[1]).split("[.,!?;:]", 2)[0].replaceAll(" (und|oder|aber|denn) .*", "").trim();
             String last = clause.substring(clause.lastIndexOf(' ') + 1);

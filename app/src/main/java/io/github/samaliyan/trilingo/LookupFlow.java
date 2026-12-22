@@ -139,7 +139,7 @@ final class LookupFlow {
     }
 
     boolean lastQueryShown() {
-        return host.shown() != null && shownFor.equals(Text.key(host.typed()));
+        return host.shown() != null && shownFor.equals(SameLetters.key(Lang.DE, host.typed()));
     }
 
     /** A lookup kept before (a recent word) is put on screen as it is, and saved again as the latest. */
@@ -152,7 +152,7 @@ final class LookupFlow {
         lastQuery = Text.clean(l.query);
         generation++;
         host.showLookup(l, true, false, false);
-        shownFor = Text.key(l.query);
+        shownFor = SameLetters.key(Lang.DE, l.query);
         scheduleSave(l, true);
     }
 
@@ -245,7 +245,7 @@ final class LookupFlow {
         if (offline != null) {
             host.setBusy(false);
             host.showLookup(offline, f == null && prep.number < 0 && prep.decimal == null, umlautFixed, false);
-            shownFor = Text.key(q);
+            shownFor = SameLetters.key(Lang.DE, q);
             scheduleSave(offline, now);
             boolean refresh = Dict.SERVICE.equals(offline.service) || Compounds.SERVICE.equals(offline.service)
                     // translated on the phone without internet: the service's answer replaces it when online
@@ -384,13 +384,13 @@ final class LookupFlow {
                     List<String> words = new java.util.ArrayList<>();
                     for (Spelling.Candidate c : offered) words.add(c.word);
                     host.showUnknown(WordCheck.asTyped(query, prep), words);
-                    shownFor = Text.key(q);
+                    shownFor = SameLetters.key(Lang.DE, q);
                     return;
                 }
                 if (guess && r != null) {
                     serviceGuess = r;
                     host.showLookup(r, f == null, umlautFixed, false);
-                    shownFor = Text.key(q);
+                    shownFor = SameLetters.key(Lang.DE, q);
                     return;
                 }
                 if (instant != null) {
@@ -399,7 +399,7 @@ final class LookupFlow {
                     // the backup service gives one word without meanings: the dictionary's answer is better
                     if (service == Services.GOOGLE && Services.NAMES[Services.MYMEMORY].equals(r.service)) return;
                     host.showLookup(r, f == null, umlautFixed, true);
-                    shownFor = Text.key(q);
+                    shownFor = SameLetters.key(Lang.DE, q);
                     scheduleSave(r, now);
                     store.fresh(query);
                     return;
@@ -411,12 +411,12 @@ final class LookupFlow {
                     guessIsBase = nearBase;
                     guessReason = noInternet(x) ? GUESS_OFFLINE : x != null && x.emptyAnswer() ? GUESS_NOTHING : GUESS_NO_ANSWER;
                     host.showLookup(near, f == null, true, false);
-                    shownFor = Text.key(q);
+                    shownFor = SameLetters.key(Lang.DE, q);
                     return;
                 }
                 if (shownNow != null) {
                     host.showLookup(shownNow, f == null && prep.number < 0, umlautFixed || (r != null && fixedWord), false);
-                    shownFor = Text.key(q);
+                    shownFor = SameLetters.key(Lang.DE, q);
                     scheduleSave(shownNow, now);
                 } else {
                     // no connection, or a network without working internet (a sign-in page, no answer)
@@ -483,7 +483,7 @@ final class LookupFlow {
     }
 
     private static String prefetchKey(String word, Lang forced) {
-        return Text.key(word) + "|" + (forced == null ? "auto" : forced.code);
+        return SameLetters.key(Lang.DE, word) + "|" + (forced == null ? "auto" : forced.code);
     }
 
     private void prefetch() {

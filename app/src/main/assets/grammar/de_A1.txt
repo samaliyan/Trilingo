@@ -2041,7 +2041,7 @@ see: de-gender-articles, de-plural
 معمولاً der (مذکر):
 • ‎-ling‎: der Frühling، der Lehrling
 • ‎-er‎ برای آدم‌ها و ابزارهایی که از فعل ساخته شده‌اند: der Lehrer، der Fahrer، der Computer
-• ‎-ismus‎ و ‎-or‎: der Tourismus، der Motor؛ ‎-eur‎ همیشه: der Friseur، der Ingenieur
+• ‎-ismus‎، ‎-or‎ و (برای آدم‌ها) ‎-eur‎: der Tourismus، der Motor، der Friseur، der Ingenieur
 • روزها، ماه‌ها و فصل‌ها: der Montag، der Mai، der Winter
 
 اسم کوچک‌شده (Diminutiv): با ‎-chen‎ یا ‎-lein‎ چیزی کوچک یا عزیز می‌شود، مثل «ـک» و «ـچه» در فارسی (باغچه). سه چیز عوض می‌شود:
@@ -2083,7 +2083,7 @@ Usually das:
 Usually der (masculine):
 • -ling: der Frühling, der Lehrling
 • -er for people and tools made from verbs: der Lehrer, der Fahrer, der Computer
-• -ismus and -or: der Tourismus, der Motor; -eur always: der Friseur, der Ingenieur
+• -ismus, -or and (for people) -eur: der Tourismus, der Motor, der Friseur, der Ingenieur
 • days, months and seasons: der Montag, der Mai, der Winter
 
 Diminutives: -chen or -lein makes something small or cute, like "-let" or "-ie" in English. Three things change:
@@ -2113,11 +2113,9 @@ Immer neutral (das):
 • -chen, -lein: das Mädchen, das Büchlein
 • nominalisierte Infinitive: das Essen, das Leben
 
-Immer maskulin (der): -eur (der Friseur, der Ingenieur).
-
 Meist feminin: -e (die Lampe, die Tasche; aber nicht männliche Personen und Tiere: der Kollege, der Junge, der Löwe – und auch nicht der Name, der Käse, das Ende, das Auge), -ie, -ik, -ur, -ei, -age (die Familie, die Musik, die Kultur, die Polizei, die Garage).
 
-Meist neutral: -ment, -um (das Dokument, das Museum). Meist maskulin: -ling (der Frühling), -er bei Personen und Geräten (der Lehrer, der Computer), -ismus, -or (der Tourismus, der Motor); außerdem Tage, Monate, Jahreszeiten.
+Meist neutral: -ment, -um (das Dokument, das Museum). Meist maskulin: -ling (der Frühling), -er bei Personen und Geräten (der Lehrer, der Computer), -eur bei Personen (der Friseur, der Ingenieur), -ismus, -or (der Tourismus, der Motor); außerdem Tage, Monate, Jahreszeiten.
 
 Verkleinerungsformen (Diminutive) mit -chen oder -lein sind immer neutral, bekommen oft einen Umlaut und verlieren ein End-e: der Hund → das Hündchen, das Haus → das Häuschen, die Katze → das Kätzchen. -chen ist heute häufiger; -lein klingt eher süddeutsch oder märchenhaft. Im Plural bleiben sie gleich: die Mädchen.
 

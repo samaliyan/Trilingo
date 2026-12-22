@@ -85,8 +85,8 @@ public final class GrammarExtrasTest {
         p.recordMistake("de-x", "Q2", "old", "b", T0 + 1);
         p.recordMistake("de-x", "Q3", "a", "b", T0 + 2);
         p.recordMistake("de-x", "Q2", "new", "b", T0 + 3);
-        p.rightAfterAll("Q1");
-        eq(3, p.mistakeCount(), "not the one kept last: nothing happens");
+        p.rightAfterAll("Q0");
+        eq(3, p.mistakeCount(), "a question without a mistake: nothing happens");
         p.rightAfterAll("Q2");
         eq("Q3 Q2 Q1", p.mistakes().get(0).question + " " + p.mistakes().get(1).question + " " + p.mistakes().get(2).question, "at its old place");
         eq("old", p.mistakes().get(1).given, "with its old answer");
@@ -95,6 +95,10 @@ public final class GrammarExtrasTest {
         p.recordMistake("de-x", "Q4", "a", "b", T0 + 4);
         p.rightAfterAll("Q4");
         eq(null, p.mistake("Q4"), "a new one is gone");
+        // five questions on one page: any of them, not only the one answered last
+        p.rightAfterAll("Q1");
+        eq(null, p.mistake("Q1"), "one kept before others goes too");
+        ok(p.mistake("Q3") != null && p.mistake("Q2") != null, "the others stay");
 
         // the daily review: one of two right moves it on, none does not
         GrammarProgress.State s = p.state("de-y");

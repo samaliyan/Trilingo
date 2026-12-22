@@ -227,6 +227,16 @@ public final class StudyTest {
         ok(!sep.contains("ab") && !sep.contains("aus") && !sep.contains("an"), "and the prefix is no word of its own: " + sep);
         sep = words(g.find("Bitte warten Sie auf dem Flur. Er kommt aus Köln, das Kind bittet um Hilfe.", "A1", w -> false));
         ok(!sep.contains("auskommen"), "aus Köln is no prefix: " + sep);
+        // a scanned text breaks its lines in the middle of a sentence; an empty line ends one
+        sep = words(g.find("Sie kommt aus\ndem Iran und geht auf\nden Markt. Er fährt mit\ndem Bus.", "A1", w -> false));
+        ok(!sep.contains("auskommen") && !sep.contains("aufgehen") && !sep.contains("mitfahren"), "the end of a line ends no clause: " + sep);
+        sep = words(g.find("Der Kurs fällt\nheute leider aus\n\nMorgen ist er wieder da.", "A1", w -> false));
+        ok(sep.contains("ausfallen"), "over two lines: " + sep);
+        // one prefix, one verb
+        sep = words(g.find("Alle Strandkörbe sahen gleich aus. Jeder bringt etwas zu essen mit.", "A1", w -> false));
+        ok(!sep.contains("ausgleichen") && !sep.contains("mitessen"), "one prefix is not used twice: " + sep);
+        sep = words(g.find("Die Schule fällt am 3. Mai aus.", "A1", w -> false));
+        ok(sep.contains("ausfallen") && !sep.contains("fallen"), "a date in the middle: " + sep);
         for (TextWords.Item i : g.find("Bitte warten Sie auf dem Flur.", "A1", w -> false)) ok(!i.word.equals("bitten"), "Bitte is not bitten");
 
         String text = "Gestern ging ich mit meiner Schwester durch die Stadt. Die Verwaltung hat die Genehmigung "
