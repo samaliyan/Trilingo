@@ -150,6 +150,25 @@ final class Lexicon {
         }
     }
 
+    /** The lists {@link WordCheck} asks. */
+    static final WordCheck.Lists LISTS = new WordCheck.Lists() {
+        @Override public Words words(Lang l) {
+            return Lexicon.words(l);
+        }
+
+        @Override public Nouns nouns() {
+            return Lexicon.nouns();
+        }
+
+        @Override public Dict dict(Lang l) {
+            return Lexicon.dict(l);
+        }
+
+        @Override public Resolver resolver() {
+            return Lexicon.resolver();
+        }
+    };
+
     static Nouns nouns() {
         return nouns;
     }

@@ -683,82 +683,167 @@ final class Grammar {
     }
 
     /**
-     * A Persian paragraph cut where a long German or English example follows a colon ("…: Ich sehe jeden Abend
-     * fern. …"): the example becomes a piece of its own, so it can stand on its own left-to-right line. Every
-     * character is kept: the pieces joined give the paragraph again. A paragraph without such an example is one piece.
+     * A Persian paragraph cut where a German or English example follows a colon ("…: Ich sehe jeden Abend
+     * fern. …", "…: der Computer، der Bus، das Taxi"): the example becomes a piece of its own, so it can stand on
+     * its own left-to-right line. A list may carry Persian glosses in brackets ("Guten Morgen (صبح)") and the words
+     * و، یا، نه، ولی between its German. Every character is kept: the pieces joined give the paragraph again. A
+     * paragraph without such an example is one piece.
      */
     static List<Piece> latinPieces(String para) {
         List<Piece> out = new ArrayList<>();
-        int from = 0, i = 0, n = para.length();
+        int from = 0, i = 0, depth = 0, n = para.length();
         while (i < n) {
-            int colon = para.indexOf(':', i);
-            if (colon < 0) break;
-            int s = colon + 1;
+            char c = para.charAt(i);
+            if (c == '(' || c == '«') depth++;
+            else if ((c == ')' || c == '»') && depth > 0) depth--;
+            if (c != ':' || depth > 0) {
+                i++;
+                continue;
+            }
+            int s = i + 1;
             while (s < n && para.charAt(s) == ' ') s++;
-            int e = s;
-            // up to the next Persian word (a Persian comma between German words belongs to the list)
-            while (e < n && (!isArabicBlock(para.charAt(e)) || para.charAt(e) == '،')) e++;
-            // the run ends at its last letter or digit, with the sentence's closing marks
-            int end = runEnd(para, s, e);
-            // a bracket opened in the run and closed only in the Persian text after it: the run stops before it
-            int open = unclosed(para, s, end);
-            if (open >= 0) end = runEnd(para, s, open);
-            // "I have a car. an قبل از …": words after the last full stop belong to the Persian sentence
-            String run = para.substring(s, end);
-            if (!run.isEmpty() && ".!?…".indexOf(run.charAt(run.length() - 1)) < 0) {
-                int stop = Math.max(Math.max(run.lastIndexOf(". "), run.lastIndexOf("! ")), run.lastIndexOf("? "));
-                if (stop > 0) {
-                    end = s + stop + 1;
-                    run = para.substring(s, end);
-                }
-            }
-            if (end > s && isLongLatin(run)) {
+            int end = exampleEnd(para, s);
+            if (end > s && isExample(para.substring(s, end))) {
                 if (s > from) out.add(new Piece(para.substring(from, s), false));
-                out.add(new Piece(run, true));
+                out.add(new Piece(para.substring(s, end), true));
                 from = end;
-            }
-            i = Math.max(colon + 1, end);
+                i = end;
+            } else i++;
         }
         if (from < n || out.isEmpty()) out.add(new Piece(para.substring(from), false));
         return out;
     }
 
-    /**
-     * Where a Latin run that starts at {@code s} ends, looking no further than {@code limit}: after its last
-     * letter or digit, with the closing marks that follow (". ! ? …", quotes, a ")" that closes a bracket of the run).
-     */
-    private static int runEnd(String p, int s, int limit) {
-        int end = s;
-        for (int k = s; k < limit; k++) if (isLatinLetter(p.charAt(k)) || Character.isDigit(p.charAt(k))) end = k + 1;
-        while (end < limit) {
-            char c = p.charAt(end);
-            if (".!?…\"“”'’".indexOf(c) >= 0 || c == ')' && unclosed(p, s, end) >= 0) end++;
-            else break;
+    /** Where the example list or sentences that start at {@code s} end ({@code s} when there is none). */
+    private static int exampleEnd(String p, int s) {
+        int end = s, pos = s, n = p.length();
+        while (pos < n) {
+            int stop = itemEnd(p, pos);
+            int german = germanEnd(p, pos, stop);
+            if (german <= pos) break;
+            if (!onlyMarks(p, german, stop)) {
+                // a sentence that goes on in Persian is a Persian sentence with German words in it; only a first
+                // example closed by its own mark or bracket ("Ich will gehen (می‌خواهم بروم) و بعد") stands alone
+                if (pos == s && ".!?…)\"”".indexOf(p.charAt(german - 1)) >= 0) end = german;
+                break;
+            }
+            // "…؛ Wohin? جهت را می‌پرسد": a question word the Persian goes on about is not one more example
+            if (pos > s && p.charAt(german - 1) == '?' && p.substring(pos, german).indexOf(' ') < 0) {
+                int k = stop;
+                while (k < n && p.charAt(k) == ' ') k++;
+                if (k < n && hasPersian(p.substring(k, k + 1))) break;
+            }
+            end = german;
+            pos = stop;
+            while (pos < n && " ،؛/".indexOf(p.charAt(pos)) >= 0) pos++;
         }
         return end;
     }
 
-    /** The first "(" in {@code p[s, end)} that is not closed in it, or -1. */
-    private static int unclosed(String p, int s, int end) {
-        java.util.ArrayDeque<Integer> open = new java.util.ArrayDeque<>();
-        for (int k = s; k < end; k++) {
-            if (p.charAt(k) == '(') open.push(k);
-            else if (p.charAt(k) == ')' && !open.isEmpty()) open.pop();
+    /** Where the list item (or sentence) starting at {@code pos} ends: at the next separator outside brackets. */
+    static int itemEnd(String p, int pos) {
+        int depth = 0, n = p.length();
+        for (int k = pos; k < n; k++) {
+            char c = p.charAt(k);
+            if (c == '(' || c == '«') depth++;
+            else if ((c == ')' || c == '»') && depth > 0) depth--;
+            if (depth > 0) continue;
+            if (c == '،' || c == '؛') return k;
+            if (c == '/' && k > pos && p.charAt(k - 1) == ' ' && k + 1 < n && p.charAt(k + 1) == ' ') return k;
+            if (sentenceEnds(p, k)) return k + 1;
         }
-        return open.isEmpty() ? -1 : open.peekLast();
+        return n;
     }
 
-    /** At least three words with Latin letters ("Ich will heute fernsehen."), not a list of single words. */
-    private static boolean isLongLatin(String run) {
+    /** ". ! ? …" that ends a sentence: not in "3. Mai", "z. B." or "4.000". */
+    private static boolean sentenceEnds(String p, int k) {
+        char c = p.charAt(k);
+        if (".!?…".indexOf(c) < 0 || k + 1 < p.length() && p.charAt(k + 1) != ' ') return false;
+        if (c != '.') return true;
+        int w = k;
+        while (w > 0 && p.charAt(w - 1) != ' ') w--;
+        String before = p.substring(w, k);
+        return !(before.length() == 1 && Character.isLetter(before.charAt(0)))
+                && !(!before.isEmpty() && Character.isDigit(before.charAt(before.length() - 1)));
+    }
+
+    private static final List<String> CONNECTORS = Arrays.asList("و", "یا", "نه", "ولی");
+
+    /** The end of the German or English at the start of {@code p[pos, stop)} ({@code pos} when there is none). */
+    private static int germanEnd(String p, int pos, int stop) {
+        int end = pos, k = pos;
+        boolean any = false;
+        while (k < stop) {
+            char c = p.charAt(k);
+            if (c == ' ') {
+                k++;
+                continue;
+            }
+            if (c == '(') {                                  // a gloss, whole (Persian inside is fine)
+                int depth = 0, close = -1;
+                for (int j = k; j < stop && close < 0; j++) {
+                    if (p.charAt(j) == '(') depth++;
+                    else if (p.charAt(j) == ')' && --depth == 0) close = j;
+                }
+                if (close < 0 || !any) break;
+                k = close + 1;
+                end = k;
+                continue;
+            }
+            int w = k + 1;
+            while (w < stop && p.charAt(w) != ' ' && p.charAt(w) != '(') w++;
+            String word = p.substring(k, w);
+            if (hasPersian(word)) {
+                if (!any || !CONNECTORS.contains(word)) break;
+                k = w;                                       // taken only when German follows
+                continue;
+            }
+            for (int j = 0; j < word.length(); j++) any |= isLatinLetter(word.charAt(j)) || word.charAt(j) >= '0' && word.charAt(j) <= '9';
+            end = w;
+            k = w;
+        }
+        return any ? end : pos;
+    }
+
+    /** A Latin example as it is read aloud: without its Persian notes and joining words. */
+    static String spoken(String latin) {
+        StringBuilder b = new StringBuilder();
+        int depth = 0, open = 0;
+        for (int i = 0; i < latin.length(); i++) {
+            char c = latin.charAt(i);
+            if (c == '(' && depth++ == 0) open = b.length();
+            b.append(c);
+            if (c == ')' && depth > 0 && --depth == 0 && hasPersian(b.substring(open))) b.setLength(open);
+        }
+        return b.toString().replaceAll("(?<![\\p{L}])(و|یا|نه|ولی)(?![\\p{L}])", " ").replace('،', ',').replace('؛', ';')
+                .replaceAll("[ \\t]+", " ").replaceAll(" ([,;.!?])", "$1").trim();
+    }
+
+    private static boolean hasPersian(String s) {
+        for (int i = 0; i < s.length(); i++) {
+            char c = s.charAt(i);
+            if (Character.isLetterOrDigit(c) && Character.UnicodeBlock.of(c) == Character.UnicodeBlock.ARABIC) return true;
+        }
+        return false;
+    }
+
+    private static boolean onlyMarks(String p, int from, int to) {
+        for (int k = from; k < to; k++) if (" .!?…\"”’".indexOf(p.charAt(k)) < 0 && p.charAt(k) != 0x200E) return false;
+        return true;
+    }
+
+    /** A list of at least two items, or a phrase of at least three words: worth a line of its own. */
+    private static boolean isExample(String run) {
         int letters = 0;
         for (int i = 0; i < run.length(); i++) if (isLatinLetter(run.charAt(i))) letters++;
-        return letters >= 6 && run.trim().split("\\s+").length >= 3;
-    }
-
-    private static boolean isArabicBlock(char c) {
-        Character.UnicodeBlock b = Character.UnicodeBlock.of(c);
-        return b == Character.UnicodeBlock.ARABIC || b == Character.UnicodeBlock.ARABIC_PRESENTATION_FORMS_A
-                || b == Character.UnicodeBlock.ARABIC_PRESENTATION_FORMS_B || c == 0x200C || c == '«' || c == '»';
+        int words = 0;
+        for (String w : run.replaceAll("\\([^)]*\\)", " ").split("[\\s،؛]+")) if (!w.isEmpty() && !hasPersian(w) && !w.equals("/")) words++;
+        int items = 0;
+        for (int k = 0; k < run.length(); items++) {
+            k = itemEnd(run, k);
+            while (k < run.length() && " ،؛/".indexOf(run.charAt(k)) >= 0) k++;
+        }
+        return letters >= 6 && words >= 3 || items >= 2 && letters >= 4;
     }
 
     /** True when the lesson is about {@code word}: the "Grammar" button of that word would list it. */

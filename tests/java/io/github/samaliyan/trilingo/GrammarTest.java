@@ -414,8 +414,10 @@ public final class GrammarTest {
                     for (Grammar.Piece piece : Grammar.latinPieces(p)) {
                         b.append(piece.text);
                         if (piece.latin) {
+                            // Persian only in a bracketed gloss, or a word joining two examples
+                            String outside = piece.text.replaceAll("\\([^()]*\\)", " ").replaceAll("(?<![\\p{L}])(و|یا|نه|ولی)(?![\\p{L}])", " ");
                             boolean persianLetter = false;
-                            for (char ch : piece.text.toCharArray())
+                            for (char ch : outside.toCharArray())
                                 persianLetter |= Character.isLetter(ch) && Character.UnicodeBlock.of(ch) == Character.UnicodeBlock.ARABIC;
                             ok(!persianLetter && !piece.text.trim().isEmpty(), l.id + ": Latin piece is Latin: " + piece.text);
                             int depth = 0;
@@ -465,12 +467,15 @@ public final class GrammarTest {
         eq(1, Grammar.latinPieces("پیشوند: ab و an.").size(), "a single word stays in the text");
         eq("ab، an، auf، aus.", Grammar.latinPieces("پیشوندهای رایج: ab، an، auf، aus. در تلفظ").get(1).text, "a German list on its own line");
         ps = Grammar.latinPieces("مثل: an apple، an hour (h خوانده نمی‌شود)");
-        eq("an apple، an hour", ps.get(1).text, "a bracket closed in Persian stays with the Persian text");
+        eq("an apple، an hour (h خوانده نمی‌شود)", ps.get(1).text, "a bracketed note stays with its example");
         eq(1, Grammar.latinPieces("فقط فارسی: بدون مثال.").size(), "no example");
         ps = Grammar.latinPieces("• با فعل مُدال، فعل در آخر جمله کامل می‌ماند: Ich will heute fernsehen.");
         eq("Ich will heute fernsehen.", ps.get(ps.size() - 1).text, "example at the end of a bullet");
         ps = Grammar.latinPieces("مثال: Ich will gehen (می‌خواهم بروم) و بعد");
-        for (Grammar.Piece x : ps) if (x.latin) ok(!x.text.contains("("), "an open bracket stays with the Persian: " + x.text);
+        eq("Ich will gehen (می‌خواهم بروم)", ps.get(1).text, "the translation in brackets stays with its example");
+        eq("I'm cold, I'm right.", Grammar.spoken("I'm cold (سردم است)، I'm right (حق با من است)."), "read aloud without the Persian");
+        eq("go → went, see → saw", Grammar.spoken("go → went، see → saw (درس بعدی)"), "a note at the end is not read");
+        prose(g);
         Grammar.Lesson sep = g.get("de-separable-verbs");
         boolean anyLatin = false;
         for (Grammar.Piece x : Grammar.latinPieces(sep.body(Lang.FA).get(0))) anyLatin |= x.latin;
@@ -706,5 +711,51 @@ public final class GrammarTest {
         ok(!broken.done(id), "damaged file: starts empty");
         File[] kept = FileStore.damagedDir(f).listFiles();
         ok(kept != null && kept.length == 1, "damaged file kept aside");
+    }
+
+    /** Persian explanations with German in them: each line has its direction, nothing of the text is lost. */
+    private static void prose(Grammar g) throws IOException {
+        // the screenshot: a tip that starts with a German word was drawn left to right
+        String frau = "Frau و Herr فقط با نام خانوادگی می‌آیند: Frau Keller، Herr Brandt؛ هیچ‌وقت با اسم کوچک.";
+        String[] lines = Prose.readable("•  " + frau).split("\n");
+        eq(4, lines.length, "Frau/Herr: heading, two names, the rest");
+        ok(lines[0].charAt(0) == Prose.RLM && lines[1].charAt(0) == Prose.LRM && lines[2].charAt(0) == Prose.LRM
+                && lines[3].charAt(0) == Prose.RLM, "Frau/Herr: right to left, the names left to right");
+        ok(lines[1].endsWith("Frau Keller") && lines[2].endsWith("Herr Brandt"), "one name a line");
+        eq(Arrays.asList("der Käse, der Reis, der Honig", "das Brot, das Obst"),
+                Prose.rows("der Käse، der Reis، der Honig؛ das Brot، das Obst"), "a group a line");
+        eq(Arrays.asList("sehr (خیلی)", "nicht so (نه چندان):", "Die Küche ist richtig groß."),
+                Prose.rows("sehr (خیلی)، nicht so (نه چندان): Die Küche ist richtig groß."), "the sentence after a colon");
+        String wo = Prose.readable("Wo? جا را می‌پرسد: Ich bin im Kino؛ Wohin? جهت را می‌پرسد: Ich gehe ins Kino.");
+        ok(wo.split("\n").length == 4 && wo.contains("Ich bin im Kino\n" + Prose.RLM),
+                "a question word the Persian goes on about stays with the Persian: " + wo);
+
+        eq(Arrays.asList(0), Prose.persianStarts("du را برای دوستان و خانواده به کار می‌برند."), "Persian that starts with du");
+        eq(Arrays.asList(5), Prose.persianStarts("Haus\ndu را برای دوستان و خانواده به کار می‌برند."), "only the Persian paragraph");
+        for (String t : new String[]{"das Haus = خانه", "I am going home (دارم می‌روم).", "Hello, how are you?",
+                "سلام به همه‌ی دوستان Haus", "", Prose.RLM + "du را برای دوستان و خانواده به کار می‌برند."})
+            ok(Prose.persianStarts(t).isEmpty(), "no mark needed: " + t);
+
+        List<String> all = new ArrayList<>();
+        try (java.io.BufferedReader in = new java.io.BufferedReader(new java.io.InputStreamReader(
+                new FileInputStream("app/src/main/assets/class_starten_a1.txt"), "UTF-8"))) {
+            for (String line; (line = in.readLine()) != null; )
+                if (line.startsWith("tip: ")) all.add(line.substring(5).split(" \\| ")[0]);
+        }
+        ok(all.size() > 50, "the class tips are read: " + all.size());
+        for (Grammar.Lesson l : g.all()) all.addAll(l.body(Lang.FA));
+        for (String p : all) {
+            String out = Prose.readable(p);
+            // separators become line breaks; every letter and digit stays, in order
+            eq(lettersOf(p), lettersOf(out), "nothing lost: " + p);
+            if (out.equals(p)) continue;
+            for (String line : out.split("\n")) ok(line.charAt(0) == Prose.RLM || line.charAt(0) == Prose.LRM, "each line has a direction: " + p);
+        }
+    }
+
+    private static String lettersOf(String s) {
+        StringBuilder b = new StringBuilder();
+        for (int i = 0; i < s.length(); i++) if (Character.isLetterOrDigit(s.charAt(i))) b.append(s.charAt(i));
+        return b.toString();
     }
 }

@@ -594,12 +594,12 @@ public final class LessonActivity extends Activity {
             TextView tv = ui.text(piece.latin ? 17 : 16, ui.text, piece.latin ? Ui.MEDIUM : Ui.REGULAR);
             tv.setLineSpacing(0, ex == Lang.FA && !piece.latin ? 1.45f : 1.3f);
             if (piece.latin) {
-                tv.setText(t);
+                tv.setText(String.join("\n", Prose.rows(t)));          // one example a line
                 GrammarViews.direction(tv, Lang.EN);
                 tv.setTextIsSelectable(true);
                 tv.setPadding(ui.dp(12), ui.dp(8), ui.dp(12), ui.dp(8));
                 tv.setBackground(ui.round(ui.bg, 12));
-                col.addView(say(tv, t, lesson.lang), Page.full(ui.dp(6), ui.dp(6)));
+                col.addView(say(tv, Grammar.spoken(t), lesson.lang), Page.full(ui.dp(6), ui.dp(6)));
             } else {
                 GrammarViews.show(tv, t, ex);
                 if (bullet) {
@@ -1468,7 +1468,7 @@ public final class LessonActivity extends Activity {
         boolean first = true;
         for (String line : lesson.summary(sl)) {
             TextView t = ui.text(16, ui.text, Ui.REGULAR);
-            GrammarViews.show(t, line, sl);
+            GrammarViews.prose(t, line, sl, ui.accent);
             t.setLineSpacing(0, sl == Lang.FA ? 1.45f : 1.3f);
             t.setTextIsSelectable(true);
             if (sl == Lang.FA) t.setPadding(0, 0, ui.dp(6), 0);
@@ -1797,7 +1797,7 @@ public final class LessonActivity extends Activity {
         for (String p : lesson.body(ex)) {
             boolean bullet = p.startsWith("•");
             TextView t = ui.text(16, ui.text, Ui.REGULAR);
-            GrammarViews.show(t, p, ex);
+            GrammarViews.prose(t, p, ex, ui.accent);
             t.setLineSpacing(0, ex == Lang.FA ? 1.45f : 1.3f);
             if (bullet) {
                 if (ex == Lang.FA) t.setPadding(0, 0, ui.dp(6), 0);

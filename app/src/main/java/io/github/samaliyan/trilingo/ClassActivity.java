@@ -1296,9 +1296,8 @@ public final class ClassActivity extends Activity {
             tb.addView(heading(getString(R.string.class_tips_title)), Page.full(0, ui.dp(6)));
             for (ClassBook.Prompt t : k.tips) {
                 TextView line = ui.text(15, ui.text, Ui.REGULAR);
-                line.setText("•  " + t.in(explain));
-                line.setLineSpacing(0, 1.2f);
-                Ui.bidi(line);
+                line.setLineSpacing(0, 1.3f);
+                GrammarViews.prose(line, "•  " + t.in(explain), explain, ui.accent);
                 tb.addView(line, Page.full(ui.dp(4), 0));
             }
             c.addView(tb, Page.full(ui.dp(10), 0));
@@ -1951,9 +1950,8 @@ public final class ClassActivity extends Activity {
                 + (log.done(id) ? ", " + getString(R.string.learn_step_done) : ""));
         card.addView(h, Page.full());
         TextView task = ui.text(15, ui.text, Ui.REGULAR);
-        task.setText(k.writing.get(i).in(explain));
         task.setLineSpacing(0, 1.25f);
-        Ui.bidi(task);
+        GrammarViews.prose(task, k.writing.get(i).in(explain), explain, ui.accent);
         card.addView(task, Page.full(ui.dp(6), 0));
         EditText in = new EditText(this);
         in.setHint(R.string.class_writing_hint);

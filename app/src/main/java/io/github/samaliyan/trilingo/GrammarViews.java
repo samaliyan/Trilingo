@@ -45,6 +45,32 @@ final class GrammarViews {
         direction(t, lang);
     }
 
+    /**
+     * An explanation with German or English in it: in Persian each example stands on left-to-right lines of its
+     * own, in {@code accent} (see {@link Prose#readable}); in English or German as it is.
+     */
+    static void prose(TextView t, String text, Lang lang, int accent) {
+        if (lang != Lang.FA) {
+            show(t, text, lang);
+            return;
+        }
+        StringBuilder b = new StringBuilder();
+        for (String p : text.split("\n", -1)) {
+            if (b.length() > 0) b.append('\n');
+            if (!p.isEmpty()) b.append(Prose.readable(p));
+        }
+        android.text.SpannableString s = new android.text.SpannableString(b);
+        for (int from = 0, to; from < b.length(); from = to + 1) {
+            to = b.indexOf("\n", from);
+            if (to < 0) to = b.length();
+            if (to > from && b.charAt(from) == Prose.LRM) s.setSpan(new android.text.style.ForegroundColorSpan(accent), from, to, 0);
+        }
+        t.setText(s);
+        t.setTextDirection(View.TEXT_DIRECTION_FIRST_STRONG);
+        t.setTextAlignment(View.TEXT_ALIGNMENT_GRAVITY);
+        t.setGravity(Gravity.START);
+    }
+
     /** A lesson in a list: its title in the explanation language, level and topic below, an arrow on the right. */
     static View row(Activity a, Ui ui, Grammar.Lesson l, Lang explain, boolean withLanguage, View.OnClickListener click) {
         LinearLayout row = new LinearLayout(a);

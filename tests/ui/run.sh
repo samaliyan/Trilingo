@@ -423,6 +423,15 @@ shot 02c_corrected_german 1
 expect "Schmetterling" "^Schmetterling$"
 scroll_to "butterfly" "(?i)butterfly"   # 1.25: the word group row and taller rows push it down
 expect "butterfly" "(?i)butterfly"
+# 2.01: a word in no dictionary is not translated: the words it may be, the service's guess only when asked
+clear_field
+type_text "kumm"
+wait_for "not a word" "^“kumm” is not a word we know$" 20
+expect "komm offered" "^komm$"
+expect_not "no made-up meaning" ".*(تقدیر|کوم).*"
+shot 02d_unknown_word 0.5
+tap "komm" "^komm$"
+wait_for "komm translated" "(?i)^come.*" 20
 # 1.9: two mistakes and sound-alike letters are understood; more spellings to choose from
 clear_field
 type_text "Kuehlschrank"
@@ -2307,6 +2316,16 @@ sleep 1
 clear_field
 sleep 1
 wait_for "the list again" "^Everything in one place$" 5
+scroll_to "the Lektionen again" "^Lektion 1, .*"
+scroll_top
+# 2.01: "Good to know" of a Lektion: the Persian right to left, each German example on a line of its own
+tap "Lektion 1" "^Lektion 1, .*"
+sleep 1.5
+scroll_to "Good to know" "^Good to know$"
+adb shell input swipe 540 1500 540 700 600; sleep 1
+shot 26w_good_to_know 1
+back
+wait_for "back on the list" "^Search the book: a word, a question, a subject$" 5
 scroll_to "the Lektionen again" "^Lektion 1, .*"
 scroll_top
 # 2.00: everything in one place: all the questions of the book, then all the verbs with a prefix

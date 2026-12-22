@@ -32,37 +32,6 @@ final class Spelling {
     }
 
     /**
-     * The service did not translate an unknown word, it only spelled it again in another language by the sound
-     * (kumm → English "cum"): the source language's list does not know the word, the service has no dictionary
-     * entry for it, and every translation that is not Persian is the word itself or one of its close spellings in
-     * that language. Such an answer is no translation (its Persian is a guess too): it is taken as the word only
-     * repeated. {@code words} gives a language's list.
-     */
-    static boolean soundGuess(Lookup l, java.util.function.Function<Lang, Words> words, Nouns nouns) {
-        if (l == null || l.source == null || l.source == Lang.FA) return false;
-        String q = Text.clean(l.query);
-        if (q.length() < 3 || q.contains(" ") || Text.hasPersian(q)) return false;
-        Words own = words.apply(l.source);
-        if (own == null || known(own, q)) return false;
-        // a German noun the word list lacks (Kondor, Kobalt, Fresko) is a word, though its English is spelled close
-        if (l.source == Lang.DE && (nouns == null || nouns.lookup(q) != null)) return false;
-        boolean respelled = false;
-        for (Lookup.Result r : l.results) {
-            if (!r.senses.isEmpty()) return false;            // a dictionary entry: the service knows the word
-            if (r.lang == Lang.FA || r.lang == l.source) continue;
-            String t = Text.clean(r.text);
-            if (Text.key(t).equals(Text.key(q))) continue;
-            Words w = words.apply(r.lang);
-            if (w == null || t.isEmpty() || t.contains(" ")) return false;
-            boolean close = false;
-            for (Candidate c : candidates(w, q, 3)) close |= c.cost < 1.0 && Text.key(c.word).equals(Text.key(t));
-            if (!close) return false;
-            respelled = true;
-        }
-        return respelled;
-    }
-
-    /**
      * A real word, not a typo: in the list; a Persian verb form of a known verb (میروم، نخریدم، بروید); a British
      * spelling of a known American word (colour, organise, centre, travelling, licence, catalogue).
      */
@@ -158,6 +127,16 @@ final class Spelling {
         return candidates(w, typed, max, 3);
     }
 
+    /** Words no correction offers (kumm is komm, not an English vulgarity); typed as they are, they are looked up. */
+    private static final java.util.Set<String> RUDE = new java.util.HashSet<>(java.util.Arrays.asList(
+            "cum", "cums", "cunt", "fuck", "fucks", "fucked", "fucking", "cock", "cocks", "dick", "dicks", "slut", "sluts",
+            "whore", "whores", "porn", "porno", "tits", "fick", "ficken", "fickt", "fotze", "wichse", "wichsen", "hure",
+            "huren", "nutte", "nutten"));
+
+    static boolean rude(String word) {
+        return word != null && RUDE.contains(word.toLowerCase(Locale.ROOT));
+    }
+
     /** As above; in a sentence two-letter words are corrected too (how ar you). */
     private static List<Candidate> candidates(Words w, String typed, int max, int minLength) {
         List<Candidate> out = new ArrayList<>();
@@ -195,7 +174,7 @@ final class Spelling {
         List<String> seen = new ArrayList<>();
         for (Candidate c : all) {
             String k = c.word.toLowerCase(Locale.ROOT);
-            if (seen.contains(k) || k.equals(low)) continue;
+            if (seen.contains(k) || k.equals(low) || rude(k)) continue;
             seen.add(k);
             out.add(c);
             if (out.size() >= max) break;
@@ -281,6 +260,9 @@ final class Spelling {
             case DE:
                 // typed without umlauts: schoen, Kuehlschrank
                 x = x.replace("ae", "ä").replace("oe", "ö").replace("ue", "ü");
+                // as heard: shule (Schule), arbait (Arbeit), doitsch (deutsch)
+                if (!x.contains("sch")) x = x.replace("sh", "sch");
+                x = x.replace("ai", "ei").replace("oi", "eu");
                 x = x.replace("ß", "ss").replace("ph", "f").replace("th", "t").replace("dt", "t").replace("ck", "k")
                         .replace("tz", "z").replace("äu", "eu").replace('ä', 'e').replace('v', 'f').replace('y', 'i')
                         .replace("ie", "i").replace("ah", "a").replace("eh", "e").replace("ih", "i").replace("oh", "o")
@@ -339,6 +321,8 @@ final class Spelling {
         // English: a silent h (which, whether) or a silent e at the end (hous → house)
         if (l == Lang.EN && c == 'h' && i > 0 && "cstwgp".indexOf(s.charAt(i - 1)) >= 0) return 0.5;
         if (l == Lang.EN && c == 'e' && i == s.length() - 1) return 0.5;
+        // German: a final t is often not heard (nich, is, jetz)
+        if (l == Lang.DE && c == 't' && i == s.length() - 1) return 0.7;
         return "aeiou".indexOf(c) >= 0 ? 0.8 : 1;
     }
 
@@ -351,7 +335,7 @@ final class Spelling {
     }
 
     private static final String[] SAME_FA = {"سصث", "زذضظ", "تط", "هح", "قغ", "اعأآ", "یئ", "وؤ", "جچحخ", "کگ", "بپ", "رز"};
-    private static final String[] SAME_DE = {"aä", "oö", "uü", "sß", "fv", "iy", "eä", "kc", "zc"};
+    private static final String[] SAME_DE = {"aä", "oö", "uü", "sß", "fv", "vw", "iy", "eä", "kc", "zc"};
     private static final String[] SAME_EN = {"kc", "sz", "iy", "fv"};
 
     /** Letters people mix up because they sound (or look) the same. */

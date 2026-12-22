@@ -725,6 +725,11 @@ public final class ScanActivity extends Activity implements TextToSpeech.OnInitL
             if (gen != generation || isDestroyed()) return;
             // translated on the phone: the built-in dictionary's entry, when there is one, is richer
             if (l != null && OnDevice.SERVICE.equals(l.service) && Lexicon.dictionary(word, src, true, 0) != null) l = null;
+            // a word nothing knows (read wrongly from the picture, or no word): the answer is a guess
+            if (l != null && LookupFlow.noMeaning(l)) {
+                res.setText(R.string.word_not_found);
+                return;
+            }
             if (l == null) {
                 Lookup d = Lexicon.dictionary(word, src, true, System.currentTimeMillis());
                 if (d == null) {

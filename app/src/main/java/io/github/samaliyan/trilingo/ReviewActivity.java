@@ -1185,7 +1185,7 @@ public final class ReviewActivity extends Activity {
         if (explain != null && !explain.isEmpty()) {
             Lang el = new Store(this).explainLang();
             TextView e = ui.text(14, ui.text, Ui.REGULAR);
-            GrammarViews.show(e, explain, el);
+            GrammarViews.prose(e, explain, el, ui.accent);
             e.setLineSpacing(0, 1.25f);
             e.setBackground(ui.round(ui.accentSoft, 12));
             e.setPadding(ui.dp(12), ui.dp(8), ui.dp(12), ui.dp(8));

@@ -200,12 +200,35 @@ final class Ui {
     }
 
     TextView text(float sp, int color, Typeface face) {
-        TextView t = new TextView(ctx);
+        TextView t = new Marked(ctx);
         t.setTextSize(TypedValue.COMPLEX_UNIT_SP, sp * scale);
         t.setTextColor(color);
         t.setTypeface(face);
         t.setIncludeFontPadding(false);
         return t;
+    }
+
+    /**
+     * The app's text view: a Persian paragraph is set right-to-left even when it starts with a German word
+     * (Android takes the direction from the first letter, which scrambled "Frau و Herr …").
+     */
+    private static final class Marked extends TextView {
+        Marked(Context c) {
+            super(c);
+        }
+
+        @Override public void setText(CharSequence text, BufferType type) {
+            super.setText(marked(text), type);
+        }
+    }
+
+    /** {@code text} with a right-to-left mark before each paragraph that needs one (see Prose.persianStarts). */
+    static CharSequence marked(CharSequence text) {
+        java.util.List<Integer> starts = Prose.persianStarts(text);
+        if (starts.isEmpty()) return text;
+        android.text.SpannableStringBuilder b = new android.text.SpannableStringBuilder(text);
+        for (int i = starts.size() - 1; i >= 0; i--) b.insert((int) starts.get(i), String.valueOf(Prose.RLM));
+        return b;
     }
 
     /** Sets {@code t}'s text size to {@code sp} times the chosen text size (for views not made by {@link #text}). */

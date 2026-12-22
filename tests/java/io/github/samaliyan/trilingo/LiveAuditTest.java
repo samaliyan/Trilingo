@@ -57,7 +57,7 @@ public class LiveAuditTest {
             audit5();
             audit6();
             pluralForms();
-            soundGuesses(en, de, nouns);
+            unknownWords(en, de, nouns);
         bigList1();
         } finally {
             eng.shutdown();
@@ -380,23 +380,48 @@ public class LiveAuditTest {
         ok(roots.contains("essen"), "Essen (also the infinitive essen): its verb stays " + roots);
     }
 
-    /** The screenshot: kumm (German chosen) came back as English "cum" and Persian تقدیر, a guess by the sound. */
-    static void soundGuesses(Words en, Words de, Nouns nouns) throws IOException {
-        java.util.function.Function<Lang, Words> lists = x -> x == Lang.EN ? en : x == Lang.DE ? de : null;
-        ok(Spelling.soundGuess(de("kumm", g("cum", null), g("تقدیر", null)), lists, nouns), "kumm → cum: only spelled again by the sound");
-        ok(Spelling.soundGuess(de("Kumm", g("Cum", null), g("تقدیر", null)), lists, nouns), "Kumm → Cum: the same with a capital");
-        eq("komm", Spelling.phrase(de, "kumm"), "kumm: the closest German word, shown instead");
-        // a translation that is no spelling of the word, a known word, a dictionary entry: real translations
-        ok(!Spelling.soundGuess(de("kumm", g("comb", null), g("شانه", null)), lists, nouns), "kumm → comb: a translation, not the sound");
-        ok(!Spelling.soundGuess(de("komm", g("come", null), g("بیا", null)), lists, nouns), "komm: a known word");
-        ok(!Spelling.soundGuess(de("kumm", g("cum", dj("kumm", "verb", "come")), g("تقدیر", null)), lists, nouns),
-                "kumm with a dictionary entry: the service knows it");
-        ok(!Spelling.soundGuess(de("kumm", g("kumm", null), g("کوم", null)), lists, nouns), "only repeated: an echo, not this case");
-        ok(!Spelling.soundGuess(de("Schmeterling", g("Butterfly", null), g("پروانه", null)), lists, nouns), "a typo translated: not by the sound");
-        // German nouns the word list lacks, with an English word spelled close: words, not guesses by the sound
-        for (String[] c : new String[][]{{"Kondor", "Condom"}, {"Kobalt", "Kobold"}, {"Karbon", "Carton"}, {"Fresko", "Freak"},
-                {"Sandale", "Sandals"}})
-            ok(!Spelling.soundGuess(de(c[0], g(c[1], null), g("واژه", null)), lists, nouns), c[0] + ": a German noun, not by the sound");
+    /**
+     * The screenshot: kumm came back as "cum" and تقدیر. A word nothing knows is not translated at all; the
+     * words it may be are offered, and only a nearly certain typo is replaced.
+     */
+    static void unknownWords(Words en, Words de, Nouns nouns) throws IOException {
+        WordCheck.Lists lists = new WordCheck.Lists() {
+            public Words words(Lang l) { return l == Lang.EN ? en : l == Lang.DE ? de : null; }
+            public Nouns nouns() { return nouns; }
+            public Dict dict(Lang l) { return null; }
+            public Resolver resolver() { return null; }
+        };
+        // whatever the service makes of them: a sound written in Persian letters, another word
+        for (String[] c : new String[][]{{"kumm", "cum"}, {"Kumm", "Kumm"}, {"nain", "nain"}, {"hallu", "hallu"},
+                {"dange", "danger"}, {"nich", "not"}, {"scheen", "shee"}, {"gehn", "go"}, {"vrim", "vrim"}})
+            ok(WordCheck.notAWord(de(c[0], g(c[1], null), g("واژه", null)), null, lists), c[0] + ": not a word");
+        ok(WordCheck.notAWord(de("isch", g("Ish", null), g("ایش", null)), null, lists), "isch: rare in the list and only sounded out");
+        // real words: known, a dictionary entry, a German noun the word list lacks, a made verb, a phrase, Persian
+        for (String w : new String[]{"komm", "gut", "Haus", "because", "Kondor", "Kobalt", "Sandale", "anräumen"})
+            ok(!WordCheck.notAWord(de(w, g("x", null), g("واژه", null)), null, lists), w + ": a word");
+        // names are written as they sound, and are no guesses
+        for (String w : new String[]{"Iran", "iran", "London", "Berlin", "Monday", "Mehdi", "Österreich"})
+            ok(!WordCheck.notAWord(de(w, g(w, null), g("نام", null)), null, lists), w + ": a name");
+        ok(!WordCheck.notAWord(de("kumm", g("come", dj("kumm", "verb", "come")), g("بیا", null)), null, lists),
+                "a dictionary entry of the service: it knows the word");
+        ok(!WordCheck.notAWord(de("ich kumm", g("I come", null), g("می‌آیم", null)), null, lists), "a phrase is translated as before");
+
+        eq("komm", WordCheck.near("kumm", null, "", lists).get(0).word, "kumm: komm offered first");
+        ok(WordCheck.sure("kumm", WordCheck.near("kumm", null, "", lists), "") == null, "kumm: offered, not replaced");
+        for (Spelling.Candidate c : WordCheck.near("kumm", null, "cum", lists))
+            ok(!Spelling.rude(c.word), "no vulgar word offered: " + c.word);
+        for (String[] c : new String[][]{{"Schmeterling", "Schmetterling"}, {"gutt", "gut"}, {"nain", "nein"}, {"shule", "schule"},
+                {"arbait", "Arbeit"}, {"doitsch", "deutsch"}, {"fraitag", "Freitag"}, {"vasser", "Wasser"}, {"anzeihen", "anziehen"},
+                {"tommorow", "tomorrow"}, {"becuase", "because"}, {"Wohnug", "Wohnung"}}) {
+            String s = WordCheck.sure(c[0], WordCheck.near(c[0], null, "", lists), "");
+            ok(s != null && s.equalsIgnoreCase(c[1]), c[0] + ": a clear typo, " + c[1] + " (" + s + ")");
+        }
+        for (String w : new String[]{"kumm", "nich", "buk", "hallu", "dange", "frow", "Mehdi"}) {
+            String s = WordCheck.sure(w, WordCheck.near(w, null, "", lists), "");
+            ok(s == null, w + ": more than one reading, nothing replaced (" + s + ")");
+        }
+        ok(WordCheck.sure("nich", WordCheck.near("nich", null, "nich", lists), "nich") == null,
+                "the service repeating the word is no suggestion");
     }
 
     /** A noun's plural that is also a verb form (Stifte: die Stifte, ich stifte): typed with a capital, the noun. */

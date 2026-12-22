@@ -165,6 +165,10 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
                 MainActivity.this.showMessage(title, hint, retry);
             }
 
+            @Override public void showUnknown(String typed, List<String> near) {
+                MainActivity.this.showUnknown(typed, near);
+            }
+
             @Override public void showRecent() {
                 MainActivity.this.showRecent();
             }
@@ -807,6 +811,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             if (heard != null && (suggestion != null || !Spelling.known(Lexicon.words(l.source), Text.clean(l.query)))) suggestion = heard;
         }
         boolean suggestionCard = corrected || suggestion != null;
+        if (flow.isServiceGuess(l)) content.addView(guessNote());
         if (corrected) content.addView(correctedRow(l));
         else if (suggestion != null) content.addView(suggestionRow(suggestion));
         if (suggestionCard) {
@@ -1446,6 +1451,79 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
     }
 
     /** "Did you mean house?" — tap to look up the corrected word instead. */
+    /**
+     * A word that is in no dictionary (kumm, isch): no translation, which would only be a guess; the words it
+     * may be, and the service's guess when asked for.
+     */
+    private void showUnknown(String typed, List<String> near) {
+        shown = null;
+        content.removeAllViews();
+        LinearLayout box = column();
+        box.setBackground(ui.round(ui.surface, 18));
+        box.setPadding(ui.dp(18), ui.dp(18), ui.dp(18), ui.dp(8));
+        TextView t = ui.text(17, ui.text, Ui.MEDIUM);
+        t.setText(getString(R.string.unknown_word, typed));
+        t.setLineSpacing(0, 1.2f);
+        box.addView(t);
+        TextView why = ui.text(14, ui.sub, Ui.REGULAR);
+        why.setText(R.string.unknown_word_hint);
+        why.setLineSpacing(0, 1.25f);
+        box.addView(why, Page.full(ui.dp(6), 0));
+        if (!near.isEmpty()) {
+            TextView label = ui.line(13, ui.sub, Ui.MEDIUM);
+            label.setText(R.string.did_you_mean);
+            box.addView(label, Page.full(ui.dp(16), ui.dp(6)));
+            for (String word : near) box.addView(nearRow(word), Page.full(0, ui.dp(8)));
+        }
+        TextView guess = ui.line(14, ui.accent, Ui.MEDIUM);
+        guess.setText(R.string.unknown_show_guess);
+        guess.setGravity(Gravity.CENTER_VERTICAL);
+        guess.setMinHeight(ui.dp(48));
+        guess.setBackground(ui.ripple(null, 12));
+        guess.setOnClickListener(v -> {
+            Feel.tick(guess);
+            hideKeyboard();
+            flow.lookupExact();
+        });
+        box.addView(guess, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        LinearLayout.LayoutParams bp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        bp.topMargin = ui.dp(8);
+        content.addView(box, bp);
+    }
+
+    /** One word offered for an unknown one, with its language; a tap translates it. */
+    private View nearRow(String word) {
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setBackground(ui.ripple(ui.round(ui.accentSoft, 14), 14));
+        row.setPadding(ui.dp(14), ui.dp(6), ui.dp(14), ui.dp(6));
+        row.setMinimumHeight(ui.dp(48));
+        TextView w = ui.text(18, ui.accent, Ui.MEDIUM);
+        w.setText(word);
+        row.addView(w, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        Lang l = forced != null ? forced : Spelling.known(Lexicon.words(Lang.DE), word) ? Lang.DE : Lang.EN;
+        TextView tag = ui.line(12, ui.sub, Ui.REGULAR);
+        tag.setText(l.label);
+        row.addView(tag);
+        row.setContentDescription(getString(R.string.did_you_mean_desc, word));
+        row.setOnClickListener(v -> {
+            setInput(word);
+            flow.lookup(true);
+            hideKeyboard();
+        });
+        return row;
+    }
+
+    /** Above the service's translation of a word that is in no dictionary. */
+    private View guessNote() {
+        TextView t = ui.text(14, ui.sub, Ui.REGULAR);
+        t.setText(R.string.unknown_guess_note);
+        t.setLineSpacing(0, 1.2f);
+        t.setPadding(ui.dp(4), ui.dp(4), ui.dp(4), ui.dp(12));
+        return t;
+    }
+
     private View suggestionRow(String suggestion) {
         LinearLayout row = new LinearLayout(this);
         row.setOrientation(LinearLayout.VERTICAL);

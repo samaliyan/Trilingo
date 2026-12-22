@@ -43,6 +43,9 @@ final class LookupFlow {
 
         void showMessage(String title, String hint, boolean retry);
 
+        /** A word nothing knows: not translated; the words it may be are offered. */
+        void showUnknown(String typed, java.util.List<String> near);
+
         void showRecent();
 
         /** The progress line under the field. */
@@ -171,6 +174,14 @@ final class LookupFlow {
         return guessIsBase;
     }
 
+    /** The service's answer for a word nothing knows, asked for all the same; said so above it. */
+    private Lookup serviceGuess;
+
+    /** True when {@code l} is the service's guess for a word that is in no dictionary ("Translate it anyway"). */
+    boolean isServiceGuess(Lookup l) {
+        return l != null && l == serviceGuess;
+    }
+
     /** No internet; the service answered with nothing for the text (a name, a typo); the service did not answer. */
     static final int GUESS_OFFLINE = 0, GUESS_NOTHING = 1, GUESS_NO_ANSWER = 2;
 
@@ -252,6 +263,8 @@ final class LookupFlow {
             Lookup res = null;
             Engine.Failure fail = null;
             boolean corrected = false;                       // the service's word was replaced by a corrected one
+            List<Spelling.Candidate> none = null;            // a word nothing knows: the words it may be
+            boolean guessed = false;                         // such a word's answer, asked for all the same
             try {
                 res = engine.translate(query, source, service, System.currentTimeMillis(), wanted);
                 // An English phrasal verb opens with its first (most common) meaning from the built-in list:
@@ -259,32 +272,44 @@ final class LookupFlow {
                 // a tap away under "Which meaning?".
                 res = firstMeaning(res, service, wanted);
                 final String serviceFix = res.suggestion;
+                // A word nothing knows (kumm, isch, nain, dange): the answer is the sound written in Persian
+                // letters or another word altogether, never its meaning
+                boolean unknown = prep.split == null && WordCheck.notAWord(res, prep, Lexicon.LISTS);
+                if (unknown && !exact) {
+                    List<Spelling.Candidate> near = WordCheck.near(query, f, serviceFix, Lexicon.LISTS);
+                    if (umlautHint != null) near.add(0, new Spelling.Candidate(umlautHint, 0));
+                    String sure = WordCheck.sure(query, near, serviceFix);
+                    none = near;
+                    if (sure != null) try {
+                        res = engine.translate(sure, f != null ? f : Lexicon.guessLatin(sure), service, System.currentTimeMillis(), wanted);
+                        corrected = true;
+                        none = null;
+                    } catch (Engine.Failure ignored) {
+                        // the guess is not shown instead: the word is offered
+                    }
+                }
+                guessed = unknown && exact;
                 // A single word no list knows, with a correction we are sure of (anzeihen → anziehen)
-                Spelling.Candidate fix = exact || prep.split != null || query.contains(" ") ? null : likelyFix(query, f);
+                Spelling.Candidate fix = unknown || exact || prep.split != null || query.contains(" ") ? null : likelyFix(query, f);
                 if (fix != null && fix.cost >= 0.85) fix = null;
                 // a prefix and a known verb (anräumen): a real word the lists lack, not a typo of abräumen
                 boolean madeWord = (f == null || f == Lang.DE) && Lexicon.prefixVerb(query);
                 if (madeWord) fix = null;
-                // A word no list knows that the service only spelled again in another language by the sound
-                // (kumm → "cum", with a Persian guess): no translation. As a repeated word, the closest word of the
-                // word's own language is shown instead (komm), with the typed word a tap away.
-                boolean respelled = !madeWord && fix == null && prep.split == null && !query.contains(" ")
-                        && Spelling.soundGuess(res, Lexicon::words, Lexicon.nouns());
                 // No correction from the service for a word it does not know: the closest word of the built-in list.
-                if (!res.hasSuggestion() && (echoes(res) || respelled) && !madeWord) {
+                if (!unknown && !res.hasSuggestion() && echoes(res) && !madeWord) {
                     // automatic and one word: English and German both (Termien is German, though the
-                    // service took it for English); a respelled word: its own language (not "cum" for kumm)
-                    String near = f == null && !query.contains(" ") && !respelled ? Lexicon.closestAny(query) : Lexicon.closest(query, res.source);
+                    // service took it for English)
+                    String near = f == null && !query.contains(" ") ? Lexicon.closestAny(query) : Lexicon.closest(query, res.source);
                     if (near == null && res.source == Lang.DE && prep.split != null) near = prep.split.word;
                     if (near != null) res = res.withSuggestion(near);
                 }
                 // The service "translated" a word no list knows (hous → Haus): a very likely correction is
                 // still offered, without replacing the answer.
                 if (!res.hasSuggestion() && !echoes(res) && fix != null) res = res.withSuggestion(fix.word);
-                if (!res.hasSuggestion() && umlautHint != null) res = res.withSuggestion(umlautHint);
+                if (!res.hasSuggestion() && umlautHint != null && !corrected) res = res.withSuggestion(umlautHint);
                 // a long word with two typos (liblingsplaz): the word meant, offered as "Did you mean"
                 // (also when the service guessed a translation: it reads through typos, the dictionaries do not)
-                if (!res.hasSuggestion() && fix == null && !madeWord && prep.split == null && !query.contains(" ")) {
+                if (!unknown && !res.hasSuggestion() && fix == null && !madeWord && prep.split == null && !query.contains(" ")) {
                     String far = Lexicon.longFix(query, f);
                     if (far != null) res = res.withSuggestion(far);
                 }
@@ -297,7 +322,7 @@ final class LookupFlow {
                 boolean sureFix = fix != null && res.hasSuggestion() && fix.word.equalsIgnoreCase(res.suggestion)
                         && (untranslated(res) || fix.word.equalsIgnoreCase(serviceFix)
                         || f == null && fixLang != null && fixLang != res.source);
-                if (!exact && res.hasSuggestion() && (echoes(res) || respelled || sureFix)) {
+                if (!unknown && !exact && res.hasSuggestion() && (echoes(res) || sureFix)) {
                     try {
                         Lookup fixed = engine.translate(res.suggestion, f != null ? f : Lexicon.guessLatin(res.suggestion), service, System.currentTimeMillis(), wanted);
                         res = fixed;
@@ -336,9 +361,28 @@ final class LookupFlow {
             final Lookup r = res;
             final Engine.Failure x = fail;
             final boolean fixedWord = corrected;
+            final List<Spelling.Candidate> offered = none;
+            final boolean guess = guessed;
             host.runOnUiThread(() -> {
                 if (g != generation || host.isFinishing() || host.isDestroyed()) return;
                 host.setBusy(false);
+                if (offered != null) {
+                    // nothing is saved for it; an answer an older version saved for it goes (it was a guess)
+                    handler.removeCallbacks(saveTask);
+                    pendingSave = null;
+                    if (instant != null) history.remove(instant);
+                    List<String> words = new java.util.ArrayList<>();
+                    for (Spelling.Candidate c : offered) words.add(c.word);
+                    host.showUnknown(query, words);
+                    shownFor = Text.key(q);
+                    return;
+                }
+                if (guess && r != null) {
+                    serviceGuess = r;
+                    host.showLookup(r, f == null, umlautFixed, false);
+                    shownFor = Text.key(q);
+                    return;
+                }
                 if (instant != null) {
                     // the dictionary answer is on screen: replaced only by a real translation of the same word
                     if (r == null || echoes(r) || r.hasSuggestion() || fixedWord) return;
@@ -462,6 +506,11 @@ final class LookupFlow {
     }
 
     // ------------------------------------------------------------------ what an answer is
+
+    /** No meaning to keep from this answer: the text given back, or a guess for a word nothing knows. */
+    static boolean noMeaning(Lookup l) {
+        return echoes(l) || WordCheck.notAWord(l, null, Lexicon.LISTS);
+    }
 
     /** True when every result is just the typed text again (the service did not know the word). */
     static boolean echoes(Lookup l) {

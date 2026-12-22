@@ -1,0 +1,145 @@
+package io.github.samaliyan.trilingo;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+
+/**
+ * Whether a typed word is a word at all. The translation service answers everything: a word it does not know it
+ * writes in Persian letters by its sound (isch → ایش, nain → ناین), reads as another word (dange → خطر) or as a
+ * language nobody here learns (kumm: Estonian). Such an answer is no meaning. It is told apart by what knows the
+ * word: the word lists, the German nouns, the built-in dictionary, and the service's own dictionary entries.
+ * A word none of them has is not translated; the closest words are offered instead.
+ */
+final class WordCheck {
+    private WordCheck() {
+    }
+
+    /** The built-in lists, as the app and the lookup audit hold them. */
+    interface Lists {
+        Words words(Lang l);
+
+        Nouns nouns();
+
+        Dict dict(Lang l);
+
+        Resolver resolver();
+    }
+
+    /** A list word this rare, typed small, that the service only sounds out, is taken for junk in the list. */
+    private static final int RARE = 15000;
+    /** How many words are offered for a word that is none. */
+    static final int OFFERED = 4;
+
+    /**
+     * True when {@code first}, the service's first answer for one typed German or English word, is only a guess:
+     * no dictionary entry in it, and nothing built in knows the word.
+     */
+    static boolean notAWord(Lookup first, Resolver.Prepared prep, Lists lists) {
+        if (first == null || lists == null || first.source == null || first.source == Lang.FA) return false;
+        if (prep != null && (prep.split != null || prep.corrected || prep.number >= 0 || prep.decimal != null)) return false;
+        String q = Text.clean(first.query);
+        if (!oneLatinWord(q) || Names.is(q)) return false;
+        for (Lookup.Result r : first.results) if (!r.senses.isEmpty()) return false;
+        Words en = lists.words(Lang.EN), de = lists.words(Lang.DE);
+        // the lists are still loading: nothing is judged
+        if (en == null || de == null) return false;
+        for (Lang l : new Lang[]{Lang.DE, Lang.EN}) {
+            Dict d = lists.dict(l);
+            if (d != null && d.find(q) != null) return false;
+        }
+        if (lists.resolver() != null && lists.resolver().offlineBase(q, null, 0) != null) return false;
+        boolean listed = Spelling.known(en, q) || Spelling.known(de, q)
+                || lists.nouns() != null && lists.nouns().lookup(q) != null;
+        if (!listed) return !madeVerb(q, de);
+        // listed only far down, typed small, and the answer is just its sound (isch → Ish · ایش)
+        return Character.isLowerCase(q.charAt(0)) && !common(en, q) && !common(de, q) && onlySound(first, q, en, de);
+    }
+
+    private static boolean oneLatinWord(String q) {
+        if (q.length() < 2) return false;
+        for (int i = 0; i < q.length(); i++) {
+            char c = q.charAt(i);
+            if (!Character.isLetter(c) && c != '-' && c != '\'' && c != '’') return false;
+        }
+        return !Text.hasPersian(q);
+    }
+
+    /** A separable or prefixed verb the lists lack (anräumen), a real word. */
+    private static boolean madeVerb(String q, Words de) {
+        String t = q.toLowerCase(Locale.ROOT);
+        if (!t.endsWith("n")) return false;
+        for (String p : Phrasal.PREFIXES)
+            if (t.startsWith(p) && t.length() > p.length() + 3 && de.known(t.substring(p.length()))) return true;
+        return false;
+    }
+
+    private static boolean common(Words w, String q) {
+        int r = w.rank(q);
+        return r >= 0 && r < RARE;
+    }
+
+    /** Every English or German answer is the typed word again, or one of its near spellings. */
+    private static boolean onlySound(Lookup l, String q, Words en, Words de) {
+        boolean any = false;
+        for (Lookup.Result r : l.results) {
+            if (r.lang == Lang.FA) continue;
+            String t = Text.clean(r.text);
+            any = true;
+            if (Text.key(t).equals(Text.key(q))) continue;
+            if (t.contains(" ") || Spelling.distance(r.lang, q.toLowerCase(Locale.ROOT), t.toLowerCase(Locale.ROOT), 1.0) > 1.0)
+                return false;
+        }
+        return any;
+    }
+
+    /**
+     * The words to offer for a word that is none, the likeliest first: what the service itself suggests, then
+     * the closest of the German and English lists (of the chosen language only, when one is chosen). A word
+     * with a capital may be a name: only close German words are offered for it.
+     */
+    static List<Spelling.Candidate> near(String typed, Lang forced, String serviceFix, Lists lists) {
+        String q = Text.clean(typed);
+        boolean capital = !q.isEmpty() && Character.isUpperCase(q.charAt(0));
+        Lang[] langs = forced != null ? new Lang[]{forced} : capital ? new Lang[]{Lang.DE} : new Lang[]{Lang.DE, Lang.EN};
+        List<Spelling.Candidate> all = new ArrayList<>();
+        for (Lang l : langs) {
+            Words w = lists.words(l);
+            if (w != null) all.addAll(Spelling.candidates(w, q, OFFERED));
+        }
+        all.sort((a, b) -> Double.compare(a.cost, b.cost));
+        List<Spelling.Candidate> out = new ArrayList<>();
+        if (serviceFix != null && !serviceFix.isEmpty() && !Text.key(serviceFix).equals(Text.key(q))
+                && !Spelling.rude(serviceFix)) out.add(new Spelling.Candidate(serviceFix, 0));
+        double most = all.isEmpty() ? 0 : Math.min(all.get(0).cost + 0.8, capital ? 1.45 : Double.MAX_VALUE);
+        for (Spelling.Candidate c : all) {
+            boolean dup = false;
+            for (Spelling.Candidate o : out) dup |= o.word.equalsIgnoreCase(c.word);
+            if (!dup && c.cost <= most && out.size() < OFFERED) out.add(c);
+        }
+        return out;
+    }
+
+    /**
+     * The word to translate at once ("Showing results for …") instead of the typed one, or null: only a typo
+     * that hardly allows another reading. A short word has many neighbours (kumm: komm, Kamm, cook), so there
+     * it takes a very close one (gutt → gut).
+     */
+    static String sure(String typed, List<Spelling.Candidate> near, String serviceFix) {
+        if (near.isEmpty()) return null;
+        Spelling.Candidate best = near.get(0);
+        if (serviceFix != null && !serviceFix.isEmpty() && best.word.equalsIgnoreCase(serviceFix)) return best.word;
+        int length = Text.clean(typed).length();
+        if (length < 4) return null;
+        if (length < 6) return best.cost < 0.65 ? best.word : null;
+        if (best.cost < 0.85) return best.word;
+        // a longer word: the closest one, when no other word comes near (its own forms do not count)
+        if (best.cost >= 1.35) return null;
+        String b = best.word.toLowerCase(Locale.ROOT);
+        for (int i = 1; i < near.size(); i++) {
+            String o = near.get(i).word.toLowerCase(Locale.ROOT);
+            if (!o.startsWith(b) && !b.startsWith(o)) return near.get(i).cost - best.cost >= 0.25 ? best.word : null;
+        }
+        return best.word;
+    }
+}

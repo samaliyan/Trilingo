@@ -24,6 +24,8 @@ import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 
 /**
@@ -405,25 +407,46 @@ public final class BubbleActivity extends Activity {
         busy.setVisibility(View.VISIBLE);
         int service = store.service();
         Lang guess = prep.source != null ? prep.source : Lexicon.guessLatin(q);
+        final Lang chosen = forced;
         Net.POOL.execute(() -> {
             Lookup r = null;
+            List<String> offered = null;           // a word nothing knows: the words it may be
+            String fixed = null;                   // or the one word it surely is
             try {
                 r = engine.translate(q, guess, service, System.currentTimeMillis(),
                         () -> g == generation);        // typed on meanwhile: given up, the thread is free for the new text
+                if (prep.split == null && WordCheck.notAWord(r, prep, Lexicon.LISTS)) {
+                    List<Spelling.Candidate> near = WordCheck.near(q, chosen, r.suggestion, Lexicon.LISTS);
+                    String sure = WordCheck.sure(q, near, r.suggestion);
+                    offered = new ArrayList<>();
+                    for (Spelling.Candidate c : near) offered.add(c.word);
+                    r = null;
+                    if (sure != null) {
+                        r = engine.translate(sure, chosen != null ? chosen : Lexicon.guessLatin(sure), service,
+                                System.currentTimeMillis(), () -> g == generation);
+                        fixed = sure;
+                        offered = null;
+                    }
+                }
             } catch (Engine.Failure | RuntimeException ignored) {
                 // shown below
             }
             Lookup res = r;
+            final List<String> words = offered;
+            final String correction = fixed;
             handler.post(() -> {
                 if (g != generation || isFinishing()) return;
                 busy.setVisibility(View.INVISIBLE);
                 // translated on the phone: only when nothing richer (saved, dictionary) is on screen already
                 boolean phone = res != null && OnDevice.SERVICE.equals(res.service);
-                // a word the service only spelled again by the sound (kumm → cum): no translation either
-                boolean none = res != null && (MainActivity.echoes(res)
-                        || prep.split == null && !Lexicon.prefixVerb(q) && Spelling.soundGuess(res, Lexicon::words, Lexicon.nouns()));
+                if (words != null) {
+                    if (first != null) history.remove(first);   // an older version's guess for it
+                    unknown(q, words);
+                    return;
+                }
+                boolean none = res != null && MainActivity.echoes(res);
                 if (res != null && !none && !(phone && first != null)) {
-                    show(res, null, typed);
+                    show(res, correction == null ? null : getString(R.string.showing_results_for) + " " + correction, typed);
                     store.fresh(q);
                     if (save) keep(res);            // while the word is typed: once it has stayed a moment
                     else handler.postDelayed(keepIdle, 2000);
@@ -532,6 +555,25 @@ public final class BubbleActivity extends Activity {
                 Toast.LENGTH_SHORT).show();
         showStar();
         Feel.pop(star);
+    }
+
+    /** A word that is in no dictionary: not translated; the words it may be, each a tap away. */
+    private void unknown(String typed, List<String> near) {
+        message(getString(R.string.unknown_word, typed));
+        for (String word : near) {
+            TextView row = ui.text(17, ui.accent, Ui.MEDIUM);
+            row.setText(word);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            row.setMinHeight(ui.dp(48));
+            row.setPadding(ui.dp(14), 0, ui.dp(14), 0);
+            row.setBackground(ui.ripple(ui.round(ui.accentSoft, 14), 14));
+            row.setContentDescription(getString(R.string.did_you_mean_desc, word));
+            row.setOnClickListener(v -> setText(word));
+            LinearLayout.LayoutParams rp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            rp.topMargin = ui.dp(8);
+            rp.rightMargin = ui.dp(10);
+            results.addView(row, rp);
+        }
     }
 
     private void message(String m) {

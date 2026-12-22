@@ -155,7 +155,7 @@ final class WordSheet {
             // the card is closed
             Net.run(Net.MEANINGS, s::wanted, () -> lookOnline(shown, lang, service, s::wanted), (found, err) -> {
                 if (!s.isShowing()) return;
-                String mm = found == null || MainActivity.echoes(found) ? "" : Notebook.summary(found);
+                String mm = found == null || LookupFlow.noMeaning(found) ? "" : Notebook.summary(found);
                 if (mm.isEmpty()) {
                     m.setText(err != null && Engine.isOffline(err) ? R.string.word_no_offline : R.string.word_not_found);
                     return;

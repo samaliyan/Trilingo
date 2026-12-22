@@ -22,6 +22,10 @@
     <string name="speak_no_voice">No %1$s voice on this phone: add it in Android\'s text-to-speech settings.</string>
     <string name="via_service">Translated by %1$s</string>
     <string name="did_you_mean">Did you mean</string>
+    <string name="unknown_word">“%1$s” is not a word we know</string>
+    <string name="unknown_word_hint">It is in no German or English dictionary, so a translation would only be a guess. If it is a name, “Translate it anyway” writes it as it sounds.</string>
+    <string name="unknown_show_guess">Translate it anyway (a guess)</string>
+    <string name="unknown_guess_note">Not in a dictionary: this is only the translation service’s guess.</string>
     <string name="showing_results_for">Showing results for</string>
     <string name="offline_closest">No internet. The closest word in the built-in dictionary:</string>
     <string name="service_closest">The translation service did not answer. The closest word in the built-in dictionary:</string>

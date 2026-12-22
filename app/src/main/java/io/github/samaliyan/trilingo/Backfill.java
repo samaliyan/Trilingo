@@ -96,7 +96,7 @@ final class Backfill {
                     } catch (RuntimeException e) {
                         continue;       // an answer that could not be handled: this word stays as it is
                     }
-                    if (MainActivity.echoes(l)) continue;
+                    if (LookupFlow.noMeaning(l)) continue;
                     found.add(new String[]{c.lang.code, c.word, Notebook.summary(l)});
                     // a few at a time: each save writes out the whole notebook on the main thread
                     if (found.size() >= BATCH) {

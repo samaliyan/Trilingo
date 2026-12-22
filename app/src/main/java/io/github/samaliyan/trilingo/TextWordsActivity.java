@@ -451,7 +451,7 @@ public final class TextWordsActivity extends Activity {
                     String m = "";
                     try {
                         Lookup found = engine.translate(w, l, service, System.currentTimeMillis());
-                        if (!MainActivity.echoes(found)) m = Notebook.summary(found);
+                        if (!LookupFlow.noMeaning(found)) m = Notebook.summary(found);
                         failures = 0;
                     } catch (Engine.Failure e) {
                         if (e.offline || ++failures >= 3) m = null;      // no more this time

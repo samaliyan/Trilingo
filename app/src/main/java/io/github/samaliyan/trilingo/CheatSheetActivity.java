@@ -337,7 +337,7 @@ public final class CheatSheetActivity extends Activity {
         box.setBackground(ui.round(ui.accentSoft, 14));
         box.setPadding(ui.dp(14), ui.dp(12), ui.dp(14), ui.dp(12));
         TextView t = ui.text(15, ui.text, Ui.REGULAR);
-        GrammarViews.show(t, text, explain);
+        GrammarViews.prose(t, text, explain, ui.accent);
         t.setLineSpacing(0, explain == Lang.FA ? 1.4f : 1.25f);
         t.setTextIsSelectable(true);
         box.addView(t, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));

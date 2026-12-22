@@ -54,6 +54,25 @@ final class LookupAudit {
         Dict dict(Lang l) {
             return l == Lang.EN ? enDict : l == Lang.DE ? deDict : null;
         }
+
+        /** The lists {@link WordCheck} asks, as the app's Lexicon holds them. */
+        final WordCheck.Lists lists = new WordCheck.Lists() {
+            @Override public Words words(Lang l) {
+                return Data.this.words(l);
+            }
+
+            @Override public Nouns nouns() {
+                return nouns;
+            }
+
+            @Override public Dict dict(Lang l) {
+                return Data.this.dict(l);
+            }
+
+            @Override public Resolver resolver() {
+                return resolver;
+            }
+        };
     }
 
     static Data load(Path assets) throws IOException {
@@ -403,7 +422,9 @@ final class LookupAudit {
         Lang source;
         String sourceBy = "";
         Lookup instant, service, shown;
-        boolean instantReplaced, correctedWord, respelled;
+        boolean instantReplaced, correctedWord;
+        /** A word nothing knows, not translated: the words offered instead (null: a word that is translated). */
+        List<String> unknown;
         String failure = "";
         /** Why Google failed, when the backup service answered. */
         List<String> googleErrors = new ArrayList<>();
@@ -493,21 +514,33 @@ final class LookupAudit {
                 r = engine.translate(query, source, Services.GOOGLE, System.currentTimeMillis());
                 r = firstMeaning(r);
                 final String serviceFix = r.suggestion;
-                Spelling.Candidate fix = prep.split != null || query.contains(" ") ? null : likelyFix(query, f);
+                boolean unknown = prep.split == null && WordCheck.notAWord(r, prep, d.lists);
+                if (unknown) {
+                    List<Spelling.Candidate> offered = WordCheck.near(query, f, serviceFix, d.lists);
+                    if (umlautHint != null) offered.add(0, new Spelling.Candidate(umlautHint, 0));
+                    String sure = WordCheck.sure(query, offered, serviceFix);
+                    rec.unknown = new ArrayList<>();
+                    for (Spelling.Candidate c : offered) rec.unknown.add(c.word);
+                    if (sure != null) try {
+                        r = engine.translate(sure, f != null ? f : res.guess(sure), Services.GOOGLE, System.currentTimeMillis());
+                        corrected = true;
+                        rec.unknown = null;
+                    } catch (Engine.Failure ignored) {
+                        // the word is offered instead
+                    }
+                }
+                Spelling.Candidate fix = unknown || prep.split != null || query.contains(" ") ? null : likelyFix(query, f);
                 if (fix != null && fix.cost >= 0.85) fix = null;
                 boolean madeWord = (f == null || f == Lang.DE) && prefixVerb(query);
                 if (madeWord) fix = null;
-                boolean respelled = !madeWord && fix == null && prep.split == null && !query.contains(" ")
-                        && Spelling.soundGuess(r, d::words, d.nouns);
-                rec.respelled = respelled;
-                if (!r.hasSuggestion() && (echoes(r) || respelled) && !madeWord) {
-                    String near = f == null && !query.contains(" ") && !respelled ? closestAny(query) : closest(query, r.source);
+                if (!unknown && !r.hasSuggestion() && echoes(r) && !madeWord) {
+                    String near = f == null && !query.contains(" ") ? closestAny(query) : closest(query, r.source);
                     if (near == null && r.source == Lang.DE && prep.split != null) near = prep.split.word;
                     if (near != null) r = r.withSuggestion(near);
                 }
                 if (!r.hasSuggestion() && !echoes(r) && fix != null) r = r.withSuggestion(fix.word);
-                if (!r.hasSuggestion() && umlautHint != null) r = r.withSuggestion(umlautHint);
-                if (!r.hasSuggestion() && fix == null && !madeWord && prep.split == null && !query.contains(" ")) {
+                if (!r.hasSuggestion() && umlautHint != null && !corrected) r = r.withSuggestion(umlautHint);
+                if (!unknown && !r.hasSuggestion() && fix == null && !madeWord && prep.split == null && !query.contains(" ")) {
                     String far = longFix(query, f);
                     if (far != null) r = r.withSuggestion(far);
                 }
@@ -515,7 +548,7 @@ final class LookupAudit {
                 boolean sureFix = fix != null && r.hasSuggestion() && fix.word.equalsIgnoreCase(r.suggestion)
                         && (untranslated(r) || fix.word.equalsIgnoreCase(serviceFix)
                         || f == null && fixLang != null && fixLang != r.source);
-                if (r.hasSuggestion() && (echoes(r) || respelled || sureFix)) {
+                if (!unknown && r.hasSuggestion() && (echoes(r) || sureFix)) {
                     try {
                         r = engine.translate(r.suggestion, f != null ? f : res.guess(r.suggestion), Services.GOOGLE, System.currentTimeMillis());
                         corrected = true;
@@ -544,7 +577,9 @@ final class LookupAudit {
                 if (!c.isEmpty()) near = Dict.choose(c.get(0).word, f, true, System.currentTimeMillis(), d.enDict, d.deDict, d.en, d.de);
             }
             // the screen (runOnUiThread part of LookupFlow.lookup)
-            if (offline != null) {
+            if (rec.unknown != null) {
+                rec.shown = null;               // the "not a word" card: nothing translated
+            } else if (offline != null) {
                 boolean keep = r == null || echoes(r) || r.hasSuggestion() || corrected
                         || Services.NAMES[Services.MYMEMORY].equals(r.service);
                 rec.shown = keep ? offline : r;
@@ -958,7 +993,7 @@ final class LookupAudit {
         j.field("suggestion", l == null ? null : l.suggestion);
         j.field("chosen_sense", l == null ? null : l.sense);
         j.field("corrected_word", r.correctedWord);
-        j.field("respelled", r.respelled);
+        if (r.unknown != null) j.strings("unknown_word_offers", r.unknown);
         j.key("results");
         lookupResults(j, l);
         j.key("instant");
@@ -1201,7 +1236,7 @@ final class LookupAudit {
                     break;
                 }
                 Record rec = audit.translate(list.get(i));
-                if (web.aborted() && rec.shown == null) {
+                if (web.aborted() && rec.shown == null && rec.unknown == null) {
                     stop = "blocked " + web.blocks() + " times: stopped";
                     break;                                   // this word was not really looked up
                 }
@@ -1379,6 +1414,7 @@ final class LookupAudit {
     }
 
     private static String brief(Record r) {
+        if (r.unknown != null) return "not a word, offered: " + String.join(", ", r.unknown);
         if (r.shown == null) return "(none) " + r.errors;
         StringBuilder b = new StringBuilder(r.shown.source.code).append(": ");
         for (Lookup.Result x : r.shown.results) b.append(x.lang.code).append('=').append(x.text).append(' ');
