@@ -785,10 +785,7 @@ expect "first placement question" "^Question 1$"
 expect "not known: I don't know yet" "^I don't know yet$"
 shot 03q4_placement_question 1
 # 2.07: Back in the test is no end of it: it goes on at the same question
-tap "I don't know yet" "^I don't know yet$"
-sleep 0.6
-[ -z "$(nfind n "^Next$")" ] && adb shell input swipe 540 1400 540 700 300 && sleep 0.5
-tap Next
+tap "I don't know yet" "^I don't know yet$"       # goes on to the next question by itself
 sleep 1
 expect "second placement question" "^Question 2$"
 back
@@ -1376,7 +1373,7 @@ tab Learn
 wait_for "today's lesson" "^Today's lesson$" 20
 # --- one course begin: today's steps (new words first), and the path with word units and grammar lessons
 expect "today: new words first" "^New words: \d+ · unit 1, to do$"
-scroll_to "units by theme" "^Unit 1 · Hello!$" && log "ok: sees 'units by theme'"
+scroll_to "units" "^Unit 1$" && log "ok: sees 'units'"          # (A2 here; the A1 units by theme: part dayword)
 scroll_to "a grammar lesson on the path" "^Grammar lesson: .*" && log "ok: a grammar lesson on the path"
 scroll_top
 expect_not "no separate grammar section" "^Grammar of your level$"
@@ -2709,6 +2706,11 @@ shot 29_day_card_online 3
 seed_lookup house; open_app; keyboard_up 1 && back
 wait_for "the word of the day on one line" "^Word of the day.*" 10
 shot 29_day_line 1
+# 2.07: at A1 the units of Learn go by theme
+open_app; back; tab Learn
+wait_for "today's lesson" "^Today's lesson$" 20
+scroll_to "units by theme" "^Unit 1 · Hello!$" && log "ok: sees 'units by theme'"
+shot 29_learn_themes 1
 fi  # part dayword
 
 # 16. Crash check
