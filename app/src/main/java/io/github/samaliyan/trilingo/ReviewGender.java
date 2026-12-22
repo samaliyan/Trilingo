@@ -65,18 +65,18 @@ final class ReviewGender {
         if (exceptions && r != null && r.kind == GenderTip.ENDING) {
             String ending = r.ending(low), usual = r.article, e = dash(ending, persian);
             if (r.always)
-                return persian ? with + " استثناست: " + e + " اینجا آن پسوندی نیست که اسم را " + usual + " می‌کند."
+                return persian ? "اسم " + with + " استثناست. " + e + " در این کلمه پسوند نیست، برای همین " + usual + " نمی‌گیرد."
                         : with + " is an exception: -" + ending + " here is not the ending that makes a noun " + usual + ".";
-            return persian ? with + " استثناست: بیشتر اسم‌هایی که به " + e + " تمام می‌شوند " + usual + " هستند، ولی این یکی نه."
+            return persian ? "اسم " + with + " استثناست. بیشتر اسم‌هایی که به " + e + " ختم می‌شوند " + usual + " می‌گیرند، ولی این یکی نه."
                     : with + " is an exception: most nouns ending in -" + ending + " are " + usual + ", but not this one.";
         }
         // der Kuchen, der Knochen: -chen that is no small form (das Zeichen is das all the same: no exception)
         if (exceptions && !gender.equals("n") && (r != null && r.kind == GenderTip.SMALL || GenderTip.smallLookalike(w, isVerb))) {
             String ending = low.endsWith("lein") ? "lein" : "chen";
-            return persian ? with + " استثناست: " + dash(ending, true) + " اینجا پسوند کوچک‌کننده نیست."
+            return persian ? "اسم " + with + " استثناست. " + dash(ending, true) + " در این کلمه پسوند کوچک‌کننده نیست."
                     : with + " is an exception: -" + ending + " here is not the small-form ending.";
         }
-        return persian ? "این اسم قاعده‌ی پسوند ندارد؛ آن را همیشه با حرف تعریفش حفظ کن: " + with + "."
+        return persian ? "از روی شکل این اسم نمی‌شود حرف تعریفش را فهمید. آن را با حرف تعریفش حفظ کنید: " + with + "."
                 : "No ending rule for this one: learn it with its article: " + with + ".";
     }
 

@@ -85,14 +85,14 @@ public class ReviewLearnTest {
         ok(ReviewGender.rule("Konsum", "m", null, false).contains("exception"), "der Konsum");
         eq("An infinitive used as a noun is always das: das Essen.",
                 ReviewGender.rule("Essen", "n", null, false, v -> v.equals("essen") || v.equals("lernen"), null), "infinitive");
-        ok(ReviewGender.rule("Lernen", "n", null, true, v -> v.equals("lernen"), null).contains("مصدری"), "infinitive in Persian");
+        ok(ReviewGender.rule("Lernen", "n", null, true, v -> v.equals("lernen"), null).contains("وقتی مصدر به اسم تبدیل می‌شود"), "infinitive in Persian");
         eq("der Kuchen is an exception: -chen here is not the small-form ending.",
                 ReviewGender.rule("Kuchen", "m", null, false), "Kuchen");
         eq("der Sprung is an exception: -ung here is not the ending that makes a noun die.",
                 ReviewGender.rule("Sprung", "m", null, false), "Sprung");
         eq("In a compound noun the last part decides the gender: die Tür → die Haustür.",
                 ReviewGender.rule("Haustür", "f", "Tür", false), "compound");
-        eq("در اسم مرکب، جنس را بخش آخر تعیین می‌کند: die Tür → die Haustür.", ReviewGender.rule("Haustür", "f", "Tür", true),
+        eq("حرف تعریف اسم مرکب همان حرف تعریف بخش آخر آن است: die Tür → die Haustür.", ReviewGender.rule("Haustür", "f", "Tür", true),
                 "compound in Persian: one colon");
         eq("In a compound noun the last part decides the gender: der Kuchen → der Apfelkuchen.",
                 ReviewGender.rule("Apfelkuchen", "m", "Kuchen", false), "the compound before the exception");

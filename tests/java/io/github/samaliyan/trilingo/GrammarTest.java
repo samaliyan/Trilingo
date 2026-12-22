@@ -736,7 +736,9 @@ public final class GrammarTest {
                 "سلام به همه‌ی دوستان Haus", "", Prose.RLM + "du را برای دوستان و خانواده به کار می‌برند.",
                 // an English label before Persian
                 "Grammar quiz: ضمیرهای شخصی و فعل‌های sein و haben", "Not quite: خوشم می‌آید (از مزه‌اش)، خوشمزه است",
-                "Lektion 3 · خوردن و نوشیدن در خانه و رستوران"})
+                "Lektion 3 · خوردن و نوشیدن در خانه و رستوران",
+                // a word, a dash and its meaning (the words missed in a review)
+                "der Tisch — میز بزرگ چوبی", "übernachten – شب را جایی ماندن"})
             ok(Prose.persianStarts(t).isEmpty(), "no mark needed: " + t);
 
         List<String> all = new ArrayList<>();

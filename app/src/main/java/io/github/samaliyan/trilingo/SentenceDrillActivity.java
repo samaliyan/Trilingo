@@ -491,9 +491,8 @@ public final class SentenceDrillActivity extends Activity {
         box.setBackground(ui.outline(ui.surface, ui.line, 14));
         box.setPadding(ui.dp(14), ui.dp(10), ui.dp(14), ui.dp(10));
         TextView t = ui.text(15, ui.text, Ui.REGULAR);
-        t.setText(help.text);
+        GrammarViews.explain(t, help.text);
         t.setLineSpacing(0, 1.25f);
-        if (in == Lang.FA) Ui.bidi(t);
         box.addView(t, Page.full());
         Grammar g = Lexicon.grammar();
         Grammar.Lesson lesson = g == null ? null : g.get(help.lesson);

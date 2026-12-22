@@ -486,9 +486,8 @@ public final class SoundPairsActivity extends Activity {
         // the tip in the explanation language, as in shadowing: English when there is one, else the Persian
         String tip = store.explainLang() == Lang.FA ? group.how : SoundTips.english(group.id);
         if (tip.isEmpty()) tip = group.how;
-        how.setText(tip);
+        GrammarViews.explain(how, tip);
         how.setLineSpacing(0, 1.3f);
-        if (Text.hasPersian(tip)) Ui.bidi(how);
         how.setPadding(ui.dp(16), ui.dp(12), ui.dp(16), ui.dp(12));
         how.setBackground(ui.round(ui.accentSoft, 16));
         c.addView(how, Page.full(0, ui.dp(12)));

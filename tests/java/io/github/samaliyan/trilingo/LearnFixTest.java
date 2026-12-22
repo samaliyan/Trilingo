@@ -78,6 +78,8 @@ public class LearnFixTest {
         List<Course.Entry> e = Course.entries(Lang.EN, "A1", new Levels(lv), null, d, null, null);
         List<String> words = new ArrayList<>();
         for (Course.Entry x : e) words.add(x.word);
+        ok(words.contains("Monday") && words.contains("yes"), "the days and yes come with it, though this dictionary lacks them");
+        words.removeAll(CourseWords.extra(Lang.EN, "A1"));
         Collections.sort(words);
         eq(Arrays.asList("house", "tree"), words, "each word of the level once");
     }

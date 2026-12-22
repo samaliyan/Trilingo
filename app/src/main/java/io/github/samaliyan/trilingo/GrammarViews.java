@@ -46,6 +46,14 @@ final class GrammarViews {
     }
 
     /**
+     * An explanation of the app (a rule, a reason, a tip): right to left as a whole when it is Persian, also when it
+     * starts with a German word or an ending ("-en …"), its Latin words kept in their own order.
+     */
+    static void explain(TextView t, String text) {
+        show(t, text, Text.hasPersian(text) ? Lang.FA : Lang.EN);
+    }
+
+    /**
      * An explanation with German or English in it: in Persian each example stands on left-to-right lines of its
      * own, in {@code accent} (see {@link Prose#readable}); in English or German as it is.
      */

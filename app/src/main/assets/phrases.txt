@@ -4,101 +4,101 @@ Ich möchte einen Termin vereinbaren.	I would like to make an appointment.	می�
 Ich habe seit drei Tagen Fieber.	I have had a fever for three days.	سه روز است که تب دارم.
 Mir tut der Kopf weh.	I have a headache.	سرم درد می‌کند.
 Ich bin gegen Penicillin allergisch.	I am allergic to penicillin.	به پنی‌سیلین حساسیت دارم.
-Ich nehme regelmäßig Medikamente.	I take medication regularly.	به‌طور مرتب دارو مصرف می‌کنم.
-Brauche ich eine Überweisung zum Facharzt?	Do I need a referral to a specialist?	آیا برای پزشک متخصص به معرفی‌نامه نیاز دارم؟
-Können Sie mir eine Krankmeldung geben?	Can you give me a sick note?	می‌توانید به من گواهی استعلاجی بدهید؟
-Wie oft soll ich die Tabletten nehmen?	How often should I take the tablets?	قرص‌ها را هر چند وقت یک بار بخورم؟
-Hier ist meine Versichertenkarte.	Here is my health insurance card.	این کارت بیمه‌ی من است.
-Ich brauche einen Dolmetscher.	I need an interpreter.	به مترجم نیاز دارم.
+Ich nehme regelmäßig Medikamente.	I take medication regularly.	مرتب دارو مصرف می‌کنم.
+Brauche ich eine Überweisung zum Facharzt?	Do I need a referral to a specialist?	برای رفتن پیش متخصص معرفی‌نامه لازم دارم؟
+Können Sie mir eine Krankmeldung geben?	Can you give me a sick note?	می‌توانید برایم گواهی استعلاجی بنویسید؟
+Wie oft soll ich die Tabletten nehmen?	How often should I take the tablets?	قرص‌ها را چند وقت یک بار باید بخورم؟
+Hier ist meine Versichertenkarte.	Here is my health insurance card.	این هم کارت بیمه‌ام.
+Ich brauche einen Dolmetscher.	I need an interpreter.	مترجم لازم دارم.
 
 ## At an office | در اداره
 Ich habe einen Termin um zehn Uhr.	I have an appointment at ten o'clock.	ساعت ده وقت دارم.
 Ich möchte mich ummelden.	I would like to register my new address.	می‌خواهم آدرس جدیدم را ثبت کنم.
 Welche Unterlagen muss ich mitbringen?	Which documents do I have to bring?	چه مدارکی باید همراه بیاورم؟
-Ich habe einen Brief bekommen und verstehe ihn nicht.	I received a letter and I don't understand it.	نامه‌ای دریافت کرده‌ام و آن را نمی‌فهمم.
-Können Sie das bitte langsamer sagen?	Could you say that more slowly, please?	لطفاً می‌توانید آهسته‌تر بگویید؟
-Bis wann muss ich das Formular abgeben?	By when do I have to hand in the form?	تا کی باید فرم را تحویل دهم؟
+Ich habe einen Brief bekommen und verstehe ihn nicht.	I received a letter and I don't understand it.	نامه‌ای برایم آمده که متوجهش نمی‌شوم.
+Können Sie das bitte langsamer sagen?	Could you say that more slowly, please?	می‌شود لطفاً آهسته‌تر بگویید؟
+Bis wann muss ich das Formular abgeben?	By when do I have to hand in the form?	فرم را تا کی باید تحویل بدهم؟
 Ich möchte gegen den Bescheid Widerspruch einlegen.	I would like to appeal against the decision.	می‌خواهم به این تصمیم اعتراض کنم.
-Kann ich eine Kopie davon bekommen?	Can I get a copy of it?	می‌توانم یک کپی از آن بگیرم؟
-Mein Aufenthaltstitel läuft bald ab.	My residence permit expires soon.	اجازه‌ی اقامتم به‌زودی منقضی می‌شود.
-Wer ist für meinen Antrag zuständig?	Who is responsible for my application?	چه کسی مسئول درخواست من است؟
+Kann ich eine Kopie davon bekommen?	Can I get a copy of it?	می‌شود یک کپی از این به من بدهید؟
+Mein Aufenthaltstitel läuft bald ab.	My residence permit expires soon.	اعتبار اجازه‌ی اقامتم به‌زودی تمام می‌شود.
+Wer ist für meinen Antrag zuständig?	Who is responsible for my application?	مسئول رسیدگی به درخواستم کیست؟
 
 ## At the bank | در بانک
 Ich möchte ein Konto eröffnen.	I would like to open an account.	می‌خواهم یک حساب باز کنم.
-Gibt es ein kostenloses Girokonto?	Is there a free current account?	آیا حساب جاری رایگان وجود دارد؟
+Gibt es ein kostenloses Girokonto?	Is there a free current account?	حساب جاری رایگان هم دارید؟
 Ich habe meine Karte verloren.	I have lost my card.	کارتم را گم کرده‌ام.
 Bitte sperren Sie meine Karte.	Please block my card.	لطفاً کارتم را مسدود کنید.
-Ich möchte Geld ins Ausland überweisen.	I would like to transfer money abroad.	می‌خواهم به خارج پول حواله کنم.
+Ich möchte Geld ins Ausland überweisen.	I would like to transfer money abroad.	می‌خواهم به خارج از کشور پول حواله کنم.
 Wie hoch sind die Gebühren?	How much are the fees?	کارمزد چقدر است؟
 Ich habe meine PIN vergessen.	I have forgotten my PIN.	رمز کارتم را فراموش کرده‌ام.
-Können Sie mir einen Kontoauszug ausdrucken?	Can you print a bank statement for me?	می‌توانید یک صورت‌حساب برایم چاپ کنید؟
+Können Sie mir einen Kontoauszug ausdrucken?	Can you print a bank statement for me?	می‌شود صورت‌حساب بانکی‌ام را برایم چاپ کنید؟
 
-## Looking for a flat | دنبال خانه
-Ist die Wohnung noch frei?	Is the flat still available?	آیا خانه هنوز خالی است؟
-Wie hoch ist die Kaltmiete?	How much is the rent without utilities?	اجاره‌ی بدون هزینه‌های جانبی چقدر است؟
-Sind die Nebenkosten in der Miete enthalten?	Are the utilities included in the rent?	آیا هزینه‌های جانبی در اجاره حساب شده است؟
+## Looking for a flat | پیدا کردن خانه
+Ist die Wohnung noch frei?	Is the flat still available?	خانه هنوز خالی است؟
+Wie hoch ist die Kaltmiete?	How much is the rent without utilities?	اجاره بدون هزینه‌های جانبی چقدر است؟
+Sind die Nebenkosten in der Miete enthalten?	Are the utilities included in the rent?	هزینه‌های جانبی هم جزو اجاره است؟
 Wann kann ich die Wohnung besichtigen?	When can I view the flat?	کی می‌توانم خانه را ببینم؟
 Wie hoch ist die Kaution?	How much is the deposit?	ودیعه چقدر است؟
-Ab wann ist die Wohnung frei?	When is the flat available from?	خانه از چه زمانی خالی است؟
+Ab wann ist die Wohnung frei?	When is the flat available from?	خانه از کی خالی می‌شود؟
 Die Heizung funktioniert nicht.	The heating does not work.	شوفاژ کار نمی‌کند.
 Ich brauche eine Wohnungsgeberbestätigung.	I need a confirmation from the landlord for registration.	برای ثبت آدرس به تأییدیه‌ی صاحب‌خانه نیاز دارم.
-In der Wohnung ist Schimmel.	There is mould in the flat.	در خانه کپک وجود دارد.
+In der Wohnung ist Schimmel.	There is mould in the flat.	خانه کپک زده است.
 
 ## Job interview | مصاحبه‌ی کاری
-Vielen Dank für die Einladung.	Thank you very much for the invitation.	از دعوت شما بسیار سپاسگزارم.
-Ich habe fünf Jahre als Elektriker gearbeitet.	I worked as an electrician for five years.	پنج سال به عنوان برق‌کار کار کرده‌ام.
-Meine Stärken sind Zuverlässigkeit und Teamarbeit.	My strengths are reliability and teamwork.	نقاط قوت من قابل اعتماد بودن و کار گروهی است.
-Ich lerne gerade Deutsch und mache bald die B1-Prüfung.	I am learning German and will take the B1 exam soon.	الان آلمانی یاد می‌گیرم و به‌زودی امتحان B1 می‌دهم.
-Wie sehen die Arbeitszeiten aus?	What are the working hours?	ساعت‌های کاری چگونه است؟
-Ab wann könnte ich anfangen?	When could I start?	از چه زمانی می‌توانم شروع کنم؟
-Gibt es eine Probezeit?	Is there a probation period?	آیا دوره‌ی آزمایشی وجود دارد؟
-Ist die Stelle befristet oder unbefristet?	Is the position fixed-term or permanent?	این شغل موقت است یا دائمی؟
+Vielen Dank für die Einladung.	Thank you very much for the invitation.	از دعوتتان خیلی ممنونم.
+Ich habe fünf Jahre als Elektriker gearbeitet.	I worked as an electrician for five years.	پنج سال برق‌کار بوده‌ام.
+Meine Stärken sind Zuverlässigkeit und Teamarbeit.	My strengths are reliability and teamwork.	نقطه‌ی قوتم این است که قابل اعتمادم و در کار گروهی هم خوبم.
+Ich lerne gerade Deutsch und mache bald die B1-Prüfung.	I am learning German and will take the B1 exam soon.	دارم آلمانی یاد می‌گیرم و به‌زودی امتحان B1 می‌دهم.
+Wie sehen die Arbeitszeiten aus?	What are the working hours?	ساعت کاری چطور است؟
+Ab wann könnte ich anfangen?	When could I start?	از کی می‌توانم شروع کنم؟
+Gibt es eine Probezeit?	Is there a probation period?	دوره‌ی آزمایشی هم دارد؟
+Ist die Stelle befristet oder unbefristet?	Is the position fixed-term or permanent?	قرارداد این کار موقت است یا دائم؟
 
 ## Shopping | خرید
-Wo finde ich die Milch?	Where can I find the milk?	شیر را کجا پیدا کنم؟
-Haben Sie das auch in einer anderen Größe?	Do you have this in a different size?	این را در اندازه‌ی دیگری هم دارید؟
+Wo finde ich die Milch?	Where can I find the milk?	شیر را کجا می‌توانم پیدا کنم؟
+Haben Sie das auch in einer anderen Größe?	Do you have this in a different size?	سایز دیگرش را هم دارید؟
 Kann ich das anprobieren?	Can I try this on?	می‌توانم این را پرو کنم؟
-Wie viel kostet das?	How much does this cost?	این چقدر قیمت دارد؟
+Wie viel kostet das?	How much does this cost?	قیمت این چقدر است؟
 Kann ich mit Karte bezahlen?	Can I pay by card?	می‌توانم با کارت پرداخت کنم؟
 Ich möchte das umtauschen.	I would like to exchange this.	می‌خواهم این را عوض کنم.
-Ich brauche eine Quittung, bitte.	I need a receipt, please.	لطفاً یک رسید می‌خواهم.
-Eine Tüte, bitte.	A bag, please.	یک کیسه، لطفاً.
+Ich brauche eine Quittung, bitte.	I need a receipt, please.	لطفاً رسید هم به من بدهید.
+Eine Tüte, bitte.	A bag, please.	لطفاً یک کیسه بدهید.
 
 ## Bus and train | اتوبوس و قطار
-Wo kann ich eine Fahrkarte kaufen?	Where can I buy a ticket?	کجا می‌توانم بلیت بخرم؟
-Fährt dieser Bus zum Hauptbahnhof?	Does this bus go to the main station?	آیا این اتوبوس به ایستگاه مرکزی قطار می‌رود؟
+Wo kann ich eine Fahrkarte kaufen?	Where can I buy a ticket?	از کجا می‌توانم بلیت بخرم؟
+Fährt dieser Bus zum Hauptbahnhof?	Does this bus go to the main station?	این اتوبوس به ایستگاه مرکزی قطار می‌رود؟
 Von welchem Gleis fährt der Zug nach München?	Which platform does the train to Munich leave from?	قطار مونیخ از کدام سکو حرکت می‌کند؟
-Muss ich umsteigen?	Do I have to change?	آیا باید (قطار یا اتوبوس) عوض کنم؟
+Muss ich umsteigen?	Do I have to change?	باید بین راه قطار یا اتوبوس عوض کنم؟
 Der Zug hat zwanzig Minuten Verspätung.	The train is twenty minutes late.	قطار بیست دقیقه تأخیر دارد.
-Ist dieser Platz frei?	Is this seat free?	آیا این صندلی خالی است؟
-Ich habe meinen Anschluss verpasst.	I have missed my connection.	قطار یا اتوبوس اتصالی‌ام را از دست داده‌ام.
-Gilt das Deutschlandticket auch in diesem Zug?	Is the Deutschlandticket valid on this train too?	آیا دویچلند‌تیکت در این قطار هم معتبر است؟
+Ist dieser Platz frei?	Is this seat free?	این صندلی خالی است؟
+Ich habe meinen Anschluss verpasst.	I have missed my connection.	از قطار یا اتوبوس بعدی‌ام جا مانده‌ام.
+Gilt das Deutschlandticket auch in diesem Zug?	Is the Deutschlandticket valid on this train too?	دویچلندتیکت در این قطار هم اعتبار دارد؟
 
 ## School and nursery | مدرسه و مهدکودک
-Mein Kind ist heute krank und kommt nicht.	My child is ill today and will not come.	فرزندم امروز بیمار است و نمی‌آید.
-Wann ist der Elternabend?	When is the parents' evening?	جلسه‌ی اولیا کی است؟
-Wie kommt mein Kind im Unterricht zurecht?	How is my child getting on in class?	فرزندم در کلاس چطور پیش می‌رود؟
-Ich hole mein Kind heute früher ab.	I will pick up my child earlier today.	امروز زودتر دنبال فرزندم می‌آیم.
-Braucht mein Kind etwas für den Ausflug?	Does my child need anything for the trip?	آیا فرزندم برای اردو چیزی لازم دارد؟
-Wir suchen einen Kitaplatz.	We are looking for a place at a nursery.	دنبال جا در مهدکودک هستیم.
-Mein Kind darf kein Schweinefleisch essen.	My child must not eat pork.	فرزندم نباید گوشت خوک بخورد.
+Mein Kind ist heute krank und kommt nicht.	My child is ill today and will not come.	بچه‌ام امروز مریض است و نمی‌آید.
+Wann ist der Elternabend?	When is the parents' evening?	جلسه‌ی اولیا و مربیان کی است؟
+Wie kommt mein Kind im Unterricht zurecht?	How is my child getting on in class?	وضع بچه‌ام سر کلاس چطور است؟
+Ich hole mein Kind heute früher ab.	I will pick up my child earlier today.	امروز زودتر دنبال بچه‌ام می‌آیم.
+Braucht mein Kind etwas für den Ausflug?	Does my child need anything for the trip?	بچه‌ام برای اردو چیزی لازم دارد؟
+Wir suchen einen Kitaplatz.	We are looking for a place at a nursery.	دنبال یک جای خالی در مهدکودک می‌گردیم.
+Mein Kind darf kein Schweinefleisch essen.	My child must not eat pork.	بچه‌ام نباید گوشت خوک بخورد.
 
-## Emergency | وضعیت اضطراری
+## Emergency | موقعیت‌های اضطراری
 Rufen Sie bitte einen Krankenwagen!	Please call an ambulance!	لطفاً آمبولانس خبر کنید!
 Hilfe!	Help!	کمک!
 Es ist ein Unfall passiert.	There has been an accident.	تصادف شده است.
 Es brennt!	There is a fire!	آتش‌سوزی شده است!
-Meine Tasche wurde gestohlen.	My bag has been stolen.	کیفم دزدیده شده است.
+Meine Tasche wurde gestohlen.	My bag has been stolen.	کیفم را دزدیده‌اند.
 Ich habe mich verletzt.	I have hurt myself.	آسیب دیده‌ام.
 Wo ist das nächste Krankenhaus?	Where is the nearest hospital?	نزدیک‌ترین بیمارستان کجاست؟
 Notruf: 112, Polizei: 110.	Emergency: 112, police: 110.	اورژانس و آتش‌نشانی: ۱۱۲، پلیس: ۱۱۰.
 
 ## Talking to people | گفت‌وگو با دیگران
 Woher kommen Sie?	Where are you from?	اهل کجا هستید؟
-Ich komme aus dem Iran.	I am from Iran.	من اهل ایران هستم.
-Wie lange wohnen Sie schon hier?	How long have you been living here?	چه مدت است اینجا زندگی می‌کنید؟
-Entschuldigung, ich habe Sie nicht verstanden.	Sorry, I didn't understand you.	ببخشید، متوجه حرف شما نشدم.
-Was bedeutet dieses Wort?	What does this word mean?	این کلمه چه معنایی دارد؟
-Wollen wir uns duzen?	Shall we use first names?	موافقید همدیگر را «تو» خطاب کنیم؟
+Ich komme aus dem Iran.	I am from Iran.	اهل ایرانم.
+Wie lange wohnen Sie schon hier?	How long have you been living here?	چند وقت است که اینجا زندگی می‌کنید؟
+Entschuldigung, ich habe Sie nicht verstanden.	Sorry, I didn't understand you.	ببخشید، متوجه حرفتان نشدم.
+Was bedeutet dieses Wort?	What does this word mean?	معنی این کلمه چیست؟
+Wollen wir uns duzen?	Shall we use first names?	موافقید به همدیگر «تو» بگوییم؟
 Hätten Sie Lust, am Wochenende einen Kaffee zu trinken?	Would you like to have a coffee at the weekend?	دوست دارید آخر هفته با هم قهوه بخوریم؟
-Schönes Wochenende!	Have a nice weekend!	آخر هفته‌ی خوبی داشته باشید!
+Schönes Wochenende!	Have a nice weekend!	آخر هفته خوش بگذرد!

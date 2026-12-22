@@ -205,9 +205,8 @@ final class SentenceCheck {
             String fa = !i.persian.isEmpty() ? i.persian : CheckMessages.persian(i);
             if (fa != null && !fa.isEmpty() && l != Lang.FA) {
                 TextView p = ui.text(15, ui.sub, Ui.REGULAR);
-                p.setText(fa);
+                GrammarViews.explain(p, fa);
                 p.setLineSpacing(0, 1.25f);
-                GrammarViews.direction(p, Lang.FA);
                 c.addView(p, Page.full(ui.dp(4), 0));
             }
             if (!i.replacements.isEmpty()) {

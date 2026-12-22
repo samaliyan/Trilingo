@@ -55,6 +55,12 @@ final class Progress {
         return c[REVIEWS] + c[SAVED] + c[PRACTICE] + c[SPOKEN] > 0;
     }
 
+    /** As above, a word only saved left out: something was reviewed, practised or said. */
+    boolean practised(long day) {
+        int[] c = days.get(day);
+        return c != null && c[REVIEWS] + c[PRACTICE] + c[SPOKEN] > 0;
+    }
+
     /** Days in a row with some learning, up to today (or yesterday, when today has nothing yet). */
     int streak(long now) {
         long d = day(now);

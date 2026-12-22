@@ -74,13 +74,13 @@ final class GenderTip {
             String ex = example != null ? example : fa ? examples.replace(", ", "، ") : examples;
             switch (kind) {
                 case SMALL:
-                    return fa ? "اسم‌هایی که با پسوندهای کوچک‌ساز \u200E-chen\u200E و \u200E-lein\u200E ساخته می‌شوند همیشه das هستند: " + ex + "."
+                    return fa ? "پسوندهای \u200E-chen\u200E و \u200E-lein\u200E اسم را کوچک می‌کنند و این اسم‌ها همیشه das می‌گیرند: " + ex + "."
                             : "The small-form endings -chen and -lein always make a noun das: " + ex + ".";
                 case FEMALE:
-                    return fa ? "اسم‌هایی که با \u200E-in\u200E برای زن‌ها ساخته می‌شوند همیشه die هستند: " + ex + "."
+                    return fa ? "اسم‌هایی که با پسوند \u200E-in\u200E برای زن‌ها ساخته می‌شوند همیشه die می‌گیرند: " + ex + "."
                             : "Nouns for women made with -in are always die: " + ex + ".";
                 case INFINITIVE:
-                    return fa ? "مصدری که اسم شده است همیشه das است: " + ex + "."
+                    return fa ? "وقتی مصدر به اسم تبدیل می‌شود، همیشه das می‌گیرد: " + ex + "."
                             : "An infinitive used as a noun is always das: " + ex + ".";
                 default:
                     StringBuilder e = new StringBuilder();
@@ -88,7 +88,7 @@ final class GenderTip {
                         if (i > 0) e.append(fa ? " یا " : " or ");
                         e.append(fa ? "\u200E-" + named[i] + "\u200E" : "-" + named[i]);
                     }
-                    if (fa) return "اسم‌هایی که به " + e + " ختم می‌شوند " + (always ? "همیشه " : "معمولاً ") + article + " هستند: " + ex + ".";
+                    if (fa) return "اسم‌هایی که به " + e + " ختم می‌شوند " + (always ? "همیشه " : "معمولاً ") + article + " می‌گیرند: " + ex + ".";
                     return "Nouns ending in " + e + " are " + (always ? "always " : "usually ") + article + ": " + ex + ".";
             }
         }
@@ -162,7 +162,7 @@ final class GenderTip {
 
     /** "Days, months and seasons are der: …", with {@code example} ("der Montag") or the rule's own examples (null). */
     static String timesText(boolean fa, String example) {
-        if (fa) return "روزها، ماه‌ها و فصل‌ها der هستند: " + (example != null ? example : "der Montag، der Mai، der Winter") + ".";
+        if (fa) return "اسم روزها، ماه‌ها و فصل‌ها der می‌گیرد: " + (example != null ? example : "der Montag، der Mai، der Winter") + ".";
         return "Days, months and seasons are der: " + (example != null ? example : "der Montag, der Mai, der Winter") + ".";
     }
 
@@ -354,12 +354,12 @@ final class GenderTip {
             boolean fromVerb = isVerb instanceof Infinitive ? ((Infinitive) isVerb).makesAgent(stem)
                     : !NOT_AGENTS.contains(stem) && isVerb != null && (isVerb.test(stem + "en") || isVerb.test(stem + "n"));
             if (a.equals("der") && fromVerb)
-                return fa ? "اسم‌هایی که با \u200E-er\u200E از فعل ساخته شده‌اند (آدم یا ابزار) معمولاً der هستند: der Lehrer، der Fahrer."
+                return fa ? "اگر با پسوند \u200E-er\u200E از فعل اسمِ شخص یا ابزار بسازیم، آن اسم معمولاً der می‌گیرد: der Lehrer، der Fahrer."
                         : "Nouns in -er made from a verb (a person or a tool) are usually der: der Lehrer, der Fahrer.";
             if (!a.equals("der")) {
                 String c = compound(noun, a, fa, lastPart, lastArticle);
                 if (c != null) return c;
-                return fa ? "همه‌ی اسم‌هایی که به \u200E-er\u200E ختم می‌شوند der نیستند: das Zimmer، die Mutter. جنس این اسم را همراهش حفظ کن."
+                return fa ? "هر اسمی که به \u200E-er\u200E ختم شود der نمی‌گیرد: das Zimmer، die Mutter. این اسم را با حرف تعریفش حفظ کنید."
                         : "Not every noun in -er is der: das Zimmer, die Mutter. Learn this one with its article.";
             }
         }
@@ -491,7 +491,7 @@ final class GenderTip {
     /** "In a compound noun the last part decides the gender: die Tür → die Haustür." ({@code a}: the article). */
     static String compoundText(String a, String lastPart, String noun, boolean fa) {
         String pair = a + " " + lastPart + " → " + a + " " + noun;
-        return fa ? "در اسم مرکب، جنس را بخش آخر تعیین می‌کند: " + pair + "."
+        return fa ? "حرف تعریف اسم مرکب همان حرف تعریف بخش آخر آن است: " + pair + "."
                 : "In a compound noun the last part decides the gender: " + pair + ".";
     }
 }

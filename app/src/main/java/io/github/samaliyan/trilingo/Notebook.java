@@ -157,8 +157,9 @@ final class Notebook {
     /** "Tisch" for "der Tisch" (one word), any other text as it is. */
     static String bareNoun(Lang l, String word) {
         String w = Text.clean(word == null ? "" : word);
-        if (l != Lang.DE || !w.matches("(?i)(der|die|das) \\S+") || !Character.isUpperCase(w.charAt(4))) return w;
-        return w.substring(4);
+        if (l != Lang.DE || w.length() < 5 || w.charAt(3) != ' ' || w.indexOf(' ', 4) >= 0 || !Character.isUpperCase(w.charAt(4))) return w;
+        String a = w.substring(0, 3);
+        return a.equalsIgnoreCase("der") || a.equalsIgnoreCase("die") || a.equalsIgnoreCase("das") ? w.substring(4) : w;
     }
 
     /** The key a word has here: its card's own ("Tisch" for "der Tisch" when Tisch is the card), else the word's. */

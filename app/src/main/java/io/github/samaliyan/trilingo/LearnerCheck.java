@@ -503,7 +503,7 @@ final class LearnerCheck {
         String conj = cl.get(0).low;
         return issue(x, last, fix, "VERB_LAST",
                 "After „" + conj + "“ the conjugated verb goes to the end of the clause.",
-                "بعد از „" + conj + "“ فعل صرف‌شده به آخر جمله می‌رود.");
+                "بعد از «" + conj + "» فعل صرف‌شده به آخر جمله می‌رود.");
     }
 
     /** An article or a possessive in any case (einen, meinen, dem, keine): never the verb, though einen is one too. */
@@ -565,7 +565,7 @@ final class LearnerCheck {
         if (l == null || !isFinite(verb.low, l, p)) return null;
         return issue(subj, verb, verb.text + " " + subj.text, "VERB_SECOND",
                 "In a main clause the verb comes second: after „" + t0.text + (k > 1 ? " …" : "") + "“ comes the verb, then the subject.",
-                "در جمله‌ی اصلی فعل جای دوم است: بعد از „" + t0.text + (k > 1 ? " …" : "") + "“ اول فعل می‌آید، بعد فاعل.");
+                "در جمله‌ی اصلی فعل در جایگاه دوم است. پس بعد از «" + t0.text + (k > 1 ? " …" : "") + "» اول فعل می‌آید و بعد فاعل.");
     }
 
     // Ich anrufe dich morgen → Ich rufe dich morgen an
@@ -585,7 +585,7 @@ final class LearnerCheck {
             String fix = rest + (x == last ? "" : " " + between(s, x, last)) + " " + pre;
             return issue(x, last, fix, "SEPARABLE",
                     "„" + pre + base + "“ is separable: in a main clause „" + pre + "“ goes to the end.",
-                    "„" + pre + base + "“ جداشدنی است: در جمله‌ی اصلی „" + pre + "“ به آخر جمله می‌رود.");
+                    "فعل «" + pre + base + "» جداشدنی است. در جمله‌ی اصلی «" + pre + "» به آخر جمله می‌رود.");
         }
         return null;
     }
@@ -643,7 +643,7 @@ final class LearnerCheck {
         if (right == null || right.equals(x.low)) return null;
         return issue(x, x, right, "AGREEMENT",
                 "With „" + who + "“ the verb is „" + right + "“.",
-                "با „" + who + "“ فعل „" + right + "“ می‌شود.");
+                "با «" + who + "» شکل درست فعل «" + right + "» است.");
     }
 
     /**
@@ -746,11 +746,11 @@ final class LearnerCheck {
             if (zu)
                 out.add(issue(last, last, l, "ZU_INFINITIVE",
                         "After „zu“ the verb is an infinitive: „" + l + "“.",
-                        "بعد از „zu“ فعل به شکل مصدر می‌آید: „" + l + "“."));
+                        "بعد از «zu» فعل به شکل مصدر می‌آید: «" + l + "»."));
             else
                 out.add(issue(last, last, l, "MODAL_INFINITIVE",
                         "After „" + m.text + "“ the verb goes to the end as an infinitive: „" + l + "“.",
-                        "بعد از „" + m.text + "“ فعل به شکل مصدر (Infinitiv) آخر جمله می‌آید: „" + l + "“."));
+                        "با «" + m.text + "» فعل دوم به شکل مصدر (Infinitiv) در آخر جمله می‌آید: «" + l + "»."));
             break;
         }
         return out;
@@ -782,13 +782,13 @@ final class LearnerCheck {
                 String to = swap(a.low, HABEN_PRES, HABEN_PAST, SEIN_PRES, SEIN_PAST);
                 return issue(a, a, caseLike(a.text, to), "PERFECT_SEIN",
                         "„" + l + "“ forms the perfect with „sein“ (a change of place or state): „" + to + " … " + last + "“.",
-                        "„" + l + "“ در زمان کامل با „sein“ می‌آید (حرکت یا تغییر حالت): „" + to + " … " + last + "“.");
+                        "فعل «" + l + "» حرکت یا تغییر حالت را نشان می‌دهد و Perfekt آن با «sein» ساخته می‌شود: «" + to + " … " + last + "».");
             }
             if (sein(a.low) && allHaben && personSubject(cl, k)) {
                 String to = swap(a.low, SEIN_PRES, SEIN_PAST, HABEN_PRES, HABEN_PAST);
                 return issue(a, a, caseLike(a.text, to), "PERFECT_HABEN",
                         "„" + l + "“ forms the perfect with „haben“: „" + to + " … " + last + "“.",
-                        "„" + l + "“ در زمان کامل با „haben“ می‌آید: „" + to + " … " + last + "“.");
+                        "زمان Perfekt فعل «" + l + "» با «haben» ساخته می‌شود: «" + to + " … " + last + "».");
             }
         }
         return null;
@@ -899,7 +899,7 @@ final class LearnerCheck {
                 if (!p.sep.isEmpty() && t.low.startsWith(p.sep) && anyFinite(t.low.substring(p.sep.length()), p.base)) continue;
                 out.add(issue(t, t, pp, "PARTICIPLE",
                         "„" + l + "“ is irregular: its participle is „" + pp + "“.",
-                        "„" + l + "“ بی‌قاعده است و اسم مفعولش (Partizip II) „" + pp + "“ است."));
+                        "فعل «" + l + "» بی‌قاعده است و اسم مفعولش (Partizip II) «" + pp + "» است."));
                 break;
             }
         }
@@ -920,7 +920,7 @@ final class LearnerCheck {
             if (inseparableParticiple(last.low) && hasObject(cl, aux)) return out;
             out.add(issue(last, last, pp, "PERFECT_PARTICIPLE",
                     "With „" + cl.get(aux).low + "“ the perfect needs the participle: „" + pp + "“.",
-                    "با „" + cl.get(aux).low + "“ برای زمان کامل اسم مفعول (Partizip II) لازم است: „" + pp + "“."));
+                    "برای ساختن Perfekt با «" + cl.get(aux).low + "» اسم مفعول (Partizip II) لازم است: «" + pp + "»."));
         }
         return out;
     }

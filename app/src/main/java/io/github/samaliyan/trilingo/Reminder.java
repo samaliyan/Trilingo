@@ -14,7 +14,7 @@ import java.util.Calendar;
 
 /**
  * The daily reminder of Learn: at the chosen time, a notification "Your lesson for today" — only when
- * today's lesson is not done yet. Set again after a restart and after an update ({@link BootReceiver}).
+ * nothing was learned today yet. Set again after a restart and after an update ({@link BootReceiver}).
  */
 public final class Reminder extends BroadcastReceiver {
     private static final String CHANNEL = "lesson";
@@ -74,11 +74,11 @@ public final class Reminder extends BroadcastReceiver {
     private static void remind(Context c) {
         Store store = new Store(c);
         if (store.reminder() < 0) return;
-        Course course = Store.course(c);
         long now = System.currentTimeMillis();
         Lang learning = store.learning();
-        Course.Track t = course.track(learning);
-        if (t.day == Progress.day(now) && t.lessonsToday > 0) return;          // done today
+        // something was practised today (words or grammar, in Learn or in Practice): nothing to remind of; a word looked up
+        // and saved is not yet practice
+        if (Store.notebook(c).progress.practised(Progress.day(now)) || Store.grammarProgress(c).activeOn(Progress.day(now))) return;
         NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
         if (nm == null || !nm.areNotificationsEnabled()) return;     // not shown: the week's report waits too
         if (nm.getNotificationChannel(CHANNEL) == null) {
@@ -91,7 +91,8 @@ public final class Reminder extends BroadcastReceiver {
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
         PendingIntent pi = PendingIntent.getActivity(c, 1, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         String text = streak > 0 ? c.getResources().getQuantityString(R.plurals.learn_reminder_streak, streak, streak)
-                : c.getString(R.string.learn_reminder_text, due);
+                : due == 0 ? c.getString(R.string.learn_reminder_new)
+                : c.getResources().getQuantityString(R.plurals.learn_reminder_due, due, due);
         // and today's word, as on the home page
         Notebook nb = Store.notebook(c);
         // the same word as the home page's card (kept for the day), not another once that one is saved

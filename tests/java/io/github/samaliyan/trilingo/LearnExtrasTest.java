@@ -85,7 +85,7 @@ public class LearnExtrasTest {
         ok(GenderTip.tip("Tierärztin", "die", Lang.EN, VERBS, null, null).contains("for women"), "die Tierärztin");
         eq("Nouns for women made with -in are always die: die Lehrerin, die Ärztin.",
                 GenderTip.tip("Lehrerin", "die", Lang.EN, VERBS, null, null), "die Lehrerin: the text");
-        eq("اسم‌هایی که با \u200E-in\u200E برای زن‌ها ساخته می‌شوند همیشه die هستند: die Lehrerin، die Ärztin.",
+        eq("اسم‌هایی که با پسوند \u200E-in\u200E برای زن‌ها ساخته می‌شوند همیشه die می‌گیرند: die Lehrerin، die Ärztin.",
                 GenderTip.tip("Lehrerin", "die", Lang.FA, VERBS, null, null), "die Lehrerin in Persian");
         ok(GenderTip.tip("Freundin", "die", Lang.EN, VERBS, null, null).contains("for women"), "die Freundin (-ndin)");
         ok(GenderTip.tip("Direktorin", "die", Lang.EN, VERBS, null, null).contains("for women"), "die Direktorin (-orin)");
@@ -106,7 +106,7 @@ public class LearnExtrasTest {
         eq("The small-form endings -chen and -lein always make a noun das: das Mädchen, das Brötchen.",
                 GenderTip.tip("Mädchen", "das", Lang.EN, VERBS, null, null), "-chen: a small form");
         ok(GenderTip.tip("Büchlein", "das", Lang.EN, VERBS, null, null).contains("small-form"), "-lein: a small form");
-        ok(GenderTip.tip("Mädchen", "das", Lang.FA, VERBS, null, null).contains("کوچک‌ساز"), "small form in Persian");
+        ok(GenderTip.tip("Mädchen", "das", Lang.FA, VERBS, null, null).contains("کوچک می‌کنند"), "small form in Persian");
         eq(null, GenderTip.tip("Knochen", "der", Lang.EN, VERBS, null, null), "der Knochen: none");
         eq(null, GenderTip.tip("Zeichen", "das", Lang.EN, VERBS, null, null), "das Zeichen is no small form");
         eq(null, GenderTip.tip("Kennzeichen", "das", Lang.EN, VERBS, null, null), "das Kennzeichen neither");
@@ -114,7 +114,7 @@ public class LearnExtrasTest {
         ok(GenderTip.tip("Kochen", "das", Lang.EN, cook, null, null).contains("infinitive"), "das Kochen: an infinitive, no small form");
         ok(GenderTip.tip("Datum", "das", Lang.EN, VERBS, null, null).contains("-um"), "das Datum: -um");
         // the -er note in Persian says "not every -er noun is der"
-        eq("همه‌ی اسم‌هایی که به \u200E-er\u200E ختم می‌شوند der نیستند: das Zimmer، die Mutter. جنس این اسم را همراهش حفظ کن.",
+        eq("هر اسمی که به \u200E-er\u200E ختم شود der نمی‌گیرد: das Zimmer، die Mutter. این اسم را با حرف تعریفش حفظ کنید.",
                 GenderTip.tip("Zimmer", "das", Lang.FA, VERBS, null, null), "the -er note in Persian");
         // the one table of ending rules (for Review too)
         GenderTip.Rule r = GenderTip.rule("Zeitung", "die", null);
@@ -255,7 +255,11 @@ public class LearnExtrasTest {
         for (int i = 0; i < 40; i++) if (c.practise(go, pool(), rnd).kind == Course.GAP_WRITE) gaps++;
         ok(gaps > 5, "stage 3: typed into a sentence: " + gaps);
         table.stage = 3;
-        eq(Course.ARTICLE_Q, c.practise(table, pool(), new Random(1)).kind, "a noun at stage 3: its article still");
+        c.examples = s -> null;
+        eq(Course.WRITE, c.practise(table, pool(), new Random(1)).kind, "a noun at stage 3: typed with its article");
+        table.mistakes[Course.ARTICLE] = 1;
+        eq(Course.ARTICLE_Q, c.practise(table, pool(), new Random(1)).kind, "its article wrong before: the article asked");
+        c.examples = s -> new SentenceFinder.Found(line, forms);
         // repeated after a mistake: the sentence goes with it
         eq(line, g.repeat().line, "repeat keeps the sentence");
         // a choice with the same meaning (Oma for Großmutter) would be right too: never offered

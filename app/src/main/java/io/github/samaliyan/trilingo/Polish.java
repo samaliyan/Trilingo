@@ -2182,7 +2182,9 @@ final class Polish {
             // (einen → "a", a determiner, but Persian متحد کردن, the dictionary's verb "unite"): the dictionary's
             // word of the other translation's kind (یک)
             String k = fa == null ? null : otherKind(l, e);
-            if (k != null && !listedAs(fa, main, k) && listedOtherKind(fa, main, k)) {
+            // (not away from the English word's own first kind: stand → ایستادن with "Stand", the noun: the German is
+            // brought to the verb by sameKind, the Persian does not become غرفه)
+            if (k != null && !listedAs(fa, main, k) && listedOtherKind(fa, main, k) && !firstKind(l, e, fa, main)) {
                 for (Lookup.Sense s : fa) {
                     if (kind(s).equals(k) && !s.terms.isEmpty()) {
                         main = s.terms.get(0);
@@ -2658,6 +2660,12 @@ final class Polish {
             for (String t : s.terms) if (same(t, term)) return true;
         }
         return false;
+    }
+
+    /** For an English word: the Persian term is listed under the kind the dictionary's German meanings begin with. */
+    private static boolean firstKind(Lookup l, Dict.Entry e, List<Lookup.Sense> fa, String term) {
+        List<Lookup.Sense> de = l.source != Lang.EN ? null : e.targets.get(Lang.DE);
+        return de != null && !de.isEmpty() && major(MeaningSource.coarse(de.get(0).pos)) && listedAs(fa, term, kind(de.get(0)));
     }
 
     /** The term is listed in senses of a kind other than {@code kind} ("verb", compared as {@link #kind}). */

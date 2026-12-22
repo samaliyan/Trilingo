@@ -164,11 +164,11 @@ public class LiveAuditTest {
         // dem → "dem" / دم (garbage): the dictionary's article
         l = de("dem", g("dem", "[{\"pos\":\"pronoun\",\"terms\":[\"to that\",\"to him\",\"to that one\"],\"base_form\":\"dem\"}]"), g("دم", null));
         eq("the", l.result(Lang.EN).text, "dem → the");
-        eq("این", l.result(Lang.FA).text, "dem → این, not دم");
+        ok(l.result(Lang.FA).text.startsWith("حرف تعریف"), "dem → حرف تعریف …, not دم");
         ok(kinds(l.result(Lang.EN)).contains("pronoun"), "dem: the service's pronoun kept as another kind");
         l = de("des", g("des", null), g("des", null));
         eq("the", l.result(Lang.EN).text, "des → the");
-        eq("این", l.result(Lang.FA).text, "des → این");
+        ok(l.result(Lang.FA).text.startsWith("حرف تعریف"), "des → حرف تعریف …");
 
         // habe → have, but Google's groups are the noun Habe (possessions): not the noun's meanings
         l = de("habe", g("have", "[{\"pos\":\"noun\",\"terms\":[\"possessions\",\"belongings\",\"goods\"],\"base_form\":\"Habe\"}]"), g("دارند", null));
@@ -339,7 +339,7 @@ public class LiveAuditTest {
         Lookup l = en("please", CoreTest.gObj("لطفا", "en",
                 "[{\"pos\":\"verb\",\"terms\":[\"لطفا\",\"خوشحال کردن\",\"دلپذیر کردن\"],\"base_form\":\"please\"}]", "\"en\""),
                 CoreTest.gObj("Bitte", "en", null, "\"en\""));
-        eq("لطفا", l.result(Lang.FA).text, "please → لطفا");
+        eq("لطفاً", l.result(Lang.FA).text, "please → لطفاً (as the dictionary writes it)");
         // turn on → روشن کن (an order): روشن کردن
         l = en("turn on", CoreTest.gObj("روشن کن", "en", null, "\"en\""), CoreTest.gObj("einschalten", "en", null, "\"en\""));
         eq("روشن کردن", l.result(Lang.FA).text, "turn on → روشن کردن");
@@ -528,11 +528,11 @@ public class LiveAuditTest {
         eq("قرار دارد", l.result(Lang.FA).text, "liegt: lies → قرار دارد, not دروغ می گوید (tells a lie)");
         // a weather verb whose Persian came back as the noun (schneien → برف "snow"): the dictionary's verb
         l = de("schneien", g("snow", dj("schneien", "verb", "snow")), g("برف", null));
-        eq("برف باریدن", l.result(Lang.FA).text, "schneien → برف باریدن, not برف (the noun)");
+        eq("برف آمدن", l.result(Lang.FA).text, "schneien → برف آمدن, not برف (the noun)");
         l = de("schneit", g("snows", dj("schneien", "verb", "snow")), g("برف می بارد", null));
         eq("برف می بارد", l.result(Lang.FA).text, "schneit: a fitting verb form stays");
         l = de("regnen", g("rain", dj("regnen", "verb", "rain")), g("باران", null));
-        eq("باران باریدن", l.result(Lang.FA).text, "regnen → باران باریدن, not باران");
+        eq("باران آمدن", l.result(Lang.FA).text, "regnen → باران آمدن, not باران");
         // the same for any verb the built-in dictionary lacks: the English dictionary's Persian verb (smell → بو کردن)
         l = de("riechen", g("smell", dj("riechen", "verb", "smell|stink")), g("بو", null));
         eq("بو کردن", l.result(Lang.FA).text, "riechen → بو کردن, not بو (the noun)");
@@ -563,7 +563,7 @@ public class LiveAuditTest {
         // the Persian to the dictionary's word of that kind, not the service's first (skate: ادم پست, a bad man)
         l = en("skate", ge("اسکیت بازی کردن", dj("skate", "verb", "اسکیت بازی کردن", "noun", "ادم پست|کفش یخ بازی")),
                 ge("Schlittschuh", dj("skate", "noun", "Rochen|Schlittschuh", "verb", "Schlittschuh laufen")));
-        eq("اسکیت", l.result(Lang.FA).text, "skate → the dictionary's noun, not ادم پست");
+        eq("کفش اسکیت", l.result(Lang.FA).text, "skate → the dictionary's noun, not ادم پست");
         // the same kind already: nothing changes
         l = en("snow", ge("برف", dj("snow", "noun", "برف", "verb", "برف آمدن")), ge("Schnee", dj("snow", "noun", "Schnee", "verb", "schneien")));
         eq("Schnee", l.result(Lang.DE).text, "snow → Schnee stays");
@@ -708,7 +708,7 @@ public class LiveAuditTest {
         l = de("drucken", g("press", dj("drucken", "verb", "print")),
                 g("را فشار دادن", dj("drucken", "verb", "را فشار دادن|پرینت گرفتن|چاپ کردن")));
         eq("print", l.result(Lang.EN).text, "drucken → print, not press");
-        eq("پرینت گرفتن", l.result(Lang.FA).text, "drucken → پرینت گرفتن, not را فشار دادن");
+        eq("چاپ کردن", l.result(Lang.FA).text, "drucken → چاپ کردن, not را فشار دادن");
         // the service's own meaning stays (its choice among its meanings)
         l = de("drucken", g("print", dj("drucken", "verb", "print|type")), g("چاپ کردن", null));
         eq("print", l.result(Lang.EN).text, "drucken → print stays");
@@ -1106,7 +1106,7 @@ public class LiveAuditTest {
         // a form in small letters read as a noun or an adjective's form: the verb's
         l = de("heiße", g("hot", dj("heißen", "verb", "mean|be called|be named|bid|tell")), g("داغ", null));
         eq("be called", l.result(Lang.EN).text, "heiße → be called, not hot");
-        eq("نامیده شدن", l.result(Lang.FA).text, "heiße → نامیده شدن, not داغ");
+        eq("نام داشتن", l.result(Lang.FA).text, "heiße → نام داشتن, not داغ");
         eq("heißen", l.baseForm, "heiße: base heißen");
         l = de("beweise", g("proofs", dj("beweisen", "verb", "prove|demonstrate|establish|verify")), g("شواهد", null));
         eq("prove", l.result(Lang.EN).text, "beweise → prove, not proofs");

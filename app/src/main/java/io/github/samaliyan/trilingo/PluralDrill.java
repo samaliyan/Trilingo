@@ -259,29 +259,31 @@ final class PluralDrill {
      */
     static String rule(Item item, Lang explain) {
         boolean fa = explain == Lang.FA, u = umlaut(item);
-        String what;
+        // "‎-en": the mark keeps the hyphen in front of the ending in a right-to-left line
+        String ends = fa ? "جمع این اسم با پسوند \u200E-" + rest(item) + (u ? " و اوملاوت" : "") + " ساخته می‌شود. "
+                : "+" + rest(item) + (u ? " and an umlaut" : "") + ". ";
         switch (ending(item)) {
             case NONE:
-                what = u ? (fa ? "بدون پسوند، فقط با اوملاوت" : "no ending, only an umlaut") : (fa ? "بدون تغییر" : "no change");
-                return what + (fa ? ". اسم‌های مذکر و خنثی که به ‎-er، ‎-el، ‎-en، ‎-chen یا ‎-lein ختم می‌شوند جمعشان معمولاً همین شکل است (der Lehrer → die Lehrer، das Mädchen → die Mädchen)؛ گاهی با اوملاوت (der Vater → die Väter). دو اسم مؤنث هم فقط اوملاوت می‌گیرند: die Mutter → die Mütter، die Tochter → die Töchter."
-                        : ". Masculine and neuter nouns ending in -er, -el, -en, -chen or -lein usually keep their form (der Lehrer → die Lehrer, das Mädchen → die Mädchen), sometimes with an umlaut (der Vater → die Väter). Two feminine nouns only add an umlaut: die Mutter → die Mütter, die Tochter → die Töchter.");
+                return fa ? (u ? "این اسم در جمع پسوند نمی‌گیرد و فقط اوملاوت می‌گیرد. " : "این اسم در جمع تغییر نمی‌کند. ")
+                        + "بیشتر اسم‌های مذکر و خنثایی که به \u200E-er، \u200E-el، \u200E-en، \u200E-chen یا \u200E-lein ختم می‌شوند، در جمع پسوند نمی‌گیرند: der Lehrer → die Lehrer، das Mädchen → die Mädchen. "
+                        + "بعضی از آن‌ها اوملاوت می‌گیرند: der Vater → die Väter. "
+                        + "دو اسم مؤنث هم فقط با اوملاوت جمع بسته می‌شوند: die Mutter → die Mütter، die Tochter → die Töchter."
+                        : (u ? "no ending, only an umlaut" : "no change")
+                        + ". Masculine and neuter nouns ending in -er, -el, -en, -chen or -lein usually keep their form (der Lehrer → die Lehrer, das Mädchen → die Mädchen), sometimes with an umlaut (der Vater → die Väter). Two feminine nouns only add an umlaut: die Mutter → die Mütter, die Tochter → die Töchter.";
             case E:
-                what = "+" + rest(item) + (u ? (fa ? " و اوملاوت" : " and an umlaut") : "");
-                return what + (fa ? ". بسیاری از اسم‌های مذکر و خنثی این‌طورند (der Tag → die Tage، das Jahr → die Jahre)؛ اسم‌های مذکر اغلب اوملاوت هم می‌گیرند (der Stuhl → die Stühle)."
-                        : ". Many masculine and neuter nouns work like this (der Tag → die Tage, das Jahr → die Jahre); masculine ones often add an umlaut (der Stuhl → die Stühle).");
+                return ends + (fa ? "بسیاری از اسم‌های مذکر و خنثی همین پسوند را می‌گیرند: der Tag → die Tage، das Jahr → die Jahre. اسم‌های مذکر اغلب اوملاوت هم می‌گیرند: der Stuhl → die Stühle."
+                        : "Many masculine and neuter nouns work like this (der Tag → die Tage, das Jahr → die Jahre); masculine ones often add an umlaut (der Stuhl → die Stühle).");
             case ER:
-                what = "+" + rest(item) + (u ? (fa ? " و اوملاوت" : " and an umlaut") : "");
-                return what + (fa ? ". بیشتر اسم‌های خنثی یک‌هجایی این‌طورند و هر جا بشود اوملاوت می‌گیرند (das Kind → die Kinder، das Haus → die Häuser)."
-                        : ". Most one-syllable neuter nouns work like this, with an umlaut wherever possible (das Kind → die Kinder, das Haus → die Häuser).");
+                return ends + (fa ? "بسیاری از اسم‌های خنثای یک‌هجایی همین پسوند را می‌گیرند: das Kind → die Kinder. اگر مصوتشان a، o، u یا au باشد، اوملاوت هم می‌گیرند: das Haus → die Häuser."
+                        : "Many one-syllable neuter nouns work like this (das Kind → die Kinder), with an umlaut where the vowel is a, o, u or au (das Haus → die Häuser).");
             case EN:
-                what = "+" + rest(item);
-                return what + (fa ? ". بیشتر اسم‌های مؤنث این‌طورند (die Frau → die Frauen، die Lampe → die Lampen)، همین‌طور اسم‌های مذکر که به ‎-e ختم می‌شوند (der Junge → die Jungen)؛ ‎-in می‌شود ‎-innen (die Lehrerin → die Lehrerinnen)."
-                        : ". Most feminine nouns work like this (die Frau → die Frauen, die Lampe → die Lampen), and masculine nouns ending in -e (der Junge → die Jungen); -in becomes -innen (die Lehrerin → die Lehrerinnen).");
+                return ends + (fa ? "بیشتر اسم‌های مؤنث در جمع \u200E-n یا \u200E-en می‌گیرند: die Lampe → die Lampen، die Frau → die Frauen. اسم‌های مذکری که به \u200E-e ختم می‌شوند هم معمولاً \u200E-n می‌گیرند: der Junge → die Jungen. اگر اسم به \u200E-in ختم شود، جمعش \u200E-innen دارد: die Lehrerin → die Lehrerinnen."
+                        : "Most feminine nouns work like this (die Frau → die Frauen, die Lampe → die Lampen), and masculine nouns ending in -e (der Junge → die Jungen); -in becomes -innen (die Lehrerin → die Lehrerinnen).");
             case S:
-                return "+s" + (fa ? ". واژه‌های قرضی و اسم‌هایی که به مصوتی جز ‎-e ختم می‌شوند (das Auto → die Autos، das Hotel → die Hotels)."
-                        : ". Loan words and nouns ending in a vowel other than -e (das Auto → die Autos, das Hotel → die Hotels).");
+                return ends + (fa ? "بسیاری از واژه‌های قرضی و اسم‌هایی که به مصوتی غیر از e ختم می‌شوند همین پسوند را می‌گیرند: das Auto → die Autos، das Hotel → die Hotels."
+                        : "Loan words and nouns ending in a vowel other than -e (das Auto → die Autos, das Hotel → die Hotels).");
             default:
-                return fa ? "جمع بی‌قاعده؛ باید آن را حفظ کرد (das Museum → die Museen، das Thema → die Themen)."
+                return fa ? "جمع این اسم بی‌قاعده است و باید آن را حفظ کنید: das Museum → die Museen، das Thema → die Themen."
                         : "An irregular plural to learn by heart (das Museum → die Museen, das Thema → die Themen).";
         }
     }

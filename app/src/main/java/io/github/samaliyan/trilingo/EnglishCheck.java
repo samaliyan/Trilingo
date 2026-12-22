@@ -48,7 +48,7 @@ final class EnglishCheck {
                     String to = sp[1];
                     out.add(LearnerCheck.issue(v, v, to, "EN_PLURAL_SUBJECT",
                             "„" + n.text + "“ is plural: „" + n.text + " " + to + "“.",
-                            "„" + n.text + "“ جمع است: „" + n.text + " " + to + "“."));
+                            "کلمه‌ی «" + n.text + "» جمع است: «" + n.text + " " + to + "»."));
                 }
         }
         // I have seen him yesterday → I saw him yesterday; sentence by sentence (in a longer text, "last year"
@@ -120,7 +120,7 @@ final class EnglishCheck {
                 if (base.equals("be") && i > 0 && toks.get(i - 1).low.matches("we|you|they")) past = "were";
                 out.add(LearnerCheck.issue(h, p, past, "EN_PAST_TIME",
                         "With a finished time (yesterday, last week, … ago) use the simple past: „" + past + "“.",
-                        "با زمانِ تمام‌شده (yesterday، last week، … ago) گذشته‌ی ساده می‌آید، نه present perfect: „" + past + "“."));
+                        "وقتی زمان گذشته مشخص است (yesterday، last week، … ago)، گذشته‌ی ساده به کار می‌بریم، نه حال کامل: «" + past + "»."));
                 break;
             }
         }

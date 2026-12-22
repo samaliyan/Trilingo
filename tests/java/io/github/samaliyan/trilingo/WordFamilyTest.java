@@ -147,7 +147,7 @@ public class WordFamilyTest {
         WordFamily.Family f = en("quick");
         eq("Adjective", f.kind, "quick is an adjective");
         has(f, "Adverb", "quickly");
-        eq("سریعاً", member(f, "quickly").fa, "quickly: سریعاً");
+        eq("سریع", member(f, "quickly").fa, "quickly: سریع");
         eq("", member(f, "quickly").en, "no English meaning of an English word");
         has(en("quickly"), "Adjective", "quick");
         f = en("happy");

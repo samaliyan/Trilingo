@@ -128,15 +128,23 @@ final class Prose {
         return out;
     }
 
+    /**
+     * Decided by the sentence itself: what stands in brackets (its examples, "(die Frau → die Frauen)") does not count,
+     * nor does the example after a colon that ends the paragraph.
+     */
     private static boolean persianFromLatin(CharSequence s, int from, int to) {
-        int persian = 0, latin = 0;
+        int persian = 0, latin = 0, sinceColon = 0, depth = 0;
         boolean first = true, firstLatin = false, inWord = false, label = false;
         for (int k = from; k < to; k++) {
             char c = s.charAt(k);
             // marked already, one way or the other
             if (first && (c == LRM || c == RLM || c == LRI || c == '\u2067' || c == '\u2068')) return false;
+            if (c == '(' || c == '[') depth++;
+            else if ((c == ')' || c == ']') && depth > 0) depth--;
             if (!Character.isLetter(c)) {
-                if (persian == 0 && (c == ':' || c == '·')) label = true;
+                // (and "der Tisch — میز": a word, a dash and its meaning)
+                if (persian == 0 && depth == 0 && (c == ':' || c == '·' || c == '\u2014' || c == '\u2013')) label = true;
+                if (c == ':' && depth == 0) sinceColon = 0;
                 // a half space or an apostrophe stays inside its word
                 if (c != '\u200C' && c != '\'' && c != '\u2019' && Character.getType(c) != Character.NON_SPACING_MARK) inWord = false;
                 continue;
@@ -146,12 +154,18 @@ final class Prose {
                 firstLatin = !isPersian;
                 first = false;
             }
-            if (!inWord) {
-                if (isPersian) persian++;
-                else latin++;
-                inWord = true;
+            if (!inWord && depth == 0) {
+                if (isPersian) {
+                    persian++;
+                    sinceColon = 0;
+                } else {
+                    latin++;
+                    sinceColon++;
+                }
             }
+            inWord = true;
         }
-        return firstLatin && !label && persian >= 4 && persian > latin;
+        latin -= label ? 0 : sinceColon;
+        return firstLatin && !label && persian >= 3 && persian > latin;
     }
 }

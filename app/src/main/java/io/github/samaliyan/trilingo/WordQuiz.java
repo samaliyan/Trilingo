@@ -106,6 +106,9 @@ final class WordQuiz {
                 if (noun != null && noun.genders.size() == 1) {
                     answer = noun.articles() + " " + noun.noun;
                     ok.add(answer);
+                } else if (noun != null) {
+                    // two genders (der/das Teil): right with each of its articles
+                    for (String a : noun.articles().split(" / ")) ok.add(a + " " + noun.noun);
                 }
                 return new Question(WRITE, it.lang, shown, it.lang == Lang.DE ? "German" : "English", answer, ok,
                         Collections.emptyList(), w);

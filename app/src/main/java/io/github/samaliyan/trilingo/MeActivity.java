@@ -86,7 +86,7 @@ public final class MeActivity extends Activity {
         String level = Profile.level(this, lang);
         profile.addView(setting(getString(R.string.profile_level), getString(R.string.profile_level_value, level, Levels.name(level)),
                 v -> Profile.chooseLevel(this, ui, this::build), getString(R.string.learn_change_level)));
-        profile.addView(setting(getString(R.string.profile_daily), String.valueOf(t.dailyNew),
+        profile.addView(setting(getString(R.string.profile_daily), String.valueOf(t.most),
                 v -> Profile.chooseDailyNew(this, ui, this::build)));
         c.addView(profile, Page.full(0, ui.dp(8)));
 

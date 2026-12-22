@@ -117,9 +117,8 @@ public final class PlacementActivity extends Activity {
         n.setLineSpacing(0, 1.3f);
         c.addView(n, Page.full(ui.dp(8), 0));
         TextView fa = ui.text(15, ui.sub, Ui.REGULAR);
-        fa.setText(R.string.gx_placement_note_fa);
+        GrammarViews.explain(fa, getString(R.string.gx_placement_note_fa));
         fa.setLineSpacing(0, 1.4f);
-        Ui.bidi(fa);
         c.addView(fa, Page.full(ui.dp(8), 0));
         // which language
         LinearLayout langs = new LinearLayout(this);
@@ -315,7 +314,8 @@ public final class PlacementActivity extends Activity {
             });
             c.addView(mark, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(50)));
         }
-        if (start != null) {
+        // one main button at a time: first the level is chosen, then the lesson to start at is offered
+        if (start != null && (levelSet || levelKept)) {
             final Grammar.Lesson first = start;
             TextView go = ui.pill(getString(R.string.gx_placement_start_at, first.title(explain)), true);
             go.setMaxLines(2);

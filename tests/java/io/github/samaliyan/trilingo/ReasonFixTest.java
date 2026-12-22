@@ -90,17 +90,17 @@ public final class ReasonFixTest {
                 reason(small.germanMistakes("Ungeachtet der Arbeit gehe ich heute ins Kino.")), "ungeachtet: the genitive");
 
         // the why in the explanation language: the case and the form, in Persian, English and German
-        eq("«Arbeit» مؤنث است (die Arbeit)، اما بعد از «vor» حالت Dativ لازم است (Wo? و Wann? با Dativ، Wohin? با Akkusativ) و حرف تعریف der می‌شود: vor der Arbeit.",
+        eq("«Arbeit» مؤنث است (die Arbeit). بعد از «vor» حالت Dativ لازم است و حرف تعریفش der می‌شود: vor der Arbeit. این حرف اضافه در جواب Wo? و Wann? با Dativ و در جواب Wohin? با Akkusativ می‌آید.",
                 GrammarWhy.reason("Case: vor der Arbeit (Dativ) – die Arbeit is feminine", Lang.FA), "Persian: vor der Arbeit");
         eq("“Arbeit” is feminine (die Arbeit), but after “vor” it is in the Dativ here (Wo? and Wann?: Dativ, Wohin?: Akkusativ), so the article is der: vor der Arbeit.",
                 GrammarWhy.reason("Case: vor der Arbeit (Dativ) – die Arbeit is feminine", Lang.EN), "English: vor der Arbeit");
         eq("„Arbeit“ ist feminin (die Arbeit), aber nach „vor“ steht hier der Dativ (Wo? und Wann?: Dativ, Wohin?: Akkusativ) und der Artikel ist der: vor der Arbeit.",
                 GrammarWhy.reason("Case: vor der Arbeit (Dativ) – die Arbeit is feminine", Lang.DE), "German: vor der Arbeit");
-        eq("«Frau» مؤنث است (die Frau)، اما در این جمله در حالت Dativ یا Genitiv است و حرف تعریف der می‌شود: der Frau.",
+        eq("«Frau» مؤنث است (die Frau). در این جمله در حالت Dativ یا Genitiv قرار دارد و حرف تعریفش der می‌شود: der Frau.",
                 GrammarWhy.reason("Case: here der Frau (Dativ or Genitiv) – die Frau is feminine", Lang.FA), "Persian: no preposition");
         eq("“Kinder” is plural here, in the Genitiv, so the article is der: der Kinder.",
                 GrammarWhy.reason("Case: here der Kinder (Genitiv plural) – Kinder is plural", Lang.EN), "English: a genitive plural");
-        eq("«Probleme» اینجا جمع است؛ بعد از «trotz» حالت Genitiv لازم است و حرف تعریف جمع در این حالت der است: trotz der Probleme.",
+        eq("«Probleme» اینجا جمع است و بعد از «trotz» حالت Genitiv لازم است. پس حرف تعریفش der می‌شود: trotz der Probleme.",
                 GrammarWhy.reason("Case: trotz der Probleme (Genitiv plural) – Probleme is plural", Lang.FA), "Persian: trotz der Probleme");
         // every German example of every lesson with the real nouns: the form a reason names is in the sentence
         Exercises ex = new Exercises(g, nouns, deL, de, new Random(2));

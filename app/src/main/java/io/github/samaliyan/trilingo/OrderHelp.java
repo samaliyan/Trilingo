@@ -300,10 +300,10 @@ final class OrderHelp {
         if (p.size() < 2) return null;
         if (lang == Lang.EN) {
             boolean question = withoutCloseMarks(sentence.trim()).endsWith("?");
-            String svo = fa ? "ترتیب جمله در انگلیسی فاعل – فعل – مفعول است: فعل بعد از فاعل می‌آید، نه مثل فارسی در آخر جمله."
+            String svo = fa ? "ترتیب جمله در انگلیسی فاعل، فعل، مفعول است. فعل بعد از فاعل می‌آید، نه مثل فارسی در آخر جمله."
                     : "English order is subject – verb – object: the verb comes after the subject, not at the end as in Persian.";
             // a question: the helping verb before the subject (Where do you live? Can you help me?)
-            if (question) svo += fa ? " در سؤال، فعل کمکی (do، is، can) قبل از فاعل می‌آید."
+            if (question) svo += fa ? " در سؤال، فعل کمکی (do، is یا can) قبل از فاعل می‌آید."
                     : " In a question the helping verb (do, is, can) comes before the subject.";
             return new Help(svo, LESSON_EN, -1);
         }
@@ -323,7 +323,7 @@ final class OrderHelp {
 
     /** The rule of the main clause, with its verb at {@code verb} (or -1). */
     private static Help v2(boolean fa, int verb) {
-        return new Help(fa ? "در جمله‌ی اصلی، فعل صرف‌شده در جایگاه دوم می‌آید (بخش دوم جمله، نه لزوماً کلمه‌ی دوم)، نه در آخر جمله مثل فارسی."
+        return new Help(fa ? "در جمله‌ی اصلی، فعل صرف‌شده در جایگاه دوم می‌آید، نه مثل فارسی در آخر جمله. جایگاه دوم یعنی بخش دوم جمله، نه همیشه کلمه‌ی دوم."
                 : "In a German main clause the conjugated verb is the second part of the sentence (not always the second word): Heute gehe ich …, Der alte Mann geht … — not last, as in Persian.",
                 LESSON_V2, verb);
     }
@@ -345,15 +345,15 @@ final class OrderHelp {
         // a command: the verb first (Komm bitte! Kommen Sie bitte herein!)
         int imp = command(q, question, bang, d);
         if (imp >= 0) {
-            return new Help(fa ? "در جمله‌ی امری فعل اول می‌آید." : "In a command the verb comes first.", LESSON_IMP, o + imp);
+            return new Help(fa ? "جمله‌ی امری با فعل شروع می‌شود." : "In a command the verb comes first.", LESSON_IMP, o + imp);
         }
         if (question && verbFirst(q, d)) {
-            return new Help(fa ? "در سؤال بله/خیر، فعل صرف‌شده اول جمله می‌آید."
+            return new Help(fa ? "سؤالی که جوابش بله یا نه است، با فعل صرف‌شده شروع می‌شود."
                     : "In a yes/no question the conjugated verb comes first.", LESSON_V2, o);
         }
         int qw = question ? questionWord(q) : -1;
         if (qw >= 0) {
-            return new Help(fa ? "در سؤال با کلمه‌ی پرسشی، کلمه‌ی پرسشی (یا عبارتی مثل wie alt یا welches Buch) اول می‌آید و فعل صرف‌شده در جایگاه دوم، بلافاصله بعد از آن."
+            return new Help(fa ? "این سؤال با کلمه‌ی پرسشی شروع می‌شود، یا با عبارتی مثل wie alt و welches Buch. فعل صرف‌شده بلافاصله بعد از آن می‌آید."
                     : "In a W-question the question word (or a phrase like wie alt, welches Buch) comes first and the conjugated verb comes second, right after it.",
                     LESSON_V2, questionVerb(w, o + qw, e, s, d));
         }
@@ -436,7 +436,7 @@ final class OrderHelp {
                 if (w.low(c.get(c.size() - 2)).equals("zu")) continue;
                 // the clause's last word must be a verb form ("…, weil ich krank bin"), else there is no rule to show
                 if (w.upper(last) || !clauseVerb(w.p.get(last), d)) continue;
-                return new Help(fa ? "بعد از «" + low + "» فعل صرف‌شده به آخر همان بخشِ جمله (جمله‌ی وابسته) می‌رود — درست مثل فارسی."
+                return new Help(fa ? "بعد از «" + low + "» فعل صرف‌شده به آخر جمله‌ی وابسته می‌رود، درست مثل فارسی."
                         : "After “" + low + "” the conjugated verb goes to the end of that part of the sentence (the subordinate clause) — just like in Persian.",
                         LESSON_WEIL, last);
             }

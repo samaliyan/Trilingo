@@ -1080,12 +1080,12 @@ public final class ResolveTest {
         for (Course.Exercise e : again) if (e.kind == Course.INTRO) more++;
         eq(3, more, "the next day the rest of the unit (8 words)");
 
-        // a noun answered with the wrong article: a stage back, and it comes back as an article question
+        // a noun answered with the wrong article: it comes back as an article question, the word is not forgotten
         Course.WordState noun = c.adopt(Lang.DE, "Tisch", "der Tisch", "table\nمیز", true, false);
         noun.stage = 3;
         Course.Exercise q = new Course.Exercise(Course.ARTICLE_Q, noun, Course.ARTICLES, "", "", "", false);
         c.answer(q, WordQuiz.WRONG, true, now);
-        eq(2, noun.stage, "a stage back");
+        eq(3, noun.stage, "the stage stays");
         eq(1, noun.mistakes[Course.ARTICLE], "an article mistake");
         eq(Course.ARTICLE_Q, c.practise(noun, a1, rnd).kind, "practised as an article question");
         ok(c.weak(Lang.DE).contains(noun), "among the weak words");
@@ -1096,13 +1096,15 @@ public final class ResolveTest {
 
         // tomorrow's new words follow how it went
         int before = c.track(Lang.DE).dailyNew;
-        c.finished(Lang.DE, 50, now);
-        c.finished(Lang.DE, 40, now);
+        c.finished(Lang.DE, 50, 100, now);
+        c.finished(Lang.DE, 40, 100, now);
         eq(before - 2, c.track(Lang.DE).dailyNew, "two hard lessons: fewer new words");
-        c.finished(Lang.DE, 100, now);
-        ok(!c.finished(Lang.DE, 100, now), "not yet too easy");
+        c.finished(Lang.DE, 100, 100, now);
+        ok(!c.finished(Lang.DE, 100, 100, now), "not yet too easy");
         eq(before - 1, c.track(Lang.DE).dailyNew, "two easy ones: one more");
-        ok(c.finished(Lang.DE, 100, now), "three perfect lessons: time to move up");
+        for (int i = 0; i < 2; i++) ok(!c.finished(Lang.DE, 100, 100, now), "a hard lesson among the last five");
+        eq(before, c.track(Lang.DE).dailyNew, "never more than the learner chose");
+        ok(c.finished(Lang.DE, 100, 100, now), "five perfect lessons: time to move up");
 
         c.save();
         Course back = new Course(f);
@@ -1326,7 +1328,7 @@ public final class ResolveTest {
         rs.add(new Lookup.Result(Lang.FA, "قرار ملاقات", new ArrayList<>()));
         Lookup t = p.apply(new Lookup("Termin", Lang.DE, rs, "Google", 1));
         eq("قرار ملاقات", t.result(Lang.FA).text, "Termin keeps the service's word");
-        eq(java.util.Arrays.asList("قرار ملاقات", "وقت", "موعد"), t.result(Lang.FA).senses.get(0).terms, "and lists the dictionary's");
+        eq(java.util.Arrays.asList("قرار ملاقات", "وقت", "نوبت", "مهلت"), t.result(Lang.FA).senses.get(0).terms, "and lists the dictionary's");
         rs = new ArrayList<>();
         rs.add(new Lookup.Result(Lang.EN, "roll", new ArrayList<>()));
         rs.add(new Lookup.Result(Lang.FA, "نان", new ArrayList<>()));

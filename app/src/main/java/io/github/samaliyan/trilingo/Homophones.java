@@ -1,5 +1,6 @@
 package io.github.samaliyan.trilingo;
 
+import java.util.Arrays;
 import java.util.Locale;
 
 /**
@@ -29,6 +30,12 @@ final class Homophones {
             "Mann man", "Lerche Lärche", "Leib Laib", "Tod tot", "bunt Bund", "Wirt wird", "Ehre Ähre", "Fälle Felle", "heute Häute",
             "her Heer", "Ferse Verse", "Boot bot", "Küste küsste", "Miene Mine", "rein Rhein Rain", "Sohle Sole", "Stil Stiel",
             "wahr war", "Waise Weise", "Leute läute", "Held hält"};
+
+    /** Whether two words sound the same and are written differently. */
+    static boolean alike(Lang lang, String a, String b) {
+        String others = b == null ? null : of(lang, a);
+        return others != null && Arrays.asList(others.toLowerCase(Locale.ROOT).split(", ")).contains(b.toLowerCase(Locale.ROOT));
+    }
 
     /**
      * The other words that sound like {@code text} ("meet" for "meat", "Saite" for "die Seite"), as one text;

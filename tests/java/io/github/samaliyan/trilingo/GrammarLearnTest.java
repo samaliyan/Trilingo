@@ -64,9 +64,9 @@ public class GrammarLearnTest {
                 ok(w != null && !w.isEmpty(), "a why for <" + r + "> in " + l);
                 if (l == Lang.FA && w != null) ok(Text.hasPersian(w), "the why in Persian: " + w);
             }
-        eq("بعد از «weil» فعل صرف‌شده به آخر همان بخشِ جمله (جمله‌ی وابسته) می‌رود.",
+        eq("بعد از «weil» فعل صرف‌شده به آخر جمله‌ی وابسته می‌رود.",
                 GrammarWhy.reason("Word order: after \"weil\" the verb goes to the end", Lang.FA), "the end of the subordinate clause");
-        eq("با «ich» فعل «bin» می‌شود.", GrammarWhy.reason("Verb form: ich bin", Lang.FA), "the verb form, as the sentence check says it");
+        eq("با «ich» شکل درست فعل «bin» است.", GrammarWhy.reason("Verb form: ich bin", Lang.FA), "the verb form, as the sentence check says it");
         ok(GrammarWhy.reason("Article: der Hund", Lang.FA).contains("مذکر"), "der: masculine in Persian");
         ok(GrammarWhy.reason("Article: das Kind", Lang.EN).contains("neuter"), "das: neuter");
         ok(GrammarWhy.reason("Article: die Hunde is plural", Lang.EN).contains("plural"), "plural, not feminine");
@@ -80,7 +80,7 @@ public class GrammarLearnTest {
         eq("With “du” the verb is “bist”.", GrammarWhy.of(mistake, Lang.EN), "a find-the-mistake question has its why");
         Exercises.Question table = new Exercises.Question("ich ___  (Präsens)", "", Arrays.asList("bin", "bist"), 0,
                 "ich · Präsens = bin", "x");
-        eq("طبق جدول درس: ich · Präsens = bin", GrammarWhy.of(table, Lang.FA), "a table question: its row of the table");
+        eq("در جدول درس آمده است: ich · Präsens = bin", GrammarWhy.of(table, Lang.FA), "a table question: its row of the table");
         Exercises.Question cloze = new Exercises.Question("Ich ___ müde.", "", Arrays.asList("bin", "bist"), 0, "Ich bin müde.", "x");
         eq(null, GrammarWhy.of(cloze, Lang.FA), "a gap whose explain is the sentence: no why");
         Exercises.Question order = new Exercises.Question(Exercises.Question.ORDER, "Put the words in order", "",
@@ -208,10 +208,10 @@ public class GrammarLearnTest {
         }
         ok(GrammarWhy.reason("Article: der Hund", Lang.FA).startsWith("«Hund»"), "a Persian quote of a noun");
         ok(GrammarWhy.reason("Article: der Hund", Lang.EN).startsWith("“Hund”"), "an English quote of a noun");
-        ok(GrammarWhy.reason("Article: der Hund", Lang.FA).contains("حفظ کن"), "the lessons' register: حفظ کن");
+        ok(GrammarWhy.reason("Article: der Hund", Lang.FA).contains("حفظ کنید"), "the learner is addressed as شما");
         ok(!GrammarWhy.reason("Article: der Hund", Lang.FA).contains("یاد بگیرید"), "not یاد بگیرید");
         String v2 = "Word order: in a main clause the verb is in second position";
-        ok(GrammarWhy.reason(v2, Lang.FA).contains("نه لزوماً کلمه‌ی دوم"), "second part, not always the second word (FA)");
+        ok(GrammarWhy.reason(v2, Lang.FA).contains("نه همیشه کلمه‌ی دوم"), "second part, not always the second word (FA)");
         ok(GrammarWhy.reason(v2, Lang.EN).contains("not always the second word") && GrammarWhy.reason(v2, Lang.EN).contains("Heute gehe ich"),
                 "second part, with examples (EN)");
         ok(GrammarWhy.reason(v2, Lang.DE).contains("nicht immer das zweite Wort"), "second part (DE)");

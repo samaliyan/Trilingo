@@ -63,7 +63,8 @@ final class SentenceFinder {
 
     /**
      * The sentences to look in, the best kind first (as the word of the day does): the situation phrases,
-     * the conversations, the stories up to {@code level}, then the harder stories.
+     * the conversations, the stories up to {@code level}, then the harder stories (for A1 and A2 those of the next
+     * level only: a B2 sentence teaches a beginner nothing).
      */
     static List<List<Stories.Line>> sources(List<Phrases.Situation> phrases, List<Dialogues.Dialogue> dialogues,
                                             List<Stories.Story> stories, Lang lang, String level) {
@@ -73,6 +74,8 @@ final class SentenceFinder {
         List<Stories.Story> upTo = Stories.upTo(stories, level);
         List<Stories.Story> above = new ArrayList<>(stories);
         above.removeAll(upTo);
+        int at = Dialogues.LEVELS.indexOf(level);
+        if (at == 0 || at == 1) above.retainAll(Stories.upTo(stories, Dialogues.LEVELS.get(at + 1)));
         sources.add(Stories.sentences(upTo, "C2", 0, 99));
         sources.add(Stories.sentences(above, "C2", 0, 99));      // a harder story only when none is
         return Collections.unmodifiableList(sources);

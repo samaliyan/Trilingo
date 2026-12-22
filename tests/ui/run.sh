@@ -579,11 +579,11 @@ tap "separable verbs lesson" "^فعل.*جداشدنی.*"
 sleep 1.5
 shot 03m_guess_first 1
 # 1.87: the lesson starts with a question to guess (not counted); "Teach me first" goes on to the explanation
-expect "guess first" "^اول حدس بزن، بعد ببین چرا$"
-tap "Teach me first" "^اول درس بده$"
+expect "guess first" "^اول حدس بزنید، بعد دلیلش را ببینید$"
+tap "Teach me first" "^اول درس را ببینم$"
 sleep 1
 shot 03m_lesson_persian 1
-expect "Persian explanation" ".*fern.*ته جمله.*"
+expect "Persian explanation" ".*fern.*(ته|آخر|پایان) جمله.*"
 # down in small steps, card by card, until the first example is on screen
 for i in $(seq 1 24); do
   [ -n "$(nfind "ex" "^Ich sehe jeden Abend fern\\.$")" ] && break
@@ -785,6 +785,8 @@ done
 shot 03q5_placement_result 1
 expect "placement result" "^Your level$"
 expect "suggested level" "^Your level (A1|A2|B1|B2|C1)$"
+# 2.04: one main button at a time: the lesson to start at is offered once the level is chosen
+if [ -n "$(nfind "Make it my level" "^Make (A1|A2|B1|B2|C1) my level$")" ]; then expect_not "no lesson before the level" ".*Start at “.*"; fi
 # --- one course begin
 # 1.99: another level than the learner's is asked first ("Make B1 my level" / "Keep A1"); the same one is not
 if [ -n "$(nfind "Make it my level" "^Make (A1|A2|B1|B2|C1) my level$")" ]; then
@@ -794,6 +796,7 @@ if [ -n "$(nfind "Make it my level" "^Make (A1|A2|B1|B2|C1) my level$")" ]; then
   sleep 1
 fi
 expect "the result is the learner's level" "^Your German level is now (A1|A2|B1|B2|C1): .*"
+scroll_to "the lesson to start at" ".*Start at “.*" && log "ok: sees 'the lesson to start at'"
 scroll_to "Take the test again" && log "ok: sees 'Take the test again'"
 back                     # placement result → Me
 sleep 1
@@ -1170,7 +1173,7 @@ shot 03z11_check 1
 expect "possible mistake" "^\d+ possible mistakes?$"
 # 1.64: the app's own rules: haben → bin for gehen, explained in Persian; the fix taken, the sentence is right
 expect "the app's fix" "^bin$"
-scroll_to "explained in Persian" ".*با „sein“ می‌آید.*"
+scroll_to "explained in Persian" ".*Perfekt آن با .{0,2}«.{0,2}sein.{0,2}».{0,2} ساخته.*"
 tap "the app's fix" "^bin$"
 wait_for "right after the fix" "^No mistakes found\.$" 30
 back
@@ -1373,6 +1376,9 @@ wait_for "stop question" "^Stop this lesson\? Your answers so far are kept\.$" 5
 tap "Stop" "(?i)^stop$"
 wait_for "learn home again" "^Today's lesson$" 10
 scroll_to "a word met" "^[1-9][0-9]* of [0-9]+ words of this level met$" && log "ok: sees 'a word met'"   # below today's steps
+# 2.04: the word met is gone from today's new words, and the plan goes on with the next ones (nothing blocks it)
+scroll_top
+expect "the plan goes on" "^(New words: \d+ · unit 1, to do|Continue|Start)$"
 back
 open_app
 back
@@ -2303,7 +2309,7 @@ for q in $(seq 1 10); do
     [ -n "$(nfind "" "$JUDGED")" ] || shot "26q_quiz_${K}_not_judged" 1
     expect "the answer judged" "$JUDGED"
   fi
-  [ "$K" = plural ] && expect "the plural's rule" '.*(Most|Many|Masculine|Loan words|no change|no ending|irregular|بیشتر|بسیاری|بدون|واژه|جمع بی).*'
+  [ "$K" = plural ] && expect "the plural's rule" '.*(Most|Many|Masculine|Loan words|no change|no ending|irregular|جمع این|در جمع).*'
   [ "$NEWKIND" = 1 ] && shot "26q_quiz_${K}_answered" 0.5
   scroll_to "Next" "^Next$" quiet
   tap "Next" "^Next$" || break

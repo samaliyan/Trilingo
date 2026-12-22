@@ -1,5 +1,21 @@
 # Changelog
 
+## 2.04 — 2026-12-22
+
+- **The Learn path keeps moving**:
+  - New words come every day from the first unit that still has words you have not met. A unit no longer waits until every word of it was written without a mistake.
+  - With many words to review fewer new ones come, and none on a day with a real backlog; the plan says so. Words you saved yourself and never reviewed are no backlog: a few of them come each day.
+  - The number of new words a day is yours: the app may give fewer after hard lessons, never more. What you review in Practice counts here too. A word you delete no longer locks its unit.
+  - A word is known when you recalled it: said, heard or typed from its meaning. An article guessed right is not enough.
+  - Another word with the same meaning (Wagen for Auto) is "right too", and the word asked for is named. A form of the word itself is not. der Teil and das Teil are both right, "go" is right for "to go".
+  - "I can't speak now" asks the words typed for an hour.
+  - The words are chosen better: no rude ones, no very rare ones, no forms of other words; ja, nein, danke, the days and the months are taught; and the noun that is meant, not a rare word with the same letters (der Regen, das Ei, der Plan). Verb forms keep to your level (first Präsens and Perfekt).
+  - When today is done, the page offers only what there is: more reviews, five more new words, practice, a story. A finished level offers the next one.
+  - The reminder comes only on a day without practice.
+- **Every Persian text was read again and most of them rewritten**: stories, conversations, phrases, letters, writing, sounds, My class, the topics, the explanations after a mistake, and the word meanings (about 7,000 of the 14,400 words of the offline dictionaries corrected). Words that were wrong (Kreuzfahrt was a holy war, Streichholz a match in sport, Takt a bar to drink in) are right now, and spoken, bookish and translated-sounding sentences are plain Persian. The Persian of the grammar lessons follows in 2.05.
+- **Persian paragraphs run from right to left** also when they begin with a German or English word.
+- **Letters and offices**: Bürgergeld is called Grundsicherungsgeld since July 2026; the letters and the words say so.
+
 ## 2.03 — 2026-12-22
 
 - **Your level is asked at the start** (A1 to C1, with a few words on what each means, or a short test), and everything keeps to it: Listen & write starts with the words of your level and its sentences are not harder, "Which is correct?" asks sentences up to your level and has "Change level". A new learner starts at A1, not A2.

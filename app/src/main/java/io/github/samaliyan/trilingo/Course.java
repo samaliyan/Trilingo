@@ -41,7 +41,22 @@ final class Course {
      * form the sentence uses ({@link Exercise#form}) chosen or typed; LISTEN: the word is only heard, its meaning chosen.
      */
     static final int INTRO = 0, CHOOSE_MEANING = 1, CHOOSE_WORD = 2, WRITE = 3, ARTICLE_Q = 4, FORM_Q = 5, SAY = 6,
-            GAP_CHOOSE = 7, GAP_WRITE = 8, LISTEN = 9;
+            GAP_CHOOSE = 7, GAP_WRITE = 8, LISTEN = 9, SAY_MEANING = 10;
+
+    /**
+     * Whether a right answer shows that the word is known (its meaning recognised, or the word recalled): it moves the
+     * word's stage and the date of its card. The others practise one side of a word that is on the screen (its article,
+     * a verb form, reading it aloud: SAY): only the mistakes of that kind change. {@link #SAY_MEANING}: said from its
+     * meaning, the word not shown.
+     */
+    static boolean recalls(int kind) {
+        return kind != INTRO && kind != ARTICLE_Q && kind != FORM_Q && kind != SAY;
+    }
+
+    /** Whether the word is to be spoken: left out when the learner cannot speak now ({@link #speaking}). */
+    static boolean spoken(int kind) {
+        return kind == SAY || kind == SAY_MEANING;
+    }
 
     /**
      * The example sentence of a word, when one is known now (kept from an earlier search, never searched here), or
@@ -55,6 +70,8 @@ final class Course {
     java.util.function.Function<WordState, Stories.Line> twoParts;
     /** A voice can say words of the language being practised: listening questions may come. Set by the screen. */
     boolean listening;
+    /** Words may be asked to be said: false with no speech recognition, and for the day after "I can't speak now". Set by the screen. */
+    boolean speaking = true;
 
     /** Where the learner is with one word. */
     static final class WordState {
@@ -106,9 +123,20 @@ final class Course {
     /** A learner's settings and recent results in one language. */
     static final class Track {
         String level = "A1";
+        /** New words a day now: {@link #most}, or fewer while the lessons go badly. */
         int dailyNew = 5;
+        /** The new words a day the learner chose: never more than that comes by itself. */
+        int most = 5;
         long day = -1;
         int newToday, lessonsToday;
+        /** The new words of today: the daily number, or fewer while many words are due (fixed by the day's first plan; -1: not yet). */
+        int limit = -1;
+        /** That number was fewer than the daily one when it was fixed. */
+        boolean cut;
+        /** The learner's own saved words never reviewed before that Learn asked today (see {@link #OWN}). */
+        int ownToday;
+        /** The day "Move up?" was offered last (-1: never). */
+        long upAsked = -1;
         /** Right answers in percent of the last lessons, newest last (at most 5). */
         final List<Integer> recent = new ArrayList<>();
     }
@@ -138,6 +166,30 @@ final class Course {
         return s == null || s.visitor ? null : s;
     }
 
+    /** The state of a saved word: the course's Tisch for "der Tisch" too ({@link #courseWord}), or null. */
+    WordState saved(Lang l, String word, Nouns nouns) {
+        WordState s = state(l, word);
+        if (s != null) return s;
+        // (looked up only for a word saved with its article: there may be thousands of cards)
+        String bare = Notebook.bareNoun(l, word);
+        return bare.equals(word) || oneGender(l, bare, nouns) == null ? null : state(l, bare);
+    }
+
+    /**
+     * A saved word as the course writes it: "der Tisch" is the course's word Tisch (a second one would leave that one's
+     * unit unfinished); der See and die See stay two.
+     */
+    static String courseWord(Lang l, String word, Nouns nouns) {
+        String bare = Notebook.bareNoun(l, word);
+        return oneGender(l, bare, nouns) == null ? word : bare;
+    }
+
+    /** The German noun written exactly so (not Kind for Kinder), when it has one gender; else null. */
+    static Nouns.Info oneGender(Lang l, String word, Nouns nouns) {
+        Nouns.Info n = l == Lang.DE && nouns != null && !word.isEmpty() && Character.isUpperCase(word.charAt(0)) ? nouns.exact(word) : null;
+        return n != null && n.noun.equals(word) && n.genders.size() == 1 ? n : null;
+    }
+
     /** As {@link #state}, or the borrowed word ({@link WordState#visitor}) whose mistake is kept. */
     WordState kept(Lang l, String word) {
         return words.get(WordState.key(l, word));
@@ -160,7 +212,77 @@ final class Course {
             t.day = d;
             t.newToday = 0;
             t.lessonsToday = 0;
+            t.ownToday = 0;
+            t.limit = -1;
         }
+    }
+
+    /** Words due that still leave room for all the new ones; for one only; and from which on none come. */
+    static final int FEW = 12, MANY = 35, PAUSE = 60;
+
+    /**
+     * The own saved words never reviewed before that Learn asks a day at most. They are all due from the start: hundreds
+     * saved at once (a text's words, a list) come in a few a day, and are no backlog that stops the path.
+     */
+    static final int OWN = 5;
+
+    /** How many of them were asked today. */
+    int ownAskedOn(Lang l, long now) {
+        newDay(l, now);
+        return track(l).ownToday;
+    }
+
+    /** One of them was asked. */
+    void ownAsked(Lang l, long now) {
+        newDay(l, now);
+        track(l).ownToday++;
+    }
+
+    /**
+     * How many new words suit a day that begins with {@code due} words to review: the daily number while few are due, then
+     * fewer the more there are, at least one, none from {@link #PAUSE} on (after a long break). So a learner with many
+     * mistakes gets a few every day, instead of none for weeks (LearnPathTest runs half a year of it).
+     */
+    static int suits(int dailyNew, int due) {
+        if (due <= FEW) return dailyNew;
+        if (due >= PAUSE) return 0;
+        return Math.max(1, (int) Math.ceil(dailyNew * (MANY - due) / (double) (MANY - FEW)));
+    }
+
+    /** Today's number of new words, fixed by the day's first plan, so that a plan done stays done. */
+    void plan(Lang l, int due) {
+        Track t = track(l);
+        if (t.limit >= 0) return;
+        t.limit = suits(t.dailyNew, due);
+        t.cut = t.limit < t.dailyNew;
+    }
+
+    /** The learner's own choice of new words a day: it counts at once, and is the most that comes. */
+    void chooseDaily(Lang l, int n) {
+        Track t = track(l);
+        t.most = Math.max(1, n);
+        t.dailyNew = t.most;
+        t.limit = -1;
+    }
+
+    /**
+     * Another level: its own new words come today too, and how the old level's lessons went says nothing about it
+     * (no "Move up?" from them). The same level again changes nothing.
+     */
+    void setLevel(Lang l, String level) {
+        Track t = track(l);
+        if (level.equals(t.level)) return;
+        t.level = level;
+        t.newToday = 0;
+        t.limit = -1;
+        t.recent.clear();
+        t.upAsked = -1;
+    }
+
+    /** New words that may still come today: today's number, less the ones met. */
+    int newLeft(Lang l) {
+        Track t = track(l);
+        return Math.max(0, (t.limit < 0 ? t.dailyNew : t.limit) - t.newToday);
     }
 
     // ------------------------------------------------------------------ the units of a level
@@ -187,18 +309,32 @@ final class Course {
                                java.util.function.BiPredicate<Lang, String> verb) {
         List<Entry> out = new ArrayList<>();
         if (lv == null || d == null) return out;
-        List<String> list = lv.words(level);
+        // the list's words, and those every beginner needs that it or the word kinds leave out (ja, yes, Monday)
+        List<String> added = CourseWords.extra(l, level), list = new ArrayList<>(lv.words(level));
+        list.addAll(added);
         List<Object[]> ranked = new ArrayList<>();
-        for (String x : list) {
+        for (int i = 0; i < list.size(); i++) {
+            String x = list.get(i);
+            boolean extra = i >= list.size() - added.size();
+            int r = w == null ? -1 : w.rank(x);
+            if (extra) r = CourseWords.place(x, r);
+            String own = extra ? CourseWords.meaning(l, x) : null;
+            if (own != null) {
+                ranked.add(new Object[]{x, own, r < 0 ? Integer.MAX_VALUE : r});
+                continue;
+            }
             Dict.Entry e = d.find(x);
             // the entry of this very word; the German list is in lower case (haus → Haus), but a verb form is
             // not a noun (habe is not die Habe, hast not die Hast)
-            if (e == null || !e.word.equalsIgnoreCase(x)) continue;
+            if (e == null || !(extra ? e.word.equals(x) : e.word.equalsIgnoreCase(x))) continue;
             if (l == Lang.DE && !e.word.equals(x) && GermanVerbs.isKnownForm(x)) continue;
-            if (!content(e) || STOP.contains(x.toLowerCase(Locale.ROOT))) continue;
+            if (!extra && (!content(e) || STOP.contains(x.toLowerCase(Locale.ROOT)))) continue;
             String back = d.summary(e.word);
             if (WordQuiz.shown(back).isEmpty() || !Text.hasPersian(back)) continue;
-            int r = w == null ? -1 : w.rank(e.word);
+            r = w == null ? -1 : w.rank(e.word);
+            if (extra) r = CourseWords.place(x, r);
+            // (without the word ranks nothing is known to be rare)
+            if (!CourseWords.taught(l, level, e.word, w == null ? 0 : r)) continue;
             ranked.add(new Object[]{e.word, back, r < 0 ? Integer.MAX_VALUE : r});
         }
         ranked.sort((a, b) -> Integer.compare((Integer) a[2], (Integer) b[2]));
@@ -206,9 +342,9 @@ final class Course {
         java.util.Set<String> seen = new java.util.HashSet<>();
         for (Object[] r : ranked) {
             String word = (String) r[0];
-            if (!seen.add(word.toLowerCase(Locale.ROOT))) continue;
-            Nouns.Info n = l == Lang.DE && nouns != null && Character.isUpperCase(word.charAt(0)) ? nouns.exact(word) : null;
-            boolean noun = n != null && n.genders.size() == 1;
+            if (!seen.add(WordState.key(l, word))) continue;         // morgen and der Morgen are two words
+            Nouns.Info n = oneGender(l, word, nouns);
+            boolean noun = n != null;
             String display = noun ? n.articles() + " " + n.noun : word;
             String pos = firstPos(d.find(word));
             boolean v = !noun && "verb".equals(pos) && (l != Lang.DE || Character.isLowerCase(word.charAt(0)))
@@ -250,20 +386,63 @@ final class Course {
         return out;
     }
 
+    /**
+     * The level's words for this learner: those met already in the order they were met, then the others in course order.
+     * So the units fill one after the other whatever else brought a word (a saved word, My class), a unit reached is
+     * never lost, and a change of the word lists throws nobody back: {@code formerly} tells a word Learn taught at this
+     * level before (it keeps its place among those met though it is not taught any more).
+     */
+    List<Entry> arranged(Lang l, List<Entry> levelWords, java.util.function.Predicate<String> formerly) {
+        Map<String, Entry> byKey = new LinkedHashMap<>();
+        for (Entry e : levelWords) byKey.putIfAbsent(WordState.key(l, e.word), e);
+        List<Entry> out = new ArrayList<>(byKey.size());
+        for (WordState s : words.values()) {
+            if (s.lang != l || s.visitor) continue;
+            Entry e = byKey.remove(s.key());
+            if (e == null && s.introduced > 0 && formerly != null && formerly.test(s.word))
+                e = new Entry(s.word, s.display, s.back, s.noun, s.verb);
+            if (e != null) out.add(e);
+        }
+        out.addAll(byKey.values());
+        return out;
+    }
+
     /** How far a unit is: words that reached the "write it" stage, of all. */
     int unitDone(Lang l, List<Entry> unit) {
+        return unitDone(l, unit, null);
+    }
+
+    /**
+     * As above; a word met whose card the learner took out of the saved words ({@code saved} false for it) is never
+     * asked again: it counts as done, or its unit would stay open for good.
+     */
+    int unitDone(Lang l, List<Entry> unit, java.util.function.Predicate<String> saved) {
         int n = 0;
         for (Entry e : unit) {
             WordState s = state(l, e.word);
-            if (s != null && s.stage >= LEARNED_STAGE) n++;
+            if (s != null && (s.stage >= LEARNED_STAGE || saved != null && !saved.test(e.word))) n++;
         }
         return n;
     }
 
-    /** The first unit not finished (all its words written right at least once), or the last. */
+    /**
+     * The learner's unit: the first with a word not met yet, or the last. Meeting the words opens the next unit; writing
+     * them comes with the reviews of the next days (waiting for it stopped the path for days, and a mistake in an old
+     * word took it back).
+     */
     int currentUnit(Lang l, List<List<Entry>> units) {
-        for (int i = 0; i < units.size(); i++) if (unitDone(l, units.get(i)) < units.get(i).size()) return i;
+        for (int i = 0; i < units.size(); i++) if (introduced(l, units.get(i)) < units.get(i).size()) return i;
         return Math.max(0, units.size() - 1);
+    }
+
+    /** The first {@code max} words not met yet, in their order. */
+    List<Entry> unmet(Lang l, List<Entry> levelWords, int max) {
+        List<Entry> out = new ArrayList<>();
+        for (Entry e : levelWords) {
+            if (out.size() >= max) break;
+            if (state(l, e.word) == null) out.add(e);
+        }
+        return out;
     }
 
     /** Words of the level the learner has met. */
@@ -310,20 +489,22 @@ final class Course {
 
     /**
      * Today's lesson: due words (up to 6), weak words (up to 3), and the new words still allowed today from
-     * {@code unit} (introduced, then practised later in the lesson). {@code own} are the learner's own saved
-     * words due in this language, as states (they are practised too). {@code pool} gives the wrong choices.
+     * {@code unit} (introduced, then practised later in the lesson): a unit's words, or the next words not met. The
+     * words due are the course's and the learner's own saved ones, as states. {@code pool} gives the wrong choices.
      */
     List<Exercise> lesson(Lang l, List<Entry> unit, List<WordState> due, List<Entry> pool, long now, Random rnd) {
         newDay(l, now);
-        Track t = track(l);
         List<Exercise> first = new ArrayList<>(), later = new ArrayList<>();
         List<String> used = new ArrayList<>();
         // 1. due words
+        List<Exercise> counted = new ArrayList<>();
         for (WordState s : due) {
             if (used.size() >= 6) break;
             if (used.contains(s.key())) continue;
             used.add(s.key());
-            first.add(practise(s, pool, rnd));
+            Exercise e = practise(s, pool, rnd);
+            first.add(e);
+            if (!recalls(e.kind)) counted.add(recall(s, pool, rnd));      // its article put right, and the word recalled
         }
         // 2. weak words
         List<WordState> weak = new ArrayList<>();
@@ -335,7 +516,7 @@ final class Course {
             first.add(practise(s, pool, rnd));
         }
         // 3. new words
-        int allowed = Math.max(0, t.dailyNew - t.newToday);
+        int allowed = newLeft(l);
         List<Exercise> intros = new ArrayList<>();
         for (Entry e : unit) {
             if (intros.size() >= allowed) break;
@@ -356,11 +537,12 @@ final class Course {
         // the meaning questions before the word questions, so a word is recognised before it is recalled
         for (Exercise e : later) if (e.kind == CHOOSE_MEANING) out.add(e);
         for (Exercise e : later) if (e.kind == CHOOSE_WORD) out.add(e);
+        out.addAll(counted);
         return out;
     }
 
     /**
-     * A lesson of new words only, chosen by the learner (My class's "Learn 8 words"): no due or weak words and no
+     * A lesson of new words only, chosen by the learner (My class's "Learn 8 words", "5 more new words"): no due or weak words and no
      * daily limit. The words come in groups of four: each introduced, then their meanings chosen; at the end each
      * word is chosen for its meaning (recalled once all are met). Words the course has met already are left out.
      */
@@ -370,7 +552,7 @@ final class Course {
         List<Exercise> intros = new ArrayList<>(), meanings = new ArrayList<>();
         java.util.Set<String> used = new java.util.HashSet<>();
         for (Entry e : words) {
-            if (state(l, e.word) != null || !used.add(e.word.toLowerCase(Locale.ROOT))) continue;
+            if (state(l, e.word) != null || !used.add(WordState.key(l, e.word))) continue;
             WordState s = fresh(l, e, now);
             intros.add(new Exercise(INTRO, s, Collections.emptyList(), "", "", "", false));
             meanings.add(new Exercise(CHOOSE_MEANING, s, meanings(s, pool, rnd), "", "", "", false));
@@ -393,17 +575,29 @@ final class Course {
 
     /**
      * The review step of Learn's plan: the words due (in their order, the most overdue first), at most {@code max},
-     * each practised once by its stage or its kind of mistake. No new words: a review only.
+     * each practised by its kind of mistake or its stage, and asked so that a right answer shows the word is known (see
+     * {@link #recalls}); now and then a verb known well is asked for a form too. No new words: a review only.
      */
     List<Exercise> review(List<WordState> due, List<Entry> pool, Random rnd, int max) {
-        List<Exercise> out = new ArrayList<>();
+        List<Exercise> out = new ArrayList<>(), after = new ArrayList<>();
         java.util.Set<String> used = new java.util.HashSet<>();
+        int forms = 0;
         for (WordState s : due) {
-            if (out.size() >= max) break;
+            if (used.size() >= max) break;
             if (!used.add(s.key())) continue;
             Exercise e = practise(s, pool, rnd);
-            if (e != null) out.add(e);
+            out.add(e);
+            if (!recalls(e.kind)) after.add(recall(s, pool, rnd));
+            else if (forms < 3 && s.verb && s.stage >= LEARNED_STAGE && rnd.nextInt(3) == 0) {
+                Exercise f = form(s, rnd);
+                if (f != null) {
+                    after.add(f);
+                    forms++;
+                }
+            }
         }
+        Collections.shuffle(after, rnd);
+        out.addAll(after);
         return out;
     }
 
@@ -440,7 +634,7 @@ final class Course {
 
     static final List<String> ARTICLES = java.util.Arrays.asList("der", "die", "das");
 
-    /** The exercise that moves this word on: by its stage, or by the kind of mistake made with it. */
+    /** The exercise that moves this word on: by the kind of mistake made with it, else by its stage. */
     Exercise practise(WordState s, List<Entry> pool, Random rnd) {
         int weak = s.weakest();
         if (weak == ARTICLE && s.noun) return new Exercise(ARTICLE_Q, s, ARTICLES, "", "", "", false);
@@ -448,15 +642,32 @@ final class Course {
             Exercise f = form(s, rnd);
             if (f != null) return f;
         }
+        if (weak == SPEAKING && speaking) return new Exercise(SAY, s, Collections.emptyList(), "", "", "", false);
+        return recall(s, pool, rnd);
+    }
+
+    /**
+     * The same question for a learner who cannot speak now: the word typed instead. Others stay as they are.
+     */
+    Exercise silent(Exercise e) {
+        return !spoken(e.kind) ? e : new Exercise(WRITE, e.word, Collections.emptyList(), "", "", "", e.again);
+    }
+
+    /**
+     * A question whose right answer shows that the word is known: its meaning recognised (a new word), then the word
+     * chosen, then typed. A word known well (stage 4 on) is recalled in turn from its meaning (said or typed), by ear,
+     * and in a sentence, so that a review never only shows the word and its meaning.
+     */
+    Exercise recall(WordState s, List<Entry> pool, Random rnd) {
+        int weak = s.weakest();
         if (weak == SPELLING) return new Exercise(WRITE, s, Collections.emptyList(), "", "", "", false);
-        if (weak == SPEAKING) return new Exercise(SAY, s, Collections.emptyList(), "", "", "", false);
         // the meaning was wrong: the meaning is asked, whatever the stage (else the word never leaves My mistakes)
         if (weak == MEANING) return new Exercise(CHOOSE_MEANING, s, meanings(s, pool, rnd), "", "", "", false);
         switch (Math.min(s.stage, 4)) {
             case 0: return new Exercise(CHOOSE_MEANING, s, meanings(s, pool, rnd), "", "", "", false);
             case 1:
                 // now and then only heard: the meaning chosen by ear (the word is shown once answered)
-                if (listening && rnd.nextInt(3) == 0) return new Exercise(LISTEN, s, meanings(s, pool, rnd), "", "", "", false);
+                if (listening && rnd.nextInt(3) == 0) return new Exercise(LISTEN, s, meanings(s, pool, rnd, true), "", "", "", false);
                 // the word chosen into a sentence half of the times there is one, else chosen for its meaning
                 Exercise c = examples != null && rnd.nextBoolean() ? gap(s, GAP_CHOOSE, pool, rnd) : null;
                 return c != null ? c : new Exercise(CHOOSE_WORD, s, wordChoices(s, pool, rnd), "", "", "", false);
@@ -467,17 +678,18 @@ final class Course {
                 return g != null ? g : new Exercise(WRITE, s, Collections.emptyList(), "", "", "", false);
             }
             case 3: {
-                if (s.noun) return new Exercise(ARTICLE_Q, s, ARTICLES, "", "", "", false);
                 // the word typed into a sentence, in the form the sentence uses
-                Exercise g = !s.verb || rnd.nextBoolean() ? gap(s, GAP_WRITE, pool, rnd) : null;
-                if (g != null) return g;
-                if (s.verb) {
-                    Exercise f = form(s, rnd);
-                    if (f != null) return f;
-                }
-                return new Exercise(WRITE, s, Collections.emptyList(), "", "", "", false);
+                Exercise g = gap(s, GAP_WRITE, pool, rnd);
+                return g != null ? g : new Exercise(WRITE, s, Collections.emptyList(), "", "", "", false);
             }
-            default: return new Exercise(SAY, s, Collections.emptyList(), "", "", "", false);
+            default: {
+                // in turn (each right answer moves it on), not at random: the same way does not come three times running
+                int turn = s.right % 4;
+                if (turn == 0 && speaking) return new Exercise(SAY_MEANING, s, Collections.emptyList(), "", "", "", false);
+                if (turn == 1 && listening) return new Exercise(LISTEN, s, meanings(s, pool, rnd, true), "", "", "", false);
+                Exercise g = turn == 2 ? gap(s, GAP_WRITE, pool, rnd) : null;
+                return g != null ? g : new Exercise(WRITE, s, Collections.emptyList(), "", "", "", false);
+            }
         }
     }
 
@@ -556,8 +768,8 @@ final class Course {
             for (Entry e : p) {
                 if (out.size() >= 4) break;
                 if (e.word.equalsIgnoreCase(s.word) || e.word.contains(" ")) continue;
-                // a word with the very meaning (Oma for Großmutter) would fit the sentence too: not offered
-                if (WordQuiz.shown(e.back).equals(meaning(s))) continue;
+                // a word with the same meaning (Oma for Großmutter) would fit the sentence too: not offered
+                if (shares(e.back, s.back)) continue;
                 if (pass == 0 && (e.noun != s.noun || e.verb != s.verb)) continue;
                 String w = e.word;
                 if (pass == 0 && mine != null && e.verb) {
@@ -609,18 +821,44 @@ final class Course {
         return null;
     }
 
-    private static Exercise form(WordState s, Random rnd) {
-        Conjugation c = Conjugation.of(s.lang, s.word.toLowerCase(Locale.ROOT));
+    /** Verbs used of things and the weather, not of a person: asked with "es" (it), never "du regnest". */
+    private static final java.util.Set<String> THIRD_PERSON = new java.util.HashSet<>(java.util.Arrays.asList(
+            "regnen", "schneien", "hageln", "donnern", "blitzen", "geschehen", "passieren", "gelingen", "misslingen", "stattfinden",
+            "vorkommen", "kosten", "schmecken", "gehören", "wehtun", "bedeuten", "stimmen", "fehlen", "dauern", "klappen", "gelten", "enthalten",
+            "bestehen", "entstehen", "scheinen", "gefallen", "tauen", "dämmern",
+            "rain", "snow", "happen", "cost", "matter", "seem", "occur", "belong", "contain", "consist", "exist"));
+
+    /**
+     * Whether a tense is asked at a level: German A1 and A2 the Präsens and the Perfekt, the Präteritum only of sein and
+     * haben (at A2 of the modal verbs too: konnte, wollte), all three from B1; English A1 the present and was, were,
+     * from A2 the past and the present perfect too.
+     */
+    static boolean tenseOf(Lang l, String level, String verb, String tense) {
+        boolean a1 = "A1".equals(level), a2 = "A2".equals(level);
+        if (tense.equals("Present")) return true;
+        if (tense.equals("Perfect")) return l == Lang.DE ? !MODAL.contains(verb) || !a1 && !a2 : !a1;
+        if (!tense.equals("Simple past")) return false;
+        if (l != Lang.DE) return !a1 || verb.equals("be");
+        return !a1 && !a2 || verb.equals("sein") || verb.equals("haben") || a2 && MODAL.contains(verb);
+    }
+
+    private static final List<String> MODAL = java.util.Arrays.asList("können", "müssen", "dürfen", "sollen", "wollen", "mögen");
+
+    /** A form of the verb to type, in a tense of the learner's level ({@link #tenseOf}); null when there is none. */
+    Exercise form(WordState s, Random rnd) {
+        String verb = s.word.toLowerCase(Locale.ROOT);
+        Conjugation c = Conjugation.of(s.lang, verb);
         if (c == null) return null;
         List<Conjugation.Tense> ok = new ArrayList<>();
-        for (Conjugation.Tense t : c.tenses)
-            if (t.name.equals("Present") || t.name.equals("Simple past") || t.name.equals("Perfect")) ok.add(t);
+        for (Conjugation.Tense t : c.tenses) if (tenseOf(s.lang, track(s.lang).level, verb, t.name)) ok.add(t);
         if (ok.isEmpty()) return null;
         Conjugation.Tense t = ok.get(rnd.nextInt(ok.size()));
-        int p = rnd.nextInt(t.persons.length);
+        int p = THIRD_PERSON.contains(verb) && t.persons.length > 2 ? 2 : rnd.nextInt(t.persons.length);
         String f = t.form(p);
         if (f == null || f.isEmpty() || f.equals("—")) return null;
-        return new Exercise(FORM_Q, s, Collections.emptyList(), t.persons[p], t.name, f, false);
+        // the tense as the lessons name it (Präsens, Perfekt), not in English
+        String name = t.nativeName == null || t.nativeName.isEmpty() ? t.name : t.nativeName;
+        return new Exercise(FORM_Q, s, Collections.emptyList(), t.persons[p], name, f, false);
     }
 
     /** The translation shown for a word: its Persian line when there is one. */
@@ -630,16 +868,26 @@ final class Course {
 
     /** Four meanings, one right, in random order. */
     static List<String> meanings(WordState s, List<Entry> pool, Random rnd) {
+        return meanings(s, pool, rnd, false);
+    }
+
+    /** As above; of a word only {@code heard} none of a word that sounds the same (son, sun). */
+    static List<String> meanings(WordState s, List<Entry> pool, Random rnd, boolean heard) {
         List<String> out = new ArrayList<>();
         String right = meaning(s);
         out.add(right);
         List<Entry> p = new ArrayList<>(pool);
         Collections.shuffle(p, rnd);
-        for (Entry e : p) {
-            if (out.size() >= 4) break;
-            String m = WordQuiz.shown(e.back);
-            if (m.isEmpty() || out.contains(m) || e.word.equalsIgnoreCase(s.word)) continue;
-            out.add(m);
+        // words of the same kind first: one verb among three nouns gives itself away by its Persian ending
+        for (int pass = 0; pass < 2 && out.size() < 4; pass++) {
+            for (Entry e : p) {
+                if (out.size() >= 4) break;
+                if (pass == 0 && (e.verb != s.verb || e.noun != s.noun)) continue;
+                String m = WordQuiz.shown(e.back);
+                if (m.isEmpty() || out.contains(m) || e.word.equalsIgnoreCase(s.word) || shares(e.back, s.back)) continue;
+                if (heard && Homophones.alike(s.lang, s.word, e.word)) continue;
+                out.add(m);
+            }
         }
         Collections.shuffle(out, rnd);
         return out;
@@ -656,13 +904,82 @@ final class Course {
                 if (out.size() >= 4) break;
                 if (pass == 0 && e.noun != s.noun) continue;                  // like with like first
                 if (out.contains(e.display) || e.word.equalsIgnoreCase(s.word)) continue;
-                // a word with the very meaning shown (die Oma for die Großmutter) would be right too: not offered
-                if (WordQuiz.shown(e.back).equals(meaning(s))) continue;
+                // a word with the meaning shown (die Oma for die Großmutter) would be right too: not offered
+                if (shares(e.back, s.back)) continue;
                 out.add(e.display);
             }
         }
         Collections.shuffle(out, rnd);
         return out;
+    }
+
+    /** Words met, to practise again of one's own accord: the ones known least first, then those not seen for longest; at most {@code max}. */
+    List<WordState> known(Lang l, int max) {
+        List<WordState> out = new ArrayList<>();
+        for (WordState s : words.values()) if (s.lang == l && !s.visitor) out.add(s);
+        out.sort((a, b) -> a.stage != b.stage ? Integer.compare(a.stage, b.stage) : Long.compare(a.seen, b.seen));
+        return out.size() > max ? new ArrayList<>(out.subList(0, max)) : out;
+    }
+
+    /** Whether two words, by their translations as saved, have a meaning in common: "ماشین، خودرو" and "خودرو". */
+    static boolean shares(String back, String other) {
+        java.util.Set<String> a = senses(back);
+        a.retainAll(senses(other));
+        return !a.isEmpty();
+    }
+
+    /** The single meanings of the translation shown, without what stands in brackets. */
+    private static java.util.Set<String> senses(String back) {
+        java.util.Set<String> out = new java.util.HashSet<>();
+        for (String p : WordQuiz.shown(back).replaceAll("\\([^)]*\\)", " ").split("[،,;؛/]")) {
+            String x = Text.clean(p).toLowerCase(Locale.ROOT);
+            if (!x.isEmpty()) out.add(x);
+        }
+        return out;
+    }
+
+    /**
+     * Whether another word than the one asked was typed (or said) that has the meaning shown too: Wagen for Auto. It is
+     * not wrong; the learner is told which word is wanted. The word is looked up in {@code pool}, else in the dictionary.
+     * A form of the word asked (Häuser for Haus, went for go) is no other word.
+     */
+    static boolean alsoRight(WordState s, String typed, List<Entry> pool, Dict d, Nouns nouns) {
+        String t = Text.clean(typed == null ? "" : typed).replaceFirst(s.lang == Lang.DE ? "(?i)^(der|die|das) " : "(?i)^(to|the|an?) ", "");
+        String bare = Notebook.bareNoun(s.lang, s.word);
+        if (t.isEmpty() || t.equalsIgnoreCase(s.word) || formOf(s, bare, t, nouns)) return false;
+        // saved as "der Teil", typed "das Teil": right too; "die See" (the sea) is not for der See
+        if (t.equalsIgnoreCase(bare)) return !CourseWords.twoNouns(bare);
+        if (pool != null) for (Entry e : pool) if (e.word.equalsIgnoreCase(t) && shares(e.back, s.back)) return true;
+        Dict.Entry e = d == null ? null : d.find(t);
+        return e != null && e.word.equalsIgnoreCase(t) && shares(d.summary(e.word), s.back);
+    }
+
+    /** Whether {@code typed} (without article) is a form of the word ({@code bare}: without article): its plural, or a form of the verb. */
+    private static boolean formOf(WordState s, String bare, String typed, Nouns nouns) {
+        if (s.verb && WordQuiz.isForm(s.lang, s.word.toLowerCase(Locale.ROOT), WordQuiz.norm(s.lang, typed))) return true;
+        if (s.lang == Lang.EN) return !s.word.contains(" ") && typed.equalsIgnoreCase(WordOfDay.englishPlural(s.word));
+        Nouns.Info n = nouns == null || s.lang != Lang.DE ? null : nouns.exact(bare);
+        if (n != null) for (String p : n.allPlurals()) if (p.equalsIgnoreCase(typed)) return true;
+        return false;
+    }
+
+    /**
+     * What may be typed for a word asked by its meaning: as it is shown; an English verb with "to" or without; a German noun
+     * the course keeps without its article (two genders: der/das Teil; or no singular: die Leute) with each of its articles,
+     * and one saved with its article (der See, die Kinder) without it.
+     */
+    static List<String> accepted(WordState s, Nouns nouns) {
+        List<String> ok = new ArrayList<>();
+        ok.add(s.display);
+        if (s.lang == Lang.EN && s.verb && !s.display.startsWith("to ")) ok.add("to " + s.display);
+        if (s.lang == Lang.EN && s.display.startsWith("to ") && s.display.length() > 3) ok.add(s.display.substring(3));
+        String bare = Notebook.bareNoun(s.lang, s.word);
+        if (!s.noun && !bare.equals(s.word)) ok.add(bare);
+        if (s.lang == Lang.DE && !s.noun && nouns != null && !s.word.isEmpty() && Character.isUpperCase(s.word.charAt(0))) {
+            Nouns.Info n = nouns.exact(s.word);
+            if (n != null && n.noun.equals(s.word)) for (String a : n.articles().split(" / ")) if (!a.isEmpty()) ok.add(a + " " + s.word);
+        }
+        return ok;
     }
 
     private WordState fresh(Lang l, Entry e, long now) {
@@ -690,6 +1007,7 @@ final class Course {
         WordState had = words.get(s.key());
         if (had != null && !had.visitor) return;
         s.visitor = false;
+        words.remove(s.key());                    // (borrowed before: its place is the one it is met at)
         words.put(s.key(), s);
         newDay(s.lang, now);
         if (count) track(s.lang).newToday++;
@@ -761,25 +1079,41 @@ final class Course {
     /**
      * An answer. Right: one stage up (once per lesson for each word, so a word is not "learned" in one
      * sitting), and an old mistake of that kind is forgiven; ALMOST counts right but keeps a spelling note;
-     * wrong: a stage back and a mistake of that kind.
+     * wrong: a stage back and a mistake of that kind. The article, a verb form and reading aloud leave the stage as it
+     * is ({@link #recalls}): one of three articles guessed is no word learned, and a wrong one no word forgotten.
      */
     void answer(Exercise e, int verdict, boolean firstThisLesson, long now) {
-        judge(e, verdict, firstThisLesson, now);
+        answer(e, verdict, firstThisLesson, now, skill(e.kind));
+    }
+
+    /** As above, the mistake (or the slip) of another kind than the exercise's own: the wrong article of a word typed. */
+    void answer(Exercise e, int verdict, boolean firstThisLesson, long now, int skill) {
+        judge(e, verdict, firstThisLesson, now, skill);
         keep(e.word);
     }
 
     /**
-     * The unit's words begun but not saved ({@code saved}): known only by an answer given outside Learn, or their card
-     * was deleted. Never due, they would keep the unit unfinished for good. They count as borrowed again, so Learn
-     * introduces them (once more).
+     * What happened to the level's words outside Learn, taken over before the plan is drawn. A word reviewed in Practice,
+     * the widget or the reminder until its next review is a week away is known here too (stage 3). A word begun only by an
+     * answer given outside Learn and not saved is never due: it counts as borrowed again, so Learn introduces it.
+     * {@code card} gives a word's card in the saved words (null: none).
      */
-    void release(Lang l, List<Entry> unit, java.util.function.Predicate<String> saved) {
-        for (Entry e : unit) {
+    void settle(Lang l, List<Entry> levelWords, java.util.function.Function<String, Notebook.Card> card) {
+        for (Entry e : levelWords) {
             WordState s = state(l, e.word);
-            if (s == null || s.stage >= LEARNED_STAGE || saved.test(e.word)) continue;
-            s.visitor = true;
-            keep(s);
+            if (s == null) continue;
+            Notebook.Card c = card.apply(e.word);
+            if (c != null && c.saved) raise(s, c);
+            else if (s.introduced == 0 && s.stage < LEARNED_STAGE) {
+                s.visitor = true;
+                keep(s);
+            }
         }
+    }
+
+    /** A word whose card is known ({@link ClassPlan#KNOWN_DAYS} to its next review) has at least the stage of a word written right. */
+    static void raise(WordState s, Notebook.Card c) {
+        if (c != null && c.reps > 0 && c.interval >= ClassPlan.KNOWN_DAYS) s.stage = Math.max(s.stage, LEARNED_STAGE);
     }
 
     /** A borrowed word is kept while it has a mistake (My mistakes), and gone once it is put right. */
@@ -789,38 +1123,46 @@ final class Course {
         else words.remove(s.key(), s);
     }
 
-    private static void judge(Exercise e, int verdict, boolean firstThisLesson, long now) {
+    private static void judge(Exercise e, int verdict, boolean firstThisLesson, long now, int skill) {
         WordState s = e.word;
         s.seen = now;
-        int skill = skill(e.kind);
         if (verdict == WordQuiz.WRONG) {
             s.wrong++;
             s.mistakes[skill]++;
-            s.stage = Math.max(0, s.stage - 1);
+            // the word right with another article: the article is practised, the word is not forgotten
+            if (recalls(e.kind) && skill != ARTICLE) s.stage = Math.max(0, s.stage - 1);
             return;
         }
         s.right++;
         // a kind of mistake that can no longer be asked about (no noun, no verb forms) does not keep the word for ever
         if (!s.noun) s.mistakes[ARTICLE] = 0;
         if (!s.verb) s.mistakes[FORM] = 0;
-        if (verdict == WordQuiz.ALMOST && skill == SPELLING) s.mistakes[SPELLING] = Math.max(1, s.mistakes[SPELLING]);
+        if (verdict == WordQuiz.ALMOST && (skill == SPELLING || skill == ARTICLE)) s.mistakes[skill] = Math.max(1, s.mistakes[skill]);
         else if (s.mistakes[skill] > 0) s.mistakes[skill]--;
-        if (firstThisLesson && !e.again) s.stage = Math.min(MASTERED, s.stage + 1);
+        if (firstThisLesson && !e.again && recalls(e.kind)) s.stage = Math.min(MASTERED, s.stage + 1);
     }
 
+    /** "Move up?" is offered from this many words of the level met (five units) on, and once a week at most. */
+    static final int UP_WORDS = 5 * UNIT, UP_DAYS = 7;
+
     /**
-     * The end of a lesson: how it went decides tomorrow's new words — fewer after two hard lessons, one more
-     * after two easy ones (3 to 10). Returns true when the level looks too easy (time to move up).
+     * The end of a lesson: how it went decides tomorrow's new words — fewer after two hard lessons (not under 3), one
+     * more after two easy ones, up to the number the learner chose. {@code met}: words of the level met so far. Returns
+     * true when the level looks too easy: five lessons with 95 % right and {@link #UP_WORDS} words met; not again within
+     * {@link #UP_DAYS} days.
      */
-    boolean finished(Lang l, int rightPercent, long now) {
+    boolean finished(Lang l, int rightPercent, int met, long now) {
         Track t = track(l);
         counted(l, now);
         t.recent.add(rightPercent);
         while (t.recent.size() > 5) t.recent.remove(0);
         int n = t.recent.size();
-        if (n >= 2 && t.recent.get(n - 1) < 60 && t.recent.get(n - 2) < 60) t.dailyNew = Math.max(3, t.dailyNew - 2);
-        else if (n >= 2 && t.recent.get(n - 1) >= 90 && t.recent.get(n - 2) >= 90) t.dailyNew = Math.min(10, t.dailyNew + 1);
-        return n >= 3 && t.recent.get(n - 1) >= 95 && t.recent.get(n - 2) >= 95 && t.recent.get(n - 3) >= 95;
+        if (n >= 2 && t.recent.get(n - 1) < 60 && t.recent.get(n - 2) < 60) t.dailyNew = Math.min(t.dailyNew, Math.max(3, t.dailyNew - 2));
+        else if (n >= 2 && t.recent.get(n - 1) >= 90 && t.recent.get(n - 2) >= 90) t.dailyNew = Math.min(t.most, t.dailyNew + 1);
+        boolean easy = n == 5 && met >= UP_WORDS && Collections.min(t.recent) >= 95;
+        if (!easy || t.upAsked >= 0 && t.day - t.upAsked < UP_DAYS) return false;
+        t.upAsked = t.day;
+        return true;
     }
 
     /**
@@ -872,8 +1214,10 @@ final class Course {
             if (!first) b.append(',');
             first = false;
             b.append(Json.quote(e.getKey().code)).append(":{\"level\":").append(Json.quote(t.level))
-                    .append(",\"new\":").append(t.dailyNew).append(",\"day\":").append(t.day)
-                    .append(",\"newToday\":").append(t.newToday).append(",\"lessons\":").append(t.lessonsToday)
+                    .append(",\"new\":").append(t.dailyNew).append(",\"most\":").append(t.most).append(",\"day\":").append(t.day)
+                    .append(",\"newToday\":").append(t.newToday).append(",\"limit\":").append(t.limit)
+                    .append(",\"cut\":").append(t.cut ? 1 : 0).append(",\"own\":").append(t.ownToday)
+                    .append(",\"lessons\":").append(t.lessonsToday).append(",\"up\":").append(t.upAsked)
                     .append(",\"recent\":[");
             for (int i = 0; i < t.recent.size(); i++) b.append(i > 0 ? "," : "").append(t.recent.get(i));
             b.append("]}");
@@ -941,6 +1285,12 @@ final class Course {
                 String lv = Json.str(x, "level");
                 if (lv != null) t.level = lv;
                 t.dailyNew = (int) Json.num(x, "new", 5);
+                // before 2.04 the number went up and down by itself: a low one was not the learner's wish
+                t.most = (int) Json.num(x, "most", Math.max(5, t.dailyNew));
+                t.limit = (int) Json.num(x, "limit", -1);
+                t.cut = Json.num(x, "cut", 0) > 0;
+                t.ownToday = (int) Json.num(x, "own", 0);
+                t.upAsked = (long) Json.num(x, "up", -1);
                 t.day = (long) Json.num(x, "day", -1);
                 t.newToday = (int) Json.num(x, "newToday", 0);
                 t.lessonsToday = (int) Json.num(x, "lessons", 0);

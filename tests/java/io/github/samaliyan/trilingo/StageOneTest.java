@@ -235,16 +235,20 @@ public final class StageOneTest {
         // a word noted by an earlier version, neither introduced nor saved
         d.adopt(Lang.DE, "Haus", "das Haus", "x", true, false).stage = 0;
         d.adopt(Lang.DE, "Buch", "das Buch", "x", true, false);
-        d.release(Lang.DE, unit, "Buch"::equals);
+        Notebook nb = new Notebook(null);
+        nb.save(Lang.DE, "Buch", "x", "F", T0);
+        d.settle(Lang.DE, unit, w -> nb.get(Lang.DE, w));
         eq(null, d.state(Lang.DE, "Haus"), "introduced after all");
         ok(d.state(Lang.DE, "Buch") != null, "a saved word comes back by its review");
-        // introduced by Learn, then its card was deleted: the unit is not stuck with it
+        // introduced by Learn, then its card was deleted: the unit is not stuck with it, and the word does not come again
         Course.WordState stuhl = d.candidate(Lang.DE, "Stuhl", "der Stuhl", "x", true, false);
+        stuhl.introduced = T0;
         d.met(stuhl, T0);
-        d.release(Lang.DE, unit, w -> true);
-        ok(d.state(Lang.DE, "Stuhl") != null, "saved: nothing changes");
-        d.release(Lang.DE, unit, w -> false);
-        eq(null, d.state(Lang.DE, "Stuhl"), "card deleted: introduced once more");
+        List<Course.Entry> one = java.util.Collections.singletonList(unit.get(3));
+        eq(0, d.unitDone(Lang.DE, one, w -> true), "saved: still to be written");
+        d.settle(Lang.DE, unit, w -> nb.get(Lang.DE, w));
+        ok(d.state(Lang.DE, "Stuhl") != null, "card deleted: not introduced once more");
+        eq(1, d.unitDone(Lang.DE, one, w -> nb.isSaved(Lang.DE, w)), "and done with");
     }
 
     /** A saved word noted wrong by a drill, not met in Learn: asked once in a lesson and a drill, and put right there. */

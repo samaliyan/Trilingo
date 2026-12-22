@@ -25,7 +25,7 @@ final class GermanCase {
 
     private static final int NOM = 0, ACC = 1, DAT = 2;
     private static final String[] CASE_EN = {"nominative", "accusative", "dative"};
-    private static final String[] CASE_FA = {"نومیناتیو (Nominativ)", "آکوزاتیو (Akkusativ)", "دات‌یو (Dativ)"};
+    private static final String[] CASE_FA = {"Nominativ", "Akkusativ", "Dativ"};
 
     /** [gender m f n pl][case] */
     private static final String[][] DEF = {{"der", "den", "dem"}, {"die", "die", "der"}, {"das", "das", "dem"}, {"die", "die", "den"}};
@@ -275,7 +275,7 @@ final class GermanCase {
                 String end = n.weak.substring(n.base.length());
                 return issue(cl, n, fix, "WEAK_NOUN",
                         "„" + n.base + "“ is a weak noun: outside the nominative singular it ends in -" + end + ": „" + fix + "“.",
-                        "„" + n.base + "“ اسم مذکر ضعیف است و جز در حالت نومیناتیو مفرد ‎-" + end + " می‌گیرد: „" + fix + "“.");
+                        "اسم «" + n.base + "» از اسم‌های مذکر ضعیف است (n-Deklination) و جز در Nominativ مفرد پسوند ‎-" + end + " می‌گیرد: «" + fix + "».");
             }
         }
         return issue(cl, n, fix, rule, en, fa);
@@ -340,11 +340,11 @@ final class GermanCase {
             if (place)
                 out.add(caseIssue(s, cl, n, fix, "CASE_PLACE",
                         "„" + p + "“ for where something is (" + still + ") takes the dative: „" + fix + "“.",
-                        "„" + p + "“ وقتی جای بودن را می‌گوید (" + still + ") با حالت " + CASE_FA[DAT] + " می‌آید: „" + fix + "“."));
+                        "وقتی «" + p + "» جای چیزی را نشان می‌دهد (" + still + ")، بعد از آن حالت " + CASE_FA[DAT] + " می‌آید: «" + fix + "»."));
             else
                 out.add(caseIssue(s, cl, n, fix, c == DAT ? "CASE_PREP_DATIVE" : "CASE_PREP_ACCUSATIVE",
                         "„" + p + "“ always takes the " + CASE_EN[c] + ": „" + fix + "“.",
-                        "„" + p + "“ همیشه با حالت " + CASE_FA[c] + " می‌آید: „" + fix + "“."));
+                        "بعد از «" + p + "» همیشه حالت " + CASE_FA[c] + " می‌آید: «" + fix + "»."));
         }
         // objects of the finite verb: right after it (and after a subject pronoun that follows it)
         if (finite >= 0 && finiteLemma != null) {
@@ -407,13 +407,13 @@ final class GermanCase {
                         String en, fa;
                         if (rule.equals("CASE_TWO_OBJECTS")) {
                             en = "With „" + v + "“ the person is in the dative („" + fix + "“), the thing in the accusative.";
-                            fa = "با „" + v + "“ شخص در حالت دات‌یو می‌آید („" + fix + "“) و چیز در حالت آکوزاتیو.";
+                            fa = "با فعل «" + v + "» شخص در حالت Dativ («" + fix + "») و چیز در حالت Akkusativ می‌آید.";
                         } else if (c == DAT) {
                             en = "„" + v + "“ takes the dative: „" + fix + "“.";
-                            fa = "„" + v + "“ با حالت " + CASE_FA[DAT] + " می‌آید: „" + fix + "“.";
+                            fa = "فعل «" + v + "» حالت " + CASE_FA[DAT] + " می‌خواهد: «" + fix + "».";
                         } else {
                             en = "The object of „" + v + "“ is in the accusative: „" + fix + "“.";
-                            fa = "مفعول „" + v + "“ در حالت " + CASE_FA[ACC] + " می‌آید: „" + fix + "“.";
+                            fa = "مفعول فعل «" + v + "» در حالت " + CASE_FA[ACC] + " می‌آید: «" + fix + "».";
                         }
                         out.add(caseIssue(s, cl, first, fix, rule, en, fa));
                     }
@@ -447,7 +447,7 @@ final class GermanCase {
             String gfa = n.gender == 3 ? "جمع" : new String[]{"مذکر", "مؤنث", "خنثی"}[n.gender];
             out.add(caseIssue(s, cl, n, fix, "ADJECTIVE_ENDING",
                     "After „" + art + "“ with a " + g + " noun the adjective ends in -" + adjEnding(n, c) + ": „" + fix + "“.",
-                    "بعد از „" + art + "“ با اسم " + gfa + " صفت با ‎-" + adjEnding(n, c) + " تمام می‌شود: „" + fix + "“."));
+                    "بعد از «" + art + "» و قبل از اسم " + gfa + " صفت پسوند ‎-" + adjEnding(n, c) + " می‌گیرد: «" + fix + "»."));
         }
         return out;
     }
@@ -471,8 +471,8 @@ final class GermanCase {
         return issue(cl, n, fix, "WEAK_NOUN",
                 "„" + n.base + "“ is a weak noun: as the subject (nominative singular) it has no -" + n.weak.substring(n.base.length())
                         + ": „" + fix + " " + v.text + "“.",
-                "„" + n.base + "“ اسم مذکر ضعیف است و در نقش فاعل (نومیناتیو مفرد) ‎-" + n.weak.substring(n.base.length())
-                        + " نمی‌گیرد: „" + fix + " " + v.text + "“.");
+                "اسم «" + n.base + "» از اسم‌های مذکر ضعیف است (n-Deklination)، ولی وقتی فاعلِ مفرد جمله است پسوند ‎-" + n.weak.substring(n.base.length())
+                        + " نمی‌گیرد: «" + fix + " " + v.text + "».");
     }
 
     /** Words a sentence starts with that are not its subject: the subject then follows the verb. */

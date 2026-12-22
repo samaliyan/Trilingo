@@ -782,9 +782,8 @@ public final class ShadowingActivity extends Activity {
         Ui.bidi(head);
         box.addView(head, Page.full());
         TextView t = ui.text(14, ui.text, Ui.REGULAR);
-        t.setText(how);
+        GrammarViews.explain(t, how);
         t.setLineSpacing(0, 1.25f);
-        if (fa || Text.hasPersian(how)) Ui.bidi(t);
         box.addView(t, Page.full(ui.dp(6), 0));
         TextView go = ui.pill(getString(R.string.shadow_practise_sound, g.name), false);
         go.setMinHeight(ui.dp(48));

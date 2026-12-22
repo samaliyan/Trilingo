@@ -2430,9 +2430,8 @@ public final class ClassActivity extends Activity {
             if (kind == ClassPlan.Question.PLURAL && q.plural != null) {
                 // the rule behind the plural, so the next noun can be guessed
                 TextView rule = ui.text(14, ui.sub, Ui.REGULAR);
-                rule.setText(PluralDrill.rule(q.plural, explain));
+                GrammarViews.explain(rule, PluralDrill.rule(q.plural, explain));
                 rule.setLineSpacing(0, 1.25f);
-                Ui.bidi(rule);
                 c.addView(rule, Page.full(0, ui.dp(4)));
             }
             TextView next = ui.pill(getString(R.string.next), true);

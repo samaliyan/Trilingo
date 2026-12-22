@@ -1,21 +1,21 @@
 # Hand-written entries for very common words the Wiktionary extract misses (dict, then a line of dict_*.txt); tools/build_dict.py adds each one its dictionary does not have
-de	das	en=determiner:the;pronoun:that,this,which	fa=determiner:این,آن;pronoun:آن,این,که
-de	den	en=determiner:the;pronoun:whom,which,that	fa=determiner:این,آن;pronoun:که,او را
-de	dem	en=determiner:the;pronoun:whom,to whom,which	fa=determiner:این,آن;pronoun:که,به او
+de	das	en=determiner:the;pronoun:that,this,which	fa=determiner:حرف تعریف خنثی;pronoun:این,آن,که
+de	den	en=determiner:the;pronoun:whom,which,that	fa=determiner:حرف تعریف مذکر در حالت Akkusativ;pronoun:که,او را
+de	dem	en=determiner:the;pronoun:whom,to whom,which	fa=determiner:حرف تعریف مذکر و خنثی در حالت Dativ;pronoun:به او,که به او
 de	dir	en=pronoun:you,to you	fa=pronoun:به تو,برای تو
 de	sich	en=pronoun:oneself,himself,herself,themselves	fa=pronoun:خود,خودش,خودشان
 de	eine	en=determiner:a,an;number:one;pronoun:one	fa=determiner:یک;number:یک;pronoun:یکی
 de	genau	en=adverb:exactly,precisely;adjective:exact,precise	fa=adverb:دقیقاً,درست;adjective:دقیق
-de	gern	en=adverb:gladly,with pleasure	fa=adverb:با کمال میل,با خوشحالی
-de	gerne	en=adverb:gladly,with pleasure	fa=adverb:با کمال میل,با خوشحالی
+de	gern	en=adverb:gladly,with pleasure	fa=adverb:با علاقه,با کمال میل
+de	gerne	en=adverb:gladly,with pleasure	fa=adverb:با علاقه,با کمال میل
 de	sogar	en=adverb:even	fa=adverb:حتی
 de	woher	en=adverb:where from,from where	fa=adverb:از کجا
 de	Eltern	en=noun:parents	fa=noun:پدر و مادر,والدین
-de	Ahnung	en=noun:idea,clue,notion,hunch	fa=noun:ایده,خبر,حدس
+de	Ahnung	en=noun:idea,clue,notion,hunch	fa=noun:اطلاع,گمان,حدس
 de	Mama	en=noun:mom,mum,mommy	fa=noun:مامان,مادر
 de	Papa	en=noun:dad,daddy	fa=noun:بابا,پدر
 de	super	en=adjective:great,super;adverb:really,super	fa=adjective:عالی,محشر;adverb:خیلی
-de	tschüss	en=interjection:bye,see you	fa=interjection:خداحافظ,بای
+de	tschüss	en=interjection:bye,see you	fa=interjection:خداحافظ,خدانگهدار
 de	hoffentlich	en=adverb:hopefully	fa=adverb:امیدوارم,ان‌شاءالله
 de	Beruf	en=noun:job,profession,occupation	fa=noun:شغل,حرفه
 de	Politik	en=noun:politics,policy	fa=noun:سیاست
@@ -23,32 +23,32 @@ de	im	en=preposition:in the	fa=preposition:در
 de	zum	en=preposition:to the,for the	fa=preposition:به,برای
 de	zur	en=preposition:to the,for the	fa=preposition:به,برای
 de	am	en=preposition:at the,on the	fa=preposition:در,کنار
-de	ins	en=preposition:into the,to the	fa=preposition:به,به داخل
+de	ins	en=preposition:into the,to the	fa=preposition:به داخل,به
 de	vom	en=preposition:from the,of the	fa=preposition:از
-de	beim	en=preposition:at the,while	fa=preposition:پیش,موقع
+de	beim	en=preposition:at the,while	fa=preposition:پیش,در,موقع
 en	him	de=pronoun:ihn,ihm	fa=pronoun:او را,به او
-en	them	de=pronoun:sie,ihnen	fa=pronoun:آنها را,به آنها
-en	would	de=verb:würde,wollte	fa=verb:می‌خواست,(فعل کمکی شرطی)
-en	could	de=verb:konnte,könnte	fa=verb:توانستن
-en	any	de=determiner:irgendein,jeder,kein;pronoun:irgendeiner,welche	fa=determiner:هر,هیچ;pronoun:هر کدام,هیچ کدام
-en	anything	de=pronoun:etwas,irgendetwas,alles	fa=pronoun:چیزی,هر چیزی,هیچ چیز
+en	them	de=pronoun:sie,ihnen	fa=pronoun:آن‌ها را,به آن‌ها
+en	would	de=verb:würde,wollte	fa=verb:فعل کمکی شرطی,می‌خواست
+en	could	de=verb:konnte,könnte	fa=verb:می‌توانست,توانست
+en	any	de=determiner:irgendein,jeder,kein;pronoun:irgendeiner,welche	fa=determiner:هر,هیچ;pronoun:هر کدام,هیچ‌کدام
+en	anything	de=pronoun:etwas,irgendetwas,alles	fa=pronoun:چیزی,هر چیزی,هیچ‌چیز
 en	else	de=adverb:sonst,anders,noch	fa=adverb:دیگر,وگرنه
 en	ago	de=adverb:vor,her	fa=adverb:پیش,قبل
 en	soon	de=adverb:bald,gleich	fa=adverb:به‌زودی,زود
 en	wake	de=verb:aufwachen,wecken,erwachen	fa=verb:بیدار شدن,بیدار کردن
-en	suit	de=noun:Anzug,Kostüm,Klage;verb:passen,stehen	fa=noun:کت و شلوار,کت و دامن,دادخواست;verb:مناسب بودن,برازنده بودن
+en	suit	de=noun:Anzug,Kostüm,Klage;verb:passen,stehen	fa=noun:کت‌وشلوار,کت‌ودامن,دادخواست;verb:مناسب بودن,به کسی آمدن
 en	hero	de=noun:Held,Heldin	fa=noun:قهرمان
 en	photo	de=noun:Foto,Bild	fa=noun:عکس
 en	weekend	de=noun:Wochenende	fa=noun:آخر هفته
-en	favorite	de=adjective:Lieblings-,liebste;noun:Liebling,Favorit	fa=adjective:مورد علاقه,محبوب;noun:محبوب,برگزیده
+en	favorite	de=adjective:Lieblings-,liebste;noun:Liebling,Favorit	fa=adjective:مورد علاقه,محبوب;noun:محبوب
 en	silly	de=adjective:albern,dumm,blöd	fa=adjective:احمقانه,مسخره,لوس
-en	simply	de=adverb:einfach,bloß,schlicht	fa=adverb:به سادگی,فقط,واقعاً
+en	simply	de=adverb:einfach,bloß,schlicht	fa=adverb:به‌سادگی,فقط
 en	entire	de=adjective:ganz,gesamt,vollständig	fa=adjective:تمام,کل,کامل
 en	nobody	de=pronoun:niemand,keiner;noun:Niemand	fa=pronoun:هیچ‌کس;noun:آدم بی‌اهمیت
 en	myself	de=pronoun:mich,mir,selbst	fa=pronoun:خودم
-en	upon	de=preposition:auf,an,nach	fa=preposition:روی,بر,بر روی
+en	upon	de=preposition:auf,an,nach	fa=preposition:روی,بر
 en	whose	de=pronoun:wessen,dessen,deren	fa=pronoun:مال چه کسی,که
-de	des	en=determiner:the,of the	fa=determiner:این,آن
+de	des	en=determiner:the,of the	fa=determiner:حرف تعریف مذکر و خنثی در حالت Genitiv
 de	einem	en=determiner:a,an,one;pronoun:one	fa=determiner:یک;pronoun:یکی
 de	einer	en=determiner:a,an,one;pronoun:one,someone	fa=determiner:یک;pronoun:یکی,کسی
 de	eines	en=determiner:a,an,one;pronoun:one	fa=determiner:یک;pronoun:یکی
@@ -56,7 +56,7 @@ de	keine	en=determiner:no,not any;pronoun:none	fa=determiner:هیچ;pronoun:هی
 de	meine	en=determiner:my;pronoun:mine	fa=determiner:مال من;pronoun:مال من
 de	deine	en=determiner:your;pronoun:yours	fa=determiner:مال تو;pronoun:مال تو
 de	alles	en=pronoun:everything,all	fa=pronoun:همه چیز,همه
-de	alle	en=pronoun:all,everyone,everybody;determiner:all,every	fa=pronoun:همه,همگی;determiner:همه,هر
+de	alle	en=pronoun:all,everyone,everybody;determiner:all,every	fa=pronoun:همه,همگی;determiner:همه‌ی,هر
 de	Morgen	en=noun:morning	fa=noun:صبح
 de	dabei	en=adverb:there,with it,in the process,at the same time	fa=adverb:همراه,در این حین,در عین حال
 de	daran	en=adverb:on it,to it,at that,of it	fa=adverb:به آن,روی آن,در آن
@@ -68,7 +68,7 @@ de	hinten	en=adverb:behind,at the back,at the rear	fa=adverb:عقب,پشت
 de	dagegen	en=adverb:against it,on the other hand,in contrast	fa=adverb:مخالف آن,در مقابل,در عوض
 de	dank	en=preposition:thanks to	fa=preposition:به لطف,به خاطر
 de	einzige	en=adjective:only,sole,single	fa=adjective:تنها,یگانه
-de	schneien	en=verb:snow	fa=verb:برف باریدن,برف آمدن
+de	schneien	en=verb:snow	fa=verb:برف آمدن,برف باریدن
 de	hageln	en=verb:hail	fa=verb:تگرگ باریدن
 de	blitzen	en=verb:flash,sparkle	fa=verb:برق زدن,درخشیدن
 de	tauen	en=verb:thaw	fa=verb:آب شدن,ذوب شدن
@@ -85,33 +85,33 @@ en	weren't	de=verb:waren nicht,wart nicht,= were not	fa=verb:نبودند,نبو
 en	haven't	de=verb:habe nicht,haben nicht,= have not	fa=verb:ندارم,نکرده‌ام,= have not
 en	hasn't	de=verb:hat nicht,= has not	fa=verb:ندارد,نکرده است,= has not
 en	hadn't	de=verb:hatte nicht,= had not	fa=verb:نداشت,نکرده بود,= had not
-en	won't	de=verb:wird nicht,werde nicht,= will not	fa=verb:نخواهد,نمی‌خواهد,= will not
+en	won't	de=verb:wird nicht,werde nicht,= will not	fa=verb:نخواهد کرد,نمی‌خواهد,= will not
 en	wouldn't	de=verb:würde nicht,= would not	fa=verb:نمی‌کرد,نمی‌خواست,= would not
 en	can't	de=verb:kann nicht,können nicht,= cannot	fa=verb:نمی‌توانم,نمی‌تواند,= cannot
 en	couldn't	de=verb:konnte nicht,könnte nicht,= could not	fa=verb:نمی‌توانست,نتوانست,= could not
 en	shouldn't	de=verb:sollte nicht,= should not	fa=verb:نباید,= should not
 en	mustn't	de=verb:darf nicht,= must not	fa=verb:نباید,= must not
 en	I'm	de=verb:ich bin,= I am	fa=verb:من هستم,= I am
-en	I've	de=verb:ich habe,= I have	fa=verb:من دارم,= I have
+en	I've	de=verb:ich habe,= I have	fa=verb:من دارم,کرده‌ام,= I have
 en	I'll	de=verb:ich werde,= I will	fa=verb:من … خواهم کرد,= I will
 en	you're	de=verb:du bist,ihr seid,Sie sind,= you are	fa=verb:تو هستی,شما هستید,= you are
 en	we're	de=verb:wir sind,= we are	fa=verb:ما هستیم,= we are
 en	they're	de=verb:sie sind,= they are	fa=verb:آن‌ها هستند,= they are
-en	he's	de=verb:er ist,= he is	fa=verb:او هست,= he is
-en	she's	de=verb:sie ist,= she is	fa=verb:او هست,= she is
-en	it's	de=verb:es ist,= it is	fa=verb:این است,آن است,= it is
-en	that's	de=verb:das ist,= that is	fa=verb:این است,آن است,= that is
+en	he's	de=verb:er ist,= he is	fa=verb:او است,او دارد,= he is
+en	she's	de=verb:sie ist,= she is	fa=verb:او است,او دارد,= she is
+en	it's	de=verb:es ist,= it is	fa=verb:آن است,این است,= it is
+en	that's	de=verb:das ist,= that is	fa=verb:آن است,این است,= that is
 en	there's	de=verb:es gibt,da ist,= there is	fa=verb:هست,وجود دارد,= there is
 en	let's	de=verb:lass uns,lasst uns,= let us	fa=verb:بیا,بیایید,= let us
 de	Vorname	en=noun:first name,given name	fa=noun:اسم کوچک,نام کوچک
-de	Handynummer	en=noun:mobile number,cell phone number	fa=noun:شماره موبایل,شماره همراه
+de	Handynummer	en=noun:mobile number,cell phone number	fa=noun:شماره‌ی موبایل,شماره‌ی همراه
 de	E-Mail-Adresse	en=noun:e-mail address	fa=noun:آدرس ایمیل,نشانی ایمیل
 de	Wie heißen Sie?	en=phrase:what is your name?	fa=phrase:اسم شما چیست؟
-de	Wie heißt du?	en=phrase:what's your name?	fa=phrase:اسمت چیه؟,اسم تو چیست؟
+de	Wie heißt du?	en=phrase:what's your name?	fa=phrase:اسمت چیست؟,اسم تو چیست؟
 de	Guten Morgen	en=phrase:good morning	fa=phrase:صبح بخیر
 de	Guten Tag	en=phrase:hello,good day	fa=phrase:روز بخیر,سلام
 de	Guten Abend	en=phrase:good evening	fa=phrase:عصر بخیر
-de	Wie bitte?	en=phrase:sorry?,pardon?	fa=phrase:ببخشید چی گفتید؟,چی فرمودید؟
+de	Wie bitte?	en=phrase:sorry?,pardon?	fa=phrase:ببخشید چه گفتید؟,چه فرمودید؟
 de	Deutschkurs	en=noun:German course,German class	fa=noun:کلاس زبان آلمانی,دوره‌ی زبان آلمانی
 de	Müsli	en=noun:muesli	fa=noun:موسلی
 de	Tomate	en=noun:tomato	fa=noun:گوجه‌فرنگی,گوجه
@@ -124,40 +124,40 @@ de	England	en=proper noun:England	fa=proper noun:انگلستان,انگلیس
 de	Italien	en=proper noun:Italy	fa=proper noun:ایتالیا
 de	Spanien	en=proper noun:Spain	fa=proper noun:اسپانیا
 de	polnisch	en=adjective:Polish	fa=adjective:لهستانی
-de	ein bisschen	en=phrase:a little,a bit	fa=phrase:کمی,یک ذره,یه کم
+de	ein bisschen	en=phrase:a little,a bit	fa=phrase:کمی,یک کم
 de	möchten	en=verb:would like,want	fa=verb:خواستن,مایل بودن
 de	Fitness-Studio	en=noun:gym,fitness studio,fitness centre	fa=noun:باشگاه بدنسازی
-de	Taxifahrerin	en=noun:taxi driver	fa=noun:راننده تاکسی
-de	Berliner	en=noun:Berliner	fa=noun:اهل برلین,برلینی
-de	Wörterbuch	en=noun:dictionary	fa=noun:فرهنگ لغت,واژه‌نامه,دیکشنری
+de	Taxifahrerin	en=noun:taxi driver	fa=noun:راننده‌ی تاکسی
+de	Berliner	en=noun:Berliner	fa=noun:اهل برلین,دونات برلینی
+de	Wörterbuch	en=noun:dictionary	fa=noun:فرهنگ لغت,دیکشنری,واژه‌نامه
 de	Alphabet	en=noun:alphabet	fa=noun:الفبا
 de	Buchstabe	en=noun:letter	fa=noun:حرف,حرف الفبا
-de	Alles klar	en=phrase:all right,got it	fa=phrase:باشه,فهمیدم,حله
-de	Na, was ist denn das?	en=phrase:well what's that?	fa=phrase:خب این دیگه چیه؟
+de	Alles klar	en=phrase:all right,got it	fa=phrase:فهمیدم,باشد
+de	Na, was ist denn das?	en=phrase:well what's that?	fa=phrase:خب این دیگر چیست؟
 de	Auf Wiedersehen	en=phrase:goodbye	fa=phrase:خداحافظ,به امید دیدار
-de	Bis bald	en=phrase:see you soon	fa=phrase:تا بعد,به امید دیدار
+de	Bis bald	en=phrase:see you soon	fa=phrase:به امید دیدار,تا بعد
 de	Geschwister	en=noun:siblings,brothers and sisters	fa=noun:خواهر و برادر
 de	Großeltern	en=noun:grandparents	fa=noun:پدربزرگ و مادربزرگ
-de	Wer ist das?	en=phrase:who is that?	fa=phrase:این کیه؟,این کیست؟
-de	Wie alt bist du?	en=phrase:how old are you?	fa=phrase:چند سالته؟,چند سال داری؟
-de	Wie geht's?	en=phrase:how are you?	fa=phrase:حالت چطوره؟,چطوری؟
+de	Wer ist das?	en=phrase:who is that?	fa=phrase:این کیست؟
+de	Wie alt bist du?	en=phrase:how old are you?	fa=phrase:چند سال داری؟,چند ساله‌ای؟
+de	Wie geht's?	en=phrase:how are you?	fa=phrase:چطوری؟,حالت چطور است؟
 de	Wie geht es Ihnen?	en=phrase:how are you?	fa=phrase:حال شما چطور است؟,حالتان چطور است؟
 de	Und dir?	en=phrase:and you?	fa=phrase:تو چطوری؟
 de	Und Ihnen?	en=phrase:and you?	fa=phrase:شما چطورید؟
 de	Sehr gut	en=phrase:very good,very well	fa=phrase:خیلی خوب
-de	Danke, gut	en=phrase:fine thanks	fa=phrase:ممنون خوبم,مرسی خوبم
-de	Es geht	en=phrase:not too bad,so-so	fa=phrase:بد نیستم,ای بد نیست
-de	so lala	en=phrase:so-so	fa=phrase:نه خوب نه بد,ای بدک نیست
+de	Danke, gut	en=phrase:fine thanks	fa=phrase:ممنون خوبم
+de	Es geht	en=phrase:not too bad,so-so	fa=phrase:بد نیستم,ای بدک نیستم
+de	so lala	en=phrase:so-so	fa=phrase:نه خوب نه بد,بدک نیستم
 de	Smartphone	en=noun:smartphone	fa=noun:گوشی هوشمند,اسمارت‌فون
 de	Friseurin	en=noun:hairdresser	fa=noun:آرایشگر
 de	Architektin	en=noun:architect	fa=noun:معمار
 de	Musikerin	en=noun:musician	fa=noun:نوازنده,موسیقی‌دان
 de	Verkäuferin	en=noun:shop assistant,saleswoman	fa=noun:فروشنده
-de	Kursleiter	en=noun:course teacher,course leader	fa=noun:مدرس,معلم کلاس
-de	Kursleiterin	en=noun:course teacher,course leader	fa=noun:مدرس,معلم کلاس
+de	Kursleiter	en=noun:course teacher,course leader	fa=noun:معلم کلاس,مدرس
+de	Kursleiterin	en=noun:course teacher,course leader	fa=noun:معلم کلاس,مدرس
 de	sechzehn	en=number:sixteen	fa=number:شانزده
 de	siebzehn	en=number:seventeen	fa=number:هفده
-de	achtzehn	en=number:eighteen	fa=number:هجده,هیجده
+de	achtzehn	en=number:eighteen	fa=number:هجده
 de	neunzehn	en=number:nineteen	fa=number:نوزده
 de	einundzwanzig	en=number:twenty-one	fa=number:بیست و یک
 de	zweiundzwanzig	en=number:twenty-two	fa=number:بیست و دو
@@ -167,7 +167,7 @@ de	sechzig	en=number:sixty	fa=number:شصت
 de	siebzig	en=number:seventy	fa=number:هفتاد
 de	achtzig	en=number:eighty	fa=number:هشتاد
 de	neunzig	en=number:ninety	fa=number:نود
-de	Viel Spaß	en=phrase:have fun	fa=phrase:خوش بگذره
+de	Viel Spaß	en=phrase:have fun	fa=phrase:خوش بگذرد
 de	Orange	en=noun:orange	fa=noun:پرتقال
 de	Möhre	en=noun:carrot	fa=noun:هویج
 de	Paprika	en=noun:pepper,bell pepper,paprika	fa=noun:فلفل دلمه‌ای,پاپریکا
@@ -177,22 +177,22 @@ de	Apfelsaft	en=noun:apple juice	fa=noun:آب سیب
 de	Milchkaffee	en=noun:white coffee,milky coffee	fa=noun:شیرقهوه
 de	Lieblingsgetränk	en=noun:favourite drink	fa=noun:نوشیدنی محبوب
 de	Milchprodukt	en=noun:dairy product	fa=noun:فرآورده‌ی لبنی,لبنیات
-de	Croissant	en=noun:croissant	fa=noun:کروسان,کروسانت
+de	Croissant	en=noun:croissant	fa=noun:کروسان
 de	Pommes	en=noun:chips,French fries,fries	fa=noun:سیب‌زمینی سرخ‌کرده
 de	Obstsalat	en=noun:fruit salad	fa=noun:سالاد میوه
-de	Was kostet das?	en=phrase:how much is this?	fa=phrase:این چند است؟,قیمتش چنده؟
-de	Einkaufsliste	en=noun:shopping list	fa=noun:فهرست خرید,لیست خرید
-de	Gramm	en=noun:gram,gramme	fa=noun:گرم
+de	Was kostet das?	en=phrase:how much is this?	fa=phrase:این چند است؟,قیمتش چقدر است؟
+de	Einkaufsliste	en=noun:shopping list	fa=noun:لیست خرید,فهرست خرید
+de	Gramm	en=noun:gram,gramme	fa=noun:گرم واحد وزن,یک‌هزارم کیلوگرم
 de	Liter	en=noun:litre,liter	fa=noun:لیتر
 de	Lieblingsessen	en=noun:favourite food,favourite dish	fa=noun:غذای محبوب
-de	Das schmeckt mir	en=phrase:I like it,it tastes good	fa=phrase:خوشم می‌آید,خوشمزه است
-de	Was ist dein Lieblingsessen?	en=phrase:what's your favourite food?	fa=phrase:غذای محبوبت چیه؟
-de	Was noch?	en=phrase:what else?	fa=phrase:دیگه چی؟
-de	Wie heißt das auf Deutsch?	en=phrase:what's that in German?	fa=phrase:این به آلمانی چی می‌شه؟
-de	Wie schreibt man das?	en=phrase:how do you write that?,how is that spelled?	fa=phrase:این چطور نوشته می‌شه؟
+de	Das schmeckt mir	en=phrase:I like it,it tastes good	fa=phrase:خوشمزه است,از مزه‌اش خوشم می‌آید
+de	Was ist dein Lieblingsessen?	en=phrase:what's your favourite food?	fa=phrase:غذای محبوبت چیست؟
+de	Was noch?	en=phrase:what else?	fa=phrase:دیگر چه؟
+de	Wie heißt das auf Deutsch?	en=phrase:what's that in German?	fa=phrase:این به آلمانی چه می‌شود؟
+de	Wie schreibt man das?	en=phrase:how do you write that?,how is that spelled?	fa=phrase:این را چطور می‌نویسند؟
 de	Noch einmal, bitte	en=phrase:once more please,again please	fa=phrase:لطفاً یک بار دیگر
-de	Deutschlehrer	en=noun:German teacher	fa=noun:معلم آلمانی
-de	Deutschlehrerin	en=noun:German teacher	fa=noun:معلم آلمانی
+de	Deutschlehrer	en=noun:German teacher	fa=noun:معلم زبان آلمانی
+de	Deutschlehrerin	en=noun:German teacher	fa=noun:معلم زبان آلمانی
 de	zum Frühstück	en=phrase:for breakfast	fa=phrase:برای صبحانه,سر صبحانه
 de	Vegetarierin	en=noun:vegetarian	fa=noun:گیاه‌خوار
 de	vegetarisch	en=adjective:vegetarian	fa=adjective:گیاهی,گیاه‌خواری
@@ -202,17 +202,17 @@ de	Tourist	en=noun:tourist	fa=noun:گردشگر,توریست
 de	Touristin	en=noun:tourist	fa=noun:گردشگر,توریست
 de	Berlinerin	en=noun:Berliner	fa=noun:اهل برلین,برلینی
 de	Lieblingsfarbe	en=noun:favourite colour	fa=noun:رنگ محبوب
-de	Was bist du von Beruf?	en=phrase:what do you do for a living?	fa=phrase:شغلت چیه؟,کارت چیه؟
-de	selbstständig	en=adjective:self-employed,independent	fa=adjective:خویش‌فرما,مستقل
+de	Was bist du von Beruf?	en=phrase:what do you do for a living?	fa=phrase:شغلت چیست؟
+de	selbstständig	en=adjective:self-employed,independent	fa=adjective:دارای شغل آزاد,خویش‌فرما,مستقل
 de	Visitenkarte	en=noun:business card	fa=noun:کارت ویزیت
 de	Polizist	en=noun:police officer,policeman	fa=noun:پلیس,مأمور پلیس
 de	Managerin	en=noun:manager	fa=noun:مدیر
-de	IT-Ingenieur	en=noun:IT engineer	fa=noun:مهندس فناوری اطلاعات
-de	IT-Ingenieurin	en=noun:IT engineer	fa=noun:مهندس فناوری اطلاعات
+de	IT-Ingenieur	en=noun:IT engineer	fa=noun:مهندس آی‌تی,مهندس فناوری اطلاعات
+de	IT-Ingenieurin	en=noun:IT engineer	fa=noun:مهندس آی‌تی,مهندس فناوری اطلاعات
 de	Rentner	en=noun:pensioner,retiree	fa=noun:بازنشسته
 de	Rentnerin	en=noun:pensioner,retiree	fa=noun:بازنشسته
-de	Studium	en=noun:studies,university studies	fa=noun:تحصیل,تحصیلات دانشگاهی
-de	Wie spät ist es?	en=phrase:what time is it?	fa=phrase:ساعت چند است؟,ساعت چنده؟
+de	Studium	en=noun:studies,university studies	fa=noun:تحصیلات دانشگاهی,تحصیل
+de	Wie spät ist es?	en=phrase:what time is it?	fa=phrase:ساعت چند است؟
 de	Viertel	en=noun:quarter,district	fa=noun:ربع,محله
 de	Wie sagt man das auf Deutsch?	en=phrase:how do you say that in German?	fa=phrase:این را به آلمانی چطور می‌گویند؟
 de	Ein bisschen langsamer, bitte	en=phrase:a bit slower please	fa=phrase:لطفاً کمی آهسته‌تر
@@ -233,11 +233,11 @@ de	Tarif	en=noun:tariff,rate,plan	fa=noun:تعرفه,طرح
 de	Flatrate	en=noun:flat rate	fa=noun:بسته‌ی نامحدود,نرخ ثابت
 de	wie viele	en=phrase:how many	fa=phrase:چند تا
 de	Podcast	en=noun:podcast	fa=noun:پادکست
-de	Partnerin	en=noun:partner	fa=noun:شریک,همسر
+de	Partnerin	en=noun:partner	fa=noun:شریک,شریک زندگی
 de	Licht	en=noun:light	fa=noun:نور,چراغ,روشنایی
 de	U-Bahn	en=noun:underground,subway,metro	fa=noun:مترو,قطار زیرزمینی
-de	walken	en=verb:power-walk,walk for exercise	fa=verb:تند راه رفتن
-de	snowboarden	en=verb:snowboard	fa=verb:اسنوبرد سواری کردن,اسنوبورد سواری کردن
+de	walken	en=verb:power-walk,walk for exercise	fa=verb:تند پیاده‌روی کردن
+de	snowboarden	en=verb:snowboard	fa=verb:اسنوبرد سواری کردن
 de	Rad fahren	en=phrase:cycle,ride a bike	fa=phrase:دوچرخه‌سواری کردن
 de	Golf spielen	en=phrase:play golf	fa=phrase:گلف بازی کردن
 de	Tennis spielen	en=phrase:play tennis	fa=phrase:تنیس بازی کردن
@@ -246,22 +246,22 @@ de	Club	en=noun:club,nightclub	fa=noun:کلاب,باشگاه
 de	Das macht Spaß	en=phrase:that's fun	fa=phrase:کیف می‌دهد,خوش می‌گذرد
 de	Sauna	en=noun:sauna	fa=noun:سونا
 de	chillen	en=verb:chill,chill out	fa=verb:لم دادن,استراحت کردن
-de	relaxen	en=verb:relax	fa=verb:ریلکس کردن,استراحت کردن,آرامش گرفتن
-de	zu Hause	en=phrase:at home	fa=phrase:در خانه,خانه,توی خانه
+de	relaxen	en=verb:relax	fa=verb:استراحت کردن,ریلکس کردن
+de	zu Hause	en=phrase:at home	fa=phrase:در خانه,خانه
 de	Computerspiel	en=noun:computer game,video game	fa=noun:بازی کامپیوتری
 de	surfen	en=verb:surf	fa=verb:موج‌سواری کردن,وب‌گردی کردن
 de	Was machst du am Wochenende?	en=phrase:what are you doing at the weekend?	fa=phrase:آخر هفته چه کار می‌کنی؟
 de	rund um die Uhr	en=phrase:around the clock,24 hours a day	fa=phrase:شبانه‌روزی
 de	morgens	en=adverb:in the morning,in the mornings	fa=adverb:صبح‌ها,صبح
 de	vormittags	en=adverb:in the morning,before noon	fa=adverb:پیش از ظهرها,صبح‌ها
-de	mittags	en=adverb:at midday,at noon	fa=adverb:ظهرها,ظهر
+de	mittags	en=adverb:at midday,at noon	fa=adverb:ظهرها,سر ظهر
 de	nachmittags	en=adverb:in the afternoon	fa=adverb:بعدازظهرها,بعدازظهر
 de	abends	en=adverb:in the evening,in the evenings	fa=adverb:عصرها,شب‌ها
 de	Tankstelle	en=noun:petrol station,gas station	fa=noun:پمپ بنزین
 de	Call-Center	en=noun:call centre	fa=noun:مرکز تماس
 de	Airport	en=noun:airport	fa=noun:فرودگاه
 de	noch nicht	en=phrase:not yet	fa=phrase:هنوز نه
-de	Das stimmt	en=phrase:that's right,that's true	fa=phrase:درسته,درست است
+de	Das stimmt	en=phrase:that's right,that's true	fa=phrase:درست است
 de	Grammatik	en=noun:grammar	fa=noun:دستور زبان,گرامر
 de	Café	en=noun:café,coffee shop	fa=noun:کافه,کافی‌شاپ
 de	auf dem Land	en=phrase:in the country,in the countryside	fa=phrase:در روستا,بیرون از شهر
@@ -280,7 +280,7 @@ de	WC	en=noun:toilet,WC	fa=noun:دستشویی,توالت
 de	Fernseher	en=noun:television,TV set	fa=noun:تلویزیون
 de	WG	en=noun:flat share,shared flat	fa=noun:خانه‌ی اشتراکی
 # My class, Lektionen 7-12 of "Starten wir! A1" (1.88), and the place names Polen and Rom of Lektion 1
-de	Na ja.	en=phrase:Oh well.,Well...	fa=phrase:خب…,ای…
+de	Na ja.	en=phrase:Oh well.,Well...	fa=phrase:خب …,ای بد نیست
 de	Wie war's?	en=phrase:How was it?	fa=phrase:چطور بود؟
 de	Ich auch.	en=phrase:Me too.	fa=phrase:من هم همین‌طور.,من هم.
 de	Mir auch nicht.	en=phrase:Me neither.	fa=phrase:من هم نه.
@@ -288,62 +288,62 @@ de	Mir auch.	en=phrase:Me too.	fa=phrase:من هم همین‌طور.
 de	ihn	en=pronoun:him,it	fa=pronoun:او را,آن را
 de	Es geht.	en=phrase:It's OK.,Not too bad.	fa=phrase:بد نیست.
 de	Was darf's denn sein?	en=phrase:What would you like?	fa=phrase:چه میل دارید؟
-de	noch nie	en=phrase:never,never before	fa=phrase:هرگز,تا حالا هیچ‌وقت
+de	noch nie	en=phrase:never,never before	fa=phrase:تا حالا هیچ‌وقت
 de	Hast du Zeit?	en=phrase:Do you have time?	fa=phrase:وقت داری؟
-de	Ja, klar.	en=phrase:Of course.,Sure.	fa=phrase:آره، حتماً.
+de	Ja, klar.	en=phrase:Of course.,Sure.	fa=phrase:آره حتماً.
 de	Kann ich dir helfen?	en=phrase:Can I help you?	fa=phrase:می‌توانم کمکت کنم؟
 de	in der Nacht	en=phrase:at night	fa=phrase:شب,در شب
 de	wie lange	en=phrase:how long	fa=phrase:چه مدت,چقدر
 de	nach Hause	en=phrase:home	fa=phrase:به خانه
-de	viele	en=determiner:many,a lot of;pronoun:many people	fa=determiner:بسیاری,زیاد;pronoun:خیلی‌ها
+de	viele	en=determiner:many,a lot of;pronoun:many people	fa=determiner:زیاد,بسیاری از;pronoun:خیلی‌ها
 de	essen gehen	en=phrase:eat out,go out for a meal	fa=phrase:بیرون غذا خوردن
-de	Stimmt!	en=phrase:That's right!,True!	fa=phrase:درسته!
+de	Stimmt!	en=phrase:That's right!,True!	fa=phrase:درست است!
 de	Seit wann?	en=phrase:Since when?,How long?	fa=phrase:از کی؟,از چه وقت؟
 de	jeden Tag	en=phrase:every day	fa=phrase:هر روز
 de	zum Glück	en=phrase:luckily,fortunately	fa=phrase:خوشبختانه
-de	Ja, gerne.	en=phrase:Yes please.,I'd love to.	fa=phrase:بله، با کمال میل.
-de	Gute Idee!	en=phrase:Good idea!	fa=phrase:فکر خوبیه!,ایده‌ی خوبی است!
+de	Ja, gerne.	en=phrase:Yes please.,I'd love to.	fa=phrase:بله با کمال میل.
+de	Gute Idee!	en=phrase:Good idea!	fa=phrase:فکر خوبی است!,ایده‌ی خوبی است!
 de	erste	en=adjective:first	fa=adjective:اول,اولین,نخستین
 de	Spaß machen	en=phrase:be fun	fa=phrase:کیف دادن,لذت‌بخش بودن
 de	Gefällt mir.	en=phrase:I like it.	fa=phrase:خوشم می‌آید.
 de	lange schlafen	en=phrase:sleep in,sleep late	fa=phrase:تا دیروقت خوابیدن
 de	Wie oft?	en=phrase:How often?	fa=phrase:هر چند وقت یک بار؟,چند بار؟
 de	Hunger haben	en=phrase:be hungry	fa=phrase:گرسنه بودن
-de	Wann bist du geboren?	en=phrase:When were you born?	fa=phrase:کی به دنیا آمدی؟
-de	Wo bist du geboren?	en=phrase:Where were you born?	fa=phrase:کجا به دنیا آمدی؟
+de	Wann bist du geboren?	en=phrase:When were you born?	fa=phrase:کی به دنیا آمده‌ای؟
+de	Wo bist du geboren?	en=phrase:Where were you born?	fa=phrase:کجا به دنیا آمده‌ای؟
 de	Wann fährt der nächste Zug ab?	en=phrase:When does the next train leave?	fa=phrase:قطار بعدی کی حرکت می‌کند؟
 de	zu Fuß	en=phrase:on foot	fa=phrase:پیاده
-de	Hast du Lust?	en=phrase:Do you feel like it?,Would you like to?	fa=phrase:حوصله‌اش را داری؟,پایه‌ای؟
+de	Hast du Lust?	en=phrase:Do you feel like it?,Would you like to?	fa=phrase:دوست داری؟,حوصله‌اش را داری؟
 de	pro Woche	en=phrase:per week,a week	fa=phrase:در هفته,هفته‌ای
 de	Wie war dein Wochenende?	en=phrase:How was your weekend?	fa=phrase:آخر هفته‌ات چطور بود؟
-de	sich freuen	en=verb:be glad,be happy,look forward to	fa=verb:خوشحال شدن,شاد شدن
-de	Wahnsinn!	en=phrase:Amazing!,Incredible!	fa=phrase:محشره!,باورنکردنیه!
+de	sich freuen	en=verb:be glad,be happy,look forward to	fa=verb:خوشحال شدن,مشتاقانه منتظر بودن
+de	Wahnsinn!	en=phrase:Amazing!,Incredible!	fa=phrase:فوق‌العاده است!,باورنکردنی است!
 de	Urlaub machen	en=phrase:go on holiday,take a holiday	fa=phrase:به تعطیلات رفتن,مرخصی رفتن
-de	von Beruf	en=phrase:by profession	fa=phrase:از نظر شغلی
+de	von Beruf	en=phrase:by profession	fa=phrase:شغلش … است,از نظر شغلی
 de	Wie ist das Wetter?	en=phrase:What's the weather like?	fa=phrase:هوا چطور است؟
 de	bei Wind und Wetter	en=phrase:in all weathers	fa=phrase:در هر هوایی
 de	im Winter	en=phrase:in winter	fa=phrase:در زمستان,زمستان‌ها
-de	wenige	en=determiner:few;pronoun:few people	fa=determiner:معدودی,تعداد کمی;pronoun:عده‌ی کمی
+de	wenige	en=determiner:few;pronoun:few people	fa=determiner:تعداد کمی,کم;pronoun:عده‌ی کمی
 de	Farm	en=noun:farm	fa=noun:مزرعه
 de	Sport machen	en=phrase:do sport	fa=phrase:ورزش کردن
 de	Herzlich willkommen!	en=phrase:Welcome!	fa=phrase:خوش آمدید!
 de	Durst haben	en=phrase:be thirsty	fa=phrase:تشنه بودن
-de	Viele Grüße	en=phrase:Best wishes,Kind regards	fa=phrase:با بهترین آرزوها,قربانت
+de	Viele Grüße	en=phrase:Best wishes,Kind regards	fa=phrase:با آرزوی بهترین‌ها,با سلام فراوان
 de	einen Ausflug machen	en=phrase:go on a trip,go on an outing	fa=phrase:به گردش رفتن
-de	entspannt	en=adjective:relaxed	fa=adjective:آرام,ریلکس
+de	entspannt	en=adjective:relaxed	fa=adjective:آرام
 de	Werkstatt	en=noun:workshop,garage	fa=noun:کارگاه,تعمیرگاه
 de	geradeaus	en=adverb:straight on,straight ahead	fa=adverb:مستقیم
-de	übernachten	en=verb:stay overnight,spend the night	fa=verb:شب ماندن,اقامت کردن
+de	übernachten	en=verb:stay overnight,spend the night	fa=verb:شب را ماندن,شب را گذراندن
 de	Zentimeter	en=noun:centimetre,centimeter	fa=noun:سانتی‌متر
 de	spannend	en=adjective:exciting,thrilling	fa=adjective:هیجان‌انگیز,جذاب
 de	Husten	en=noun:cough	fa=noun:سرفه
 de	Kellnerin	en=noun:waitress	fa=noun:پیشخدمت,گارسون
 de	eine Auszeit nehmen	en=phrase:take time out,take a break	fa=phrase:مدتی از کار فاصله گرفتن
 de	Treffpunkt	en=noun:meeting point	fa=noun:محل قرار,پاتوق
-de	einatmen	en=verb:breathe in,inhale	fa=verb:نفس را تو دادن,دم فرو بردن
+de	einatmen	en=verb:breathe in,inhale	fa=verb:نفس را به داخل کشیدن,نفس کشیدن
 de	Rathaus	en=noun:town hall,city hall	fa=noun:شهرداری,ساختمان شهرداری
 de	Teilnehmer	en=noun:participant	fa=noun:شرکت‌کننده
-de	Gute Besserung!	en=phrase:Get well soon!	fa=phrase:زود خوب شوی!,ان‌شاءالله زود خوب شوید!
+de	Gute Besserung!	en=phrase:Get well soon!	fa=phrase:امیدوارم زود خوب شوی!,امیدوارم زود خوب شوید!
 de	Hausfrau	en=noun:housewife	fa=noun:زن خانه‌دار
 de	Journalistin	en=noun:journalist	fa=noun:روزنامه‌نگار
 de	Ski fahren	en=phrase:ski	fa=phrase:اسکی کردن
@@ -363,7 +363,7 @@ de	Geldbörse	en=noun:purse,wallet	fa=noun:کیف پول
 de	besichtigen	en=verb:visit,see,tour	fa=verb:بازدید کردن,دیدن
 de	Psychologin	en=noun:psychologist	fa=noun:روان‌شناس
 de	Flohmarkt	en=noun:flea market	fa=noun:بازار دست‌دوم,بازار کهنه‌فروش‌ها
-de	Abitur	en=noun:school-leaving exam,A levels	fa=noun:دیپلم,امتحان پایان دبیرستان
+de	Abitur	en=noun:school-leaving exam,A levels	fa=noun:دیپلم دبیرستان,امتحان پایان دبیرستان
 de	Gymnasium	en=noun:grammar school,secondary school	fa=noun:دبیرستان
 de	Straßenbahn	en=noun:tram,streetcar	fa=noun:تراموا
 de	Marktplatz	en=noun:market square,marketplace	fa=noun:میدان بازار
@@ -377,7 +377,7 @@ de	Fußballspiel	en=noun:football match,soccer game	fa=noun:مسابقه‌ی ف
 de	sonnig	en=adjective:sunny	fa=adjective:آفتابی
 de	Geburtsort	en=noun:place of birth,birthplace	fa=noun:محل تولد,زادگاه
 de	schälen	en=verb:peel	fa=verb:پوست کندن
-de	eine Wanderung machen	en=phrase:go on a hike	fa=phrase:پیاده‌روی در طبیعت کردن,به کوه‌پیمایی رفتن
+de	eine Wanderung machen	en=phrase:go on a hike	fa=phrase:به پیاده‌روی در طبیعت رفتن
 de	elektrisch	en=adjective:electric,electrical	fa=adjective:برقی,الکتریکی
 de	Rap	en=noun:rap	fa=noun:رپ
 de	Körperteil	en=noun:part of the body	fa=noun:عضو بدن,اندام
@@ -402,7 +402,7 @@ de	bewölkt	en=adjective:cloudy,overcast	fa=adjective:ابری
 de	Pilotin	en=noun:pilot	fa=noun:خلبان
 de	Sportart	en=noun:sport,kind of sport	fa=noun:رشته‌ی ورزشی
 de	Antibiotikum	en=noun:antibiotic	fa=noun:آنتی‌بیوتیک
-de	Lieferservice	en=noun:delivery service	fa=noun:سرویس ارسال,پیک
+de	Lieferservice	en=noun:delivery service	fa=noun:پیک غذا,سرویس ارسال غذا
 de	Altstadt	en=noun:old town	fa=noun:بافت قدیمی شهر,شهر قدیم
 de	Wettervorhersage	en=noun:weather forecast	fa=noun:پیش‌بینی هوا,پیش‌بینی وضع هوا
 de	Postleitzahl	en=noun:postcode,zip code	fa=noun:کد پستی
@@ -412,13 +412,13 @@ de	Stadtplan	en=noun:city map,street map	fa=noun:نقشه‌ی شهر
 de	Automechaniker	en=noun:car mechanic	fa=noun:مکانیک خودرو
 de	Lieblingsort	en=noun:favourite place	fa=noun:جای محبوب
 de	Verkehrsmittel	en=noun:means of transport	fa=noun:وسیله‌ی نقلیه
-de	Elektroauto	en=noun:electric car	fa=noun:خودروی برقی
+de	Elektroauto	en=noun:electric car	fa=noun:ماشین برقی,خودروی برقی
 de	Jugendherberge	en=noun:youth hostel	fa=noun:مهمان‌سرای جوانان
 de	Automechanikerin	en=noun:car mechanic	fa=noun:مکانیک خودرو
 de	Basketballspiel	en=noun:basketball game	fa=noun:مسابقه‌ی بسکتبال
 de	Bustour	en=noun:bus tour	fa=noun:گشت با اتوبوس,تور اتوبوس
 de	Campingurlaub	en=noun:camping holiday	fa=noun:تعطیلات با چادر,کمپینگ
-de	Carsharing	en=noun:car sharing	fa=noun:اشتراک خودرو
+de	Carsharing	en=noun:car sharing	fa=noun:استفاده‌ی اشتراکی از خودرو,اشتراک خودرو
 de	Comicheft	en=noun:comic,comic book	fa=noun:مجله‌ی کمیک
 de	Expat	en=noun:expat	fa=noun:خارجی مقیم,مهاجر کاری
 de	Fahrradkurier	en=noun:bicycle courier	fa=noun:پیک دوچرخه‌سوار
@@ -430,13 +430,13 @@ de	Frühstücksbuffet	en=noun:breakfast buffet	fa=noun:بوفه‌ی صبحان�
 de	Getränkemarkt	en=noun:drinks shop,beverage store	fa=noun:فروشگاه نوشیدنی
 de	Großküche	en=noun:canteen kitchen,commercial kitchen	fa=noun:آشپزخانه‌ی بزرگ
 de	Hotelier	en=noun:hotelier	fa=noun:هتل‌دار
-de	ICE	en=noun:ICE,high-speed train	fa=noun:قطار سریع‌السیر
+de	ICE	en=noun:ICE,high-speed train	fa=noun:قطار سریع‌السیر آلمان,قطار سریع‌السیر
 de	Jahreszahl	en=noun:year,date	fa=noun:سال,عدد سال
 de	Kurierservice	en=noun:courier service	fa=noun:شرکت پیک,خدمات پیک
 de	Küchenhilfe	en=noun:kitchen assistant,kitchen hand	fa=noun:کمک‌آشپز
 de	Lieblingsmonat	en=noun:favourite month	fa=noun:ماه محبوب
 de	Lieblingssport	en=noun:favourite sport	fa=noun:ورزش محبوب
-de	Matura	en=noun:school-leaving exam	fa=noun:دیپلم,امتحان پایان دبیرستان
+de	Matura	en=noun:school-leaving exam	fa=noun:دیپلم دبیرستان,امتحان پایان دبیرستان
 de	Metro	en=noun:metro,underground	fa=noun:مترو
 de	Musikinstrument	en=noun:musical instrument	fa=noun:ساز,آلت موسیقی
 de	Online-Shop	en=noun:online shop	fa=noun:فروشگاه اینترنتی
@@ -453,10 +453,10 @@ de	Tischlampe	en=noun:table lamp	fa=noun:چراغ رومیزی
 de	Tourist-Information	en=noun:tourist information	fa=noun:دفتر اطلاعات گردشگری
 de	Tuktuk	en=noun:tuk-tuk	fa=noun:توک‌توک
 de	Urlaubsort	en=noun:holiday resort,holiday destination	fa=noun:محل گذراندن تعطیلات
-de	Vokabel	en=noun:word,vocabulary item	fa=noun:واژه,لغت
+de	Vokabel	en=noun:word,vocabulary item	fa=noun:لغت,واژه
 de	Windjacke	en=noun:windcheater,windbreaker	fa=noun:بادگیر
 de	Winterjacke	en=noun:winter jacket	fa=noun:کاپشن زمستانی
-de	Wintertyp	en=noun:winter person	fa=noun:آدم زمستانی
+de	Wintertyp	en=noun:winter person	fa=noun:طرفدار زمستان,آدم زمستانی
 de	Yogastudio	en=noun:yoga studio	fa=noun:باشگاه یوگا
 de	aha	en=interjection:aha,I see	fa=interjection:آهان,آها
 de	ankreuzen	en=verb:tick,mark with a cross	fa=verb:علامت زدن,تیک زدن
@@ -465,49 +465,49 @@ de	jobben	en=verb:do odd jobs,work part-time	fa=verb:کار موقت کردن,ک
 de	krankschreiben	en=verb:give a sick note,certify as sick	fa=verb:گواهی استعلاجی دادن
 de	oje	en=interjection:oh dear	fa=interjection:ای وای,وای
 de	updaten	en=verb:update	fa=verb:به‌روز کردن,آپدیت کردن
-de	windsurfen	en=verb:windsurf	fa=verb:موج‌سواری با بادبان کردن
+de	windsurfen	en=verb:windsurf	fa=verb:ویندسرف کردن,موج‌سواری با بادبان کردن
 de	Polen	en=proper noun:Poland;noun:Poles	fa=proper noun:لهستان;noun:لهستانی‌ها
 de	Rom	en=proper noun:Rome	fa=proper noun:رم
 de	oder	en=conjunction:or	fa=conjunction:یا
-de	okay	en=interjection:okay,OK;adjective:okay,all right	fa=interjection:باشه,اوکی;adjective:خوب,قابل قبول
+de	okay	en=interjection:okay,OK;adjective:okay,all right	fa=interjection:باشد,خیلی خب;adjective:خوب,قابل قبول
 de	nächste	en=adjective:next,nearest	fa=adjective:بعدی,آینده,نزدیک‌ترین
 de	Flugzeug	en=noun:airplane,aeroplane,plane,aircraft	fa=noun:هواپیما
-de	Gleis	en=noun:platform,track,rails	fa=noun:سکو,خط,ریل
-de	Lebenslauf	en=noun:CV,résumé,curriculum vitae	fa=noun:رزومه,شرح حال,زندگی‌نامه
+de	Gleis	en=noun:platform,track,rails	fa=noun:سکوی قطار,خط قطار,ریل
+de	Lebenslauf	en=noun:CV,résumé,curriculum vitae	fa=noun:رزومه,شرح حال
 de	Sehenswürdigkeit	en=noun:sight,place of interest,tourist attraction	fa=noun:جای دیدنی,جاذبه‌ی گردشگری
 de	Schnupfen	en=noun:cold,runny nose,sniffles	fa=noun:آبریزش بینی,زکام,سرماخوردگی
-de	fernsehen	en=verb:watch TV,watch television	fa=verb:تلویزیون تماشا کردن,تلویزیون نگاه کردن
+de	fernsehen	en=verb:watch TV,watch television	fa=verb:تلویزیون تماشا کردن
 de	Nordsee	en=proper noun:North Sea	fa=proper noun:دریای شمال
 de	Ostsee	en=proper noun:Baltic Sea	fa=proper noun:دریای بالتیک
-de	am Morgen	en=phrase:in the morning	fa=phrase:صبح,در صبح
+de	am Morgen	en=phrase:in the morning	fa=phrase:صبح,موقع صبح
 de	am Vormittag	en=phrase:in the morning,before noon	fa=phrase:پیش از ظهر,قبل از ظهر
 de	am Abend	en=phrase:in the evening	fa=phrase:عصر,سر شب
-de	Wie geht's dir?	en=phrase:How are you?	fa=phrase:حالت چطوره؟,چطوری؟
+de	Wie geht's dir?	en=phrase:How are you?	fa=phrase:حالت چطور است؟,چطوری؟
 de	hi	en=interjection:hi,hello	fa=interjection:سلام
 de	Das ist	en=phrase:this is,that is	fa=phrase:این … است,آن … است
-de	Und die E-Mail-Adresse, bitte?	en=phrase:and the e-mail address please?	fa=phrase:و آدرس ایمیل لطفاً؟
-de	Und du?	en=phrase:and you?	fa=phrase:و تو؟,تو چی؟
+de	Und die E-Mail-Adresse, bitte?	en=phrase:and the e-mail address please?	fa=phrase:و آدرس ایمیلتان لطفاً؟
+de	Und du?	en=phrase:and you?	fa=phrase:و تو؟,تو چطور؟
 de	Und Sie?	en=phrase:and you?	fa=phrase:و شما؟,شما چطور؟
 de	Yoga machen	en=phrase:do yoga	fa=phrase:یوگا کار کردن
-de	Wer sind die?	en=phrase:who are they?	fa=phrase:این‌ها کی‌اند؟,این‌ها کی هستند؟
-de	Wie geht's denn so?	en=phrase:so how are things?	fa=phrase:خب چه خبر؟,اوضاع چطوره؟
-de	einkaufen gehen	en=phrase:go shopping	fa=phrase:به خرید رفتن,خرید رفتن
+de	Wer sind die?	en=phrase:who are they?	fa=phrase:این‌ها چه کسانی هستند؟
+de	Wie geht's denn so?	en=phrase:so how are things?	fa=phrase:خب چه خبر؟,اوضاع چطور است؟
+de	einkaufen gehen	en=phrase:go shopping	fa=phrase:به خرید رفتن
 de	schlafen gehen	en=phrase:go to bed	fa=phrase:به رختخواب رفتن,خوابیدن
 de	am Mittag	en=phrase:at midday,at noon	fa=phrase:ظهر,سر ظهر
-de	am Nachmittag	en=phrase:in the afternoon	fa=phrase:بعدازظهر,در بعدازظهر
-de	sich verabreden	en=verb:arrange to meet,make plans to meet	fa=verb:قرار گذاشتن,با هم قرار گذاشتن
+de	am Nachmittag	en=phrase:in the afternoon	fa=phrase:بعدازظهر
+de	sich verabreden	en=verb:arrange to meet,make plans to meet	fa=verb:با هم قرار گذاشتن,قرار گذاشتن
 de	in Urlaub	en=phrase:on holiday,on vacation	fa=phrase:در تعطیلات,به تعطیلات
-de	Da war ich noch nie.	en=phrase:I've never been there.	fa=phrase:آنجا هیچ‌وقت نبوده‌ام.
+de	Da war ich noch nie.	en=phrase:I've never been there.	fa=phrase:تا حالا آنجا نبوده‌ام.
 de	pro Tag	en=phrase:per day,a day	fa=phrase:در روز,روزی
 de	pro Monat	en=phrase:per month,a month	fa=phrase:در ماه,ماهی
 de	pro Jahr	en=phrase:per year,a year	fa=phrase:در سال,سالی
 de	Wie geht's Ihnen heute?	en=phrase:How are you today?	fa=phrase:امروز حالتان چطور است؟
-de	Ach, nicht so gut.	en=phrase:Oh, not so good.	fa=phrase:آخ، زیاد خوب نیستم.
+de	Ach, nicht so gut.	en=phrase:Oh, not so good.	fa=phrase:راستش زیاد خوب نیستم.
 de	Tabletten nehmen	en=phrase:take tablets	fa=phrase:قرص خوردن
 de	Das ist klasse!	en=phrase:That's great!	fa=phrase:عالی است!
 de	nicht mehr	en=phrase:no longer,not any more	fa=phrase:دیگر نه
-de	immer wieder	en=phrase:again and again	fa=phrase:بارها,دوباره و دوباره
-de	Liebe Grüße	en=phrase:Love,Best wishes	fa=phrase:با محبت,قربانت
+de	immer wieder	en=phrase:again and again	fa=phrase:بارها و بارها,باز هم
+de	Liebe Grüße	en=phrase:Love,Best wishes	fa=phrase:قربانت,با محبت
 de	Ich freue mich.	en=phrase:I'm glad.	fa=phrase:خوشحالم.
 de	sortieren	en=verb:sort,put in order	fa=verb:مرتب کردن,دسته‌بندی کردن
 de	zuordnen	en=verb:match,assign	fa=verb:به هم وصل کردن,نسبت دادن
@@ -519,13 +519,14 @@ de	vorlesen	en=verb:read out,read aloud	fa=verb:با صدای بلند خوان�
 de	würfeln	en=verb:throw dice,roll the dice	fa=verb:تاس انداختن
 de	beantworten	en=verb:answer	fa=verb:جواب دادن,پاسخ دادن
 de	Tabelle	en=noun:table,chart	fa=noun:جدول
-de	Kästchen	en=noun:box,small box	fa=noun:خانه,جعبه‌ی کوچک
+de	Kästchen	en=noun:box,small box	fa=noun:خانه‌ی جدول,جعبه‌ی کوچک
 de	Diktat	en=noun:dictation	fa=noun:دیکته
-de	Rollenspiel	en=noun:role play,role-playing game	fa=noun:نقش‌بازی
+de	Rollenspiel	en=noun:role play,role-playing game	fa=noun:ایفای نقش,بازی نقش‌آفرینی
 de	Kreuzworträtsel	en=noun:crossword,crossword puzzle	fa=noun:جدول کلمات متقاطع
 de	Lösungswort	en=noun:solution word	fa=noun:رمز جدول
-de	Krimi	en=noun:crime novel,detective story,thriller	fa=noun:داستان پلیسی,فیلم پلیسی
+de	Krimi	en=noun:crime novel,detective story,thriller	fa=noun:رمان پلیسی,فیلم پلیسی
 de	Nachtleben	en=noun:nightlife	fa=noun:زندگی شبانه
 de	Vitamin	en=noun:vitamin	fa=noun:ویتامین
 de	Speck	en=noun:bacon	fa=noun:بیکن,گوشت نمک‌سود خوک
 de	reagieren	en=verb:react,respond	fa=verb:واکنش نشان دادن
+de	leisten	en=verb:achieve,perform,afford	fa=verb:از عهده برآمدن,انجام دادن,توان مالی داشتن

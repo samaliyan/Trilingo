@@ -236,9 +236,8 @@ public final class PluralActivity extends Activity {
         a.setText("die " + item.plural);
         c.addView(ui.withSpeaker(a, "die " + item.plural, Lang.DE), Page.full(0, ui.dp(8)));
         TextView rule = ui.text(15, ui.text, Ui.REGULAR);
-        rule.setText(PluralDrill.rule(item, explain));
+        GrammarViews.explain(rule, PluralDrill.rule(item, explain));
         rule.setLineSpacing(0, 1.25f);
-        Ui.bidi(rule);
         rule.setBackground(ui.round(ui.surface, 14));
         rule.setPadding(ui.dp(14), ui.dp(12), ui.dp(14), ui.dp(12));
         c.addView(rule, Page.full(0, ui.dp(12)));

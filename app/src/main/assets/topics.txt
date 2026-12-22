@@ -139,7 +139,7 @@ cabbage|der Kohl|کلم
 eggplant|die Aubergine|بادمجان
 pumpkin|der Kürbis|کدو حلوایی
 spinach|der Spinat|اسفناج
-pea|die Erbse|نخود فرنگی
+pea|die Erbse|نخودفرنگی
 bean|die Bohne|لوبیا
 mushroom|der Pilz|قارچ
 corn|der Mais|ذرت
@@ -191,7 +191,7 @@ shoulder|die Schulter|شانه
 arm|der Arm|بازو
 hand|die Hand|دست
 finger|der Finger|انگشت
-back|der Rücken|پشت
+back|der Rücken|پشت / کمر
 stomach|der Bauch|شکم
 leg|das Bein|پا
 knee|das Knie|زانو
@@ -206,7 +206,7 @@ eyebrow|die Augenbraue|ابرو
 @family|Family|Familie|خانواده|plain
 mother|die Mutter|مادر
 father|der Vater|پدر
-parents|die Eltern|والدین (جمع)
+parents|die Eltern|پدر و مادر / والدین (جمع)
 son|der Sohn|پسر
 daughter|die Tochter|دختر
 brother|der Bruder|برادر
@@ -227,7 +227,7 @@ T-shirt|das T-Shirt|تی‌شرت
 trousers|die Hose|شلوار
 jeans|die Jeans|شلوار جین
 skirt|der Rock|دامن
-dress|das Kleid|لباس زنانه
+dress|das Kleid|پیراهن زنانه
 jacket|die Jacke|کت / کاپشن
 coat|der Mantel|پالتو
 sweater|der Pullover|پلیور
@@ -236,7 +236,7 @@ boot|der Stiefel|چکمه
 sock|die Socke|جوراب
 hat|der Hut|کلاه
 beanie|die Mütze|کلاه بافتنی
-scarf|der Schal|شال گردن
+scarf|der Schal|شال‌گردن
 glove|der Handschuh|دستکش
 belt|der Gürtel|کمربند
 tie|die Krawatte|کراوات
@@ -369,7 +369,7 @@ gap|die Lücke|جای خالی
 box|das Kästchen|خانه (در جدول)
 note|die Notiz|یادداشت
 dictation|das Diktat|دیکته
-role play|das Rollenspiel|نقش‌بازی
+role play|das Rollenspiel|ایفای نقش
 crossword|das Kreuzworträtsel|جدول کلمات متقاطع
 solution word|das Lösungswort|رمز جدول
 group|die Gruppe|گروه
@@ -430,7 +430,7 @@ bakery|die Bäckerei|نانوایی
 bank|die Bank|بانک
 hospital|das Krankenhaus|بیمارستان
 pharmacy|die Apotheke|داروخانه
-post office|die Post|اداره پست
+post office|die Post|اداره‌ی پست
 station|der Bahnhof|ایستگاه قطار
 airport|der Flughafen|فرودگاه
 park|der Park|پارک
@@ -449,8 +449,8 @@ tourist sight|die Sehenswürdigkeit|جای دیدنی
 theatre|das Theater|تئاتر
 swimming pool|das Schwimmbad|استخر
 university|die Universität|دانشگاه
-kindergarten|der Kindergarten|کودکستان
-police|die Polizei|اداره پلیس
+kindergarten|der Kindergarten|مهدکودک
+police|die Polizei|اداره‌ی پلیس
 café|das Café|کافه
 
 @weather|Weather|Wetter|آب و هوا|plain
@@ -751,10 +751,10 @@ old town|die Altstadt|بافت قدیمی شهر
 high-rise|das Hochhaus|ساختمان بلند
 detached house|das Einfamilienhaus|خانه‌ی ویلایی
 farm|der Bauernhof|مزرعه
-field|das Feld|کشتزار
+field|das Feld|زمین کشاورزی
 meadow|die Wiese|چمنزار
 neighbour|der Nachbar / die Nachbarin|همسایه
-traffic|der Verkehr|رفت‌وآمد خودروها
+traffic|der Verkehr|ترافیک
 noise|der Lärm|سروصدا
 air|die Luft|هوا
 quiet|ruhig|آرام
@@ -893,21 +893,21 @@ vase|die Vase|گلدان
 dishes|das Geschirr|ظرف‌ها
 
 @stay|Renting and staying|Mieten und Übernachten|اجاره و اقامت|plain
-rent|die Miete|اجاره‌بها
+rent|die Miete|اجاره
 to rent|mieten|اجاره کردن
 landlord / landlady|der Vermieter / die Vermieterin|صاحب‌خانه
 additional costs|die Nebenkosten|هزینه‌های جانبی (جمع)
-deposit|die Kaution|ودیعه
+deposit|die Kaution|ودیعه / پول پیش
 square metre|der Quadratmeter|متر مربع
 furnished|möbliert|مبله
-to move in|einziehen|ساکن شدن / به خانه‌ی تازه رفتن
+to move in|einziehen|به خانه‌ی تازه رفتن
 shared flat|die WG|خانه‌ی اشتراکی
 hotel|das Hotel|هتل
 youth hostel|die Jugendherberge|مهمان‌سرای جوانان
 guesthouse|die Pension|پانسیون
 single room|das Einzelzimmer|اتاق یک‌نفره
 double room|das Doppelzimmer|اتاق دونفره
-overnight stay|die Übernachtung|اقامت یک‌شبه
+overnight stay|die Übernachtung|اقامت شبانه
 to stay the night|übernachten|شب ماندن
 reception|die Rezeption|پذیرش
 campsite|der Campingplatz|کمپینگ
@@ -926,7 +926,7 @@ stomach ache|die Bauchschmerzen|دل‌درد (جمع)
 toothache|die Zahnschmerzen|دندان‌درد (جمع)
 fever|das Fieber|تب
 cough|der Husten|سرفه
-runny nose|der Schnupfen|آب‌ریزش بینی
+runny nose|der Schnupfen|آبریزش بینی
 common cold|die Erkältung|سرماخوردگی
 having a cold|erkältet|سرماخورده
 flu|die Grippe|آنفلوانزا
@@ -936,4 +936,4 @@ prescription|das Rezept|نسخه
 injection|die Spritze|آمپول
 plaster|das Pflaster|چسب زخم
 health insurance|die Krankenkasse|بیمه‌ی درمانی
-to sign off sick|krankschreiben|استعلاجی دادن
+to sign off sick|krankschreiben|گواهی استعلاجی دادن

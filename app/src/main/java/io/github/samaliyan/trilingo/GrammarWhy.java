@@ -76,7 +76,7 @@ final class GrammarWhy {
     /** A table question's line, introduced in {@code in}: "From the lesson's table: ich · Präsens = bin". */
     static String table(String line, Lang in) {
         switch (in) {
-            case FA: return "طبق جدول درس: " + line;
+            case FA: return "در جدول درس آمده است: " + line;
             case DE: return "Laut Tabelle der Lektion: " + line;
             default: return "From the lesson's table: " + line;
         }
@@ -93,7 +93,7 @@ final class GrammarWhy {
         if ((m = PLURAL.matcher(w)).matches()) {
             String n = m.group(1);
             switch (in) {
-                case FA: return "«" + n + "» اینجا جمع است و حرف تعریف جمع die است: die " + n + ".";
+                case FA: return "«" + n + "» اینجا جمع است و اسم جمع die می‌گیرد: die " + n + ".";
                 case DE: return "„" + n + "“ ist hier Plural, der Artikel im Plural ist die: die " + n + ".";
                 default: return "“" + n + "” is plural here, and the plural article is die: die " + n + ".";
             }
@@ -101,9 +101,9 @@ final class GrammarWhy {
         if ((m = ARTICLE.matcher(w)).matches()) {
             String art = m.group(1), n = m.group(2);
             switch (in) {
-                // the register of the lessons' Persian (de_A1: «حفظ کن», «دقت کن») and of GenderTip / ReviewGender
+                // the learner is addressed as شما everywhere in the app
                 case FA: return "«" + n + "» " + gender(art, in) + " است: " + art + " " + n
-                        + ". حرف تعریف هر اسم را همراه خودش حفظ کن.";
+                        + ". هر اسم را با حرف تعریفش حفظ کنید.";
                 case DE: return "„" + n + "“ ist " + gender(art, in) + ": " + art + " " + n + ".";
                 default: return "“" + n + "” is " + gender(art, in) + ": " + art + " " + n + ". Learn every noun with its article.";
             }
@@ -112,8 +112,8 @@ final class GrammarWhy {
         if (w.equals(V2)) {
             // the second part of the sentence, not always the second word (an adverb or a longer subject first)
             switch (in) {
-                case FA: return "در جمله‌ی اصلی، فعل صرف‌شده در جایگاه دوم می‌آید (بخش دوم جمله، نه لزوماً کلمه‌ی دوم)، "
-                        + "نه در آخر جمله مثل فارسی: Heute gehe ich …، Der alte Mann geht …";
+                case FA: return "در جمله‌ی اصلی، فعل صرف‌شده در جایگاه دوم می‌آید، نه مثل فارسی در آخر جمله. "
+                        + "جایگاه دوم یعنی بخش دوم جمله، نه همیشه کلمه‌ی دوم: Heute gehe ich …، Der alte Mann geht …";
                 case DE: return "Im Hauptsatz steht das konjugierte Verb an zweiter Stelle (der zweite Satzteil, nicht immer "
                         + "das zweite Wort): „Heute gehe ich …“, „Der alte Mann geht …“.";
                 default: return "In a main clause the conjugated verb is the second part of the sentence (not always the "
@@ -123,7 +123,7 @@ final class GrammarWhy {
         if ((m = FORM.matcher(w)).matches()) {
             String who = m.group(1), form = m.group(2);
             switch (in) {
-                case FA: return "با «" + who + "» فعل «" + form + "» می‌شود.";
+                case FA: return "با «" + who + "» شکل درست فعل «" + form + "» است.";
                 case DE: return "Zu „" + who + "“ gehört die Form „" + form + "“.";
                 default: return "With “" + who + "” the verb is “" + form + "”.";
             }
@@ -131,35 +131,35 @@ final class GrammarWhy {
         if ((m = LAST.matcher(w)).matches()) {
             String conj = m.group(1);
             switch (in) {
-                case FA: return "بعد از «" + conj + "» فعل صرف‌شده به آخر همان بخشِ جمله (جمله‌ی وابسته) می‌رود.";
+                case FA: return "بعد از «" + conj + "» فعل صرف‌شده به آخر جمله‌ی وابسته می‌رود.";
                 case DE: return "Nach „" + conj + "“ steht das konjugierte Verb am Ende des Nebensatzes.";
                 default: return "After “" + conj + "” the conjugated verb goes to the end of that clause.";
             }
         }
         if (w.equals(A_AN)) {
             switch (in) {
-                case FA: return "«a» پیش از صدای صامت و «an» پیش از صدای مصوت می‌آید؛ صدای اول کلمه مهم است، نه حرف اولش.";
+                case FA: return "قبل از صدای صامت «a» و قبل از صدای مصوت «an» می‌آید. صدای اول کلمه مهم است، نه حرف اول آن.";
                 case DE: return "„a“ steht vor einem Konsonantenlaut, „an“ vor einem Vokallaut: es zählt der Laut, nicht der Buchstabe.";
                 default: return "Use “a” before a consonant sound and “an” before a vowel sound: the sound counts, not the letter.";
             }
         }
         if (w.equals(THIRD)) {
             switch (in) {
-                case FA: return "با he / she / it در زمان حال ساده فعل \u200E-s\u200E می‌گیرد.";
+                case FA: return "در حال ساده، فعل بعد از he، she و it پسوند \u200E-s\u200E می‌گیرد.";
                 case DE: return "Bei he / she / it bekommt das Verb im Present Simple ein -s.";
                 default: return "With he / she / it the verb in the present simple takes -s.";
             }
         }
         if (w.equals(BE)) {
             switch (in) {
-                case FA: return "صرف to be: I am، you / we / they are، he / she / it is.";
+                case FA: return "فعل to be این‌طور صرف می‌شود: I am، you / we / they are، he / she / it is.";
                 case DE: return "to be: I am, you / we / they are, he / she / it is.";
                 default: return "to be: I am, you / we / they are, he / she / it is.";
             }
         }
         if (w.equals(BE_HE)) {
             switch (in) {
-                case FA: return "با he / she / it فعل to be می‌شود «is».";
+                case FA: return "بعد از he، she و it شکل درست فعل to be «is» است.";
                 case DE: return "Bei he / she / it heißt to be „is“.";
                 default: return "With he / she / it, to be is “is”.";
             }
@@ -167,7 +167,7 @@ final class GrammarWhy {
         if ((m = IRREGULAR.matcher(w)).matches()) {
             String v = m.group(1), past = m.group(2);
             switch (in) {
-                case FA: return "«" + v + "» بی‌قاعده است و گذشته‌اش «" + past + "» است، نه با \u200E-ed\u200E.";
+                case FA: return "«" + v + "» بی‌قاعده است و \u200E-ed\u200E نمی‌گیرد. گذشته‌ی آن «" + past + "» است.";
                 case DE: return "„" + v + "“ ist unregelmäßig: die Vergangenheit ist „" + past + "“, nicht mit -ed.";
                 default: return "“" + v + "” is irregular: its past is “" + past + "”, not -ed.";
             }
@@ -186,8 +186,8 @@ final class GrammarWhy {
         String k = kase == null ? null : kase.replace(" plural", "");
         if (plural) {
             switch (in) {
-                case FA: return "«" + n + "» اینجا جمع است" + (prep != null ? "؛ بعد از «" + prep + "»" : " و") + " حالت "
-                        + (k == null ? "" : k.replace(" or ", " یا ")) + " لازم است و حرف تعریف جمع در این حالت " + art + " است: " + form + ".";
+                case FA: return "«" + n + "» اینجا جمع است" + (k == null ? "" : prep != null ? " و بعد از «" + prep + "» حالت " + k.replace(" or ", " یا ") + " لازم است"
+                        : " و در حالت " + k.replace(" or ", " یا ") + " قرار دارد") + ". پس حرف تعریفش " + art + " می‌شود: " + form + ".";
                 case DE: return "„" + n + "“ ist hier Plural" + (prep != null ? "; nach „" + prep + "“ steht der " : " im ")
                         + (k == null ? "" : k.replace(" or ", " oder ")) + ", der Artikel ist hier " + art + ": " + form + ".";
                 default: return "“" + n + "” is plural here" + (prep != null ? "; after “" + prep + "” it is in the " : ", in the ")
@@ -200,11 +200,12 @@ final class GrammarWhy {
         boolean both = prep != null && ("Dativ".equals(k) || "Akkusativ".equals(k))
                 && prep.toLowerCase(java.util.Locale.ROOT).matches("in|an|auf|hinter|neben|über|unter|vor|zwischen");
         switch (in) {
-            case FA: return "«" + n + "» " + g + " است" + own + "، اما "
+            case FA: return "«" + n + "» " + g + " است" + own + ". "
                     + (prep != null ? "بعد از «" + prep + "» " : "در این جمله ")
-                    + (k == null ? "" : prep != null ? "حالت " + k + " لازم است"
-                            + (both ? " (Wo? و Wann? با Dativ، Wohin? با Akkusativ)" : "") + " و " : "در حالت " + k.replace(" or ", " یا ") + " است و ")
-                    + "حرف تعریف " + art + " می‌شود: " + form + ".";
+                    + (k == null ? "" : prep != null ? "حالت " + k.replace(" or ", " یا ") + " لازم است و "
+                            : "در حالت " + k.replace(" or ", " یا ") + " قرار دارد و ")
+                    + "حرف تعریفش " + art + " می‌شود: " + form + "."
+                    + (both ? " این حرف اضافه در جواب Wo? و Wann? با Dativ و در جواب Wohin? با Akkusativ می‌آید." : "");
             case DE: return "„" + n + "“ ist " + g + own + ", aber "
                     + (prep != null ? "nach „" + prep + "“ " : "hier ")
                     + (k == null ? "" : "steht " + (both ? "hier " : "") + "der " + k.replace(" or ", " oder ")

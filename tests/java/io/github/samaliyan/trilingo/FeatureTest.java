@@ -1304,7 +1304,7 @@ public class FeatureTest {
         for (String r : caseRight) eq(0, LearnerCheck.check(r, Lang.DE, w).size(), "case right: " + r);
         is = LearnerCheck.check("Er fährt mit der Bus.", Lang.DE, w);
         eq("de-prep-dative", LearnerCheck.lesson(is.get(0).rule), "the dative prepositions' lesson");
-        ok(is.get(0).persian.contains("دات‌یو"), "the case named in Persian");
+        ok(is.get(0).persian.contains("بعد از «mit» همیشه حالت Dativ می‌آید"), "the case named in Persian");
 
         // English: the two mistakes LanguageTool lets pass
         eq("I saw him yesterday.", fixedEn("I have seen him yesterday."), "past with a finished time");
@@ -1314,11 +1314,11 @@ public class FeatureTest {
 
         // LanguageTool's findings explained in Persian: by rule, else by category
         Exercises.Issue sp = new Exercises.Issue(0, 3, "Möglicher Tippfehler gefunden.", new ArrayList<>(), "GERMAN_SPELLER_RULE");
-        eq("احتمالاً غلط املایی است.", CheckMessages.persian(sp), "spelling");
+        eq("احتمالاً املای این کلمه درست نیست.", CheckMessages.persian(sp), "spelling");
         Exercises.Issue g = new Exercises.Issue(0, 3, "x", new ArrayList<>(), "SOME_NEW_RULE");
         eq(null, CheckMessages.persian(g), "an unknown rule without a category");
         g.category = "GRAMMAR";
-        eq("احتمالاً غلط دستوری است.", CheckMessages.persian(g), "an unknown grammar rule");
+        eq("احتمالاً اینجا یک اشتباه گرامری هست.", CheckMessages.persian(g), "an unknown grammar rule");
         List<Exercises.Issue> parsed = Exercises.parseCheck("{\"matches\":[{\"offset\":0,\"length\":3,\"message\":\"m\",\"replacements\":[],"
                 + "\"rule\":{\"id\":\"DE_CASE\",\"category\":{\"id\":\"CASING\"}}}]}");
         eq("CASING", parsed.get(0).category, "the category read");

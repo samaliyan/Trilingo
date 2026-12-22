@@ -15,8 +15,20 @@ final class Text {
     /** Trimmed, inner spaces collapsed (line breaks kept as single spaces); not cut. */
     static String collapse(String s) {
         if (s == null) return "";
+        if (tidy(s)) return s;                           // most words: no pattern made for each of thousands of cards
         // Java's \s does not match the Persian half-space (ZWNJ), so it is kept.
         return s.replaceAll("[\\s\\u00A0]+", " ").trim();
+    }
+
+    /** No white space but single spaces between other letters: {@link #collapse} would change nothing. */
+    private static boolean tidy(String s) {
+        char before = ' ';
+        for (int i = 0; i < s.length(); i++) {
+            char c = s.charAt(i);
+            if (c < ' ' || c == 0xA0 || c == ' ' && before == ' ') return false;
+            before = c;
+        }
+        return before != ' ' || s.isEmpty();
     }
 
     /** True when {@link #clean} cuts the text: it is longer than one lookup takes. */

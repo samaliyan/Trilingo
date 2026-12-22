@@ -1021,7 +1021,6 @@
     <string name="practice_say_prompt">Say: %1$s</string>
     <string name="practice_almost">Almost. Written: %1$s</string>
     <string name="practice_say_almost">Almost. Heard “%1$s” for “%2$s”</string>
-    <string name="practice_say_wrong">Heard “%1$s”. The word: %2$s</string>
     <string name="practice_say_try">Heard “%1$s”. Listen and try again.</string>
     <plurals name="streak_days">
         <item quantity="one">%d day in a row</item>
@@ -1066,9 +1065,22 @@
     <string name="learn_step_done">done</string>
     <string name="learn_step_todo">to do</string>
     <string name="learn_start">Start</string>
-    <string name="learn_more">Another lesson</string>
+    <string name="learn_words_missing">The words of this level could not be loaded.</string>
     <string name="learn_nothing_now">Nothing to practise right now. New words come tomorrow; reviews when they are due.</string>
     <string name="learn_new_per_day">%1$d new words a day</string>
+    <string name="learn_new_per_day_now">%1$d new words a day for now (up to %2$d)</string>
+    <string name="learn_new_fewer">Fewer new words today: many words are waiting for review.</string>
+    <string name="learn_new_paused">No new words today: many words are waiting for review. New ones come again once most of them are done.</string>
+    <string name="learn_more_review">Review the words waiting (%1$d)</string>
+    <plurals name="learn_more_new">
+        <item quantity="one">%1$d more new word</item>
+        <item quantity="other">%1$d more new words</item>
+    </plurals>
+    <string name="learn_more_practise">Practise words you have met</string>
+    <string name="learn_more_story">Read a story</string>
+    <string name="learn_level_finished">You have finished %1$s</string>
+    <string name="learn_level_finished_note">All %1$d words of this level are met and its grammar lessons are done. The words still come back for review.</string>
+    <string name="learn_level_next">Go on to %1$s</string>
     <string name="learn_level">%1$s %2$s · %3$s</string>
     <string name="learn_change_level">Change level</string>
     <string name="learn_level_progress">%1$d of %2$d words of this level met</string>
@@ -1076,7 +1088,7 @@
     <string name="learn_units_more">%1$d more steps in this level</string>
     <string name="learn_unit">Unit %1$d</string>
     <string name="learn_unit_count">%1$d/%2$d</string>
-    <string name="learn_unit_locked">Finish unit %1$d first.</string>
+    <string name="learn_unit_locked">Unit %1$d comes first: some of its words are still new.</string>
     <string name="learn_unit_locked_short">Not open yet</string>
     <string name="learn_grammar_kind">Grammar · %1$s</string>
     <string name="learn_grammar_row">Grammar lesson: %1$s. %2$s</string>
@@ -1090,11 +1102,15 @@
     <string name="learn_title_drill">Practice</string>
     <string name="learn_reminder">Daily reminder</string>
     <string name="learn_reminder_off">Off. Tap to choose a time.</string>
-    <string name="learn_reminder_at">Every day at %1$02d:%2$02d, when today\'s lesson is not done.</string>
+    <string name="learn_reminder_at">Every day at %1$02d:%2$02d, when you have not practised yet.</string>
     <string name="learn_reminder_pick">Choose a time</string>
     <string name="learn_reminder_turn_off">Turn off</string>
     <string name="learn_reminder_title">Your %1$s lesson for today</string>
-    <string name="learn_reminder_text">%1$d words are waiting for review. A few minutes is enough.</string>
+    <plurals name="learn_reminder_due">
+        <item quantity="one">%1$d word is waiting for review. A few minutes is enough.</item>
+        <item quantity="other">%1$d words are waiting for review. A few minutes is enough.</item>
+    </plurals>
+    <string name="learn_reminder_new">New words are waiting. A few minutes is enough.</string>
     <plurals name="learn_reminder_streak">
         <item quantity="one">%d day in a row. Keep it going with a short lesson.</item>
         <item quantity="other">%d days in a row. Keep it going with a short lesson.</item>
@@ -1126,12 +1142,24 @@
         <item>That\'s it.</item>
     </string-array>
     <string name="learn_wrong">The answer: %1$s (%2$s). It comes again at the end.</string>
+    <string name="learn_wrong_last">The answer: %1$s (%2$s).</string>
+    <string name="learn_wrong_article">The word is right, its article is not: %1$s. The article comes again at the end.</string>
+    <string name="learn_wrong_article_last">The word is right, its article is not: %1$s.</string>
+    <string name="learn_also_right">“%1$s” is right too. Here another word is asked: it begins with “%2$s”.</string>
+    <string name="learn_quiet">No speaking for an hour: you type the word instead.</string>
     <string name="learn_lesson_done">Lesson done</string>
     <string name="learn_score">%1$d of %2$d right · %3$d%%</string>
     <string name="learn_new_words">New words (%1$d)</string>
     <string name="learn_practise_again">To practise again</string>
     <string name="learn_tomorrow">Tomorrow</string>
-    <string name="learn_tomorrow_plan">%1$d words to review and up to %2$d new ones.</string>
+    <plurals name="learn_tomorrow_review">
+        <item quantity="one">%1$d word to review</item>
+        <item quantity="other">%1$d words to review</item>
+    </plurals>
+    <plurals name="learn_tomorrow_new">
+        <item quantity="one">%1$s, %2$d new word</item>
+        <item quantity="other">%1$s, %2$d new words</item>
+    </plurals>
     <string name="learn_move_up">This looks easy. Move up to %1$s?</string>
     <string name="learn_done">Done</string>
     <string name="learn_reminder_no_notifications">Notifications are off for Trilingo, so the reminder cannot appear. Turn them on in the phone\'s settings (Apps → Trilingo → Notifications).</string>
@@ -1256,8 +1284,8 @@
     <string name="gx_find_level_title">Not sure where to start?</string>
     <string name="gx_find_level_note">A short test finds your level.</string>
     <string name="gx_placement_title">Which level are you?</string>
-    <string name="gx_placement_note">About 15 questions, from A1 up to B2. Two wrong answers end a level. Then you can mark the lessons below your level as known and start at the right lesson.</string>
-    <string name="gx_placement_note_fa">حدود ۱۵ سؤال از A1 تا B2. با دو جواب غلط در یک سطح، آزمون تمام می‌شود و سطح مناسب شما پیشنهاد می‌شود.</string>
+    <string name="gx_placement_note">About 15 questions, from A1 up to B2. Two wrong answers in a level end the test. Then you can mark the lessons below your level as known and start at the right lesson.</string>
+    <string name="gx_placement_note_fa">این آزمون حدود ۱۵ سؤال از سطح A1 تا B2 دارد. اگر در یک سطح دو جواب غلط بدهید، آزمون تمام می‌شود و برنامه سطح مناسب شما را پیشنهاد می‌کند.</string>
     <string name="gx_placement_start">Start the test</string>
     <string name="gx_placement_progress">Find my level · %1$d</string>
     <string name="gx_placement_level">Level %1$s · %2$s</string>
@@ -1497,11 +1525,11 @@
     <string name="lesson_guess_title">Guess, then see why</string>
     <string name="lesson_guess_note">You haven\'t learned this yet: just guess. It doesn\'t count.</string>
     <string name="lesson_guess_see_why">Let\'s see why</string>
-    <string name="lesson_guess_title_fa">اول حدس بزن، بعد ببین چرا</string>
-    <string name="lesson_guess_note_fa">این را هنوز یاد نگرفته‌ای؛ فقط حدس بزن. حساب نمی‌شود. حدس زدن پیش از درس کمک می‌کند درس بهتر در ذهنت بماند.</string>
-    <string name="lesson_guess_why_fa">ببینیم چرا</string>
+    <string name="lesson_guess_title_fa">اول حدس بزنید، بعد دلیلش را ببینید</string>
+    <string name="lesson_guess_note_fa">این موضوع را هنوز نخوانده‌اید، پس فقط حدس بزنید. این جواب در نتیجه‌ی شما حساب نمی‌شود. وقتی پیش از درس حدس می‌زنید، درس بهتر در ذهنتان می‌ماند.</string>
+    <string name="lesson_guess_why_fa">دیدن دلیل</string>
     <string name="lesson_guess_teach">Teach me first</string>
-    <string name="lesson_guess_teach_fa">اول درس بده</string>
+    <string name="lesson_guess_teach_fa">اول درس را ببینم</string>
     <string name="lesson_now_you">Now you</string>
     <string name="lesson_now_you_task">Write one sentence about yourself in %1$s with this rule.</string>
     <string name="lesson_now_you_hint">Your sentence</string>

@@ -181,7 +181,7 @@ public final class SpeakDrillTest {
         ok(OrderHelp.explain("Heute gehe ich ins Kino.", Lang.DE, Lang.EN, de).text.contains("not always the second word"),
                 "V2: the second part, not the second word");
         ok(!OrderHelp.explain("Heute gehe ich ins Kino.", Lang.DE, Lang.EN, de).text.contains("«"), "English text: no Persian quotes");
-        ok(OrderHelp.explain("Ich bleibe hier, weil ich krank bin.", Lang.DE, Lang.FA, de).text.contains("همان بخشِ جمله"),
+        ok(OrderHelp.explain("Ich bleibe hier, weil ich krank bin.", Lang.DE, Lang.FA, de).text.contains("به آخر جمله‌ی وابسته می‌رود"),
                 "Persian: the end of that clause");
         // English: a question has its own line
         OrderHelp.Help q = OrderHelp.explain("Where do you live?", Lang.EN, Lang.EN, de);

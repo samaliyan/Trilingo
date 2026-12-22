@@ -5,6 +5,9 @@ import android.app.AlertDialog;
 import android.app.TimePickerDialog;
 import android.content.Context;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * The learning profile and its choices, shared by Me, Learn and the introduction: the language being learned,
  * the language of the explanations, the level, the new words a day and the daily reminder.
@@ -34,7 +37,7 @@ final class Profile {
             store.setLevelJoined(l);
         }
         if (!level.equals(t.level)) {
-            t.level = level;
+            course.setLevel(l, level);
             course.save();
         }
         return level;
@@ -44,7 +47,7 @@ final class Profile {
     static void setLevel(Context c, Lang l, String level) {
         Store store = new Store(c);
         Course course = Store.course(c);
-        course.track(l).level = level;
+        course.setLevel(l, level);
         store.setMyLevel(l, level);
         store.setLevelJoined(l);
         course.save();
@@ -101,21 +104,21 @@ final class Profile {
                 .putExtra(PlacementActivity.EXTRA_LANG, new Store(a).learning().code));
     }
 
-    /** New words a day in the plan (Learn also adjusts it a little to how the lessons go). */
+    /** New words a day in the plan: the most a day (after hard lessons, or with many reviews, Learn brings fewer). */
     static void chooseDailyNew(Activity a, Ui ui, Runnable done) {
         Course course = Store.course(a);
-        Course.Track t = course.track(new Store(a).learning());
-        int[] counts = {3, 5, 7, 10};
-        String[] names = new String[counts.length];
-        int cur = -1;
-        for (int i = 0; i < counts.length; i++) {
-            names[i] = a.getString(R.string.learn_new_per_day, counts[i]);
-            if (counts[i] == t.dailyNew) cur = i;
-        }
+        Lang l = new Store(a).learning();
+        Course.Track t = course.track(l);
+        // (a number set by itself before 2.04, such as 6, is in the list too)
+        java.util.TreeSet<Integer> all = new java.util.TreeSet<>(java.util.Arrays.asList(3, 5, 7, 10, t.most));
+        List<Integer> counts = new ArrayList<>(all);
+        String[] names = new String[counts.size()];
+        for (int i = 0; i < names.length; i++) names[i] = a.getString(R.string.learn_new_per_day, counts.get(i));
+        int cur = counts.indexOf(t.most);
         new AlertDialog.Builder(a, ui.dialogTheme()).setTitle(R.string.profile_daily)
                 .setSingleChoiceItems(names, cur, (d, i) -> {
                     d.dismiss();
-                    t.dailyNew = counts[i];
+                    course.chooseDaily(l, counts.get(i));
                     course.save();
                     done.run();
                 }).show();

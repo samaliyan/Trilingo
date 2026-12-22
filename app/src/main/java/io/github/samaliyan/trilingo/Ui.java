@@ -252,7 +252,7 @@ final class Ui {
      * (Android takes the direction from the first letter, which scrambled "Frau و Herr …").
      */
     @SuppressLint("AppCompatCustomView")                 // the app uses no AppCompat: a plain TextView it is
-    private static final class Marked extends TextView {
+    private static class Marked extends TextView {
         Marked(Context c) {
             super(c);
         }
@@ -540,7 +540,17 @@ final class Ui {
 
     /** Filled or quiet pill button. */
     TextView pill(CharSequence label, boolean filled) {
-        TextView b = text(14, filled ? onAccent : accent, MEDIUM);
+        // switched off it looks so too (a button that looks ready and does nothing seems broken)
+        TextView b = new Marked(ctx) {
+            @Override public void setEnabled(boolean on) {
+                super.setEnabled(on);
+                setAlpha(on ? 1f : 0.45f);
+            }
+        };
+        b.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14 * scale);
+        b.setTextColor(filled ? onAccent : accent);
+        b.setTypeface(MEDIUM);
+        b.setIncludeFontPadding(false);
         b.setText(label);
         b.setGravity(Gravity.CENTER);
         b.setMinHeight(dp(48));                 // the smallest height that is easy to tap
