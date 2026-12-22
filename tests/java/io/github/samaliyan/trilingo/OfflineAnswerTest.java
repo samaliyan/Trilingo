@@ -71,7 +71,8 @@ public final class OfflineAnswerTest {
         for (String[] x : verbs) {
             Lookup l = now(x[0], null);
             eq(x[1], l == null ? null : l.baseForm, x[0] + " is of " + x[1] + " first");
-            eq("verb noun", kinds(l), x[0] + ": the verb, then the noun");
+            // (würde has an entry of its own: werden, then "would", then die Würde)
+            eq(x[0].equals("würde") ? "verb verb noun" : "verb noun", kinds(l), x[0] + ": the verb, then the noun");
         }
         ok(kinds(now("fahrt", null)).startsWith("noun"), "fahrt is die Fahrt, not \"ihr fahrt\"");
         // both words in the dictionary: the small one, as typed
@@ -208,7 +209,8 @@ public final class OfflineAnswerTest {
     private static void phrases() {
         String[][] cases = {{"sich umziehen", "umziehen"}, {"ich ziehe mich um", "umziehen"}, {"rufe an", "anrufen"}, {"habe gekauft", "kaufen"},
                 {"ich freue mich", "sich freuen"}, {"freut", "sich freuen"}, {"die Häuser", "Haus"}, {"am schönsten", "schön"}, {"got up", "get up"}, {"looking for", "look for"},
-                {"he goes", "go"}, {"the houses", "house"}, {"می روم", "رفتن"}, {"رفته بودم", "رفتن"}, {"خواهم رفت", "رفتن"}, {"خانه ها", "خانه"},
+                {"he goes", "go"}, {"du bist", "sein"}, {"ich hätte", "haben"}, {"er würde", "werden"}, {"ich trank", "trinken"}, {"he fell", "fall"},
+                {"he wounded", "wound"}, {"the houses", "house"}, {"می روم", "رفتن"}, {"رفته بودم", "رفتن"}, {"خواهم رفت", "رفتن"}, {"خانه ها", "خانه"},
                 {"دوست دارم", "دوست داشتن"}, {"کار می کنم", "کار کردن"}, {"دارم می‌روم", "رفتن"}, {"برمی‌گردم", "برگشتن"}};
         for (String[] x : cases) eq(x[1], word(r.offlineBase(x[0], null, 0)), "offline base of " + x[0]);
         for (String w : new String[]{"gute Idee", "red car", "es geht", "خانه بزرگ"}) eq(null, word(r.offlineBase(w, null, 0)), "no base for " + w);

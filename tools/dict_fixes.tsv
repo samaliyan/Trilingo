@@ -195,7 +195,7 @@ en	input	fa	verb:درونداد,دروندادن	noun:ورودی,داده;verb:�
 en	debut	fa	noun:شروع به کار کردن	noun:اولین اجرا,اولین حضور	clearer wording (2.04)
 en	blush	fa	noun:سرخ شدن,روژ گونه;verb:سرخ شدن	noun:سرخی صورت,رژگونه;verb:سرخ شدن	clearer wording (2.04)
 en	clash	fa	noun:درگیری,کشمکش,زد و خورد;verb:برخورد	noun:درگیری,برخورد;verb:درگیر شدن,تداخل داشتن	clearer wording (2.04)
-en	output	fa	noun:برونداد;verb:تولید,فرآوردن,بروندادن	noun:خروجی,تولید,بازده;verb:خروجی دادن	clearer wording (2.04)
+en	output	fa	noun:برونداد;verb:تولید,فرآوردن,بروندادن	noun:خروجی,بازده;verb:خروجی دادن	the everyday meaning first (2.08)
 en	navigate	fa	verb:ناوبری	verb:مسیریابی کردن,هدایت کردن,ناوبری کردن	the verb was a noun
 en	installation	fa	noun:نصب کردن	noun:نصب,راه‌اندازی	the noun was a verb
 en	desolate	fa	adjective:ویران,سوت و کور;verb:خالی از سکنه	adjective:متروک,خالی از سکنه,دلگیر	clearer wording (2.04)
@@ -271,7 +271,7 @@ de	Gesellschaft	fa	noun:جامعه	noun:جامعه,شرکت,همراهی	"compan
 de	Rat	fa	noun:نصیحت,پند,مصلحت	noun:نصیحت,توصیه,شورا	"مصلحت" wrong; council missing
 de	zerstören	fa	verb:از بین بردن,برباد دادن,خراب کردن	verb:نابود کردن,خراب کردن,از بین بردن	"برباد دادن" is literary
 de	ungefähr	en	adjective:about,some,around;adverb:approximately,roughly	adverb:about,approximately,roughly	the everyday meaning first (2.08)
-de	dauern	fa	verb:دوام آوردن,طول کشیدن	verb:طول کشیدن,دوام آوردن	"take time" is the main sense
+de	dauern	fa	verb:دوام آوردن,طول کشیدن	verb:طول کشیدن	the everyday meaning first (2.08)
 de	verhalten	en	adjective:suppressed,restrained,subdued;verb:behave	verb:behave;adjective:restrained,subdued	verb is the main kind
 de	Maschine	fa	noun:ماشین,دستگاه,موتور	noun:دستگاه,موتور,هواپیما	clearer wording (2.04)
 de	Gelegenheit	fa	noun:شانس,فرصت,مجال	noun:فرصت,موقعیت	"شانس" (luck) first is misleading
@@ -386,7 +386,7 @@ de	Bär	en	noun:bear,teddy bear,Bear,Venus's bush	noun:bear	the everyday meaning
 de	Ware	en	noun:wares,article	noun:goods,merchandise,product	wares/article dated
 de	Ware	fa	noun:مقاله,کالا,شیء	noun:کالا,جنس	مقاله (article = essay) wrong
 de	Figur	en	noun:figure,piece	noun:figure,character,piece	character sense missing
-de	Figur	fa	noun:قامت,چهره,پیکر,تکه	noun:هیکل,شخصیت داستان,مهره‌ی بازی	clearer wording (2.04)
+de	Figur	fa	noun:قامت,چهره,پیکر,تکه	noun:هیکل,شخصیت داستان,مهره‌ی بازی,شکل	the everyday meaning first (2.08)
 de	Material	fa	noun:ماده,افزار	noun:ماده,مواد,مصالح	افزار wrong
 de	Satz	en	noun:period,sentence,set,settlings	noun:sentence,set	the everyday meaning first (2.08)
 de	Satz	fa	noun:زمان,مدت,دوره,جمله	noun:جمله,ست تنیس	the everyday meaning first (2.08)
@@ -622,13 +622,13 @@ en	upstairs	fa	adjective:طبقه بالا	adverb:طبقه‌ی بالا	clearer
 en	kick	de	verb:schießen,herauswerfen,sich in den Hintern beißen,treten;noun:Kick,Tritt,Fußtritt	verb:treten,kicken,schießen;noun:Tritt,Kick	"schießen" first
 en	twice	fa	adverb:دوبار	adverb:دو بار	missing space
 en	cross	fa	noun:صلیب,چلیپا,خاج	noun:صلیب,ضربدر;verb:عبور کردن,رد شدن;adjective:عصبانی,دلخور	clearer wording (2.04)
-en	indeed	fa	adverb:راستی,یقینا,هرآینه	adverb:واقعاً,در واقع,البته	"هرآینه" archaic
+en	indeed	fa	adverb:راستی,یقینا,هرآینه	adverb:واقعاً,در واقع	the everyday meaning first (2.08)
 en	gas	fa	noun:گاز	noun:گاز,بنزین	US "gas" = petrol
 en	pregnant	de	adjective:bedeutungsvoll,schwanger	adjective:schwanger	the everyday meaning first (2.08)
 en	waste	fa	noun:پرت,تلف,اتلاف	verb:هدر دادن,تلف کردن;noun:زباله,اتلاف	the everyday meaning first (2.08)
 en	fired	fa	adjective:برکنار	adjective:اخراج‌شده,برکنارشده	clearer wording (2.04)
 en	mention	fa	noun:ذکر;verb:اشاریدن	verb:اشاره کردن,نام بردن,ذکر کردن;noun:ذکر,اشاره	the everyday meaning first (2.08)
-en	track	fa	noun:رد,پی,سررشته	noun:ردپا,مسیر,ریل;verb:ردیابی کردن	the everyday meaning first (2.08)
+en	track	fa	noun:رد,پی,سررشته	noun:ردپا,ریل,مسیر;verb:ردیابی کردن	the everyday meaning first (2.08)
 en	lock	fa	noun:قفل,خم,لاخ;verb:قفل کردن	verb:قفل کردن;noun:قفل	the everyday meaning first (2.08)
 en	leg	fa	noun:پا,لنگ,پوژه	noun:پا,ساق پا,پایه	clearer wording (2.04)
 en	complete	fa	verb:تمام کردن,کامل کردن;adjective:کامل,سپری	adjective:کامل,تمام;verb:تمام کردن,کامل کردن	the everyday meaning first (2.08)
@@ -681,7 +681,7 @@ en	knife	fa	noun:چاقو,کارد,پچق,خنجر	noun:چاقو,کارد	cleare
 en	necessary	fa	adjective:لازم,ضروری,بایسته	adjective:لازم,ضروری	بایسته purist
 en	although	de	conjunction:obwohl,trotzdem	conjunction:obwohl,obgleich	trotzdem is an adverb, not although
 en	princess	fa	noun:شاهدخت	noun:شاهزاده‌خانم,پرنسس	clearer wording (2.04)
-en	dick	de	noun:Schwanz,Schlange,Penis,Schnüffler	noun:Penis,Schwanz,Arschloch	the everyday meaning first (2.08)
+en	dick	de	noun:Schwanz,Schlange,Penis,Schnüffler	noun:Penis,Schwanz	the everyday meaning first (2.08)
 en	rose	de	noun:Rose,Rosengewächs,rosa,Brause;adjective:rosa,pink,rosarot	noun:Rose	the everyday meaning first (2.08)
 en	rose	fa	noun:رز,گل,گلی	noun:گل رز,گل سرخ	clearer wording (2.04)
 en	code	de	noun:Kodex,Gesetzbuch,Code;verb:programmieren,verschlüsseln,crap	noun:Code,Kodex;verb:programmieren	the everyday meaning first (2.08)
@@ -804,7 +804,7 @@ en	lonely	fa	adjective:تنها,بیکس	adjective:تنها,بی‌کس,منزو
 en	happiness	fa	noun:خوشی,بخت,خوشبختی	noun:خوشبختی,شادی,خوشحالی	clearer wording (2.04)
 en	desk	fa	noun:میز,پیشتخته	noun:میز کار,میز تحریر	clearer wording (2.04)
 en	pool	de	noun:Becken,Lache,Fundus	noun:Schwimmbecken,Pool,Becken	the everyday meaning first (2.08)
-en	pool	fa	noun:برکه,مخزن	noun:استخر,برکه	clearer wording (2.04)
+en	pool	fa	noun:برکه,مخزن	noun:استخر	the everyday meaning first (2.08)
 en	settle	de	verb:siedeln	verb:regeln,beilegen,sich niederlassen,klären	only siedeln
 en	settle	fa	verb:نشستن	verb:حل‌وفصل کردن,ساکن شدن,توافق کردن	clearer wording (2.04)
 en	gang	fa	noun:گروه,دسته	noun:باند تبهکاری,دارودسته	clearer wording (2.04)
@@ -841,7 +841,7 @@ en	loose	de	verb:lösen,lockern,loslassen;adjective:locker,lose,entspannt,indisk
 en	loose	fa	verb:درباختن,واگذاشتن,رهانیدن,شل بستن;adjective:لق,شل,هرز,گشاد	adjective:شل,لق,گشاد;verb:رها کردن,شل کردن	clearer wording (2.04)
 en	lake	fa	noun:دریاچه,دریاژه,دریااک	noun:دریاچه	دریاژه/دریااک junk
 en	roof	fa	noun:سقف,بان,بام	noun:پشت‌بام,سقف	clearer wording (2.04)
-en	paint	fa	verb:رنگ زدن,نگار کردن,نگاشتن	verb:رنگ کردن,نقاشی کردن;noun:رنگ	the everyday meaning first (2.08)
+en	paint	fa	verb:رنگ زدن,نگار کردن,نگاشتن	verb:نقاشی کردن,رنگ کردن;noun:رنگ	the everyday meaning first (2.08)
 en	post	de	noun:Pfosten,Post,Beitrag,Posten;verb:anbringen,anprangern,schicken,posten;adverb:geschwind,schnurstracks,postwendend,per Post	noun:Post,Beitrag,Pfosten;verb:posten,aufgeben	the everyday meaning first (2.08)
 en	post	fa	noun:پست,ستون,برید;verb:پست کردن	noun:پست,ستون,مطلب اینترنتی;verb:پست کردن	clearer wording (2.04)
 en	damage	fa	noun:خسارت,آسیب,ضرر;verb:گزاییدن	noun:خسارت,آسیب,ضرر;verb:آسیب زدن,خسارت زدن	گزاییدن archaic
@@ -917,9 +917,9 @@ en	suck	fa	noun:مک,میک;verb:مکیدن	verb:مکیدن,افتضاح بود�
 en	delicious	fa	adjective:لذیذ,گوارا,خوشگوار	adjective:خوشمزه,لذیذ	خوشمزه missing
 en	particular	fa	adjective:مختص,خاص	adjective:خاص,مشخص,ویژه	مختص first
 en	proper	de	adjective:richtig,angemessen,passend,Eigenname	adjective:richtig,ordentlich,angemessen	the everyday meaning first (2.08)
-en	proper	fa	adjective:خود	adjective:مناسب,درست,شایسته	خود wrong
+en	proper	fa	adjective:خود	adjective:درست,مناسب,شایسته	the everyday meaning first (2.08)
 en	bath	fa	noun:حمام,آبزن,گرمابه	noun:حمام,وان	آبزن/گرمابه archaic
-en	site	fa	noun:محل,جایگاه,گاه,جا	noun:محل,سایت	clearer wording (2.04)
+en	site	fa	noun:محل,جایگاه,گاه,جا	noun:سایت,محل	the everyday meaning first (2.08)
 en	map	de	noun:Plan,Karte,Landkarte,Abbildung;verb:abbilden	noun:Karte,Landkarte,Stadtplan	the everyday meaning first (2.08)
 en	map	fa	noun:نقشه,خریطه,نگاشت	noun:نقشه	خریطه archaic; نگاشت technical
 en	horn	fa	noun:شاخ,بوق,هورن,برغو	noun:شاخ,بوق	برغو archaic
@@ -941,8 +941,8 @@ en	switch	fa	noun:کلید,سویچ	noun:کلید برق,تغییر;verb:عوض 
 en	odd	fa	adjective:تاق	adjective:عجیب,فرد	clearer wording (2.04)
 en	tall	fa	adjective:بلند,الدنگ	adjective:قدبلند,بلند	clearer wording (2.04)
 en	confused	fa	adjective:مشنگ	adjective:گیج,سردرگم	clearer wording (2.04)
-en	affair	de	noun:Angelegenheit,Scharmützel,Ding,Beziehung	noun:Angelegenheit,Affäre,Sache	Scharmützel wrong
-en	affair	fa	noun:قضیه,ماجرا,امر	noun:ماجرا,موضوع,رابطه‌ی عاشقانه	clearer wording (2.04)
+en	affair	de	noun:Angelegenheit,Scharmützel,Ding,Beziehung	noun:Affäre,Angelegenheit,Sache	the everyday meaning first (2.08)
+en	affair	fa	noun:قضیه,ماجرا,امر	noun:رابطه‌ی نامشروع,ماجرا,موضوع	the everyday meaning first (2.08)
 en	television	fa	noun:دورنمار	noun:تلویزیون	دورنمار purist
 en	image	fa	noun:انگاره	noun:تصویر,وجهه	clearer wording (2.04)
 en	golden	fa	adjective:زرین,طلایی	adjective:طلایی	clearer wording (2.04)
@@ -1014,7 +1014,7 @@ en	bride	fa	noun:عروس,دغد	noun:عروس	دغد junk
 en	claim	fa	noun:دعوا,دعوی;verb:ادعا کردن	verb:ادعا کردن,مطالبه کردن;noun:ادعا	the everyday meaning first (2.08)
 en	flower	fa	noun:گل,اسپرغم	noun:گل,شکوفه;verb:گل دادن,شکوفه دادن	اسپرغم archaic
 en	refuse	de	noun:Müll,Abfall;verb:sich weigern	verb:sich weigern,ablehnen,verweigern;noun:Müll	the everyday meaning first (2.08)
-en	refuse	fa	verb:رد کردن	verb:رد کردن,امتناع کردن;noun:زباله	clearer wording (2.04)
+en	refuse	fa	verb:رد کردن	verb:امتناع کردن,رد کردن;noun:زباله	the everyday meaning first (2.08)
 en	loving	fa	adjective:عاشق,محب	adjective:مهربان,بامحبت	clearer wording (2.04)
 en	properly	fa	adverb:اوکی	adverb:به‌درستی,درست	clearer wording (2.04)
 en	directly	fa	adverb:صاف,رأسا	adverb:مستقیم,مستقیماً	clearer wording (2.04)
@@ -1136,7 +1136,7 @@ en	rope	fa	noun:طناب,ریسمان,ارغمچین	noun:طناب	clearer wordi
 en	reputation	fa	noun:عرض,شهرت,حیثیت	noun:شهرت,آبرو,اعتبار	clearer wording (2.04)
 en	beloved	fa	adjective:محبوب,عزیز,معشوقه;noun:محبوب	adjective:محبوب,عزیز;noun:معشوق	clearer wording (2.04)
 en	setting	de	noun:Richtung,Stellung,Einstellung;verb:Kontext,Einstellung,Vertonung;adjective:untergehend	noun:Einstellung,Schauplatz,Rahmen	the everyday meaning first (2.08)
-en	setting	fa	noun:تنظیم	noun:تنظیمات,صحنه,محیط	the everyday meaning first (2.08)
+en	setting	fa	noun:تنظیم	noun:تنظیم,تنظیمات,محیط,صحنه	the everyday meaning first (2.08)
 en	theater	fa	noun:تماشاخانه	noun:تئاتر,سالن نمایش	clearer wording (2.04)
 en	commit	de	verb:anvertrauen,einsperren,begehen,verpflichten	verb:begehen,sich verpflichten	the everyday meaning first (2.08)
 en	entirely	fa	adverb:کاملا,کمپلت	adverb:کاملاً,به‌کلی	کمپلت colloquial
@@ -1396,7 +1396,7 @@ de	Ebene	en	noun:plane,level,floor	noun:level,plain	the everyday meaning first (
 de	herrlich	fa	adjective:شگرف,بدیع,فوق‌العاده,عظیم	adjective:عالی,فوق‌العاده,باشکوه	literary words first
 de	Tempo	fa	noun:وقت,بار,ساعت	noun:سرعت,ریتم,تمپو	wrong meaning
 de	Tempo	en	noun:time,pace,tempo	noun:speed,pace,tempo	wrong first sense
-de	Gerede	fa	noun:صحبت,مکالمه,کلام,پچ پچ	noun:شایعه,حرف مفت	clearer wording (2.04)
+de	Gerede	fa	noun:صحبت,مکالمه,کلام,پچ پچ	noun:حرف مفت,شایعه	the everyday meaning first (2.08)
 de	Ausflug	fa	noun:گشت و گذار	noun:گردش,سفر کوتاه,اردو	imprecise
 de	Rand	fa	noun:دم,لبه,حاشیه	noun:لبه,حاشیه,کنار	odd first sense
 de	Abschied	fa	noun:مرخصی,وداع	noun:خداحافظی,وداع	clearer wording (2.04)
@@ -1524,7 +1524,7 @@ de	Zahn	fa	noun:دندان,کنگره	noun:دندان,دندانه	odd word
 de	Grundstück	fa	noun:بخش,قسمت,سرزمین,بوم	noun:قطعه زمین,ملک	clearer wording (2.04)
 de	Grundstück	en	noun:lot,land,site	noun:plot of land,property	the everyday meaning first (2.08)
 de	Bahn	fa	noun:سمت,روش,طور,سبیل	noun:قطار,راه‌آهن,مسیر,خط	wrong senses
-de	Bahn	en	noun:way,path,lane,track	noun:railway,train,track	the everyday meaning first (2.08)
+de	Bahn	en	noun:way,path,lane,track	noun:train,railway,track	the everyday meaning first (2.08)
 de	Turm	fa	noun:برج,قلعه,تجر	noun:برج,رخ شطرنج	clearer wording (2.04)
 de	Mine	fa	noun:معدن,مین,کان,نخچیر	noun:معدن,مین,مغز مداد	wrong sense
 de	Panzer	fa	noun:درع,زره,قور	noun:تانک,زره,لاک	main sense tank missing
@@ -1540,7 +1540,7 @@ de	Atmosphäre	fa	noun:محیط,اتمسفر,هواسپهر	noun:جو زمین,�
 de	dämlich	en	adjective:stupid,sodding	adjective:stupid,silly	the everyday meaning first (2.08)
 de	Krawatte	fa	noun:بند,کراوات,گره	noun:کراوات	wrong first sense
 de	Faust	fa	noun:مشت,اور	noun:مشت	garbled word
-de	Auftreten	fa	noun:رفتار,سیرت,خلق	noun:ظاهر شدن,رفتار,بروز,اجرا	the everyday meaning first (2.08)
+de	Auftreten	fa	noun:رفتار,سیرت,خلق	noun:ظاهر شدن,رفتار,اجرا,بروز	the everyday meaning first (2.08)
 de	niedlich	fa	adjective:شیرین,نوشین,نازی,بامزه	adjective:بامزه,ناز,دوست‌داشتنی	archaic words first
 de	niedlich	en	adjective:sweet,cute	adjective:cute,sweet	main sense first
 de	Klage	fa	noun:شیون,زار,مرثیه,شکایت	noun:شکایت,دادخواست,ناله	clearer wording (2.04)
@@ -1662,7 +1662,7 @@ de	Spritze	fa	noun:سرنگ,پرتاب,پیک,شوت	noun:آمپول,سرنگ	th
 de	Spritze	en	noun:syringe,shot	noun:injection,syringe	the everyday meaning first (2.08)
 de	Schneide	en	noun:edge,swawgrass	noun:blade,edge	the everyday meaning first (2.08)
 de	Schneide	fa	noun:دم,لبه,حاشیه	noun:لبه‌ی تیز,تیغه	clearer wording (2.04)
-de	Reichweite	fa	noun:مد,دسترس	noun:دسترس,برد,محدوده	odd word
+de	Reichweite	fa	noun:مد,دسترس	noun:برد,محدوده,دسترس	the everyday meaning first (2.08)
 de	Kater	fa	noun:گربه,میو	noun:گربه‌ی نر,خماری	clearer wording (2.04)
 de	Bedingung	fa	noun:وضعیت,شرایط	noun:شرط,شرایط	wrong first sense
 de	heran	fa	adverb:لدن	adverb:نزدیک,جلو	archaic word
@@ -1802,7 +1802,7 @@ de	Saal	en	noun:room,hall,great hall,cavity	noun:hall,auditorium	wrong senses
 de	Saal	fa	noun:اتاق,گریچه,یاخته,سالن	noun:سالن,تالار	گریچه,یاخته wrong
 de	Wirtschaft	en	noun:inn,home economics,economics	noun:economy,economics,inn	main sense economy missing
 de	fremd	en	adjective:strange,somebody else's	adjective:foreign,strange,unfamiliar	main sense missing
-de	fremd	fa	adjective:عجیب,غریب,بیگانه	adjective:غریبه,خارجی,ناآشنا	clearer wording (2.04)
+de	fremd	fa	adjective:عجیب,غریب,بیگانه	adjective:بیگانه,غریبه,خارجی,ناآشنا	the everyday meaning first (2.08)
 de	mehrmals	fa	adverb:مرتب	adverb:چند بار,بارها	مرتب wrong
 de	Seife	en	noun:soap,placer	noun:soap	placer wrong
 de	Erdbeben	fa	noun:زلزله,زمینلرزه	noun:زلزله,زمین‌لرزه	missing ZWNJ
@@ -1811,7 +1811,7 @@ de	Gleichgewicht	fa	noun:میزان,تعادل,توازن,موازنه	noun:تع
 de	Schalter	fa	noun:گیشه	noun:کلید برق,گیشه	clearer wording (2.04)
 de	Hauptstadt	en	noun:capital,metropolis,capital city	noun:capital,capital city	metropolis wrong
 de	Hauptstadt	fa	noun:سرمایه,پایتخت,تخت,کلان‌شهر	noun:پایتخت	سرمایه wrong
-de	Koks	en	noun:coke,bread,blow,snow	noun:coke,cocaine	slang junk
+de	Koks	en	noun:coke,bread,blow,snow	noun:cocaine,coke	the everyday meaning first (2.08)
 de	Koks	fa	noun:نان	noun:کوکائین,زغال کک	clearer wording (2.04)
 de	Dosis	fa	noun:دز	noun:دوز,مقدار مصرف	دز spelling
 de	somit	fa	adverb:بنابراین,همچنان,همچنین	adverb:بنابراین,در نتیجه	همچنان,همچنین wrong
@@ -2226,7 +2226,7 @@ de	Stiftung	en	noun:endowment,foundation	noun:foundation,endowment	order
 de	Stiftung	fa	noun:ودیعه,اساس,پایه,تشکیل	noun:بنیاد,موقوفه	ودیعه,پایه wrong
 de	halleluja	fa	interjection:هلهلویا	interjection:هللویا,خدا را شکر	clearer wording (2.04)
 de	Maulwurf	fa	noun:کرپی	noun:موش کور,نفوذی	کرپی obscure
-de	Trieb	en	noun:shoot,desire,pinion	noun:urge,instinct,drive,shoot	the everyday meaning first (2.08)
+de	Trieb	en	noun:shoot,desire,pinion	noun:instinct,urge,drive,shoot	the everyday meaning first (2.08)
 de	Trieb	fa	noun:نهال,شاخ,قصد,آرزو	noun:غریزه,میل,کشش,جوانه	قصد wrong
 de	Feder	en	noun:feather,crest,plume,quill / quill feather	noun:feather,spring,pen	broken item; spring missing
 de	Feder	fa	noun:پر,طره	noun:پر پرنده,فنر,قلم	clearer wording (2.04)
@@ -2428,7 +2428,7 @@ de	Teich	fa	noun:استخر,حوض,آبگیر,برکه	noun:برکه,آبگیر,
 de	Wange	fa	noun:رخ,گونه,لپ	noun:گونه,لپ	رخ archaic first
 de	Vorbereitung	fa	noun:تهیه,تدارک,بسیج	noun:آمادگی,آماده‌سازی,تدارک	بسیج wrong
 de	Stoß	en	noun:push,pile,collision	noun:push,shove,blow,pile	add main senses
-de	Stoß	fa	noun:هل,سوق,توده,کپه	noun:ضربه,تکان,دسته	clearer wording (2.04)
+de	Stoß	fa	noun:هل,سوق,توده,کپه	noun:هل,ضربه,تکان,دسته	the everyday meaning first (2.08)
 de	enorm	fa	adjective:عظیم,مهیب	adjective:عظیم,بسیار زیاد,فوق‌العاده	مهیب wrong
 de	Vorschrift	fa	noun:قاعده,تسلط,حکمرانی,ضابطه	noun:مقررات,قاعده,دستورالعمل,ضابطه	تسلط/حکمرانی wrong
 de	Gehör	fa	noun:محاکمه,سمع,سماع,گوش	noun:شنوایی,گوش,شنیدن	محاکمه wrong
@@ -2882,7 +2882,7 @@ en	trigger	fa	noun:ماشه;verb:برانگیختن	noun:ماشه;verb:باعث 
 en	frankly	fa	adverb:فاش,آشکارا	adverb:راستش,صادقانه,رک	wrong nuance
 en	cancel	fa	verb:لغو کردن,برانداختن	verb:لغو کردن,کنسل کردن,باطل کردن	archaic word
 en	argument	fa	noun:دعوا,مشاجره,پرخاش	noun:جروبحث,استدلال	clearer wording (2.04)
-en	principal	fa	adjective:اصلی,عمده	noun:مدیر مدرسه,اصل پول;adjective:اصلی,عمده	the everyday meaning first (2.08)
+en	principal	fa	adjective:اصلی,عمده	noun:مدیر مدرسه;adjective:اصلی,عمده	the everyday meaning first (2.08)
 en	turkey	fa	noun:بوقلمون,فیلمرغ	noun:بوقلمون	archaic word
 en	toy	fa	noun:بازیچه,اسباب بازی,لعبت	noun:اسباب‌بازی;verb:بازی کردن	clearer wording (2.04)
 en	generous	fa	adjective:راد,نجیب,بخشنده	adjective:سخاوتمند,دست‌ودل‌باز	clearer wording (2.04)
@@ -3016,7 +3016,7 @@ en	rubbish	fa	noun:خاکروبه,پس‌ماند	noun:آشغال,زباله,چ�
 en	helpful	fa	adjective:سودمند	adjective:مفید,کمک‌کننده	clearer wording (2.04)
 en	fort	fa	noun:دژ	noun:قلعه,دژ	common word missing
 en	penis	fa	noun:نری,ذکر,قضیب	noun:آلت تناسلی مرد,آلت	archaic/odd words
-en	jet	fa	noun:شبقی,شبق	noun:هواپیمای جت,فواره	clearer wording (2.04)
+en	jet	fa	noun:شبقی,شبق	noun:هواپیمای جت	the everyday meaning first (2.08)
 en	moral	fa	adjective:اخلاقی	adjective:اخلاقی;noun:نتیجه‌ی اخلاقی,اخلاقیات	clearer wording (2.04)
 en	intention	fa	noun:قصد,منظور,برگ	noun:قصد,نیت	clearer wording (2.04)
 en	active	fa	adjective:کاری,آکتیو,کنشور,چست	adjective:فعال,پرتحرک	clearer wording (2.04)
@@ -3135,7 +3135,7 @@ en	whip	fa	noun:شلاق,چماق,چابک	noun:شلاق;verb:شلاق زدن	wr
 en	region	fa	noun:منطقه,ناحیه,کشور	noun:منطقه,ناحیه	wrong sense کشور
 en	temper	fa	noun:خو,مزاج	noun:خلق‌وخو,عصبانیت	clearer wording (2.04)
 en	discussion	fa	noun:بحث,گپ,مناظره	noun:بحث,گفتگو	clearer wording (2.04)
-en	horror	fa	noun:رعب	noun:وحشت,ژانر وحشت	clearer wording (2.04)
+en	horror	fa	noun:رعب	noun:وحشت	the everyday meaning first (2.08)
 en	contrary	fa	adjective:مخالف,جدکاره;noun:ضد	noun:خلاف,نقطه‌ی مقابل;adjective:مخالف,متضاد	the everyday meaning first (2.08)
 en	entertainment	fa	noun:ضیافت,بزم,سرگرمی	noun:سرگرمی,تفریح	wrong first
 en	crossing	fa	noun:عبور	noun:عبور,گذرگاه,تقاطع	incomplete
@@ -3262,7 +3262,7 @@ en	fuss	fa	noun:غرغر	noun:قشقرق,جار و جنجال;verb:الکی نگ
 en	envelope	fa	noun:لفاف	noun:پاکت نامه	clearer wording (2.04)
 en	tin	fa	noun:قلع,ارزیز,حلب	noun:قوطی,قلع	the everyday meaning first (2.08)
 en	collar	fa	noun:یقه,گریبان,فکل,خاموت	noun:یقه,قلاده	archaic words
-en	storage	fa	noun:حافظه	noun:انبار,ذخیره‌سازی,حافظه	incomplete
+en	storage	fa	noun:حافظه	noun:ذخیره‌سازی,انبار,حافظه	the everyday meaning first (2.08)
 en	climbing	fa	noun:صعود	noun:صخره‌نوردی,کوهنوردی	the everyday meaning first (2.08)
 en	sum	fa	noun:مجموع	noun:مجموع,مبلغ;verb:جمع زدن	clearer wording (2.04)
 en	alternative	fa	noun:آلترناتیو	noun:جایگزین,گزینه‌ی دیگر;adjective:جایگزین	clearer wording (2.04)
@@ -3392,7 +3392,7 @@ en	rubbish	de	noun:Ramsch,Quatsch;interjection:Quatsch,Müll	noun:Müll,Abfall,Q
 en	powder	de	noun:Puder	noun:Pulver,Puder	main word missing
 en	penis	de	noun:Teil,Schwanz,Gerät	noun:Penis	the everyday meaning first (2.08)
 en	blade	de	noun:Turbinenschaufel,Grashalm,Klinge,Blatt	noun:Klinge,Halm	the everyday meaning first (2.08)
-en	jet	de	noun:Strahl,Jett,Gagat;verb:spritzen,jetten	noun:Düsenflugzeug,Jet,Strahl	the everyday meaning first (2.08)
+en	jet	de	noun:Strahl,Jett,Gagat;verb:spritzen,jetten	noun:Düsenflugzeug,Jet	the everyday meaning first (2.08)
 en	widow	de	noun:Hurenkind,Witwe	noun:Witwe	typography sense first
 en	award	de	noun:Preis,Belohnung,Spruch	noun:Preis,Auszeichnung;verb:verleihen	the everyday meaning first (2.08)
 en	knee	de	noun:Knie,Kniefall;verb:knien	noun:Knie	the everyday meaning first (2.08)
@@ -3686,7 +3686,7 @@ en	bent	de	adjective:gebeugt,verbogen,gay,entschieden	adjective:gebogen,verbogen
 en	dock	de	noun:Ampfer,Klette,Steg,Bootssteg;verb:kupieren,anlegen,ankoppeln	noun:Dock,Anlegestelle,Kai;verb:anlegen,andocken	plant Ampfer first
 en	dock	fa	noun:ترشک	noun:اسکله,بارانداز;verb:پهلو گرفتن	plant ترشک
 en	essential	de	adjective:notwendig,unverzichtbar,essenziell,wesentlich;noun:unverzichtbar,unverzichtbarer Bestandteil,notwendiger Inhaltsstoff,Grundbestandteil	adjective:wesentlich,unverzichtbar,notwendig;noun:das Wesentliche	the everyday meaning first (2.08)
-en	essential	fa	adjective:فرض,ذاتی,واجب	adjective:ضروری,اساسی;noun:چیز ضروری	clearer wording (2.04)
+en	essential	fa	adjective:فرض,ذاتی,واجب	adjective:اساسی,ضروری;noun:چیز ضروری	the everyday meaning first (2.08)
 en	administration	fa	noun:سیاست,مدیریت,اداره	noun:اداره,مدیریت,دولت	clearer wording (2.04)
 en	precise	de	adjective:genau,präzise,exakt;verb:präzisieren	adjective:genau,präzise,exakt	bogus verb
 en	precise	fa	adjective:دقیق,پرسون	adjective:دقیق	made-up پرسون
@@ -3964,8 +3964,8 @@ en	finance	fa	noun:مالیه	noun:امور مالی,علوم مالی;verb:تأ
 en	respectable	fa	adjective:محترم,بانووار	adjective:محترم,آبرومند,قابل‌قبول	clearer wording (2.04)
 en	treason	fa	noun:وطن‌فروشی	noun:خیانت به کشور,خیانت,وطن‌فروشی	clearer wording (2.04)
 en	violin	fa	noun:ویولن,کمانچه	noun:ویولن	کمانچه is another instrument
-en	stir	de	verb:anstacheln,hervorrufen,umrühren,rühren;noun:Erregung,Aufruhr	verb:umrühren,rühren,bewegen,anstacheln;noun:Aufregung,Aufruhr	anstacheln first
-en	stir	fa	verb:به هم زدن	verb:هم زدن,تکان دادن,برانگیختن;noun:هیجان,سروصدا	noun missing
+en	stir	de	verb:anstacheln,hervorrufen,umrühren,rühren;noun:Erregung,Aufruhr	verb:umrühren,rühren,bewegen;noun:Aufregung,Aufruhr	the everyday meaning first (2.08)
+en	stir	fa	verb:به هم زدن	verb:هم زدن,تکان دادن;noun:هیجان,سروصدا	the everyday meaning first (2.08)
 en	fitting	fa	adjective:درخور	adjective:مناسب,درخور,شایسته;noun:پرو,اتصالات	noun missing
 en	jelly	fa	noun:ژله,لرزانک,هلام	noun:ژله,مربا	archaic لرزانک,هلام
 en	zip	de	noun:Schwung;verb:zippen	noun:Reißverschluss,Schwung;verb:zippen,zumachen	main sense missing
@@ -3980,7 +3980,7 @@ en	demanding	fa	adjective:پرتوقع	adjective:پرتوقع,سخت,طاقت‌
 en	refer	fa	verb:ارجاعیدن	verb:اشاره کردن,ارجاع دادن,مراجعه کردن	made-up ارجاعیدن
 en	legendary	fa	adjective:افسانوی	adjective:افسانه‌ای,اسطوره‌ای	nonstandard افسانوی
 en	karma	fa	noun:کارما,کرمه	noun:کارما	odd کرمه
-en	accomplish	de	verb:ausführen,vollenden vollziehen,vollenden	verb:erreichen,vollbringen,schaffen	the everyday meaning first (2.08)
+en	accomplish	de	verb:ausführen,vollenden vollziehen,vollenden	verb:vollbringen,erreichen,schaffen	the everyday meaning first (2.08)
 en	accomplish	fa	verb:انجام دادن	verb:انجام دادن,به انجام رساندن,دست یافتن	sense missing
 en	vow	de	noun:Eid,Schwur,Gelübde;verb:schwören,geloben,sich dazu erklärt haben	noun:Eid,Schwur,Gelübde;verb:schwören,geloben	broken item
 en	vow	fa	noun:قول,عهد	noun:عهد,قول,نذر;verb:قسم خوردن,عهد کردن	verb missing
@@ -4326,7 +4326,7 @@ en	kettle	fa	noun:خاژغان	noun:کتری	rare/dialect word
 en	stroll	fa	verb:قدم زدن,گردش کردن	noun:پیاده‌روی,گردش;verb:قدم زدن,گردش کردن	noun missing
 en	currency	fa	noun:پول	noun:ارز,پول رایج,واحد پول	main sense missing
 en	radius	fa	noun:زند زبرین,شعاع	noun:شعاع,زند زبرین	clearer wording (2.04)
-en	verify	de	verb:beweisen,belegen,verifizieren,überprüfen	verb:überprüfen,bestätigen	the everyday meaning first (2.08)
+en	verify	de	verb:beweisen,belegen,verifizieren,überprüfen	verb:bestätigen,überprüfen	the everyday meaning first (2.08)
 en	verify	fa	verb:ثابت کردن,تایید کردن	verb:تأیید کردن,بررسی کردن,اثبات کردن	main sense first
 en	hull	de	noun:Schale,Hülse,Schote,Rumpf	noun:Rumpf,Schiffsrumpf	the everyday meaning first (2.08)
 en	hull	fa	noun:نیام	noun:بدنه‌ی کشتی,پوسته	clearer wording (2.04)
@@ -4734,7 +4734,7 @@ en	vicinity	fa	noun:پیرامون,مجاورت,حدود	noun:حوالی,مجا�
 en	flank	de	verb:in der Flanke angreifen,flankieren;noun:Flanke,Seite	noun:Flanke,Seite;verb:flankieren	noun is main
 en	flank	fa	noun:پهلو	noun:پهلو,جناح;verb:در کنار قرار داشتن	senses missing
 en	expansion	de	noun:Expansion	noun:Erweiterung,Ausdehnung,Expansion	common words missing
-en	expansion	fa	noun:انبساط,سپانش	noun:گسترش,توسعه,انبساط	made-up word; main sense missing
+en	expansion	fa	noun:انبساط,سپانش	noun:گسترش,توسعه	the everyday meaning first (2.08)
 en	scarlet	de	noun:Scharlach,Scharlachrot;adjective:scharlach,scharlachrot	adjective:scharlachrot,scharlachfarben;noun:Scharlachrot,Scharlach	adjective is main
 en	scarlet	fa	noun:سقرلات,آل,اشکرلاط;adjective:سرخ,آل,قرمزی	adjective:سرخ,قرمز روشن;noun:رنگ سرخ	archaic words
 en	ensign	fa	noun:ناوبان دو,درفشدار	noun:ناوبان,پرچم	the everyday meaning first (2.08)
@@ -4839,10 +4839,10 @@ de	Sein	fa	noun:هستی	noun:هستی,وجود	clearer wording (2.04)
 de	mal	fa	adverb:یک بار,یه کم;conjunction:ضرب در	adverb:یک بار,زمانی;conjunction:ضرب در	clearer wording (2.04)
 de	dann	fa	adverb:بعد,سپس	adverb:بعد,سپس,آن وقت	clearer wording (2.04)
 de	Aus	fa	noun:پایان,بیرون	noun:اوت,پایان	the everyday meaning first (2.08)
-de	um	en	preposition:about,around,round,at	preposition:around,at,about;conjunction:in order to	clearer wording (2.04)
-de	um	fa	preposition:دور,حول,ساعت,برای	preposition:دورتادور,در ساعت,حدود;conjunction:برای این‌که	clearer wording (2.04)
+de	um	en	preposition:about,around,round,at	preposition:at,around,about;conjunction:in order to	the everyday meaning first (2.08)
+de	um	fa	preposition:دور,حول,ساعت,برای	preposition:در ساعت,دورتادور,حدود;conjunction:برای این‌که	the everyday meaning first (2.08)
 de	mein	fa	pronoun:مال من,من	pronoun:مال من	clearer wording (2.04)
-de	doch	fa	particle:چرا,که,آخر;adverb:با این حال	adverb:با این حال,ولی;particle:چرا در جواب جمله‌ی منفی,آخر	clearer wording (2.04)
+de	doch	fa	particle:چرا,که,آخر;adverb:با این حال	adverb:با این حال,ولی,بالاخره;particle:چرا در جواب جمله‌ی منفی,آخر	the everyday meaning first (2.08)
 de	nach	fa	preposition:به,بعد از,به سوی,طبق	preposition:بعد از,به,طبق	the everyday meaning first (2.08)
 de	nichts	fa	pronoun:هیچ,هیچ چیز	pronoun:هیچ‌چیز,هیچ	clearer wording (2.04)
 de	Man	fa	pronoun:آدم,انسان	pronoun:آدم,هر کسی	clearer wording (2.04)
@@ -5058,7 +5058,7 @@ de	Runde	fa	noun:دور,راند	noun:دور مسابقه,راند	clearer wordi
 de	Schwanz	fa	noun:دم,آلت	noun:دُم,آلت مردانه به زبان رکیک	the everyday meaning first (2.08)
 de	zeugen	fa	verb:گواهی دادن,بچه‌دار شدن	verb:بچه‌دار شدن,شهادت دادن	the everyday meaning first (2.08)
 de	Natur	fa	noun:طبیعت,ذات,فطرت	noun:طبیعت,ذات	clearer wording (2.04)
-de	Kugel	fa	noun:گوی,گلوله,کره	noun:گوی,گلوله	clearer wording (2.04)
+de	Kugel	fa	noun:گوی,گلوله,کره	noun:گوی,گلوله,توپ	the everyday meaning first (2.08)
 de	College	fa	noun:دانشکده,آموزشگاه	noun:کالج,دانشکده	clearer wording (2.04)
 de	eh	fa	adverb:در هر حال	adverb:در هر حال,به هر حال	clearer wording (2.04)
 de	mindestens	fa	adverb:دست کم,حداقل	adverb:حداقل,دست‌کم	clearer wording (2.04)
@@ -5146,7 +5146,7 @@ de	Zelle	fa	noun:سلول,یاخته	noun:سلول	clearer wording (2.04)
 de	ruiniert	fa	adjective:خراب,ویران,تباه	adjective:خراب,نابود,ورشکسته	clearer wording (2.04)
 de	Gras	fa	noun:علف,چمن	noun:چمن,علف	clearer wording (2.04)
 de	Station	fa	noun:ایستگاه,بخش	noun:ایستگاه,بخش بیمارستان	clearer wording (2.04)
-de	hinterher	fa	adverb:بعداً,پشت سر	adverb:پشت سر,بعداً	clearer wording (2.04)
+de	hinterher	fa	adverb:بعداً,پشت سر	adverb:بعداً,پشت سر	the everyday meaning first (2.08)
 de	Hemd	fa	noun:پیراهن	noun:پیراهن,پیراهن مردانه	clearer wording (2.04)
 de	klären	fa	verb:روشن کردن,حل و فصل کردن	verb:روشن کردن موضوع,حل و فصل کردن	clearer wording (2.04)
 de	Zunge	fa	noun:زبان	noun:زبان,زبان در دهان	clearer wording (2.04)
@@ -5240,7 +5240,7 @@ de	Belohnung	fa	noun:پاداش,اجر,مزد	noun:پاداش,جایزه	clearer
 de	Funk	fa	noun:رادیو	noun:رادیو,بی‌سیم	clearer wording (2.04)
 de	nix	fa	pronoun:هیچ	pronoun:هیچی,هیچ	clearer wording (2.04)
 de	Flügel	fa	noun:بال,پر	noun:بال,پیانوی رویال	clearer wording (2.04)
-de	Technik	fa	noun:فن,تکنیک,شگرد,تکنولوژی	noun:تکنیک,فن,فناوری	clearer wording (2.04)
+de	Technik	fa	noun:فن,تکنیک,شگرد,تکنولوژی	noun:فناوری,تکنیک,فن	the everyday meaning first (2.08)
 de	gewöhnlich	fa	adjective:عادی,معمول,معمولی,بازاری	adjective:عادی,معمولی	clearer wording (2.04)
 de	kürzlich	fa	adverb:اخیرا,به تازگی;adjective:جدید,اخیر	adverb:به‌تازگی,اخیراً;adjective:اخیر	clearer wording (2.04)
 de	Fantasie	fa	noun:خیال,تخیل,پندار	noun:خیال,تخیل	clearer wording (2.04)
@@ -5273,7 +5273,7 @@ de	Stille	fa	noun:سکوت,خاموشی	noun:سکوت,آرامش	clearer wording
 de	verärgert	fa	adjective:عصبانی,خشمگین,قهر	adjective:عصبانی,دلخور	clearer wording (2.04)
 de	Schwäche	fa	noun:ضعف,عجز,کاستی	noun:ضعف,نقطه‌ضعف	clearer wording (2.04)
 de	Ausdruck	fa	noun:ابراز,تعبیر,عبارت	noun:عبارت,بیان,نسخه‌ی چاپی	clearer wording (2.04)
-de	pleite	fa	adjective:ورشکسته	adjective:ورشکسته,بی‌پول	clearer wording (2.04)
+de	pleite	fa	adjective:ورشکسته	adjective:بی‌پول,ورشکسته	the everyday meaning first (2.08)
 de	heimlich	fa	adjective:سری,مخفی,پنهان	adjective:پنهانی,مخفیانه;adverb:یواشکی	the everyday meaning first (2.08)
 de	eingehen	fa	verb:پذیرفتن,پرداختن,پژمرده شدن	verb:پذیرفتن,پرداختن به چیزی,پژمرده شدن	clearer wording (2.04)
 de	mächtig	fa	adjective:قدرتمند,توانا,نیرومند,شدید	adjective:قدرتمند,نیرومند,عظیم	clearer wording (2.04)
@@ -5586,7 +5586,7 @@ de	feucht	fa	adjective:تر,خیس,مرطوب,نمور	adjective:مرطوب,نم
 de	abgelaufen	fa	adjective:منقضی	adjective:تاریخ‌گذشته,منقضی‌شده	clearer wording (2.04)
 de	Depp	fa	noun:احمق,ابله,خرفت	noun:احمق,ابله,خنگ	clearer wording (2.04)
 de	Studie	fa	noun:مطالعه,بررسی,تحصیل	noun:پژوهش,مطالعه‌ی علمی,بررسی	clearer wording (2.04)
-de	knurren	fa	verb:غرغر کردن,خرخر کردن,قار و قور کردن	verb:غریدن,خرناس کشیدن,قاروقور کردن	clearer wording (2.04)
+de	knurren	fa	verb:غرغر کردن,خرخر کردن,قار و قور کردن	verb:غریدن,قاروقور کردن	the everyday meaning first (2.08)
 de	back	fa	adverb:پس,واپس	adverb:به عقب,عقب	clearer wording (2.04)
 de	Ranger	fa	noun:رنجر	noun:جنگل‌بان,محیط‌بان,رنجر	clearer wording (2.04)
 de	streifen	fa	verb:مالیدن,لمس کردن,پرسه زدن	verb:به‌آرامی لمس کردن,ساییده شدن,پرسه زدن	clearer wording (2.04)
@@ -6176,7 +6176,7 @@ de	Pelz	fa	noun:کرک,خز	noun:خز,پوست حیوان	clearer wording (2.04)
 de	Regenbogen	fa	noun:رنگین کمان,رنگ کمان,قوس قزح	noun:رنگین‌کمان	clearer wording (2.04)
 de	Kippe	fa	noun:جیب	noun:ته‌سیگار,سیگار	clearer wording (2.04)
 de	Freigabe	fa	noun:تصویب,اجازه,تقدیر,قبول	noun:مجوز,تأیید,آزادسازی	clearer wording (2.04)
-de	Springer	fa	noun:شوالیه,اسب,شهسوار	noun:اسب شطرنج,پرش‌کننده	clearer wording (2.04)
+de	Springer	fa	noun:شوالیه,اسب,شهسوار	noun:پرش‌کننده,اسب شطرنج	the everyday meaning first (2.08)
 de	circa	fa	adverb:تقریبا	adverb:تقریباً,حدوداً	clearer wording (2.04)
 de	spitz	fa	adjective:تیز,زرنگ,حاد	adjective:نوک‌تیز,تیز	clearer wording (2.04)
 de	abwesend	fa	adjective:غایب,مفقود	adjective:غایب	clearer wording (2.04)
@@ -6661,7 +6661,7 @@ en	boy	fa	noun:پسر	noun:پسر,پسربچه	clearer wording (2.04)
 en	yourself	fa	pronoun:خودت	pronoun:خودت,خودتان	clearer wording (2.04)
 en	saw	fa	noun:اره,منشار;verb:اره کردن	noun:اره;verb:اره کردن	clearer wording (2.04)
 en	without	fa	preposition:بی,بدون,فاقد	preposition:بدون,بی	clearer wording (2.04)
-en	baby	fa	noun:بچه,نوزاد	noun:نوزاد,بچه,عزیزم	clearer wording (2.04)
+en	baby	fa	noun:بچه,نوزاد	noun:نوزاد,عزیزم	the everyday meaning first (2.08)
 en	already	fa	adverb:قبلاً,دیگه,همین حالا	adverb:قبلاً,از قبل,به این زودی	clearer wording (2.04)
 en	Miss	fa	noun:دوشیزه,مادمازل,دختر خانم	noun:دوشیزه,خانم	clearer wording (2.04)
 en	miss	fa	verb:دلتنگ شدن,از دست دادن,جا انداختن	verb:دلتنگ شدن,از دست دادن,به هدف نزدن	clearer wording (2.04)
@@ -6786,7 +6786,7 @@ en	speaking	fa	noun:تکلم	noun:صحبت کردن,حرف زدن;interjection:�
 en	darling	fa	noun:عزیزم,عزیز,دلبر;adjective:نازنین,دلنواز,دلفریب	noun:عزیزم,عزیز;adjective:عزیز,نازنین	clearer wording (2.04)
 en	president	fa	noun:رئیس,رئیس‌جمهور	noun:رئیس‌جمهور,رئیس	clearer wording (2.04)
 en	moving	fa	adjective:متحرک,مؤثر	adjective:تأثیرگذار,متحرک	clearer wording (2.04)
-en	figure	fa	noun:عدد,شکل,اندام,چهره	noun:شکل,رقم,اندام	clearer wording (2.04)
+en	figure	fa	noun:عدد,شکل,اندام,چهره	noun:شکل,اندام,رقم	the everyday meaning first (2.08)
 en	state	fa	noun:وضعیت,حالت,ایالت,دولت	noun:وضعیت,ایالت,دولت;verb:بیان کردن	clearer wording (2.04)
 en	act	fa	noun:عمل,کار,پرده,قانون;verb:عمل کردن,رفتار کردن,بازی کردن	verb:عمل کردن,رفتار کردن,نقش بازی کردن;noun:عمل,پرده‌ی نمایش,قانون	the everyday meaning first (2.08)
 en	weird	fa	adjective:عجیب,عجیب و غریب	adjective:عجیب,عجیب‌وغریب	clearer wording (2.04)
@@ -6841,10 +6841,10 @@ en	area	fa	noun:منطقه,ناحیه,عرصه	noun:منطقه,ناحیه,مسا
 en	charge	fa	noun:هزینه,اتهام,شارژ;verb:متهم کردن	noun:هزینه,اتهام,شارژ;verb:پول گرفتن,متهم کردن,شارژ کردن	clearer wording (2.04)
 en	honor	fa	noun:افتخار	noun:افتخار,شرافت;verb:احترام گذاشتن	clearer wording (2.04)
 en	idiot	fa	noun:احمق,ابله,هالو	noun:احمق,ابله	clearer wording (2.04)
-en	ball	fa	noun:توپ,گلوله	noun:توپ,گلوله,مجلس رقص	clearer wording (2.04)
+en	ball	fa	noun:توپ,گلوله	noun:توپ,گوی,مجلس رقص	the everyday meaning first (2.08)
 en	quickly	fa	adverb:سریعاً,به سرعت	adverb:سریع,به‌سرعت	clearer wording (2.04)
 en	bar	fa	noun:بار,میخانه,میله	noun:میخانه,بار,میله;verb:مسدود کردن	clearer wording (2.04)
-en	mark	fa	noun:اثر,نشان,علامت	noun:علامت,نشان,نمره,لکه;verb:علامت زدن	clearer wording (2.04)
+en	mark	fa	noun:اثر,نشان,علامت	noun:علامت,نمره,نشان,لکه;verb:علامت زدن	the everyday meaning first (2.08)
 en	fell	fa	verb:انداختن,به زمین زدن	verb:قطع کردن درخت,انداختن	clearer wording (2.04)
 en	deep	fa	adjective:عمیق,گود,ژرف	adjective:عمیق,گود;adverb:عمیقاً	clearer wording (2.04)
 en	star	fa	noun:ستاره,اختر	noun:ستاره,آدم مشهور	clearer wording (2.04)
@@ -6982,7 +6982,7 @@ en	hall	fa	noun:سالن,تالار,دالان	noun:سالن,تالار,راهر
 en	commander	fa	noun:فرمانده,امیر	noun:فرمانده	clearer wording (2.04)
 en	devil	fa	proper noun:شیطان,اهریمن;noun:شیطان,دیو	proper noun:شیطان;noun:شیطان,دیو	clearer wording (2.04)
 en	although	fa	conjunction:هرچند,اگرچه,با این که	conjunction:اگرچه,با اینکه,هرچند	clearer wording (2.04)
-en	dick	fa	noun:کیر	noun:آلت مردانه به زبان رکیک,آدم عوضی	clearer wording (2.04)
+en	dick	fa	noun:کیر	noun:آلت مردانه به زبان رکیک	the everyday meaning first (2.08)
 en	corner	fa	noun:گوشه,زاویه,کنج	noun:گوشه,نبش خیابان;verb:گیر انداختن	clearer wording (2.04)
 en	code	fa	noun:کد	noun:کد,رمز;verb:کدنویسی کردن	clearer wording (2.04)
 en	note	fa	noun:یادداشت,نت	noun:یادداشت,نت موسیقی;verb:توجه کردن,یادداشت کردن	clearer wording (2.04)
@@ -7611,7 +7611,7 @@ en	plague	fa	noun:طاعون,مرگامرگ,بلا;verb:به ستوه آوردن
 en	income	fa	noun:درآمد,دخل,معاش	noun:درآمد	clearer wording (2.04)
 en	blues	fa	noun:بلوز	noun:موسیقی بلوز,دل‌گرفتگی	clearer wording (2.04)
 en	lobby	fa	noun:سرسرا	noun:لابی,سرسرا;verb:لابی کردن	clearer wording (2.04)
-en	generally	fa	adverb:معمولا,عموما	adverb:معمولاً,به طور کلی	clearer wording (2.04)
+en	generally	fa	adverb:معمولا,عموما	adverb:به طور کلی,معمولاً	the everyday meaning first (2.08)
 en	tricky	fa	adjective:پیچیده	adjective:سخت,پردردسر,حیله‌گر	clearer wording (2.04)
 en	maximum	de	noun:Maximum,höchstmöglich;adjective:maximal	noun:Maximum;adjective:maximal,höchstmöglich	clearer wording (2.04)
 en	author	fa	noun:مؤلف,پدیدآورنده	noun:نویسنده,مؤلف	clearer wording (2.04)
@@ -8628,7 +8628,7 @@ en	glamour	fa	noun:رونق	noun:زرق و برق,جذابیت	clearer wording (
 en	coronation	fa	noun:تاجگذاری	noun:تاج‌گذاری	clearer wording (2.04)
 en	halo	fa	noun:هاله,هاله نور	noun:هاله‌ی نور,هاله	clearer wording (2.04)
 en	highlight	fa	noun:روشن,پررنگ	noun:نقطه‌ی اوج,بخش برجسته;verb:برجسته کردن,پررنگ کردن	clearer wording (2.04)
-en	imperative	fa	adjective:دستوری	adjective:ضروری,حیاتی;noun:ضرورت	clearer wording (2.04)
+en	imperative	fa	adjective:دستوری	adjective:بسیار ضروری,حیاتی;noun:ضرورت	the everyday meaning first (2.08)
 en	trader	fa	noun:بازرگان,سوداگر	noun:تاجر,معامله‌گر	clearer wording (2.04)
 en	obstruction	fa	noun:انسداد,کارشکنی	noun:انسداد,مانع,کارشکنی	clearer wording (2.04)
 en	segment	fa	noun:پارچه	noun:بخش,قطعه	clearer wording (2.04)
@@ -8987,7 +8987,7 @@ en	technological	fa	adjective:فناورانه,تکنولوژیکی	adjective:ف
 en	disperse	fa	verb:افشاندن,پراکندن	verb:پراکنده کردن,متفرق شدن	clearer wording (2.04)
 en	kosher	fa	adjective:کاشر,کوشر	adjective:کوشر,حلال یهودی	clearer wording (2.04)
 en	myrtle	fa	noun:مورد	noun:گیاه مورد	clearer wording (2.04)
-en	plateau	fa	noun:فلات,ثبات	noun:فلات,مرحله‌ی ثبات;verb:به ثبات رسیدن	clearer wording (2.04)
+en	plateau	fa	noun:فلات,ثبات	noun:فلات;verb:به ثبات رسیدن	the everyday meaning first (2.08)
 en	quota	fa	noun:سهم,سهمیه	noun:سهمیه,سهم	clearer wording (2.04)
 en	apparatus	fa	noun:آلت,رخت,آپارات	noun:دستگاه,تجهیزات	clearer wording (2.04)
 en	gall	fa	noun:زهره	noun:گستاخی,پررویی,صفرا	clearer wording (2.04)
@@ -9047,7 +9047,7 @@ en	joyous	fa	adjective:پدرام	adjective:شاد,شادی‌بخش	clearer wor
 en	unjust	fa	adjective:نامردی,غیر عادلانه,غیر منصفانه	adjective:ناعادلانه,غیرمنصفانه	clearer wording (2.04)
 en	completion	fa	noun:تکمیل,اتمام,اکمال	noun:تکمیل,اتمام	clearer wording (2.04)
 en	boast	fa	noun:لاف,خودستایی;verb:لاف زدن,نازیدن	noun:لاف;verb:پز دادن,لاف زدن	clearer wording (2.04)
-en	magnitude	fa	noun:قدر فروغ	noun:بزرگی,اهمیت,شدت	clearer wording (2.04)
+en	magnitude	fa	noun:قدر فروغ	noun:بزرگی,شدت	the everyday meaning first (2.08)
 en	coupon	fa	noun:کوپن	noun:کوپن,بن تخفیف	clearer wording (2.04)
 en	snore	fa	verb:خرخر کردن,خرناس کشیدن,خروپفیدن;noun:خروپف,خرناس	verb:خروپف کردن;noun:خروپف	clearer wording (2.04)
 en	prescribe	fa	verb:نسخه نوشتن,نسخه پیچیدن,تجویز کردن	verb:تجویز کردن,نسخه نوشتن	clearer wording (2.04)
@@ -9809,7 +9809,7 @@ en	contaminate	fa	verb:آلودن	verb:آلوده کردن	clearer wording (2.04
 en	enclosure	fa	noun:محوطه	noun:محوطه‌ی محصور,پیوست نامه	clearer wording (2.04)
 en	piety	fa	noun:تقوا,دیانت	noun:دینداری,تقوا	clearer wording (2.04)
 en	invader	fa	noun:تازی	noun:مهاجم,متجاوز	clearer wording (2.04)
-en	defer	fa	verb:تمکین کردن	verb:به تعویق انداختن,تن دادن	clearer wording (2.04)
+en	defer	fa	verb:تمکین کردن	verb:به تعویق انداختن	the everyday meaning first (2.08)
 en	contagion	fa	noun:سرایت	noun:سرایت,واگیری	clearer wording (2.04)
 en	desertion	fa	noun:فرار	noun:فرار از خدمت,ترک کردن	clearer wording (2.04)
 en	notable	fa	adjective:برجسته	adjective:قابل‌توجه,برجسته	clearer wording (2.04)
@@ -10926,7 +10926,7 @@ en	target	de	noun:Ziel,Zielscheibe,Schießscheibe;verb:zielen	noun:Ziel,Zielsche
 en	feed	de	verb:füttern,ernähren,fressen;noun:Futter,Einspeisung,Futtern,Feed	verb:füttern,ernähren;noun:Futter	the everyday meaning first (2.08)
 en	Numbers	*		-	no word of its own (a form of another word, or a name that hid the everyday word)
 en	oil	de	noun:Öl,Erdöl,Pflanzenöl;verb:ölen,einölen,mit Öl bestreichen	noun:Öl,Erdöl	the everyday meaning first (2.08)
-en	perfectly	de	adverb:perfekt,einwandfrei,vollkommen	adverb:perfekt,vollkommen	the everyday meaning first (2.08)
+en	perfectly	de	adverb:perfekt,einwandfrei,vollkommen	adverb:vollkommen,perfekt	the everyday meaning first (2.08)
 en	remain	de	verb:übrigbleiben,bleiben	verb:bleiben,übrig bleiben	the everyday meaning first (2.08)
 en	research	de	noun:Forschung,Untersuchung;verb:erforschen,forschen	noun:Forschung,Untersuchung;verb:forschen,erforschen	the everyday meaning first (2.08)
 en	view	de	noun:Sicht,Aussicht,Anblick,Aufruf;verb:sehen,anschauen	noun:Aussicht,Sicht,Ansicht;verb:ansehen,betrachten	the everyday meaning first (2.08)
@@ -11176,7 +11176,7 @@ en	candy	de	noun:Bonbon,Süßigkeit,Konfekt,Candy;verb:kandieren	noun:Süßigkei
 en	bone	de	noun:Bein,Knochen,Gebeine,Gräte	noun:Knochen,Gräte	the everyday meaning first (2.08)
 en	edge	de	noun:Rand,Seite,Kante,Vorsprung;verb:schieben,verschieben	noun:Rand,Kante	the everyday meaning first (2.08)
 en	load	de	noun:Last,Ladung,Belastung,Beschickung;verb:laden	noun:Ladung,Last;verb:laden,beladen	the everyday meaning first (2.08)
-en	holiday	de	noun:Feiertag,gesetzlicher Feiertag,Urlaub;verb:reisen,eine Ferienreise machen,urlauben	noun:Feiertag,Urlaub,Ferien	the everyday meaning first (2.08)
+en	holiday	de	noun:Feiertag,gesetzlicher Feiertag,Urlaub;verb:reisen,eine Ferienreise machen,urlauben	noun:Urlaub,Feiertag,Ferien	the everyday meaning first (2.08)
 en	motherfucker	de	noun:Mutterficker,Hurensohn	noun:Hurensohn,Mistkerl	the everyday meaning first (2.08)
 en	arrive	de	verb:ankommen,eintreffen,einlaufen,schaffen	verb:ankommen,eintreffen	the everyday meaning first (2.08)
 en	decent	de	adjective:anständig,sittsam,anständig bekleidet	adjective:anständig	the everyday meaning first (2.08)
@@ -11378,7 +11378,7 @@ en	confess	de	verb:verraten,gestehen,bekennen,beichten	verb:gestehen,zugeben,bei
 en	demand	de	noun:Bedarf,Nachfrage,Anspruch;verb:verlangen	verb:verlangen,fordern;noun:Nachfrage,Forderung	the everyday meaning first (2.08)
 en	unknown	de	adjective:unbekannt;noun:Unbekannte,Unbekannter	adjective:unbekannt;noun:Unbekannter	the everyday meaning first (2.08)
 en	adult	de	noun:Erwachsene,Erwachsener;adjective:erwachsen	noun:Erwachsener,Erwachsene;adjective:erwachsen	the everyday meaning first (2.08)
-en	steady	de	adjective:stetig;verb:stabilisieren	adjective:stetig,fest,ruhig;verb:stabilisieren	the everyday meaning first (2.08)
+en	steady	de	adjective:stetig;verb:stabilisieren	adjective:fest,stetig,ruhig;verb:stabilisieren	the everyday meaning first (2.08)
 en	sandwich	de	noun:Sandwich,Schnitte,belegtes Brot;verb:einklemmen,einzwängen	noun:Sandwich,belegtes Brot	the everyday meaning first (2.08)
 en	joint	de	adjective:gemeinsam,gemeinsame,geteilt;noun:Gelenk,Knast,Joint,Verbindung;verb:verbinden,fügen,zusammenfügen,beweglich verbinden	noun:Gelenk,Joint;adjective:gemeinsam	the everyday meaning first (2.08)
 en	package	de	noun:Paket,Packung;verb:packen,einpacken	noun:Paket,Packung;verb:verpacken	the everyday meaning first (2.08)
@@ -11511,6 +11511,7 @@ en	hail	de	noun:Hagel,Graupel;verb:hageln,graupeln,grüßen,feiern als	noun:Hage
 en	booth	de	noun:Stand,Bude,Messestand,Nische	noun:Stand,Bude,Kabine	the everyday meaning first (2.08)
 en	wrap	de	verb:einpacken,wickeln,einwickeln,schlingen;noun:Schal,Umhang,Wrap,Drehschluss	verb:einpacken,einwickeln,wickeln;noun:Wrap,Umhang	the everyday meaning first (2.08)
 en	trunk	de	noun:Stamm,Baumstamm,Rüssel,Koffer	noun:Kofferraum,Baumstamm,Rüssel,Truhe	the everyday meaning first (2.08)
+en	festival	de	noun:Fest,Festival	noun:Festival,Fest	the everyday meaning first (2.08)
 en	tradition	de	noun:Tradition,Überlieferung,Urüberlieferung	noun:Tradition	the everyday meaning first (2.08)
 en	defendant	de	noun:Angeklagte,Beschuldigte,Angeklagter	noun:Angeklagter,Beklagter	the everyday meaning first (2.08)
 en	backup	de	noun:Unterstützung,Deckung,Ersatz,Datensicherung	noun:Unterstützung,Verstärkung,Sicherungskopie	the everyday meaning first (2.08)
@@ -11518,7 +11519,7 @@ en	benefit	de	noun:Nutzen,Vorteil,Leistung,Wohltätigkeitsveranstaltung;verb:nut
 en	territory	de	noun:Gebiet,Territorium,Revier	noun:Gebiet,Territorium	the everyday meaning first (2.08)
 en	apology	de	noun:Entschuldigung,Apologie	noun:Entschuldigung	the everyday meaning first (2.08)
 en	unlike	de	adjective:unähnlich;preposition:anders als,im Gegensatz zu,jemandem nicht ähnlichsehen	preposition:anders als,im Gegensatz zu;adjective:unähnlich	the everyday meaning first (2.08)
-en	thus	de	adverb:so,also	adverb:so,daher,somit	the everyday meaning first (2.08)
+en	thus	de	adverb:so,also	adverb:daher,somit,so	the everyday meaning first (2.08)
 en	gray	de	adjective:grau;verb:ergrauen,grau werden;noun:Graue,Grau,Gray	adjective:grau;noun:Grau	the everyday meaning first (2.08)
 en	mouse	de	noun:Maus,graue Maus;verb:mausen	noun:Maus	the everyday meaning first (2.08)
 en	pit	de	noun:Loch,Grube,Vertiefung,Ausgrabung;verb:angreifen,zernarben,zerfurchen,gegeneinander antreten lassen	noun:Grube,Loch	the everyday meaning first (2.08)
@@ -11569,7 +11570,7 @@ en	photograph	de	noun:Bild,Foto,Fotografie;verb:fotografieren	noun:Foto,Fotograf
 en	farewell	de	noun:Adieu,Lebewohl,Abschied;verb:Lebewohl sagen	noun:Abschied,Lebewohl	the everyday meaning first (2.08)
 en	represent	de	verb:darstellen,vertreten	verb:vertreten,darstellen	the everyday meaning first (2.08)
 en	citizen	de	noun:Bürger,Einwohner,Bürgerin,Staatsbürger	noun:Bürger,Staatsbürger,Bürgerin	the everyday meaning first (2.08)
-en	snap	de	noun:Knall,Knacken,Knallen,Bruch;verb:abbrechen,krachen,schnappen,blaffen	verb:schnappen,abbrechen,schnipsen;noun:Knacken,Schnappschuss	the everyday meaning first (2.08)
+en	snap	de	noun:Knall,Knacken,Knallen,Bruch;verb:abbrechen,krachen,schnappen,blaffen	verb:abbrechen,schnappen,schnipsen;noun:Knacken,Schnappschuss	the everyday meaning first (2.08)
 en	producer	de	noun:Hersteller,Herstellerin,Produzent	noun:Produzent,Hersteller	the everyday meaning first (2.08)
 en	oxygen	de	noun:Sauerstoff,Oxygen,Oxygenium,Sauerstoffatom	noun:Sauerstoff	the everyday meaning first (2.08)
 en	minor	de	adjective:klein,gering,unbedeutend,moll;noun:Nebenfach,Minderjähriger	adjective:klein,geringfügig;noun:Minderjähriger	the everyday meaning first (2.08)
@@ -11710,11 +11711,11 @@ en	necessarily	de	adverb:unbedingt,zwangsläufig,notwendigerweise	adverb:unbedin
 en	various	de	adjective:verschiedene	adjective:verschiedene,unterschiedliche	the everyday meaning first (2.08)
 en	delighted	de	adjective:erfreut,hocherfreut	adjective:erfreut,begeistert	the everyday meaning first (2.08)
 en	vast	de	adjective:weit,riesig,enorm	adjective:riesig,gewaltig,weit	the everyday meaning first (2.08)
+en	vast	fa	adjective:وسیع,پهناور,عظیم	adjective:عظیم,وسیع,پهناور	the everyday meaning first (2.08)
 en	cookie	de	noun:Cookie,Keks	noun:Keks,Plätzchen,Cookie	the everyday meaning first (2.08)
 en	coin	de	noun:Münze,Geldstück,Chip;verb:prägen	noun:Münze	the everyday meaning first (2.08)
 en	sack	de	noun:Sack,Tüte,Beutel,Sack voll;verb:plündern,feuern	noun:Sack;verb:feuern,plündern	the everyday meaning first (2.08)
 en	require	de	verb:erfordern,brauchen	verb:erfordern,brauchen,benötigen	the everyday meaning first (2.08)
-en	washing	de	noun:Waschen,Wäsche	noun:Wäsche,Waschen	the everyday meaning first (2.08)
 en	achieve	de	verb:schaffen,erreichen,realisieren,erlangen	verb:erreichen,schaffen,erzielen	the everyday meaning first (2.08)
 en	nest	de	noun:Nest;verb:nisten,einnisten	noun:Nest;verb:nisten	the everyday meaning first (2.08)
 en	constant	de	adjective:konstant,beständig,regelmäßig;noun:Konstante,Fixwert	adjective:ständig,konstant;noun:Konstante	the everyday meaning first (2.08)
@@ -11752,7 +11753,7 @@ en	forgiveness	de	noun:Verzeihung,Vergebung,Versöhnlichkeit	noun:Vergebung,Verz
 en	burst	de	verb:platzen,bersten,zerplatzen,sprengen;noun:Platzen,Zerbrechen,Bersten	verb:platzen,bersten;noun:Ausbruch	the everyday meaning first (2.08)
 en	permanent	de	adjective:ständig,dauerhaft,permanent;noun:Dauerwelle,Permanente	adjective:dauerhaft,ständig;noun:Dauerwelle	the everyday meaning first (2.08)
 en	sunny	de	adjective:heiter,sonnig	adjective:sonnig	the everyday meaning first (2.08)
-en	conduct	de	noun:Leitung,Führung;verb:führen,leiten,sich verhalten,durchführen	verb:durchführen,führen,leiten,sich verhalten;noun:Verhalten	the everyday meaning first (2.08)
+en	conduct	de	noun:Leitung,Führung;verb:führen,leiten,sich verhalten,durchführen	verb:durchführen,leiten,führen,sich verhalten;noun:Verhalten	the everyday meaning first (2.08)
 en	reverse	de	adjective:umgekehrt;noun:Gegenteil,Kehrseite,Rückwärtsgang;verb:umdrehen,umkehren	adjective:umgekehrt;noun:Gegenteil,Rückwärtsgang;verb:umkehren,rückwärtsfahren	the everyday meaning first (2.08)
 en	heather	de	noun:Erika,Heide,Besenheide	noun:Heidekraut,Erika	the everyday meaning first (2.08)
 en	ash	de	noun:Asche,Eschenholz;verb:veraschen,abaschen	noun:Asche,Esche	the everyday meaning first (2.08)
@@ -11916,6 +11917,7 @@ en	tomb	de	noun:Gruft,Grabmal	noun:Grab,Gruft	the everyday meaning first (2.08)
 en	engineering	de	noun:Ingenieurwissenschaft,Ingenieurwesen,Engineering,Maschinenraum	noun:Ingenieurwesen,Technik	the everyday meaning first (2.08)
 en	element	de	noun:Element,Tatbestand,Bauelement	noun:Element	the everyday meaning first (2.08)
 en	balloon	de	noun:Ballon,Luftballon,Heißluftballon	noun:Luftballon,Ballon	the everyday meaning first (2.08)
+en	balloon	fa	noun:بادکنک,بالون	noun:بادکنک,بالن	the everyday meaning first (2.08)
 en	spray	de	noun:Spray,Sprühnebel,Reisig;verb:versprühen,zerstäuben	noun:Spray;verb:sprühen	the everyday meaning first (2.08)
 en	handy	de	adjective:praktisch,anstellig,handlich,in Reichweite	adjective:praktisch,handlich,griffbereit	the everyday meaning first (2.08)
 en	slice	de	noun:Scheibe,Slice;verb:schneiden,aufschneiden,hobeln	noun:Scheibe,Stück;verb:in Scheiben schneiden	the everyday meaning first (2.08)
@@ -12747,7 +12749,7 @@ en	many	fa	determiner:خیلی,زیاد,بسیار	determiner:خیلی,زیاد,
 en	Afghan	de	noun:Paschtune,Paschtunin,Afghane;proper noun:Afghanisch;adjective:afghanisch,paschtunisch	noun:Afghane,Afghanin;adjective:afghanisch	the everyday meaning first (2.08)
 en	either	de	determiner:beide;adverb:auch,ebenso,ebenfalls;conjunction:entweder,entweder ... oder	determiner:einer von beiden,beide;adverb:auch,ebenso,ebenfalls;conjunction:entweder,entweder ... oder	the everyday meaning first (2.08)
 en	glacier	de	noun:Ferner,Gletscher,Kees	noun:Gletscher	the everyday meaning first (2.08)
-en	cove	de	noun:Grotte,Kaverne,Voute,Bucht	noun:kleine Bucht,Bucht	the everyday meaning first (2.08)
+en	cove	de	noun:Grotte,Kaverne,Voute,Bucht	noun:Bucht	the everyday meaning first (2.08)
 en	puberty	de	noun:Geschlechtsreife,geschlechtsreifes Alter,Geschlechtsreifung	noun:Pubertät,Geschlechtsreife	the everyday meaning first (2.08)
 en	suitor	de	noun:Freier,Liebeswerber	noun:Verehrer,Bewerber,Freier	the everyday meaning first (2.08)
 en	calculus	de	noun:Kalkül,Konkrement	noun:Infinitesimalrechnung,Differential- und Integralrechnung	the everyday meaning first (2.08)
@@ -12756,7 +12758,7 @@ en	slipper	de	noun:Latschen,Pantoffel,Slipper,Schlidderer	noun:Hausschuh,Pantoff
 en	shred	de	noun:Schnitzel,Fitzel,Fitzelchen,Lumpen;verb:zerfetzen,schreddern,zerkleinern	noun:Fetzen,Schnipsel;verb:zerfetzen,schreddern,zerkleinern	the everyday meaning first (2.08)
 en	let	fa	verb:گذاشتن,اجازه دادن	verb:اجازه دادن,گذاشتن	the everyday meaning first (2.08)
 en	record	de	noun:Aufnahme,Aufzeichnung,Eintrag,Datensatz;verb:eintragen,aufzeichnen,protokollieren	noun:Rekord,Aufnahme,Aufzeichnung,Schallplatte;verb:aufnehmen,aufzeichnen,eintragen	the everyday meaning first (2.08)
-en	performance	de	noun:Leistung,Durchführung,Aufführung	noun:Aufführung,Auftritt,Leistung	the everyday meaning first (2.08)
+en	performance	de	noun:Leistung,Durchführung,Aufführung	noun:Aufführung,Leistung,Durchführung	the everyday meaning first (2.08)
 en	Peter	de	proper noun:Per,Peter,Petrus	proper noun:Peter,Petrus	the everyday meaning first (2.08)
 en	awkward	de	adjective:ungeschickt,unbeholfen,umständlich,peinlich	adjective:unangenehm,peinlich,ungeschickt,unbeholfen	the everyday meaning first (2.08)
 en	shrink	de	verb:abnehmen,schrumpfen,scheuen,sich drücken;noun:Seelenklempner	verb:schrumpfen,eingehen,zurückschrecken;noun:Seelenklempner	the everyday meaning first (2.08)
@@ -12802,6 +12804,35 @@ en	Derby	*		-	no word of its own (a form of another word, or a name that hid the
 en	Crusade	*		-	no word of its own (a form of another word, or a name that hid the everyday word)
 en	Gypsy	*		-	no word of its own (a form of another word, or a name that hid the everyday word)
 en	Republican	*		-	no word of its own (a form of another word, or a name that hid the everyday word)
+en	blues	de	noun:Trübsal,Blues	noun:Blues,Trübsal	the everyday meaning first (2.08)
+en	offensive	de	adjective:offensiv,beleidigend;noun:Angriff,Offensive	adjective:beleidigend,offensiv;noun:Angriff,Offensive	the everyday meaning first (2.08)
+en	cape	de	noun:Kap,Cape	noun:Umhang,Kap	the everyday meaning first (2.08)
+en	registration	de	noun:Anmelden,Registrierung,Anmeldung	noun:Anmeldung,Registrierung	the everyday meaning first (2.08)
+en	carnival	de	noun:Fastnacht,Karneval	noun:Karneval,Fastnacht	the everyday meaning first (2.08)
+en	fuse	de	noun:Zündschnur,Zünder,Sicherung;verb:verschmelzen,absichern	noun:Sicherung,Zündschnur,Zünder;verb:verschmelzen,absichern	the everyday meaning first (2.08)
+en	discharge	de	verb:entladen,entlassen;noun:Entlassung,Entladung,Ablauf,Befreiung	verb:entlassen,entladen;noun:Entlassung,Entladung,Ablauf,Befreiung	the everyday meaning first (2.08)
+en	bluff	de	noun:Bluffen,Bluff,Klippe,Steilufer;verb:markieren,bluffen,aufplustern;adjective:poltrig,polterig	noun:Bluff,Klippe,Steilufer;verb:markieren,bluffen	the everyday meaning first (2.08)
+en	canvas	de	noun:Leinen,Segeltuch,Canvas,Leinwand	noun:Leinwand,Segeltuch,Leinen	the everyday meaning first (2.08)
+en	swelling	de	noun:Anschwellen,Anschwellung,Schwellung	noun:Schwellung,Anschwellung	the everyday meaning first (2.08)
+en	pitcher	de	noun:Werfer,Pitcher,Krug,Kanne	noun:Krug,Kanne,Werfer	the everyday meaning first (2.08)
+en	squash	de	noun:Squash,Kürbis;verb:zusammendrücken	noun:Kürbis,Squash;verb:zusammendrücken	the everyday meaning first (2.08)
+en	remedy	de	noun:Gegenmittel,Heilmittel;verb:beheben	noun:Heilmittel,Gegenmittel;verb:beheben	the everyday meaning first (2.08)
+en	extinct	de	adjective:erloschen,ausgestorben;verb:auslöschen	adjective:ausgestorben,erloschen;verb:auslöschen	the everyday meaning first (2.08)
+en	leisure	de	noun:Muße,Freizeit	noun:Freizeit,Muße	the everyday meaning first (2.08)
+en	tweet	de	noun:Zwitschern,Tweet;verb:zwitschern,twittern	noun:Tweet,Zwitschern;verb:twittern,zwitschern	the everyday meaning first (2.08)
+en	trend	de	noun:Neigung,Trend,Tendenz;verb:verlaufen,streben,neigen,wenden	noun:Trend,Tendenz,Neigung;verb:verlaufen,streben,neigen,wenden	the everyday meaning first (2.08)
+en	starter	de	noun:Anlasser,Starter,Vorspeise	noun:Vorspeise,Anlasser,Starter	the everyday meaning first (2.08)
+en	output	de	noun:Output,Ausgabe;verb:ausgeben	noun:Ausgabe,Output;verb:ausgeben	the everyday meaning first (2.08)
+en	forgery	de	noun:Schmieden,Fälschen,Fälschung	noun:Fälschung	the everyday meaning first (2.08)
+en	tile	de	noun:Kachel,Fliese,Dachziegel;verb:decken,fliesen,kacheln,parzellieren	noun:Fliese,Kachel,Dachziegel;verb:decken,fliesen,kacheln,parzellieren	the everyday meaning first (2.08)
+en	portfolio	de	noun:Mappe,Geschäftsbereich,Portfolio	noun:Portfolio,Mappe,Geschäftsbereich	the everyday meaning first (2.08)
+en	mayonnaise	de	noun:Mayo,Mayonnaise,Majo	noun:Mayonnaise,Mayo	the everyday meaning first (2.08)
+en	reproduce	de	verb:reproduzieren,vermehren	verb:vermehren,reproduzieren,sich fortpflanzen	the everyday meaning first (2.08)
+en	intoxication	de	noun:Vergiftung,Intoxikation,Trunkenheit,Rausch	noun:Trunkenheit,Rausch,Vergiftung	the everyday meaning first (2.08)
+en	stimulus	de	noun:Auslöseimpuls,Stimulus	noun:Reiz,Stimulus	the everyday meaning first (2.08)
+en	embargo	de	noun:Beschlagnahme,Embargo,Verbot	noun:Embargo,Verbot	the everyday meaning first (2.08)
+en	vaccination	de	noun:Impfen,Impfung,Schutzimpfung	noun:Impfung,Schutzimpfung	the everyday meaning first (2.08)
+en	imperative	de	adjective:notwendig,wesentlich,unverzichtbar,zwingend;noun:Muss	adjective:zwingend,notwendig,unverzichtbar;noun:Muss	the everyday meaning first (2.08)
 en	father	de	noun:Vater,Papa,Vati,Väterchen;verb:zeugen	noun:Vater,Papa,Vati;verb:zeugen	the everyday meaning first (2.08)
 en	agent	de	noun:Agent,Agentin,Wirkstoff,Agens	noun:Agent,Agentin,Wirkstoff	the everyday meaning first (2.08)
 en	hanging	de	adjective:hängend;noun:Erhängung,Behang,Hängung	adjective:hängend;noun:Erhängung	the everyday meaning first (2.08)
@@ -12843,7 +12874,6 @@ en	recommendation	de	noun:Empfehlung,Rekommandation	noun:Empfehlung	the everyday
 en	countless	de	adjective:unzählig,unzählbar,zahllos	adjective:unzählig,zahllos	the everyday meaning first (2.08)
 en	numerous	de	adjective:zahlreich,vielzählig	adjective:zahlreich	the everyday meaning first (2.08)
 en	rib	de	noun:Rippe,Rippchen,Spant,Gewölberippe	noun:Rippe,Rippchen,Gewölberippe	the everyday meaning first (2.08)
-en	bluff	de	noun:Bluffen,Bluff,Klippe,Steilufer;verb:markieren,bluffen,aufplustern;adjective:poltrig,polterig	noun:Bluffen,Bluff,Klippe,Steilufer;verb:markieren,bluffen	the everyday meaning first (2.08)
 en	denial	de	noun:Leugnung,Dementi,Bestreitung,Verneinung	noun:Leugnung,Dementi,Verneinung	the everyday meaning first (2.08)
 en	kitten	de	noun:Kätzchen,Kätzlein,Katzenbaby,Kaninchenjunges	noun:Kätzchen,Katzenbaby,Kaninchenjunges	the everyday meaning first (2.08)
 en	understandable	de	adjective:verständlich,begreifbar	adjective:verständlich	the everyday meaning first (2.08)
@@ -12980,13 +13010,13 @@ de	jetzt	en	adverb:now,right now,nowadays	adverb:now,right now	the everyday mean
 de	Aus	en	noun:end,touch	noun:end,out	the everyday meaning first (2.08)
 de	aus	en	preposition:from,out of,of;adverb:over,off,out of x	preposition:from,out of,made of;adverb:out,off,over	the everyday meaning first (2.08)
 de	aus	fa	preposition:از,بیرون از;adverb:خاموش,تمام	preposition:از,بیرون از,از جنس;adverb:خاموش,تمام	the everyday meaning first (2.08)
-de	doch	en	adverb:but,though,yet,nonetheless;particle:yes	adverb:but,yet,after all;particle:yes,sure	the everyday meaning first (2.08)
+de	doch	en	adverb:but,though,yet,nonetheless;particle:yes	adverb:yet,but,after all;particle:yes,sure	the everyday meaning first (2.08)
 de	Oder	*		-	no word of its own (a form of another word, or a name that hid the everyday word)
 de	nach	en	preposition:to,at,after,as to	preposition:after,to,according to	the everyday meaning first (2.08)
 de	Nichts	en	noun:void,nothingness,zero	noun:nothingness,void	the everyday meaning first (2.08)
 de	Man	*		-	no word of its own (a form of another word, or a name that hid the everyday word)
 de	man	en	pronoun:you,one,we	pronoun:one,you,people	the everyday meaning first (2.08)
-de	Muss	en	noun:must	noun:must,necessity	the everyday meaning first (2.08)
+de	Muss	en	noun:must	noun:necessity,must	the everyday meaning first (2.08)
 de	werden	en	verb:get,become,grow,will	verb:become,will,get	the everyday meaning first (2.08)
 de	wo	en	adverb:where;conjunction:if	adverb:where;conjunction:where	the everyday meaning first (2.08)
 de	Mehr	*		-	no word of its own (a form of another word, or a name that hid the everyday word)
@@ -13001,6 +13031,7 @@ de	Los	en	noun:lot,fate,destiny,ticket	noun:lottery ticket,lot,fate	the everyday
 de	Los	fa	noun:قرعه,بلیت بخت‌آزمایی,سرنوشت	noun:بلیت بخت‌آزمایی,قرعه,سرنوشت	the everyday meaning first (2.08)
 de	können	en	verb:can,know,be able to,may	verb:can,be able to,know	the everyday meaning first (2.08)
 de	sehr	en	particle:very,positively,much	particle:very,very much	the everyday meaning first (2.08)
+de	denn	fa	conjunction:چون,زیرا;particle:مگر,پس	conjunction:چون,زیرا;particle:پس,مگر	the everyday meaning first (2.08)
 de	tun	en	verb:do,put,work,act	verb:do	the everyday meaning first (2.08)
 de	tun	fa	verb:کردن,انجام دادن,گذاشتن	verb:انجام دادن,کردن,گذاشتن	the everyday meaning first (2.08)
 de	gehen	en	verb:go,walk,sell,last	verb:go,walk,leave	the everyday meaning first (2.08)
@@ -13044,8 +13075,7 @@ de	her	en	adverb:here,from,hither,ago	adverb:here,ago	the everyday meaning first
 de	lange	en	adverb:long	adverb:long,a long time	the everyday meaning first (2.08)
 de	natürlich	fa	adjective:طبیعی;adverb:البته,طبعاً	adverb:البته,طبعاً;adjective:طبیعی	the everyday meaning first (2.08)
 de	ach	en	interjection:oh,oh no!	interjection:oh,ah	the everyday meaning first (2.08)
-de	gar	en	adjective:done,cooked;particle:completely,fully,entirely	adverb:at all,even;adjective:done,cooked	the everyday meaning first (2.08)
-de	gar	fa	adverb:اصلاً;adjective:پخته	adverb:اصلاً,حتی;adjective:پخته	the everyday meaning first (2.08)
+de	gar	en	adjective:done,cooked;particle:completely,fully,entirely	adverb:at all;adjective:done,cooked	the everyday meaning first (2.08)
 de	geben	en	verb:give,there is,put	verb:give	the everyday meaning first (2.08)
 de	gleich	en	adjective:like,similar,equal;adverb:soon,immediately,just;preposition:like	adjective:same,equal;adverb:immediately,right away,in a moment,soon	the everyday meaning first (2.08)
 de	richtig	en	adjective:right,correct,exact;adverb:really,real,properly	adjective:right,correct;adverb:really,properly	the everyday meaning first (2.08)
@@ -13277,6 +13307,7 @@ de	solange	en	conjunction:while,as long as,so long as	conjunction:as long as,whi
 de	großartig	en	adjective:awesome,brilliant	adjective:great,magnificent,brilliant	the everyday meaning first (2.08)
 de	nun	en	adverb:now	adverb:now,well	the everyday meaning first (2.08)
 de	Baby	en	noun:baby,infant	noun:baby	the everyday meaning first (2.08)
+de	Baby	fa	noun:نوزاد,بچه	noun:نوزاد	the everyday meaning first (2.08)
 de	Glück	en	noun:luck,fortune,happiness	noun:luck,happiness	the everyday meaning first (2.08)
 de	nennen	en	verb:name,call	verb:call,name	the everyday meaning first (2.08)
 de	still	en	adjective:still,quiet,secret	adjective:quiet,silent,still	the everyday meaning first (2.08)
@@ -13348,6 +13379,7 @@ de	ansehen	en	verb:watch,look at	verb:look at,watch	the everyday meaning first (
 de	Zuhause	en	noun:home,crib	noun:home	the everyday meaning first (2.08)
 de	Dame	en	noun:lady,queen,checkers	noun:lady,queen,draughts	the everyday meaning first (2.08)
 de	irgendwann	en	adverb:eventually,someday,sometime	adverb:sometime,someday	the everyday meaning first (2.08)
+de	irgendwann	fa	adverb:یک روزی,بالاخره	adverb:یک روزی,زمانی	the everyday meaning first (2.08)
 de	bisher	en	adverb:hitherto,until now,up to now	adverb:until now,so far	the everyday meaning first (2.08)
 de	unbedingt	en	adverb:by all means,absolutely,definitely;adjective:absolute,unconditional,by all means	adverb:absolutely,definitely;adjective:unconditional	the everyday meaning first (2.08)
 de	Sucht	en	noun:addiction,desire	noun:addiction	the everyday meaning first (2.08)
@@ -13377,6 +13409,7 @@ de	neben	en	preposition:beside,next to	preposition:next to,beside	the everyday m
 de	Firma	en	noun:firm,business	noun:company,firm	the everyday meaning first (2.08)
 de	Rücken	en	noun:back,spine	noun:back	the everyday meaning first (2.08)
 de	rücken	en	verb:move,push,draw	verb:move,shift	the everyday meaning first (2.08)
+de	rücken	fa	verb:جابه‌جا کردن,جلو رفتن	verb:جابه‌جا شدن,جلو رفتن	the everyday meaning first (2.08)
 de	schrecklich	en	adjective:terrible,horrible	adjective:terrible,horrible,awful	the everyday meaning first (2.08)
 de	seltsam	en	adjective:weird,strange,bizarre	adjective:strange,weird,odd	the everyday meaning first (2.08)
 de	Pferd	en	noun:horse,equidae,knight	noun:horse	the everyday meaning first (2.08)
@@ -13514,6 +13547,7 @@ de	Verhalten	en	noun:behaviour,behavior,conduct	noun:behaviour	the everyday mean
 de	treten	fa	verb:قدم گذاشتن,پا گذاشتن,لگد زدن	verb:پا گذاشتن,قدم گذاشتن,لگد زدن	the everyday meaning first (2.08)
 de	Quatsch	en	noun:bullshit,nonsense,rubbish,flim-flam	noun:nonsense,rubbish	the everyday meaning first (2.08)
 de	Flasche	en	noun:bottle,flask,loser	noun:bottle	the everyday meaning first (2.08)
+de	fassen	en	verb:grasp,grab,hold	verb:grab,grasp,hold	the everyday meaning first (2.08)
 de	Maschine	en	noun:machine,engine,aircraft,processor	noun:machine,engine,plane	the everyday meaning first (2.08)
 de	Spreche	*		-	no word of its own (a form of another word, or a name that hid the everyday word)
 de	blöd	en	adjective:stupid,silly,frustrating	adjective:stupid,silly	the everyday meaning first (2.08)
@@ -13578,7 +13612,7 @@ de	Weiße	en	noun:white,Caucasian,whiteness	noun:white person,white	the everyday
 de	Tote	en	noun:dead person,casualty	noun:dead person	the everyday meaning first (2.08)
 de	Tote	fa	noun:مرده,کشته,جسد	noun:مرده,کشته	the everyday meaning first (2.08)
 de	überlegen	en	adjective:superior,predominant;verb:consider,think about	verb:think about,consider;adjective:superior	the everyday meaning first (2.08)
-de	überlegen	fa	adjective:برتر,مسلط;verb:فکر کردن,سنجیدن,در نظر گرفتن	verb:فکر کردن,سنجیدن,در نظر گرفتن;adjective:برتر,مسلط	the everyday meaning first (2.08)
+de	überlegen	fa	adjective:برتر,مسلط;verb:فکر کردن,سنجیدن,در نظر گرفتن	verb:فکر کردن,در نظر گرفتن;adjective:برتر,مسلط	the everyday meaning first (2.08)
 de	Streit	en	noun:argument,quarrel,dispute	noun:argument,quarrel	the everyday meaning first (2.08)
 de	längst	en	adverb:long ago,for a long time,long since	adverb:long ago,long since	the everyday meaning first (2.08)
 de	Bad	en	noun:bath,bathhouse,spa	noun:bath,bathroom	the everyday meaning first (2.08)
@@ -13597,6 +13631,7 @@ de	Kurs	en	noun:course,rate,class	noun:course,class,exchange rate	the everyday m
 de	aufgeben	en	verb:give up,quit,post	verb:give up,post	the everyday meaning first (2.08)
 de	Mistkerl	en	noun:bastard,bugger,scumbag	noun:bastard,scumbag	the everyday meaning first (2.08)
 de	Lager	en	noun:camp,warehouse,storage	noun:warehouse,camp,storeroom	the everyday meaning first (2.08)
+de	Lager	fa	noun:اردوگاه,انبار	noun:انبار,اردوگاه	the everyday meaning first (2.08)
 de	Strand	en	noun:beach,shore	noun:beach	the everyday meaning first (2.08)
 de	Wichser	en	noun:wanker,jerk,bastard	noun:wanker,jerk	the everyday meaning first (2.08)
 de	Wichser	fa	noun:عوضی	noun:عوضی به زبان رکیک	the everyday meaning first (2.08)
@@ -14063,6 +14098,7 @@ de	gemütlich	en	adjective:comfortable,cosy	adjective:cosy,comfortable	the every
 de	Muster	en	noun:example,pattern,sample	noun:pattern,sample	the everyday meaning first (2.08)
 de	Verständnis	en	noun:understanding,comprehension,appreciation	noun:understanding	the everyday meaning first (2.08)
 de	einsteigen	en	verb:get in,board	verb:get in,get on,board	the everyday meaning first (2.08)
+de	einsteigen	fa	verb:سوار شدن,وارد شدن	verb:سوار شدن	the everyday meaning first (2.08)
 de	Gewinn	en	noun:gain,profit,winnings,prize	noun:profit,prize,win	the everyday meaning first (2.08)
 de	heftig	en	adjective:heavy,violent,intense,severe	adjective:violent,fierce,intense	the everyday meaning first (2.08)
 de	Vorfall	en	noun:incident,prolapse	noun:incident	the everyday meaning first (2.08)
@@ -14524,6 +14560,22 @@ de	Tänzerin	fa	noun:رقصنده	noun:رقصنده‌ی زن	the everyday meani
 de	Süße	fa	noun:شیرینی,عزیزم	noun:مزه‌ی شیرین,عزیزم	the everyday meaning first (2.08)
 de	Privileg	fa	noun:امتیاز	noun:امتیاز ویژه,امتیاز	the everyday meaning first (2.08)
 de	Fallen	fa	noun:سقوط	noun:افتادن,سقوط	the everyday meaning first (2.08)
+de	ihm	fa	pronoun:به او	pronoun:به او,برای او	the everyday meaning first (2.08)
+de	Sehen	fa	noun:بینایی,دیدن	noun:دیدن,بینایی	the everyday meaning first (2.08)
+de	ansonsten	en	adverb:apart from that,otherwise	adverb:otherwise,apart from that	the everyday meaning first (2.08)
+de	ernähren	fa	verb:تغذیه کردن,خرج کسی را دادن	verb:غذا دادن,تغذیه کردن,خرج کسی را دادن	the everyday meaning first (2.08)
+de	verdorben	en	adjective:off,bad,corrupt	adjective:spoiled,off,corrupt	the everyday meaning first (2.08)
+de	außergewöhnlich	en	adjective:unusual,extraordinary,exceptional	adjective:extraordinary,unusual,exceptional	the everyday meaning first (2.08)
+de	abschneiden	en	verb:cut off,cut,take a shortcut	verb:cut off,cut	the everyday meaning first (2.08)
+de	abschneiden	fa	verb:بریدن,قطع کردن,میانبر زدن	verb:بریدن,قطع کردن	the everyday meaning first (2.08)
+de	durchkommen	fa	verb:رد شدن,قبول شدن,جان به در بردن	verb:رد شدن,قبول شدن,زنده ماندن	the everyday meaning first (2.08)
+de	amüsant	en	adjective:funny,amusing	adjective:amusing,funny	the everyday meaning first (2.08)
+de	anmachen	en	verb:switch on,light,hit on,dress	verb:switch on,turn on,light	the everyday meaning first (2.08)
+de	anmachen	fa	verb:روشن کردن,مخ کسی را زدن,درست کردن	verb:روشن کردن	the everyday meaning first (2.08)
+de	zerreißen	en	verb:tear up,rip	verb:tear,tear up,rip	the everyday meaning first (2.08)
+de	Direktorin	en	noun:headmistress,director	noun:director,headmistress	the everyday meaning first (2.08)
+de	Ausmaß	en	noun:scale,extent	noun:extent,scale	the everyday meaning first (2.08)
+de	genehmigen	fa	verb:اجازه دادن,تصویب کردن	verb:تصویب کردن,اجازه دادن	the everyday meaning first (2.08)
 de	darunter	en	adverb:below,underneath,thereunder	adverb:below,underneath	the everyday meaning first (2.08)
 de	egoistisch	en	adjective:selfish,egotistical,egoistical	adjective:selfish,egotistical	the everyday meaning first (2.08)
 de	unverständlich	en	adjective:incomprehensible,unintelligible,inapprehensible	adjective:incomprehensible,unintelligible	the everyday meaning first (2.08)

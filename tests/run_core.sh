@@ -12,60 +12,12 @@ if grep -nE '\\\\p\{(Is|In|java)[A-Za-z]' "$S"/*.java; then
 fi
 # all plain-Java classes of the app (those that use nothing from Android)
 javac -encoding UTF-8 -Xlint:all -Werror -d "$OUT" $(grep -L -e "^import android" -e "^import com.google" "$S"/*.java) \
-  tests/java/io/github/samaliyan/trilingo/CoreTest.java tests/java/io/github/samaliyan/trilingo/VerbTest.java tests/java/io/github/samaliyan/trilingo/WordsTest.java \
-  tests/java/io/github/samaliyan/trilingo/GrammarTest.java tests/java/io/github/samaliyan/trilingo/PlacementTest.java tests/java/io/github/samaliyan/trilingo/PracticeDataTest.java tests/java/io/github/samaliyan/trilingo/LearnTest.java \
-  tests/java/io/github/samaliyan/trilingo/StudyTest.java tests/java/io/github/samaliyan/trilingo/ResolveTest.java tests/java/io/github/samaliyan/trilingo/OfflineAnswerTest.java \
-  tests/java/io/github/samaliyan/trilingo/GrammarExtrasTest.java tests/java/io/github/samaliyan/trilingo/LiveAuditTest.java \
-  tests/java/io/github/samaliyan/trilingo/WordFamilyTest.java tests/java/io/github/samaliyan/trilingo/FeatureTest.java \
-  tests/java/io/github/samaliyan/trilingo/VerbAuditTest.java \
-  tests/java/io/github/samaliyan/trilingo/DataSafetyTest.java \
-  tests/java/io/github/samaliyan/trilingo/RestoreTest.java tests/java/io/github/samaliyan/trilingo/UpdateRulesTest.java tests/java/io/github/samaliyan/trilingo/SourcesTest.java tests/java/io/github/samaliyan/trilingo/OnPhoneTest.java \
-  tests/java/io/github/samaliyan/trilingo/ReviewPlanTest.java \
-  tests/java/io/github/samaliyan/trilingo/SpeechRetryTest.java \
-  tests/java/io/github/samaliyan/trilingo/SmallFixTest.java \
-  tests/java/io/github/samaliyan/trilingo/ShadowingReadingsTest.java \
-  tests/java/io/github/samaliyan/trilingo/EngineFixTest.java \
-  tests/java/io/github/samaliyan/trilingo/WordImportTest.java \
-  tests/java/io/github/samaliyan/trilingo/WritingTest.java \
-  tests/java/io/github/samaliyan/trilingo/WritingFoundTest.java \
-  tests/java/io/github/samaliyan/trilingo/LetterTest.java \
-  tests/java/io/github/samaliyan/trilingo/DialogueTest.java \
-  tests/java/io/github/samaliyan/trilingo/SoundsTest.java \
-  tests/java/io/github/samaliyan/trilingo/PerfTest.java \
-  tests/java/io/github/samaliyan/trilingo/DataLoadFixTest.java \
-  tests/java/io/github/samaliyan/trilingo/MeaningFixTest.java \
-  tests/java/io/github/samaliyan/trilingo/LearnFixTest.java \
-  tests/java/io/github/samaliyan/trilingo/CheckFixTest.java \
-  tests/java/io/github/samaliyan/trilingo/SentenceRulesTest.java \
-  tests/java/io/github/samaliyan/trilingo/ReviewExampleTest.java \
-  tests/java/io/github/samaliyan/trilingo/ReadAloudTest.java \
-  tests/java/io/github/samaliyan/trilingo/GrammarLearnTest.java \
-  tests/java/io/github/samaliyan/trilingo/SpeakDrillTest.java \
-  tests/java/io/github/samaliyan/trilingo/LearnExtrasTest.java \
-  tests/java/io/github/samaliyan/trilingo/ReviewLearnTest.java \
-  tests/java/io/github/samaliyan/trilingo/ClassBookTest.java \
-  tests/java/io/github/samaliyan/trilingo/GrammarClassTest.java \
-  tests/java/io/github/samaliyan/trilingo/GrammarMoreTest.java \
-  tests/java/io/github/samaliyan/trilingo/ClassPlanTest.java \
-  tests/java/io/github/samaliyan/trilingo/ClassIntegrationTest.java \
-  tests/java/io/github/samaliyan/trilingo/ReasonFixTest.java \
-  tests/java/io/github/samaliyan/trilingo/QuestionReasonTest.java \
-  tests/java/io/github/samaliyan/trilingo/SameLettersTest.java \
-  tests/java/io/github/samaliyan/trilingo/StageOneTest.java \
-  tests/java/io/github/samaliyan/trilingo/LearnPathTest.java \
-  tests/java/io/github/samaliyan/trilingo/PersianTextTest.java \
-  tests/java/io/github/samaliyan/trilingo/DialogueMistakesTest.java \
-  tests/java/io/github/samaliyan/trilingo/ScanSentenceTest.java \
-  tests/java/io/github/samaliyan/trilingo/VerbGapTest.java \
-  tests/java/io/github/samaliyan/trilingo/GrammarSoundsTest.java \
-  tests/java/io/github/samaliyan/trilingo/GrammarGapsATest.java \
-  tests/java/io/github/samaliyan/trilingo/GrammarGapsBTest.java \
-  tests/java/io/github/samaliyan/trilingo/PictureMemoryTest.java \
-  tests/java/io/github/samaliyan/trilingo/OnlineAnswerTest.java \
-  tests/java/io/github/samaliyan/trilingo/PictureFilesTest.java \
-  tests/java/io/github/samaliyan/trilingo/DictDataTest.java \
-  tests/java/io/github/samaliyan/trilingo/UxTest.java \
-  tests/java/io/github/samaliyan/trilingo/ReviewFairTest.java
+  tests/java/io/github/samaliyan/trilingo/*.java
+# a test that nobody runs finds nothing
+for t in tests/java/io/github/samaliyan/trilingo/*Test.java; do
+  n="$(basename "$t" .java)"
+  grep -q "trilingo\.$n\$" "$0" || { echo "FAIL: $n is not run by $0"; exit 1; }
+done
 java -Dstdout.encoding=UTF-8 -cp "$OUT" io.github.samaliyan.trilingo.CoreTest
 java -Dstdout.encoding=UTF-8 -cp "$OUT" io.github.samaliyan.trilingo.VerbTest
 java -Dstdout.encoding=UTF-8 -cp "$OUT" io.github.samaliyan.trilingo.WordsTest

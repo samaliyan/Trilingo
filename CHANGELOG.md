@@ -3,14 +3,15 @@
 ## 2.08 — 2026-12-22
 
 **Translate**
-- **The right word first**: "danke" is thanks, "gleich" is right away, "run" is laufen. The built-in dictionary and the translation service are put together so that the German, English and Persian words shown mean the same.
+- **The right word first**: "danke" is thanks, "schon" is already, "run" is laufen. The built-in dictionary and the translation service are put together so that the German, English and Persian words shown mean the same.
 - **What you type is what is translated**: names, places and long words (Frankfurt, Beethoven, Umschulung) are no longer exchanged for one that looks like them. When the app is not sure it asks "Did you mean …?".
 - **Requests stay requests in Persian**: "Help me" is «به من کمک کن», not «به من کمک کردن».
-- **Schloss is the castle**, not a form of schließen; essen and Essen each have their own explanation, picture and examples. "das Haus" and "Haus." are found like Haus.
+- **Schloss is the noun** (lock, castle), not a form of schließen; essen and Essen each have their own explanation, picture and examples. "das Haus" and "Haus." are found like Haus.
 - **A word that English and German share** says so: "Also an English word: fast", one tap away.
 - **About 3,000 more everyday words in the built-in dictionary**: days and months, weather, food, clothes, travel, office and health words, countries, and phrases such as "good morning". About 1,800 first translations were corrected ("doctor" is Arzt, "leave" is verlassen), and vulgar or old words are marked.
 - **Without internet far more is found**: "rufe an", "habe gekauft", "get up", «می روم», «کتابم», «میرم», «خونه». A wrong word is no longer shown because its ending looks alike.
 - **Articles, plurals and levels corrected**: die Kekse, die Seeleute, der Angestellte / ein Angestellter; rare words are no longer A1, everyday ones no longer C1.
+- **More words to learn in Learn**, above all German A2 and B1, so a level you had finished can show new words again. What you have learned and your certificates stay.
 
 **Explain a letter**
 - **Yes, no, or only partly**: "Ihr Antrag kann leider nicht bewilligt werden" is a refusal. Good news is told only when the letter says it plainly; otherwise the app says that it is not sure and shows you the sentence.
@@ -22,7 +23,7 @@
 - **Shadowing notices added words**: a "nicht" that is not in the sentence is never "Excellent". When the phone understood nothing, the app says why.
 - **Plurals**: a second right plural counts, and exceptions are called exceptions.
 - **Writing shows why a point is ticked**, and asks when it did not find one.
-- **Keys for ä ö ü ß** above the field where you write German. Music goes down while the app speaks and pauses while it records.
+- **Keys for ä ö ü ß** above the field in Listen & write, Plurals, Writing and "Check a sentence". Music goes down while the app speaks and pauses while it records.
 
 **Check a sentence**
 - **Far fewer right sentences are marked as wrong**, and many more mistakes are found, also offline: missing commas, "Der Haus", "Ich habe nach Berlin gefahren", "He work", "didn't went".

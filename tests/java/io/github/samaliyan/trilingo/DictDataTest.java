@@ -159,7 +159,12 @@ public final class DictDataTest {
     }
 
     /** Word | first German or English translation | first Persian one: the same, most common meaning. */
-    static final String FIRST = "de Kosten|costs|هزینه‌ها;de Schulden|debts|بدهی‌ها;de Träne|tear|اشک;de Tropfen|drop|قطره;de Versprechen|promise|قول;"
+    static final String FIRST = "de bist|are|هستی;de möchte|would like|می‌خواهم;de mochte|liked|دوست داشت;de gesehen|seen|دیده‌شده;de trank|drank|نوشید;de hätte|would have|می‌داشت;"
+            + "de wäre|would be|می‌بود;de worden|been|شده در جمله‌ی مجهول;de um|at|در ساعت;de schon|already|قبلاً;de ihnen|them|به آن‌ها;de Ihnen|you|به شما;de ihm|him|به او;"
+            + "de dauern|last|طول کشیدن;de Technik|technology|فناوری;de pleite|broke|بی‌پول;de Bahn|train|قطار;de anmachen|switch on|روشن کردن;de Koks|cocaine|کوکائین;"
+            + "en mark|Zeichen|علامت;en paint|malen|نقاشی کردن;en vessel|Schiff|کشتی;en fuse|Sicherung|فیوز;en pitcher|Krug|پارچ;en starter|Vorspeise|پیش‌غذا;"
+            + "en extinct|ausgestorben|منقرض‌شده;en cape|Umhang|شنل;en defer|aufschieben|به تعویق انداختن;en offensive|beleidigend|توهین‌آمیز;en forgery|Fälschung|جعل;"
+            + "de Kosten|costs|هزینه‌ها;de Schulden|debts|بدهی‌ها;de Träne|tear|اشک;de Tropfen|drop|قطره;de Versprechen|promise|قول;"
             + "de Rahmen|frame|قاب;de Haken|hook|قلاب;de Rippe|rib|دنده;de Interpret|performer|اجراکننده;de Abort|toilet|مستراح;"
             + "en your|dein|مال تو;en so|so|این‌قدر;en right|richtig|درست;en because|weil|چون;"
             + "en leave|verlassen|ترک کردن;en someone|jemand|کسی;en left|links|چپ;en best|beste|بهترین;"

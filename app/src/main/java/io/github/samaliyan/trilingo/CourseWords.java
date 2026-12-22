@@ -47,7 +47,9 @@ final class CourseWords {
             + "normale süße weiße selbst arme erster stopp stimmt! wahnsinn! mensch posten vampir hexe rap tuktuk thaiboxen farm "
             + "cowboy macht mark sucht rum aerobic skript walken updaten checken chillen expat dolmetschen tv-studio "
             + "forschungsstation wintertyp dran ran au tschüs "
-            + "näher tagen zeugen angetan narren listen zwecke engen nahen lose rechte tote heilige diamanten lord major");
+            + "näher tagen zeugen angetan narren listen zwecke engen nahen lose rechte tote heilige diamanten lord major "
+            + "bist würde würdest würden würdet hätte hättest hätten hättet wäre wärst wären wärt müsste müssten möchte möchtest "
+            + "möchtet mochte mochten gesehen trank getrunken worden");
 
     /** English words of the lists not taught: forms of other words, names, and abbreviations. */
     private static final Set<String> SKIP_EN = set(

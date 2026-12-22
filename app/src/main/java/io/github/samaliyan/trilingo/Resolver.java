@@ -687,6 +687,9 @@ final class Resolver {
         // "es gibt" and "es geht" are no giving and going
         if (first.equals("es") && (verbs.contains("geben") || verbs.contains("gehen"))) return out;
         for (String v : verbs) {
+            // a form with an entry of its own is not the base form (du bist: sein; not "wounded": wound, wind)
+            String lemma = !pronoun || !w.contains(v) ? null : l == Lang.DE ? GermanVerbs.knownLemma(v) : EnglishVerbs.knownLemma(v);
+            if (lemma != null && !lemma.equals(v) && (l == Lang.DE ? deDict : enDict).exact(lemma) != null) add(out, lemma, q);
             if (reflexive) add(out, "sich " + v, q);
             add(out, v, q);
         }

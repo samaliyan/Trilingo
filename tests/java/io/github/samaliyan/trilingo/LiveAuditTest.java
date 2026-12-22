@@ -549,7 +549,7 @@ public class LiveAuditTest {
         l = de("schneien", g("snow", dj("schneien", "verb", "snow")), g("برف", null));
         eq("برف آمدن", l.result(Lang.FA).text, "schneien → برف آمدن, not برف (the noun)");
         l = de("schneit", g("snows", dj("schneien", "verb", "snow")), g("برف می بارد", null));
-        eq("برف می بارد", l.result(Lang.FA).text, "schneit: a fitting verb form stays");
+        eq("برف می‌بارد", l.result(Lang.FA).text, "schneit: a fitting verb form stays");
         l = de("regnen", g("rain", dj("regnen", "verb", "rain")), g("باران", null));
         eq("باران آمدن", l.result(Lang.FA).text, "regnen → باران آمدن, not باران");
         // the same for any verb the built-in dictionary lacks: the English dictionary's Persian verb (smell → بو کردن)
@@ -722,7 +722,7 @@ public class LiveAuditTest {
         // the answer a verb too: unchanged
         f.answers.put("sl=en&tl=fa", ge("سکسکه کردن", null));
         l = eng.translate("Schluckauf", Lang.DE, Services.GOOGLE, 1);
-        eq("سکسکه می کند", l.result(Lang.FA).text, "Schluckauf: no noun found, unchanged");
+        eq("سکسکه می‌کند", l.result(Lang.FA).text, "Schluckauf: no noun found, unchanged");
         // a word answered with the meaning of its umlaut twin (drucken → "press", drücken's): the dictionary's
         l = de("drucken", g("press", dj("drucken", "verb", "print")),
                 g("را فشار دادن", dj("drucken", "verb", "را فشار دادن|پرینت گرفتن|چاپ کردن")));

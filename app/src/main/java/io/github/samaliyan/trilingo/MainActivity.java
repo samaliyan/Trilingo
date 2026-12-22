@@ -861,7 +861,8 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             if (forms != null) content.addView(forms);
         }
 
-        boolean meaning = MeaningView.shows(l);
+        // (the explanation asks a server for the words: not for a text that stays on this phone)
+        boolean meaning = MeaningView.shows(l) && !OnDevice.staysHere(l);
         LinearLayout picture = column(), meaningBox = column();
         // Tablet or sideways: the two parts side by side; on a phone one below the other.
         LinearLayout first = content, second = content;

@@ -110,16 +110,16 @@ de|mit|mit|with|preposition:with,by,at,in,including,starring|با||with|با
 de|auf|auf|on|preposition:on,to,in,at,onto,upon,towards,toward;adverb:up|در||on|در
 de|noch|noch|still|adverb:yet,still,more,else;conjunction:nor|هنوز||still|هنوز
 de|gut|gut|good|adverb:well,fine,nicely,efficiently,safely;adjective:good,fine,nice,solid,beneficial,sharp,capable,keen|خوب||good|خوب
-de|schon|schon|already|adverb:already,yet,really,anyway,all right|در حال حاضر||already|دیگر
+de|schon|schon|already|adverb:already,yet,really,anyway,all right|در حال حاضر||already|قبلاً
 de|jetzt|jetzt|now|adverb:now,presently,nowadays|اکنون||now|اکنون
 de|doch|doch|but|adverb:but,nevertheless,though,after all,anyway,all the same;conjunction:but,yet,however,but still,except;particle:yes|اما||but|ولی
 de|bitte|bitten|please|noun:request,petition,plea,appeal,suit;verb:ask,beg|لطفا||please|لطفاً
 de|über|über|above|preposition:by,about,over,via,above,across,for,beyond;adverb:upward of|بالا||above|بالای
-de|gibt|geben|gives|verb:give,pass,hand,put,send,lend,serve,deal|می دهد||gives|می دهد
+de|gibt|geben|gives|verb:give,pass,hand,put,send,lend,serve,deal|می دهد||gives|می‌دهد
 de|hatte|haben|had|verb:have,have got,possess,hold,keep,own,come up with,meet with|داشت||had|داشت
 de|sagte|sagen|said|verb:say,tell,speak,mean,utter|گفت||said|گفت
 de|hör||listen||گوش کن||listen|گوش کن
-de|sieht|sehen|sees|verb:see,view,look,watch,look at,behold,witness,spot|می بیند||sees|می بیند
+de|sieht|sehen|sees|verb:see,view,look,watch,look at,behold,witness,spot|می بیند||sees|می‌بیند
 de|hin|hin|there|adjective:broken,kaput,bust;adverb:down the drain|وجود دارد||there|به آنجا
 de|warte|Warte|wait|noun:viewpoint,observation point|صبر کن||wait|صبر کردن
 de|schönen|schönen|beautiful|verb:brighten,dress up,clarify|زیبا||beautiful|زیبا
@@ -164,5 +164,5 @@ fa|شیر|شیر|milk|noun:milk,tap,valve,lion,faucet,plug|Milch||milk|Milch
 fa|کتاب|کتاب|book|noun:book,volume,jacket|Buch||book|Buch
 fa|خوب||good|adjective:good,well,nice,fine,OK,okay,pleasant,beautiful;adverb:well,fine,nobly,goodly,brawly|Gut||good|gut
 fa|خوردن||eat|verb:eat,drink,feed,devour,corrode,hit,gnaw,erode|essen||eat|essen
-fa|رفتم|رفتن|i went|verb:go,out,leave,come,betake,gang,sweep|Ich ging||i went|Ich ging
+fa|رفتم|رفتن|i went|verb:go,out,leave,come,betake,gang,sweep|Ich ging||I went|Ich ging
 fa|بخور|بخور|eat|noun:fumigation,pastil,pastille|essen||eat|essen

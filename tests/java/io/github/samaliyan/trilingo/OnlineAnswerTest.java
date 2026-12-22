@@ -257,6 +257,12 @@ public class OnlineAnswerTest {
         } finally {
             Engine.polish = before;
         }
+        // written as Persian and English are written
+        String[][] half = {{"می رود", "می\u200cرود"}, {"دیده می شود", "دیده می\u200cشود"}, {"او نمی داند و می رود", "او نمی\u200cداند و می\u200cرود"}, {"قلم ها", "قلم\u200cها"},
+                {"می و معشوق", "می و معشوق"}, {"قدیمی است", "قدیمی است"}, {"رسمی", "رسمی"}, {"نمی\u200cشود", "نمی\u200cشود"}};
+        for (String[] x : half) eq(x[1], Polish.halfSpace(x[0]), "the half space of " + x[0]);
+        String[][] small = {{"i went", "I went"}, {"so am i", "so am I"}, {"i'm tired", "I'm tired"}, {"i.e. this", "i.e. this"}, {"wi-fi is on", "wi-fi is on"}, {"in it", "in it"}};
+        for (String[] x : small) eq(x[1], Polish.capitalI(x[0]), "I in " + x[0]);
         System.out.println(checks + " checks, " + failures + " failures");
         if (failures > 0) System.exit(1);
     }
@@ -570,7 +576,7 @@ public class OnlineAnswerTest {
             String[] x = s.split("\\|");
             String got = fa(x[1], Lang.of(x[0]), x[2], x[3]);
             // (the dictionary writes لطفاً with its tanwin)
-            eq(x[3], got.equals("لطفاً") ? "لطفا" : got, x[1] + " stays a request");
+            eq(Polish.halfSpace(x[3]), got.equals("لطفاً") ? "لطفا" : got, x[1] + " stays a request");
         }
         // a verb asked for as such has the infinitive, though the service gives an order
         String[][] verbs = {{"en", "turn on", "einschalten", "روشن کن", "روشن کردن"}, {"en", "wake up", "aufwachen", "بیدار شو", "بیدار شدن"},

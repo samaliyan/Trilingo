@@ -105,8 +105,9 @@ final class Polish {
         // Persian written without its madda (امد for آمد): the spelling the Persian word list knows
         for (int i = 0; i < out.size(); i++) {
             Lookup.Result r = out.get(i);
-            if (r.lang != Lang.FA) continue;
-            Lookup.Result m = withMadda(r);
+            if (r.lang == Lang.DE) continue;
+            Lookup.Result m = r.lang == Lang.FA ? withMadda(r) : new Lookup.Result(r.lang, capitalI(r.text), r.senses);
+            if (r.lang == Lang.EN && m.text.equals(r.text)) continue;
             if (m != r) {
                 changed = true;
                 out.set(i, m);
@@ -135,7 +136,7 @@ final class Polish {
         Dict.Entry e = entry(l), base = verbOf(l);
         // a verb's form, or a word that is one too (said, felt; gone → رفته, not رفتن): the service's own pair, when it is
         // the verb's (sagte · گفت). A German form is shown as its English is (konnte → could · توانستن).
-        if (base != null && formPair(given, base) && (l.source == Lang.EN || !same(persianInfinitive(raw.text), fa.text)))
+        if (base != null && (l.source == Lang.EN || e == null) && formPair(given, base) && (l.source == Lang.EN || !same(persianInfinitive(raw.text), fa.text)))
             return with(l, fa, first(fa, raw));
         // a form of a noun read as a rare verb (hause → home · زندگی کردن)
         if (e == null && base == null && strayVerb(l, fa) && same(o.text, other(given).text) && persianInfinitive(raw.text) == null && matches(other(given), raw)) return with(l, fa, first(fa, raw));
@@ -615,10 +616,21 @@ final class Polish {
     private static final java.util.regex.Pattern PLURAL_SPACE =
             java.util.regex.Pattern.compile("([\\u0621-\\u064A\\u0671-\\u06D3\\u06FA-\\u06FC]) +(ها|های|هایی|هایم|هایت|هایش|هایمان|هایتان|هایشان)(?![\\u0600-\\u06FF])");
 
-    /** A Persian plural written with a space (قلم ها, آن ها) with the half space it is written with: قلم‌ها. */
+    /** می and نمی before a verb; not می, the wine (می و معشوق, می ناب). */
+    private static final java.util.regex.Pattern VERB_SPACE =
+            java.util.regex.Pattern.compile("(?<![\\u0600-\\u06FF\\u200C])(ن?می) +(?!(و|را|ناب)(?![\\u0600-\\u06FF]))(?=[\\u0621-\\u06CC])");
+
+    /** A Persian plural or verb written with a space (قلم ها, می رود) with the half space it is written with: قلم‌ها, می‌رود. */
     static String halfSpace(String fa) {
-        if (fa == null || fa.indexOf('ه') < 0) return fa;
-        return PLURAL_SPACE.matcher(fa).replaceAll("$1\u200c$2");
+        if (fa == null || fa.indexOf('ه') < 0 && fa.indexOf('م') < 0) return fa;
+        return VERB_SPACE.matcher(PLURAL_SPACE.matcher(fa).replaceAll("$1\u200c$2")).replaceAll("$1\u200c");
+    }
+
+    private static final java.util.regex.Pattern SMALL_I = java.util.regex.Pattern.compile("(?<![\\p{L}\\p{N}.'’/-])i(?=(['’](m|ve|ll|d))?( |$))");
+
+    /** The English "I", which the service writes small in a short answer (رفتم → "i went"). */
+    static String capitalI(String en) {
+        return en == null || en.indexOf(' ') < 0 || en.indexOf('i') < 0 ? en : SMALL_I.matcher(en).replaceAll("I");
     }
 
     /** Each word that starts with ا, unknown as it is but known with آ (امد → آمد, اخر → آخر). */

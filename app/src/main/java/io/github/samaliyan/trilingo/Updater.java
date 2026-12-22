@@ -368,6 +368,8 @@ final class Updater {
     /** A newer version found at the start and not answered yet: shown as a bar on the main screen. */
     private static volatile Offer waiting;
     private static final Object BAR = "update-bar";
+    /** The version the bar on this screen names. */
+    private Offer drawn;
 
     /**
      * The quiet bar at the top of the main screen while a new version waits: the learner came to look up a word, so no
@@ -381,10 +383,12 @@ final class Updater {
         LinearLayout root = (LinearLayout) first;
         View have = root.findViewWithTag(BAR);
         Offer o = waiting;
-        if (o == null || have != null) {
-            if (o == null && have != null) root.removeView(have);
-            return;
+        if (have != null) {
+            if (o != null && o == drawn) return;
+            root.removeView(have);                  // answered, or a newer version still
         }
+        if (o == null) return;
+        drawn = o;
         LinearLayout row = new LinearLayout(act);
         row.setTag(BAR);
         row.setGravity(android.view.Gravity.CENTER_VERTICAL);

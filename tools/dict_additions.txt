@@ -475,7 +475,7 @@ de	Flugzeug	en=noun:plane,aeroplane,airplane	fa=noun:هواپیما
 de	Gleis	en=noun:platform,track,rails	fa=noun:سکوی قطار,خط قطار,ریل
 de	Lebenslauf	en=noun:CV,résumé,curriculum vitae	fa=noun:رزومه,شرح حال
 de	Sehenswürdigkeit	en=noun:sight,place of interest,tourist attraction	fa=noun:جای دیدنی,جاذبه‌ی گردشگری
-de	Schnupfen	en=noun:cold,runny nose,sniffles	fa=noun:آبریزش بینی,زکام,سرماخوردگی
+de	Schnupfen	en=noun:cold,runny nose,sniffles	fa=noun:زکام,سرماخوردگی,آبریزش بینی
 de	fernsehen	en=verb:watch TV,watch television	fa=verb:تلویزیون تماشا کردن
 de	Nordsee	en=proper noun:North Sea	fa=proper noun:دریای شمال
 de	Ostsee	en=proper noun:Baltic Sea	fa=proper noun:دریای بالتیک
@@ -569,7 +569,7 @@ en	obviously	de=adverb:offensichtlich,natürlich	fa=adverb:معلوم است ک�
 en	clearly	de=adverb:eindeutig,deutlich,klar	fa=adverb:به‌روشنی,واضح است که
 en	hardly	de=adverb:kaum	fa=adverb:به‌سختی,تقریباً هیچ
 en	somehow	de=adverb:irgendwie	fa=adverb:به نوعی,یک‌جوری
-en	truly	de=adverb:wirklich,wahrhaftig	fa=adverb:به‌راستی,واقعاً
+en	truly	de=adverb:wirklich,wahrhaftig	fa=adverb:واقعاً,به‌راستی
 en	unfortunately	de=adverb:leider	fa=adverb:متأسفانه
 en	lately	de=adverb:in letzter Zeit	fa=adverb:این اواخر,جدیداً
 en	likely	de=adjective:wahrscheinlich;adverb:wahrscheinlich	fa=adjective:محتمل;adverb:به احتمال زیاد
@@ -751,7 +751,7 @@ en	tire	de=noun:Reifen;verb:ermüden	fa=noun:لاستیک;verb:خسته کردن
 en	tyre	de=noun:Reifen	fa=noun:لاستیک
 en	cab	de=noun:Taxi	fa=noun:تاکسی
 en	destiny	de=noun:Schicksal	fa=noun:سرنوشت,تقدیر
-en	dump	de=verb:abladen,wegwerfen,Schluss machen mit;noun:Müllkippe	fa=verb:دور انداختن,خالی کردن,رابطه را تمام کردن;noun:زباله‌دانی
+en	dump	de=verb:wegwerfen,abladen,Schluss machen mit;noun:Müllkippe	fa=verb:دور انداختن,خالی کردن,رابطه را تمام کردن;noun:زباله‌دانی
 en	warrant	de=noun:Haftbefehl,Durchsuchungsbefehl;verb:rechtfertigen	fa=noun:حکم بازداشت,حکم قضایی;verb:توجیه کردن
 en	highness	de=noun:Hoheit	fa=noun:والاحضرت
 en	politics	de=noun:Politik	fa=noun:سیاست
@@ -935,7 +935,7 @@ en	acceptable	de=adjective:akzeptabel,annehmbar	fa=adjective:قابل‌قبول
 en	spaceship	de=noun:Raumschiff	fa=noun:سفینه‌ی فضایی,سفینه
 en	audio	de=noun:Audio,Ton	fa=noun:صدا,فایل صوتی
 en	entertaining	de=adjective:unterhaltsam	fa=adjective:سرگرم‌کننده
-en	nursery	de=noun:Kindergarten,Krippe,Kinderzimmer	fa=noun:مهدکودک,اتاق بچه
+en	nursery	de=noun:Kindergarten,Kinderzimmer	fa=noun:مهدکودک,اتاق بچه
 en	dusty	de=adjective:staubig	fa=adjective:خاکی,گردوخاک‌گرفته
 en	splash	de=verb:spritzen;noun:Platschen	fa=verb:آب پاشیدن;noun:صدای شلپ
 en	mechanism	de=noun:Mechanismus	fa=noun:سازوکار,مکانیسم
@@ -2419,7 +2419,7 @@ de	sanieren	en=verb:renovate,refurbish	fa=verb:بازسازی اساسی کرد�
 de	einreichen	en=verb:submit,hand in	fa=verb:تحویل دادن,ارائه کردن
 de	entsorgen	en=verb:dispose of	fa=verb:دور انداختن اصولی
 de	anprobieren	en=verb:try on	fa=verb:پرو کردن,امتحان کردن لباس
-de	ausgleichen	en=verb:balance,compensate	fa=verb:جبران کردن,متعادل کردن
+de	ausgleichen	en=verb:compensate,balance	fa=verb:جبران کردن,متعادل کردن
 de	betreuen	en=verb:look after,care for	fa=verb:مراقبت کردن,رسیدگی کردن
 de	entziffern	en=verb:decipher	fa=verb:خواندن خط ناخوانا,رمزگشایی کردن
 de	zusagen	en=verb:accept,say yes	fa=verb:جواب مثبت دادن,قبول کردن
@@ -3193,8 +3193,8 @@ de	Akademiker	en=noun:university graduate,academic	fa=noun:تحصیل‌کرده
 de	Physiker	en=noun:physicist	fa=noun:فیزیک‌دان
 de	Kost	en=noun:food,diet	fa=noun:غذا,خوراک
 de	Konkurs	en=noun:bankruptcy	fa=noun:ورشکستگی
-de	ihnen	en=pronoun:them,to them	fa=pronoun:به آن‌ها,آن‌ها را
-de	Ihnen	en=pronoun:you,to you	fa=pronoun:به شما,شما را
+de	ihnen	en=pronoun:them,to them	fa=pronoun:به آن‌ها,برای آن‌ها
+de	Ihnen	en=pronoun:you,to you	fa=pronoun:به شما,برای شما
 de	ihre	en=pronoun:her,their	fa=pronoun:مال او,مال آن‌ها
 de	Ihre	en=pronoun:your	fa=pronoun:مال شما
 de	seine	en=pronoun:his,its	fa=pronoun:مال او,مال آن
@@ -3581,3 +3581,27 @@ de	Wette	en=noun:bet	fa=noun:شرط‌بندی
 de	Knoten	en=noun:knot,lump	fa=noun:گره,توده
 de	Falte	en=noun:wrinkle,fold,crease	fa=noun:چروک,چین
 de	Posten	en=noun:post,position,item	fa=noun:پست,سمت,قلم کالا
+de	bist	en=verb:are	fa=verb:هستی
+de	würde	en=verb:would;noun:dignity	fa=verb:فعل کمکی شرطی;noun:کرامت انسانی
+de	würdest	en=verb:would	fa=verb:فعل کمکی شرطی
+de	würden	en=verb:would	fa=verb:فعل کمکی شرطی
+de	würdet	en=verb:would	fa=verb:فعل کمکی شرطی
+de	hätte	en=verb:would have,had	fa=verb:می‌داشت
+de	hättest	en=verb:would have,had	fa=verb:می‌داشتی
+de	hätten	en=verb:would have,had	fa=verb:می‌داشتند
+de	hättet	en=verb:would have,had	fa=verb:می‌داشتید
+de	wäre	en=verb:would be,were	fa=verb:می‌بود
+de	wärst	en=verb:would be,were	fa=verb:می‌بودی
+de	wären	en=verb:would be,were	fa=verb:می‌بودند
+de	wärt	en=verb:would be,were	fa=verb:می‌بودید
+de	müsste	en=verb:would have to,should	fa=verb:می‌بایست,باید
+de	müssten	en=verb:would have to,should	fa=verb:می‌بایست,باید
+de	möchte	en=verb:would like,want,like	fa=verb:می‌خواهم
+de	möchtest	en=verb:would like,want,like	fa=verb:خواستن,مایل بودن
+de	möchtet	en=verb:would like,want,like	fa=verb:خواستن,مایل بودن
+de	mochte	en=verb:liked	fa=verb:دوست داشت
+de	mochten	en=verb:liked	fa=verb:دوست داشتند
+de	gesehen	en=adjective:seen	fa=adjective:دیده‌شده
+de	trank	en=verb:drank	fa=verb:نوشید
+de	getrunken	en=adjective:drunk	fa=adjective:نوشیده‌شده
+de	worden	en=verb:been	fa=verb:شده در جمله‌ی مجهول

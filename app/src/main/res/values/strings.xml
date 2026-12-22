@@ -268,9 +268,7 @@
     <string name="privacy_hint">What is sent over the internet, to whom and when</string>
     <string name="privacy_intro">Your saved words, history, progress and reader texts are kept on this phone. There is no account, no advertising and no analytics. To translate and to look things up, the app sends these over the internet:</string>
     <string name="privacy_translate">Text you translate → Google or MyMemory</string>
-    <string name="privacy_translate_text">What you type, say, scan, share, select in another app or open with the bubble goes to Google Translate. It goes to MyMemory if you choose that service, or when Google does not answer. While you type, a short pause is enough, and the first suggestion is looked up too. Words and sentences you tap in a text are sent in the same way.
-
-Saved words without a meaning, such as an imported list, are looked up there by the app itself.</string>
+    <string name="privacy_translate_text">What you type, say, scan, share, select in another app or open with the bubble goes to Google Translate. It goes to MyMemory if you choose that service, or when Google does not answer. While you type, a short pause is enough, and the first suggestion is looked up too. Words and sentences you tap in a text are sent in the same way.\n\nSaved words without a meaning, such as an imported list, are looked up there by the app itself.</string>
     <string name="privacy_word">The word → dictionaries and picture sites</string>
     <string name="privacy_word_text">For meanings, examples, recordings and pictures, the word you look up or review goes to Wiktionary, Wikipedia, Wikimedia Commons, the Free Dictionary API, Tatoeba, ARASAAC, Pixabay and Unsplash. Once a day the word of the day is sent for its picture; you can turn this off under Display.</string>
     <string name="privacy_check">A sentence you check → LanguageTool</string>
