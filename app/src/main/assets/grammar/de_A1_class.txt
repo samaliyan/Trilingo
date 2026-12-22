@@ -834,7 +834,7 @@ see: de-time-prepositions, de-place-prepositions, de-a1-dativ-prep, de-jobs, de-
 • خیابان → in: in der Goethestraße.
 • پیش کسی، در مطب یا آرایشگاه → bei: bei meiner Oma، beim Arzt، beim Friseur.
 • خانه‌ی خودت → zu Hause.
-• میان دو جا یا دو زمان → zwischen … und: zwischen Köln und Bonn، zwischen März und Mai.
+• میان دو جا → zwischen … und: zwischen Köln und Bonn (برای زمان هم هست: zwischen März und Mai).
 
 به کجا (Wohin?):
 • شهر و بیشتر کشورها → nach: nach Köln، nach Italien. کشور با حرف تعریف → in با Akkusativ: in die Schweiz، in die Türkei، in den Iran، in die USA.
@@ -902,7 +902,7 @@ Place (Wo?):
 • A street → in: in der Goethestraße.
 • At someone's, at the doctor's or the hairdresser's → bei: bei meiner Oma, beim Arzt, beim Friseur.
 • Your own home → zu Hause.
-• Between two places or two times → zwischen … und: zwischen Köln und Bonn, zwischen März und Mai.
+• Between two places → zwischen … und: zwischen Köln und Bonn (also for times: zwischen März und Mai).
 
 Where to (Wohin?):
 • A town and most countries → nach: nach Köln, nach Italien. A country with an article → in with the accusative: in die Schweiz, in die Türkei, in den Iran, in die USA.
@@ -952,7 +952,7 @@ Wann?
 • Tag, Wochenende, Tageszeit, Datum → am: am Montag, am Wochenende, am Abend, am dritten Mai. Aber: in der Nacht.
 • Monat, Jahreszeit → im: im Juli, im Winter. Jahr ohne Präposition: 2020 oder im Jahr 2020.
 • Immer zu dieser Zeit → montags, morgens, abends.
-• von … bis: von neun bis fünf. bis Freitag.
+• von … bis: von neun bis fünf. bis Freitag. zwischen März und Mai.
 • seit + Präsens: Ich wohne seit zwei Jahren hier.
 • vor zehn Jahren. vor dem Kurs, nach der Arbeit.
 • einmal pro Woche, jeden Tag. mit sechs Jahren.
@@ -961,7 +961,7 @@ Wo?
 • in Köln, in Spanien; in der Schweiz, in der Türkei, im Iran, in den USA.
 • auf Kreta. Hürth ist bei Köln. im Norden.
 • im Büro, in der Küche, in einem Hotel; auf dem Land, auf der Party; am Meer; in den Bergen; in der Goethestraße.
-• bei meiner Oma, beim Arzt. zu Hause. zwischen Köln und Bonn, zwischen März und Mai.
+• bei meiner Oma, beim Arzt. zu Hause. zwischen Köln und Bonn.
 
 Wohin?
 • nach Köln, nach Italien; in die Schweiz, in die Türkei, in den Iran.

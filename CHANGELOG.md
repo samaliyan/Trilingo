@@ -1,5 +1,20 @@
 # Changelog
 
+## 2.02 — 2026-12-22
+
+- **Notes: every small thing the course teaches, in one place.** Each Lektion has a "Notes" part (um with the time, am with the days, which article, which ending, what to watch out for), and each note can be ticked once you know it. "Everything in one place" shows all the notes of the book with filters: um, am, in, bei …; grammar and verbs; articles and plurals; numbers and time; words and phrases; everyday life and learning; and "only the notes not ticked yet". Ticks are part of a backup.
+- **The course is checked point by point** (about 1700 notes and words of the 12 Lektionen, then every word by a program). What was missing or only half there is now in the app, in its own words: twenty past and twenty to, erst for "only so far", vor and nach with a length of time, zwischen … und, bis + a town, names of peoples, das Rauchen, the friendly denn in questions, the countries of the capitals, and about 90 more notes, words and questions.
+- **Instructions in exercises**: a new word group in Lektion 1 with what a German course book tells you to do (ordnen Sie zu, unterstreichen, vergleichen, vorlesen, Lücke, Kästchen …).
+- **The book search finds what is meant**: "um" shows the word and the notes on um + time first, not Datum and zum; notes and grammar come before the questions; the text of the grammar lessons is searched too, and the line found is shown.
+- **Review is fair**:
+  - A typed answer that is another word is wrong, not "a small slip" (Kirsche for Kirche, zählen for zahlen).
+  - The answer can be undone (the arrow at the top), when the wrong button was tapped.
+  - After der, die or das you say yourself how well you knew the meaning.
+  - A plural is judged as in the Plurals drill; "die Tisch" is not heard as right; "I can't speak now" skips a speaking card without a bad mark.
+  - Extra practice does not move the review dates, and the days between reviews are calendar days.
+- **Saved words are not lost**: removing a word by its star, by a swipe or in a list can be undone. "essen" and "das Essen" (and about 600 more pairs with the same letters) are two words with their own meaning and progress.
+- hat upgedatet (not geupdatet), hat aufgehängt (not aufgehangen).
+
 ## 2.01 — 2026-12-22
 
 - **A word that is in no dictionary is not translated**: the translation service answers everything, writing an unknown word by its sound (nain → ناین, isch → ایش), reading it as another word (dange → "danger") or, for kumm, as Estonian, which the app turned into "cum" → تقدیر. Now such a word shows "… is not a word we know" with the words it may be (komm, Kamm …) and no meaning. The service's guess can still be asked for ("Translate it anyway"), marked as a guess, and it is not saved. This works for every word, in the main screen, the small window, the word card, scanned and tapped words and words from a text.

@@ -180,7 +180,7 @@ final class GermanVerbs {
      * ein|weichen is "to soak" (weichte ein).
      */
     private static final Set<String> WEAK_VERBS = new HashSet<>(Arrays.asList(
-            "begleiten", "bereiten", "verleiden", "behängen", "erhängen", "verhängen", "einweichen", "aufweichen",
+            "begleiten", "bereiten", "verleiden", "behängen", "erhängen", "verhängen", "aufhängen", "einweichen", "aufweichen",
             "erweichen", "durchweichen"));
     /** Old one-word spellings of two words: spazierengehen → ich gehe spazieren, bin spazieren gegangen. */
     private static final Map<String, String> TWO_WORDS = new HashMap<>();

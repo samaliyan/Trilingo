@@ -258,7 +258,7 @@ public final class ClassBookTest {
         Grammar g = grammar();
         String[][] taught = {{"um", "um acht Uhr"}, {"am", "am Montag"}, {"im", "im Sommer"}, {"bei", "bei Siemens"}, {"als", "als Koch"},
                 {"nach", "nach Hause"}, {"mit", "mit dem Bus"}, {"seit", "seit acht Jahren"}, {"vor", "vor der Arbeit"},
-                {"zwischen", "zwischen Bonn und Köln"}, {"für", "für meinen Hund"}, {"auf", "auf dem Balkon"}, {"denn", "Was kochst du denn"},
+                {"zwischen", "zwischen Bonn und Köln"}, {"für", "für meinen Hund"}, {"auf", "auf dem Balkon"}, {"denn", "Wo wohnst du denn"},
                 {"doch", "Das ist doch Reis"}, {"so um", "so um eins"}, {"ab", "ab 80 Euro"}, {"Lieblings", "der Lieblingsfilm"},
                 {"halb", "halb acht"}, {"zu Hause", "zu Hause"}, {"schon", "Es ist schon elf"}};
         for (String[] x : taught) {

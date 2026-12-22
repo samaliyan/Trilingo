@@ -25,7 +25,7 @@
 
 == 1 | Super! | معرفی خود: اسم، کشور، زبان‌ها، شماره تلفن و ایمیل | Introducing yourself: name, country, languages, phone number and e-mail
 grammar: de-pronouns-sein-haben, de-present-regular, de-gern-moegen, de-gender-articles, de-word-order-v2, de-questions, de-place-prepositions, de-numbers, de-alphabet-spelling, de-present-stem-change, de-sound-word-stress, de-sound-melody, de-sound-diphthongs, de-sound-letters, de-sound-ch, de-a1-which-word, de-a1-moechte-wuerde
-topics: @countries, @languages, @numbers, @personal, @capitals, @cities
+topics: @countries, @languages, @numbers, @personal, @capitals, @cities, @tasks
 dialogues: course-introductions, phone-number
 stories: Der erste Kurstag; Ankunft
 group: Sich vorstellen | معرفی خود | Introducing yourself
@@ -205,14 +205,14 @@ tip: کلمه‌های بین‌المللی هم حرف تعریف دارند: 
 tip: کشور و زبان را با هم یاد بگیرید: Deutschland – Deutsch، Frankreich – Französisch، Spanien – Spanisch، Polen – Polnisch، der Iran – Persisch. | Learn country and language together: Deutschland – Deutsch, Frankreich – Französisch, Spanien – Spanisch, Polen – Polnisch, der Iran – Persisch. | words
 tip: بیشتر کشورها حرف تعریف ندارند (aus Italien، in Polen)، ولی die Schweiz و der Iran دارند: aus der Schweiz، aus dem Iran، im Iran. | Most countries have no article (aus Italien, in Polen), but die Schweiz and der Iran do: aus der Schweiz, aus dem Iran, im Iran. | prep
 tip: Frau و Herr فقط با نام خانوادگی می‌آیند: Frau Keller، Herr Brandt؛ هیچ‌وقت با اسم کوچک. | Frau and Herr go only with the surname: Frau Keller, Herr Brandt; never with the first name. | words
-tip: شماره تلفن را رقم به رقم می‌خوانند؛ در ایمیل @ را «ät» و نقطه را Punkt می‌گویند. | Phone numbers are read digit by digit; in an e-mail address @ is said "ät" and the dot is "Punkt". | time
+tip: شماره تلفن را بیشتر رقم به رقم می‌خوانند، گاهی هم دو رقم دو رقم (23 = dreiundzwanzig)؛ در ایمیل @ را «ät» و نقطه را Punkt می‌گویند. | Phone numbers are mostly read digit by digit, sometimes in pairs (23 = dreiundzwanzig); in an e-mail address @ is said "ät" and the dot is "Punkt". | time
 tip: چند شکل بی‌قاعده: du heißt (نه heißst)، du sprichst و er spricht، ich bin، du bist، er ist، Sie sind. | Some irregular forms: du heißt (not heißst), du sprichst and er spricht, ich bin, du bist, er ist, Sie sind. | grammar
-tip: سلام رسمی بسته به وقت روز: Guten Morgen (صبح)، Guten Tag (بیشتر روز)، Guten Abend (عصر و شب)؛ خودمانی: Hallo یا Hi. موقع رفتن: Auf Wiedersehen (رسمی)، Tschüss (خودمانی)، Gute Nacht (پیش از خواب). | Formal greetings go by the time of day: Guten Morgen (morning), Guten Tag (most of the day), Guten Abend (evening); informal: Hallo or Hi. Leaving: Auf Wiedersehen (formal), Tschüss (informal), Gute Nacht (before bed). | words
+tip: سلام رسمی بسته به وقت روز: Guten Morgen (صبح)، Guten Tag (بیشتر روز)، Guten Abend (عصر و شب)؛ خودمانی: Hallo یا Hi. موقع رفتن: Auf Wiedersehen (رسمی)، Tschüss (خودمانی، ولی در مغازه هم زیاد می‌گویند)، Gute Nacht (پیش از خواب). | Formal greetings go by the time of day: Guten Morgen (morning), Guten Tag (most of the day), Guten Abend (evening); informal: Hallo or Hi. Leaving: Auf Wiedersehen (formal), Tschüss (informal, but common in shops too), Gute Nacht (before bed). | words
 tip: کشورهای جمع هم حرف تعریف دارند: in den USA، aus den Niederlanden؛ die Türkei هم: in der Türkei؛ برای ایران هر دو درست است: aus Iran و aus dem Iran. | Plural countries keep their article too: in den USA, aus den Niederlanden; so does die Türkei: in der Türkei; for Iran both are right: aus Iran and aus dem Iran. | prep
 tip: اسم زبان با حرف بزرگ است (Ich spreche Deutsch) و صفتش با حرف کوچک (das deutsche Brot)؛ بیشتر زبان‌ها با ‎-isch‎ تمام می‌شوند، ولی Deutsch و Hindi نه. حرف تعریف اسم زبان das است و جمع ندارد: das Griechisch. | A language has a capital letter (Ich spreche Deutsch), its adjective a small one (das deutsche Brot); most languages end in -isch, but not Deutsch and Hindi. The noun takes das and has no plural: das Griechisch. | nouns
 tip: اسمِ اهل یک شهر با ‎-er‎ ساخته می‌شود و برای زن با ‎-erin‎: Köln – der Kölner – die Kölnerin؛ جمع مذکرش عوض نمی‌شود: zwei Kölner. | The name for someone from a city ends in -er, for a woman in -erin: Köln – der Kölner – die Kölnerin; the masculine plural does not change: zwei Kölner. | nouns
 tip: کلمه‌های تازه را گروهی یاد بگیرید: همه‌ی لباس‌ها با هم، همه‌ی خوراکی‌ها با هم، همه‌ی وسیله‌های نقلیه با هم. | Learn new words in groups: all clothes together, all food words together, all means of transport together. | life
-tip: در تمرین‌ها: Ergänzen Sie (کامل کنید)، Ordnen Sie zu (به هم وصل کنید)، Kreuzen Sie an (ضربدر بزنید)، Unterstreichen Sie (زیرش خط بکشید)؛ zu zweit یعنی دو نفری، zu dritt سه نفری و alle im Kurs همه‌ی کلاس. | In exercises: Ergänzen Sie (complete), Ordnen Sie zu (match), Kreuzen Sie an (tick), Unterstreichen Sie (underline); zu zweit means in pairs, zu dritt in groups of three and alle im Kurs the whole class. | life
+tip: در تمرین‌ها: Ergänzen Sie (کامل کنید)، Ordnen Sie zu (به هم وصل کنید)، Kreuzen Sie an (ضربدر بزنید)، Unterstreichen Sie (زیرش خط بکشید)؛ zu zweit یعنی دو نفری، zu dritt سه نفری و alle im Kurs همه‌ی کلاس. بقیه‌ی دستورها در گروه «دستورهای تمرین» در بخش Words است. | In exercises: Ergänzen Sie (complete), Ordnen Sie zu (match), Kreuzen Sie an (tick), Unterstreichen Sie (underline); zu zweit means in pairs, zu dritt in groups of three and alle im Kurs the whole class. The others are in the group "Instructions in exercises" under Words. | life
 tip: انگلیسی با حدود یک و نیم میلیارد نفر پرگوینده‌ترین زبان دنیاست؛ چینی با نزدیک یک میلیارد نفر بیشترین گویشور بومی را دارد و آلمانی زبان مادری حدود ۱۰۰ میلیون نفر است. | English is the language with the most speakers, about 1.5 billion; Chinese has the most native speakers, almost a billion, and German is the mother tongue of about 100 million people. | life
 
 == 2 | Menschen | حال و احوال، خداحافظی، خانواده، دوستان و سن | How are you, saying goodbye, family, friends and age
@@ -381,9 +381,9 @@ tip: ضمیر از حرف تعریف پیروی می‌کند: برای der Hund
 tip: شکل مؤنث بیشتر شغل‌ها و آدم‌ها با ‎-in‎ ساخته می‌شود: der Freund – die Freundin، der Kollege – die Kollegin؛ جمعش با ‎-nen‎ است: die Freundinnen. | Most female forms of jobs and people end in -in: der Freund – die Freundin, der Kollege – die Kollegin; the plural ends in -nen: die Freundinnen. | nouns
 tip: das Handy یعنی تلفن همراه (در انگلیسی handy این معنی را ندارد)؛ das Smartphone، die App و der Laptop را هم با حرف تعریف یاد بگیرید. | das Handy means mobile phone (English "handy" does not); learn das Smartphone, die App and der Laptop with their articles too. | words
 tip: در عددهای آلمانی یکان اول می‌آید: 21 = einundzwanzig؛ و مراقب املای sechzehn، siebzehn، dreißig، sechzig و siebzig باشید. | In German numbers the unit comes first: 21 = einundzwanzig; watch the spelling of sechzehn, siebzehn, dreißig, sechzig and siebzig. | time
-tip: بعد از Wie geht's? با du بگویید Und dir? و با Sie بگویید Und Ihnen?؛ ولی بعد از اسم، شهر یا کشور Und du? و Und Sie? درست است. Auf Wiedersehen رسمی است و Tschüss خودمانی. | After "Wie geht's?" say "Und dir?" with du and "Und Ihnen?" with Sie; but after a name, a city or a country it is "Und du?" and "Und Sie?". Auf Wiedersehen is formal and Tschüss is informal. | words
+tip: بعد از Wie geht's? با du بگویید Und dir? و با Sie بگویید Und Ihnen?؛ ولی بعد از اسم، شهر یا کشور Und du? و Und Sie? درست است. | After "Wie geht's?" say "Und dir?" with du and "Und Ihnen?" with Sie; but after a name, a city or a country it is "Und du?" and "Und Sie?". | words
 tip: und چیزی را اضافه می‌کند (Tee und Kaffee: هر دو)؛ oder یعنی یکی از دو (Tee oder Kaffee? کدام‌یک؟). | und adds (Tee und Kaffee: both); oder gives a choice (Tee oder Kaffee? which one?). | words
-tip: اگر فاعل اسم جمع باشد، فعل همان شکل sie (آن‌ها) را می‌گیرد: Meine Eltern wohnen in Köln. / Die Kinder sind zehn. | A plural noun as the subject takes the sie (they) form of the verb: Meine Eltern wohnen in Köln. / Die Kinder sind zehn. | grammar
+tip: اگر فاعل اسم جمع باشد، فعل همان شکل sie (آن‌ها) را می‌گیرد: Meine Eltern wohnen in Köln. / Die Kinder spielen. | A plural noun as the subject takes the sie (they) form of the verb: Meine Eltern wohnen in Köln. / Die Kinder spielen. | grammar
 tip: denn در سؤال معنی جدایی ندارد؛ فقط سؤال را دوستانه‌تر یا کنجکاوانه‌تر می‌کند و وسط جمله می‌آید: Wo wohnst du denn? | In a question denn has no meaning of its own; it only makes the question friendlier or more curious and stands in the middle of the sentence: Wo wohnst du denn? | words
 tip: Das ist برای یک نفر یا یک چیز است و Das sind برای چند تا: Das ist mein Kollege. / Das sind meine Kollegen. سؤالش: Wer ist das? و Wer sind die? | Das ist is for one person or thing, Das sind for more than one: Das ist mein Kollege. / Das sind meine Kollegen. The questions are Wer ist das? and Wer sind die? | grammar
 tip: برای صفحه و درس، عدد ساده بعد از اسم و بدون حرف تعریف می‌آید: Seite zehn (صفحه‌ی ده)، Lektion zwei (درس دو). | For a page or a lesson the plain number comes after the noun, without an article: Seite zehn (page ten), Lektion zwei (lesson two). | time
@@ -453,6 +453,7 @@ word: die Spaghetti | اسپاگتی | spaghetti | | Lebensmittel
 word: die Suppe | سوپ، آش | soup | Suppen | Lebensmittel
 word: der Zucker | شکر | sugar | - | Lebensmittel
 word: der Obstsalat | سالاد میوه | fruit salad | Obstsalate | Lebensmittel
+word: scharf | تند (غذا)؛ تیز (چاقو) | hot, spicy; sharp | | Lebensmittel
 word: einkaufen | خرید کردن (جداشدنی: Ich kaufe heute ein.) | to go shopping (separable: Ich kaufe heute ein.) | | Einkaufen
 word: kaufen | خریدن | to buy | | Einkaufen
 word: brauchen | لازم داشتن، احتیاج داشتن | to need | | Einkaufen
@@ -468,6 +469,7 @@ word: der Markt | بازار، بازار روز | market | Märkte | Einkaufen
 word: die Einkaufsliste | فهرست خرید | shopping list | Einkaufslisten | Einkaufen
 word: das Angebot | حراج، پیشنهاد ویژه | special offer | Angebote | Einkaufen
 word: einkaufen gehen | به خرید رفتن | to go out shopping | | Einkaufen
+word: die Werbung | تبلیغ، آگهی | advertising, advert | - | Einkaufen
 word: das Kilo | کیلو | kilo | | Wie viel?
 word: das Gramm | گرم | gram | Gramm | Wie viel?
 word: der Liter | لیتر | litre | Liter | Wie viel?
@@ -499,6 +501,8 @@ word: frühstücken | صبحانه خوردن | to have breakfast | | Frühstüc
 word: das Frühstück | صبحانه | breakfast | | Frühstück
 word: zum Frühstück | برای صبحانه، سر صبحانه | for breakfast | | Frühstück
 word: mit | با | with | | Frühstück
+word: das Würstchen | سوسیس | sausage | Würstchen | Frühstück
+word: der Speck | بیکن، چربی و گوشت نمک‌سود خوک | bacon | - | Frühstück
 word: haben | داشتن | to have | | Weitere Wörter
 word: kochen | آشپزی کردن، پختن | to cook | | Weitere Wörter
 word: sagen | گفتن | to say | | Weitere Wörter
@@ -527,6 +531,7 @@ word: für | برای | for | | Weitere Wörter
 word: als | به‌عنوانِ (als Gast: به‌عنوان مهمان) | as | | Weitere Wörter
 word: wir | ما | we | | Weitere Wörter
 word: ihr | شما (جمع، خودمانی) | you (plural, informal) | | Weitere Wörter
+word: sowieso | به هر حال، در هر صورت (Ich gehe sowieso einkaufen.) | anyway | | Weitere Wörter
 word: die Farbe | رنگ | colour | Farben | Farben
 word: die Lieblingsfarbe | رنگ محبوب | favourite colour | Lieblingsfarben | Farben
 word: der Regenbogen | رنگین‌کمان | rainbow | Regenbögen | Farben
@@ -572,16 +577,16 @@ ask: Schmeckt dir das? | Ja, das schmeckt mir. | مزه‌اش را دوست د�
 ask: Was ist deine Lieblingsfarbe? | Meine Lieblingsfarbe ist Rot. | رنگ محبوبت چیست؟ | What is your favourite colour?
 ask: Ist die Paprika rot? | Nein, die Paprika ist grün. | فلفل دلمه‌ای قرمز است؟ | Is the pepper red?
 ask: Isst du gerne Gemüse? | Ja, ich esse oft Gemüse. | سبزیجات دوست داری؟ | Do you like vegetables?
-tip: بعد از عددِ بیشتر از یک، اسم جمع می‌آید: drei Orangen، vier Äpfel؛ و حرف تعریف جمع همیشه die است: das Ei – die Eier. | After a number above one the noun is plural: drei Orangen, vier Äpfel; the plural article is always die: das Ei – die Eier. | nouns
+tip: بعد از عددِ بیشتر از یک، اسم جمع می‌آید: drei Orangen، vier Äpfel؛ ولی Euro، Kilo، Gramm و Liter عوض نمی‌شوند: drei Euro، zwei Kilo Tomaten. | After a number above one the noun is plural: drei Orangen, vier Äpfel; but Euro, Kilo, Gramm and Liter do not change: drei Euro, zwei Kilo Tomaten. | nouns
 tip: حرف تعریف خوراکی‌ها را حفظ کنید: der Käse، der Reis، der Honig؛ das Brot، das Obst، das Gemüse؛ die Butter، die Milch، die Wurst. | Learn the articles of food words: der Käse, der Reis, der Honig; das Brot, das Obst, das Gemüse; die Butter, die Milch, die Wurst. | nouns
 tip: بعد از واحدها von نمی‌آید: ein Kilo Tomaten، eine Flasche Wasser، ein Liter Milch، 200 Gramm Käse. | No "von" after units: ein Kilo Tomaten, eine Flasche Wasser, ein Liter Milch, 200 Gramm Käse. | grammar
 tip: در قیمت ویرگول می‌گذارند و سنت را بعد از Euro و بدون کلمه‌ی Cent می‌خوانند: 3,40 € = drei Euro vierzig؛ Euro هم بعد از عدد جمع بسته نمی‌شود. | Prices use a comma and the cents come after "Euro" without the word "Cent": 3,40 € = drei Euro vierzig; "Euro" takes no plural after a number. | time
 tip: در اسم مرکب، جزء آخر حرف تعریف را تعیین می‌کند: die Milch + der Kaffee = der Milchkaffee؛ die Orange + der Saft = der Orangensaft. | In a compound noun the last part decides the article: die Milch + der Kaffee = der Milchkaffee; die Orange + der Saft = der Orangensaft. | nouns
 tip: شکل‌های بی‌قاعده: du isst، er isst، ولی ihr esst؛ du hast، er hat؛ ihr seid. امرِ essen می‌شود: Iss! | Irregular forms: du isst, er isst, but ihr esst; du hast, er hat; ihr seid; the imperative of essen is "Iss!" | grammar
 tip: ihr seid (از فعل sein: شما هستید) را با seit (از … تا حالا) اشتباه نکنید؛ تلفظشان یکی است: Ihr seid müde. / seit zwei Jahren. | Do not mix up ihr seid (sein: you are) and seit (since, for); they sound the same: Ihr seid müde. / seit zwei Jahren. | grammar
-tip: die دو کار دارد: حرف تعریف اسم مؤنث مفرد (die Banane) و حرف تعریف همه‌ی اسم‌های جمع، با هر جنسی (der Apfel – die Äpfel، das Ei – die Eier). | die has two jobs: the article of a feminine noun (die Banane) and of every plural, of any gender (der Apfel – die Äpfel, das Ei – die Eier). | nouns
+tip: die دو کار دارد: حرف تعریف اسم مؤنث مفرد (die Banane) و حرف تعریف همه‌ی اسم‌های جمع، با هر جنسی (der Apfel – die Äpfel، das Ei – die Eier)؛ فقط در Dativ جمع den می‌شود. | die has two jobs: the article of a feminine noun (die Banane) and of every plural, of any gender (der Apfel – die Äpfel, das Ei – die Eier); only in the dative plural it is den. | nouns
 tip: توصیه با فعل امر و viel (زیاد)، wenig (کم) یا kein (هیچ): Trink viel Tee! Iss wenig Zucker! Kaufen Sie keine Cola! | Advice with the imperative and viel (a lot), wenig (little) or kein (none): Trink viel Tee! Iss wenig Zucker! Kaufen Sie keine Cola! | grammar
-tip: قید تکرار و gerne با هم می‌آیند: Ich esse oft und gerne Reis. / Ich trinke nie Kaffee (nie خودش منفی است). gerne هم مثل oft می‌تواند اول جمله بیاید؛ فعل باز هم دوم است: Gerne koche ich Suppe. | Frequency words and gerne go together: Ich esse oft und gerne Reis. / Ich trinke nie Kaffee (nie is negative already). Like oft, gerne can also start the sentence; the verb is still second: Gerne koche ich Suppe. | grammar
+tip: قید تکرار و gerne با هم می‌آیند: Ich esse oft und gerne Reis. / Ich trinke nie Kaffee (nie خودش منفی است). | Frequency words and gerne go together: Ich esse oft und gerne Reis. / Ich trinke nie Kaffee (nie is negative already). | grammar
 tip: در فرهنگ لغت جمع کوتاه نوشته می‌شود: die Tomate, ‎-n‎ یعنی Tomaten؛ der Saft, ‎¨-e‎ یعنی Säfte (اوملاوت و e)؛ das Messer, - یعنی بدون تغییر؛ m، f و n یعنی مذکر، مؤنث و خنثی؛ SUBST یا Substantiv یعنی اسم (= Nomen). | A dictionary writes the plural in short: die Tomate, -n is Tomaten; der Saft, ¨-e is Säfte (umlaut and e); das Messer, - stays the same; m, f and n mean masculine, feminine and neuter; SUBST or Substantiv means noun (= Nomen). | life
 tip: بعد از gehen فعل دوم به شکل مصدر در آخر جمله می‌آید: Wir gehen heute einkaufen. Gehst du morgen joggen? | After gehen the second verb is an infinitive at the end of the sentence: Wir gehen heute einkaufen. Gehst du morgen joggen? | grammar
 tip: ‎Lieblings-‎ به اول هر اسمی می‌چسبد و یعنی «محبوب»؛ یک کلمه می‌شود و حرف تعریف همان اسم می‌ماند: der Film – der Lieblingsfilm، das Brot – mein Lieblingsbrot، die Suppe – meine Lieblingssuppe. | Lieblings- is joined to the front of any noun and means "favourite"; it makes one word and keeps the noun's article: der Film – der Lieblingsfilm, das Brot – mein Lieblingsbrot, die Suppe – meine Lieblingssuppe. | nouns
@@ -714,7 +719,7 @@ can: پرسیدن و گفتن ساعت به شکل رسمی و خودمانی، 
 can: نام بردن وسایل اداری، کامپیوتری و کاری و گفتن اینکه چه دارید یا لازم دارید | Name office, computer and work things and say what you have or need
 can: راهکارهای کلاس: پرسیدن کلمه‌ی آلمانی و املا، و خواهش برای آهسته‌تر حرف زدن یا هجی کردن | Classroom strategies: ask for the German word and the spelling, and ask someone to speak more slowly or to spell
 can: پرسیدن و نوشتن اطلاعات تماس برای کارت ویزیت، حتی بدون فعل (Deine Nummer, bitte. / Ihre Nummer, bitte.) | Ask for and write down contact details for a business card, even without a verb (Deine Nummer, bitte. / Ihre Nummer, bitte.)
-can: خواندن و گفتن قیمت‌های بالای ۱۰۰ و نظر دادن درباره‌ی قیمت (nicht teuer، richtig cool) | Read and say prices over 100 and give your opinion on the price (nicht teuer, richtig cool)
+can: خواندن و گفتن قیمت‌های بالای ۱۰۰ و نظر دادن درباره‌ی یک وسیله و قیمتش (nicht teuer، richtig cool) | Read and say prices over 100 and give your opinion on a thing and its price (nicht teuer, richtig cool)
 can: انتخاب یک محصول یا تعرفه، مثلاً در چت پشتیبانی | Choose a product or a tariff, for example in a support chat
 can: توصیف روال روزانه با ساعت و فعل‌های جداشدنی | Describe your daily routine with times and separable verbs
 can: نوشتن وضعیت واتس‌اپ، یک پروفایل کوتاه کاری، متنی کوتاه درباره‌ی یک آدم مشهور و یک مصاحبه‌ی نقش‌آفرینی | Write a WhatsApp status, a short work profile, a short text about a famous person and a role-play interview
@@ -758,7 +763,7 @@ tip: ۱۰۱ می‌شود hunderteins (eins آخر عدد است و s دارد)�
 tip: در کلاس: Sprechen Sie bitte langsamer! / Buchstabieren Sie bitte! / Noch einmal, bitte. برای شروع سؤال: Entschuldige, … (به du) یا Entschuldigen Sie, … (به Sie). نشانه‌ها: Punkt (.)، Komma (,)، Doppelpunkt (:). وقتی دیر شده: So spät! | In class: Sprechen Sie bitte langsamer! / Buchstabieren Sie bitte! / Noch einmal, bitte. To start a question: Entschuldige, … (to du) or Entschuldigen Sie, … (to Sie). Signs: Punkt (.), Komma (,), Doppelpunkt (:). When it is late: So spät! | words
 tip: ساعت یک دو شکل دارد: Es ist ein Uhr یا Es ist eins؛ با دقیقه eins می‌آید: fünf nach eins، Viertel vor eins. | One o'clock has two forms: Es ist ein Uhr or Es ist eins; with minutes it is eins: fünf nach eins, Viertel vor eins. | time
 tip: کجا کار می‌کنی؟ bei + اسم شرکت (bei Siemens، bei der Post)، im یا in der + جا (im Büro، in der Schule)، zu Hause؛ شغل با als و بدون حرف تعریف (als Koch)؛ برای کسی با für (für eine Firma). | Where do you work? bei + a company (bei Siemens, bei der Post), im or in der + a place (im Büro, in der Schule), zu Hause; your job with als and no article (als Koch); for someone with für (für eine Firma). | prep
-tip: doch در جمله‌ی خبری یعنی «معلوم است دیگر!» و denn فقط سؤال را دوستانه‌تر می‌کند؛ هیچ‌کدام لازم نیست ترجمه شوند: Was kochst du denn? – Das ist doch Reis! | In a statement doch means "as you can see", and denn only makes a question friendlier; neither needs a translation: Was kochst du denn? – Das ist doch Reis! | words
+tip: doch در جمله‌ی خبری یعنی «معلوم است دیگر!» و لازم نیست ترجمه شود: Was ist das? – Das ist doch Reis! | In a statement doch means "as you can see" and needs no translation: Was ist das? – Das ist doch Reis! | words
 tip: so um یعنی «حدودِ» و بیشتر در گفتار می‌آید: Ich esse so um eins؛ شکل دیگر: gegen eins. | so um means "around" and is mostly spoken: Ich esse so um eins; another way: gegen eins. | prep
 tip: قیمتِ ماهانه با im Monat می‌آید: Der Tarif kostet 12 Euro im Monat (ماهی ۱۲ یورو). | A monthly price takes im Monat: Der Tarif kostet 12 Euro im Monat (12 euros a month). | time
 
@@ -935,8 +940,8 @@ tip: برای Wohin? حرف تعریف را بدانید: der Park – in den Pa
 tip: جنس واحدهای زمان: die Minute، die Stunde، die Woche؛ ولی der Tag، der Monat، das Jahr و das Wochenende. | Genders of time words: die Minute, die Stunde, die Woche; but der Tag, der Monat, das Jahr and das Wochenende. | nouns
 tip: شکل‌های بی‌قاعده را حفظ کنید: du triffst، du liest، du fährst، er sieht fern، er lädt ein، ich weiß، ich kann، ich muss. | Learn the irregular forms: du triffst, du liest, du fährst, er sieht fern, er lädt ein, ich weiß, ich kann, ich muss. | grammar
 tip: morgens، mittags و abends با حرف کوچک و ‎-s‎ یعنی «معمولاً در این وقت روز»؛ der Abend اسم است و با حرف بزرگ نوشته می‌شود. | morgens, mittags and abends (small letter, -s) mean "usually at this time of day"; der Abend is a noun and has a capital letter. | time
-tip: Wohin? همیشه حرف اضافه می‌خواهد: Ich gehe in den Park (نه Ich gehe Park)؛ با اسم جمع بدون حرف تعریف: Ich gehe gern in Konzerte. | Wohin? always needs a preposition: Ich gehe in den Park (not Ich gehe Park); with a plural and no article: Ich gehe gern in Konzerte. | prep
-tip: waschen: du wäschst، er wäscht؛ treffen: du triffst، er trifft (e → i و ff می‌ماند)؛ wir و ihr و sie همیشه باقاعده‌اند: wir treffen. | waschen: du wäschst, er wäscht; treffen: du triffst, er trifft (e → i, still ff); wir, ihr and sie stay regular: wir treffen. | grammar
+tip: با اسم یک جا، جواب Wohin? حرف اضافه می‌خواهد: Ich gehe in den Park (نه Ich gehe Park)؛ با اسم جمع بدون حرف تعریف: Ich gehe gern in Konzerte. | With the name of a place, an answer to Wohin? needs a preposition: Ich gehe in den Park (not Ich gehe Park); with a plural and no article: Ich gehe gern in Konzerte. | prep
+tip: waschen: du wäschst، er/sie wäscht؛ treffen: du triffst، er/sie trifft (e → i و ff می‌ماند)؛ شکل‌های جمع باقاعده‌اند: wir treffen، ihr trefft، sie treffen (آن‌ها). | waschen: du wäschst, er/sie wäscht; treffen: du triffst, er/sie trifft (e → i, still ff); the plural forms stay regular: wir treffen, ihr trefft, sie treffen (they). | grammar
 tip: فعل‌های وجهی برای ich و er پایانه ندارند: ich kann، er muss (نه ich müss یا er musst)؛ جمع‌ها کامل‌اند: wir können، sie müssen. | Modal verbs have no ending for ich and er: ich kann, er muss (not ich müss or er musst); the plural forms are full: wir können, sie müssen. | grammar
 tip: machen یا spielen؟ Sport، Yoga و Aerobic با machen می‌آیند (Ich mache Yoga)؛ بازی، ورزش با توپ و ساز با spielen: Computerspiele spielen، Golf spielen، Klavier spielen. | machen or spielen? Sport, Yoga and Aerobic take machen (Ich mache Yoga); games, ball sports and instruments take spielen: Computerspiele spielen, Golf spielen, Klavier spielen. | words
 tip: viel و wenig هم با فعل می‌آیند و هم با اسم: Ich lese viel (زیاد می‌خوانم)؛ Sie hat wenig Zeit (وقتِ کمی دارد). | viel and wenig go with a verb or with a noun: Ich lese viel (I read a lot); Sie hat wenig Zeit (she has little time). | grammar
@@ -1029,6 +1034,7 @@ word: das Bett | تخت | bed | Betten | Möbel
 word: die Mikrowelle | مایکروویو | microwave | Mikrowellen | Möbel
 word: der Kühlschrank | یخچال | fridge | Kühlschränke | Möbel
 word: die Dusche | دوش (حمام) | shower | Duschen | Möbel
+word: hängen | آویزان بودن؛ آویزان کردن | to hang | | Möbel
 word: die Wohnung | آپارتمان، خانه | flat, apartment | Wohnungen | Wohnen
 word: das Appartement | آپارتمان کوچک | small flat, studio | Appartements | Wohnen
 word: die WG | خانه‌ی اشتراکی (هم‌خانه‌ها)؛ کوتاه‌شده‌ی die Wohngemeinschaft | flat share; short for die Wohngemeinschaft | WGs | Wohnen
@@ -1078,7 +1084,7 @@ ask: Wohnst du ganz oben? | Nein, in der zweiten Etage. | طبقه‌ی آخر �
 ask: Kann man hier persisch essen? | Ja, im Zentrum gibt es ein Restaurant. | این‌جا می‌شود غذای ایرانی خورد؟ | Can you get Persian food here?
 ask: Und bei euch? Gibt es da ein Kino? | Nein, bei uns gibt es kein Kino. | شهر شما چطور؟ آنجا سینما هست؟ | What about where you live? Is there a cinema?
 tip: بیشتر اتاق‌ها خنثی‌اند: das Zimmer، das Wohnzimmer، das Schlafzimmer، das Bad؛ ولی die Küche مؤنث است. | Most rooms are neuter: das Zimmer, das Wohnzimmer, das Schlafzimmer, das Bad; but die Küche is feminine. | nouns
-tip: دو Bank داریم: die Bank – die Banken (بانک) و die Parkbank – die Parkbänke (نیمکت پارک). | There are two "Bank" words: die Bank – die Banken (bank) and die Parkbank – die Parkbänke (park bench). | words
+tip: دو کلمه‌ی Bank داریم: die Bank – die Banken (بانک) و die Bank – die Bänke (نیمکت، مثلاً die Parkbank). | There are two words "Bank": die Bank – die Banken (bank) and die Bank – die Bänke (bench, for example die Parkbank). | words
 tip: in der Stadt (در شهر) در برابر auf dem Land (در روستا، بیرون شهر)؛ auf der Party، auf dem Balkon، auf der Straße، auf der Couch، auf der Parkbank و auf dem Baum هم با auf می‌آیند، ولی im Bett. برای ایستگاه auf dem Bahnhof و am Bahnhof هر دو هست. | in der Stadt (in town) versus auf dem Land (in the country); auf der Party, auf dem Balkon, auf der Straße, auf der Couch, auf der Parkbank and auf dem Baum also take auf, but im Bett. For the station you can say auf dem Bahnhof or am Bahnhof. | prep
 tip: Wo? جا را می‌پرسد: Ich bin im Kino؛ Wohin? جهت را می‌پرسد: Ich gehe ins Kino. | Wo? asks for a place: Ich bin im Kino; Wohin? asks for a direction: Ich gehe ins Kino. | prep
 tip: die Möbel همیشه جمع است؛ جمع‌های مهم: das Haus – die Häuser، der Stuhl – die Stühle، der Schrank – die Schränke، der Garten – die Gärten. | die Möbel is always plural; key plurals: das Haus – die Häuser, der Stuhl – die Stühle, der Schrank – die Schränke, der Garten – die Gärten. | nouns
@@ -1287,7 +1293,7 @@ tip: سال‌ها: 1994 = neunzehnhundertvierundneunzig و 2009 = zweitausendne
 tip: heiß (داغ) قوی‌تر از warm (گرم و مطبوع) است؛ ledig یعنی مجرد و verheiratet یعنی متأهل؛ das Abitur را بسته به ایالت بعد از ۱۲ یا ۱۳ سال مدرسه می‌گیرند و در اتریش و سوئیس اسمش die Matura است. | heiß (hot) is stronger than warm; ledig means single and verheiratet married; you get das Abitur after 12 or 13 years of school, depending on the state, and in Austria and Switzerland it is called die Matura. | words
 tip: مسیر: von Bremen nach Dresden (از … به …)؛ زمان: von Montag bis Freitag؛ حد بالا: bis 25 Grad (تا ۲۵ درجه)؛ میان دو جا: zwischen Bonn und Köln. | A route: von Bremen nach Dresden; a time: von Montag bis Freitag; an upper limit: bis 25 Grad; between two places: zwischen Bonn und Köln. | prep
 tip: دما: plus 5 Grad یا فقط 5 Grad، ولی minus 3 Grad؛ Grad مفرد می‌ماند: Es sind 30 Grad (نه 30 Grade). | Temperature: plus 5 Grad or just 5 Grad, but minus 3 Grad; Grad stays singular: Es sind 30 Grad (not 30 Grade). | time
-tip: auf برای سطح‌ها و جاهای باز: auf dem Bett، auf der Autobahn، auf einem Bauernhof؛ فرودگاه هم auf یا am می‌گیرد: auf dem Flughafen، am Flughafen؛ in برای جای بسته: in einem Hotel، in der Küche. | auf is for surfaces and open places: auf dem Bett, auf der Autobahn, auf einem Bauernhof; the airport takes auf or am: auf dem Flughafen, am Flughafen; in for inside: in einem Hotel, in der Küche. | prep
+tip: auf برای سطح‌ها و بعضی جاهای باز: auf dem Tisch، auf der Autobahn، auf einem Bauernhof (ولی im Park، im Garten)؛ فرودگاه هم auf یا am می‌گیرد: auf dem Flughafen، am Flughafen؛ in برای جای بسته: in einem Hotel، in der Küche. | auf is for surfaces and some open places: auf dem Tisch, auf der Autobahn, auf einem Bauernhof (but im Park, im Garten); the airport takes auf or am: auf dem Flughafen, am Flughafen; in for inside: in einem Hotel, in der Küche. | prep
 tip: با اسم میدان am می‌آید: am Rathausplatz؛ اسم شهر + ‎-er‎ صفت می‌سازد، با حرف بزرگ و بدون تغییر: der Kölner Dom، am Wiener Platz. | A square takes am: am Rathausplatz; a town + -er makes an adjective with a capital letter that never changes: der Kölner Dom, am Wiener Platz. | prep
 tip: lernen یعنی یاد گرفتن و درس خواندن: Deutsch lernen، für den Test lernen، einen Beruf lernen؛ studieren فقط در دانشگاه است: Sie studiert Medizin. | lernen means to learn or to study: Deutsch lernen, für den Test lernen, einen Beruf lernen; studieren is only at a university: Sie studiert Medizin. | words
 tip: ترتیب آدرس در آلمانی برعکس فارسی است: اول خیابان و پلاک، بعد کد پستی و شهر: Lindenstraße 14, 50677 Köln. | A German address goes the other way round than a Persian one: first the street and house number, then the postcode and town: Lindenstraße 14, 50677 Köln. | life
@@ -1399,6 +1405,10 @@ word: berühmt | معروف، مشهور | famous | | In der Stadt
 word: die Million | میلیون | million | Millionen | In der Stadt
 word: der Einwohner | ساکن، (جمع:) جمعیت | inhabitant | Einwohner | In der Stadt
 word: Herzlich willkommen! | خوش آمدید! | Welcome! | | In der Stadt
+word: der Spaziergang | پیاده‌روی، گردش (einen Spaziergang machen) | walk (einen Spaziergang machen) | Spaziergänge | In der Stadt
+word: das Nachtleben | زندگی شبانه‌ی شهر | nightlife | - | In der Stadt
+word: die Postkarte | کارت‌پستال | postcard | Postkarten | In der Stadt
+word: das Tor | دروازه (das Brandenburger Tor)؛ گل (فوتبال) | gate; goal (football) | Tore | In der Stadt
 word: einfach | واقعاً، خیلی (einfach toll) | simply, really | | Meinung
 word: wunderschön | خیلی زیبا | beautiful, wonderful | | Meinung
 word: Na ja. | خب، ای… | Oh well. | | Meinung
@@ -1408,6 +1418,7 @@ word: Spaß machen | کیف دادن، لذت‌بخش بودن | to be fun | | 
 word: lieben | عاشق چیزی بودن، خیلی دوست داشتن | to love | | Meinung
 word: manchmal | گاهی | sometimes | | Meinung
 word: gerade | الان، فعلاً | at the moment | | Meinung
+word: der Krimi | فیلم یا رمان پلیسی | crime film or novel | Krimis | Meinung
 word: mich | مرا | me | | Akkusativ
 word: dich | تو را | you | | Akkusativ
 word: ihn | او را (مرد) | him | | Akkusativ
@@ -1421,7 +1432,7 @@ can: گفتن و پرسیدن اینکه چطور به جایی می‌روید 
 can: نظر دادن ساده درباره‌ی وسایل نقلیه (سریع، ارزان، راحت، خوب برای محیط زیست، زیادی گران) | Give simple opinions on means of transport (fast, cheap, comfortable, good for the environment, too expensive)
 can: موافقت، مخالفت و واکنش به یک پیشنهاد (Gute Idee!، Na ja، Ja, aber …) | Agree, disagree and react to a suggestion (Gute Idee!, Na ja, Ja, aber …)
 can: حرف زدن درباره‌ی آدم‌ها با ضمیرهای مفعولی (mich، dich، ihn، sie …) در پیام‌های کوتاه | Talk about people with object pronouns (mich, dich, ihn, sie …) in short messages
-can: فهمیدن اعلام‌های ایستگاه قطار و ترافیک، و پرسیدن ساعت حرکت، ساعت رسیدن و سکو در باجه‌ی اطلاعات | Understand station and traffic announcements, and ask at the information desk about departure, arrival and platform
+can: فهمیدن اعلان‌های ایستگاه قطار و خبرهای ترافیک، و پرسیدن ساعت حرکت، ساعت رسیدن و سکو در باجه‌ی اطلاعات | Understand station and traffic announcements, and ask at the information desk about departure, arrival and platform
 can: نوشتن پیام کوتاه برای خبر دادن ساعت رسیدن و قرار گذاشتن برای اینکه کسی دنبالتان بیاید، با Lieber یا Liebe | Write a short message about your arrival time and arrange for someone to pick you up, with Lieber or Liebe
 can: خواندن اطلاعات کوتاه درباره‌ی یک شهر (جمعیت، دیدنی‌ها، بهترین فصل سفر، رفت‌وآمد) و پرسیدن آن از هم‌کلاسی | Read short information about a town (inhabitants, sights, best time to visit, getting around) and ask a classmate about it
 can: فهمیدن و توصیف راه (geradeaus، links، rechts، über den Platz) و پرسیدن مؤدبانه‌ی راه از یک غریبه | Understand and describe the way (geradeaus, links, rechts, über den Platz) and politely ask a stranger the way
@@ -1457,8 +1468,8 @@ tip: «با» وسیله‌ی نقلیه: mit dem Bus، mit dem Auto، mit der U
 tip: zu Hause یعنی در خانه (Wo?) و nach Hause یعنی به خانه (Wohin?). | zu Hause means at home (Wo?) and nach Hause means home, as a direction (Wohin?). | prep
 tip: zu teuer یعنی «زیادی گران» (پس نمی‌خرم)، ولی sehr teuer فقط یعنی «خیلی گران». | zu teuer means "too expensive" (so you won't buy it), but sehr teuer only means "very expensive". | words
 tip: در پیام، Lieber برای مرد و Liebe برای زن است: Lieber Jonas، Liebe Mina؛ آخر پیام هم مرد Dein و زن Deine می‌نویسد: Dein Jonas، Deine Mina. | In a message, Lieber is for a man and Liebe for a woman: Lieber Jonas, Liebe Mina; at the end a man writes Dein and a woman Deine: Dein Jonas, Deine Mina. | words
-tip: die Abfahrt و abfahren یعنی حرکت، die Ankunft و ankommen یعنی رسیدن؛ der Verkehr یعنی ترافیک و رفت‌وآمد، das Verkehrsmittel یعنی وسیله‌ی نقلیه. | die Abfahrt and abfahren mean departure, die Ankunft and ankommen mean arrival; der Verkehr is traffic, das Verkehrsmittel is a means of transport. | words
-tip: Ich nehme den Bus (مفعولی) همان Ich fahre mit dem Bus (Dativ) است؛ mit همیشه حرف تعریف می‌خواهد (نه mit Bus)، و با جهت: Ich fahre mit dem Rad ins Büro. | Ich nehme den Bus (accusative) says the same as Ich fahre mit dem Bus (dative); mit always needs the article (not mit Bus), and with a direction: Ich fahre mit dem Rad ins Büro. | prep
+tip: die Abfahrt یعنی حرکت و abfahren حرکت کردن، die Ankunft یعنی ورود و ankommen رسیدن؛ der Verkehr یعنی ترافیک و رفت‌وآمد، das Verkehrsmittel یعنی وسیله‌ی نقلیه. | die Abfahrt is the departure and abfahren to depart, die Ankunft is the arrival and ankommen to arrive; der Verkehr is traffic, das Verkehrsmittel is a means of transport. | words
+tip: Ich nehme den Bus (مفعولی) همان Ich fahre mit dem Bus (Dativ) است؛ با وسیله‌ی نقلیه، mit حرف تعریف می‌خواهد (نه mit Bus)، و با جهت: Ich fahre mit dem Rad ins Büro. | Ich nehme den Bus (accusative) says the same as Ich fahre mit dem Bus (dative); with a means of transport mit needs the article (not mit Bus), and with a direction: Ich fahre mit dem Rad ins Büro. | prep
 tip: صدادار در فعل جداشدنی هم عوض می‌شود: du fährst ab، er fährt ab، du siehst fern؛ fliegen باقاعده است: du fliegst. | The vowel changes in separable verbs too: du fährst ab, er fährt ab, du siehst fern; fliegen is regular: du fliegst. | grammar
 tip: der/die/das nächste یعنی «نزدیک‌ترین» یا «بعدی»: Wo ist die nächste Apotheke? / Der nächste Zug fährt um zehn. | der/die/das nächste means the nearest or the next: Wo ist die nächste Apotheke? / Der nächste Zug fährt um zehn. | words
 tip: اسم اتوبان‌ها هم die می‌گیرد: die A3 یعنی die Autobahn 3؛ با auf: Auf der A3 ist Stau. | Motorway names take die too: die A3 means die Autobahn 3; with auf: Auf der A3 ist Stau. | nouns
@@ -1579,6 +1590,7 @@ word: das Wasser | آب | water | - | Essen und Trinken
 word: der Orangensaft | آب پرتقال | orange juice | Orangensäfte | Essen und Trinken
 word: schmecken | مزه دادن، خوشمزه بودن | to taste (good) | | Essen und Trinken
 word: gefallen | خوش آمدن، پسند آمدن | to please, to like | | Essen und Trinken
+word: die Spezialität | غذای مخصوص، چیزی که در آن بهترین‌اند | speciality | Spezialitäten | Essen und Trinken
 word: das Ausland | خارج از کشور | abroad, foreign countries | - | Im Ausland
 word: der Expat | خارجیِ مقیم (برای کار) | expat | Expats | Im Ausland
 word: die Wirtschaft | اقتصاد | economy | - | Im Ausland
@@ -1589,6 +1601,11 @@ word: der Teilnehmer | شرکت‌کننده | participant | Teilnehmer | Im Aus
 word: der Lieferservice | پیک غذا، سرویس ارسال | delivery service | Lieferservices | Im Ausland
 word: helfen | کمک کردن | to help | | Im Ausland
 word: der Arme | آدم فقیر (زن: die Arme) | poor person (woman: die Arme) | Armen | Im Ausland
+word: die Kultur | فرهنگ | culture | Kulturen | Im Ausland
+word: die Situation | وضعیت، موقعیت | situation | Situationen | Im Ausland
+word: das Projekt | پروژه | project | Projekte | Im Ausland
+word: weltweit | در سراسر دنیا، جهانی | worldwide | | Im Ausland
+word: plötzlich | ناگهان، یکدفعه | suddenly | | Im Ausland
 word: wollen | خواستن | to want | | Sich verabreden
 word: Hast du Lust? | حوصله‌اش را داری؟ پایه‌ای؟ | Do you feel like it? | | Sich verabreden
 word: Hast du Zeit? | وقت داری؟ | Do you have time? | | Sich verabreden
@@ -1615,6 +1632,7 @@ word: das Gespräch | گفتگو | conversation | Gespräche | Party
 word: das Thema | موضوع | topic | Themen | Party
 word: der Lieblingsplatz | جای محبوب | favourite place | Lieblingsplätze | Party
 word: die Idee | فکر، ایده | idea | Ideen | Party
+word: die Politik | سیاست | politics | - | Party
 write: یک پیام دعوت به جشن تولدت بنویس: کی، کجا، و مهمان‌ها چه بیاورند؟ | Write an invitation to your birthday party: when, where, and what guests should bring.
 write: پنج اسم مرکب با حرف تعریفشان بساز (مثلاً der Apfel + der Saft → der Apfelsaft). | Make five compound nouns with their article (for example der Apfel + der Saft → der Apfelsaft).
 can: نام بردن چیزهای بازار دست‌دوم با حرف تعریف و جمع و گفتن اینکه آنجا چه چیزهایی هست | Name things at a flea market with article and plural and say what there is
@@ -1654,18 +1672,18 @@ ask: Und für Sie? | Nein, danke, für mich nichts. | و برای شما؟ (گا
 ask: Was wollen wir am Samstag machen? | Am Samstag kann ich nicht. Hast du am Sonntag Zeit? | شنبه چه کار کنیم؟ | What shall we do on Saturday?
 ask: Wie viele Mitglieder hat das Netzwerk? | Mehr als 2.000. | این شبکه چند عضو دارد؟ | How many members does the network have?
 ask: Hast du im Ausland gearbeitet? | Ja, zwei Jahre in Norwegen. | خارج از کشور کار کرده‌ای؟ | Have you worked abroad?
-tip: در اسم مرکب جزء آخر حرف تعریف را تعیین می‌کند: die Hand + die Tasche = die Handtasche؛ das Foto + der Apparat = der Fotoapparat؛ der Kaffee + die Maschine = die Kaffeemaschine. | In a compound noun the last part decides the article: die Hand + die Tasche = die Handtasche; das Foto + der Apparat = der Fotoapparat; der Kaffee + die Maschine = die Kaffeemaschine. | nouns
+tip: بین دو جزء اسم مرکب گاهی ‎-n-‎ یا ‎-s-‎ می‌آید: die Sonne + die Brille = die Sonnenbrille؛ der Geburtstag + das Geschenk = das Geburtstagsgeschenk. حرف تعریف باز هم از جزء آخر است. | Sometimes -n- or -s- comes between the two parts of a compound: die Sonne + die Brille = die Sonnenbrille; der Geburtstag + das Geschenk = das Geburtstagsgeschenk. The article is still that of the last part. | nouns
 tip: منفی با ‎kein-‎ بعد از mögen: der Fisch – keinen Fisch، das Fleisch – kein Fleisch، die Pizza – keine Pizza. | Negation with kein- after mögen: der Fisch – keinen Fisch, das Fleisch – kein Fleisch, die Pizza – keine Pizza. | grammar
-tip: گرسنگی و تشنگی با haben و بدون حرف تعریف گفته می‌شود: Ich habe Hunger. / Ich habe Durst. (نه ich bin) | Hunger and thirst go with haben and no article: Ich habe Hunger. / Ich habe Durst. (not "ich bin") | words
+tip: گرسنگی و تشنگی را بیشتر با haben و بدون حرف تعریف می‌گویند: Ich habe Hunger. / Ich habe Durst. (نه Ich bin Hunger؛ ولی Ich bin hungrig هم درست است.) | For hunger and thirst use haben and no article: Ich habe Hunger. / Ich habe Durst. (not "Ich bin Hunger"; but "Ich bin hungrig" is right too) | words
 tip: bekommen یعنی گرفتن و دریافت کردن، نه «شدن» (become). | bekommen means to get or receive, not "to become". | words
-tip: die Möbel و die Spaghetti فقط جمع‌اند؛ der Gast – die Gäste؛ گارسون: der Kellner و die Kellnerin. | die Möbel and die Spaghetti are only plural; der Gast – die Gäste; waiter: der Kellner and die Kellnerin. | nouns
+tip: die Spaghetti هم مثل die Möbel فقط جمع است؛ der Gast – die Gäste؛ گارسون: der Kellner و die Kellnerin. | die Spaghetti is only plural, like die Möbel; der Gast – die Gäste; waiter: der Kellner and die Kellnerin. | nouns
 tip: mögen با اسم می‌آید (Ich mag Käse.) و gern با فعل (Ich koche gern.). | mögen goes with a noun (Ich mag Käse.) and gern with a verb (Ich koche gern.). | grammar
 tip: wollen گاهی فعل دوم ندارد: Ich will die Lampe (آن چراغ را می‌خواهم)؛ Willst du mit ins Kino? (با ما سینما می‌آیی؟) | wollen sometimes has no second verb: Ich will die Lampe (I want the lamp); Willst du mit ins Kino? (Will you come to the cinema with us?) | grammar
 tip: جمله‌های آماده: Das ist nichts für mich (این به کار من نمی‌آید)، Zahlen, bitte! (حساب لطفاً)، Am Freitag geht es leider nicht (جمعه متأسفانه نمی‌شود). | Ready phrases: Das ist nichts für mich (that's not for me), Zahlen, bitte! (the bill, please), Am Freitag geht es leider nicht (Friday doesn't work, sorry). | words
 tip: موضوع‌های خوب برای گپ: کار، خانواده، اوقات فراغت، شهر و هوا؛ از سیاست، پول و سؤال‌های خیلی خصوصی مثل حقوق یا سن بپرهیزید. | Good small-talk topics: work, family, free time, the town, the weather; keep away from politics, money and very private questions such as pay or age. | life
 tip: der Angestellte و die Angestellte (کارمند) مثل صفت عوض می‌شوند: ein Angestellter، eine Angestellte، die Angestellten؛ der Arme و die Arme (آدم فقیر) هم همین‌طور: ein Armer، eine Arme، die Armen. | der and die Angestellte (employee) change like an adjective: ein Angestellter, eine Angestellte, die Angestellten; so do der and die Arme (poor person): ein Armer, eine Arme, die Armen. | nouns
 tip: جمله‌ی تعجبی پایین می‌آید (Toll! ↘ Super! ↘)، ولی سؤال کوتاهِ تعجب بالا می‌رود (Echt? ↗ Wirklich? ↗). | An exclamation goes down (Toll! ↘ Super! ↘), but a short question of surprise goes up (Echt? ↗ Wirklich? ↗). | words
-tip: برای جای باز و برنامه auf می‌آید: auf den Flohmarkt، auf eine Party، auf den Markt؛ برای ساختمان in: ins Café، ins Kino. | auf for open places and events: auf den Flohmarkt, auf eine Party, auf den Markt; in for buildings: ins Café, ins Kino. | prep
+tip: برای بازار و مهمانی auf می‌آید: auf den Flohmarkt، auf den Markt، auf eine Party؛ برای ساختمان و پارک in: ins Café، ins Kino، in den Park. | auf for markets and parties: auf den Flohmarkt, auf den Markt, auf eine Party; in for buildings and parks: ins Café, ins Kino, in den Park. | prep
 tip: سفارش کوتاه هم مفعولی است، چون Ich möchte حذف شده است: Einen Tee, bitte! / Ein Eis, bitte! / Eine Cola, bitte! | A short order is accusative too, because Ich möchte is left out: Einen Tee, bitte! / Ein Eis, bitte! / Eine Cola, bitte! | grammar
 tip: ترفند گپ زدن: یک کلمه از حرف طرف را تکرار کنید، علاقه نشان بدهید و سؤال بعدی را بپرسید: In Graz? Cool! Und wie ist es da? | A small-talk trick: repeat a word the other person said, show interest and ask the next question: In Graz? Cool! Und wie ist es da? | life
 tip: denn دو کار دارد: بین دو جمله یعنی «چون» (Ich gehe, denn ich bin müde.)، ولی وسط سؤال فقط آن را دوستانه‌تر می‌کند (Wann kommst du denn?). | denn has two jobs: between two sentences it means "because" (Ich gehe, denn ich bin müde.), but inside a question it only sounds friendlier (Wann kommst du denn?). | words
@@ -1764,6 +1782,8 @@ word: fehlen | نبودن، کم بودن (Eine Stadt fehlt.)؛ دلتنگ کس�
 word: schon | تا حالا، قبلاً | already, ever | | Alltag
 word: gerade | همین الان، تازه (Der Film hat gerade angefangen.) | just now, just | | Alltag
 word: sterben | مردن | to die | | Alltag
+word: täglich | هر روز، روزانه | daily, every day | | Alltag
+word: reich | ثروتمند | rich | | Alltag
 write: درباره‌ی آخرین سفرت بنویس: کجا رفتی، کجا ماندی و چه کارهایی کردی؟ (Perfekt با haben و sein) | Write about your last trip: where you went, where you stayed and what you did (Perfekt with haben and sein).
 write: بنویس دوست داری تابستان آینده کجا بروی و چرا (Ich würde gern …). | Write where you would like to go next summer and why (Ich würde gern …).
 can: نام بردن چهار فصل، گفتن اینکه کی دوست دارید به تعطیلات بروید، «آدمِ کدام فصل» هستید و در کدام ماه یا فصل به دنیا آمده‌اید | Name the four seasons, say when you like to go on holiday, which season type you are and in which month or season you were born
@@ -1772,7 +1792,7 @@ can: توصیف هوای ایدئال برای تعطیلات و جور کردن
 can: گفتن اینکه یک جا کجاست و کجا می‌روید، با in، auf و nach | Say where a place is and where you are going, with in, auf and nach
 can: بیان آرزو با würde gerne (Ich würde gerne mal …) | Express wishes with würde gerne (Ich würde gerne mal …)
 can: گفتن اینکه کجا بوده‌اید یا هیچ‌وقت نبوده‌اید (noch nie، schon einmal، schon oft) | Say where you have been or have never been (noch nie, schon einmal, schon oft)
-can: سؤال با ‎welch-‎ در مسابقه‌ی اطلاعات عمومی و در سؤال پژواکی، و مخالفت مؤدبانه با doch | Ask questions with welch- in a quiz and as echo questions, and politely disagree with doch
+can: سؤال با ‎welch-‎ در مسابقه‌ی اطلاعات عمومی و در سؤالی که حرف طرف را تکرار می‌کند (Welches Hotel?)، و مخالفت مؤدبانه با doch | Ask questions with welch- in a quiz and to repeat what someone said (Welches Hotel?), and politely disagree with doch
 can: حرف زدن درباره‌ی انواع محل اقامت، اتاق‌ها و امکانات، و گفتن اینکه کجا مانده‌اید | Talk about kinds of accommodation, rooms and facilities, and say where you stayed
 can: تعریف کردن یک سفر گذشته با war و Perfekt و گزارش سفر یک هم‌کلاسی | Tell someone about a past trip with war and the Perfekt, and report on a classmate's trip
 can: گفتن اینکه چه کارهایی را انجام داده‌اید یا هنوز نه (schon، noch nicht) | Say what you have already done or not yet done (schon, noch nicht)
@@ -1810,12 +1830,13 @@ ask: Wie viele Menschen leben in Köln? | Ungefähr 1,1 Millionen, also eins Kom
 ask: Wer war Friedrich Schiller? | Ein Dichter. Er hat in Jena und Weimar gelebt und ist 1805 gestorben. | فریدریش شیلر که بود؟ | Who was Friedrich Schiller?
 tip: der See یعنی دریاچه؛ دریا می‌شود das Meer یا die See، برای همین می‌گویند die Nordsee و die Ostsee. | der See means lake; the sea is das Meer or die See, hence die Nordsee and die Ostsee. | nouns
 tip: همه‌ی فصل‌ها و ماه‌ها مذکرند، پس می‌گویید im Sommer، im Herbst، im März. | All seasons and months are masculine, so you say im Sommer, im Herbst, im März. | prep
-tip: برای جزیره auf می‌آید (auf Rügen، auf Sizilien) و برای کشور و شهر in یا nach (in Österreich، nach Wien). | Islands take auf (auf Rügen, auf Sizilien); countries and towns take in or nach (in Österreich, nach Wien). | prep
-tip: Perfekt فعل‌هایی که حرکت از جایی به جای دیگر را نشان می‌دهند با sein است: ich bin gefahren، gegangen، geflogen؛ بقیه با haben: ich habe gegessen، gesehen، geschlafen. | Verbs of moving from one place to another form the Perfekt with sein: ich bin gefahren, gegangen, geflogen; the rest with haben: ich habe gegessen, gesehen, geschlafen. | grammar
+tip: جزیره‌های تعطیلات: Wo? با auf (auf Rügen، auf Sizilien)، ولی Wohin? با nach (nach Sizilien)؛ شهر و بیشتر کشورها: Wo? با in (in Wien، in Österreich) و Wohin? با nach (nach Wien). | Holiday islands: Wo? takes auf (auf Rügen, auf Sizilien), but Wohin? takes nach (nach Sizilien); towns and most countries: Wo? takes in (in Wien, in Österreich) and Wohin? takes nach (nach Wien). | prep
+tip: این فعل‌ها در Perfekt با sein می‌آیند: رفتن از جایی به جای دیگر (ich bin gefahren، gegangen، geflogen) و چند فعل دیگر که باید حفظ کرد (ich bin geblieben، aufgestanden، eingeschlafen)؛ بیشتر فعل‌های دیگر با haben: ich habe gegessen، gesehen، geschlafen. | These verbs form the Perfekt with sein: moving from one place to another (ich bin gefahren, gegangen, geflogen) and a few more to learn by heart (ich bin geblieben, aufgestanden, eingeschlafen); most other verbs take haben: ich habe gegessen, gesehen, geschlafen. | grammar
 tip: پایانه‌ی ‎welch-‎ مثل حرف تعریف است: der Park – welcher Park، das Hotel – welches Hotel، die Insel – welche Insel. | The ending of welch- copies the article: der Park – welcher Park, das Hotel – welches Hotel, die Insel – welche Insel. | grammar
-tip: بعضی اسم مفعول‌ها ‎ge-‎ ندارند: besichtigt، übernachtet؛ و جمع‌های مهم: der Strand – die Strände، der Wald – die Wälder، das Museum – die Museen. | Some participles have no ge-: besichtigt, übernachtet; key plurals: der Strand – die Strände, der Wald – die Wälder, das Museum – die Museen. | grammar
+tip: بعضی اسم مفعول‌ها ‎ge-‎ ندارند: besichtigt، übernachtet، besucht. | Some participles have no ge-: besichtigt, übernachtet, besucht. | grammar
+tip: جمع‌های مهم: der Strand – die Strände، der Wald – die Wälder، das Museum – die Museen. | Key plurals: der Strand – die Strände, der Wald – die Wälder, das Museum – die Museen. | nouns
 tip: دوچرخه‌سواری و اسکی هم حرکت‌اند و Perfekt با sein دارند: Ich bin Rad gefahren، Wir sind Ski gefahren؛ sterben هم: Er ist gestorben (du stirbst، er stirbt). | Cycling and skiing are moving too and take sein: Ich bin Rad gefahren, Wir sind Ski gefahren; so does sterben: Er ist gestorben (du stirbst, er stirbt). | grammar
-tip: عبارت‌های ثابت سفر: in Urlaub fahren (به تعطیلات رفتن)، in Urlaub sein (در تعطیلات بودن)، Urlaub machen، an den Strand gehen، am Strand liegen. | Fixed travel phrases: in Urlaub fahren (go on holiday), in Urlaub sein (be on holiday), Urlaub machen, an den Strand gehen, am Strand liegen. | words
+tip: عبارت‌های ثابت سفر: in Urlaub fahren (به تعطیلات رفتن)، im Urlaub sein یا in Urlaub sein (در تعطیلات بودن)، Urlaub machen، an den Strand gehen، am Strand liegen. | Fixed travel phrases: in Urlaub fahren (go on holiday), im Urlaub sein or in Urlaub sein (be on holiday), Urlaub machen, an den Strand gehen, am Strand liegen. | words
 tip: اسم و فعل را با هم یاد بگیرید: die Reise – reisen، die Übernachtung – übernachten، das Frühstück – frühstücken، die Wohnung – wohnen. | Learn nouns and verbs together: die Reise – reisen, die Übernachtung – übernachten, das Frühstück – frühstücken, die Wohnung – wohnen. | words
 tip: برای رفتن به یک شهر فعل را دقیق انتخاب کنید: nach Wien fahren (با ماشین یا قطار)، nach Wien fliegen (با هواپیما)؛ فارسی برای هر دو «رفتن» می‌گوید. | Choose the verb for going to a town: nach Wien fahren (by car or train), nach Wien fliegen (by plane); Persian says "go" for both. | words
 tip: erst یعنی «فقط … (تا حالا)»: Ich war erst einmal in Wien (تا حالا فقط یک بار)؛ noch einmal و wieder یعنی «دوباره»: Ich möchte wieder nach Wien. | erst means "only (so far)": Ich war erst einmal in Wien (only once so far); noch einmal and wieder mean "again": Ich möchte wieder nach Wien. | words
@@ -1909,7 +1930,7 @@ word: Mir auch nicht. | من هم نه. | Me neither. | | Meinung
 word: Stimmt! | درسته! | That's right! | | Meinung
 word: meinen | فکر کردن، منظور داشتن | to think, to mean | | Meinung
 word: glauben | فکر کردن، باور کردن | to think, to believe | | Meinung
-word: Das ist Klasse! | عالی است! | That's great! | | Meinung
+word: Das ist klasse! | عالی است! | That's great! | | Meinung
 word: Wie oft? | هر چند وقت یک بار؟ | How often? | | Wie oft?
 word: einmal | یک بار | once | | Wie oft?
 word: zweimal | دو بار | twice | | Wie oft?
@@ -1954,6 +1975,7 @@ word: Gute Besserung! | زود خوب شوی! | Get well soon! | | Beim Arzt
 word: Wie geht's Ihnen heute? | امروز حالتان چطور است؟ (رسمی) | How are you today? (formal) | | Beim Arzt
 word: Ach, nicht so gut. | آخ، زیاد خوب نیستم. | Oh, not so good. | | Beim Arzt
 word: Tabletten nehmen | قرص خوردن (با nehmen، نه essen) | to take tablets | | Beim Arzt
+word: das Vitamin | ویتامین | vitamin | Vitamine | Beim Arzt
 word: zu | به، پیشِ | to | | Wohin?
 word: die Schule | مدرسه | school | Schulen | Wohin?
 word: die Universität | دانشگاه | university | Universitäten | Wohin?
@@ -1997,7 +2019,7 @@ ask: Wie viel Prozent machen Yoga? | Nur 12 Prozent machen Yoga. | چند درص
 ask: Wie oft gehst du ins Fitness-Studio? | Dreimal pro Woche. | هر چند وقت یک بار باشگاه می‌روی؟ | How often do you go to the gym?
 ask: Seit wann spielst du Basketball? | Seit acht Jahren. | از کی بسکتبال بازی می‌کنی؟ | How long have you been playing basketball?
 ask: Wann hast du Ski fahren gelernt? | Mit zwölf. | کی اسکی کردن را یاد گرفتی؟ | When did you learn to ski?
-ask: Gefällt dir Pilates? | Ja, sehr. Pilates ist Klasse. | پیلاتس را دوست داری؟ | Do you like Pilates?
+ask: Gefällt dir Pilates? | Ja, sehr. Pilates ist klasse. | پیلاتس را دوست داری؟ | Do you like Pilates?
 ask: Gefallen dir die Trikots? | Ja, sie sind super. | پیراهن‌های ورزشی را دوست داری؟ | Do you like the team shirts?
 ask: Mir gefällt Boxen nicht. Und dir? | Mir auch nicht. | من بوکس را دوست ندارم. تو چطور؟ | I don't like boxing. And you?
 ask: Gehört das Trikot dir? | Ja, das gehört mir. | این پیراهن ورزشی مال توست؟ | Does the shirt belong to you?
@@ -2026,7 +2048,7 @@ tip: بعد از gefallen جواب Mir auch! یا Mir auch nicht! است، نه 
 tip: nicht dürfen یعنی «نباید، ممنوع است»، ولی nicht müssen یعنی «لازم نیست». | nicht dürfen means "must not, not allowed", but nicht müssen means "don't have to". | grammar
 tip: beim Arzt یعنی پیش دکتر (Wo?) و zum Arzt یعنی به دکتر (Wohin?)؛ ورزش را بدون حرف تعریف می‌گویند: Ich spiele Tennis. | beim Arzt means at the doctor's (Wo?), zum Arzt means to the doctor's (Wohin?); sports go without an article: Ich spiele Tennis. | prep
 tip: seit + زمان یعنی «از … تا حالا» و فعلش در زمان حال است: Ich spiele seit acht Jahren Basketball (هشت سال است که بسکتبال بازی می‌کنم). | seit + a time means since or for, and its verb is in the present: Ich spiele seit acht Jahren Basketball (I have played basketball for eight years). | prep
-tip: Das gefällt mir برای هر چیزی است و Das schmeckt mir فقط برای خوراکی؛ Ich mag Yoga همان معنی Yoga gefällt mir را دارد. | Das gefällt mir is for anything, Das schmeckt mir only for food; Ich mag Yoga means the same as Yoga gefällt mir. | words
+tip: Das gefällt mir برای لباس، موسیقی، شهر، ورزش و مانند این‌هاست، ولی برای مزه‌ی خوراکی می‌گویند Das schmeckt mir؛ Ich mag Yoga همان معنی Yoga gefällt mir را دارد. | Das gefällt mir is for clothes, music, towns, sports and so on, but for the taste of food you say Das schmeckt mir; Ich mag Yoga means the same as Yoga gefällt mir. | words
 tip: سؤال‌های Wie را از هم جدا کنید: Wie oft? (چند بار؟)، Wie lange? (چه مدت؟)، Wie spät? (ساعت چند؟)، Wie viel? (چقدر؟). | Keep the Wie questions apart: Wie oft? (how often?), Wie lange? (how long?), Wie spät? (what time?), Wie viel? (how much?). | words
 tip: با فاعل جمع، فعل هم جمع است: Die Spanier lieben Fußball؛ 30 Prozent der Leute machen Sport. برای تمرین، آمار را بلند بخوانید: ۳۵ درصد = fünfunddreißig Prozent. | With a plural subject the verb is plural: Die Spanier lieben Fußball; 30 Prozent der Leute machen Sport. For practice, read statistics aloud: 35 per cent = fünfunddreißig Prozent. | grammar
 tip: اسم مفعول‌های تازه: hat gehoben، hat wehgetan، hat krankgeschrieben؛ و با sein: ist gelaufen. فعل‌های حرکتی مثل aufstehen و einatmen را هنگام گفتن بازی کنید تا زودتر یاد بگیرید. | New participles: hat gehoben, hat wehgetan, hat krankgeschrieben; with sein: ist gelaufen. Act out verbs of movement such as aufstehen and einatmen while you say them; you learn them sooner. | grammar
@@ -2034,7 +2056,7 @@ tip: aussehen جدا می‌شود و صدادارش عوض می‌شود: du si
 tip: بیشتر ورزش‌ها das هستند (das Tennis، das Yoga، das Schwimmen)، ولی der Fußball و der Basketball. | Most sports are das (das Tennis, das Yoga, das Schwimmen), but der Fußball and der Basketball. | nouns
 tip: جهت با nach: nach rechts، nach links؛ ولی geradeaus بدون nach؛ و برای جا هم بدون nach: Die Apotheke ist rechts. | A direction takes nach: nach rechts, nach links, but geradeaus does not; nor does a place: Die Apotheke ist rechts. | prep
 tip: مصدر با حرف بزرگ و das اسم می‌شود: rauchen – das Rauchen، schwimmen – das Schwimmen؛ بدون حرف تعریف هم می‌آید: Rauchen ist hier verboten. | An infinitive with a capital letter and das becomes a noun: rauchen – das Rauchen, schwimmen – das Schwimmen; also without the article: Rauchen ist hier verboten. | nouns
-tip: اسم مردم یک کشور: der Spanier، der Italiener، der Österreicher، der Schweizer (جمع: بدون تغییر)، der Grieche – die Griechen؛ ولی die Deutschen؛ زن با ‎-in‎: die Spanierin. | Names of peoples: der Spanier, der Italiener, der Österreicher, der Schweizer (plural: no change), der Grieche – die Griechen; but die Deutschen; a woman takes -in: die Spanierin. | nouns
+tip: اسم مردم یک کشور: der Spanier، der Italiener، der Österreicher، der Schweizer (جمع: بدون تغییر)، der Grieche – die Griechen؛ زن با ‎-in‎: die Spanierin، die Griechin؛ ولی: der Deutsche، die Deutsche (زن)، جمع: die Deutschen. | Names of peoples: der Spanier, der Italiener, der Österreicher, der Schweizer (plural: no change), der Grieche – die Griechen; a woman takes -in: die Spanierin, die Griechin; but: der Deutsche, die Deutsche (woman), plural die Deutschen. | nouns
 
 == 12 | Beruf und Leben | شغل رؤیایی، محل کار، کار و زندگی | Dream jobs, the workplace, work and life
 grammar: de-modal-verbs, de-genitive-names, de-time-prepositions, de-a1-war-hatte, de-a1-perfekt, de-a1-dativ-prep, de-a1-conjunctions, de-jobs, de-letters-messages, de-sound-endings, de-sound-strong-soft, de-praeteritum-basic, de-perfekt, de-times-of-day, de-prep-accusative, de-imperative, de-word-order-v2, de-a1-moechte-wuerde, de-a1-which-word
@@ -2116,6 +2138,9 @@ word: nützlich | مفید | useful | | Über die Arbeit
 word: kreativ | خلاق | creative | | Über die Arbeit
 word: international | بین‌المللی | international | | Über die Arbeit
 word: die Work-Life-Balance | تعادل کار و زندگی | work-life balance | - | Über die Arbeit
+word: die Chance | فرصت، شانس | chance, opportunity | Chancen | Über die Arbeit
+word: erfolgreich | موفق | successful | | Über die Arbeit
+word: das Gehalt | حقوق (ماهانه) | salary | Gehälter | Über die Arbeit
 word: das Büro | دفتر کار | office | Büros | Arbeitsorte
 word: die Firma | شرکت | company | Firmen | Arbeitsorte
 word: das Geschäft | مغازه | shop | Geschäfte | Arbeitsorte
@@ -2141,6 +2166,7 @@ word: die Einladung | دعوت، دعوت‌نامه | invitation | Einladungen 
 word: Liebe Grüße | با محبت (پایان نامه‌ی خودمانی) | Love, best wishes | | E-Mail
 word: Ich freue mich. | خوشحالم. | I'm glad. | | E-Mail
 word: der Betreff | موضوع (ایمیل) | subject (of an e-mail) | Betreffe | E-Mail
+word: schicken | فرستادن | to send | | E-Mail
 word: die Leute | مردم | people | | Alltag
 word: die Welt | دنیا | world | | Alltag
 word: das Mittagessen | ناهار | lunch | Mittagessen | Alltag
@@ -2160,6 +2186,10 @@ word: nicht mehr | دیگر نه (Er arbeitet nicht mehr hier.) | no longer, not
 word: immer wieder | بارها، دوباره و دوباره | again and again | | Alltag
 word: die Volkshochschule | مرکز آموزش بزرگسالان (VHS)، با کلاس‌های زبان | adult education centre | Volkshochschulen | Alltag
 word: der Muttersprachler | کسی که این زبان، زبان مادری‌اش است | native speaker | Muttersprachler | Alltag
+word: natürlich | البته، معلوم است؛ طبیعی | of course; natural | | Alltag
+word: sogar | حتی | even | | Alltag
+word: wunderbar | فوق‌العاده، عالی | wonderful | | Alltag
+word: extrem | خیلی خیلی، بی‌نهایت (extrem kalt) | extremely; extreme | | Alltag
 write: شغل رؤیایی‌ات را توصیف کن: کجا کار می‌کنی، چه کارهایی می‌کنی و چرا این شغل را دوست داری؟ | Describe your dream job: where you work, what you do and why you like this job.
 write: یک ایمیل کوتاه بنویس و همکارانت را به یک جلسه یا مهمانی کوچک دعوت کن: کی، کجا و چرا؟ | Write a short e-mail inviting your colleagues to a meeting or a small party: when, where and why.
 can: نام بردن شغل‌ها به شکل مذکر و مؤنث و پرسیدن شغل کسی | Name jobs in the male and female form and ask what someone does for a living
@@ -2200,17 +2230,16 @@ ask: Wie viel arbeitest du? | Acht Stunden am Tag, fünf Tage die Woche. | چق�
 ask: Wie lange ist dein Weg zur Arbeit? | Zwanzig Minuten hin und zwanzig Minuten zurück. | راه خانه تا محل کارت چقدر طول می‌کشد؟ | How long is your journey to work?
 ask: Was sagt die Lehrerin? | Sie sagt, wir sollen jeden Tag Wörter lernen und viel sprechen. | خانم معلم چه می‌گوید؟ | What does the teacher say?
 tip: اسم + s بدون آپاستروف مالکیت را نشان می‌دهد: Lenas Job، Mias Aufgaben؛ اگر اسم به s ختم شود فقط آپاستروف می‌آید: Jonas' Arbeitsplatz. | Name + s without an apostrophe shows possession: Lenas Job, Mias Aufgaben; if the name ends in s, only an apostrophe is added: Jonas' Arbeitsplatz. | grammar
-tip: جمع شغل‌های مؤنث همیشه ‎-nen‎ است: die Pilotinnen، die Ärztinnen؛ و جفت‌های خاص: der Krankenpfleger – die Krankenschwester، der Hausmann – die Hausfrau. | Female job plurals always end in -nen: die Pilotinnen, die Ärztinnen; special pairs: der Krankenpfleger – die Krankenschwester, der Hausmann – die Hausfrau. | nouns
-tip: اسم شرکت با bei می‌آید (bei Bosch، نه in Bosch) و شغل بعد از als بدون حرف تعریف: als Koch arbeiten. | A company name takes bei (bei Bosch, not in Bosch) and a job after als has no article: als Koch arbeiten. | prep
-tip: hatte و soll برای ich و er پایانه ندارند: ich hatte، er hatte، ich soll، er soll. | hatte and soll have no ending for ich and er: ich hatte, er hatte, ich soll, er soll. | grammar
+tip: جمع شغل‌های مؤنث با ‎-in‎ همیشه ‎-innen‎ است: die Pilotin – die Pilotinnen، die Ärztin – die Ärztinnen؛ جفت‌های خاص: der Krankenpfleger – die Krankenschwester (جمع: Krankenschwestern)، der Hausmann – die Hausfrau (جمع: Hausfrauen). | Female jobs in -in always have the plural -innen: die Pilotin – die Pilotinnen, die Ärztin – die Ärztinnen; special pairs: der Krankenpfleger – die Krankenschwester (plural Krankenschwestern), der Hausmann – die Hausfrau (plural Hausfrauen). | nouns
+tip: ich و er با hatte و soll یک شکل دارند: ich hatte، er hatte، ich soll، er soll. | ich and er have the same form with hatte and soll: ich hatte, er hatte, ich soll, er soll. | grammar
 tip: reisen در Perfekt با sein می‌آید (ist gereist) و در فعل جداشدنی ge وسط می‌آید: hat zusammengearbeitet، hat eingekauft. | reisen takes sein in the Perfekt (ist gereist), and in separable verbs ge goes in the middle: hat zusammengearbeitet, hat eingekauft. | grammar
-tip: die Muttersprache یعنی زبان مادری و die Fremdsprache یعنی زبان خارجی؛ das Handy یک «دوست دروغین» است و یعنی تلفن همراه. | die Muttersprache is your mother tongue and die Fremdsprache a foreign language; das Handy is a false friend and means mobile phone. | words
+tip: die Muttersprache یعنی زبان مادری و die Fremdsprache یعنی زبان خارجی: Meine Muttersprache ist Persisch, Deutsch ist eine Fremdsprache. | die Muttersprache is your mother tongue and die Fremdsprache a foreign language: Meine Muttersprache ist Persisch, Deutsch ist eine Fremdsprache. | words
 tip: vor یعنی «قبل از» و nach یعنی «بعد از»؛ بعد از آن‌ها dem یا der می‌آید: vor der Arbeit، vor dem Kurs، nach dem Essen. | vor means before and nach means after; dem or der comes after them: vor der Arbeit, vor dem Kurs, nach dem Essen. | prep
 tip: دستور کسی را با sollen نقل کنید و ضمیر را عوض کنید: «Schlafen Sie mehr!» → Ich soll mehr schlafen؛ «Ruf mich morgen an!» → Ich soll sie morgen anrufen. | Pass on what someone told you with sollen and change the pronoun: "Schlafen Sie mehr!" → Ich soll mehr schlafen; "Ruf mich morgen an!" → Ich soll sie morgen anrufen. | grammar
 tip: چند اسم مذکر جمعشان با ‎-(e)n‎ است: der Student – die Studenten، der Kollege – die Kollegen، der Journalist – die Journalisten؛ همین اسم‌ها در Akkusativ و Dativ مفرد هم ‎-(e)n‎ می‌گیرند: Ich gehe zum Psychologen. | Some masculine nouns make their plural with -(e)n: der Student – die Studenten, der Kollege – die Kollegen, der Journalist – die Journalisten; the same nouns take -(e)n in the accusative and dative singular too: Ich gehe zum Psychologen. | nouns
-tip: die Küchenhilfe هم برای مرد است هم برای زن؛ فعل‌های انگلیسی هم شکل آلمانی می‌گیرند: updaten → hat upgedatet. | die Küchenhilfe is a man or a woman; English verbs take German forms: updaten → hat upgedatet. | words
+tip: die Küchenhilfe هم برای مرد است هم برای زن؛ فعل‌های انگلیسی هم شکل آلمانی می‌گیرند: updaten → hat upgedatet. | die Küchenhilfe can be a man or a woman; English verbs take German forms: updaten → hat upgedatet. | words
 tip: für با Akkusativ می‌آید: Zeit für meinen Hund، für meine Familie، für das Studium. | für takes the accusative: Zeit für meinen Hund, für meine Familie, für das Studium. | prep
 tip: با مدت زمان: vor zwei Jahren یعنی «دو سال پیش» و nach zwei Jahren یعنی «بعد از دو سال»؛ جمع ‎-n‎ می‌گیرد: Jahren، Monaten. | With a length of time: vor zwei Jahren means "two years ago" and nach zwei Jahren "after two years"; the plural takes -n: Jahren, Monaten. | prep
-tip: در Dativ جمع، حرف تعریف den است و اسم ‎-n‎ می‌گیرد: die Kinder – mit den Kindern، die Freunde – bei den Freunden؛ helfen هم Dativ می‌خواهد: Ich helfe den Kindern. | In the dative plural the article is den and the noun takes -n: die Kinder – mit den Kindern, die Freunde – bei den Freunden; helfen takes the dative too: Ich helfe den Kindern. | grammar
+tip: در Dativ جمع، حرف تعریف den است و اسم ‎-n‎ می‌گیرد: die Kinder – mit den Kindern، die Freunde – bei den Freunden (جمع با ‎-s‎ یا ‎-n‎ عوض نمی‌شود: mit den Babys، mit den Frauen)؛ helfen هم Dativ می‌خواهد: Ich helfe den Kindern. | In the dative plural the article is den and the noun takes -n: die Kinder – mit den Kindern, die Freunde – bei den Freunden (plurals in -s or -n do not change: mit den Babys, mit den Frauen); helfen takes the dative too: Ich helfe den Kindern. | grammar
 tip: این ترکیب‌ها را یک‌جا یاد بگیرید: Zeitung lesen (بدون حرف تعریف)، die Kinder zur Schule bringen (به مدرسه رساندن)، bei den Hausaufgaben helfen، auf den Markt gehen، ins Ausland reisen (به خارج سفر کردن). | Learn these combinations as one piece: Zeitung lesen (no article), die Kinder zur Schule bringen (take to school), bei den Hausaufgaben helfen, auf den Markt gehen, ins Ausland reisen (travel abroad). | words
-tip: نزدیک ۱۰۰ میلیون نفر زبان مادری‌شان آلمانی است. خیلی از کلمه‌ها در انگلیسی «دوست خوب» دارند: die Hand – hand، der Finger – finger، das Wasser – water؛ ولی همیشه این‌طور نیست: das Handy. | Almost 100 million people speak German as their mother tongue. Many words have a "good friend" in English: die Hand – hand, der Finger – finger, das Wasser – water; but not always: das Handy. | life
+tip: خیلی از کلمه‌های آلمانی در انگلیسی «دوست خوب» دارند: die Hand – hand، der Finger – finger، das Wasser – water؛ ولی همیشه این‌طور نیست: bekommen یعنی گرفتن، نه become. | Many German words have a "good friend" in English: die Hand – hand, der Finger – finger, das Wasser – water; but not always: bekommen means to get, not to become. | life

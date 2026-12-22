@@ -113,6 +113,8 @@ public final class VerbTest {
                 {"begleiten", "begleite, begleitest, begleitet | begleitete | hat begleitet | begleite"},
                 {"bereiten", "bereite, bereitest, bereitet | bereitete | hat bereitet | bereite"},
                 {"verhängen", "verhänge, verhängst, verhängt | verhängte | hat verhängt | verhäng"},
+                {"aufhängen", "hänge auf, hängst auf, hängt auf | hängte auf | hat aufgehängt | häng auf"},
+                {"updaten", "update, updatest, updatet | updatete | hat upgedatet | update"},
                 {"betteln", "bettle, bettelst, bettelt | bettelte | hat gebettelt | bettle"},
                 {"bessern", "bessere, besserst, bessert | besserte | hat gebessert | bessere"},
                 {"beichten", "beichte, beichtest, beichtet | beichtete | hat gebeichtet | beichte"},

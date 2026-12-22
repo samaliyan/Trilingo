@@ -336,6 +336,44 @@ homework|die Hausaufgabe|تکلیف
 exam|die Prüfung|امتحان
 lesson|die Unterrichtsstunde|درس
 
+@tasks|Instructions in exercises|Arbeitsanweisungen|دستورهای تمرین|plain
+to match|zuordnen|به هم وصل کردن
+to complete|ergänzen|کامل کردن
+to sort|sortieren|مرتب کردن
+to tick|ankreuzen|ضربدر زدن
+to underline|unterstreichen|زیرش خط کشیدن
+to mark|markieren|علامت زدن
+to cross out|durchstreichen|خط زدن
+to repeat|wiederholen|تکرار کردن
+to compare|vergleichen|مقایسه کردن
+to vary|variieren|تغییر دادن
+to correct|korrigieren|تصحیح کردن
+to answer|beantworten|جواب دادن
+to write down|notieren|یادداشت کردن
+to use|verwenden|به کار بردن
+to read out|vorlesen|بلند خواندن
+to guess|raten|حدس زدن
+to report|berichten|گزارش دادن
+to collect|sammeln|جمع کردن
+to draw|zeichnen|کشیدن
+to decide|entscheiden|تصمیم گرفتن
+to shuffle|mischen|بر زدن
+to throw dice|würfeln|تاس انداختن
+to swap|tauschen|عوض کردن
+to hang up|aufhängen|آویزان کردن
+to react|reagieren|واکنش نشان دادن
+sentence|der Satz|جمله
+example|das Beispiel|مثال
+table|die Tabelle|جدول
+gap|die Lücke|جای خالی
+box|das Kästchen|خانه (در جدول)
+note|die Notiz|یادداشت
+dictation|das Diktat|دیکته
+role play|das Rollenspiel|نقش‌بازی
+crossword|das Kreuzworträtsel|جدول کلمات متقاطع
+solution word|das Lösungswort|رمز جدول
+group|die Gruppe|گروه
+
 @jobs|Jobs|Berufe|شغل‌ها|plain
 doctor|der Arzt / die Ärztin|پزشک
 nurse|der Krankenpfleger / die Krankenschwester / die Pflegekraft|پرستار
@@ -652,7 +690,7 @@ Paris|Paris|پاریس (فرانسه)
 Rome|Rom|رم (ایتالیا)
 Madrid|Madrid|مادرید (اسپانیا)
 Lisbon|Lissabon|لیسبون (پرتغال)
-London|London|لندن (انگلستان)
+London|London|لندن (بریتانیا)
 Dublin|Dublin|دوبلین (ایرلند)
 Brussels|Brüssel|بروکسل (بلژیک)
 Amsterdam|Amsterdam|آمستردام (هلند)

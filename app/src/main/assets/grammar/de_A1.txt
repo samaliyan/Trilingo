@@ -927,7 +927,7 @@ Note: to correct something, use sondern (but rather) after nicht or kein: Das is
 --- de
 kein verneint Nomen ohne Artikel oder mit unbestimmtem Artikel (kein Auto, keine Zeit). nicht verneint Verben, Adjektive, Adverbien und Nomen mit bestimmtem Artikel. nicht steht vor dem zweiten Verbteil, vor Adjektiven und vor Präpositionalangaben.
 
-Korrigiert man nach ist nur ein Nomen ohne Artikel, steht nicht: Mein Hobby ist nicht Tennis, mein Hobby ist Schach. Beim Beruf geht beides: Er ist kein Koch. / Er ist nicht Koch, er ist Kellner.
+Korrigiert man nach „ist“ nur ein Nomen ohne Artikel, benutzt man „nicht“: Mein Hobby ist nicht Tennis, mein Hobby ist Schach. Beim Beruf geht beides: Er ist kein Koch. / Er ist nicht Koch, er ist Kellner.
 
 • kein hat im Gegensatz zu ein einen Plural: Ich habe keine Kinder.
 • nichts und nie: Ich verstehe nichts. Er kommt nie pünktlich.

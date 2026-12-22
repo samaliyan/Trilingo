@@ -108,12 +108,12 @@ Hinweis: Ohne Ä, Ö, Ü und ß auf der Tastatur schreibt man ae, oe, ue und ss:
 --- table
 Buchstabe | Name | ≈ فارسی
 A | a | آ
-B | be | به
-C | ce | تسه
-D | de | ده
+B | be | بِه
+C | ce | تسِه
+D | de | دِه
 E | e | اِ (کشیده)
 F | ef | اِف
-G | ge | گه
+G | ge | گِه
 H | ha | ها
 I | i | ای
 J | jot | یُت
@@ -122,14 +122,14 @@ L | el | اِل
 M | em | اِم
 N | en | اِن
 O | o | اُ (کشیده)
-P | pe | په
+P | pe | پِه
 Q | ku | کو
 R | er | اِر
 S | es | اِس
-T | te | ته
+T | te | تِه
 U | u | او
 V | vau | فاو
-W | we | وه
+W | we | وِه
 X | ix | ایکس
 Y | ypsilon | اوپسیلون
 Z | zett | تْسِت

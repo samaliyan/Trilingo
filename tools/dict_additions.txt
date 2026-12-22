@@ -504,8 +504,28 @@ de	pro Jahr	en=phrase:per year,a year	fa=phrase:در سال,سالی
 de	Wie geht's Ihnen heute?	en=phrase:How are you today?	fa=phrase:امروز حالتان چطور است؟
 de	Ach, nicht so gut.	en=phrase:Oh, not so good.	fa=phrase:آخ، زیاد خوب نیستم.
 de	Tabletten nehmen	en=phrase:take tablets	fa=phrase:قرص خوردن
-de	Das ist Klasse!	en=phrase:That's great!	fa=phrase:عالی است!
+de	Das ist klasse!	en=phrase:That's great!	fa=phrase:عالی است!
 de	nicht mehr	en=phrase:no longer,not any more	fa=phrase:دیگر نه
 de	immer wieder	en=phrase:again and again	fa=phrase:بارها,دوباره و دوباره
 de	Liebe Grüße	en=phrase:Love,Best wishes	fa=phrase:با محبت,قربانت
 de	Ich freue mich.	en=phrase:I'm glad.	fa=phrase:خوشحالم.
+de	sortieren	en=verb:sort,put in order	fa=verb:مرتب کردن,دسته‌بندی کردن
+de	zuordnen	en=verb:match,assign	fa=verb:به هم وصل کردن,نسبت دادن
+de	unterstreichen	en=verb:underline,emphasize	fa=verb:زیرش خط کشیدن,تأکید کردن
+de	durchstreichen	en=verb:cross out,strike out	fa=verb:خط زدن
+de	variieren	en=verb:vary	fa=verb:تغییر دادن,متنوع کردن
+de	notieren	en=verb:note down,write down	fa=verb:یادداشت کردن
+de	vorlesen	en=verb:read out,read aloud	fa=verb:با صدای بلند خواندن,برای کسی خواندن
+de	würfeln	en=verb:throw dice,roll the dice	fa=verb:تاس انداختن
+de	beantworten	en=verb:answer	fa=verb:جواب دادن,پاسخ دادن
+de	Tabelle	en=noun:table,chart	fa=noun:جدول
+de	Kästchen	en=noun:box,small box	fa=noun:خانه,جعبه‌ی کوچک
+de	Diktat	en=noun:dictation	fa=noun:دیکته
+de	Rollenspiel	en=noun:role play,role-playing game	fa=noun:نقش‌بازی
+de	Kreuzworträtsel	en=noun:crossword,crossword puzzle	fa=noun:جدول کلمات متقاطع
+de	Lösungswort	en=noun:solution word	fa=noun:رمز جدول
+de	Krimi	en=noun:crime novel,detective story,thriller	fa=noun:داستان پلیسی,فیلم پلیسی
+de	Nachtleben	en=noun:nightlife	fa=noun:زندگی شبانه
+de	Vitamin	en=noun:vitamin	fa=noun:ویتامین
+de	Speck	en=noun:bacon	fa=noun:بیکن,گوشت نمک‌سود خوک
+de	reagieren	en=verb:react,respond	fa=verb:واکنش نشان دادن
