@@ -2504,13 +2504,13 @@ shot 26u_all_plurals 0.5
 back
 wait_for "back on the list" "^Everything in one place$" 5
 # 2.00: the one page of which word goes with what (um, am, bei, nach …)
-scroll_to "which word with what" "^Grammar lesson: (Which word with what|کدام کلمه با چه).*"
-tap "which word with what" "^Grammar lesson: (Which word with what|کدام کلمه با چه).*"
+scroll_to "which word with what" "^Grammar lesson: (Which word with what|کدام کلمه کجا می‌آید).*"
+tap "which word with what" "^Grammar lesson: (Which word with what|کدام کلمه کجا می‌آید).*"
 sleep 1.5
 expect "the which-word lesson" "^Card 1 of \d+$"
 shot 26u_which_word 0.5
 tap "Close lesson"
-wait_for "back on the list" "^Grammar lesson: (Which word with what|کدام کلمه با چه).*" 8
+wait_for "back on the list" "^Grammar lesson: (Which word with what|کدام کلمه کجا می‌آید).*" 8
 scroll_to "Lektion 2" "^Lektion 2, .*"
 tap "Lektion 2" "^Lektion 2, .*"
 sleep 1.5
