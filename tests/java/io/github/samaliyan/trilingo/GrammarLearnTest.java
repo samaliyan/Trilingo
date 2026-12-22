@@ -168,6 +168,10 @@ public class GrammarLearnTest {
         eq(order, CommonMistake.best(notes, "Morgen komme ich nach Hause.", "Morgen ich komme nach Hause."), "words in another order");
         eq(null, CommonMistake.best(Arrays.asList(the, speak), "Morgen komme ich nach Hause.", "Morgen ich komme nach Hause."),
                 "no note on word order");
+        eq(null, CommonMistake.best(notes, "Er hilft mir nicht.", "Er mir nicht hilft."), "another word order than the example's");
+        eq(null, CommonMistake.best(Arrays.asList("Learners say jung for things: Das Auto ist jung → Das Auto ist neu."), "neu", "dunkel"),
+                "the right word is there, but the one given is another word");
+        eq(null, CommonMistake.best(notes, "er spricht", "er sprichst"), "another wrong form: another mistake");
         eq(null, CommonMistake.best(notes, "Er spricht sehr gut Deutsch.", "Wir wohnen in Köln."), "another sentence (heard) is no such mistake");
         eq(null, CommonMistake.best(Arrays.asList("x y z"), "er spricht", "er sprecht"), "nothing fits");
     }

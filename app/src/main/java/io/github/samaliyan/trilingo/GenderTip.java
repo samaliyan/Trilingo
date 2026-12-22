@@ -120,7 +120,7 @@ final class GenderTip {
             ending("der", false, "der Frühling, der Lehrling", "ling"),
             ending("der", false, "der Tourismus", "ismus"),
             ending("der", false, "der Motor", "or"),
-            ending("der", true, "der Friseur, der Ingenieur", "eur"),
+            ending("der", false, "der Friseur, der Ingenieur", "eur"),
             ending("die", true, "die Bäckerei, die Metzgerei", "erei"),
             ending("die", false, "die Polizei, die Partei", "ei"),
             ending("die", false, "die Familie, die Energie", "ie"),

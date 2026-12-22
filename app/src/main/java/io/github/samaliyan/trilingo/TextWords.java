@@ -87,7 +87,8 @@ final class TextWords {
     List<Item> find(String text, String myLevel, Predicate<String> saved) {
         int my = Math.max(0, Arrays.asList(Grammar.LEVELS).indexOf(myLevel));
         Map<String, Item> found = new LinkedHashMap<>();
-        Matcher m = TOKEN.matcher(text == null ? "" : text);
+        // "am 3. Mai", "im 2. Stock": that dot ends no sentence (a space instead, so every word keeps its place)
+        Matcher m = TOKEN.matcher(text == null ? "" : ORDINAL.matcher(text).replaceAll(" "));
         List<String> tokens = new ArrayList<>();
         List<Integer> places = new ArrayList<>();
         while (m.find()) {
@@ -108,7 +109,8 @@ final class TextWords {
             String base = null;
             if (lang == Lang.DE && (first || Character.isLowerCase(t.charAt(0)))) {
                 int end = clauseEnd(tokens, i);
-                base = end > i ? separated(t, tokens.get(end)) : null;
+                // one prefix belongs to one verb: "sahen gleich aus" is aussehen, not ausgleichen too
+                base = end > i && !prefixes.contains(end) && !OWN.contains(t.toLowerCase(Locale.ROOT)) ? separated(t, tokens.get(end)) : null;
                 if (base != null) prefixes.add(end);
             }
             if (base == null) base = cachedBase(t, first);
@@ -145,10 +147,21 @@ final class TextWords {
             "nach", "nieder", "statt", "teil", "um", "unter", "vor", "vorbei", "weg", "weiter", "wieder", "zu", "zurück", "zusammen"));
     private static final java.util.Set<String> CLAUSE_ENDS = new java.util.HashSet<>(Arrays.asList("und", "oder", "aber", "denn", "sondern"));
 
-    /** The last word of the clause the word {@code i} is in (before a punctuation mark or und, oder, aber). */
+    private static final Pattern ORDINAL = Pattern.compile("(?<=\\d)\\.(?=\\s+(Januar|Februar|März|April|Mai|Juni|Juli|August|"
+            + "September|Oktober|November|Dezember|Stock|Etage|Klasse)\\b)");
+
+    /**
+     * The last word of the clause the word {@code i} is in (before a punctuation mark or und, oder, aber). The end of
+     * a line is no end of a clause (a scanned text has one in the middle of its sentences), an empty line is.
+     */
     private static int clauseEnd(List<String> tokens, int i) {
         int k = i;
-        while (k + 1 < tokens.size() && Character.isLetter(tokens.get(k + 1).charAt(0)) && !CLAUSE_ENDS.contains(tokens.get(k + 1))) k++;
+        for (int j = i + 1; j < tokens.size(); j++) {
+            String t = tokens.get(j);
+            if (t.equals("\n") && j + 1 < tokens.size() && !tokens.get(j + 1).equals("\n")) continue;
+            if (!Character.isLetter(t.charAt(0)) || CLAUSE_ENDS.contains(t)) break;
+            k = j;
+        }
         return k;
     }
 

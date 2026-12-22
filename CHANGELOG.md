@@ -18,8 +18,8 @@
   - "My order is right too" under a word order the app did not expect: German often allows more than one.
   - "Which is correct?" no longer calls a right sentence wrong (Er habe …), or invents words (Turn leaved). Questions with two right answers are gone (ich habe / bin gezogen; I ___ at a place).
   - The "common mistake" note comes only when it is about the mistake you made.
-- **Which article?** The endings -e, -ie, -ik, -ur, -ei, -age, -enz (die) and -eur (der) are explained, in the lesson and after an answer. in, an, auf … say when they take Dativ and when Akkusativ.
-- **Words from a text** understands separable verbs: "Der Kurs fällt aus" offers ausfallen, not fallen; Bitte is bitte, not bitten.
+- **Which article?** The endings -e, -ie, -ik, -ur, -ei, -age, -enz (die) and -eur for people (der) are explained, in the lesson and after an answer. in, an, auf … say when they take Dativ and when Akkusativ.
+- **Words from a text** understands separable verbs: "Der Kurs fällt aus" offers ausfallen, not fallen (also over the end of a line in a scanned text); Bitte is bitte, not bitten.
 - Corrected: der Ton, die Töne; der Star, die Stars; no invented plurals (Milch, Sport, Musik, Verkehr …); hat upgedatet (not geupdatet), hat aufgehängt (not aufgehangen); bear, bore, borne.
 
 ## 2.01 — 2026-12-22
