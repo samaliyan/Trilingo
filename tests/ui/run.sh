@@ -1867,7 +1867,7 @@ if part widgets; then
 seed_saved              # the Word card shows a saved word
 # 12. Widget on the home screen
 open_app; back; tab Me; scroll_to "Settings"; tap "Settings"
-if scroll_to "Add widget to home screen" "" quiet; then
+if scroll_down_to "Add widget to home screen"; then
   # the last item may sit at the very bottom edge: a little further, then tap
   adb shell input swipe 540 1500 540 1100 300; sleep 1
   tap "Add widget to home screen"
@@ -1931,12 +1931,13 @@ if scroll_to "Add widget to home screen" "" quiet; then
     fail "widget not visible on the home screen"
   fi
 else
+  shot 21x_no_widget_item 0.5
   fail "no 'Add widget' item"
 fi
 
 # 12c. 1.98: the Word card on the home screen: tapping the card turns it over (no window with the answer)
 open_app; back; tab Me; scroll_to "Settings"; tap "Settings"
-if scroll_to "Add Word card to home screen" "" quiet; then
+if scroll_down_to "Add Word card to home screen"; then
   adb shell input swipe 540 1500 540 1100 300; sleep 1
   tap "Add Word card to home screen"
   sleep 1.5
@@ -2051,6 +2052,7 @@ scroll_to "Automatic backup" "^Automatic backup$"
 expect "Automatic backup" "^Automatic backup$"
 scroll_to "Folder" "^Folder$"            # the next row, under the option's three lines
 expect "folder option" "^Folder$"
+scroll_to "Not chosen yet" "^Not chosen yet$"
 expect "no folder yet" "^Not chosen yet$"
 shot 15a_auto_backup 0.5
 tap "Automatic backup" "^Automatic backup$"
