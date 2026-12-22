@@ -1918,7 +1918,7 @@ if scroll_down_to "Add widget to home screen"; then
       back
       # 1.37: Settings → "A tap on the widget opens" → Trilingo: the search bar opens the app itself
       open_app; back; tab Me; scroll_to "Settings"; tap "Settings"
-      if scroll_to "A tap on the widget opens" "" quiet; then
+      if scroll_down_to "A tap on the widget opens"; then
         tap "A tap on the widget opens"; sleep 1
         tap "Trilingo option" "^Trilingo$"; sleep 1
         scroll_to "widget opens the app (setting)" "^Trilingo$" && log "ok: sees 'widget opens the app (setting)'"
@@ -1938,7 +1938,7 @@ if scroll_down_to "Add widget to home screen"; then
         fi
         # back to the small window, as before
         open_app; back; tab Me; scroll_to "Settings"; tap "Settings"
-        scroll_to "A tap on the widget opens" "" quiet && { tap "A tap on the widget opens"; sleep 1; tap "small window option" "^A small window on the home screen$"; sleep 1; }
+        scroll_down_to "A tap on the widget opens" && { tap "A tap on the widget opens"; sleep 1; tap "small window option" "^A small window on the home screen$"; sleep 1; }
         back
       else
         fail "no 'A tap on the widget opens' setting"
