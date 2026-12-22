@@ -297,6 +297,9 @@ tap "Next" "^Next$"; shot 00_intro_2 0.6
 expect "Understand the meaning"
 # swipe to the next page
 adb shell input swipe 900 1000 150 1000 200; sleep 1
+if [ -n "$(nfind "Understand the meaning")" ]; then      # a busy emulator loses a swipe now and then: once more
+  log "the swipe did not arrive: again"; adb shell input swipe 900 1000 150 1000 300; sleep 1.5
+fi
 shot 00_intro_3 0.6
 expect "Keep what you learn"
 tap "Next" "^Next$"; shot 00_intro_4 0.6
