@@ -393,6 +393,9 @@ public final class BubbleActivity extends Activity {
             return;
         }
         Lookup instant = history.find(q, prep.source);
+        // a guess an older version saved for a word nothing knows: judged anew, not shown again
+        final Lookup oldGuess = instant != null && LookupFlow.guessKept(instant) ? instant : null;
+        if (oldGuess != null) instant = null;
         if (instant == null) instant = Lexicon.resolver().offline(prep, false, System.currentTimeMillis());
         if (instant != null) show(instant, null, typed);
         if (instant != null && !Dict.SERVICE.equals(instant.service) && !Compounds.SERVICE.equals(instant.service)
@@ -441,6 +444,7 @@ public final class BubbleActivity extends Activity {
                 boolean phone = res != null && OnDevice.SERVICE.equals(res.service);
                 if (words != null) {
                     if (first != null) history.remove(first);   // an older version's guess for it
+                    if (oldGuess != null) history.remove(oldGuess);
                     unknown(q, words);
                     return;
                 }

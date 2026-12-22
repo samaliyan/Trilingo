@@ -144,6 +144,11 @@ final class LookupFlow {
 
     /** A lookup kept before (a recent word) is put on screen as it is, and saved again as the latest. */
     void showSaved(Lookup l) {
+        // a guess an older version saved for a word nothing knows: judged anew, not shown again
+        if (guessKept(l)) {
+            lookup(true);
+            return;
+        }
         lastQuery = Text.clean(l.query);
         generation++;
         host.showLookup(l, true, false, false);
@@ -228,6 +233,9 @@ final class LookupFlow {
         Lookup cached = unsure ? null : history.find(query, known);
         // a corrected word kept under the typed one is not the typed word
         if (exact && cached != null && !Text.key(cached.query).equals(Text.key(query))) cached = null;
+        // a guess an older version saved for a word nothing knows: not shown again, the word is judged anew
+        final Lookup oldGuess = cached != null && guessKept(cached) ? cached : null;
+        if (oldGuess != null) cached = null;
         Lookup pre = cached == null && !unsure ? prefetched.get(prefetchKey(query, f)) : null;
         if (cached == null && pre != null) cached = pre;
         // Shown at once: the saved lookup, or what is known without the network (dictionary, number, a
@@ -371,6 +379,7 @@ final class LookupFlow {
                     handler.removeCallbacks(saveTask);
                     pendingSave = null;
                     if (instant != null) history.remove(instant);
+                    if (oldGuess != null) history.remove(oldGuess);
                     List<String> words = new java.util.ArrayList<>();
                     for (Spelling.Candidate c : offered) words.add(c.word);
                     host.showUnknown(query, words);
@@ -506,6 +515,11 @@ final class LookupFlow {
     }
 
     // ------------------------------------------------------------------ what an answer is
+
+    /** A saved answer that is only a guess (kumm → "cum", saved by an older version). */
+    static boolean guessKept(Lookup l) {
+        return l.sense.isEmpty() && WordCheck.notAWord(l, null, Lexicon.LISTS);
+    }
 
     /** No meaning to keep from this answer: the text given back, or a guess for a word nothing knows. */
     static boolean noMeaning(Lookup l) {
