@@ -423,6 +423,8 @@ public class LiveAuditTest {
         // a rare noun the list holds, translated as itself: the explanation shows it is a word
         String rare = g("Quokka", null).replaceFirst("\\{", "{\"definitions\":[{\"pos\":\"noun\",\"entry\":[{\"gloss\":\"x\"}]}],");
         ok(!WordCheck.notAWord(de("quokka", rare, g("واژه", null)), null, lists), "quokka: a rare word, explained");
+        for (String w : new String[]{"festivals", "leggings", "classrooms"})
+            ok(!WordCheck.notAWord(de(w, g(w, null), g("واژه", null)), null, lists), w + ": a rare English word, echoed");
 
         eq("komm", WordCheck.near("kumm", null, "", lists).get(0).word, "kumm: komm offered first");
         boolean ich = false;
