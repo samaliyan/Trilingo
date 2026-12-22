@@ -443,7 +443,10 @@ expect "komm offered" "^komm$"
 expect_not "no made-up meaning" ".*(تقدیر|کوم).*"
 shot 02d_unknown_word 0.5
 tap "komm" "^komm$"
-wait_for "komm translated" "(?i)^come.*" 20
+wait_for "komm read as German" "^From German.*" 20
+shot 02d2_komm 1
+scroll_to "komm translated" "(?i)^come.*" && log "ok: sees 'komm translated'"     # under the keyboard on a small screen
+scroll_top
 # 1.9: two mistakes and sound-alike letters are understood; more spellings to choose from
 clear_field
 type_text "Kuehlschrank"
@@ -1440,6 +1443,13 @@ meaning_first on
 type_text "put%son"
 wait_for "put on shown" "^From English" 25
 if keyboard_up 1; then back; fi
+# the service of the drawings sometimes does not answer a test machine (then another picture stands there): once more
+for i in $(seq 1 20); do [ -n "$(nfind "drawing" "^Drawing: Sergio Palao.*")" ] && break; sleep 1; done
+if [ -z "$(nfind "drawing" "^Drawing: Sergio Palao.*")" ]; then
+  log "no drawing yet: looked up once more"; clear_field; type_text "put%son"
+  wait_for "put on shown again" "^From English" 25
+  if keyboard_up 1; then back; fi
+fi
 wait_for "drawing" "^Drawing: Sergio Palao.*" 40
 expect_not "German caption" ".*(trägt|Pavian).*"
 shot 03z15g_put_on_drawing 1
