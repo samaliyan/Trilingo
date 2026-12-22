@@ -417,6 +417,12 @@ public class LiveAuditTest {
         ok(!WordCheck.notAWord(quoll, null, lists), "an explained word is a word");
         ok(Lookup.fromJson(Json.parse(quoll.toJson())).defined(), "the mark is saved with the lookup");
         ok(!de("blorp", g("blorp", null), g("واژه", null)).defined(), "no definitions: not marked");
+        // ... but not a vulgar guess (Google explains German "kumm" and translates it "cum")
+        String junk = g("cum", null).replaceFirst("\\{", "{\"definitions\":[{\"pos\":\"noun\",\"entry\":[{\"gloss\":\"x\"}]}],");
+        ok(WordCheck.notAWord(de("kumm", junk, g("تقدیر", null)), null, lists), "kumm explained but translated vulgar");
+        // a rare noun the list holds, translated as itself: the explanation shows it is a word
+        String rare = g("Quokka", null).replaceFirst("\\{", "{\"definitions\":[{\"pos\":\"noun\",\"entry\":[{\"gloss\":\"x\"}]}],");
+        ok(!WordCheck.notAWord(de("quokka", rare, g("واژه", null)), null, lists), "quokka: a rare word, explained");
 
         eq("komm", WordCheck.near("kumm", null, "", lists).get(0).word, "kumm: komm offered first");
         boolean ich = false;

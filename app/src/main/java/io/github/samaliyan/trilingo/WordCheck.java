@@ -53,9 +53,19 @@ final class WordCheck {
         boolean listed = Spelling.known(en, q) || Spelling.known(de, q)
                 || lists.nouns() != null && lists.nouns().lookup(q) != null;
         // a rare real word the lists lack (quokka): the service explains it
-        if (!listed) return !first.defined() && !madeVerb(q, de);
-        // listed only far down, typed small, and the answer is just its sound (isch → Ish · ایش)
-        return Character.isLowerCase(q.charAt(0)) && !common(en, q) && !common(de, q) && onlySound(first, q, en, de);
+        // (a vulgar answer is junk even then: kumm is "defined" in German, and translated cum)
+        if (!listed) return (!first.defined() || rudeAnswer(first, q)) && !madeVerb(q, de);
+        // listed only far down, typed small, and the answer is just its sound (isch → Ish · ایش); a rare word the
+        // service explains is one (quokka)
+        return !first.defined() && Character.isLowerCase(q.charAt(0)) && !common(en, q) && !common(de, q)
+                && onlySound(first, q, en, de);
+    }
+
+    /** A vulgar English or German answer for a word that is none itself. */
+    private static boolean rudeAnswer(Lookup l, String q) {
+        if (Spelling.rude(q)) return false;
+        for (Lookup.Result r : l.results) if (Spelling.rude(Text.clean(r.text))) return true;
+        return false;
     }
 
     /** {@code query} in the case it was typed (the resolver may have capitalised it). */
