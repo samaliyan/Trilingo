@@ -542,7 +542,8 @@ type_text "Freund"
 wait_result 20
 back        # keyboard
 scroll_to "closed word family" "^Word family: .*freundlich.*Collapsed"
-wait_for "the family's words" "^Freundschaft, .*freundlich" 10     # the page may still move: the picture arrives
+# (the card may show only its upper edge at the bottom of the screen: scrolled until its words are seen)
+scroll_to "the family's words" "^Freundschaft, .*freundlich" && log "ok: sees 'the family's words'"
 expect_not "no rows while closed" "^freundlich$"
 shot 03j2_family_closed 0.5
 tap "closed word family" "^Word family: .*Collapsed"
