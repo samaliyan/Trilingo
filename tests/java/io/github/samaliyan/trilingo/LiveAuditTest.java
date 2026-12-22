@@ -407,6 +407,10 @@ public class LiveAuditTest {
         ok(!WordCheck.notAWord(de("ich kumm", g("I come", null), g("می‌آیم", null)), null, lists), "a phrase is translated as before");
 
         eq("komm", WordCheck.near("kumm", null, "", lists).get(0).word, "kumm: komm offered first");
+        boolean ich = false;
+        for (Spelling.Candidate c : WordCheck.near("isch", null, "", lists)) ich |= c.word.equals("ich");
+        ok(ich, "isch: ich offered, though Isch is listed");
+        eq("danke", WordCheck.near("dange", null, "", lists).get(0).word, "dange: danke first (d/t, g/k)");
         ok(WordCheck.sure("kumm", WordCheck.near("kumm", null, "", lists), "") == null, "kumm: offered, not replaced");
         for (Spelling.Candidate c : WordCheck.near("kumm", null, "cum", lists))
             ok(!Spelling.rude(c.word), "no vulgar word offered: " + c.word);

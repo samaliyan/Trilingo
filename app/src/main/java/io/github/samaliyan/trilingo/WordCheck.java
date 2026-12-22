@@ -86,11 +86,19 @@ final class WordCheck {
             if (r.lang == Lang.FA) continue;
             String t = Text.clean(r.text);
             any = true;
-            if (Text.key(t).equals(Text.key(q))) continue;
+            if (Text.key(t).equals(Text.key(q)) || romanized(t).equals(romanized(q))) continue;
             if (t.contains(" ") || Spelling.distance(r.lang, q.toLowerCase(Locale.ROOT), t.toLowerCase(Locale.ROOT), 1.0) > 1.0)
                 return false;
         }
         return any;
+    }
+
+    /** A word as another language spells the same sounds (isch: Ish). */
+    private static String romanized(String s) {
+        String x = s.toLowerCase(Locale.ROOT).replace("sch", "sh").replace("ß", "ss").replace('w', 'v').replace('ä', 'e');
+        StringBuilder b = new StringBuilder();
+        for (int i = 0; i < x.length(); i++) if (i == 0 || x.charAt(i) != x.charAt(i - 1)) b.append(x.charAt(i));
+        return b.toString();
     }
 
     /**
@@ -105,7 +113,7 @@ final class WordCheck {
         List<Spelling.Candidate> all = new ArrayList<>();
         for (Lang l : langs) {
             Words w = lists.words(l);
-            if (w != null) all.addAll(Spelling.candidates(w, q, OFFERED));
+            if (w != null) all.addAll(Spelling.evenIfListed(w, q, OFFERED));
         }
         all.sort((a, b) -> Double.compare(a.cost, b.cost));
         List<Spelling.Candidate> out = new ArrayList<>();

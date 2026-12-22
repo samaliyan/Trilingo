@@ -137,14 +137,23 @@ final class Spelling {
         return word != null && RUDE.contains(word.toLowerCase(Locale.ROOT));
     }
 
+    /** Also for a word the list holds: one listed rare that is no word after all (isch, meant as ich). */
+    static List<Candidate> evenIfListed(Words w, String typed, int max) {
+        return candidates(w, typed, max, 3, true);
+    }
+
     /** As above; in a sentence two-letter words are corrected too (how ar you). */
     private static List<Candidate> candidates(Words w, String typed, int max, int minLength) {
+        return candidates(w, typed, max, minLength, false);
+    }
+
+    private static List<Candidate> candidates(Words w, String typed, int max, int minLength, boolean listedToo) {
         List<Candidate> out = new ArrayList<>();
         if (w == null) return out;
         String t = Text.clean(typed);
         if (t.isEmpty() || t.contains(" ")) return out;
         String low = norm(w.lang, t);
-        if (low.length() < minLength || known(w, t) || !hasLetters(low)) return out;
+        if (low.length() < minLength || !listedToo && known(w, t) || !hasLetters(low)) return out;
         double limit = limit(low.length());
         String key = sound(w.lang, low);
         List<Candidate> all = new ArrayList<>();
@@ -329,6 +338,9 @@ final class Spelling {
     private static double sub(Lang l, char x, char y) {
         if (x == y) return 0;
         if (similar(l, x, y)) return 0.3;
+        // soft and hard consonants, which German learners mix up (dange / danke)
+        if (l == Lang.DE && ("dt".indexOf(x) >= 0 && "dt".indexOf(y) >= 0 || "bp".indexOf(x) >= 0 && "bp".indexOf(y) >= 0
+                || "gk".indexOf(x) >= 0 && "gk".indexOf(y) >= 0)) return 0.5;
         if (neighbours(l, x, y)) return 0.6;
         if (l != Lang.FA && "aeiouäöüy".indexOf(x) >= 0 && "aeiouäöüy".indexOf(y) >= 0) return 0.7;
         return 1;
