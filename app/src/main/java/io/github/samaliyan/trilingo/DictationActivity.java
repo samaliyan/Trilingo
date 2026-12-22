@@ -7,7 +7,6 @@ import android.speech.tts.TextToSpeech;
 import android.text.InputType;
 import android.text.SpannableStringBuilder;
 import android.text.style.BackgroundColorSpan;
-import android.text.style.ForegroundColorSpan;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -41,7 +40,9 @@ public final class DictationActivity extends Activity {
     private static final String[] SOURCES = {SAVED, "A1", "A2", "B1", "B2", "C1", SENTENCES};
     /** Shown recently (while the app runs), so a new set brings other items. */
     private static final Set<String> recent = new HashSet<>();
-    private static String source = "A1";
+    /** The words chosen for each language while the app runs; none: the learner's level of that language. */
+    private static final Map<Lang, String> chosen = new java.util.EnumMap<>(Lang.class);
+    private String source = "A1";
 
     private Ui ui;
     private Store store;
@@ -98,8 +99,9 @@ public final class DictationActivity extends Activity {
         if (saved != null && saved.getStringArray("texts") != null) {
             savedRound = saved;
             String src = saved.getString("source");
-            for (String k : SOURCES) if (k.equals(src)) source = k;
+            for (String k : SOURCES) if (k.equals(src)) chosen.put(lang, k);
         }
+        source = sourceOf(lang);
         page = new Page(this, ui, getString(R.string.listen_write));
         TextView wait = ui.text(15, ui.sub, Ui.REGULAR);
         wait.setText(R.string.loading);
@@ -221,6 +223,14 @@ public final class DictationActivity extends Activity {
 
     // ------------------------------------------------------------------ choosing items
 
+    /** What a language is practised with: the words chosen last, else those of the learner's level. */
+    private String sourceOf(Lang l) {
+        String s = chosen.get(l);
+        if (s != null) return s;
+        String level = store.myLevel(l);
+        return java.util.Arrays.asList(SOURCES).contains(level) ? level : "A1";
+    }
+
     private void next() {
         int ticket = ++picking;
         Map<String, String> words = new LinkedHashMap<>();
@@ -282,8 +292,10 @@ public final class DictationActivity extends Activity {
         } else if (SENTENCES.equals(source)) {
             Grammar g = Lexicon.grammar();
             if (g != null) {
+                // sentences up to the learner's level (B2 at most: those of C1 are too long to write down)
+                int top = Math.max(0, Math.min(3, java.util.Arrays.asList(Grammar.LEVELS).indexOf(store.myLevel(lang))));
                 for (Grammar.Lesson l : g.of(lang)) {
-                    if (l.levelIndex() > 3) continue;
+                    if (l.levelIndex() > top) continue;
                     for (String[] ex : l.examples) {
                         if (ex.length < 3 || ex[0].length() > 70 || ex[0].length() < 8) continue;
                         // a number is heard as a word and may be written either way: not for a dictation
@@ -323,6 +335,7 @@ public final class DictationActivity extends Activity {
         c.addView(chips(new String[]{Lang.DE.label, Lang.EN.label}, lang == Lang.DE ? 0 : 1, i -> {
             lang = i == 0 ? Lang.DE : Lang.EN;
             store.setDictationLang(lang);
+            source = sourceOf(lang);
             next();
         }));
         String[] names = new String[SOURCES.length];
@@ -334,6 +347,7 @@ public final class DictationActivity extends Activity {
         }
         c.addView(chips(names, sel, i -> {
             source = SOURCES[i];
+            chosen.put(lang, source);
             next();
         }));
 
@@ -416,6 +430,11 @@ public final class DictationActivity extends Activity {
             row.addView(t, lp);
         }
         hs.addView(row);
+        // the chosen one in sight, also when it is far to the right (Sentences)
+        View sel = selected >= 0 && selected < row.getChildCount() ? row.getChildAt(selected) : null;
+        if (sel != null) hs.post(() -> {
+            if (sel.getRight() > hs.getWidth()) hs.scrollTo(sel.getRight() - hs.getWidth() + ui.dp(8), 0);
+        });
         return hs;
     }
 
@@ -518,6 +537,19 @@ public final class DictationActivity extends Activity {
         sp.leftMargin = ui.dp(10);
         buttons.addView(slow, sp);
         b.addView(buttons, Page.full(ui.dp(10), 0));
+        String twin = item.word == null ? null : Homophones.of(lang, item.text);
+        if (twin != null && item.meaning != null && !item.meaning.isEmpty()) {
+            // meat or meet: the ear cannot tell them apart, the meaning does
+            TextView two = ui.text(14, ui.sub, Ui.REGULAR);
+            two.setText(getString(R.string.dictation_sounds_like, twin));
+            two.setLineSpacing(0, 1.2f);
+            b.addView(two, Page.full(ui.dp(10), 0));
+            TextView which = ui.text(16, ui.text, Ui.MEDIUM);
+            which.setText(item.meaning);
+            which.setLineSpacing(0, 1.2f);
+            Ui.bidi(which);
+            b.addView(which, Page.full(ui.dp(2), 0));
+        }
         if (item.again && !item.hint.isEmpty()) {
             // the right spelling with the letters missed the first time as gaps
             TextView hint = ui.text(16, ui.sub, Ui.MEDIUM);
@@ -549,6 +581,10 @@ public final class DictationActivity extends Activity {
         TextView result = ui.text(15, ui.text, Ui.MEDIUM);
         result.setVisibility(View.GONE);
         b.addView(result, Page.full(ui.dp(12), 0));
+        TextView rightIs = ui.text(13, ui.sub, Ui.MEDIUM);
+        rightIs.setText(R.string.dictation_right_is);
+        rightIs.setVisibility(View.GONE);
+        b.addView(rightIs, Page.full(ui.dp(8), 0));
         TextView answer = ui.text(19, ui.text, Ui.REGULAR);
         answer.setVisibility(View.GONE);
         answer.setTextIsSelectable(true);
@@ -571,7 +607,8 @@ public final class DictationActivity extends Activity {
             result.setVisibility(View.VISIBLE);
             answer.setText(marked(item.text, ok ? new boolean[item.text.length()] : r.missed));
             answer.setVisibility(View.VISIBLE);
-            if (item.meaning != null && !item.meaning.isEmpty()) {
+            rightIs.setVisibility(ok ? View.GONE : View.VISIBLE);
+            if (twin == null && item.meaning != null && !item.meaning.isEmpty()) {
                 meaning.setText(item.meaning);
                 meaning.setVisibility(View.VISIBLE);
             }
@@ -653,13 +690,13 @@ public final class DictationActivity extends Activity {
         }
     }
 
-    /** The right answer with the letters that were missed in red on a soft background. */
+    /** The right answer with the letters that were missed marked (bold on the highlighter): right letters are never red. */
     private CharSequence marked(String text, boolean[] missed) {
         SpannableStringBuilder b = new SpannableStringBuilder(text);
         for (int i = 0; i < text.length() && i < missed.length; i++) {
             if (!missed[i]) continue;
-            b.setSpan(new ForegroundColorSpan(ui.danger), i, i + 1, 0);
-            b.setSpan(new BackgroundColorSpan(ui.danger & 0x26FFFFFF), i, i + 1, 0);
+            b.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD), i, i + 1, 0);
+            b.setSpan(new BackgroundColorSpan(ui.highlight), i, i + 1, 0);
         }
         return b;
     }

@@ -1010,14 +1010,20 @@ public final class LearnActivity extends Activity {
                     ? R.string.practice_no_verbs : skill < 0 ? R.string.learn_weak_none : R.string.learn_nothing_now, Toast.LENGTH_LONG).show();
             return false;
         }
-        run(ex, skill < 0 ? getString(R.string.learn_weak_words, course.weak(lang()).size()) : getString(R.string.learn_title_drill));
+        run(ex, skill < 0 ? getString(R.string.learn_weak_words, course.weak(lang()).size()) : drillTitle(skill));
         weakRun = skill < 0;
         return true;
     }
 
+    /** The name of a drill: the one its tile in Practice has. */
+    private String drillTitle(int skill) {
+        return getString(skill == Course.ARTICLE ? R.string.practice_article : skill == Course.FORM ? R.string.practice_verbs
+                : skill == Course.SPEAKING ? R.string.practice_say : R.string.learn_title_drill);
+    }
+
     /** A drill from Practice with no word to use: why, and the way to words, on the screen (not a closing message). */
     private void noDrill(int skill) {
-        page.title.setText(R.string.learn_title_drill);
+        page.title.setText(drillTitle(skill));
         LinearLayout c = page.content;
         c.removeAllViews();
         TextView t = ui.text(22, ui.text, Ui.MEDIUM);
@@ -1230,6 +1236,12 @@ public final class LearnActivity extends Activity {
                     TextView b = ui.pill(choice, false);
                     ui.textSize(b, 17);
                     Ui.bidi(b);
+                    if (e.kind == Course.ARTICLE_Q) {
+                        // der, die, das in their own colours, as everywhere in the app
+                        int color = MainActivity.articleColor(choice, ui.dark);
+                        b.setTextColor(color);
+                        b.setBackground(ui.ripple(ui.outline(ui.surface, color, 20), 20));
+                    }
                     b.setOnClickListener(v -> {
                         if (answered) return;
                         boolean ok = choice.equals(rightOne);
@@ -1712,7 +1724,6 @@ public final class LearnActivity extends Activity {
             if (!e.again) lesson.add(e.repeat());                 // asked again at the end
             bar.setMax(lesson.size());
         }
-        int orange = ui.dark ? 0xFFFBBF24 : 0xFFD97706;
         if (verdict == WordQuiz.RIGHT) {
             feedback.setText(getString(R.string.learn_right, pick(R.array.learn_praise)));
             feedback.setTextColor(green());
@@ -1720,7 +1731,7 @@ public final class LearnActivity extends Activity {
         } else if (verdict == WordQuiz.ALMOST) {
             feedback.setText(e.kind == Course.SAY ? getString(R.string.practice_say_almost, given, rightOne)
                     : getString(R.string.practice_almost, rightOne));
-            feedback.setTextColor(orange);
+            feedback.setTextColor(ui.almost());
             Feel.right(feedback);
             // a spelling slip: the letters typed wrong and those left out, marked in the word typed
             if (e.kind == Course.WRITE || e.kind == Course.GAP_WRITE)

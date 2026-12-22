@@ -1164,11 +1164,23 @@ final class Exercises {
 
     /** Up to {@code n} "which sentence is correct?" questions from the examples of a language's lessons (or one lesson). */
     List<Question> mistakes(Lang lang, Grammar.Lesson only, int n) {
+        List<Grammar.Lesson> from = new ArrayList<>();
+        for (Grammar.Lesson l : grammar.of(lang)) if (only == null || l.id.equals(only.id)) from.add(l);
+        return mistakes(lang, from, n);
+    }
+
+    /** The same from the lessons up to a level ("A2"; null: all levels), so no sentence is far above the learner. */
+    List<Question> mistakes(Lang lang, String upTo, int n) {
+        int max = Arrays.asList(Grammar.LEVELS).indexOf(upTo);
+        List<Grammar.Lesson> from = new ArrayList<>();
+        for (Grammar.Lesson l : grammar.of(lang)) if (max < 0 || l.levelIndex() <= max) from.add(l);
+        return mistakes(lang, from, n);
+    }
+
+    private List<Question> mistakes(Lang lang, List<Grammar.Lesson> from, int n) {
         List<String[]> pool = new ArrayList<>();          // sentence, lesson id
-        for (Grammar.Lesson l : grammar.of(lang)) {
-            if (only != null && !l.id.equals(only.id)) continue;
+        for (Grammar.Lesson l : from)
             for (String[] ex : l.examples) pool.add(new String[]{ex[0], l.id, ex[1]});
-        }
         Collections.shuffle(pool, rnd);
         List<Question> out = new ArrayList<>();
         Set<String> used = new HashSet<>();

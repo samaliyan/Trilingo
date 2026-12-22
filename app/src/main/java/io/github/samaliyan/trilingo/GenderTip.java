@@ -24,7 +24,7 @@ final class GenderTip {
     static int color(String article, boolean dark) {
         switch (article == null ? "" : article) {
             case "der": return dark ? 0xFF7AB0FF : 0xFF2563EB;
-            case "die": return dark ? 0xFFF87171 : 0xFFDC2626;
+            case "die": return dark ? 0xFFF87171 : 0xFFCF2222;
             default: return dark ? 0xFF4ADE80 : 0xFF15803D;
         }
     }

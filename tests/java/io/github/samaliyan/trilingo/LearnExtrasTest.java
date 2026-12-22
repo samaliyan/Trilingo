@@ -146,7 +146,7 @@ public class LearnExtrasTest {
         ok(!GenderTip.endsInMixedNoun("Motor", "m", tor) && !GenderTip.endsInMixedNoun("Haupttor", "f", tor), "no mixed end");
         ok(GenderTip.femaleForm("Köchin", GenderTip.masculine(new Nouns(Arrays.asList("Koch\tm:Köche")))), "Köchin by its stem");
         eq(0xFF2563EB, GenderTip.color("der", false), "der blue");
-        eq(0xFFDC2626, GenderTip.color("die", false), "die red");
+        eq(0xFFCF2222, GenderTip.color("die", false), "die red");
         eq(0xFF4ADE80, GenderTip.color("das", true), "das green (dark)");
     }
 

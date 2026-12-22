@@ -157,7 +157,8 @@ public final class PracticeHubActivity extends Activity implements DueCount.List
         grammar.add(tile(Icons.Kind.CHECK, getString(R.string.find_mistake), getString(R.string.hub_find_mistake_note),
                 v -> startActivity(new Intent(this, PracticeActivity.class)
                         .putExtra(PracticeActivity.EXTRA_MODE, PracticeActivity.MODE_MISTAKES)
-                        .putExtra(PracticeActivity.EXTRA_LANG, lang.code))));
+                        .putExtra(PracticeActivity.EXTRA_LANG, lang.code)
+                        .putExtra(PracticeActivity.EXTRA_LEVEL, myLevel(lang)))));
         grammar.add(tile(Icons.Kind.FOLDER, getString(R.string.hub_reference), getString(R.string.tile_reference_note),
                 v -> open(GrammarActivity.class)));
         group(c, R.string.hub_grammar, grammar);

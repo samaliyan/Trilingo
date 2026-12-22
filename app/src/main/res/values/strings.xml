@@ -291,7 +291,14 @@
     <string name="hub_mistakes_note">The words and grammar you got wrong, to practise again.</string>
     <string name="hub_reference">Grammar reference</string>
     <string name="intro5_title">Your languages</string>
-    <string name="intro5_body">What are you learning, and in which language should the explanations be? You can change both later in Me.</string>
+    <string name="intro5_body">What are you learning, how much do you know, and in which language should the explanations be? You can change all of it later in Me.</string>
+    <string name="profile_my_level">My level</string>
+    <string name="intro_level_a1">New to the language, or a few words</string>
+    <string name="intro_level_a2">Simple sentences about everyday things</string>
+    <string name="intro_level_b1">Most everyday conversations</string>
+    <string name="intro_level_b2">Films, news and longer texts, with some effort</string>
+    <string name="intro_level_c1">Almost everything, also at work or university</string>
+    <string name="intro_level_test">Not sure? Take a short test</string>
     <string name="intro_choice_desc">%1$s: %2$s</string>
     <plurals name="me_saved_n">
         <item quantity="one">%1$d word</item>
@@ -796,6 +803,8 @@
     <string name="dictation_how">Listen, then write the word or sentence. German nouns come with their article.</string>
     <string name="dictation_no_saved">No saved %1$s words yet. Save some words with the star, or choose a level.</string>
     <string name="five_new">5 new</string>
+    <string name="dictation_right_is">Right answer</string>
+    <string name="dictation_sounds_like">Sounds like “%1$s”. This one means:</string>
     <string name="almost">Almost: %1$s</string>
     <string name="note_capital">mind the capital letters</string>
     <string name="note_umlaut">write ä, ö, ü and ß</string>

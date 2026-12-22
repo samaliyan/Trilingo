@@ -126,7 +126,11 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         // First start of a new install: a short introduction. (Updated installs already know the app.)
         boolean introduce = false;
         if (!store.onboarded()) {
-            introduce = saved == null && store.isNew() && Store.history(this).items().isEmpty() && incomingText(getIntent()) == null;
+            boolean fresh = saved == null && store.isNew() && Store.history(this).items().isEmpty();
+            introduce = fresh && incomingText(getIntent()) == null;
+            // a new learner starts at the beginning until the introduction's question (or Me) says otherwise;
+            // an app used before keeps the level it had
+            if (fresh) for (Lang l : Profile.LEARNABLE) store.setMyLevel(l, Profile.LEVELS[0]);
             store.setOnboarded(true);
         }
         ui = Ui.of(this);
@@ -2450,7 +2454,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
     static int articleColor(String article, boolean dark) {
         switch (article) {
             case "der": return dark ? 0xFF7AB0FF : 0xFF2563EB;
-            case "die": return dark ? 0xFFF87171 : 0xFFDC2626;
+            case "die": return dark ? 0xFFF87171 : 0xFFCF2222;
             default: return dark ? 0xFF4ADE80 : 0xFF15803D;
         }
     }

@@ -306,6 +306,12 @@ tap "Next" "^Next$"; shot 00_intro_5 0.6
 expect "Your languages"
 scroll_to "learning: German" "^I'm learning: German$"
 expect "learning: German" "^I'm learning: German$"
+# 2.03: the level is asked too (A1 for a new learner); the parts below use A2
+scroll_to "level A1" "^My level: A1$"
+expect "what A1 means" "^New to the language, or a few words$"
+expect "test for who is not sure" "^Not sure\? Take a short test$"
+tap "level A2" "^My level: A2$"
+expect "what A2 means" "^Simple sentences about everyday things$"
 scroll_to "explanations: Persian" "^Explanations in: Persian$"
 expect "explanations: Persian" "^Explanations in: Persian$"
 tap "Get started"
@@ -1080,6 +1086,7 @@ tab Practice
 scroll_to "Which is correct" "^Which is correct\?$"
 tap "Which is correct" "^Which is correct\?$"
 wait_for "question" "^Which sentence is correct\?$" 10
+expect "at the learner's level" "^German · up to A[12] · Change level$"
 shot 03z9_find_mistake 1
 expect "Question 1"
 for i in $(seq 1 8); do [ -n "$(nfind "more" "^5 new questions$")" ] && break; adb shell input swipe 540 1600 540 500 300; sleep 0.6; done
@@ -1239,6 +1246,7 @@ else
   sleep 1
   shot 03z15_listen_write_checked 1
   expect "Not quite." "^Not quite\.$"
+  expect "the right answer, named" "^Right answer$"
   for i in $(seq 1 10); do [ -n "$(nfind "5 new")" ] && break; adb shell input swipe 540 1600 540 600 300; sleep 0.5; done
   tap "5 new" "^5 new$"
   sleep 1

@@ -614,7 +614,8 @@ public final class GrammarActivity extends Activity {
                 } else if (k == 1) {
                     startActivity(new android.content.Intent(this, PracticeActivity.class)
                             .putExtra(PracticeActivity.EXTRA_MODE, PracticeActivity.MODE_MISTAKES)
-                            .putExtra(PracticeActivity.EXTRA_LANG, lang.code));
+                            .putExtra(PracticeActivity.EXTRA_LANG, lang.code)
+                            .putExtra(PracticeActivity.EXTRA_LEVEL, store.myLevel(lang)));
                 } else {
                     // in the tab's language, as the tiles say
                     startActivity(new android.content.Intent(this, CheckActivity.class).putExtra(CheckActivity.EXTRA_LANG, lang.code));

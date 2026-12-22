@@ -71,7 +71,8 @@ public final class PracticeActivity extends Activity {
         ui.applyWindow(this);
         explain = new Store(this).explainLang();
         boolean mistakes = MODE_MISTAKES.equals(getIntent().getStringExtra(EXTRA_MODE));
-        page = new Page(this, ui, getString(mistakes ? R.string.find_mistake : R.string.practice));
+        page = new Page(this, ui, getString(mistakes ? R.string.find_mistake
+                : getIntent().getStringExtra(EXTRA_LESSON) == null ? R.string.hub_drills : R.string.practice));
         TextView wait = ui.text(15, ui.sub, Ui.REGULAR);
         wait.setText(R.string.loading);
         page.content.addView(wait);
@@ -121,7 +122,8 @@ public final class PracticeActivity extends Activity {
         boolean mistakes = MODE_MISTAKES.equals(getIntent().getStringExtra(EXTRA_MODE));
         Grammar.Lesson l = lesson();
         current.clear();
-        if (mistakes) current.addAll(ex.mistakes(lang(), l, N));
+        if (mistakes && l == null) current.addAll(ex.mistakes(lang(), getIntent().getStringExtra(EXTRA_LEVEL), N));
+        else if (mistakes) current.addAll(ex.mistakes(lang(), l, N));
         else if (l != null) current.addAll(ex.practice(l, N));
         else current.addAll(ex.practice(lang(), getIntent().getStringExtra(EXTRA_LEVEL), N));
         answered = 0;
@@ -141,8 +143,7 @@ public final class PracticeActivity extends Activity {
         if (l != null) GrammarViews.show(sub, about, explain);        // the title in the explanation language
         else sub.setText(about);
         c.addView(sub, Page.full(0, ui.dp(8)));
-        boolean mistakes = MODE_MISTAKES.equals(getIntent().getStringExtra(EXTRA_MODE));
-        if (l == null && !mistakes && getIntent().getStringExtra(EXTRA_LEVEL) != null) {
+        if (l == null && getIntent().getStringExtra(EXTRA_LEVEL) != null) {
             // the drills start at the learner's level: another level is chosen here
             sub.setText(getString(R.string.practice_level_change, about));
             sub.setTextColor(ui.accent);

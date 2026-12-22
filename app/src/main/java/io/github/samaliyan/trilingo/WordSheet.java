@@ -595,7 +595,7 @@ final class WordSheet {
     static int articleColor(Ui ui, String article) {
         switch (article) {
             case "der": return ui.dark ? 0xFF7AB0FF : 0xFF2563EB;
-            case "die": return ui.dark ? 0xFFF87171 : 0xFFDC2626;
+            case "die": return ui.dark ? 0xFFF87171 : 0xFFCF2222;
             default: return ui.dark ? 0xFF4ADE80 : 0xFF15803D;
         }
     }

@@ -14,8 +14,8 @@ import android.widget.TextView;
 
 /**
  * A short introduction on the first start: four pages (swipe or Next), each with one picture and two
- * lines, then the learning profile (the language being learned, the language of the explanations; German and
- * Persian unless changed). Skip leaves at once (the profile keeps its defaults). Can be opened again from Settings.
+ * lines, then the learning profile (the language being learned, the level in it, the language of the explanations;
+ * German, A1 and Persian unless changed). Skip leaves at once (the profile keeps its defaults). Can be opened again from Settings.
  */
 public final class OnboardingActivity extends Activity {
     private static final Icons.Kind[] ICONS = {Icons.Kind.SEARCH, Icons.Kind.BOOK, Icons.Kind.CARDS, Icons.Kind.CAMERA, Icons.Kind.PERSON};
@@ -125,6 +125,7 @@ public final class OnboardingActivity extends Activity {
     private void show(int i, boolean forward) {
         index = i;
         pageBox.removeAllViews();
+        paintLevel = () -> { };
         FrameLayout art = new FrameLayout(this);
         art.setBackground(ui.roundFull(ui.accentSoft, 80));
         ImageView icon = new ImageView(this);
@@ -154,7 +155,11 @@ public final class OnboardingActivity extends Activity {
             for (int k = 0; k < learnNames.length; k++) learnNames[k] = Profile.LEARNABLE[k].label;
             pageBox.addView(choice(getString(R.string.profile_learning), learnNames,
                     () -> java.util.Arrays.asList(Profile.LEARNABLE).indexOf(store.learning()),
-                    k -> store.setLearning(Profile.LEARNABLE[k])), Page.full(ui.dp(24), 0));
+                    k -> {
+                        store.setLearning(Profile.LEARNABLE[k]);
+                        paintLevel.run();               // the level of that language
+                    }), Page.full(ui.dp(24), 0));
+            pageBox.addView(level(), Page.full(ui.dp(16), 0));
             pageBox.addView(choice(getString(R.string.profile_explain), GrammarViews.EXPLAIN_NAMES,
                     () -> java.util.Arrays.asList(Grammar.EXPLAIN).indexOf(store.explainLang()),
                     k -> store.setExplainLang(Grammar.EXPLAIN[k])), Page.full(ui.dp(16), 0));
@@ -181,6 +186,51 @@ public final class OnboardingActivity extends Activity {
         skip.setVisibility(last ? View.INVISIBLE : View.VISIBLE);
         if (widget != null) widget.setVisibility(last ? View.VISIBLE : View.GONE);
     }
+
+    /** Shows the level of the language chosen (its chips and what the level means). */
+    private Runnable paintLevel = () -> { };
+
+    /** The level in the language chosen, what it means in a few words, and a short test for who is not sure. */
+    private View level() {
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        TextView note = ui.text(14, ui.sub, Ui.REGULAR);
+        note.setGravity(Gravity.CENTER);
+        note.setLineSpacing(0, 1.2f);
+        int[] notes = {R.string.intro_level_a1, R.string.intro_level_a2, R.string.intro_level_b1, R.string.intro_level_b2,
+                R.string.intro_level_c1};
+        java.util.function.IntSupplier now = () -> java.util.Arrays.asList(Profile.LEVELS).indexOf(Profile.level(this, store.learning()));
+        Runnable say = () -> note.setText(notes[Math.max(0, now.getAsInt())]);
+        box.addView(choice(getString(R.string.profile_my_level), Profile.LEVELS, now, k -> {
+            Profile.setLevel(this, store.learning(), Profile.LEVELS[k]);
+            say.run();
+        }));
+        Runnable chips = repaint;
+        paintLevel = () -> {
+            chips.run();
+            say.run();
+        };
+        say.run();
+        box.addView(note, Page.full(ui.dp(6), 0));
+        TextView test = ui.text(14, ui.accent, Ui.MEDIUM);
+        test.setText(R.string.intro_level_test);
+        test.setGravity(Gravity.CENTER);
+        test.setMinHeight(ui.dp(48));
+        test.setPadding(ui.dp(12), 0, ui.dp(12), 0);
+        test.setBackground(ui.ripple(null, 12));
+        test.setOnClickListener(Ui.once(v -> Profile.findLevel(this)));
+        box.addView(test, Page.full());
+        return box;
+    }
+
+    /** Back from the short test: the level it set. */
+    @Override protected void onResume() {
+        super.onResume();
+        paintLevel.run();
+    }
+
+    /** Paints the chips of the last {@link #choice} again. */
+    private Runnable repaint = () -> { };
 
     /** A label and a row of chips, one of them chosen ({@code current}); a tap chooses another ({@code pick}). */
     private View choice(String label, String[] names, java.util.function.IntSupplier current, java.util.function.IntConsumer pick) {
@@ -220,6 +270,7 @@ public final class OnboardingActivity extends Activity {
             chips[k] = c;
         }
         paint.run();
+        repaint = paint;
         LinearLayout.LayoutParams rp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         rp.topMargin = ui.dp(8);
         box.addView(row, rp);

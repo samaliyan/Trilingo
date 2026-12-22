@@ -36,6 +36,8 @@ final class Ui {
     final int bg, surface, text, sub, line, accent, accentSoft, onAccent, danger;
     /** The sentence being read aloud (a soft yellow), and right / done (green on a soft green). */
     final int highlight, good, goodSoft;
+    /** The name and icon of the chosen tab: the accent, deeper where the tab bar itself is blue. */
+    final int navOn;
     /**
      * The tab bar: a soft blue-grey tint, so it stands apart from the white or grey keyboard under it and from
      * the screen above it, with its own top line, the chosen tab's pill and the other tabs' icons and labels.
@@ -78,7 +80,7 @@ final class Ui {
                 danger = 0xFFC8322B;
                 highlight = 0xFFFDE68A; good = 0xFF15803D; goodSoft = 0xFFDCFCE7;
                 navBg = 0xFFEFECE3; navLine = 0xFFE1DDD1; navPill = 0xFFFDE68A; navIcon = 0xFF4A5272;
-                en = 0xFF2F63D8; de = 0xFFB4740A; fa = 0xFF0E8A7E;
+                en = 0xFF2F63D8; de = 0xFF966008; fa = 0xFF0B7A6F;
                 cardLine = 0xFFA9AFC2;
             }
         } else if (style == Store.STYLE_COLOURS) {
@@ -110,13 +112,15 @@ final class Ui {
             en = 0xFF7AA9FF; de = 0xFFF0B44C; fa = 0xFF4FD1BE;
         } else {
             cardLine = 0;
-            bg = 0xFFF4F6F9; surface = 0xFFFFFFFF; text = 0xFF12161C; sub = 0xFF66707D; line = 0xFFE3E7ED;
-            accent = 0xFF2563EB; accentSoft = 0xFFE7EEFD; onAccent = 0xFFFFFFFF;
-            danger = 0xFFDC3B33;
+            // the small texts have at least 4.5:1 on every ground they stand on (page, card, soft accent, tab bar)
+            bg = 0xFFF4F6F9; surface = 0xFFFFFFFF; text = 0xFF12161C; sub = 0xFF5F6875; line = 0xFFE3E7ED;
+            accent = 0xFF2563EB; accentSoft = 0xFFEBF1FE; onAccent = 0xFFFFFFFF;
+            danger = 0xFFC8322B;
             highlight = 0xFFFDE68A; good = 0xFF15803D; goodSoft = 0xFFDCFCE7;
             navBg = 0xFFE0E9FA; navLine = 0xFFC7D5EE; navPill = 0xFFC4D7F9; navIcon = 0xFF4A5A76;
-            en = 0xFF2F63D8; de = 0xFFB4740A; fa = 0xFF0E8A7E;
+            en = 0xFF2F63D8; de = 0xFF966008; fa = 0xFF0B7A6F;
         }
+        navOn = !dark && style != Store.STYLE_NOTEBOOK && style != Store.STYLE_COLOURS ? 0xFF1D4ED8 : accent;
     }
 
     static Ui of(Context c) {

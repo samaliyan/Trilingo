@@ -115,7 +115,7 @@ final class TabBar extends LinearLayout implements DueCount.Listener {
             item.setPadding(ui.dp(2), ui.dp(compact ? 2 : 4), ui.dp(2), ui.dp(compact ? 2 : 4));
             item.setBackground(ui.ripple(null, 0));
             ImageView icon = new ImageView(a);
-            icon.setImageDrawable(Icons.of(ICONS[i], on ? ui.accent : ui.navIcon));
+            icon.setImageDrawable(Icons.of(ICONS[i], on ? ui.navOn : ui.navIcon));
             icon.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
             int ph = ui.dp(compact ? 10 : 16), pv = ui.dp(3);
             icon.setPadding(ph, pv, ph, pv);
@@ -140,7 +140,7 @@ final class TabBar extends LinearLayout implements DueCount.Listener {
                 badge = b;
                 practiceItem = item;
             } else item.addView(icon, new LayoutParams(ui.dp(compact ? 44 : 56), ui.dp(28)));
-            TextView t = ui.line(12, on ? ui.accent : ui.navIcon, Ui.MEDIUM);
+            TextView t = ui.line(12, on ? ui.navOn : ui.navIcon, Ui.MEDIUM);
             t.setText(label);
             t.setGravity(Gravity.CENTER);
             LayoutParams tp = new LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
