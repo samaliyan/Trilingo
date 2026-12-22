@@ -387,7 +387,7 @@ public class ShadowingReadingsTest {
         notRight("The train leaves at 7:00.", "00", Lang.EN, "the train leaves at 7:45");
         notRight("Der Zug kommt um 7 Uhr.", "7", Lang.DE, "der Zug kommt um sieben Uhr dreißig");
         // the written words are right with a plain word more (which costs half a word, "not" a whole one)
-        eq(75, score("Room 12 is free.", "room 12 is not free", Lang.EN).percent, "not said: the opposite");
+        eq(69, score("Room 12 is free.", "room 12 is not free", Lang.EN).percent, "not said: the opposite");
         eq("[2, 2, 2, 2]", Arrays.toString(score("Room 12 is free.", "room 12 is not free", Lang.EN).marks), "the written words are right");
         right("Der Bus kommt um 8:15.", Lang.DE, "der Bus kommt um Viertel nach acht Uhr");
         right("We meet at 7.", Lang.EN, "we meet at seven o'clock");

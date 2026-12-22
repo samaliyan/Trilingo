@@ -238,6 +238,7 @@ public final class ShadowingActivity extends Activity {
             out.putIntArray("lastMarks", last.marks);
             out.putString("lastHeard", last.heard);
             out.putStringArrayList("lastExtra", new ArrayList<>(last.extra));
+            out.putBoolean("lastOpposite", last.opposite);
         }
         out.putLong("seed", seed);
         out.putInt("at", at);
@@ -331,7 +332,7 @@ public final class ShadowingActivity extends Activity {
             int[] m = saved.getIntArray("lastMarks");
             String h = saved.getString("lastHeard");
             ArrayList<String> x = saved.getStringArrayList("lastExtra");
-            if (w != null && m != null && h != null && m.length == w.size()) last = new Shadowing.Result(w, m, h, x == null ? new ArrayList<>() : x);
+            if (w != null && m != null && h != null && m.length == w.size()) last = new Shadowing.Result(w, m, h, x == null ? new ArrayList<>() : x, saved.getBoolean("lastOpposite"));
         }
         render();
         if (saved == null) sayFirst();
@@ -477,8 +478,8 @@ public final class ShadowingActivity extends Activity {
             // TalkBack does not find the result by itself
             Feel.say(page.content, !r.judged ? understood(r) : getString(R.string.shadow_score, r.percent, verdict(r)) + ". " + described(queue.get(at).text, r));
             page.scroll.post(() -> page.scroll.scrollTo(0, 0));
-            // From Persian: said first, now heard as it should be
-            if (fromMeaningHere()) say(false);
+            // From Persian: said first, now heard as it should be (not over TalkBack, which says the result: Play is there)
+            if (fromMeaningHere() && !Feel.screenReader(this)) say(false);
             return;
         }
         // turned: the new screen keeps the best scores saved before this try, and counts its own

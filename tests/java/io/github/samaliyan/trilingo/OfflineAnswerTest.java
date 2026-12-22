@@ -23,11 +23,13 @@ public final class OfflineAnswerTest {
         r.learning = Lang.DE;
         smallNouns();
         capitals();
+        plurals();
         persian();
         forms();
         lastPart();
         phrases();
         spokenPersian();
+        persianEndings();
         closest();
         articles(nouns);
         topics();
@@ -60,6 +62,10 @@ public final class OfflineAnswerTest {
         eq("noun verb", kinds(now("spiel", null)), "spiel: the noun, then spielen");
         eq("noun verb", kinds(now("frage", null)), "frage: the noun, then fragen");
         eq("noun", kinds(now("bett", null)), "bett is no form of beten");
+        // an adjective with its ending before the noun made of it, but not die Liebe, der Junge
+        for (String w : "alte arme deutsche einzelne fremde kriminelle obdachlose süße frische enge".split(" "))
+            eq("adjective noun", kinds(now(w, null)), w + " is the adjective, then the noun");
+        for (String w : "junge liebe".split(" ")) ok(kinds(now(w, null)).startsWith("noun"), w + " is the noun");
         // what nearly everybody means by the small letters comes first
         String[][] verbs = {{"macht", "machen"}, {"habe", "haben"}, {"hast", "haben"}, {"muss", "müssen"}, {"würde", "werden"}, {"sucht", "suchen"}};
         for (String[] x : verbs) {
@@ -73,23 +79,72 @@ public final class OfflineAnswerTest {
         eq("poor", first(now("arm", null), Lang.EN), "arm is the adjective");
         eq("arm", first(now("Arm", null), Lang.EN), "Arm is the noun");
         eq("kaufen", now("kauftest", null) == null ? null : now("kauftest", null).baseForm, "kauftest is no Kauf + Test");
-        eq(null, now("selbst", null), "selbst is no Selbst");
+        eq("oneself", first(now("selbst", null), Lang.EN), "selbst is the pronoun, no Selbst");
     }
 
     /** English words with a capital stay English, German nouns with theirs are the noun first. */
     private static void capitals() {
-        for (String w : "Food City Phone Weekend Movie Police Summer Country Rain Turkey Not".split(" ")) {
+        for (String w : "Food City Phone Weekend Movie Police Summer Country Rain Turkey Dentist Player Dress".split(" ")) {
             Lookup l = now(w, null);
             eq(Lang.EN, l == null ? null : l.source, w + " is English");
         }
-        for (String w : "Bank Art Tor Hand Kind Rat Gift Start Manager".split(" ")) {
+        for (String w : "Bank Art Tor Hand Kind Rat Gift Start Manager Not".split(" ")) {
             Lookup l = now(w, null);
             eq(Lang.DE, l == null ? null : l.source, w + " is German for someone learning it");
         }
+        // a German noun is not read as English because the dictionary lacks it: better nothing than "lack" for der Lack
+        for (String w : "Mode Taste Lack Quote Slip Wink These Matte Moor Halter Beet Tick Tube Patron Turner Ass Dung Lid Billion".split(" ")) {
+            Lookup l = now(w, null);
+            ok(l == null || l.source == Lang.DE, w + " is a German noun");
+            eq(Lang.DE, r.forLearner(w) == Lang.EN ? Lang.EN : Lang.DE, w + " is not asked for as English");
+        }
+        eq("PIN", first(now("PIN", Lang.EN), Lang.DE), "PIN is no needle");
+        eq("Nadel", first(now("pin", Lang.EN), Lang.DE), "pin is one");
+        eq("noun", kinds(now("Miss", Lang.EN)).split(" ")[0], "Miss Smith: the title first");
+        eq("verb", kinds(now("miss", Lang.EN)).split(" ")[0], "to miss");
         for (String w : "Fahrt Gefallen Tat Falle Stand Fliege Last Würde".split(" ")) ok(kinds(now(w, Lang.DE)).startsWith("noun"), w + " is the noun");
         ok(kinds(now("Habe", Lang.DE)).startsWith("verb"), "Habe is of haben");
         eq("nett", first(now("Nice", Lang.EN), Lang.DE), "Nice is no city first");
         eq("sagen", first(now("Say", Lang.EN), Lang.DE), "Say");
+    }
+
+    /** The plural of a noun is the noun, not the small word with the same letters, which comes after it. */
+    private static void plurals() {
+        String[][] cases = {{"Tränen", "Träne", "tear"}, {"Falten", "Falte", "wrinkle"}, {"Wetten", "Wette", "bet"}, {"Fragen", "Frage", "question"}, {"Arbeiten", "Arbeit", "work"},
+                {"Reisen", "Reise", "trip"}, {"Regeln", "Regel", "rule"}, {"Zahlen", "Zahl", "number"},
+                {"Nerven", "Nerv", "nerve"}, {"Listen", "Liste", "list"}, {"Tagen", "Tag", "day"}, {"Gründen", "Grund", "reason"}, {"Grüßen", "Gruß", null},
+                {"Fingern", "Finger", "finger"}};
+        for (String[] x : cases) {
+            for (Lang f : new Lang[]{null, Lang.DE}) {
+                Lookup l = now(x[0], f);
+                eq(x[1], l == null ? null : l.baseForm, x[0] + " is of " + x[1] + ", language " + f);
+                ok(kinds(l).startsWith("noun") && kinds(l).endsWith("verb"), x[0] + ": the noun, then the verb: " + kinds(l));
+                if (x[2] != null) eq(x[2], first(l, Lang.EN), x[0]);
+            }
+        }
+        // the rare verbs stunden, firmen, wellen have no entry: the plural alone
+        String[][] alone = {{"Stunden", "Stunde", "hour"}, {"Firmen", "Firma", "company"}, {"Wellen", "Welle", "wave"}, {"Türken", "Türke", "Turk"}};
+        for (String[] x : alone) {
+            for (Lang f : new Lang[]{null, Lang.DE}) {
+                eq(null, now(x[0], f), x[0] + " has no entry of its own, language " + f);
+                Lookup l = r.offlineBase(x[0], f, 0);
+                eq(x[1], word(l), x[0] + " is of " + x[1] + ", language " + f);
+                eq(x[2], first(l, Lang.EN), x[0]);
+                eq("noun", kinds(l), x[0] + ": only the noun");
+            }
+        }
+        for (String w : "fragen arbeiten reisen regeln zahlen".split(" ")) ok(kinds(now(w, Lang.DE)).startsWith("verb"), w + " typed small is the verb");
+        // hardly ever the plural of die Bleibe, die Lache, die Melde, der Weg, das Gehör
+        for (String w : "Bleiben Lachen Melden Beten Schneiden Gehören Wachsen Halten Streichen Wegen Links".split(" ")) {
+            eq(null, r.nounFirst(w), w + " is no plural first");
+            ok(!kinds(now(w, Lang.DE)).startsWith("noun"), w + ": " + kinds(now(w, Lang.DE)));
+        }
+        // in a text: the verb only where its person follows at the beginning of a sentence
+        String[][] verb = {{"Fragen Sie Ihren Arzt.", "Fragen"}, {"Guten Tag! Stellen Sie sich bitte vor.", "Stellen"}, {"„Arbeiten wir morgen?“", "Arbeiten"}};
+        for (String[] x : verb) ok(Resolver.opensWithVerb(x[0], x[1]), x[0]);
+        String[][] noun = {{"Haben Sie noch Fragen?", "Fragen"}, {"Fragen und Antworten", "Fragen"}, {"Ihre Fragen beantworten wir gern.", "Fragen"},
+                {"Stunden später kam er.", "Stunden"}, {"Welche Fragen Sie auch haben", "Fragen"}, {null, "Fragen"}};
+        for (String[] x : noun) ok(!Resolver.opensWithVerb(x[0], x[1]), "no verb: " + x[0]);
     }
 
     /** A Persian verb is answered with a verb, and English and German mean the same. */
@@ -120,18 +175,33 @@ public final class OfflineAnswerTest {
         for (String[] x : noneEn) ok(!r.bases(x[0], Lang.EN).contains(x[1]), x[0] + " is no form of " + x[1]);
         String[][] someEn = {{"quickly", "quick"}, {"easily", "easy"}, {"nicest", "nice"}, {"lives", "life"}};
         for (String[] x : someEn) ok(r.forms(x[0], Lang.EN).contains(x[1]), x[0] + " is a form of " + x[1]);
+        // at the start of a sentence a verb, a pronoun, an adjective come before the old dative of a noun, or a rare noun
+        String[][] first = {{"Seine", "sein"}, {"Brauche", "brauchen"}, {"Kaufe", "kaufen"}, {"Koche", "kochen"}, {"Laufe", "laufen"}, {"Lande", "landen"},
+                {"Starte", "starten"}, {"Schlafe", "schlafen"}, {"Tanze", "tanzen"}, {"Warte", "warten"}, {"Gute", "gut"},
+                // the plural hardly anybody means, but die Teile, die Briefe
+                {"Steige", "steigen"}, {"Beginne", "beginnen"}, {"Halte", "halten"}, {"Putze", "putzen"}, {"Teile", "Teil"}, {"Briefe", "Brief"},
+                {"Hause", "Haus"}, {"Tage", "Tag"}, {"Tische", "Tisch"}, {"Briefe", "Brief"}, {"Spiele", "Spiel"},
+                {"Worten", "Wort"}, {"Werken", "Werk"}, {"Bossen", "Boss"}, {"Kerlen", "Kerl"}, {"Romanen", "Roman"}, {"Seilen", "Seil"}, {"Keksen", "Keks"},
+                {"Standen", "stehen"}, {"Verstanden", "verstehen"}, {"Seinen", "sein"}, {"Klatschen", null}, {"Hecken", null}, {"ausdrucken", null}};
+        for (String[] x : first) eq(x[1], word(r.offlineBase(x[0], Lang.DE, 0)), "offline base of " + x[0]);
+        String[][] own = {{"hers", "her"}, {"ours", "our"}, {"theirs", "their"}, {"yours", "your"}, {"its", "it"}, {"older", "old"}, {"quieter", "quiet"}, {"bigger", "big"}};
+        for (String[] x : own) {
+            Lookup l = now(x[0], Lang.EN);
+            eq(x[1], l != null ? x[1] : word(r.offlineBase(x[0], Lang.EN, 0)), x[0]);
+        }
     }
 
     /** The last part of a compound is said to be a part, never the word itself. */
     private static void lastPart() {
-        String[][] parts = {{"Gesundheitsamt", "Amt"}, {"Nachtruhe", "Ruhe"}, {"Haustür", "Tür"}, {"Krankenstation", "Station"}};
+        String[][] parts = {{"Sprachkurs", "Kurs"}, {"Gesundheitsamt", "Amt"}, {"Nachtruhe", "Ruhe"}, {"Haustür", "Tür"}, {"Krankenstation", "Station"}};
         for (String[] x : parts) {
             Resolver.LastPart p = r.lastPart(x[0]);
             eq(x[1], p == null ? null : p.base, "last part of " + x[0]);
             ok(!r.forms(x[0], Lang.DE).contains(x[1]), x[0] + " is no form of " + x[1]);
             eq(null, r.offlineBase(x[0], Lang.DE, 0), "no base for " + x[0]);
         }
-        for (String w : "Hoffmann Dortmund Freiburg Pastor Generator Transporter Niederlanden James wetter".split(" ")) eq(null, r.lastPart(w), w + " is no compound");
+        for (String w : "fassungsloser Fassungsloser Ahnungsloser Wohnungsloser hirnloser".split(" ")) eq(null, now(w, null), w + " is no kind of loser");
+        for (String w : "Hoffmann Dortmund Freiburg Pastor Generator Transporter Niederlanden James wetter fassungsloser hirnloser Ahnungsloser ohrfeige Neurosen".split(" ")) eq(null, r.lastPart(w), w + " is no compound");
     }
 
     /** Forms of several words, and English phrasal verbs. */
@@ -149,6 +219,12 @@ public final class OfflineAnswerTest {
             eq(x[2], first(now(x[0], null), Lang.FA), x[0] + " in Persian");
         }
         eq(null, now("get up", Lang.DE), "no German phrasal verb");
+        // the first German and the first Persian word mean the same
+        String[][] both = {{"run out of", "nicht mehr haben", "تمام کردن"}, {"keep up", "beibehalten", "ادامه دادن"}, {"pick up", "abholen", "دنبال کسی رفتن"},
+                {"hurry up", "sich beeilen", "عجله کردن"}, {"switch on", "einschalten", "روشن کردن"}, {"switch off", "ausschalten", "خاموش کردن"},
+                {"look at", "ansehen", "نگاه کردن به"}, {"wait for", "warten auf", "منتظر ماندن"}, {"listen to", "zuhören", "گوش دادن به"},
+                {"get along with", "sich verstehen mit", "کنار آمدن با"}, {"get married", "heiraten", "ازدواج کردن"}};
+        for (String[] x : both) eq(x[1] + " " + x[2], first(now(x[0], null), Lang.DE) + " " + first(now(x[0], null), Lang.FA), x[0]);
     }
 
     /** Persian as it is said, and nouns with their endings. */
@@ -163,9 +239,24 @@ public final class OfflineAnswerTest {
                 w + " is no noun with an ending: " + r.forms(w, Lang.FA));
     }
 
+    /** Words shown under another one only because they look like it with an ending, and those that really have one. */
+    private static void persianEndings() {
+        String[][] cases = {{"متهمان", "متهم"}, {"زندانیان", "زندانی"}, {"قربانیان", "قربانی"}, {"شورشیان", "شورشی"}, {"مسیحیان", "مسیحی"},
+                {"یونانیان", "یونانی"}, {"مردمان", "مردم"}, {"کجای", "کجا"}, {"فردای", "فردا"}, {"خونمون", "خانه"}, {"خونتون", "خانه"}, {"خونشون", "خانه"},
+                {"خونت", "خون"}, {"بسیاری", "بسیار"}, {"هزاران", "هزار"}, {"صدها", "صد"}, {"آنان", "آنها"}, {"ببرش", "بردن"}, {"بخورش", "خوردن"},
+                {"دربارش", "درباره"}, {"بندم", "بستن"}, {"بندی", "بستن"},
+                // these stay right
+                {"کارتان", "کار"}, {"خوشتان", "خوش"}, {"خدایان", "خدا"}, {"دانشجویان", "دانشجو"}, {"پرندگان", "پرنده"}, {"دوستان", "دوست"}, {"منظورت", "منظور"},
+                {"دلم", "دل"}, {"دوستش", "دوست"}, {"مادرشان", "مادر"}, {"غذاهای", "غذا"}, {"باتری‌ای", "باتری"}, {"بچه‌ای", "بچه"}};
+        for (String[] x : cases) eq(x[1], word(r.offlineBase(x[0], null, 0)), "offline base of " + x[0]);
+        for (String w : ("درویش متانت طاقت دلالت بابت باستان کریم آبراهام استوارت بوستون ماریان والت معرفت خلافت سودان شبان دیوان نیایش میلان "
+                + "رسمیت مسیحیت موجودیت مواظبت معاونت بگوش").split(" "))
+            eq(null, word(r.offlineBase(w, null, 0)), w + " has no ending");
+    }
+
     private static String near(String typed) {
-        List<Spelling.Candidate> c = new java.util.ArrayList<>(Spelling.candidates(typed.matches("[A-Za-zÄÖÜäöüß]+") ? en : fa, typed, 1));
-        if (!Text.hasPersian(typed)) c.addAll(Spelling.candidates(de, typed, 1));
+        List<Spelling.Candidate> c = new java.util.ArrayList<>(Spelling.candidates(typed.matches("[A-Za-zÄÖÜäöüß]+") ? en : fa, typed, 2));
+        if (!Text.hasPersian(typed)) c.addAll(Spelling.candidates(de, typed, 2));
         c.sort((a, b) -> Double.compare(a.cost, b.cost));
         return r.closest(typed, c);
     }
@@ -177,6 +268,13 @@ public final class OfflineAnswerTest {
         // a letter left out of a long word
         String[][] missing = {{"Wohnug", "Wohnung"}, {"Entschuldigng", "Entschuldigung"}, {"Kühlschrak", "Kühlschrank"}, {"definately", "definitely"}};
         for (String[] x : missing) eq(x[1], near(x[0]), x[0]);
+        // eated is a mistake for ate, writting no form of "writ", "to com" or "rune", and Weter, Muter are not wetter, more mute
+        String[][] forms = {{"eated", "eat"}, {"buyed", "buy"}, {"writed", "write"}, {"runned", "run"}, {"thier", "their"}, {"writting", "writing"}, {"comming", "coming"}, {"runing", "running"}, {"techer", "teacher"}, {"Weter", "Wetter"}, {"Muter", "Mutter"}};
+        for (String[] x : forms) {
+            eq(null, word(r.offlineBase(x[0], null, 0)), x[0] + " is no form");
+            eq(x[1], near(x[0]), x[0]);
+        }
+        eq("Kuchen", near("kichen"), "kichen: the closest, though kochen is almost as close");
         for (String w : "Iran Wednesday Saturday monday quokka Siavash Freind xqzvbn".split(" ")) eq(null, near(w), w + " is no other word");
         eq(null, near("می‌نوازی"), "a verb form is no typo");
     }

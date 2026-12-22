@@ -938,3 +938,1615 @@ Looks like rain.
 Been there, done that.
 Copy it over an ssh connection.
 This is a url.
+All I had was five dollars.
+The only thing I had was a dog.
+The idea I had was good.
+The first job I had was in a bank.
+The dream I had was strange.
+What we had was enough.
+The best teacher I ever had was Mr Brown.
+The car we had was red.
+The problems we had were small.
+Everything I have came from my parents.
+The pain I had went away.
+The flight we had took ten hours.
+The dream he had came true.
+The money she had went to her children.
+The only chance we have came too late.
+Here are the rules. Let me explain them.
+These words are hard. Can you explain them?
+I know the rules, but I can't explain them.
+What I like very much is cooking.
+What I like very much is the music.
+The thing I love very much is reading.
+He need not worry.
+She need only ask.
+He need not come.
+It need not be expensive.
+You need not come.
+My brother need not know.
+If it will help, I'll call her.
+If it will make you happy, I'll go.
+Which country has the most rich people?
+Germany has the most old people.
+Americans eat the most fast food.
+The city has the most old houses.
+We need the most young people.
+He is doing the most good.
+I have computer and language skills.
+She has phone and internet access.
+We need car and home insurance.
+He is a year five student.
+She is a level two student.
+I passed the level two exam.
+She is a grade three teacher.
+He foots the bill.
+He mans the desk.
+The guard mans the gate.
+I'm live on Twitch.
+I am live now!
+It is a news and media company.
+She works for a news and entertainment channel.
+It is an advice and support service.
+This is a homework and study app.
+She is a urologist.
+He is a Ugandan runner.
+He has a Uruguayan passport.
+It is an onerous task.
+She has a Utah driving licence.
+What do you suggest to help me sleep?
+What would you suggest to make it better?
+I have been interested for two months.
+I have read last year's report.
+I have finished yesterday's homework.
+They have cancelled last night's show.
+We have discussed yesterday's meeting.
+I have met many people in the last year.
+Prices have risen since last year.
+She has improved a lot over the last year.
+I have forgotten what happened yesterday.
+Have you done yesterday's homework?
+Have you read the email I sent you yesterday?
+Has he told you about last week?
+I have spent the last two weeks in bed.
+We have had no rain in the last month.
+He has moved to the house he bought last year.
+I've finally watched the film from last week.
+I have a friend who lived there two years ago.
+The people who live here is a list.
+Is it true that he works here?
+What he does for a living is unclear.
+What he did surprised me.
+What she said made me angry.
+What he does makes me angry.
+All he does is sleep.
+All he did was cry.
+All she does is complain.
+How he did it is a mystery.
+Where he lives is a secret.
+When he comes home, he sleeps.
+Whether he come or go is his business.
+If he be guilty, he must pay.
+She said me too.
+Mum says me and my sister should go.
+Two of my friends work there.
+I saw my brother work in the garden.
+Did my brother call?
+Does my mother know?
+Would your sister like a coffee?
+How does your brother go to work?
+Why don't he and his wife come?
+Neither does he want it.
+Long may she live!
+So be it.
+God bless you!
+Heaven help us!
+The Smiths are coming.
+Physics is fun.
+There is many a slip between cup and lip.
+There's five of us.
+There is bread and milk on the table.
+Many thanks for your help.
+Much ado about nothing
+How much are the apples?
+How much people earn is private.
+Do it now!
+Do he and she know each other?
+Do they?
+Don't he and I get a say?
+Can you two help me?
+You two friends should talk.
+Take one or two tablets a day.
+The two brothers are twins.
+The two-year-old is asleep.
+A two-day trip costs £200.
+Three year groups took part.
+In five years, he will be thirty.
+We are a family of five.
+I was one of five children.
+Two adults and one child, please.
+A child of ten could do it.
+He sat there for a good two hours.
+I'd rather he came tomorrow.
+I'd rather she don't know.
+What time does the shop open?
+What time do you get up?
+I wonder what he does for fun.
+I know what you did yesterday.
+Guess what I saw yesterday!
+He asked what I had done the day before.
+He said he had seen her the week before.
+By last year they had built three houses.
+As of last week, she has a new job.
+Until last year, I had never flown.
+I have known him since last summer.
+It has rained every day since last Monday.
+I haven't slept since yesterday.
+I have worked here since last May.
+She has been ill since last Friday.
+I'm in bed by ten.
+I'm student president this year.
+She is doctor to the royal family.
+He is teacher and friend to me.
+She is head teacher at a primary school.
+He is manager of the store.
+He became king at ten.
+He was elected president.
+As a teacher, she earns well.
+The house we had was old.
+The holiday we had was great.
+The dinner we had was delicious.
+The weather we had was awful.
+The first car I had was a Golf.
+The meeting we had was long.
+All we had was each other.
+The only money I had was in my bag.
+All she has came from her grandmother.
+I had what I had.
+The more he had, the more he wanted.
+He gave what he had to the poor.
+The conversation we had went well.
+The fight they had began at school.
+The chance I had was small.
+Those exercises are easy. I will explain them.
+There are three tenses. The teacher explained them.
+Here are the results. Let me explain them.
+He explains the words, or he explains them.
+Do you know these signs? I can explain them.
+I read the instructions but nobody explained them.
+What I like very much is her smile.
+What she loves very much is chocolate.
+A film I like very much is Amélie.
+One city I like very much is Berlin.
+The book I like very much is on the table.
+People I like very much are my friends.
+She need not know.
+He need not be there.
+You need only call.
+If this will help, take it.
+If it will save time, we'll take a taxi.
+If it will be possible, I'll come.
+Which city has the most old buildings?
+We saw the most big animals in Africa.
+China has the most rich women.
+London has the most rich men.
+In winter we have the most cold days.
+Who has the most good ideas?
+Who ate the most hot dogs?
+She has the most nice clothes.
+He has the most long words in his text.
+We offer computer and phone repairs.
+I have book and film ideas.
+They have dog and cat food.
+I have problem and solution slides.
+He is a grade six student.
+It is a phase two problem.
+She lives in zone two in London.
+They won the round three game.
+Our year ten students are great.
+I took the number two bus.
+I am in class three at school.
+We are live from London.
+I'm live in five minutes.
+I am live on air.
+It is an information and booking centre.
+We are a furniture and lighting shop.
+I need a furniture and carpet cleaner.
+This is a homework and exam timetable.
+It is a luggage and travel shop.
+It's a news and weather app.
+What do you suggest to do next?
+What did he suggest to save money?
+The change she suggested to make it easier was good.
+I'm not interested for now.
+He was interested for a while.
+They were interested for three weeks.
+She said me neither.
+Did he say me or you?
+He says me and Tom are lazy.
+We arrived to Christmas music.
+They arrived to find the house empty.
+I arrived to Ali cooking dinner.
+Two student tickets, please.
+Two child tickets and one adult ticket, please.
+I have two exam papers.
+We have three car parks.
+Six man teams are common.
+He has a two car garage.
+Two person tents are cheap.
+Two friend requests are waiting.
+Two problem children sat at the back.
+Many a friend has said so.
+He is one of the student leaders.
+One of the teacher unions called.
+One of my friend's cars is red.
+One of his brother's friends called.
+One of the car's wheels is flat.
+I play the piano and football.
+He played the football match of his life.
+They played the tennis final on Sunday.
+He closed the TV cabinet.
+Please open the lights menu.
+Listen, the music is loud.
+I was listening. The music was loud.
+He listened the whole time.
+Listen, me too!
+We waited. Him, I didn't see.
+I know him since we were children, he says.
+I go to the gym I joined yesterday.
+I meet the woman I saw yesterday.
+We eat what we cooked yesterday.
+I read what you wrote yesterday.
+I see that you called yesterday.
+I speak like yesterday.
+I write about yesterday.
+Yesterday I read a book.
+Yesterday I put it there.
+Yesterday I let him go.
+Yesterday, they cut the grass.
+Last week we hit a deer.
+Last night I had a dream.
+Last year we come second, this year first.
+Last year has been hard.
+Yesterday has been forgotten.
+This year I have been to Paris twice.
+I have been tired since last night.
+I have been thinking about last night.
+She has had enough of last week's stress.
+Today I have seen the man from yesterday.
+I have kept the bread from yesterday.
+The bus has been late since last week.
+He has been fine since the operation last week.
+He has worked here since he left school last year.
+Has she called since last night?
+I have only just heard about the accident last night.
+The team has won every game since last May.
+The firm has lost money each year since the crisis ten years ago.
+I have known her since we met ten years ago.
+He's gone to see the doctor he saw last week.
+I have found the keys I lost last week.
+I've eaten the cake you made yesterday.
+We've repaired the car you damaged last month.
+Scientists have studied the data collected last year.
+They have published the results of last year's study.
+I've bought a ticket for the show that opened last week.
+He has recovered well after the accident last month.
+She has been in a good mood after yesterday.
+My name is Sara and I'm from Iran.
+I have lived in London for five years.
+She works in a hospital.
+Does your brother speak English?
+I'm thirty years old.
+I am 30.
+There are two apples on the table.
+There is a book under the chair.
+There's a lot of traffic today.
+There were many people at the party.
+I don't have any money.
+Have you got a pen?
+I've got a headache.
+He's got two sisters.
+Can you help me, please?
+I wonder what time it is.
+Do you know who she is?
+Tell me what you want.
+Let's go home.
+Let me see.
+Be quiet, please.
+Turn left at the traffic lights.
+It's raining.
+It was cold yesterday.
+She is taller than her brother.
+This is the best film I have ever seen.
+The more you practise, the better you get.
+The sooner, the better.
+If it rains, we'll stay at home.
+If I were you, I would call him.
+If I had known, I would have come.
+Had I known, I would have told you.
+Were she here, she would agree.
+Should you need anything, let me know.
+I'd rather stay at home.
+I'd like a cup of tea, please.
+You'd better go now.
+He used to smoke.
+I'm used to getting up early.
+She is good at swimming.
+He is interested in learning German.
+Thank you for helping me.
+I enjoy reading books.
+I want to learn German.
+She made me laugh.
+They let us go.
+I heard her singing.
+He suggested going to the beach.
+I suggest he go to the doctor.
+It is important that she be on time.
+They demanded that he resign.
+The doctor recommended that she stop smoking.
+I insist that he come with us.
+The police are looking for a man in a red jacket.
+The team are playing well this season.
+The team is playing well this season.
+My family are all doctors.
+My family is very big.
+The government have decided to raise taxes.
+Economics is difficult.
+The Netherlands is famous for tulips.
+Ten dollars is a lot of money.
+Two weeks is not enough.
+Five kilometres is too far to walk.
+Everybody knows him.
+Everyone has their own opinion.
+Nobody was there.
+Each of the students has a laptop.
+Neither of them is right.
+Neither of us speaks French.
+Either Tom or his sisters are coming.
+None of my friends smoke.
+None of the milk was left.
+A number of people have complained.
+The number of visitors has increased.
+One of the best things about summer is the long evenings.
+Bread and butter is all we had.
+Fish and chips is my favourite meal.
+I need some advice.
+He gave me a useful piece of information.
+The furniture is new.
+Her hair is long.
+I bought some bread and two bottles of milk.
+How many children do they have?
+There is little hope.
+We have a few minutes left.
+I have less time than you.
+Fewer people smoke nowadays.
+I like listening to music.
+We listened to the radio.
+She's waiting for the bus.
+He's married to a teacher.
+I depend on you.
+They entered the room.
+He told me a story.
+She said she was tired.
+She said to me that she was tired.
+He explained the rule to me.
+Please explain it to me again.
+Gonna be late, sorry!
+See you soon.
+Can't wait to see you!
+Thanks for the lovely present.
+No problem at all.
+Sounds good to me.
+Not sure yet, let me check.
+What's up?
+How's it going?
+Long time no see!
+Talk to you later.
+Hope you're well.
+You coming tonight?
+Dunno, maybe.
+Haven't seen him in ages.
+Fancy a drink?
+LOL, that's so funny.
+Happy birthday!
+Congratulations on your new job!
+Merry Christmas and a happy New Year!
+Get well soon!
+Good luck with your exam!
+Have a nice weekend.
+Dear Sir or Madam,
+Dear Mrs Brown,
+I am writing to ask about the job advertised on your website.
+I would be grateful if you could send me more information.
+Please find my CV attached.
+Thank you for your email of 3 May.
+I apologise for the late reply.
+I apologize for the inconvenience.
+Yours faithfully,
+Kind regards,
+Best wishes from Edinburgh
+We regret to inform you that your application has been unsuccessful.
+Please do not hesitate to contact me if you have any questions.
+Chop the onions and fry them gently for ten minutes.
+Add salt and pepper to taste.
+Preheat the oven to 180 degrees.
+Mix the flour with two eggs and a little milk.
+Bring to the boil, then simmer for 20 minutes.
+Serves four.
+200 g flour, 2 eggs, a pinch of salt
+No smoking
+Keep off the grass.
+Mind the gap.
+Wet paint
+Push
+No entry
+Staff only
+Closed on Mondays
+Beware of the dog.
+Do not feed the animals.
+Police arrest two men after robbery
+Prime Minister to visit Japan
+Three killed in motorway crash
+Man bites dog
+House prices fall again
+Eggs, milk, bread
+Call the dentist
+Buy a birthday card for Mum
+"I'm coming," he said.
+"Where have you been?" she asked.
+"I don't know," said Tom, "but I'll find out."
+‘Stop!’ he shouted.
+He said, "Wait here."
+To be or not to be, that is the question.
+Where there's a will, there's a way.
+A friend in need is a friend indeed.
+Better late than never.
+You can't judge a book by its cover.
+When in Rome, do as the Romans do.
+Never have I seen such a mess.
+Not only did he lie, but he also stole the money.
+Rarely does she complain.
+Hardly had we arrived when it started to rain.
+Little did he know that she was watching.
+Nor does she.
+So am I.
+There goes my weekend.
+On the wall hangs a picture of his grandfather.
+Off we go!
+The man who lives next door is a pilot.
+The woman whose car was stolen called the police.
+The book I'm reading is very good.
+The house we live in is old.
+The people she works with are friendly.
+That's the hotel where we stayed.
+The person to whom I spoke was very helpful.
+He passed the exam, which surprised everyone.
+What he said is true.
+What surprised me was his age.
+Whoever comes first gets the best seat.
+The reason why he left is unclear.
+The car was stolen last night.
+English is spoken all over the world.
+The bridge is being repaired.
+The letter has been sent.
+The work must be finished by Friday.
+He is said to be very rich.
+I had my hair cut.
+I need to get my car fixed.
+She has been working here since 2019.
+We have been waiting for an hour.
+I have just finished my homework.
+He has already left.
+Have you ever been to Scotland?
+I haven't eaten yet.
+I was sleeping when you called.
+When I arrived, the train had already left.
+By next year, I will have finished my studies.
+This time tomorrow I'll be lying on the beach.
+I'm meeting Anna at six.
+The train leaves at 6.45 a.m.
+We're going to buy a house.
+Shall we dance?
+You don't have to come.
+He might be at work.
+She must have forgotten.
+It may rain later.
+I was born in Shiraz in 1995.
+He was born on the 5th of May.
+We have lunch at noon.
+At the weekend we usually go hiking.
+On weekends I sleep late.
+I'll see you on Monday morning.
+She was in hospital for a week.
+She was in the hospital for a week.
+He goes to school by bus.
+I usually walk to work.
+She plays the piano and he plays football.
+They play tennis every Saturday.
+I live on the second floor.
+He is in bed with flu.
+I have a cold.
+What a beautiful day!
+How nice of you!
+She is an honest person.
+He is a university student.
+It took an hour.
+I bought a uniform and an umbrella.
+He is an MP.
+She has an MBA from Harvard.
+It is an 8-hour flight.
+An 18-year-old girl won the race.
+A European company has bought the firm.
+It is a one-way street.
+He is a ten-year-old boy.
+It is a five-minute walk.
+A three-week holiday sounds perfect.
+The boys' room is upstairs.
+My parents' house is near the sea.
+James's car is red.
+Whose bag is this?
+It's its own fault.
+The dog wagged its tail.
+They're over there with their children.
+You're right about your brother.
+I'd forgotten that he'd moved.
+She'd like to see you.
+He'll be there, won't he?
+You haven't seen her, have you?
+It's a nice day, isn't it?
+Let's eat, shall we?
+I colour my hair.
+What's your favorite color?
+The theater is in the center of town.
+He travelled around the world.
+We traveled by train.
+I realised that I had lost my keys.
+She practiced every day.
+I have gotten used to it.
+He's got to go.
+I've never been abroad.
+He dived into the water.
+She learnt a new language.
+I dreamed about you.
+He hung the picture on the wall.
+The children were laughing and shouting.
+These trousers are too long.
+The scissors are in the drawer.
+My glasses are broken.
+This pair of shoes is expensive.
+People are strange.
+Women earn less than men in many countries.
+The sheep are in the field.
+Both of my children speak Persian.
+All the students passed.
+Every student has a book.
+All of the information is on our website.
+Some of the information was wrong.
+Most of my work is done at home.
+Half of the class was absent.
+Half the people were asleep.
+Politics doesn't interest me.
+Your trousers are on the bed.
+That's all there is to say.
+There are plenty of reasons to stay.
+There's nothing we can do.
+There seems to be a problem.
+There used to be a cinema here.
+Here are your keys.
+Here's your coffee.
+Mary and I are getting married.
+He and his wife live in Leeds.
+You and I need to talk.
+Between you and me, he's wrong.
+It's me.
+She is older than me.
+He speaks English better than I do.
+He helped her carry the bags.
+I couldn't help laughing.
+It is worth trying.
+I'm busy cooking dinner.
+Stop talking and listen!
+He stopped to tie his shoes.
+I remember meeting him.
+Remember to lock the door.
+I regret to say that we failed.
+Try turning it off and on again.
+Swimming is good for you.
+Smoking causes cancer.
+Living abroad has taught me a lot.
+To learn a language takes time.
+It takes me an hour to get to work.
+It is easy to make mistakes.
+He was too tired to walk.
+She is old enough to drive.
+I came here to study.
+In order to save money, we cook at home.
+He left without saying goodbye.
+After finishing work, she went home.
+Before leaving, turn off the lights.
+Although it was late, he kept working.
+Despite the rain, we had fun.
+In spite of being ill, she went to work.
+However, not everyone agrees.
+On the one hand, it's cheap; on the other hand, it's small.
+Because of the snow, the school was closed.
+I don't know whether he is coming or not.
+I'm not sure if she knows.
+He asked me where I lived.
+She asked if I was hungry.
+He told me not to wait.
+They said they would be late.
+I think so.
+I hope not.
+I don't think he knows.
+So far, so good.
+As far as I know, he still lives there.
+As soon as he comes, we'll start.
+Unless you hurry, you'll miss the train.
+He runs as fast as his brother does.
+Do sit down.
+I do like your dress.
+He did call, but nobody answered.
+Does she have a car?
+Did he have a good time?
+Doesn't he know?
+Why don't we go out tonight?
+Why not try the soup?
+What about going for a walk?
+Who told you that?
+What happened?
+Which one do you want?
+What kind of music do you like?
+How far is it to the airport?
+How often do you go to the gym?
+How come you're still here?
+Nice to meet you.
+Pleased to meet you, too.
+Excuse me, is this seat taken?
+Two coffees, please.
+The meal cost £25.50 in total.
+About 40% of the workers are women.
+Mr Khan (45) runs a small shop.
+My flight, BA 2490, leaves at 10:35.
+Dr Smith isn't in today.
+The World Health Organization published a report.
+The film stars Tom Hanks.
+My sister, who lives in Canada, is a nurse.
+He is the tallest boy in the class.
+She felt happier than ever.
+Things are getting better and better.
+He drives carefully.
+She works hard.
+He hardly works.
+The soup smells good.
+You look tired.
+It sounds like a great idea.
+He works as a waiter.
+He eats like a horse.
+The committee has decided to postpone the meeting.
+The committee were unable to agree.
+The staff are very friendly.
+The staff is very friendly.
+Manchester United have won the cup.
+The BBC has apologised.
+The jury have retired to consider their verdict.
+The crew are preparing for landing.
+The couple are getting married in June.
+The majority of voters support the plan.
+A lot of people think that way.
+A lot of time was wasted.
+Lots of my friends are vegetarians.
+Three quarters of the money has been spent.
+Three quarters of the houses have been sold.
+More than one person has complained.
+Many a man has tried.
+There are a few things I need to buy.
+There is a bed, a table and two chairs in the room.
+There's two of us.
+Neither my brother nor my parents speak German.
+Neither my parents nor my brother speaks German.
+Not only the teacher but also the students were late.
+The teacher, as well as the students, was late.
+Either you or I am wrong.
+What we need is more time.
+What matters is the people.
+All I want is a quiet evening.
+Six months is a long time to wait.
+Twenty years have passed since then.
+Two and two is four.
+Two plus two equals four.
+Romeo and Juliet is a tragedy.
+The Times is a newspaper.
+Physics was never my strong point.
+Measles is a serious disease.
+The poor are getting poorer.
+The French eat a lot of cheese.
+The Japanese are known for their politeness.
+The accused was found guilty.
+The unemployed need help.
+The data are clear.
+The data is clear.
+The media have ignored the story.
+Our aim is to help people learn.
+My advice is to wait.
+The advice she gave me was very useful.
+The information you gave me was wrong.
+The knowledge he gained there was priceless.
+I did a lot of research for my homework.
+He has a good knowledge of German.
+We had terrible weather.
+She has long dark hair.
+There's a hair in my soup!
+I've had two coffees already.
+He's gone to work.
+He's been to work.
+She's at work.
+She's got work to do.
+I had to work late.
+I had a good time.
+He had had enough.
+The problem he had had was solved.
+That that is, is.
+I think that that is wrong.
+Who did you go with?
+What are you looking at?
+What is it for?
+Where are you from?
+Who is it?
+What does this word mean?
+What does he do for a living?
+Which bus goes to the airport?
+How does it work?
+How do you spell your name?
+How do you do?
+How tall is he?
+How much does it cost?
+How much is there left?
+Whose idea was it?
+Why did he leave?
+When was the last time you saw her?
+Where were you when I needed you?
+Is there anything I can do?
+Are there any questions?
+Are you all right?
+Am I late?
+Isn't she lovely?
+Aren't you cold?
+Don't you like it?
+Didn't you hear me?
+Haven't we met before?
+Won't you come in?
+Shouldn't we go?
+Can't you see I'm busy?
+Must you go?
+May I come in?
+Do you mind waiting?
+I don't mind.
+If only I had listened!
+If it hadn't been for you, I would have failed.
+If he should call, tell him I'm out.
+If you had told me, I could have helped.
+If I was rude, I apologise.
+Suppose he comes late.
+It's time we left.
+It's high time you got a job.
+It's time to go.
+I'd rather you didn't smoke.
+As if I cared!
+He talks as if he were the boss.
+He looks as though he hasn't slept.
+God save the King!
+Long live the Queen!
+Be that as it may, we must continue.
+Come what may, I'll be there.
+Far be it from me to criticise.
+It is essential that everyone arrive on time.
+We propose that the meeting be postponed.
+She asked that he not mention it.
+They insisted that she stay for dinner.
+He insisted that he was innocent.
+She suggested that we take a taxi.
+I recommend that he see a specialist.
+Let it be.
+Let the children play.
+Make him stop!
+Help him find his keys.
+I watched her cross the road.
+We heard him say it.
+He let the cat out.
+What did he make you do?
+All you have to do is press the button.
+What I did was call the police.
+The first thing he did was open the window.
+He did nothing but complain.
+Rather than wait, he left.
+Why worry?
+You need not worry.
+He needs to come.
+She dare not say it.
+He doesn't dare to say it.
+I used to live there.
+Did you use to live there?
+I am used to it.
+I got used to living alone.
+The knife is used to cut bread.
+I object to being treated like this.
+He is committed to improving the service.
+She devoted her life to helping the poor.
+In addition to working full-time, she studies.
+We're looking forward to seeing you.
+He confessed to stealing the car.
+I prefer walking to driving.
+I prefer to walk.
+He went on talking.
+He went on to become president.
+She can't stand waiting.
+It's worth a try.
+There's no point in arguing.
+There's no need to shout.
+He is likely to win.
+She is sure to come.
+He is easy to please.
+The box is heavy to carry.
+This water isn't safe to drink.
+I have a train to catch.
+I have nothing to wear.
+He was the first to arrive.
+He is the only one who knows.
+She is one of those people who never complain.
+I, who am his friend, should know.
+It is you who are wrong.
+It was my brother who broke the window.
+It was in Paris that we met.
+It is him that I want to talk to.
+The city in which I grew up is small.
+The day on which he died was a Sunday.
+The students, some of whom are from Iran, study hard.
+I have two brothers, both of whom are doctors.
+He gave me a book, the cover of which was torn.
+The man standing over there is my boss.
+The cars parked outside belong to my neighbours.
+The food left on the table went bad.
+The girl sitting next to him is his sister.
+People living in cities earn more.
+Anyone wishing to leave may do so.
+Asked about his plans, he smiled.
+Written in 1850, the novel is still popular.
+Being tired, she went to bed early.
+Having finished his work, he left.
+Not knowing what to do, I called my mother.
+Seen from above, the city looks beautiful.
+Weather permitting, we'll have a picnic.
+That said, he does have a point.
+Generally speaking, women live longer than men.
+Judging by his accent, he is from Glasgow.
+He sat there, his eyes closed.
+With the kids at school, the house is quiet.
+Hi Tom,\n\nThanks for your message. I'm fine, but work is stressful at the moment.\nWhen are you coming to visit?\n\nBest,\nReza
+Dear Mr Clark,\n\nMy daughter Mina has been ill since yesterday and can't come to school today.\n\nYours sincerely,\nLeila Rahimi
+Shopping list:\n- bread\n- 6 eggs\n- milk\n- two apples
+Opening hours:\nMon–Fri 9–6\nSat 10–2\nSun closed
+Subject: Your order no. 4711
+Your parcel will arrive between 10 and 12.
+You have one new message.
+Enter your PIN.
+Please wait
+Sign here
+Flat to rent
+Room available from 1 March
+Lost cat
+Looking for a flatmate
+Bike for sale, £50
+Teacher wanted
+Two-bedroom flat with balcony, close to the station
+The rent (excluding heating) is £900 a month.
+The museum (free entry) is open daily from 10 to 6.
+She wanted – as always – to have the last word.
+One thing is certain: this can't go on.
+I have three hobbies: reading, cooking and travelling.
+“Are you coming?” “No, I still have to work.”
+“If you want,” he said, “we can go now.”
+"What do you mean?" she asks.
+The word "schadenfreude" comes from German.
+He said yes.
+She says no.
+My friend Ali says hello.
+Mum says dinner is ready.
+Has anyone seen my umbrella?
+Does anybody know the answer?
+Somebody has taken my pen.
+No one was hurt.
+Nobody likes him.
+Everything is fine.
+Something is wrong.
+Someone's at the door.
+One never knows.
+You never know.
+Both are right.
+Others disagree.
+Few know the truth.
+Many have tried, and few have succeeded.
+Most are happy.
+The rest is history.
+The rest of the guests are outside.
+The rest of the cake is in the fridge.
+This is my wife and these are my children.
+Those are not my shoes.
+These days people read less.
+That's why I'm here.
+This one is better than that one.
+These ones are cheaper.
+The blue one, please.
+Mine is red, yours is blue.
+A friend of mine told me.
+It's a book of hers.
+That house of theirs is huge.
+He did it himself.
+Help yourself!
+She lives by herself.
+We enjoyed ourselves.
+They love each other.
+He cut himself shaving.
+I hurt my back.
+My feet hurt.
+My stomach hurts.
+He broke his leg skiing.
+She's washing her hair.
+He put on his coat and left.
+She put the book on the shelf.
+He put it down.
+Yesterday he put the car in the garage.
+She read the letter and cried.
+He cut the bread.
+It cost me a fortune.
+She let me in.
+He shut the door.
+The team beat us 3–1.
+He hit the ball.
+It hurt a lot.
+She quit her job last week.
+He set the table.
+The sun set at eight.
+I bet he knows.
+Go and get your coat.
+Come and see us.
+Try and be nice.
+I'll go get it.
+He came running.
+We went swimming.
+Let's go shopping.
+She goes jogging every morning.
+Do you want to go for a run?
+I've got to run.
+I ran into an old friend.
+The river runs through the town.
+He runs a company.
+She runs every day.
+Every man, woman and child was saved.
+Each day brings something new.
+Every one of them is guilty.
+Every five minutes the phone rings.
+Every other day I go for a swim.
+Every two weeks we have a test.
+Another two days have passed.
+Another ten minutes and we're done.
+In another three weeks we'll be on holiday.
+The first two weeks were hard.
+The last few days have been busy.
+These past two years have been difficult.
+A good many people came.
+A mere ten people came.
+A further three students failed.
+An estimated 500 people attended.
+A total of 40 cars were damaged.
+A great deal of money was lost.
+A large number of cars were damaged.
+A pair of gloves was found.
+A cup of tea and a biscuit, please.
+A Mr Jones called.
+A is for apple.
+Vitamin A is important.
+I got an A in maths.
+He is a one-man band.
+It's a Euro coin.
+Such a shame!
+What a pity!
+What an idiot!
+Quite a few people left.
+Half an hour later, he came back.
+An hour and a half passed.
+It's an NHS hospital.
+It's a UN report.
+He's an FBI agent.
+A US soldier was hurt.
+She is an heir to the throne.
+It's an honour to meet you.
+It's a unique opportunity.
+A useful tip
+He wears a unicorn T-shirt.
+Not a word was spoken.
+At home I speak Persian.
+At night it gets cold.
+In the morning I drink tea.
+On Sundays we sleep in.
+Next week I'm on holiday.
+Last year we went to Greece.
+I saw her two days ago.
+He left an hour ago.
+I haven't seen her since Monday.
+She's lived here since she was a child.
+It's been years since we met.
+It's ten years since he died.
+How long is it since you saw him?
+I've known him for years.
+I lived there for two years.
+For five years he worked as a driver.
+I'm here for two weeks.
+I'll be there by five.
+We were there until midnight.
+During the war, food was scarce.
+In 1999 she moved to Berlin.
+She has moved to Berlin.
+Did you see the news last night?
+I've just seen him.
+I just saw him.
+Did you eat yet?
+I already told you.
+He has never eaten sushi.
+It's the first time I've been here.
+This is the third time he has called.
+I have been to Paris twice.
+In the last two years, prices have risen.
+Prices rose by 5% last year.
+Yesterday was fun.
+Tomorrow is Monday.
+Today was a long day.
+I wrote it yesterday, but I haven't sent it.
+She teaches at a school in Bonn.
+He studies medicine.
+She watches TV in the evening.
+He tries hard.
+He has a shower every morning.
+My mother cooks and my father washes up.
+My mum and dad live in Tabriz.
+The children go to bed at eight.
+My children's school is closed.
+The women's room is on the left.
+The people here are nice.
+The police have arrested him.
+The cattle are grazing.
+Your jeans are dirty.
+His clothes are always clean.
+The stairs are steep.
+Thanks are due to all the helpers.
+My savings are gone.
+The outskirts of the city are green.
+The goods were damaged.
+The series is brilliant.
+The two series are different.
+A new species was discovered.
+Many species are endangered.
+The crossroads is dangerous.
+Persian is my mother tongue.
+German is hard, but I like it.
+I'm learning German and English.
+The English are polite.
+The English language is spoken everywhere.
+Do you speak English?
+He speaks fluent German.
+The room we had was on the third floor.
+The breakfast they had was cold.
+Everything she has went into that house.
+The two hours we had flew by.
+The small shop he had went out of business.
+The cold I had took weeks to go away.
+The party you had was fun.
+All they have came from abroad.
+The questions I had were simple.
+The plan we had fell apart.
+The money my parents had went to the bank.
+The problems Tom had began at work.
+The one friend I have came to help.
+Whatever he had was stolen.
+The dog I have never bit anyone.
+The clothes I don't want go to charity.
+The books you want are here.
+The people we want live far away.
+I want live music at my wedding.
+She wants leave in August.
+We want help, not advice.
+They want make-up for the party.
+He need only ask.
+You need not wait for me.
+It need not take long.
+She need never know.
+He need not have come.
+My father need not sign it.
+Need he come?
+If need be, I will drive.
+My doctor suggested that he drink more water.
+It is better that he stay at home.
+I'd rather she come tomorrow.
+The rule is that he pay first.
+God help us.
+Long live the king.
+Let him go home.
+Make him eat something.
+Did he say when?
+What did she want?
+Where does he live now?
+Can you explain them to me?
+Nobody can explain him.
+I will explain them this way.
+Please explain it to us.
+Can you explain the rule to me?
+He explained them the way a teacher would.
+They explained why they were late.
+The rules are hard, so I explained them twice.
+She said me too, and we both laughed.
+He says me and Sara are too loud.
+I said yes to him.
+What did you say to me?
+Tell me what he said.
+This is the city with the most old churches.
+Which team has the most young players?
+She earns the most good points.
+Where do the most poor families live?
+They sell the most cheap phones.
+Most old houses are cold.
+There are more younger than older people here.
+He does more good than harm.
+We need more fast trains than slow ones.
+It is the most beautiful place I know.
+More high buildings are planned.
+Most best friends argue sometimes.
+What I like very much is her voice.
+The song I love very much is old.
+I like your new car very much.
+We love very much that you are here.
+I'm live from London tonight.
+We are live now.
+I am live in ten minutes.
+I live in a flat near the station.
+I'm vegetarian.
+She is vegetarian, and so is he.
+I am manager of a small team.
+She is president of the club.
+As a teacher, I agree.
+He became king.
+I have chair and table legs in the garage.
+We had cat and dog hair everywhere.
+You need pen and paper.
+He had book in hand.
+They have child and adult tickets.
+She has job and money worries.
+We have dog, cat and bird food.
+We need phone and internet access here.
+He has table manners.
+It is a furniture and design shop.
+This is an advice and help page.
+They built a news and sports website.
+We need an equipment list.
+Is it a homework question?
+Write a luggage tag.
+He is a urology professor.
+She has a uterus scan tomorrow.
+It was an onerous job.
+She gave us an unusual answer.
+It is a useful unit.
+He bought a used car.
+This is a European city.
+He made an unlikely promise.
+There are many research and teaching jobs.
+We heard many music and dance groups.
+There isn't much people can do about it.
+I know how much flowers are.
+I don't have much homework today.
+How many hours do you work?
+He is a grade four pupil.
+This is a level three exam.
+It is a phase one study.
+I read a World War Two book.
+We met two dog and cat owners.
+She teaches a year seven class.
+I live at number two.
+My daughter is in class three.
+The big four teams won.
+Lesson three starts on page ten.
+He has two brothers and one sister.
+The guard mans the desk.
+She foots the bill.
+The news is bad.
+He opened the radio to repair it.
+Close the lights menu.
+He played the cards he was dealt.
+Play the football song again.
+It depends of course on the weather.
+That depends on you.
+I'm interested for personal reasons.
+I have been interested for a long time.
+Are you interested on Friday or on Monday?
+She arrived to Persian music.
+They arrived to find an empty house.
+He arrived in Berlin.
+I was stuck in Monday morning traffic.
+We met in May.
+He drives very slow.
+Don't talk so loud.
+It doesn't mean nothing.
+She did nothing.
+If it will make you feel better, I'll stay.
+If he will wait a moment, I'll get the doctor.
+If it will save time, we will take a taxi.
+When he will come, nobody knows.
+When she comes, we will eat.
+I will call you when I arrive.
+She married.
+They married last year.
+I have kept the letter from yesterday.
+She has recovered from the operation last month.
+We have changed a lot since last year.
+I have thought about yesterday.
+He has been ill since yesterday.
+I have read the news from two days ago.
+I visit the shop my brother opened yesterday.
+We eat the bread she baked yesterday.
+I am much better since Monday.
+Yesterday I went home early.
+Last week we had a test.
+Do it like this.
+Do it like me.
+Did he saw the wood in half?
+Do it now, please.
+The best you can is good enough.
+All I could was wait.
+What you can do is ask.
+I will do what I can to help.
+I asked him where he was.
+Do you know where the station is?
+I wonder who is coming.
+Tell me who is there.
+You know what? Do you want tea?
+He works hard, and so does she.
+Neither he nor she likes it.
+My sister and I love films.
+His mother and father work in a bank.
+Both my brother and his wife cook.
+I saw my brother dance.
+We heard her sing.
+What makes him laugh?
+The change he suggested to save money was good.
+What do you enjoy to relax?
+Which film do you suggest to start with?
+I enjoy reading in bed.
+He avoided the question.
+She let me go home.
+The cake she made me to take on the train was good.
+Everybody was happy.
+Everyone I know was there.
+If everything were cheaper, I would buy more.
+Good news travels fast.
+The people behind the news are tired.
+The hairs on his arm stood up.
+Children are welcome.
+It is cold today.
+Was it cold?
+I look forward to seeing you.
+I look forward to lunch.
+I used to get up early.
+He has got a new job.
+We've been here since Monday.
+I've known her for ten years.
+She's worked here for a year.
+Since two of us are ill, we will stay.
+He is taller than me.
+She is older than my brother.
+It is more important than money.
+It's getting colder and colder.
+What little money they had went on rent.
+Whoever has won should raise a hand.
+Those who had left early missed the cake.
+The house my aunt has overlooks the sea.
+The only pen she had ran dry.
+Most of what we had burned in the fire.
+The fever our son had broke during the night.
+The best idea you have had was the picnic.
+The one thing he has never lost is hope.
+The names I have sound foreign.
+As soon as I had, I regretted it.
+If only I had known you then.
+Had he known, he would have called.
+Having eaten, we left.
+Any friend I have made here is still in touch.
+The mistake he has made cost him his job.
+The scarf she has made keeps me warm.
+The tickets we have cost ten pounds each.
+The shoes I have cut into my feet.
+The knives they have cut well.
+What she has put in the box is a secret.
+You have hurt nobody.
+The pictures you have hung there look nice.
+He has let the cat out.
+The coat he had set him back a lot.
+Whether he come or not, we start at nine.
+We asked that she be heard.
+I recommend that he see a doctor.
+The boss insisted that she take a break.
+May he rest in peace.
+Heaven forbid he fail again.
+I saw her cross the street.
+Watch him jump.
+Help her carry the bags.
+Have him call me back.
+Let my brother drive.
+What does your sister do?
+Why does it take so long?
+How does she know?
+Does anybody want tea?
+Who wants to go first?
+Who do you want to win?
+The job she wants needs a licence.
+I want nothing from you.
+Do you want me to help?
+All I want is sleep.
+They want play areas for the children.
+We want change.
+He wants work, not charity.
+I want more time.
+The thing I want most is a garden.
+Is there anything you want done today?
+I enjoy a walk after lunch.
+She finished the book to please her teacher.
+He stopped to buy bread.
+I remember to lock the door every night.
+We suggest a different route to save time.
+They practise every day to get better.
+He kept a dog to guard the house.
+I miss my old school.
+Would you mind if I sat here?
+She avoids meat to stay healthy.
+He is chief engineer at the plant.
+She was elected mayor.
+He works as assistant to the director.
+My uncle was head of the school.
+I am head cook here.
+She is mother to three boys.
+He was witness to the accident.
+You are teacher and friend to them.
+I am student number twelve.
+He is artist of the month.
+The answer is doctor.
+We are neighbours.
+Dogs, cats and birds are welcome.
+They need boat and train tickets.
+I have breakfast at seven.
+He has lunch at school.
+We have dinner together.
+I have school tomorrow.
+She has time today.
+Do you have change for a ten?
+I had flu last winter.
+He has car insurance.
+We need table salt.
+I bought book covers.
+She has phone calls to make.
+My room has window seats.
+It is a homework club.
+Take a music lesson.
+He is a furniture maker.
+It was a money problem.
+She runs a travel and money blog.
+A water bottle lies there.
+That is a bread knife.
+He has an information desk job.
+We saw a traffic jam.
+A hundred people came.
+She is a one-year-old.
+He joined a union.
+A eulogy was read.
+It is a euphemism.
+I saw a unicorn in the book.
+She wore an ugly hat.
+He is an uncle now.
+It was an utter failure.
+She got an MBA.
+He has an X-ray today.
+It is an hourly bus.
+He earned a one-time bonus.
+How many fish did you catch?
+Not many know him.
+There was not much left.
+How much did the tickets cost?
+How much is that?
+Too much sugar is bad.
+So many books, so little time.
+Many happy returns!
+I like you as much as him.
+Much of the work is done.
+Many of us walked.
+Two people called.
+Three more coffees, please.
+A five minute walk is enough.
+It is a ten pound note.
+A two year old boy cried.
+Four of them left.
+One of my friends is ill.
+She has two sisters-in-law.
+Both cars are red.
+Page two is missing.
+Turn to page three and read.
+Bus five goes there.
+He lives on floor six.
+She finished in place three.
+Seven is my lucky number.
+The team played well.
+My family is big.
+The police are here.
+Mathematics is hard.
+The United States is large.
+Ten euros is too much.
+Five miles is a long way.
+Bread and butter is cheap.
+Everybody has a phone.
+Nobody knows.
+None of them are here.
+Each of us has a key.
+There is a man and a woman outside.
+There goes my hat.
+In the corner stands a lamp.
+Under the bed were two shoes.
+Where are the keys?
+What are your names?
+Those are mine.
+These are the shoes I bought.
+I should have gone.
+He must have forgotten.
+She could have been a singer.
+They may have left.
+We ought to go.
+You had better stay.
+I would rather walk.
+She dares not speak.
+How dare you!
+He might be late.
+Can it wait?
+Will they come?
+Could he have seen us?
+He can swim, and she can too.
+He can and will help.
+All you can eat for ten euros.
+The can was empty.
+The will was read aloud.
+A must is a warm coat.
+The most common mistake is haste.
+More important things came up.
+That is most kind of you.
+He is more dead than alive.
+She was more sad than angry.
+This is more a wish than a plan.
+Most big cities have a zoo.
+The more, the merrier.
+The most he can do is wait.
+At most ten came.
+We have more old cups than new ones.
+The city has more tall buildings than ours.
+My older brother is shorter than me.
+He runs faster than anyone.
+The faster car won.
+Less is more.
+She sings best in the morning.
+It gets easier.
+Say hello to your mother.
+What did he say about me?
+They say it will snow.
+He said nothing to us.
+She said they would come.
+Please say something.
+I told him a story.
+Tell me about it.
+He told the truth.
+I'm good at chess.
+She is married to a pilot.
+We listened to him.
+She listened, but nobody spoke.
+Wait here.
+He waited to see the doctor.
+Look at that.
+Look, a bird!
+We discussed it.
+They discussed for hours what to do.
+She entered the room.
+He entered into talks with them.
+I called him.
+Call me later.
+I go home at six.
+We went to bed.
+She went swimming.
+He goes to work by bus.
+I arrived home late.
+They arrived early.
+We arrived there at noon.
+On Monday we have a test.
+On the morning of the test I was ill.
+In the morning I run.
+At night it is quiet.
+On a cold night in May we met.
+In summer it is hot.
+I was born on the first of May.
+At the weekend we rest.
+See you on Friday.
+By Monday it was over.
+Every Monday I swim.
+This Monday is a holiday.
+In Monday's paper there was a photo.
+If it rains, we stay in.
+If you will excuse me, I have to go.
+If he won't listen, leave him.
+I don't know if he will come.
+I wonder when she will arrive.
+Ask him if it will work.
+Do you know when it will end?
+I doubt if they will win.
+The day will come when we will laugh about this.
+Tell me when you will be free.
+I have been to Rome twice.
+He has just left.
+Have you ever eaten snails?
+Has she called yet?
+I have never seen snow.
+We have met before.
+I have had this car for years.
+She has been teaching since last autumn.
+The film I saw last night has won a prize.
+The girl who sat here yesterday has forgotten her bag.
+I have finally read the book you gave me last year.
+We have already paid the bill that came last week.
+Prices have gone up since the war ended two years ago.
+Yesterday's rain has flooded the cellar.
+Last week's news has worried us.
+The man who called an hour ago has called again.
+He works here now.
+She is being silly.
+They are having lunch.
+I am having a party on Saturday.
+He is always losing his keys.
+I am thinking of you.
+Are you coming?
+I come from Iran.
+He is from Kabul.
+I am in a hurry.
+She is twenty.
+He is ten years old.
+I was hungry.
+Are you cold?
+She has a headache.
+He had a bad dream.
+It is raining.
+It rained all day.
+It was nice to meet you.
+There is no milk.
+There are no eggs.
+There was nothing to do.
+There used to be a shop here.
+Is there a bank near here?
+Nothing was said.
+I don't have any.
+I have no money.
+He never says anything.
+Nobody said a word.
+I can't find it anywhere.
+She doesn't eat meat.
+Didn't he tell you?
+Why don't we go?
+Isn't it lovely?
+I didn't see you there.
+Did you use my cup?
+What did you do that for?
+Who met you?
+Who called?
+How did it go?
+Do you think he likes it?
+Where do you think she went?
+Can you tell me where he lives?
+Do you know who did it?
+I forgot what she said.

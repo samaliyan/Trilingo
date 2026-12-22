@@ -84,6 +84,12 @@ final class GermanCase {
         }
     }
 
+    /**
+     * One person who does not stand without an article (mit ihr Mann → mit ihrem Mann). No plurals and no things:
+     * mit ihr Kinder haben, mit ihr Auto fahren, mit ihr Geburtstag feiern are right.
+     */
+    private static final java.util.regex.Pattern OF_HERS = java.util.regex.Pattern.compile("(ehe|groß|schwieger)?(mann|bruder|vater|sohn|mutter|tochter|schwester)|freund|freundin|tante|cousin|cousine");
+
     /** The noun phrase starting at {@code i}, or null. */
     static Np np(List<LearnerCheck.Tok> cl, int i, LearnerCheck.Words w) {
         if (i >= cl.size()) return null;
@@ -108,6 +114,11 @@ final class GermanCase {
         if (info == null || info.pluralOnly || info.genders.size() != 1 || noun.part || LearnerCheck.adjectiveNoun(noun.text, w)) return null;
         // ihre alten Schiffe: the list's die Schiffe without a plural is the plural of das Schiff
         if (noun.text.equals(info.noun) && info.plural().isEmpty() && w.pluralNoun(noun.text) != null) return null;
+        // mit den Fischen, seinen Werken: the dative plural of der Fisch, though the list also has das Fischen
+        boolean en = low.equals("den") || n.ending.equals("en");
+        String many = en && noun.text.endsWith("n") ? noun.text.substring(0, noun.text.length() - 1) : null;
+        Nouns.Info one = many == null ? null : w.noun(many);
+        if (many != null && (w.pluralNoun(many) != null || one != null && one.isPlural(many))) return null;
         boolean singular = noun.text.equals(info.noun), plural = info.isPlural(noun.text);
         // das Warten, beim Schließen: the infinitive as a noun, not the plural of die Warte
         if (plural && !singular && w.verb(noun.low) && (low.matches("das|dem") || n.ending.matches("|em"))) return null;
@@ -116,8 +127,9 @@ final class GermanCase {
         // dem Studenten, einem Kunden, des Jungen: one of them (the weak masculine nouns take -n in every case
         // but the nominative), not the plural, which no "dem" or "einem" stands before
         if (!singular && g == 0 && (low.equals("dem") || low.equals("des") || n.ending.equals("em") || n.ending.equals("es"))) return null;
-        // der Schlüssel / die Schlüssel: the same word; the article tells (die with a masculine noun: plural)
-        boolean same = singular && plural;
+        // der Schlüssel / die Schlüssel, der Laden / die Laden (of die Lade): the same word; the article tells (die with
+        // a masculine noun: plural)
+        boolean same = singular && (plural || w.pluralNoun(noun.text) != null);
         if (same) plural = g != 1 && (low.equals("die") || n.ending.equals("e") && !n.definite);
         n.weak = weakForm(info);
         n.base = info.noun;
@@ -135,10 +147,14 @@ final class GermanCase {
             plural = low.equals("die") || !n.definite && n.ending.equals("e");
             n.either = !plural && (low.equals("den") || !n.definite && n.ending.equals("en"));
         }
-        // den Namen, meinen Wagen: a masculine noun whose plural is spelled the same is after den an accusative
+        // den Namen, meinen Wagen, den Mädchen: a noun whose plural is spelled the same is after den an accusative
         // singular or a dative plural (mit den Namen), both right
-        if (same && g == 0 && !plural && noun.text.endsWith("n") && (low.equals("den") || !n.definite && n.ending.equals("en")))
-            n.either = true;
+        if (same && !plural && noun.text.matches(".*[ns]") && en) n.either = true;
+        // der neuen Lehrer, der vielen Fehler: with -en only a genitive plural (Viele der neuen Lehrer)
+        if (same && g != 1 && low.equals("der") && j > i + 1) {
+            n.genitive = true;
+            for (int k = i + 1; k < j; k++) n.genitive &= cl.get(k).low.endsWith("en");
+        }
         n.gender = plural ? 3 : g;
         if (n.gender < 0) return null;
         n.noun = j;
@@ -380,6 +396,12 @@ final class GermanCase {
             if (c < 0) continue;
             Np n = np(cl, i + 1, w);
             if (n == null) continue;
+            // das von ihr gemalte Bild, mit ihr verwandte Leute: ihr is "her", and the noun has its own article or none
+            // and mit ihr Tee trinken, von ihr Geld bekommen: only before somebody or something of hers it is a mistake
+            if (n.stem.equals("ihr") && n.ending.isEmpty() && (n.noun > n.art + 1 || c == DAT && !OF_HERS.matcher(cl.get(n.noun).low).matches())) {
+                mark(done, n);
+                continue;
+            }
             // um ein Uhr, gegen ein Uhr: the time of day, not die Uhr (the clock); nach ein Prozent
             if (cl.get(n.noun).text.matches("Uhr|Prozent") && cl.get(n.art).low.equals("ein")) {
                 mark(done, n);
@@ -402,7 +424,7 @@ final class GermanCase {
                 continue;
             }
             // zu die Schule → zur Schule, in den Winter → im Winter; with its preposition the short form is the usual one
-            String joined = n.definite && n.gender != 3 && c == DAT && !(n.weak != null && fix.startsWith(cl.get(n.art).text + " ")) ? contraction(p, fix) : null;
+            String joined = n.definite && n.gender != 3 && c == DAT && !(n.weak != null && (p.equals("bei") || fix.startsWith(cl.get(n.art).text + " "))) ? contraction(p, fix) : null;
             if (joined != null) {
                 if (Character.isUpperCase(cl.get(i).text.charAt(0))) joined = Character.toUpperCase(joined.charAt(0)) + joined.substring(1);
                 out.add(LearnerCheck.issue(cl.get(i), cl.get(n.noun), joined, place ? "CASE_PLACE" : "CASE_PREP_DATIVE",
@@ -526,8 +548,11 @@ final class GermanCase {
                 // before a verb in the singular, the subject (Der Studenten ist krank → Der Student)
                 Exercises.Issue subject = genitiveSubject(s, cl, n, w);
                 if (subject != null) out.add(subject);
-                mark(done, n);
-                continue;
+                // Der neuen Lehrer ist nett: the subject too, but what is wrong is the adjective, told below
+                if (n.weak != null || n.art != 0 || !LearnerCheck.opensSentence(s, cl.get(0).start) || !singularVerb(cl, n, w)) {
+                    mark(done, n);
+                    continue;
+                }
             }
             if (n == null || n.noun == n.art + 1 && (n.weak == null || n.gender != 0)) continue;
             // der, die, das written small at the start of a clause after a comma: a relative pronoun, and what
@@ -625,30 +650,37 @@ final class GermanCase {
      */
     static Exercises.Issue genitiveSubject(String s, List<LearnerCheck.Tok> cl, LearnerCheck.Words w) {
         Np n = np(cl, 0, w);
-        return n == null || !n.genitive ? null : nominativeWeak(cl, n, w);
+        return n == null || !n.genitive || n.weak == null ? null : nominativeWeak(cl, n, w);
     }
 
     private static Exercises.Issue genitiveSubject(String s, List<LearnerCheck.Tok> cl, Np n, LearnerCheck.Words w) {
         LearnerCheck.Tok a = cl.get(n.art);
-        if (n.art != 0 || !a.low.equals("der") || !Character.isUpperCase(a.text.charAt(0)) || n.noun + 1 >= cl.size()) return null;
+        if (n.weak == null || n.art != 0 || !a.low.equals("der") || !Character.isUpperCase(a.text.charAt(0)) || n.noun + 1 >= cl.size()) return null;
         if (!LearnerCheck.opensSentence(s, a.start)) return null;
         return nominativeWeak(cl, n, w);
     }
 
     private static Exercises.Issue nominativeWeak(List<LearnerCheck.Tok> cl, Np n, LearnerCheck.Words w) {
         LearnerCheck.Tok a = cl.get(n.art);
+        if (!singularVerb(cl, n, w)) return null;
         LearnerCheck.Tok v = cl.get(n.noun + 1);
-        if (!v.text.equals(v.low)) return null;
-        String l = LearnerCheck.lemma(v.low, w);
-        if (l == null || !LearnerCheck.isFinite(v.low, l, 1 << 2) || LearnerCheck.isFinite(v.low, l, 1 << 5)) return null;
-        // Der Helden gedenkt das Volk: gedenken and bedürfen take a genitive, which may come first
-        if (l.equals("gedenken") || l.equals("bedürfen")) return null;
         String fix = a.text + " " + n.base;
         return issue(cl, n, fix, "WEAK_NOUN",
                 "„" + n.base + "“ is a weak noun: as the subject (nominative singular) it has no -" + n.weak.substring(n.base.length())
                         + ": „" + fix + " " + v.text + "“.",
                 "اسم «" + n.base + "» از اسم‌های مذکر ضعیف است (n-Deklination)، ولی وقتی فاعلِ مفرد جمله است پسوند ‎-" + n.weak.substring(n.base.length())
                         + " نمی‌گیرد: «" + fix + " " + v.text + "».");
+    }
+
+    /** Whether a verb that can only be he, she or it stands right after the phrase. */
+    private static boolean singularVerb(List<LearnerCheck.Tok> cl, Np n, LearnerCheck.Words w) {
+        if (n.noun + 1 >= cl.size()) return false;
+        LearnerCheck.Tok v = cl.get(n.noun + 1);
+        if (!v.text.equals(v.low)) return false;
+        String l = LearnerCheck.lemma(v.low, w);
+        // Der Helden gedenkt das Volk: gedenken and bedürfen take a genitive, which may come first
+        return l != null && LearnerCheck.isFinite(v.low, l, 1 << 2) && !LearnerCheck.isFinite(v.low, l, 1 << 5)
+                && !l.equals("gedenken") && !l.equals("bedürfen");
     }
 
     /** Words a sentence starts with that are not its subject: the subject then follows the verb. */
@@ -725,9 +757,9 @@ final class GermanCase {
             "plan", "weg", "zettel", "pfeffer", "honig", "senf", "keks", "burger", "döner", "joghurt", "spaß", "hunger", "durst", "schnupfen",
             "husten", "drucker", "bildschirm", "stadtplan", "führerschein", "parkplatz", "fahrschein", "aufzug", "keller", "schirm", "kinderwagen");
 
-    /** zu + dem Arzt → zum Arzt, in + dem Bett → im Bett; null where the two words stay apart (in der Stadt). */
+    /** zu + dem Arzt → zum Arzt, in + dem Bett → im Bett, bei + dem Arzt → beim Arzt; null where the two words stay apart (in der Stadt). */
     private static String contraction(String p, String phrase) {
-        String[][] forms = {{"zu", "dem", "zum"}, {"zu", "der", "zur"}, {"in", "dem", "im"}, {"an", "dem", "am"}};
+        String[][] forms = {{"bei", "dem", "beim"}, {"zu", "dem", "zum"}, {"zu", "der", "zur"}, {"in", "dem", "im"}, {"an", "dem", "am"}};
         for (String[] f : forms) if (p.equals(f[0]) && phrase.startsWith(f[1] + " ")) return f[2] + phrase.substring(3);
         return null;
     }

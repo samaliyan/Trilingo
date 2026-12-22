@@ -1361,11 +1361,12 @@ scroll_to "Explain a letter" "^Explain a letter$"
 tap "Explain a letter" "^Explain a letter$"
 wait_for "letter screen" "^Explain$" 10
 tap "letter field" "^The text of the letter$"
-type_text "Jobcenter%sEinladung:%sbitte%skommen%sSie%sam%s15.03.2027%sum%s9:30%sUhr.%sAntworten%sSie%sbis%szum%s20.03."
+type_text "Jobcenter%sEinladung:%sbitte%skommen%sSie%sam%s15.03.2027%sum%s9:30%sUhr.%sAntworten%sSie%sbis%szum%s20.03.%sIhr%sAntrag%ssoll%sbald%sbewilligt%swerden."
 scroll_to "Explain" "^Explain$"   # (the keyboard may cover it; Explain hides it)
 tap "Explain" "^Explain$"
 sleep 1.5
 wait_for "sender explained" "^From$" 10
+scroll_to "an unclear answer shows its sentence" "^Read this sentence slowly:$"
 scroll_to "appointment found" "^Appointment: 15\.03\.2027, 9:30$"
 scroll_to "to the calendar" "^Add to calendar$"
 scroll_to "a deadline without its year" "^Deadline: 20\.03\.20[0-9][0-9]$"
@@ -1646,7 +1647,7 @@ wait_for "only plain numbers" "^Only plain numbers can be read out.*" 10
 open_app
 type_text "das%sHaus"
 wait_for "das Haus: the noun's own page" "^German noun: das Haus" 20
-expect "house" "(?i)^house.*"
+wait_for "house" "(?i)^house.*" 20
 open_app
 type_text "fast"
 wait_for "read as German" "^From German" 20
@@ -1658,6 +1659,7 @@ wait_for "now as English" "^From English" 20
 #     then German, its parts, the female form
 open_app
 type_text "marketingassitentin"
+wait_for "read as German, whatever the service takes it for" "^From German$" 25
 wait_for "the right compound" ".*Marketingassistentin.*" 25
 if [ -z "$(nfind "Showing results for" "^Showing results for$")" ]; then
   tap "Did you mean Marketingassistentin? Tap to translate it"

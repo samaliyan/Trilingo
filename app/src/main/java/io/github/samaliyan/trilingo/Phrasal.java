@@ -94,6 +94,27 @@ final class Phrasal {
         return new Lookup(Text.clean(typed), Lang.EN, rs, Dict.SERVICE, now);
     }
 
+    /**
+     * The service's answer for a phrasal verb of the list, opened with the list's first meaning in its own words: put
+     * on as wear (anziehen · پوشیدن), not the service's word-for-word قرار دادن, nor its translation of the English
+     * meaning (give up, "to stop trying": "aufhören, es zu versuchen"). The other meanings are a tap away under "Which
+     * meaning?". Of a verb with one meaning a word that the list has stays. The service's words stay below.
+     */
+    Lookup ownWords(Lookup res) {
+        Lookup own = res.source == Lang.EN && res.sense.isEmpty() ? lookup(res.query, res.time) : null;
+        if (own == null) return res;
+        Map<Lang, String> by = new java.util.EnumMap<>(Lang.class);
+        for (Lookup.Result r : own.results) by.put(r.lang, r.text);
+        List<Senses.Option> options = Senses.of(res, meaning(res.query));
+        if (!options.isEmpty() && options.get(0).verb) return Senses.choose(res, options.get(0), by, Senses.gloss(options.get(0)));
+        List<Lookup.Result> rs = new ArrayList<>();
+        for (Lookup.Result r : res.results) {
+            Lookup.Result o = own.result(r.lang);
+            rs.add(o == null || Polish.has(o.senses, r.text) ? r : Polish.leading(r, o.text, o.senses));
+        }
+        return new Lookup(res.query, res.source, rs, res.service, res.time, res.suggestion, res.baseForm, res.sense);
+    }
+
     static final String[] PREFIXES = {"ab", "an", "auf", "aus", "bei", "ein", "fest", "fort", "her", "herein",
             "heraus", "hin", "los", "mit", "nach", "vor", "vorbei", "weg", "weiter", "zu", "zurück", "zusammen",
             "be", "emp", "ent", "er", "ge", "miss", "ver", "zer", "über", "unter", "um", "durch", "wieder"};

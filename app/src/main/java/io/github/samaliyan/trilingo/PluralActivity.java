@@ -230,14 +230,15 @@ public final class PluralActivity extends Activity {
             });
             return;
         }
+        PluralDrill.Item now = shown(item);
         TextView verdict = ui.text(17, result == PluralDrill.WRONG ? ui.danger : result == PluralDrill.RIGHT ? ui.good : ui.almost(), Ui.MEDIUM);
-        verdict.setText(verdict(item));
+        verdict.setText(verdict(now));
         c.addView(verdict, Page.full(0, ui.dp(6)));
         TextView a = ui.text(22, ui.text, Ui.MEDIUM);
-        a.setText("die " + item.plural);
-        c.addView(ui.withSpeaker(a, "die " + item.plural, Lang.DE), Page.full(0, ui.dp(8)));
+        a.setText("die " + now.plural);
+        c.addView(ui.withSpeaker(a, "die " + now.plural, Lang.DE), Page.full(0, ui.dp(8)));
         TextView rule = ui.text(15, ui.text, Ui.REGULAR);
-        GrammarViews.explain(rule, PluralDrill.rule(item, explain));
+        GrammarViews.explain(rule, PluralDrill.rule(now, explain));
         rule.setLineSpacing(0, 1.25f);
         rule.setBackground(ui.round(ui.surface, 14));
         rule.setPadding(ui.dp(14), ui.dp(12), ui.dp(14), ui.dp(12));
@@ -259,6 +260,11 @@ public final class PluralActivity extends Activity {
         return p;
     }
 
+    /** With the plural to show once it is answered: the learner's own when it is the noun's second one. */
+    private PluralDrill.Item shown(PluralDrill.Item item) {
+        return result == PluralDrill.WRONG ? item : PluralDrill.written(typed, item);
+    }
+
     private String verdict(PluralDrill.Item item) {
         return result == PluralDrill.RIGHT ? getString(R.string.correct)
                 : result == PluralDrill.ALMOST ? getString(R.string.almost, "die " + item.plural) : getString(R.string.wrong);
@@ -273,13 +279,13 @@ public final class PluralActivity extends Activity {
 
     private void answer(int r) {
         result = r;
-        PluralDrill.Item item = queue.get(at);
+        PluralDrill.Item item = shown(queue.get(at));
         boolean ok = r != PluralDrill.WRONG;
-        if (ok && !again.contains(item)) right++;
-        if (!ok && again.add(item)) queue.add(item);
+        if (ok && !again.contains(queue.get(at))) right++;
+        if (!ok && again.add(queue.get(at))) queue.add(queue.get(at));
         // kept for the next rounds until answered right at the first try
         if (!ok) setMissedRecord(PluralDrill.addMissed(missedRecord(), item.noun));
-        else if (!again.contains(item)) setMissedRecord(PluralDrill.removeMissed(missedRecord(), item.noun));
+        else if (!again.contains(queue.get(at))) setMissedRecord(PluralDrill.removeMissed(missedRecord(), item.noun));
         Store.notebook(this).practiced(ok, System.currentTimeMillis());
         render();
         Feel.say(page.content, ok ? verdict(item) : verdict(item) + ". " + getString(R.string.gq_right_answer, "die " + item.plural));

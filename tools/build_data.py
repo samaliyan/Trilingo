@@ -10,6 +10,7 @@ Sources (downloaded separately, read as plain data):
   FrequencyWords 2018 (MIT, word frequencies from OpenSubtitles)   github.com/hermitdave/FrequencyWords
   german-nouns (CC BY-SA 4.0, from German Wiktionary)              github.com/gambolputty/german-nouns
   wooorm/dictionaries (Hunspell word lists; only used to filter, not shipped)
+  tools/words_additions.txt (by hand: names of countries, languages, days ... that the filter takes out)
 
 Usage: build_data.py <FrequencyWords/content/2018> <german-nouns/german_nouns/nouns.csv> <dictionaries/dictionaries> <assets dir>
 """
@@ -183,6 +184,22 @@ write("de_nouns.txt", kept)
 LETTERS = {"en": r"[a-z]+", "de": r"[a-zäöüß]+", "fa": r"[؀-ۿ‌]+"}
 
 
+def with_additions(lang, words):
+    """The list with the words of tools/words_additions.txt put in at their places (counted without the additions)."""
+    add = []
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "words_additions.txt"), encoding="utf-8") as f:
+        for line in f:
+            c = line.rstrip("\n").split("\t")
+            if not line.startswith("#") and len(c) == 3 and c[0] == lang:
+                add.append((int(c[2]), c[1]))
+    have, out = set(words), list(words)
+    for place, w in sorted(add, reverse=True):
+        if w not in have:
+            out.insert(min(place, len(out)), w)
+    return out
+
+
+
 # English: only lower-case dictionary words (capitalised Hunspell entries are names) and their regular forms.
 en_dic = {w for w in stems("en") if w.islower()}
 print("English dictionary forms", len(en_dic))
@@ -194,7 +211,7 @@ for w, c in freq("en", 50000):
         continue
     if w in en_dic:
         en_words.append(w)
-write("words_en.txt", en_words[:40000])
+write("words_en.txt", with_additions("en", en_words[:40000]))
 
 # German: capitalised when it is a noun form, else lower case if the dictionary knows it.
 de_dic = stems("de")
@@ -221,7 +238,7 @@ for w, c in freq("de", 50000):
     if word not in seen:
         seen.add(word)
         de_words.append(word)
-write("words_de.txt", de_words[:45000])
+write("words_de.txt", with_additions("de", de_words[:45000]))
 
 # Persian: Arabic ي/ك unified with Persian ی/ک; words the dictionary knows, or very frequent ones.
 fa_dic = {w.replace("ي", "ی").replace("ك", "ک") for w in stems("fa")}
@@ -233,4 +250,4 @@ for w, c in freq("fa", 50000):
     if w in fa_dic and w not in seen:       # dictionary words only (subtitles are full of colloquial forms)
         seen.add(w)
         fa_words.append(w)
-write("words_fa.txt", fa_words[:40000])
+write("words_fa.txt", with_additions("fa", fa_words[:40000]))

@@ -38,7 +38,8 @@ public final class LetterTest {
         when();
         lines();
         years();
-        letters(a.length > 0 ? a[0] : "tests/fixtures/letters.txt");
+        letters(a.length > 0 ? a[0] : "tests/fixtures/letters.txt", TODAY);
+        letters("tests/fixtures/letters-2.txt", LocalDate.of(2026, 12, 22));
         System.out.println("LetterTest: " + checks + " checks, " + failures + " failures");
         if (failures > 0) System.exit(1);
     }
@@ -84,7 +85,7 @@ public final class LetterTest {
     }
 
     /** Each letter of a file with the kinds and the times it must have, and no others. */
-    static void letters(String file) throws IOException {
+    static void letters(String file, LocalDate today) throws IOException {
         String head = null;
         StringBuilder b = new StringBuilder();
         List<String[]> letters = new ArrayList<>();
@@ -104,9 +105,21 @@ public final class LetterTest {
             want.remove("-");
             List<String> when = new ArrayList<>();
             for (String w : h[2].split(";")) if (!w.trim().equals("-")) when.add(w.trim());
-            Letters.Report r = l.analyze(x[1], TODAY);
+            Letters.Report r = l.analyze(x[1], today);
             eq(want, kinds(r), "kind of '" + h[0].trim() + "'");
             ok(sameTimes(when, times(r)), "times of '" + h[0].trim() + "': expected " + when + " got " + times(r));
+            if (h.length > 3) harmless(h[0].trim(), h[3].trim(), kinds(r));
+        }
+    }
+
+    /** What does harm when it is wrong, "approved" and every advice to do nothing, stands only where the letter really ({@code truth}) says so. */
+    static void harmless(String name, String truth, Set<String> got) {
+        String[][] only = {{"granted", "ok"}, {"partly", "ok part"}, {"notice_ok", "terminationconfirm"}, {"dropped", "contract"},
+                {"nothing_due", "contract debit credit"}, {"called_off", "apptmoved apptcancel"}};
+        for (String[] o : only) {
+            // (another event of the same day is off, and the letter says so)
+            if (o[0].equals("called_off") && truth.equals("appt") && got.contains("appointment")) continue;
+            ok(!got.contains(o[0]) || Arrays.asList(o[1].split(" ")).contains(truth), "'" + name + "' is " + truth + ", not " + o[0]);
         }
     }
 
@@ -122,6 +135,46 @@ public final class LetterTest {
     /** One sentence each: what it grants or refuses. Nothing doubtful may come out as "granted". */
     /** Sentences of official letters that grant the reader nothing, whatever word they hold: rules, wishes, other people's cases, papers. */
     static final String[] NO_YES = {
+            // (no addressee, or only "können": not plain enough to call it an approval)
+            "Nach Prüfung Ihrer Unterlagen können wir Ihnen die Leistungen gewähren.",
+            "Die Erstausstattung für das Baby wird als einmalige Leistung gewährt.",
+            "Wir können Ihnen heute eine Stelle als Lagerhelfer anbieten.",
+            // what would have been, what was once, what is given to others, what is no benefit
+            "Sehr gern hätten wir Ihnen die beantragte Rehabilitation bewilligt.",
+            "Bei rechtzeitiger Antragstellung wäre Ihnen Kindergeld auch für diese Monate bewilligt worden.",
+            "Bei einem niedrigeren Einkommen hätte Wohngeld bewilligt werden können.",
+            "Gern hätten wir Ihre Tochter in unsere Schule aufgenommen.",
+            "Wir hätten Ihrem Wunsch nach einer größeren Wohnung gern entsprochen.",
+            "Ihren Resturlaub gewähren wir Ihnen vom 18.01.2027 bis zum 31.01.2027.",
+            "Hiermit wird Ihnen Gelegenheit gewährt, sich bis zum 15.03.2027 zum Sachverhalt zu äußern.",
+            "Wir gewähren Ihnen eine letzte Nachfrist bis zum 05.03.2027.",
+            "Auf das Gerät gewähren wir Ihnen drei Jahre Garantie.",
+            "Als treue Kundin gewähren wir Ihnen 20 % Rabatt.",
+            "Ihnen wurden 3.000 Euro gewährt, die Sie nun zurückzahlen müssen.",
+            "Dem Antrag auf Räumung der Wohnung wird stattgegeben.",
+            "Dem Antrag auf Erlass einer einstweiligen Verfügung gegen Sie wird stattgegeben.",
+            "Dem Antrag der Stadtwerke AG wird stattgegeben.",
+            "Das Integrationsamt hat uns die Zustimmung zur Kündigung erteilt.",
+            "Ihrem Vermieter wird die Erlaubnis erteilt, die Wohnung zu betreten.",
+            "Der Eigentümerin des Nachbargrundstücks wurde die Baugenehmigung erteilt.",
+            "Ihre Aufenthaltserlaubnis wurde bis zum 14.03.2027 erteilt und läuft somit bald ab.",
+            "Ihnen wurde mit Bescheid vom 12.07.2026 Wohngeld bis zum 31.03.2027 bewilligt.",
+            "Bitte legen Sie den Bescheid vor, mit dem Ihnen Wohngeld bewilligt wurde.",
+            "Bisher haben wir Ihnen die Fahrten zur Dialyse genehmigt.",
+            "Für Sie wurden Kredite bis zu 15.000 Euro vorab genehmigt.",
+            "Mit nur einer Unterschrift wird Ihr Antrag sofort genehmigt.",
+            "Der Staat gewährt Ihnen jetzt Zuschüsse von bis zu 70 %.",
+            "Ihr Antrag wird in Kürze bewilligt.",
+            "Sie möchten, dass Ihr Antrag bewilligt wird.",
+            "Ihr Arzt ging davon aus, dass wir die Kosten für die Akupunktur übernehmen.",
+            "Die Kosten in Höhe von 50 Euro werden von Ihnen übernommen.",
+            "Das Kindergeld wird auf 0,00 Euro festgesetzt.",
+            "Ihr Antrag auf Prozesskostenhilfe wird bewilligt mit der Maßgabe, dass Sie monatliche Raten von 60 Euro zahlen.",
+            // a yes with a sign against it elsewhere in the letter
+            "Ihr Antrag wurde bewilligt. Der Bescheid vom 03.01.2027 wird aufgehoben.",
+            "Ihr Antrag wurde bewilligt. Leider steht das Geld nicht zur Verfügung.",
+            "Für die Brille bewilligen wir Ihnen 120 Euro. Die Kontaktlinsen können wir nicht bezahlen.",
+            "Wir kündigen das Arbeitsverhältnis zum 31.03.2027. Ihrem Antrag auf Teilzeit stimmen wir zu.",
             "Bitte legen Sie die Genehmigung Ihres Vermieters vor.",
             "Wurde Ihnen in den letzten zwei Jahren bereits eine Förderung bewilligt, geben Sie dies bitte an.",
             "Ihre Einwilligung in die Datenverarbeitung haben Sie am 02.01.2027 erteilt.",
@@ -231,15 +284,14 @@ public final class LetterTest {
             "Ihr ausländischer Abschluss wurde als gleichwertig anerkannt.",
             "Ihrem Widerspruch vom 03.01.2027 wird in vollem Umfang abgeholfen.",
             "Wir haben über Ihren Antrag entschieden und bewilligen Ihnen den Zuschuss.",
-            "Nach Prüfung Ihrer Unterlagen können wir Ihnen die Leistungen gewähren.",
             "Zahnersatz: Wir übernehmen die Kosten laut Heil- und Kostenplan.",
-            "Die Erstausstattung für das Baby wird als einmalige Leistung gewährt.",
     };
 
     static final String[][] SAID = {
-            {"Die Kosten übernehmen wir bis zu einem Höchstbetrag von 300 Euro.", "partly"},
+            {"Die Kosten der Behandlung übernehmen wir bis zu einem Höchstbetrag von 300 Euro.", "partly"},
+            {"Die Kosten übernehmen wir bis zu einem Höchstbetrag von 300 Euro.", "unclear"},
             {"Wir bewilligen Ihnen Wohngeld, allerdings erst ab März 2027.", "partly"},
-            {"Wir übernehmen 60 % der Kosten.", "partly"},
+            {"Zu Ihrem Antrag: Wir übernehmen 60 % der Kosten.", "partly"},
             {"Den Zuschuss bewilligen wir in Höhe von 200 Euro. Den Rest müssen Sie selbst zahlen.", "partly"},
             {"Ihr Antrag ist nicht bewilligungsfähig.", "refused"},
             {"Eine Übernahme der Kosten kommt nicht infrage.", "refused"},
@@ -257,7 +309,7 @@ public final class LetterTest {
             {"Ihr Antrag kann nur teilweise bewilligt werden.", "partly"},
             {"Wir haben Ihrem Antrag nur teilweise entsprochen.", "partly"},
             {"Statt der beantragten 6 Monate bewilligen wir Ihnen 3 Monate.", "partly"},
-            {"Die Kosten für die Kur werden übernommen, die Fahrtkosten nicht.", "partly"},
+            {"Die Kosten für die Kur werden übernommen, die Fahrtkosten nicht.", "unclear"},
             {"Die Leistungen werden ab dem 01.03.2027 nicht mehr gewährt.", "stopped"},
             {"Ob Ihr Antrag bewilligt wird, erfahren Sie in den nächsten Wochen.", "pending"},
             {"Sobald Ihr Antrag bewilligt ist, erhalten Sie einen Bescheid.", "pending"},
@@ -292,10 +344,10 @@ public final class LetterTest {
             {"Bewilligung ausgeschlossen", "refused"},
             {"Keine Bewilligung", "refused"},
             {"Antrag auf Bewilligung von Leistungen", ""},
-            {"Die Bewilligung der Leistungen erfolgt unter dem Vorbehalt der Rückforderung.", "granted provisional"},
-            {"Die Leistungen werden Ihnen vorläufig bewilligt.", "granted provisional"},
+            {"Die Bewilligung der Leistungen erfolgt unter dem Vorbehalt der Rückforderung.", "provisional"},
+            {"Die Leistungen werden Ihnen vorläufig bewilligt.", "provisional"},
             {"Der Antrag wurde nicht genehmigt, weil die Wohnung zu groß ist.", "refused"},
-            {"Es wurden Leistungen für Ihre Tochter bewilligt, für Ihren Sohn jedoch nicht.", "partly"},
+            {"Es wurden Leistungen für Ihre Tochter bewilligt, für Ihren Sohn jedoch nicht.", "unclear"},
             {"Wir haben die Erstattung Ihrer Auslagen abgelehnt.", "refused"},
             {"Ihrem Antrag wird nicht entsprochen.", "refused"},
             {"Von einer Bewilligung müssen wir absehen.", "refused"},
@@ -338,7 +390,7 @@ public final class LetterTest {
             {"Ihr Widerspruch gegen den Bewilligungsbescheid vom 03.01.2027 ist eingegangen.", ""},
             {"Ihr Widerspruch ist unzulässig.", "refused"},
             {"Die Klage wird abgewiesen.", "refused"},
-            {"Der Bescheid vom 03.01.2027 wird aufgehoben. Ihnen werden Leistungen in Höhe von 500 Euro bewilligt.", "granted stopped"},
+            {"Der Bescheid vom 03.01.2027 wird aufgehoben. Ihnen werden Leistungen in Höhe von 500 Euro bewilligt.", "stopped unclear"},
             {"Der Ablehnungsbescheid vom 03.01.2027 wird aufgehoben.", "dropped"},
             {"Ihr Antrag auf Befreiung vom Rundfunkbeitrag wurde abgelehnt.", "refused"},
             {"Sie sind nicht von der Zuzahlung befreit.", "refused"},
@@ -374,8 +426,49 @@ public final class LetterTest {
             {"Bitte überweisen Sie nichts, der Betrag wird abgebucht.", "nothing_due debit"},
             {"Der Betrag konnte nicht abgebucht werden. Bitte überweisen Sie ihn bis zum 01.03.2027.", "reminder"},
             {"bewilligt \u2610 abgelehnt \u2612", "unclear"},
+            {"Ihrem Antrag auf Elternzeit stimmen wir zu.", "granted"},
+            {"Statt der beantragten sechs Wochen genehmigen wir Ihnen eine Kur von drei Wochen.", "partly"},
+            {"Wohngeld haben Sie beantragt. Wir bewilligen 12 Stunden. Den weitergehenden Antrag lehnen wir ab.", "partly"},
+            // a refusal in words of its own is at least "unclear"
+            {"Leider haben wir uns für einen anderen Mietinteressenten entschieden.", "refused"},
+            {"Zu Ihrer Bewerbung können wir Ihnen leider keine positive Rückmeldung geben.", "refused"},
+            {"Ihre Tochter konnten wir dieses Mal nicht aufnehmen.", "unclear"},
+            {"Weitere Fahrten bezahlen wir daher nicht.", "unclear"},
+            // rules in a request for papers refuse nothing
+            {"Später eingehende Unterlagen können nicht berücksichtigt werden.", ""},
+            {"Unvollständige Anträge werden abgelehnt.", ""},
+            {"Fotokopien werden nicht anerkannt.", ""},
+            {"Eine Zahlung per Kreditkarte ist nicht möglich.", ""},
+            // the last line of a reminder, and a demand that is really dropped
+            {"Zahlungserinnerung. Bei zwischenzeitlicher Zahlung ist diese Mahnung gegenstandslos.", "reminder"},
+            {"Haben Sie den Betrag bereits überwiesen, betrachten Sie diese Zahlungserinnerung bitte als gegenstandslos.", "reminder"},
+            {"Mit Eingang Ihrer Zahlung ist diese Mahnung erledigt.", ""},
+            {"Zahlen Sie innerhalb von 7 Tagen, dann sehen wir die Sache als erledigt an.", ""},
+            {"Unsere Forderung vom 03.12.2026 ist hinfällig.", "dropped"},
+            {"Das gegen Sie geführte Ermittlungsverfahren wurde eingestellt.", "dropped"},
+            // rules of a practice call nothing off
+            {"Ihr Termin ist am 12.03.2027 um 14:30 Uhr. Termine, die nicht mindestens 24 Stunden vorher abgesagt werden, stellen wir Ihnen in Rechnung.", "appointment"},
+            {"Bei Verhinderung muss der Termin spätestens zwei Werktage vorher abgesagt werden.", "appointment"},
+            {"Ihr Termin ist am 14.03.2027 um 11 Uhr. Kommen Sie zu spät, entfällt Ihr Termin.", "appointment"},
+            {"Ihr Termin am 14.03.2027 um 11 Uhr entfällt.", "called_off"},
+            // a notice that did not arrive, came too late or lacks something
+            {"Ihre Kündigung ist bei uns nicht eingegangen. Ihr Vertrag hat sich deshalb um zwölf Monate verlängert.", "unclear"},
+            {"Ihre Kündigung können wir leider nicht akzeptieren, da die Mindestlaufzeit noch bis zum 30.11.2027 läuft.", "unclear"},
+            {"Ihre Kündigung haben wir erhalten. Leider ist sie nicht fristgerecht bei uns eingegangen.", "unclear"},
+            {"Ihre Kündigung per WhatsApp haben wir erhalten. Eine Kündigung ist bei uns nur mit Unterschrift gültig.", "unclear"},
+            {"Wir bestätigen den Eingang Ihrer Kündigung. Der Vertrag endet am 31.03.2027.", "notice_ok"},
+            // money sent by mistake, invoices with a free part, a credit note
+            {"Der Betrag von 200 Euro wurde Ihnen versehentlich gutgeschrieben. Bitte überweisen Sie ihn zurück.", "repay"},
+            {"Rechnung. Wir berechnen Ihnen 98,00 Euro. Für die Anfahrt entstehen Ihnen keine Kosten.", "invoice"},
+            {"Rechnung. Bitte überweisen Sie nicht mehr auf das alte Konto. Offen sind 40 Euro.", "invoice"},
+            {"Gutschrift zu Ihrer Rechnung 778812 über 30 Euro.", "credit"},
+            // a dismissal without the word, a hearing, an order after a payment order
+            {"Wir müssen das Arbeitsverhältnis leider zum nächstmöglichen Termin beenden.", "notice"},
+            {"Hiermit kündige ich dein Arbeitsverhältnis zum 15.03.2027.", "notice"},
+            {"Anhörung zur möglichen Aufhebung. Es ist beabsichtigt, die Bewilligung aufzuheben.", "hearing"},
+            {"Vollstreckungsbescheid auf der Grundlage des Mahnbescheids vom 03.01.2027", "enforcement"},
             // the other kinds: called off or not, asked for or only named, threatened or real
-            {"Der Kurs am 10.03.2027 um 9 Uhr fällt aus.", "called_off"}, {"Der Kurs am 10.03.2027 um 9 Uhr fällt nicht aus.", ""},
+            {"Der Kurs am 10.03.2027 um 9 Uhr fällt aus.", "called_off"}, {"Der Kurs am 10.03.2027 um 9 Uhr fällt nicht aus.", "appointment"},
             {"Bitte sagen Sie den Termin rechtzeitig ab, wenn Sie nicht kommen können.", "appointment"},
             {"Am 15.03.2027 schicken wir Ihnen ein Merkblatt, wie die Unterlagen einzureichen sind.", ""}, {"Die Unterlagen sind bis zum 15.03.2027 einzureichen.", "documents"},
             {"Dann übernehme ich den Teil über die Kosten.", ""}, {"Wir übernehmen die Kosten für den Kurs.", "granted"},
@@ -407,6 +500,29 @@ public final class LetterTest {
 
     /** One sentence each: the deadlines and appointments in it ("?": a sentence to read again). */
     static final String[][] WHEN = {
+            // the time to object stands beside every other day
+            {"Bitte zahlen Sie spätestens am 18.03.2027 368,00 Euro. Die Frist für die Einlegung eines Einspruchs beträgt einen Monat.", "D 18.03.2027; P Frist für die Einlegung eines Einspruchs beträgt einen Monat"},
+            {"Bitte zahlen Sie bis 15.03.2027. Die Widerspruchsfrist beträgt einen Monat.", "D 15.03.2027; P Widerspruchsfrist beträgt einen Monat"},
+            {"Bitte zahlen Sie bis 15.03.2027. Der Einspruch ist möglich. Die Frist für die Einlegung beträgt einen Monat.", "D 15.03.2027; P Frist für die Einlegung beträgt einen Monat; ?"},
+            {"Widerspruch: 1 Monat ab Bekanntgabe", "P Widerspruch: 1 Monat ab Bekanntgabe"},
+            {"Wir setzen Ihnen eine letzte Frist von weiteren zehn Tagen.", "P Frist von weiteren zehn Tagen"},
+            // what the camera misreads
+            {"Bitte antworten Sie bis zum 15.O3.2027.", "D 15.03.2027"}, {"Bitte antworten Sie bis zum O8.03.2027.", "D 08.03.2027"},
+            {"Bitte antworten Sie bis zum l5.03.2027.", "D 15.03.2027"}, {"Bitte antworten Sie bis zum 15,03,2027.", "D 15.03.2027"},
+            {"Bitte antworten Sie biszum 15.03.2027.", "D 15.03.2027"}, {"Bitte antworten Sie bis zum 15-03-2027.", "?"},
+            {"Bitte antworten Sie bis zum 05.04.2027. Die Belege brauchen wir bis zum 15 .03.2027.", "D 05.04.2027; ?"},
+            // days in words, and one that this year does not have
+            {"Bitte antworten Sie bis zum fünfzehnten März.", "?"}, {"Bitte überweisen Sie die Miete bis zum 3. Werktag eines Monats.", "?"},
+            {"Bitte reichen Sie die Unterlagen in der 12. Kalenderwoche ein.", "?"}, {"Bitte antworten Sie noch vor Ostern.", "?"},
+            {"Bitte antworten Sie bis zum 29.02.", "?"},
+            {"Der letzte Tag für Ihre Antwort ist der 15.03.2027.", "D 15.03.2027"}, {"Ihr Widerspruch muss uns am 15.03.2027 erreicht haben.", "D 15.03.2027"},
+            {"Bitte räumen Sie die Wohnung zum 15.03.2027.", "D 15.03.2027"}, {"Stichtag ist der 15.03.2027.", "D 15.03.2027"},
+            {"Bitte zahlen Sie bis zum 15.03. und 15.04. jeweils 50 Euro.", "D 15.03.2027; D 15.04.2027"},
+            // nobody has to act in these
+            {"Ihre Unterlagen werden nach Ablauf von sechs Monaten gelöscht.", ""}, {"Der Vertrag verlängert sich nach Ablauf von zwei Jahren.", ""},
+            // the day that no longer counts, and a day that is over
+            {"Das Gespräch findet nicht am 13.03.2027, sondern am 26.03.2027 um 15 Uhr statt.", "A 26.03.2027 15:00"},
+            {"Köln, 03.02.2027\nWir konnten Sie am 01.02.2027 um 11 Uhr nicht antreffen.", ""},
             {"Bitte antworten Sie bis zum 15.03.", "D 15.03.2027"},
             {"Bitte antworten Sie bis zum 15. März.", "D 15.03.2027"},
             {"Bitte antworten Sie bis zum 15.3.", "D 15.03.2027"},
@@ -488,7 +604,7 @@ public final class LetterTest {
     static void years() {
         String[][] y = {{"Köln, 20.12.2026\nBitte zahlen Sie bis zum 05.01.", "05.01.2027"}, {"Köln, 03.02.2027\nIhr Schreiben vom 20.12. haben wir erhalten.", "20.12.2026"},
                 {"Köln, 03.02.2024\nBitte zahlen Sie bis zum 15.03.", "15.03.2024"}, {"Der Kurs ist vom 28.12. bis 08.01.2027.", "28.12.2026"},
-                {"Der Kurs ist vom 01.03.2027 bis 15.04.", "15.04.2027"}, {"Bitte kommen Sie am Montag, 15.02.", "15.02.2027"}, {"Bitte zahlen Sie bis zum 29.02.", "29.02.2028"}};
+                {"Der Kurs ist vom 01.03.2027 bis 15.04.", "15.04.2027"}, {"Bitte kommen Sie am Montag, 15.02.", "15.02.2027"}};
         for (String[] x : y) {
             boolean found = false;
             for (Letters.Date d : l.analyze(x[0], TODAY).dates) {
@@ -502,5 +618,12 @@ public final class LetterTest {
             ok(found, "year: " + x[0] + " -> " + x[1]);
         }
         ok(!l.analyze("Bitte zahlen Sie bis zum 15.03.2027.", TODAY).dates.get(0).yearAdded, "a year in the letter is the letter's");
+        // a day the app has read against the scan says so; the day a period is counted from is named
+        eq("15.O3.2027", l.analyze("Bitte zahlen Sie bis zum 15.O3.2027.", TODAY).dates.get(0).misread, "what the scan shows");
+        ok(l.analyze("Bitte zahlen Sie bis zum 15.03.2027.", TODAY).dates.get(0).misread.isEmpty(), "a clean date");
+        eq(LocalDate.of(2027, 2, 3), l.analyze("Köln, 03.02.2027\nBitte antworten Sie innerhalb von zwei Wochen.", TODAY).times.get(0).base, "counted from the letter's date");
+        // "unclear" shows the sentence it is about
+        eq(Arrays.asList("Gern hätten wir Ihnen die Kur bewilligt."), l.analyze("Köln, 03.02.2027\nGern hätten wir Ihnen die Kur bewilligt. Rufen Sie uns an.", TODAY).doubt, "the sentence to read slowly");
+        ok(l.analyze("Ihr Antrag vom 03.01.2027 wird bewilligt.", TODAY).doubt.isEmpty(), "no doubt");
     }
 }

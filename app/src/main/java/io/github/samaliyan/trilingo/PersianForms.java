@@ -31,7 +31,8 @@ final class PersianForms {
         put(WORDS, "اون آن اونا آنها اونها آنها اینا اینها ایناها اینجا اینه این اونه آن چیه چه کیه چه_کسی کیا چه_کسی کجاست کجا کجاس کجا "
                 + "کجان کجا چطوره چطور چطوری چطور چجوری چطور اگه اگر دیگه دیگر دیگری دیگر یه یک یکم کمی یه‌کم کمی واسه برای همش همه همشون همه "
                 + "همه‌اش همه منو من تورو تو مارو ما شمارو شما اونو آن اینو این باهام با باهات با باهاش با دوس دوست اینجوری این‌طور "
-                + "اونجا آنجا اونجوری آن‌طور هیشکی هیچ_کس هیچکی هیچ_کس هیچیم هیچ آخه آخر حالاها حالا بلیط بلیت اطاق اتاق طهران تهران");
+                + "خونمون خانه خونتون خانه خونشون خانه خالت خاله مدرست مدرسه رابطت رابطه دربارت درباره دربارش درباره شماست شما شیکم شکم سالیان سال "
+                + "مردمان مردم بسیاری بسیار هزاران هزار صدها صد آنان آنها اونجا آنجا اونجوری آن‌طور هیشکی هیچ_کس هیچکی هیچ_کس هیچیم هیچ آخه آخر حالاها حالا بلیط بلیت اطاق اتاق طهران تهران");
         put(PRESENT, "ر رفتن خوا خواستن گ گفتن ا آمدن آ آمدن د دادن دون دانستن تون توانستن ش شدن ذار گذاشتن زار گذاشتن ار آوردن آر آوردن "
                 + "خون خواندن مون ماندن شین نشستن رسون رساندن شور شستن ترسون ترساندن");
         put(PAST, "اومد آمدن یومد آمدن خوند خواندن تونست توانستن دونست دانستن موند ماندن رسوند رساندن ترسوند ترساندن فهموند فهماندن");
@@ -70,7 +71,7 @@ final class PersianForms {
         if (x != null) return x;
         // ن and م after a long a are said with و: نون, خونه, خیابون, آروم
         for (String[] e : new String[][]{{"ونه", "انه"}, {"ون", "ان"}, {"وم", "ام"}})
-            if (s.endsWith(e[0]) && s.length() > e[0].length()) {
+            if (s.endsWith(e[0]) && s.length() > (e[0].equals("وم") ? 3 : e[0].length()) && !WHOLE.contains(s)) {
                 String b = s.substring(0, s.length() - e[0].length()) + e[1];
                 if (word.test(b)) return b;
             }
@@ -131,11 +132,14 @@ final class PersianForms {
             add(out, s.substring(0, h + 1).replace(Z, ""), noun, 2);
             return out;
         }
+        // a word of its own is not taken apart (شهامت is no شهام + ت, درویش no درو + یش)
+        if (WHOLE.contains(u)) return out;
+        // یان only after a vowel: دانشجویان → دانشجو, آقایان → آقا, but زندانیان is زندانی + ان
+        if (!s.contains(" ") && u.matches(".+[او]یان")) add(out, u.substring(0, u.length() - 3), noun, 3);
         for (String p : PLURAL) if (u.endsWith(p)) add(out, u.substring(0, u.length() - p.length()), noun, 2);
         if (s.contains(" ")) return out;
-        // گان, یان: پرندگان → پرنده, دانشجویان → دانشجو, آقایان → آقا
+        // گان: پرندگان → پرنده
         if (u.endsWith("گان")) add(out, u.substring(0, u.length() - 3) + "ه", noun, 3);
-        if (u.endsWith("یان")) add(out, u.substring(0, u.length() - 3), noun, 3);
         for (String e : OWN) {
             if (!u.endsWith(e)) continue;
             String b = u.substring(0, u.length() - e.length());
@@ -144,8 +148,8 @@ final class PersianForms {
             // written ه‌ام, ایم: بچه‌ام, صدایم
             if (last == 'ا' && b.length() > 2 && b.charAt(b.length() - 2) == 'ه') add(out, b.substring(0, b.length() - 1), noun, 3);
             if (last == 'ی' && b.length() > 2 && "او".indexOf(b.charAt(b.length() - 2)) >= 0) add(out, b.substring(0, b.length() - 1), noun, 3);
-            // شهامت is no شهام + ت; a noun in -ت or -ش of its own is not taken apart
-            if (e.length() == 1 && !e.equals("م") && ABSTRACT.contains(u)) continue;
+            // شخصیت (person) is no شخصی + ت, موافقت no موافق + ت: nouns made with -یت and the like
+            if (e.equals("ت") && (last == 'ی' && !b.endsWith("یی") && !s.contains(Z) || u.matches("م.ا.[^ت]ت"))) continue;
             // after a long vowel only the short words are said so (پام, موت); بنام is no بنا + م
             if (e.length() == 1 && "او".indexOf(last) >= 0 && !SHORT.contains(b)) continue;
             add(out, b, noun, 3);
@@ -153,12 +157,37 @@ final class PersianForms {
         return out;
     }
 
-    /** Nouns that only look like a noun with an ending. */
-    private static final Set<String> ABSTRACT = new HashSet<>();
+    /**
+     * Whether a word is a plural in -ان of what is left (متهمان: متهم, no مته + مان), which comes before the other endings.
+     * Not when it is rather an owner's ending after a word of its own: کارتان is کار + تان.
+     */
+    static boolean plural(String u, Predicate<String> noun) {
+        if (!u.endsWith("ان") || u.length() < 5 || WHOLE.contains(u) || !noun.test(u.substring(0, u.length() - 2))) return false;
+        // آقایان is آقا + یان, also where آقای has a meaning of its own
+        if (u.matches(".+[او]یان") && noun.test(u.substring(0, u.length() - 3))) return false;
+        if (!u.endsWith("تان") && !u.endsWith("شان")) return true;
+        String own = u.substring(0, u.length() - 3);
+        return !noun.test(own) && !(own.matches(".+[او]ی") && noun.test(own.substring(0, own.length() - 1)));      // پیدایشان
+    }
+
+    /** A word of its own that only looks like a noun with an ending. */
+    static boolean whole(String word) {
+        return WHOLE.contains(Text.unifyPersian(Text.clean(word)).replace(Z, ""));
+    }
+
+    /** Words that only look like a noun with an ending. */
+    private static final Set<String> WHOLE = new HashSet<>();
 
     static {
+        // words the dictionaries lack, found by reading what the 20,000 most common Persian words were shown under
+        for (String w : ("بابت طاقت ضربت پرست تاست مارکت دلالت معرفت بندرت فرمت خلافت تراست متانت پینت روست منزلت گذارش نرمش پولیش درویش نیایش "
+                + "دارش برهم کریم ماتم توتم گردهم نمودم باستان بوستان دیوان کلان ارگان عمران دامان گذران ابدان شتابان دوان لنگان چرخان خانمان "
+                + "شبان کتمان رایگان دیگان کران بتنهایی نمی دون بگوش بدوش بیادش تابان").split(" ")) WHOLE.add(w);
+        for (String w : ("والت استوارت هالت افرایم آبراهام میلان هرمان ریلان سودان اشکان اصلان شیبان بوسان رحمان سومان ریگان ماریان بوستون میلتون "
+                + "نورتون هوستون والتون دانتون ماری بیلی مهدی هالی کیتی جینی لیزی بتی مارسی "
+                + "نازی لوسی جکی فرانکی مایکی کتی رمی دیسی وینچی ویکتوری استونی پارسی فران").split(" ")) WHOLE.add(w);      // names
         for (String w : ("حکمت رحمت نعمت خلقت فطرت طبیعت سازش پوشش گردش بخشش پیدایش ریزش بارش کاهش تابش سنجش خورش پرورش لغزش جهش وزش رویش "
-                + "قامت حالت دولت ملت صورت قدرت فرصت مدت شدت شهرت منفعت جمعیت").split(" ")) ABSTRACT.add(w);
+                + "قامت حالت دولت ملت صورت قدرت فرصت مدت شدت شهرت منفعت جمعیت").split(" ")) WHOLE.add(w);
     }
 
     private static void add(List<String> out, String b, Predicate<String> noun, int min) {

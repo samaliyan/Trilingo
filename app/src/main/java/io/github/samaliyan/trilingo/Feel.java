@@ -50,6 +50,12 @@ final class Feel {
         if (v != null && text != null && text.length() > 0) v.announceForAccessibility(text.toString().replace("\n", ". "));
     }
 
+    /** Whether TalkBack or another screen reader speaks: a voice of the app's own would talk over it. */
+    static boolean screenReader(android.content.Context c) {
+        android.view.accessibility.AccessibilityManager a = c.getSystemService(android.view.accessibility.AccessibilityManager.class);
+        return a != null && a.isEnabled() && a.isTouchExplorationEnabled();
+    }
+
     /** A light tick (saving a word, a swipe action). */
     static void tick(View v) {
         haptic(v, HapticFeedbackConstants.VIRTUAL_KEY);

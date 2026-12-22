@@ -119,6 +119,19 @@ final class EnglishCheck {
         return false;
     }
 
+    /**
+     * Whether the time belongs to a noun before it, not to the verb: the bread from yesterday, after the accident last
+     * month, the news of two days ago.
+     */
+    private static boolean inPhrase(List<LearnerCheck.Tok> toks, int at) {
+        int k = at - 1;
+        while (toks.get(at).low.equals("ago") && k >= 0 && toks.get(k).low.matches("years?|months?|weeks?|days?|hours?|minutes?|long|an?|one|two|three|four|five|six|seven|eight|nine|ten|few|some|many|so")) k--;
+        if (k >= 0 && toks.get(k).low.matches("from|of|after|before|until|till|like|than|about|since|by|between")) return true;
+        for (k = at - 1; k > 0 && k >= at - 6; k--) if (toks.get(k).low.matches("after|before|since|until|following|during")) return true;
+        // She has recovered from the operation last month
+        return at > 2 && toks.get(at - 3).low.equals("from") && toks.get(at - 1).low.matches("operation|surgery|accident|illness|injury|attack|shock|fire|flood|storm|party|meeting|wedding|funeral|match|game|exam");
+    }
+
     /** The present perfect with a finished time in one sentence ({@code at}: where it starts in the text). */
     private static void perfect(String sentence, int at, List<Exercises.Issue> out) {
         List<LearnerCheck.Tok> toks = new ArrayList<>();
@@ -140,6 +153,7 @@ final class EnglishCheck {
                 else if (before.equals("her") && HER_TIMES.contains(toks.get(i + 1).low) && i + 2 == toks.size()
                         && sentence.substring(toks.get(i + 1).end - at).trim().matches("[.!?]*")) finished = true;
             }
+            if (finished && inPhrase(toks, i)) finished = false;
             if (finished) {
                 lastAt = i;
                 if (i <= 1) opening = true;

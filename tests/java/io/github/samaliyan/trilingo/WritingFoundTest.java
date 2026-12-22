@@ -144,6 +144,17 @@ public class WritingFoundTest {
         eq("Sei umschlungen", closing(Lang.DE, "informal", "Sei umschlungen\nMina").unknown, "a closing of the writer's own");
         WritingCheck.Check none = closing(Lang.DE, "informal", "Mina");
         ok(!none.ok && none.unknown == null, "only the name: no closing");
+        // the address or the number under the name is no closing
+        for (String end : new String[]{"Musterstr. 5, 50667 Köln", "Musterweg 5\n50667 Köln", "Tel. 0221 1234567", "mina@example.org"}) {
+            ok(closing(Lang.DE, "formal", "Mit freundlichen Grüßen\nMina Ahmadi\n" + end).ok, "over the address: " + end);
+            WritingCheck.Check bare = closing(Lang.DE, "formal", "Mina Ahmadi\n" + end);
+            ok(!bare.ok && (bare.unknown == null || !bare.unknown.contains("50667") && !bare.unknown.contains("Muster")), "no address asked about: " + bare.unknown);
+        }
+        // points ticked by hand belong to the text they were ticked for
+        String mine = "Liebe Anna, ich lade dich zu meinem Geburtstag am Samstag ein. Bring bitte einen Salat mit.";
+        ok(WritingCheck.sameText(mine, mine + " Viele Grüße, Mina"), "a text written on");
+        ok(WritingCheck.sameText(mine, mine.replace("lade", "läde").replace("Salat", "Kuchen")), "a text corrected");
+        ok(!WritingCheck.sameText(mine, "Sehr geehrte Damen und Herren, unsere Heizung ist seit Montag kaputt."), "another text");
         // the British pairs
         eq(false, has(form(Lang.EN, "Dear Mr Smith,\nI have a question about it.\nYours sincerely\nMina"), WritingCheck.PAIR), "a name and sincerely");
         eq(true, has(form(Lang.EN, "Dear Mr Smith,\nI have a question about it.\nYours faithfully\nMina"), WritingCheck.PAIR), "a name and faithfully");

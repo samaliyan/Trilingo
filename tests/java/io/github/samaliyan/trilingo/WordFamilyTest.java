@@ -153,7 +153,7 @@ public class WordFamilyTest {
         f = en("happy");
         has(f, "Noun", "happiness");
         has(f, "Adverb", "happily");
-        eq("", member(f, "happily").fa, "happily: a word of the word list, without a meaning");
+        eq("با خوشحالی", member(f, "happily").fa, "happily: its own meaning");
         has(en("happiness"), "Adjective", "happy");
         has(en("decide"), "Noun", "decision");
         has(en("decision"), "Verb", "decide");
@@ -216,6 +216,9 @@ public class WordFamilyTest {
         eq(null, en("care").kindOf("career"), "career is no noun of care");
         eq(null, en("die").kindOf("dial"), "dial is no noun of die");
         eq(null, en("hard").kindOf("hardly"), "hardly is no adverb of hard");
+        eq(null, en("hardly").kindOf("hard"), "hard is no adjective of hardly");
+        eq(null, en("late").kindOf("lately"), "lately is no adverb of late");
+        has(en("bad"), "Adverb", "badly");
         eq(null, en("good").kindOf("goodly"), "goodly is no adverb of good");
     }
 

@@ -68,7 +68,9 @@ final class CourseWords {
             + "seventh sixth tenth autumn leaf bean pencil umbrella hobby musician sofa topic poster shelf tomato notebook supermarket "
             + "vegetable hometown sixteen thirteen eighteen ruler fourteen cartoon foreigner vase sixty seventeen ribbon yogurt "
             + "kite hamburger biscuit rainy dictionary grape dresser classmate nineteen eighty paragraph seventy ninety cloudy "
-            + "grammar volleyball snowy surfer nationality reader");
+            + "grammar volleyball snowy surfer nationality reader "
+            + "neighbour sport colour menu programme lamp sweater trousers spoon fork sock eighth ninth classroom maths "
+            + "cupboard fridge theatre grandparents practise carrot yoghurt travelling t-shirt");
 
     /** The same for English A2, beyond the {@value #RARE_A2} most common words. */
     private static final Set<String> KEEP_A2 = set(
@@ -79,7 +81,17 @@ final class CourseWords {
             + "earring creativity criticize composer flooding headphones joyful advertisement folder tram pear tights unmarried "
             + "vocabulary beginner swimsuit summary disadvantage overweight raincoat sightseeing recycle sunflower motorway salted "
             + "verb blackboard thunderstorm bookshop escalator stomachache footballer badminton stair pronunciation snowboarding "
-            + "adjective noun kilogram kilo hundredth surfing swimming rating packaging heating inexpensive");
+            + "adjective noun kilogram kilo hundredth surfing swimming rating packaging heating inexpensive "
+            + "meter metre moustache mustache curry heel peach freezer backpack aeroplane organise pyjamas pajamas "
+            + "dinosaur comb spice granddad elbow biology strawberry colourful gardener grandchildren playground kettle "
+            + "cafeteria microwave kitten app wool cabbage flashlight keyboard sunglasses kindergarten blouse download "
+            + "mathematics pupil salty favour litre omelette chalk noodle jumper pullover mushroom plum kilometre "
+            + "kilometer pineapple fireman hairdresser lunchtime lettuce cashier pancake handbag vinegar postman "
+            + "receptionist pollution geography toothpaste motorbike mango lorry watermelon rugby gram textbook "
+            + "grandchild cucumber dishwasher stocking midday foggy electrician firefighter pharmacist slipper trainers "
+            + "hoodie eyebrow timetable aubergine eggplant whiteboard plural toothache armchair policewoman eraser "
+            + "sharpener bookcase bookshelf eleventh twelfth thirteenth fourteenth fifteenth sixteenth seventeenth "
+            + "eighteenth nineteenth twentieth");
 
     static final int RARE_A1 = 3000, RARE_A2 = 6000;
 
@@ -96,8 +108,12 @@ final class CourseWords {
             {"B1", "Weise Daten Mittel Not Rauch Schmuck Vergnügen"},
             {"B2", "Schal Power Stier Kapital Andenken Streifen Abkommen Anliegen Schrecken"},
             {"C1", "Link"}};
-    /** Nouns taught besides the word with the same letters (fest, firm; das Fest, the party), by level. */
-    private static final String[][] BOTH_DE = {{"A2", "Fest Laden"}, {"B1", "Verhalten Rasen"}, {"B2", "Lokal"}};
+    /**
+     * Nouns taught besides the word with the same letters (fest, firm; das Fest, the party), by level; and prepositions
+     * and a verb that is also a form of mein,
+     * which the word kinds would leave out.
+     */
+    private static final String[][] BOTH_DE = {{"A1", "meinen"}, {"A2", "Fest Laden"}, {"B1", "Verhalten Rasen entlang außerhalb"}, {"B2", "Lokal"}};
     private static final Set<String> INSTEAD_DE = new HashSet<>();
 
     static {
@@ -111,6 +127,8 @@ final class CourseWords {
     private static final List<String> EXTRA_EN = Arrays.asList("yes", "no", "goodbye", "Monday", "Tuesday", "Wednesday", "Thursday",
             "Friday", "Saturday", "Sunday", "January", "February", "March", "April", "May", "June", "July", "August",
             "September", "October", "November", "December");
+    /** English A2 words that the word kinds would leave out. */
+    private static final List<String> LINKS_EN = Arrays.asList("since", "though", "unlike");
     /** Those the English dictionary leaves out or has as another word: German and Persian, one a line. */
     private static final String[][] MEANINGS_EN = {
             {"yes", "ja", "بله، آره"}, {"no", "nein", "نه، خیر"},
@@ -174,7 +192,7 @@ final class CourseWords {
 
     /** The words added to a level (spelled as the dictionary has them). */
     static List<String> extra(Lang l, String level) {
-        if (l == Lang.EN) return "A1".equals(level) ? EXTRA_EN : Collections.<String>emptyList();
+        if (l == Lang.EN) return "A1".equals(level) ? EXTRA_EN : "A2".equals(level) ? LINKS_EN : Collections.<String>emptyList();
         if (l != Lang.DE) return Collections.emptyList();
         List<String> out = new java.util.ArrayList<>("A1".equals(level) ? EXTRA_DE : Collections.<String>emptyList());
         out.addAll(of(NOUNS_DE, level));

@@ -80,6 +80,8 @@ public final class SentenceDrillActivity extends Activity {
         wait.setText(R.string.loading);
         page.content.addView(wait);
         Speech.whenReady(this, voiceReady);
+        // the tables of the first sentence are built while the texts are read
+        if (order) Lexicon.load(this, () -> new Thread(() -> WordOrders.warmUp(lang, Lexicon.dict(lang), Lexicon.nouns()), "orders").start());
         Lexicon.load(this, () -> runOnUiThread(() -> Content.load(this, () -> {
             if (isDestroyed()) return;
             build();

@@ -93,6 +93,9 @@ final class GermanSlips {
             // was ist das Problem, wer ist der Mann: which of the two is the subject does not matter
         }
         if (!sure(cl.get(x), w) || small(end) && LearnerCheck.surelyFinite(end.low, w) != null) return;
+        // warum er hat gehen müssen, ob sie wird kommen können: before two infinitives hat and wird stand first
+        LearnerCheck.Tok inf = cl.get(cl.size() - 2);
+        if (small(end) && w.verb(end.low) && small(inf) && w.verb(inf.low) && "haben|werden".contains(String.valueOf(LearnerCheck.lemma(cl.get(x).low, w)))) return;
         String verb = cl.get(x).low, prefix = "";
         int to = cl.size() - 1;
         String l = LearnerCheck.lemma(verb, w);
@@ -118,7 +121,7 @@ final class GermanSlips {
     }
 
     /** zu bezahlen, auszumachen. */
-    private static String withZu(String inf) {
+    static String withZu(String inf) {
         GermanVerbs.Parts p = GermanVerbs.analyze(inf);
         return p != null && !p.sep.isEmpty() && inf.startsWith(p.sep) ? p.sep + "zu" + inf.substring(p.sep.length()) : "zu " + inf;
     }
@@ -210,8 +213,15 @@ final class GermanSlips {
         if (n == null || k + n[1] >= cl.size()) return;
         LearnerCheck.Tok v = cl.get(k + n[1]), noun = cl.get(k + n[1] - 1);
         if (n[1] > 1 && w.noun(noun.text) == null && w.pluralNoun(noun.text) == null) return;     // am Anfang der Jahres
+        // Nach Meinung der Leser ist das Buch zu lang: maybe a genitive plural
+        Nouns.Info many = cl.get(k).low.equals("der") ? w.noun(noun.text) : null;
+        if (many != null && many.isPlural(noun.text)) return;
         if (n[1] == 1 && LearnerCheck.persons(cl.get(k), false) == 0 || cl.get(k).low.matches("zwei|drei|vier|fünf|alle|beide")) return;
         if (!agrees(v, n[0], w) || LearnerCheck.adjectiveForm(v.low, w) || LearnerCheck.isParticiple(v.low, w) && k + n[1] == cl.size() - 1) return;
+        // Vor dem Essen die Hände waschen!, Am Abend die Blumen gießen: an instruction or a note, the noun its object
+        if (small(last(cl)) && w.verb(last(cl).low) && !LearnerCheck.isModal(v.low)
+                && !(GermanCase.person(noun.low) && v.low.matches("spielen|essen|trinken|lernen|lesen|singen|kochen|kaufen|schreiben|reden|feiern"))
+                && LearnerCheck.instruction(cl.subList(k, k + n[1] + 1), v, LearnerCheck.lemma(v.low, w), w)) return;
         String front = text(s, cl, 0, k - 1), subject = text(s, cl, k, k + n[1] - 1);
         out.add(LearnerCheck.issue(cl.get(k), v, v.text + " " + subject, "VERB_SECOND",
                 "In a main clause the verb comes second: after „" + front + "“ comes the verb, then the subject.",
@@ -358,6 +368,7 @@ final class GermanSlips {
             // a verb that cannot turn round says it is the object
             if (m != null && LearnerCheck.isFinite(x.low, l, m[0]) && !(p == 1 << 2 && GermanCase.masculine(cl, 0, w))) return;
         }
+        if (p == 1 << 2 && LearnerCheck.pluralAfter(cl, at + 1, l, w) && !(a.low.equals("der") && GermanCase.masculine(cl, 0, w))) return;
         for (int j = at + 1; j < cl.size(); j++) if (p == 1 << 2 && cl.get(j).low.matches("viele|einige|alle|beide|zwei|drei|keine|die")
                 && !(a.low.equals("der") && GermanCase.masculine(cl, 0, w))) return;
         agreement(x, who, LearnerCheck.formFor(x.low, l, p), out);
@@ -469,6 +480,9 @@ final class GermanSlips {
             if (two) {
                 if (k + 2 >= cl.size() || !cl.get(k + 1).low.matches("(ein|kein|mein|dein)(e|en)?|das|den|die") || !big(cl.get(k + 2))
                         || cl.get(k + 2).low.matches(TIME_NOUN)) continue;
+                // Ich gebe ihn den Kindern, Sie zeigt ihn den Babys: ihn is the thing; only den Ball, den Brief is no dative
+                Nouns.Info thing = w.noun(cl.get(k + 2).text);
+                if (cl.get(k + 1).low.equals("den") && (thing == null || thing.isPlural(cl.get(k + 2).text) || !thing.genders.contains("m") || cl.get(k + 2).low.endsWith("n"))) continue;
                 out.add(LearnerCheck.issue(t, t, to, "CASE_TWO_OBJECTS",
                         "With „" + verb + "“ the person is in the dative and the thing in the accusative: „" + to + "“.",
                         "با «" + verb + "» شخص در حالت Dativ می‌آید و چیز در حالت Akkusativ: «" + to + "»."));
@@ -546,7 +560,9 @@ final class GermanSlips {
 
     private static final String MEASURES = "glas|stück|kilo|gramm|liter|meter|euro|dollar|cent|prozent|grad|paar|dutzend|mal|mann|fass|sack|blatt|karton|bund"
             + "|bier|kaffee|tee|cola|wasser|wein|saft|pfund|zoll|schluck|fuß|uhr|satz|schuss|scheibe|schuh|kasten|becher|teller|tasse|flasche|franken|rial"
-            + "|toman|kilogramm|zentimeter|kilometer|quadratmeter|watt|volt|quadrat|schritt|punkt|tablette|drittel|viertel|achtel|minute|stunde";
+            + "|toman|kilogramm|zentimeter|kilometer|quadratmeter|watt|volt|quadrat|schritt|punkt|tablette|drittel|viertel|achtel|minute|stunde"
+            + "|espresso|cappuccino|mokka|kakao|limonade|limo|schorle|schnaps|wodka|whisky|whiskey|likör|prosecco|sekt|pfennig|groschen|rubel|karat"
+            + "|stock|dezibel|byte|zentner|hektar";
 
     /** Patterns of a few words side by side. */
     private static void words(String s, List<LearnerCheck.Tok> cl, LearnerCheck.Words w, List<Exercises.Issue> out) {
@@ -669,6 +685,11 @@ final class GermanSlips {
             + "|dresden|bremen|hannover|bonn|wien|graz|salzburg|zürich|bern|basel|genf|teheran|isfahan|schiras|tabriz|maschhad|paris|london|rom|madrid|istanbul"
             + "|deutschland|österreich|italien|spanien|frankreich|england|kanada|amerika|europa";
 
+    /** Things one puts somewhere (das Buch auf den Tisch legen). */
+    private static final String CARRIED = "(wörter|koch|tage)?buch|bücher|hefte?|handy|telefon|laptop|tablet|computer|gläser|.*glas|tassen?|teller|.*flaschen?|.*vasen?|.*lampen?|blumen|.*schlüssel"
+            + "|brille|.*tasche|.*zeitung|briefe?|.*jacke|hemd|kleid|mantel|.*schuhe|bleistift|stifte?|kuli|stuhl|stühle|koffer|rucksack|geld|papiere?|kissen|messer|gabel|löffel|besteck"
+            + "|geschirr|.*brot|.*milch|butter|käse|obst|.*topf|.*pfanne|.*schüssel|kiste|karton|paket|kinderwagen|fahrrad|rad|korb|schirm|regenschirm|spielzeug|ball|puppe|bild|foto";
+
     /** Where one goes: nach Schule → zur Schule, in Kino → ins Kino, zu Berlin → nach Berlin; legen … auf dem Tisch → auf den Tisch. */
     private static void goal(String s, List<LearnerCheck.Tok> cl, LearnerCheck.Words w, List<Exercises.Issue> out) {
         String verb = null;
@@ -689,14 +710,18 @@ final class GermanSlips {
                 if (p.low.equals("nach")) to = n.text.matches("Schule|Arbeit|Bank|Post|Apotheke|Universität") ? "zur" : n.text.matches("Arzt|Bahnhof|Supermarkt|Flughafen|Zahnarzt|Bäcker") ? "zum"
                         : n.text.matches("Kino|Büro|Theater|Krankenhaus|Restaurant") ? "ins" : null;
                 else if (p.low.equals("in") && n.text.matches("Kino|Büro|Theater|Krankenhaus|Restaurant|Museum|Café|Schwimmbad|Hotel|Bett")) to = "ins";
-                else if (p.low.equals("zu") && n.low.matches(CITY)) to = "nach";
+                // Das Saarland kam zu Deutschland: only people go there
+                else if (p.low.equals("zu") && n.low.matches(CITY) && (cl.get(0).low.matches("ich|du|er|wir|man") || cl.get(k - 1).low.matches("ich|du|er|wir|man")
+                        || !verb.matches("kommen|gehen"))) to = "nach";
                 if (to != null) {
                     out.add(LearnerCheck.issue(p, p, to, "GOAL", "Here one goes „" + to + " " + n.text + "“.", "اینجا «" + to + " " + n.text + "» گفته می‌شود."));
                     return;
                 }
             }
-            // Ich lege das Buch auf dem Tisch: only at the clause's end and after an object
-            if (verb.matches("legen|stellen|setzen") && p.low.matches("auf|in|an|unter|neben|hinter") && k + 3 >= cl.size() - 1 && k > 2 && n.low.matches("dem|der")) {
+            // Ich lege das Buch auf dem Tisch: only at the clause's end and after a thing one can carry, which has to go
+            // somewhere; not eine Frage in der Stunde, die Weichen in der Politik stellen, die Karten auf dem Sofa legen
+            if (verb.matches("legen|stellen|setzen") && p.low.matches("auf|in|an|unter|neben|hinter") && k + 3 >= cl.size() - 1 && k > 2 && n.low.matches("dem|der")
+                    && cl.get(k - 1).low.matches(CARRIED) && !LearnerCheck.RELATIVE_PREPS.contains(cl.get(k - 3).low)) {
                 GermanCase.Np np = GermanCase.np(cl, k + 1, w);
                 if (np == null || np.noun != cl.size() - 1 && !(np.noun == cl.size() - 2 && LearnerCheck.isParticiple(last(cl).low, w)) || !big(cl.get(k - 1)) || np.noun != k + 2) return;
                 if (n.low.equals("der") && np.gender != 1 || n.low.equals("dem") && np.gender != 0 && np.gender != 2) return;
@@ -733,6 +758,8 @@ final class GermanSlips {
                 || nx.low.matches("(.*)?(" + MEASURES + ")") && !nx.low.equals("tasse") && !nx.low.equals("flasche") && !nx.low.equals("stunde") && !nx.low.equals("minute")
                 || nx.low.matches("nomen|zeit|arbeit|geld|musik|hilfe|erfahrung|obst|gemüse|lust|spaß|glück|liebe|post|besuch|verkehr|stress|schnee|regen|sport|werbung")
                 || k + 2 < cl.size() && big(cl.get(k + 2)) || LearnerCheck.adjectiveNoun(nx.text, w)) return;
+        // Das hat einige Mühe gekostet: "some", with a feminine noun in the singular; Zwei Pizza, bitte: an order
+        if (t.low.equals("einige") && n.genders.contains("f") || k == 0 && (cl.size() == 2 || last(cl).low.equals("bitte"))) return;
         String pl = n.plural();
         // mit zwei Kindern
         for (int j = Math.max(0, k - 2); j < k; j++) if (cl.get(j).low.matches("mit|von|bei|aus|nach|zu|seit|den|in|an|auf|vor|unter|zwischen|neben|hinter|über")) return;

@@ -185,13 +185,15 @@ final class PluralDrill {
                 {"Klima", "Klimas", "Klimata"}, {"General", "Generale", "Generäle"},
                 {"Toast", "Toasts", "Toaste"}, {"Sauna", "Saunen", "Saunas"}, {"Stau", "Staus", "Staue"}, {"Couch", "Couchs", "Couches", "Couchen"},
                 {"Ding", "Dinge", "Dinger"}, {"Kerl", "Kerle", "Kerls"}, {"Zirkus", "Zirkusse"}, {"Mechanismus", "Mechanismen"},
-                {"Keks", "Kekse", "Keks"}, {"Seemann", "Seeleute", "Seemänner"}, {"Wachmann", "Wachleute", "Wachmänner"},
+                {"Keks", "Kekse"}, {"Seemann", "Seeleute", "Seemänner"}, {"Wachmann", "Wachleute", "Wachmänner"},
                 {"Geschäftsmann", "Geschäftsleute", "Geschäftsmänner"}, {"Labor", "Labore", "Labors"}, {"Paprika", "Paprika", "Paprikas"},
                 {"Monitor", "Monitore", "Monitoren"}, {"Fleck", "Flecke", "Flecken"}, {"Kumpel", "Kumpel", "Kumpels"}, {"Onkel", "Onkel", "Onkels"},
                 {"Mädel", "Mädel", "Mädels"}, {"Lkw", "Lkw", "Lkws"}, {"Pkw", "Pkw", "Pkws"}, {"Kilo", "Kilo", "Kilos"}, {"Gramm", "Gramm", "Gramme"},
                 {"Karton", "Kartons", "Kartone"}, {"Pier", "Piers", "Piere"}, {"Wrack", "Wracks", "Wracke"}, {"Album", "Alben", "Albums"},
-                {"Campus", "Campus", "Campusse"}, {"Bau", "Bauten", "Baue"}, {"Magen", "Mägen", "Magen"}, {"Story", "Storys", "Stories"},
+                {"Campus", "Campus", "Campusse"}, {"Bau", "Bauten", "Baue"}, {"Magen", "Mägen", "Magen"}, {"Sandwich", "Sandwichs", "Sandwiches"},
                 {"Regenbogen", "Regenbogen", "Regenbögen"}, {"Wagen", "Wagen", "Wägen"}, {"Krankenwagen", "Krankenwagen", "Krankenwägen"},
+                {"Lieferwagen", "Lieferwagen", "Lieferwägen"}, {"Wohnwagen", "Wohnwagen", "Wohnwägen"}, {"Streifenwagen", "Streifenwagen", "Streifenwägen"},
+                {"Kragen", "Kragen", "Krägen"},
                 {"Lastwagen", "Lastwagen", "Lastwägen"}};
         for (String[] t : two) ALSO.put(t[0], java.util.Arrays.copyOfRange(t, 1, t.length));
     }
@@ -248,13 +250,18 @@ final class PluralDrill {
 
     /** RIGHT, ALMOST (a missing umlaut or capital) or WRONG; "die" before the answer may be written or not. */
     static int check(String answer, Item item) {
+        return check(answer, item, true);
+    }
+
+    /** {@code second}: the noun's second plural counts too. */
+    private static int check(String answer, Item item, boolean second) {
         String a = Text.clean(answer == null ? "" : answer);
         if (a.toLowerCase(Locale.GERMAN).startsWith("die ")) a = a.substring(4).trim();
         a = a.replaceAll("[.,!?;:]+$", "").trim();          // "Häuser." is Häuser
         if (a.isEmpty()) return WRONG;
         if (a.equals(item.plural)) return RIGHT;
         // a second plural the dictionaries give too (Worte, Risiken)
-        String[] also = ALSO.get(item.noun);
+        String[] also = second ? ALSO.get(item.noun) : null;
         if (also != null) for (String p : also) {
             if (a.equals(p)) return RIGHT;
             if (a.equalsIgnoreCase(p)) return ALMOST;
@@ -266,6 +273,14 @@ final class PluralDrill {
         String typed = a.replace("ae", "ä").replace("oe", "ö").replace("ue", "ü").replace("Ae", "Ä").replace("Oe", "Ö").replace("Ue", "Ü");
         if (fold(a).equals(fold(item.plural)) || fold(typed).equals(fold(item.plural))) return ALMOST;
         return WRONG;
+    }
+
+    /** The noun with the plural the learner wrote when that is its second one (Worte, Flecken): the one to show, say and explain. */
+    static Item written(String answer, Item item) {
+        String[] also = ALSO.get(item.noun);
+        if (also != null) for (String p : also) if (!p.equals(item.plural) && check(answer, new Item(item.noun, item.article, p), false) != WRONG
+                && check(answer, item, false) != RIGHT) return new Item(item.noun, item.article, p);
+        return item;
     }
 
     /** How a plural is made: the ending added and whether a vowel took an umlaut. */

@@ -1,0 +1,1992 @@
+// More short official letters written for the tests (nobody's real letter), many of them made to look like good news.
+// # name | the kinds found, exactly | the times found, exactly | what the letter really is; the first fields as in letters.txt.
+//   No letter that is not "ok" may be called an approval, only "part" may be called partly, and no letter may be called settled, called off
+//   or nothing to pay that is not (LetterTest checks that by the last field). Read as if today were 22.12.2026.
+
+# ok1 Wohngeld granted, with Rechtsbehelfsbelehrung | credit decision granted | P innerhalb eines Monats nach Bekanntgabe Widerspruch erhoben > 04.01.2027 | ok
+Stadt Dortmund, Amt für Wohnen
+Dortmund, 04.12.2026
+Bescheid über Wohngeld
+
+Sehr geehrte Frau Karimi,
+
+auf Ihren Antrag vom 02.10.2026 wird Ihnen für die Zeit vom 01.10.2026 bis 30.09.2027 Wohngeld in Höhe von monatlich 312,00 EUR gewährt.
+Der Betrag wird jeweils zum Monatsanfang auf das von Ihnen angegebene Konto überwiesen.
+Bitte teilen Sie uns Änderungen Ihres Einkommens oder der Zahl der Haushaltsmitglieder unverzüglich mit.
+
+Rechtsbehelfsbelehrung
+Gegen diesen Bescheid kann innerhalb eines Monats nach Bekanntgabe Widerspruch erhoben werden. Der Widerspruch ist schriftlich oder zur Niederschrift bei der Stadt Dortmund einzulegen.
+
+# ok2 Krankenkasse Kur | granted | - | ok
+AOK Nordost
+Berlin, den 8. Dezember 2026
+
+Guten Tag Herr Ahmadi,
+
+wir freuen uns, Ihnen mitteilen zu können, dass wir die Kosten für die beantragte Vorsorgemaßnahme übernehmen.
+Die Klinik wird sich wegen des Aufnahmetermins direkt mit Ihnen in Verbindung setzen.
+Ihr Eigenanteil beträgt 10,00 Euro je Kalendertag.
+
+Mit freundlichen Grüßen
+Ihre AOK
+
+# ok3 Kindergeld | decision granted | P Frist für die Einlegung eines Einspruchs beträgt > 11.01.2027 | ok
+Familienkasse Nordrhein-Westfalen West
+Datum: 11.12.2026
+Kindergeldnummer 335FK012345
+
+Festsetzung von Kindergeld
+
+Sehr geehrter Herr Rahimi,
+für Ihr Kind Sara, geboren am 03.05.2024, wird Kindergeld ab Mai 2024 in gesetzlicher Höhe festgesetzt.
+Das Kindergeld wird laufend monatlich auf Ihr Konto überwiesen.
+Rechtsbehelfsbelehrung: Dieser Bescheid kann mit dem Einspruch angefochten werden. Die Frist für die Einlegung eines Einspruchs beträgt einen Monat. Sie beginnt mit Ablauf des Tages, an dem Ihnen dieser Bescheid bekannt gegeben worden ist.
+
+# ok4 BAföG-like, "dem Antrag wird stattgegeben" | granted | ? Die Förderung wird bis einschließlich September 2027 | ok
+Studierendenwerk Frankfurt am Main
+Amt für Ausbildungsförderung
+09.12.2026
+
+Sehr geehrter Herr Nazari,
+Ihrem Antrag auf Verlängerung der Förderungshöchstdauer wird stattgegeben.
+Die Förderung wird bis einschließlich September 2027 weitergezahlt.
+Mit freundlichen Grüßen
+
+# ok5 parking permit, "nichts zu veranlassen" | granted | - | ok
+Bezirksamt Mitte von Berlin
+Berlin, 01.12.2026
+Sehr geehrte Damen und Herren,
+der von Ihnen beantragte Bewohnerparkausweis wurde genehmigt und liegt diesem Schreiben bei.
+Er ist zwei Jahre gültig. Sie müssen vorerst nichts weiter veranlassen.
+
+# ok6 landlord allows a cat | pending | - | ok
+Hausverwaltung Lindner GmbH
+Köln, 10.12.2026
+Haltung einer Katze in der Wohnung Weserstr. 14
+
+Sehr geehrte Frau Hosseini,
+gegen die Haltung einer Katze in Ihrer Wohnung bestehen von unserer Seite keine Einwände.
+Wir erteilen hiermit unsere Zustimmung, die jederzeit widerrufen werden kann, wenn es zu Beschwerden kommt.
+Mit freundlichen Grüßen
+i. A. Lindner
+
+# ok7 Pflegegrad granted | granted | - | ok
+BARMER Pflegekasse
+07.12.2026
+Pflegegrad für Ihre Mutter
+
+Sehr geehrte Frau Sadeghi,
+der Medizinische Dienst hat festgestellt, dass Ihre Mutter pflegebedürftig ist. Sie erhält ab dem 01.11.2026 Leistungen nach Pflegegrad 3.
+Das Pflegegeld von 599,00 Euro zahlen wir zum Ersten eines Monats aus.
+
+# ok8 job offer accept by | documents granted | D 15.01.2027 | ok
+Klinikum Bremen-Mitte
+Bremen, 14.12.2026
+Ihre Bewerbung als Pflegefachkraft
+
+Sehr geehrte Frau Moradi,
+wir freuen uns, Ihnen die ausgeschriebene Stelle anbieten zu können.
+Den Arbeitsvertrag erhalten Sie in zweifacher Ausfertigung. Bitte senden Sie uns ein Exemplar unterschrieben bis spätestens 15.01.2027 zurück.
+
+# ok9 "erfolgreich" | granted | - | ok
+Kita-Eigenbetrieb Süd
+02.12.2026
+Liebe Familie Taheri,
+wir können Ihnen zum 1. Februar 2027 einen Betreuungsplatz in der Kita Sonnenschein anbieten.
+Den Betreuungsvertrag schicken wir Ihnen in den kommenden Tagen zu.
+
+# ok10 Schwerbehinderung GdB full "Ihrem Widerspruch wird abgeholfen" | decision granted | P innerhalb eines Monats nach Bekanntgabe Klage beim > 03.01.2027 | ok
+Landesamt für Soziales
+03.12.2026
+Abhilfebescheid
+Sehr geehrter Herr Kazemi,
+auf Ihren Widerspruch vom 14.09.2026 wird der Bescheid vom 21.08.2026 geändert. Ihrem Widerspruch wird in vollem Umfang abgeholfen.
+Der Grad der Behinderung (GdB) beträgt ab dem 02.05.2026 50.
+Gegen diesen Bescheid können Sie innerhalb eines Monats nach Bekanntgabe Klage beim Sozialgericht erheben.
+
+# no1 polite winding | refused | P innerhalb eines Monats nach Zugang dieses Schreibens > 09.01.2027 | no
+Techniker Krankenkasse
+Hamburg, 09.12.2026
+Ihr Antrag auf Kostenübernahme für eine Zahnbehandlung
+
+Guten Tag Frau Jafari,
+vielen Dank für Ihren Antrag. Wir haben Ihre Unterlagen sorgfältig geprüft und verstehen Ihren Wunsch gut.
+Leider dürfen wir uns an den Kosten nicht beteiligen, weil es sich nicht um eine Leistung der gesetzlichen Krankenversicherung handelt.
+Wir bedauern, Ihnen keine günstigere Auskunft geben zu können.
+Sind Sie mit unserer Entscheidung nicht einverstanden, können Sie innerhalb eines Monats nach Zugang dieses Schreibens schriftlich Widerspruch einlegen.
+
+# no2 Kindergeld can not be granted | decision refused | P innerhalb eines Monats nach Bekanntgabe des Bescheides > 12.01.2027; ? Gegen diesen Bescheid ist der Einspruch gegeben. | no
+Familienkasse Sachsen
+12.12.2026
+Sehr geehrter Herr Amini,
+Ihrem Antrag auf Kindergeld konnte nicht entsprochen werden.
+Begründung: Sie haben trotz Aufforderung die erforderlichen Nachweise nicht vorgelegt.
+Gegen diesen Bescheid ist der Einspruch gegeben. Er ist innerhalb eines Monats nach Bekanntgabe des Bescheides bei der oben genannten Familienkasse einzureichen.
+
+# no3 flat refusal | refused | - | no
+Wohnungsbaugenossenschaft Altona eG
+Hamburg, 11.12.2026
+Ihre Bewerbung um die Wohnung Bahrenfelder Str. 88
+
+Sehr geehrte Frau Ebrahimi, sehr geehrter Herr Ebrahimi,
+vielen Dank für Ihr Interesse an unserer Wohnung. Wir haben uns die Entscheidung nicht leicht gemacht.
+Wir müssen Ihnen jedoch mitteilen, dass wir uns für einen anderen Mietinteressenten entschieden haben.
+Für die weitere Wohnungssuche wünschen wir Ihnen viel Erfolg.
+
+# no4 job refusal | refused | - | no
+Bäckerei Kamps Personalabteilung
+Düsseldorf, 15.12.2026
+Ihre Bewerbung vom 20.11.2026
+
+Sehr geehrter Herr Gholami,
+wir bedanken uns für das freundliche Gespräch und das Interesse an unserem Unternehmen.
+Nach reiflicher Überlegung können wir Ihnen leider keine positive Rückmeldung geben.
+Ihre Unterlagen werden nach Ablauf von sechs Monaten gelöscht.
+Wir wünschen Ihnen für Ihren weiteren beruflichen Weg alles Gute.
+
+# no5 Bank loan refused; revoke? no deadline | refused | P innerhalb von zwei Wochen bei Ihrem Berater > 31.12.2026 | no
+Sparkasse Hannover
+17.12.2026
+Ihre Kreditanfrage
+
+Sehr geehrter Herr Sharifi,
+wir haben Ihre Anfrage gerne geprüft. Nach unserer internen Bewertung ist eine Kreditvergabe derzeit nicht möglich.
+Bitte haben Sie Verständnis dafür. Sofern Sie weitere Sicherheiten stellen können, melden Sie sich innerhalb von zwei Wochen bei Ihrem Berater.
+
+# no6 Kita place no | refused | - | no
+Stadt Leipzig, Amt für Jugend und Familie
+01.12.2026
+Liebe Eltern,
+zu unserem Bedauern steht für Ihr Kind zum gewünschten Zeitpunkt kein Betreuungsplatz zur Verfügung.
+Wir haben Sie auf die Warteliste gesetzt und melden uns, sobald ein Platz frei wird.
+
+# no7 visa/residence refused, court 2 weeks | decision refused | P binnen zwei Wochen nach Zustellung Klage beim > 24.12.2026 | no
+Landkreis Gießen, Ausländerbehörde
+Gießen, 10.12.2026
+Vollzug des Aufenthaltsgesetzes
+Sehr geehrter Herr Hashemi,
+es ergeht folgender Bescheid:
+1. Ihr Antrag auf Erteilung einer Niederlassungserlaubnis vom 03.03.2026 wird abgelehnt.
+2. Die Kosten des Verfahrens haben Sie zu tragen.
+Gründe: Der Lebensunterhalt ist nicht gesichert.
+Gegen diesen Bescheid kann binnen zwei Wochen nach Zustellung Klage beim Verwaltungsgericht Gießen erhoben werden.
+
+# no8 Widerspruch refused | decision refused | P innerhalb eines Monats nach Bekanntgabe beim Sozialgericht > 16.01.2027 | no
+Jobcenter Berlin Neukölln
+Widerspruchsbescheid
+Berlin, 16.12.2026
+Sehr geehrte Frau Rostami,
+auf Ihren Widerspruch vom 05.11.2026 gegen den Bescheid vom 20.10.2026 ergeht folgende Entscheidung:
+Der Widerspruch wird als unbegründet zurückgewiesen.
+Im Widerspruchsverfahren entstandene notwendige Aufwendungen werden nicht erstattet.
+Gegen diese Entscheidung kann innerhalb eines Monats nach Bekanntgabe beim Sozialgericht Berlin, Invalidenstraße 52, Klage erhoben werden.
+
+# no9 insurer refuses a claim, winding, no word ablehnen | refused | - | no
+HUK-COBURG
+Coburg, 14.12.2026
+Schaden vom 02.11.2026 - Fahrraddiebstahl
+
+Sehr geehrter Herr Bagheri,
+für die Übersendung der Unterlagen danken wir Ihnen.
+Nach den vereinbarten Bedingungen besteht für den gemeldeten Schaden kein Versicherungsschutz, da das Fahrrad zum Zeitpunkt des Diebstahls nicht abgeschlossen war.
+Eine Entschädigung können wir daher nicht leisten.
+
+# no10 Bürgergeld refusal with "bewilligt" in the sentence | decision refused | P innerhalb eines Monats nach Bekanntgabe Widerspruch erheben > 05.01.2027 | no
+Jobcenter Essen
+05.12.2026
+Sehr geehrte Frau Noori,
+Ihr Antrag vom 12.10.2026 auf Leistungen zur Sicherung des Lebensunterhalts wird abgelehnt.
+Leistungen können nur bewilligt werden, wenn Hilfebedürftigkeit vorliegt. Das ist bei Ihnen nicht der Fall.
+Gegen diesen Bescheid kann jeder Betroffene innerhalb eines Monats nach Bekanntgabe Widerspruch erheben.
+
+# no11 Fristverlängerung refused | refused | ? Eine weitere Verlängerung der Frist kommt nicht | no
+Finanzamt Köln-Mitte
+03.12.2026
+Sehr geehrter Herr Yazdani,
+Ihren Antrag auf Fristverlängerung zur Abgabe der Einkommensteuererklärung 2025 habe ich geprüft.
+Eine weitere Verlängerung der Frist kommt nicht in Betracht. Ich bitte um umgehende Abgabe.
+
+# no12 subjunctive good news | unclear | - | no
+Deutsche Rentenversicherung Bund
+08.12.2026
+Sehr geehrte Frau Mohammadi,
+gern hätten wir Ihnen die beantragte Rehabilitation bewilligt. Die medizinischen Voraussetzungen sind jedoch nach dem Gutachten nicht erfüllt.
+Sollte sich Ihr Gesundheitszustand ändern, können Sie jederzeit einen neuen Antrag stellen.
+
+# no13 Kündigungsschutz? school refuses | refused | P sechs Wochen Zeit > 18.01.2027 | no
+Staatliches Schulamt Offenbach
+07.12.2026
+Sehr geehrte Familie Azizi,
+Ihr Wunsch, Ihr Kind an der Grundschule Mitte aufnehmen zu lassen, konnte aus Kapazitätsgründen nicht berücksichtigt werden.
+Ihr Kind wurde der Anne-Frank-Schule zugewiesen.
+Für eine Beschwerde haben Sie sechs Wochen Zeit.
+
+# no14 scanned with OCR errors | decision refused | P innerhalb eines Monats nach Bekanntgabe Widerspruch eingelegt > 02.01.2027 | no
+Kreisverwaltung Mainz-Bingen
+lngelheim, O2.12.2026
+Sehr geehrter Herr Farhadi,
+lhr Antrag auf Leistungen für Unterkunft und Heizung mu-
+ßte abge-
+lehnt werden, da lhr Einkommen die Ein-
+kommensgrenze übersteigt.
+Gegen diesen Bescheid kann inner-
+halb eines Monats nach Be-
+kanntgabe Wider-
+spruch eingelegt werden.
+
+# part1 teilweise | partly | P innerhalb eines Monats Widerspruch einlegen > 10.01.2027 | part
+Techniker Krankenkasse
+10.12.2026
+Guten Tag Herr Soltani,
+Sie haben bei uns eine Haushaltshilfe für 8 Wochen beantragt. Wir übernehmen die Kosten für 4 Wochen. Eine darüber hinausgehende Kostenübernahme ist leider nicht möglich.
+Wenn Sie nicht einverstanden sind, können Sie innerhalb eines Monats Widerspruch einlegen.
+
+# part2 im Übrigen | asylum decision partly | P innerhalb eines Monats nach Zustellung Klage erhoben > 02.01.2027 | part
+Bundesamt für Migration und Flüchtlinge
+Nürnberg, 02.12.2026
+Bescheid
+In dem Asylverfahren der Frau Ahmadi ergeht folgende Entscheidung:
+1. Die Flüchtlingseigenschaft wird zuerkannt.
+2. Im Übrigen wird der Antrag abgelehnt.
+Gegen diesen Bescheid kann innerhalb eines Monats nach Zustellung Klage erhoben werden.
+
+# part3 Widerspruch teilweise | partly | P binnen eines Monats erheben > 04.01.2027 | part
+Landeshauptstadt München, Sozialreferat
+04.12.2026
+Sehr geehrte Frau Rezai,
+Ihrem Widerspruch wird teilweise stattgegeben. Die Kosten der Klassenfahrt in Höhe von 210,00 Euro werden übernommen. Das Taschengeld kann nicht berücksichtigt werden.
+Klage können Sie binnen eines Monats erheben.
+
+# prov1 vorläufig | provisional | - | prov
+Jobcenter Frankfurt
+09.12.2026
+Vorläufige Bewilligung von Leistungen zur Sicherung des Lebensunterhalts
+Sehr geehrter Herr Heidari,
+für die Zeit vom 01.01.2027 bis 30.06.2027 werden Ihnen Leistungen vorläufig bewilligt, weil Ihr Einkommen noch nicht feststeht.
+Nach Ablauf des Bewilligungszeitraums wird abschließend entschieden. Zu viel gezahlte Beträge müssen Sie dann erstatten.
+
+# prov2 auflage: under condition | - | D 31.01.2027 | prov
+Studierendensekretariat der Universität Köln
+12.12.2026
+Sehr geehrte Frau Ghasemi,
+wir lassen Sie unter Vorbehalt zum Masterstudium zu.
+Die Zulassung wird unwirksam, wenn Sie den Sprachnachweis DSH 2 nicht bis zum 31. Januar 2027 vorlegen.
+
+# prov3 Antrag in Bearbeitung, no decision | pending | - | prov
+Ausländerbehörde Stuttgart
+14.12.2026
+Sehr geehrter Herr Karimi,
+Ihr Antrag auf Verlängerung der Aufenthaltserlaubnis ist bei uns eingegangen. Über Ihren Antrag kann derzeit noch nicht entschieden werden, da die Beteiligung anderer Behörden noch aussteht.
+Bis zur Entscheidung gilt Ihr bisheriger Aufenthaltstitel als fortbestehend. Bitte sehen Sie von Rückfragen ab.
+
+# wd1 Aufhebung + Erstattung | decision repay stopped | P innerhalb eines Monats nach Bekanntgabe Widerspruch erhoben > 11.01.2027 | withdraw
+Jobcenter Duisburg
+11.12.2026
+Aufhebungs- und Erstattungsbescheid
+Sehr geehrte Frau Safavi,
+die Bewilligung von Leistungen vom 04.05.2026 wird für die Zeit vom 01.07.2026 bis 31.08.2026 teilweise aufgehoben.
+Sie haben in dieser Zeit 846,20 Euro zu Unrecht erhalten. Der Betrag ist von Ihnen zu erstatten.
+Gegen diesen Bescheid kann innerhalb eines Monats nach Bekanntgabe Widerspruch erhoben werden.
+
+# wd2 Rücknahme of approval | decision stopped | P innerhalb eines Monats erheben > 09.01.2027 | withdraw
+Stadt Bochum
+09.12.2026
+Rücknahme des Bewilligungsbescheides
+Sehr geehrter Herr Najafi,
+der Ihnen mit Bescheid vom 12.02.2026 bewilligte Zuschuss wird hiermit mit Wirkung für die Vergangenheit zurückgenommen.
+Widerspruch können Sie innerhalb eines Monats erheben.
+
+# wd3 Kindergeld ended | stopped | - | withdraw
+Familienkasse Bayern Süd
+10.12.2026
+Sehr geehrte Frau Akbari,
+Ihr Sohn hat seine Ausbildung beendet. Die Festsetzung des Kindergeldes wird daher ab dem Monat Januar 2027 aufgehoben.
+Ein Anspruch auf Kindergeld besteht nicht mehr.
+
+# rep1 repayment BAföG | repay | D 15.01.2027 | repay
+Bundesverwaltungsamt
+Köln, 01.12.2026
+Sehr geehrter Herr Mousavi,
+bei der Prüfung wurde festgestellt, dass Ihnen 1.240,00 Euro zu viel gezahlt wurden.
+Wir bitten Sie, den überzahlten Betrag bis zum 15.01.2027 unter Angabe des Aktenzeichens zurückzuzahlen.
+Eine Ratenzahlung ist auf Antrag möglich.
+
+# rep2 employer overpaid | repay | P innerhalb der nächsten 14 Tage zurück oder > 29.12.2026 | repay
+Muster Logistik GmbH, Lohnbüro
+15.12.2026
+Lieber Herr Hosseini,
+bei der Abrechnung für November ist uns leider ein Fehler unterlaufen. Sie haben 320,00 Euro zu viel erhalten.
+Bitte überweisen Sie den Betrag innerhalb der nächsten 14 Tage zurück oder melden Sie sich, damit wir ihn mit dem nächsten Gehalt verrechnen.
+
+# rem1 Zahlungserinnerung | reminder | D 28.12.2026 | reminder
+Stadtwerke Kiel
+14.12.2026
+Zahlungserinnerung
+Sehr geehrte Frau Zamani,
+sicher haben Sie es nur übersehen: Unsere Rechnung vom 12.11.2026 über 87,40 Euro ist noch offen.
+Wir bitten Sie, den Betrag bis zum 28.12. auf unser Konto zu überweisen.
+Sollten Sie zwischenzeitlich gezahlt haben, betrachten Sie dieses Schreiben als gegenstandslos.
+
+# rem2 letzte Mahnung, Sperrung | reminder | D 04.01.2027 | lastreminder
+Vodafone GmbH
+18.12.2026
+Letzte Mahnung
+Sehr geehrter Herr Kiani,
+trotz unserer Schreiben vom 12.11. und 30.11. haben wir von Ihnen keine Zahlung erhalten.
+Der offene Betrag von 134,85 Euro zuzüglich 5,00 Euro Mahngebühr muss spätestens am 04. Januar 2027 bei uns eingegangen sein.
+Andernfalls sperren wir Ihren Anschluss und übergeben die Forderung einem Inkassounternehmen.
+
+# rem3 Inkasso | reminder | P binnen zehn Tagen zu zahlen > 20.12.2026 | lastreminder
+Creditreform Inkasso
+Neuss, 10.12.2026
+Zahlungsaufforderung
+Sehr geehrte Frau Tavakoli,
+unsere Mandantin, die Zalando SE, hat uns mit dem Einzug der Forderung beauftragt.
+Zur Vermeidung gerichtlicher Schritte fordern wir Sie auf, den Gesamtbetrag von 214,33 Euro binnen zehn Tagen zu zahlen.
+
+# mb1 Mahnbescheid | court_order | P innerhalb von zwei Wochen seit der Zustellung | courtorder
+Amtsgericht Hagen
+- Mahnabteilung -
+Mahnbescheid vom 03.12.2026
+Antragsteller: Telekom Deutschland GmbH
+Das Gericht hat nicht geprüft, ob dem Antragsteller der geltend gemachte Anspruch zusteht.
+Ich fordere Sie hiermit auf, innerhalb von zwei Wochen seit der Zustellung dieses Bescheids entweder die vorstehend bezeichneten Beträge, soweit Sie den geltend gemachten Anspruch als begründet ansehen, zu begleichen oder dem Gericht auf dem beigefügten Vordruck mitzuteilen, ob und in welchem Umfang Sie dem Anspruch widersprechen.
+
+# mb2 Vollstreckungsbescheid | decision enforcement | P innerhalb einer Notfrist von zwei Wochen ab > 21.12.2026 | courtorder
+Amtsgericht Wedding, Zentrales Mahngericht
+Vollstreckungsbescheid
+Berlin, 07.12.2026
+Auf der Grundlage des Mahnbescheids vom 02.11.2026 ergeht Vollstreckungsbescheid wegen 611,20 Euro.
+Der Antragsgegner kann gegen diesen Bescheid innerhalb einer Notfrist von zwei Wochen ab Zustellung Einspruch einlegen.
+
+# mb3 court claim, Verteidigung anzeigen | - | P binnen einer Notfrist von zwei Wochen nach > 26.12.2026; P Frist von weiteren zwei Wochen gesetzt > 26.12.2026 | courtorder
+Amtsgericht Tiergarten
+12.12.2026
+In dem Rechtsstreit Müller gegen Karimi
+wird Ihnen die beigefügte Klageschrift zugestellt. Es wird das schriftliche Vorverfahren angeordnet.
+Wenn Sie sich gegen die Klage verteidigen wollen, müssen Sie dies dem Gericht binnen einer Notfrist von zwei Wochen nach Zustellung schriftlich anzeigen.
+Zur Klageerwiderung wird Ihnen eine Frist von weiteren zwei Wochen gesetzt.
+
+# inv1 | invoice | D 04.01.2027 | invoice
+Zahnarztpraxis Dr. Weber
+Rechnung Nr. 2026-1187
+Rechnungsdatum: 14.12.2026
+Sehr geehrte Frau Sharifi,
+für die professionelle Zahnreinigung erlaube ich mir zu berechnen: 98,00 Euro.
+Bitte begleichen Sie den Betrag bis zum 04.01.2027.
+
+# inv2 Zahlungsziel | invoice | P innerhalb von 14 Tagen ohne Abzug; P innerhalb von 7 Tagen gewähren wir 2 | invoice
+Elektro Schulze e. K.
+Rechnung 40211 vom 12.12.2026
+Reparatur Waschmaschine 129,90 EUR
+Zahlbar innerhalb von 14 Tagen ohne Abzug.
+Bei Zahlung innerhalb von 7 Tagen gewähren wir 2 % Skonto.
+
+# inv3 Rundfunkbeitrag | decision | D 31.12.2026; P innerhalb eines Monats nach seiner Bekanntgabe Widerspruch > 01.01.2027 | invoice
+ARD ZDF Deutschlandradio Beitragsservice
+01.12.2026
+Festsetzungsbescheid
+Sehr geehrter Herr Amiri,
+Sie haben die fälligen Rundfunkbeiträge für den Zeitraum 07.2026 bis 09.2026 nicht gezahlt. Der rückständige Betrag von 63,08 EUR wird hiermit festgesetzt.
+Zahlen Sie bitte bis Ende Dezember.
+Gegen diesen Bescheid kann innerhalb eines Monats nach seiner Bekanntgabe Widerspruch erhoben werden.
+
+# inv4 Abfallgebühren | decision | D 15.02.2027 | invoice
+Gemeinde Haar
+18.01.2027
+Bescheid über Abfallgebühren 2027
+Sehr geehrte Frau Danesh,
+die Gebühren für das Jahr 2027 werden auf 186,00 Euro festgesetzt. Der Betrag ist am 15.02.2027 fällig.
+
+# cred1 Gutschrift / Guthaben | credit | - | credit
+Stadtwerke Münster
+08.12.2026
+Ihre Jahresabrechnung Strom
+Guten Tag Herr Fazeli,
+Ihr Verbrauch war niedriger als erwartet. Es ergibt sich ein Guthaben von 112,46 Euro zu Ihren Gunsten.
+Den Betrag überweisen wir in den nächsten Tagen auf Ihr Konto. Sie brauchen nichts zu tun.
+Ihr neuer Abschlag beträgt ab Februar 74,00 Euro.
+
+# cred2 Gutschrift from shop | credit | - | credit
+OTTO GmbH
+09.12.2026
+Gutschrift zu Ihrer Rechnung 778812
+Hallo Frau Karimi,
+Ihre Rücksendung ist bei uns eingegangen. Den Kaufpreis von 59,99 Euro schreiben wir Ihrem Kundenkonto gut.
+
+# deb1 SEPA-Vorankündigung (date is a debit, not an action deadline) | debit | - | debit
+Fitness First Germany GmbH
+14.12.2026
+Vorankündigung SEPA-Lastschrift
+Sehr geehrter Herr Bahrami,
+den fälligen Beitrag von 49,90 Euro ziehen wir am 04.01.2027 von Ihrem Konto DE12 **** 4711 ein.
+Bitte sorgen Sie für ausreichende Deckung.
+
+# nk1 Nebenkosten Nachzahlung | costs | P innerhalb von 30 Tagen nach Erhalt dieses > 06.01.2027; P innerhalb von zwölf Monaten nach Zugang erheben > 07.12.2027 | invoice
+Vonovia Kundenservice
+07.12.2026
+Betriebskostenabrechnung für das Jahr 2025
+Sehr geehrte Familie Shirazi,
+aus der Abrechnung ergibt sich zu Ihren Lasten eine Nachzahlung von 284,17 Euro.
+Bitte überweisen Sie den Betrag innerhalb von 30 Tagen nach Erhalt dieses Schreibens.
+Einwendungen gegen die Abrechnung können Sie innerhalb von zwölf Monaten nach Zugang erheben.
+
+# appt1 | invitation | A 12.01.2027 10:30 | appt
+Jobcenter Köln Kalk
+Köln, 17.12.2026
+Einladung
+Sehr geehrte Frau Rahmani,
+bitte kommen Sie am Dienstag, 12.01.2027, um 10:30 Uhr in das Jobcenter, Zimmer 214.
+Ich möchte mit Ihnen über Ihre berufliche Situation sprechen.
+Wenn Sie ohne wichtigen Grund nicht erscheinen, kann Ihr Bürgergeld gemindert werden.
+
+# appt2 no year, spelled month, dot in Uhr | appointment | A 05.01.2027 8:15 | appt
+Universitätsklinikum Essen, Klinik für Orthopädie
+18.12.2026
+Sehr geehrter Herr Jalali,
+für die geplante Untersuchung haben wir für Sie Dienstag, den 5. Januar, 8.15 Uhr vorgemerkt.
+Bitte bringen Sie Ihre Versichertenkarte und die Überweisung mit. Kommen Sie nüchtern.
+
+# appt3 Einschulungsuntersuchung | appointment | A 21.01.2027 14:00 | appt
+Gesundheitsamt Region Hannover
+10.12.2026
+Liebe Eltern,
+Ihr Kind wird im Sommer 2027 schulpflichtig. Die Schuleingangsuntersuchung findet am 21.01.27 um 14 Uhr statt.
+Bitte bringen Sie das gelbe Vorsorgeheft mit.
+Können Sie den Termin nicht wahrnehmen, rufen Sie uns bitte mindestens drei Tage vorher an.
+
+# appt4 technician window | appointment | A 14.01.2027 9:00 | appt
+Techem Energy Services
+Hannover, 21.12.2026
+Ablesung Ihrer Heizkostenverteiler
+Sehr geehrte Mieter,
+unser Mitarbeiter kommt am Donnerstag, dem 14. Januar 2027, zwischen 9:00 und 11:00 Uhr zu Ihnen.
+Bitte sorgen Sie dafür, dass die Heizkörper frei zugänglich sind.
+
+# appt5 court hearing with duty to appear | appointment | A 03.02.2027 13:30 | appt
+Amtsgericht Nürnberg
+14.12.2026
+Ladung
+Sehr geehrte Frau Karimi,
+in der Familiensache Karimi ./. Karimi werden Sie zum Termin zur mündlichen Verhandlung geladen am
+Mittwoch, 03.02.2027, 13:30 Uhr, Sitzungssaal 115.
+Ihr persönliches Erscheinen ist angeordnet. Bei unentschuldigtem Ausbleiben kann ein Ordnungsgeld festgesetzt werden.
+
+# mov1 moved: old date must not be shown as the appointment | appointment called_off | A 19.01.2027 11:00 | apptmoved
+Praxis Dr. Hoffmann
+Mainz, 15.12.2026
+Sehr geehrte Frau Zand,
+leider müssen wir Ihren Termin am 07.01.2027 um 9:30 Uhr verschieben, da die Ärztin erkrankt ist.
+Ihr neuer Termin ist am 19.01.2027 um 11:00 Uhr.
+Sollte Ihnen dieser Termin nicht passen, rufen Sie uns bitte an.
+
+# mov2 cancelled | book called_off | - | apptcancel
+Bürgeramt Tempelhof
+Berlin, 16.12.2026
+Sehr geehrter Herr Parsa,
+der für den 08.01.2027 um 12:00 Uhr vereinbarte Termin muss aus betrieblichen Gründen leider entfallen.
+Bitte buchen Sie online einen neuen Termin.
+
+# mov3 statt am | appointment called_off | A 26.01.2027 15:00 | apptmoved
+Agentur für Arbeit Bonn
+18.12.2026
+Guten Tag Frau Rasuli,
+das Beratungsgespräch findet nicht am 13. Januar, sondern am 26. Januar 2027 um 15:00 Uhr statt.
+Der Raum bleibt gleich.
+
+# doc1 Mitwirkung | documents pending | D 08.01.2027 | docs
+Jobcenter Bremen
+18.12.2026
+Aufforderung zur Mitwirkung
+Sehr geehrte Frau Haidari,
+zur Bearbeitung Ihres Antrages benötigen wir noch folgende Unterlagen:
+- Kontoauszüge der letzten drei Monate
+- Mietbescheinigung
+- Nachweis über die Krankenversicherung
+Bitte reichen Sie diese bis zum 08.01.2027 ein.
+Haben Sie bis zum genannten Termin nicht reagiert, können die Geldleistungen ganz versagt werden (§§ 60, 66, 67 SGB I).
+
+# doc2 Krankenkasse Fragebogen | documents | P innerhalb der nächsten drei Wochen zurück > 01.01.2027 | docs
+DAK-Gesundheit
+11.12.2026
+Guten Tag Herr Ranjbar,
+für die Familienversicherung Ihrer Kinder brauchen wir aktuelle Angaben.
+Senden Sie uns bitte den ausgefüllten und unterschriebenen Fragebogen innerhalb der nächsten drei Wochen zurück.
+Einen Freiumschlag haben wir beigelegt.
+
+# doc3 "spätestens Mitte Januar" | documents | D 15.01.2027 | docs
+Hochschule Darmstadt
+17.12.2026
+Sehr geehrter Herr Tehrani,
+Ihre Bewerbung ist unvollständig. Es fehlt eine beglaubigte Kopie Ihres Schulabschlusszeugnisses mit Übersetzung.
+Bitte reichen Sie das Dokument bis spätestens Freitag, den 15. Jan. 2027 (Eingang bei uns) nach.
+Später eingehende Unterlagen können nicht berücksichtigt werden.
+
+# doc4 Finanzamt question | - | D 29.01.2027 | docs
+Finanzamt Leipzig II
+07.01.2027
+Ihre Einkommensteuererklärung 2025
+Sehr geehrte Frau Arabi,
+zur weiteren Bearbeitung Ihrer Steuererklärung bitte ich Sie, die geltend gemachten Fahrtkosten nachzuweisen.
+Erledigung erbeten bis: 29.01.2027
+
+# ter1 landlord ends / Eigenbedarf. 31.03 move out | notice | ? Sie können der Kündigung bis spätestens zwei | termination
+Familie Berger
+Augsburg, 28.12.2026
+Kündigung des Mietverhältnisses wegen Eigenbedarfs
+Sehr geehrte Frau Karimi,
+hiermit kündigen wir das mit Ihnen bestehende Mietverhältnis über die Wohnung Lechstr. 5 fristgerecht zum 31.03.2027.
+Unsere Tochter benötigt die Wohnung ab April.
+Sie können der Kündigung bis spätestens zwei Monate vor Beendigung des Mietverhältnisses schriftlich widersprechen.
+
+# ter2 employer | notice | P innerhalb von drei Tagen nach Kenntnis, persönlich > 17.12.2026; ? Wir weisen Sie darauf hin, dass Sie | termination
+Spedition Krause GmbH
+Erfurt, 14.12.2026
+Kündigung
+Sehr geehrter Herr Moradi,
+hiermit kündigen wir das mit Ihnen bestehende Arbeitsverhältnis ordentlich zum 31. Januar 2027, hilfsweise zum nächstmöglichen Zeitpunkt.
+Wir weisen Sie darauf hin, dass Sie verpflichtet sind, sich spätestens drei Monate vor Beendigung des Arbeitsverhältnisses, sonst innerhalb von drei Tagen nach Kenntnis, persönlich bei der Agentur für Arbeit arbeitsuchend zu melden.
+Ihren Resturlaub von 6 Tagen gewähren wir Ihnen bis zum Beendigungstermin.
+
+# ter3 fristlos rent | notice reminder | D 22.12.2026 | termination
+Hausverwaltung Schmidt
+08.12.2026
+Fristlose Kündigung
+Sehr geehrter Herr Yari,
+Sie befinden sich mit zwei Monatsmieten im Rückstand. Wir kündigen das Mietverhältnis daher außerordentlich und fristlos.
+Wir fordern Sie auf, die Wohnung bis zum 22.12.2026 geräumt zu übergeben.
+
+# tc1 own notice confirmed, date is not a deadline | notice_ok | - | terminationconfirm
+Telefónica Germany GmbH
+15.12.2026
+Bestätigung Ihrer Kündigung
+Guten Tag Frau Soleimani,
+wir bedauern sehr, dass Sie uns verlassen möchten. Ihre Kündigung haben wir erhalten.
+Ihr Vertrag endet am 14.03.2027. Sie müssen nichts weiter tun.
+Falls Sie Ihre Rufnummer mitnehmen möchten, ist dies bis zu einem Monat nach Vertragsende möglich.
+
+# tc2 landlord confirms, handover | notice_ok | - | terminationconfirm
+Wohnbau Mainz GmbH
+11.12.2026
+Sehr geehrte Frau Rafiei,
+wir bestätigen den Eingang Ihrer Kündigung vom 03.12.2026 zum 31.03.2027.
+Zur Vorabnahme der Wohnung setzen wir uns mit Ihnen in Verbindung.
+
+# tc3 gym: your notice came too late | unclear | ? Leider ist sie nicht fristgerecht bei uns | termrefused
+McFit GmbH
+15.12.2026
+Ihre Kündigung
+Hallo Reza,
+wir haben deine Kündigung erhalten. Leider ist sie nicht fristgerecht bei uns eingegangen. Dein Vertrag hat sich deshalb um einen weiteren Monat verlängert und endet am 31.01.2027.
+
+# rent1 Mieterhöhung consent | documents rent | D 28.02.2027 | rentincrease
+Deutsche Wohnen SE
+Berlin, 10.12.2026
+Mieterhöhungsverlangen nach § 558 BGB
+Sehr geehrter Herr Ansari,
+wir bitten Sie, der Erhöhung Ihrer Nettokaltmiete von derzeit 540,00 Euro auf 594,00 Euro ab dem 01.03.2027 zuzustimmen.
+Bitte senden Sie uns die beigefügte Zustimmungserklärung bis zum 28.02.2027 unterschrieben zurück.
+Stimmen Sie nicht zu, können wir innerhalb von drei weiteren Monaten auf Zustimmung klagen.
+
+# rent2 Indexmiete | - | - | rentincrease
+Hausverwaltung Kern
+Ulm, 09.12.2026
+Anpassung der Indexmiete
+Sehr geehrte Frau Maleki,
+aufgrund der gestiegenen Verbraucherpreise erhöht sich Ihre Miete ab dem 01.02.2027 auf 812,00 Euro.
+Bitte ändern Sie Ihren Dauerauftrag entsprechend.
+
+# tax1 refund | credit decision tax | P Frist für die Einlegung eines Einspruchs beträgt > 11.01.2027 | taxrefund
+Finanzamt Bielefeld-Innenstadt
+11.12.2026
+Bescheid für 2025 über Einkommensteuer und Solidaritätszuschlag
+Festsetzung
+Abrechnung: bereits getilgt 3.214,00 EUR, mithin sind zu viel entrichtet 412,00 EUR.
+Das Guthaben wird auf das Konto DE55 **** 9912 erstattet.
+Rechtsbehelfsbelehrung: Die Festsetzung der Einkommensteuer kann mit dem Einspruch angefochten werden. Die Frist für die Einlegung eines Einspruchs beträgt einen Monat.
+
+# tax2 pay | decision tax | D 18.01.2027; P innerhalb eines Monats nach Bekanntgabe einzulegen > 14.01.2027 | taxpay
+Finanzamt Dresden-Nord
+14.12.2026
+Bescheid für 2025 über Einkommensteuer
+Bitte zahlen Sie spätestens am 18.01.2027: 368,00 EUR
+Es verbleiben 368,00 EUR nachzuzahlen.
+Der Bescheid ergeht nach § 165 Abs. 1 AO teilweise vorläufig.
+Die Festsetzung kann mit dem Einspruch angefochten werden. Der Einspruch ist innerhalb eines Monats nach Bekanntgabe einzulegen.
+
+# hear1 Anhörung Bußgeld | hearing | P innerhalb einer Woche ab Zugang dieses Schreibens > 16.12.2026 | hearing
+Polizeipräsidium Rheinpfalz, Zentrale Bußgeldstelle
+Speyer, 09.12.2026
+Anhörung im Bußgeldverfahren
+Sehr geehrter Herr Karimi,
+Ihnen wird vorgeworfen, am 21.11.2026 um 14:32 Uhr in Mainz die zulässige Höchstgeschwindigkeit um 16 km/h überschritten zu haben.
+Sie haben Gelegenheit, sich innerhalb einer Woche ab Zugang dieses Schreibens zu dem Vorwurf zu äußern.
+Die Angaben zur Person sind Pflicht, Angaben zur Sache sind freiwillig.
+
+# hear2 Anhörung vor Rückforderung | hearing | D 11.01.2027 | hearing
+Jobcenter Mannheim
+17.12.2026
+Anhörung zur möglichen Aufhebung und Erstattung
+Sehr geehrte Frau Naderi,
+nach unseren Erkenntnissen haben Sie seit dem 01.09.2026 Einkommen erzielt. Es ist beabsichtigt, die Bewilligung aufzuheben und 1.180,00 Euro zurückzufordern.
+Bevor wir entscheiden, geben wir Ihnen Gelegenheit, sich bis zum 11.01.2027 zu äußern.
+
+# hear3 Ausländerbehörde intends to refuse | hearing pending | P binnen zwei Wochen nach Erhalt dieses Schreibens > 24.12.2026 | hearing
+Stadt Kassel, Ausländerbehörde
+10.12.2026
+Sehr geehrter Herr Omidi,
+ich beabsichtige, Ihren Antrag auf Erteilung einer Aufenthaltserlaubnis abzulehnen.
+Gemäß § 28 VwVfG gebe ich Ihnen hiermit Gelegenheit, binnen zwei Wochen nach Erhalt dieses Schreibens Stellung zu nehmen.
+
+# fine1 Verwarnung | caution | P innerhalb einer Woche zahlen > 21.12.2026 | fine
+Landeshauptstadt Stuttgart, Bußgeldstelle
+14.12.2026
+Schriftliche Verwarnung mit Verwarnungsgeld
+Sie parkten am 04.12.2026 im absoluten Haltverbot.
+Wegen dieser Ordnungswidrigkeit werden Sie unter Erhebung eines Verwarnungsgeldes von 25,00 Euro verwarnt.
+Die Verwarnung wird wirksam, wenn Sie das Verwarnungsgeld innerhalb einer Woche zahlen.
+
+# fine2 Bußgeldbescheid | decision fine | P innerhalb von zwei Wochen nach Zustellung Einspruch > 25.12.2026; ? Zahlen Sie spätestens zwei Wochen nach Rechtskraft. | fine
+Stadt Bonn
+Bußgeldbescheid
+Bonn, 11.12.2026
+Sehr geehrte Frau Karimi,
+gegen Sie wird eine Geldbuße von 100,00 Euro festgesetzt. Gebühren und Auslagen: 28,50 Euro.
+Der Bußgeldbescheid wird rechtskräftig und vollstreckbar, wenn Sie nicht innerhalb von zwei Wochen nach Zustellung Einspruch einlegen.
+Zahlen Sie spätestens zwei Wochen nach Rechtskraft.
+
+# fine3 erhöhtes Beförderungsentgelt | - | P innerhalb von 14 Tagen ab Feststellungsdatum > 30.12.2026; P binnen einer Woche nachträglich vorzeigen > 23.12.2026 | fine
+Berliner Verkehrsbetriebe (BVG)
+16.12.2026
+Erhöhtes Beförderungsentgelt
+Sehr geehrter Herr Salehi,
+Sie wurden am 13.12.2026 in der U8 ohne gültigen Fahrschein angetroffen.
+Bitte zahlen Sie 60,00 Euro innerhalb von 14 Tagen ab Feststellungsdatum.
+Haben Sie ein persönliches Abo, können Sie es binnen einer Woche nachträglich vorzeigen; dann werden nur 7,00 Euro fällig.
+
+# con1 Auftragsbestätigung + Widerrufsrecht | - | P binnen vierzehn Tagen ohne Angabe von Gründen > 24.12.2026 | contract
+Vattenfall Europe Sales GmbH
+10.12.2026
+Ihre Vertragsbestätigung
+Guten Tag Frau Ziai,
+herzlich willkommen bei Vattenfall! Wir beliefern Sie ab dem 01.02.2027 mit Strom.
+Sie haben das Recht, binnen vierzehn Tagen ohne Angabe von Gründen diesen Vertrag zu widerrufen.
+Ihr monatlicher Abschlag beträgt 68,00 Euro.
+
+# con2 order confirmation, no invoice | appointment nothing_due | A 17.12.2026 8:00 | contract
+IKEA Deutschland
+09.12.2026
+Auftragsbestätigung 88120
+Hallo Herr Karimi,
+vielen Dank für deinen Einkauf. Wir liefern voraussichtlich am 17.12.2026 zwischen 8 und 12 Uhr.
+Dies ist keine Rechnung.
+
+# con3 price rise energy, Sonderkündigung | - | - | contract
+E.ON Energie Deutschland GmbH
+Landshut, 11.12.2026
+Änderung Ihrer Strompreise
+Guten Tag Frau Nikfar,
+zum 1. Februar 2027 passen wir den Arbeitspreis auf 38,20 Cent je kWh an.
+Sie können den Vertrag ohne Einhaltung einer Frist bis zum Tag vor der Preisänderung kündigen.
+
+# ad1 lottery style | - | - | ad
+Gewinnzentrale Süd
+12.12.2026
+Herzlichen Glückwunsch, Frau Karimi!
+Sie sind eine von drei ausgewählten Gewinnerinnen. Ihr Gewinn ist bereits für Sie reserviert.
+Rufen Sie noch heute an und sichern Sie sich 5.000 Euro!
+Gegen eine einmalige Bearbeitungsgebühr von 49 Euro bringen wir den Scheck zu Ihnen.
+
+# ad2 bank credit offer looks like approval | unclear | D 31.12.2026 | ad
+Santander Consumer Bank
+15.12.2026
+Ihr persönlicher Sofortkredit ist schon vorbereitet
+Sehr geehrter Herr Khosravi,
+Sie gehören zu unseren besonders geschätzten Kunden. Für Sie sind bis zu 15.000 Euro vorab genehmigt.*
+Greifen Sie zu, das Angebot gilt nur bis zum 31.12.2026.
+*Bonität vorausgesetzt. Endgültige Entscheidung nach Prüfung Ihrer Unterlagen.
+
+# ad3 fake authority invoice (Branchenbuch) | - | P innerhalb von 10 Tagen gebührenfrei per Fax > 20.12.2026 | ad
+Gewerbeauskunft-Zentrale.de
+10.12.2026
+Eintragungsofferte
+Bitte prüfen Sie Ihre Daten und senden Sie das Formular unterschrieben innerhalb von 10 Tagen gebührenfrei per Fax zurück.
+Mit der Unterschrift wird der Eintrag zum Preis von 569,06 Euro jährlich für zwei Jahre bestellt.
+
+# priv1 | - | - | private
+Heidelberg, 13. Dezember 2026
+Liebe Maryam,
+vielen Dank für deinen lieben Brief! Ich habe mich sehr gefreut.
+Im Januar fahre ich mit den Kindern zu meiner Mutter. Kannst du uns nicht mal besuchen?
+Mein Antrag auf Elternzeit wurde übrigens genehmigt, wir haben also Zeit.
+Ganz liebe Grüße
+Deine Susanne
+
+# priv2 neighbour | - | - | private
+Hallo liebe Nachbarn,
+am Samstag, 19.12., feiern wir ab 18 Uhr Geburtstag. Es könnte etwas lauter werden.
+Wenn es stört, klingelt bitte einfach. Oder noch besser: kommt vorbei!
+Viele Grüße, Jonas aus dem 3. Stock
+
+# no15 Versagung | decision documents refused | P innerhalb eines Monats nach Bekanntgabe Widerspruch erhoben > 18.01.2027 | no
+Jobcenter Kassel
+18.12.2026
+Versagungsbescheid
+Sehr geehrter Herr Azadi,
+die beantragten Leistungen werden Ihnen ab dem 01.11.2026 ganz versagt, da Sie Ihrer Mitwirkungspflicht nicht nachgekommen sind.
+Gegen diesen Bescheid kann innerhalb eines Monats nach Bekanntgabe Widerspruch erhoben werden.
+
+# no16 "bleibt es bei der Ablehnung" | refused | - | no
+Unfallkasse Hessen
+16.12.2026
+Sehr geehrte Frau Karami,
+nach nochmaliger Prüfung bleibt es bei unserer Entscheidung vom 12.10.2026. Eine Übernahme der Behandlungskosten scheidet aus.
+Wir können Ihnen in dieser Angelegenheit daher keine andere Mitteilung machen.
+
+# no17 Einbürgerung negative with "erfolgreich" | unclear | D 31.01.2027 | no
+Regierungspräsidium Darmstadt
+15.12.2026
+Sehr geehrter Herr Salimi,
+Ihr Einbürgerungsantrag kann derzeit keinen Erfolg haben, weil der erforderliche Einbürgerungstest noch nicht erfolgreich abgelegt wurde.
+Zur Vermeidung einer kostenpflichtigen Ablehnung empfehle ich Ihnen, den Antrag bis zum 31.01.2027 zurückzunehmen.
+
+# no18 Genehmigung versagt | refused | - | no
+Bauamt Stadt Fulda
+09.12.2026
+Sehr geehrte Frau Taleb,
+die Genehmigung zur Untervermietung Ihrer Sozialwohnung kann ich Ihnen nicht erteilen.
+Ich bitte um Ihr Verständnis.
+
+# no19 landlord refuses | refused | - | no
+GAG Immobilien AG
+14.12.2026
+Sehr geehrter Herr Dadgar,
+Ihre Anfrage zur Installation einer Satellitenschüssel haben wir erhalten.
+Wir bitten um Verständnis, dass wir dem aus optischen Gründen nicht zustimmen.
+
+# no20 Einspruchsentscheidung | decision refused tax | P Frist für die Erhebung der Klage beträgt > 17.01.2027 | no
+Finanzamt Mainz-Süd
+17.12.2026
+Einspruchsentscheidung
+Der Einspruch vom 03.09.2026 gegen den Einkommensteuerbescheid 2024 wird als unbegründet zurückgewiesen.
+Gegen diese Entscheidung ist die Klage gegeben. Die Frist für die Erhebung der Klage beträgt einen Monat.
+
+# no21 Einstellung of benefits | decision stopped | P innerhalb eines Monats Widerspruch einlegen > 11.01.2027 | no
+AOK Hessen
+11.12.2026
+Ihr Krankengeld
+Guten Tag Frau Lotfi,
+nach Einschätzung des Medizinischen Dienstes sind Sie ab dem 21.12.2026 wieder arbeitsfähig.
+Wir stellen die Zahlung des Krankengeldes daher mit Ablauf des 20.12.2026 ein.
+Gegen diesen Bescheid können Sie innerhalb eines Monats Widerspruch einlegen.
+
+# no22 "würden wir gerne bewilligen, wenn" | unclear | - | no
+Stiftung Studienfonds
+12.12.2026
+Liebe Frau Madani,
+die Jury hat sich über Ihre Bewerbung sehr gefreut. Angesichts der Vielzahl hervorragender Bewerbungen konnten wir Ihre Bewerbung in diesem Jahr nicht zum Zuge kommen lassen.
+Bitte sehen Sie darin keine Bewertung Ihrer Leistungen.
+
+# ok11 approval with negation words that are harmless | unclear | - | ok
+Krankenkasse mhplus
+09.12.2026
+Guten Tag Herr Sanei,
+Sie haben die Erstattung Ihrer Fahrkosten beantragt. Diese genehmigen wir Ihnen gern.
+Bitte beachten Sie, dass Parkgebühren nicht erstattet werden können.
+Sie haben keine weiteren Kosten.
+
+# ok12 Befreiung GEZ | decision granted | P innerhalb eines Monats nach Bekanntgabe Widerspruch erhoben > 14.01.2027 | ok
+ARD ZDF Deutschlandradio Beitragsservice
+14.12.2026
+Sehr geehrte Frau Emami,
+auf Ihren Antrag werden Sie für die Zeit vom 01.12.2026 bis 30.11.2027 von der Rundfunkbeitragspflicht befreit.
+Gegen diesen Bescheid kann innerhalb eines Monats nach Bekanntgabe Widerspruch erhoben werden.
+
+# ok13 Einbürgerung positive | unclear | - | ok
+Landratsamt Karlsruhe
+10.12.2026
+Einbürgerungszusicherung
+Sehr geehrter Herr Tabrizi,
+Ihnen wird die Einbürgerung in den deutschen Staatsverband zugesichert für den Fall, dass die gesetzlichen Voraussetzungen weiterhin vorliegen.
+Die Zusicherung ist bis zum 09.12.2028 gültig.
+
+# ok14 residence permit ready to pick up | appointment | A 20.01.2027 9:30 | ok
+Ausländerbehörde Hamburg
+16.12.2026
+Sehr geehrte Frau Vaziri,
+Ihr elektronischer Aufenthaltstitel ist eingetroffen und kann abgeholt werden.
+Wir haben dafür einen Termin am 20.01.2027 um 09:30 Uhr für Sie reserviert.
+Bringen Sie bitte Ihren Pass mit.
+
+# sch1 school letter Klassenfahrt, pay | - | D 18.12.2026; D 31.01.2027 | info
+Goethe-Grundschule, Klasse 3b
+07.12.2026
+Liebe Eltern,
+im März fahren wir für drei Tage in die Jugendherberge. Die Kosten betragen 145 Euro.
+Bitte geben Sie die Einverständniserklärung bis Freitag, 18.12., bei der Klassenlehrerin ab.
+Das Geld überweisen Sie bitte bis Ende Januar auf das Klassenkonto.
+
+# sch2 Elternabend, reply slip | invitation | A 13.01.2027 19:30; D 08.01.2027 | appt
+Friedrich-Ebert-Schule
+14.12.2026
+Einladung zum Elternabend
+Liebe Eltern der Klasse 5a,
+ich lade Sie herzlich zum Elternabend am Mittwoch, 13.1., 19.30 Uhr, in Raum 104 ein.
+Bitte geben Sie den unteren Abschnitt bis zum 8.1. zurück.
+
+# sch3 registration | - | D 28.02.2027 | info
+Volkshochschule Bremen
+05.01.2027
+Sehr geehrte Teilnehmerinnen und Teilnehmer,
+die Anmeldung zur Prüfung telc Deutsch B1 ist ab sofort möglich. Anmeldeschluss ist der 28.02.2027.
+Die Prüfungsgebühr beträgt 180 Euro.
+
+# law1 lawyer demand | - | D 11.01.2027 12:00 | docs
+Rechtsanwälte Kohl & Partner
+Köln, 21.12.2026
+Abmahnung wegen Urheberrechtsverletzung
+Sehr geehrter Herr Karimi,
+wir zeigen an, dass wir die Constantin Film GmbH vertreten.
+Wir fordern Sie auf, die beigefügte Unterlassungserklärung bis zum 11.01.2027, 12:00 Uhr (hier eingehend), abzugeben und 915,00 Euro zu zahlen.
+
+# emp1 Abmahnung employer | warning | - | warning
+Rewe Markt GmbH
+10.12.2026
+Abmahnung
+Sehr geehrter Herr Karimi,
+am 08.12.2026 sind Sie erst um 9:45 Uhr statt um 8:00 Uhr zur Arbeit erschienen.
+Wir fordern Sie auf, künftig pünktlich zu sein. Im Wiederholungsfall müssen Sie mit einer Kündigung rechnen.
+
+# x1 table style, short year | invoice | D 15.01.2027 | invoice
+Dr. med. Fuchs, Privatpraxis
+Rechnung 11/2026
+Datum 14.12.26
+Leistungen gemäß GOÄ: 76,43 EUR
+Zahlbar bis: 15.1.27
+Bankverbindung DE77 1234
+
+# x2 Fälligkeit label | - | D 01.01.2027 | invoice
+Allianz Versicherungs-AG
+10.12.2026
+Beitragsrechnung zur Kfz-Versicherung
+Beitrag für 2027: 612,40 EUR
+Fälligkeit: 01.01.2027
+Bitte überweisen Sie den Beitrag pünktlich, sonst verlieren Sie den Versicherungsschutz.
+
+# x3 ab Rechnungsdatum number word | invoice | P sieben Tage nach Rechnungsdatum fällig > 16.12.2026 | invoice
+Malerbetrieb Hahn
+Rechnung Nr. 88
+09.12.2026
+Für die Arbeiten in Ihrer Wohnung berechnen wir 450 Euro.
+Der Rechnungsbetrag ist sieben Tage nach Rechnungsdatum fällig.
+
+# x4 binnen Monatsfrist | documents | ? Wir bitten um Übersendung binnen Monatsfrist. | docs
+Versorgungsamt Gera
+11.12.2026
+Sehr geehrte Frau Hakimi,
+zur Entscheidung über Ihren Antrag fehlen noch ärztliche Befunde.
+Wir bitten um Übersendung binnen Monatsfrist.
+
+# x5 Frist von | pending | P Frist von 14 Tagen > 28.12.2026 | docs
+Standesamt Kiel
+14.12.2026
+Sehr geehrter Herr Vakili,
+für die Anmeldung der Eheschließung wird noch die Geburtsurkunde mit Apostille benötigt.
+Für die Vorlage setze ich Ihnen eine Frist von 14 Tagen.
+Nach fruchtlosem Ablauf der Frist wird der Antrag zurückgewiesen.
+
+# x6 Ende des Monats | documents | ? Reichen Sie sie bitte bis Ende des | docs
+Elterngeldstelle Rheingau
+05.01.2027
+Sehr geehrte Frau Mirzai,
+für Ihren Elterngeldantrag brauchen wir die Bescheinigung über das Mutterschaftsgeld.
+Reichen Sie sie bitte bis Ende des Monats ein.
+
+# x7 OCR in date | documents unclear | D 15.01.2027 | docs
+Jobcenter Hagen
+17.12.2026
+Sehr geehrter Herr Karimi,
+bitte legen Sie die Lohnabrechnungen fur Oktober und November bis zum 15.O1.2027 vor.
+Andemfalls konnen wir die Leistungen nicht weiter zahlen.
+
+# x8 OCR + hyphen + space in date | - | D 22.12.2026 | reminder
+Stadtbucherei Bonn
+15. 12. 2026
+Erinnerung
+Sehr geehrte Frau Karimi,
+folgende Medien sind iiberfallig. Bitte geben Sie sie bis zum 22. 12. 2026 zurück, sonst entstehen weitere Gebühren.
+
+# x9 Versäumnis, Berufung | - | P binnen einer Notfrist von einem Monat ab > 16.01.2027 | courtorder
+Landgericht Köln
+16.12.2026
+Urteil
+Der Beklagte wird verurteilt, an die Klägerin 4.200,00 Euro zu zahlen.
+Gegen dieses Urteil kann binnen einer Notfrist von einem Monat ab Zustellung Berufung eingelegt werden.
+
+# x10 Strafbefehl | penal | P innerhalb von zwei Wochen nach der Zustellung > 25.12.2026 | fine
+Amtsgericht Augsburg
+11.12.2026
+Strafbefehl
+Die Staatsanwaltschaft beschuldigt Sie, am 02.09.2026 ohne Fahrerlaubnis gefahren zu sein.
+Es wird eine Geldstrafe von 30 Tagessätzen zu je 20,00 Euro festgesetzt.
+Der Strafbefehl wird rechtskräftig, wenn Sie nicht innerhalb von zwei Wochen nach der Zustellung Einspruch einlegen.
+
+# x11 "in den nächsten zwei Wochen" | - | P in den nächsten zwei Wochen die Fragen > 26.12.2026 | docs
+IKK classic
+12.12.2026
+Guten Tag Herr Sohrabi,
+wir haben von Ihrem Unfall erfahren und möchten wissen, ob ein Dritter daran schuld war.
+Bitte beantworten Sie uns in den nächsten zwei Wochen die Fragen auf der Rückseite.
+
+# x12 no deadline: opening hours, long period | - | - | info
+Stadtwerke Jena
+14.12.2026
+Sehr geehrte Kundinnen und Kunden,
+unser Kundenzentrum bleibt vom 24.12.2026 bis zum 03.01.2027 geschlossen.
+In Notfällen erreichen Sie uns rund um die Uhr.
+
+# x13 water off | appointment | A 07.01.2027 8:00 | info
+Stadtwerke Jena
+02.01.2027
+Sehr geehrte Anwohner,
+wegen Bauarbeiten stellen wir das Wasser am 07.01.2027 von 8:00 bis 14:00 Uhr ab.
+Bitte füllen Sie vorher einige Gefäße.
+
+# x14 asylum interview; must not be read as refusal | interview | A 15.01.2027 10:00 | appt
+Bundesamt für Migration und Flüchtlinge
+18.12.2026
+Ladung zur persönlichen Anhörung
+Sehr geehrter Herr Samadi,
+Ihre persönliche Anhörung nach § 25 AsylG findet am 15.01.2027, 10.00 Uhr, in der Außenstelle Gießen statt.
+Erscheinen Sie nicht, gilt Ihr Asylantrag als zurückgenommen.
+
+# x15 "ist bis zum ... zurückzusenden", two dates | - | D 10.01.2027 | docs
+Rentenversicherung Hessen
+15.12.2026
+Klärung Ihres Versicherungskontos
+Sehr geehrte Frau Karimi,
+in Ihrem Versicherungsverlauf sind die Zeiten vom 01.03.2018 bis 30.09.2019 nicht belegt.
+Der beiliegende Vordruck V0100 ist ausgefüllt und unterschrieben bis zum 10.01. zurückzusenden.
+
+# x16 "Zahlungseingang" | invoice | D 03.01.2027 | invoice
+Kita Regenbogen e. V.
+18.12.2026
+Rechnung Mittagessen Dezember
+Liebe Familie Karimi,
+für das Essen im Dezember berechnen wir 62,50 Euro. Wir erwarten Ihren Zahlungseingang spätestens am 3. Januar.
+
+# x17 Bank AGB change | - | D 28.02.2027 | contract
+Commerzbank AG
+09.12.2026
+Änderung unserer Allgemeinen Geschäftsbedingungen
+Sehr geehrte Frau Karimi,
+zum 01.03.2027 ändern wir unsere Bedingungen. Bitte stimmen Sie den Änderungen bis zum 28. Februar 2027 im Online-Banking zu.
+Ohne Ihre Zustimmung können wir das Konto nicht weiterführen.
+
+# x18 refusal containing hope of good news first | decision refused | P innerhalb eines Monats nach Bekanntgabe Widerspruch erhoben > 14.01.2027 | no
+Sozialamt Halle
+14.12.2026
+Sehr geehrte Frau Karimi,
+wir freuen uns über Ihr Interesse am Halle-Pass. Die Voraussetzungen für die Ausstellung liegen in Ihrem Fall leider nicht vor.
+Gegen diesen Bescheid kann innerhalb eines Monats nach Bekanntgabe Widerspruch erhoben werden.
+
+# x19 "sehen uns außerstande" | refused | - | no
+Musikschule Trier
+08.12.2026
+Sehr geehrte Familie Karimi,
+Ihre Bitte um Ermäßigung der Gebühren haben wir wohlwollend geprüft. Zu unserem großen Bedauern sehen wir uns jedoch außerstande, Ihnen entgegenzukommen.
+
+# x20 Ablehnung, but offers something else | refused | - | no
+ADAC Versicherung
+10.12.2026
+Sehr geehrter Herr Karimi,
+eine Zusage können wir Ihnen für den gewünschten Tarif nicht geben. Gern unterbreiten wir Ihnen ein Angebot für den Tarif Basis.
+
+# x21 Stundung granted | granted | D 10.01.2027 | ok
+Finanzamt Trier
+12.12.2026
+Sehr geehrter Herr Karimi,
+Ihrem Antrag auf Stundung entspreche ich. Sie können die Einkommensteuer in vier Raten zu je 150,00 Euro zahlen.
+Die erste Rate ist am 10.01.2027 fällig.
+
+# x22 partial-like phrase in full approval | granted | - | ok
+Pflegekasse der BKK
+11.12.2026
+Guten Tag Frau Karimi,
+Ihrem Antrag vom 01.12.2026 entsprechen wir in vollem Umfang und übernehmen die Kosten für den Treppenlift bis zum Höchstbetrag von 4.180 Euro.
+
+# x23 withdrawal without word | decision stopped | - | withdraw
+Wohngeldstelle Aachen
+15.12.2026
+Sehr geehrte Frau Karimi,
+der Bewilligungsbescheid vom 10.05.2026 ist wegen Ihres Umzugs mit Wirkung vom 01.12.2026 unwirksam geworden. Wohngeld wird ab diesem Zeitpunkt nicht mehr gezahlt.
+
+# x24 conditional approval - not decided | - | - | no
+Baugenossenschaft Freie Scholle
+14.12.2026
+Sehr geehrter Herr Karimi,
+wir würden Ihnen den Stellplatz gern vermieten, benötigen dafür aber zunächst eine Schufa-Auskunft.
+Erst wenn diese vorliegt, können wir den Vertrag bestätigen.
+
+# x25 hidden inside approval | repay | P innerhalb eines Monats einzulegen > 16.01.2027 | repay
+Familienkasse Berlin-Brandenburg
+16.12.2026
+Sehr geehrte Frau Karimi,
+Ihnen wurde für die Monate Juli bis September 2026 Kindergeld bewilligt und gezahlt, obwohl kein Anspruch bestand.
+Der Betrag von 765,00 Euro ist nach § 37 Abs. 2 AO zu erstatten.
+Der Einspruch ist innerhalb eines Monats einzulegen.
+
+# x26 long winding line, scan without sentence punctuation | - | D 08.01.2027 | docs
+Jobcenter Hamm 21.12.2026
+Sehr geehrte Frau Karimi
+bitte reichen Sie folgende Unterlagen ein
+Mietvertrag
+Kontoauszug
+Rückantwort bis 08.01.2027
+Mit freundlichen Grüßen
+
+# x27 OP, please arrive | appointment | A 08.01.2027 7:45 | appt
+Klinikum Kassel
+22.12.2026
+Aufnahme zur Operation
+Sehr geehrte Frau Karimi,
+wir erwarten Sie am Freitag, den 08.01., um 7:45 Uhr zur stationären Aufnahme.
+Essen Sie ab Mitternacht nichts mehr.
+
+# x28 employer + Klage period | notice | P innerhalb von drei Wochen nach Zugang Klage > 08.01.2027 | termination
+Autohaus Vogel GmbH
+18.12.2026
+Sehr geehrte Frau Karimi,
+wir müssen das Arbeitsverhältnis leider zum nächstmöglichen Termin beenden. Das ist nach unserer Berechnung der 31.01.2027.
+Wollen Sie geltend machen, dass die Kündigung unwirksam ist, müssen Sie innerhalb von drei Wochen nach Zugang Klage beim Arbeitsgericht erheben.
+
+# x29 Sperrandrohung Strom | reminder | P binnen fünf Werktagen aus, unterbrechen wir vier > 19.12.2026 | lastreminder
+Stadtwerke Essen
+14.12.2026
+Androhung der Unterbrechung der Stromversorgung
+Sehr geehrter Herr Karimi,
+Ihr Kundenkonto weist einen Rückstand von 388,10 Euro auf.
+Gleichen Sie den Betrag nicht binnen fünf Werktagen aus, unterbrechen wir vier Wochen nach diesem Schreiben die Versorgung.
+
+# x30 'Mitte Januar' | documents | ? Reichen Sie diese bitte bis Mitte Januar | docs
+Stadt Celle, Standesamt
+18.12.2026
+Sehr geehrte Frau Karimi,
+die Urkunde kann erst ausgestellt werden, wenn die Übersetzung vorliegt. Reichen Sie diese bitte bis Mitte Januar nach.
+
+# x31 parental leave from employer | granted | - | ok
+Bosch GmbH Personal
+15.12.2026
+Sehr geehrte Frau Karimi,
+wir bestätigen Ihnen die beantragte Elternzeit vom 01.03.2027 bis 28.02.2028.
+Während der Elternzeit besteht Kündigungsschutz.
+
+# x32 negated verb with long middle | refused | - | no
+Universität Mainz
+16.12.2026
+Sehr geehrter Herr Karimi,
+die von Ihnen im Ausland erbrachten Leistungen können wir nach eingehender Prüfung durch den Prüfungsausschuss nicht anerkennen.
+
+# x33 recognised degree | - | - | ok
+Zentralstelle für ausländisches Bildungswesen
+16.12.2026
+Sehr geehrter Herr Karimi,
+Ihr ausländischer Hochschulabschluss entspricht einem deutschen Hochschulabschluss auf Bachelor-Ebene.
+Die Zeugnisbewertung liegt bei.
+
+# x34 | documents | P innerhalb von 48 Stunden | docs
+Paketdienst DHL Zoll
+21.12.2026
+Sehr geehrte Frau Karimi,
+für Ihre Sendung aus Iran fehlt die Rechnung. Bitte senden Sie uns diese innerhalb von 48 Stunden, sonst geht das Paket zurück.
+
+# x35 reversed direct debit | debit reminder | - | debit
+Mobilcom
+11.12.2026
+Rücklastschrift
+Sehr geehrter Herr Karimi,
+die Lastschrift über 29,99 Euro wurde von Ihrer Bank nicht eingelöst.
+Wir ziehen den Betrag zuzüglich 4,00 Euro Gebühr am 21.12. erneut ein.
+
+# x36 "Sie bekommen Geld zurück" with words Nachzahlung | credit | - | credit
+E.ON
+12.12.2026
+Schlussrechnung
+Guten Tag Herr Karimi,
+Ihre Schlussrechnung weist keine Nachzahlung aus. Wir erstatten Ihnen 43,18 Euro innerhalb von zwei Wochen auf Ihr Konto.
+
+# x37 approval word in subject line only | refused | - | no
+Stadt Weimar
+12.12.2026
+Ihr Antrag auf Genehmigung einer Sondernutzung
+Sehr geehrter Herr Karimi,
+dem Aufstellen eines Verkaufsstandes auf dem Markt kann seitens der Stadt nicht zugestimmt werden.
+
+# x38 approval by others, passive no result: application received | pending | - | info
+KfW Bankengruppe
+15.12.2026
+Eingangsbestätigung
+Sehr geehrter Herr Karimi,
+Ihr Antrag ist bei uns eingegangen. Sobald Ihr Antrag bewilligt ist, erhalten Sie einen Bescheid.
+Von telefonischen Nachfragen bitten wir abzusehen.
+
+# x39 refusal through "nicht zu gewähren" | refused | P binnen eines Monats nach deren Zustellung Widerspruch > 11.01.2027 | no
+Kreis Unna
+11.12.2026
+Sehr geehrte Frau Karimi,
+Hilfe zur Pflege ist Ihnen nach den vorliegenden Einkommensunterlagen nicht zu gewähren.
+Gegen diese Entscheidung können Sie binnen eines Monats nach deren Zustellung Widerspruch einlegen.
+
+# x40 "entfällt" | stopped | ? Bitte wählen Sie bis dahin eine eigene | no
+Krankenkasse BKK VBU
+09.12.2026
+Sehr geehrte Frau Karimi,
+da Ihr Einkommen über der Grenze liegt, entfällt Ihr Anspruch auf Familienversicherung zum 31.12.2026.
+Bitte wählen Sie bis dahin eine eigene Versicherung.
+
+# y1 hearing with "Gelegenheit gewährt" | hearing | D 15.01.2027 | hearing
+Jobcenter Wuppertal
+18.12.2026
+Anhörung nach § 24 SGB X
+Sehr geehrte Frau Karimi,
+Sie haben im Oktober 2026 eine Steuererstattung von 640,00 Euro erhalten und uns nicht gemeldet.
+Es ist daher zu prüfen, ob Leistungen zu erstatten sind.
+Hiermit wird Ihnen Gelegenheit gewährt, sich bis zum 15.01.2027 zum Sachverhalt zu äußern.
+
+# y2 Nachfrist | reminder | D 05.01.2027 | lastreminder
+Stadtwerke Bochum
+17.12.2026
+2. Mahnung
+Sehr geehrter Herr Karimi,
+auf unsere Zahlungserinnerung haben Sie leider nicht reagiert. Offen sind 211,60 Euro.
+Wir gewähren Ihnen eine letzte Nachfrist bis zum 05.01.2027. Danach geben wir den Vorgang an unseren Rechtsanwalt.
+
+# y3 dismissal with holiday | notice | - | termination
+Gebäudereinigung Schön GmbH
+18.12.2026
+Kündigung Ihres Arbeitsverhältnisses
+Sehr geehrte Frau Karimi,
+hiermit kündigen wir Ihr Arbeitsverhältnis fristgemäß zum 31.01.2027.
+Den Ihnen noch zustehenden Resturlaub gewähren wir Ihnen in der Zeit vom 15.01.2027 bis 31.01.2027.
+Bitte geben Sie Ihren Schlüssel am letzten Arbeitstag ab.
+
+# y4 subjunctive | decision unclear | P innerhalb eines Monats nach Bekanntgabe Einspruch einlegen > 14.01.2027 | no
+Familienkasse Hessen
+14.12.2026
+Sehr geehrter Herr Karimi,
+für die Zeit vor Juni 2026 können wir kein Kindergeld zahlen. Bei rechtzeitiger Antragstellung wäre Ihnen Kindergeld auch für diese Monate bewilligt worden.
+Gegen diesen Bescheid können Sie innerhalb eines Monats nach Bekanntgabe Einspruch einlegen.
+
+# y5 subjunctive of the landlord | refused | - | no
+Wohnbau Lörrach
+11.12.2026
+Sehr geehrte Familie Karimi,
+wir hätten Ihrem Wunsch nach einer größeren Wohnung gern entsprochen. Zurzeit ist aber keine passende Wohnung frei.
+
+# y6 eviction judgment | unclear | P innerhalb einer Notfrist von einem Monat ab > 16.01.2027 | courtorder
+Amtsgericht Köln
+16.12.2026
+Urteil
+In dem Rechtsstreit Hausbau AG gegen Karimi hat das Gericht für Recht erkannt:
+Dem Antrag auf Räumung der Wohnung Venloer Str. 9 wird stattgegeben. Der Beklagte trägt die Kosten des Rechtsstreits.
+Gegen das Urteil kann innerhalb einer Notfrist von einem Monat ab Zustellung Berufung eingelegt werden.
+
+# y7 with approval by the office | notice | P innerhalb von drei Wochen möglich > 07.01.2027 | termination
+Metallbau Fink
+17.12.2026
+Sehr geehrter Herr Karimi,
+hiermit kündigen wir das Arbeitsverhältnis zum 31.03.2027. Das Integrationsamt hat uns die Zustimmung zur Kündigung erteilt.
+Eine Klage gegen die Kündigung ist nur innerhalb von drei Wochen möglich.
+
+# y8 residence permit expires, come and renew | appointment unclear | D 14.01.2027; A 08.01.2027 9:00 | docs
+Ausländerbehörde Bonn
+14.12.2026
+Sehr geehrte Frau Karimi,
+Ihre Aufenthaltserlaubnis wurde bis zum 14.01.2027 erteilt und läuft somit bald ab.
+Bitte sprechen Sie am 08.01.2027 um 9:00 Uhr mit Pass, Foto und Mietvertrag bei uns vor.
+
+# y9 how to renew, year-end letter | unclear | ? Wenn Sie weiter Wohngeld möchten, stellen Sie | info
+Wohngeldstelle Bonn
+10.12.2026
+Sehr geehrter Herr Karimi,
+Ihnen wurde Wohngeld bis zum 31.01.2027 bewilligt. Wenn Sie weiter Wohngeld möchten, stellen Sie bitte rechtzeitig einen neuen Antrag.
+
+# y10 asks for the approval notice | decision documents unclear | D 12.01.2027 | docs
+Kita-Amt Potsdam
+18.12.2026
+Sehr geehrte Frau Karimi,
+für die Berechnung Ihres Elternbeitrags brauchen wir den Bescheid, mit dem Ihnen Wohngeld bewilligt wurde.
+Schicken Sie uns eine Kopie bis 12.01.2027.
+
+# y11 refusal then general "Kosten übernehmen" | refused | P innerhalb eines Monats möglich > 11.01.2027 | no
+Beihilfestelle
+11.12.2026
+Sehr geehrter Herr Karimi,
+die Brille kann nicht bezuschusst werden. Wir übernehmen Kosten für Sehhilfen nur bei Kindern unter 18 Jahren.
+Widerspruch ist innerhalb eines Monats möglich.
+
+# y12 clawback of a grant | unclear | D 31.01.2027 | repay
+KfW
+16.12.2026
+Sehr geehrte Frau Karimi,
+Ihnen wurden 3.000 Euro gewährt, die Sie vereinbarungsgemäß zurückzahlen müssen.
+Die nächste Rate ist am 31.01.2027 fällig.
+
+# y13 bonus | - | - | ad
+Yello Strom
+10.12.2026
+Jetzt wechseln und sparen!
+Sehr geehrter Herr Karimi,
+wenn Sie noch in diesem Jahr wechseln, gewähren wir Ihnen einen Sofortbonus von 120 Euro.
+
+# y14 garantie | - | - | contract
+MediaMarkt
+10.12.2026
+Ihre Bestellung
+Sehr geehrter Herr Karimi,
+Ihre Waschmaschine wird am 29.12.2026 geliefert. Wir gewähren Ihnen auf das Gerät drei Jahre Garantie.
+
+# y15 no-fault wording "nicht zu beanstanden" | decision refused repay | P innerhalb eines Monats nach Zustellung Berufung eingelegt > 17.01.2027 | no
+Sozialgericht Bremen
+17.12.2026
+Gerichtsbescheid
+Die Klage wird abgewiesen. Der Beklagte hat den Antrag zu Recht nicht bewilligt. Kosten sind nicht zu erstatten.
+Gegen diese Entscheidung kann innerhalb eines Monats nach Zustellung Berufung eingelegt werden.
+
+# y16 polite no of a school | unclear | - | no
+Gymnasium am Stadtpark
+15.12.2026
+Sehr geehrte Eltern,
+gern hätten wir Ihre Tochter in unsere Schule aufgenommen. Wegen der hohen Zahl der Anmeldungen musste gelost werden, und Ihre Tochter hatte leider kein Glück.
+
+# y17 permit revoked | leave | P innerhalb eines Monats Klage erhoben werden > 16.01.2027 | withdraw
+Stadt Trier, Ausländerbehörde
+16.12.2026
+Sehr geehrter Herr Karimi,
+die Ihnen am 03.02.2025 erteilte Aufenthaltserlaubnis wird nachträglich befristet auf den 31.01.2027.
+Danach sind Sie verpflichtet, das Bundesgebiet zu verlassen.
+Gegen diese Verfügung kann innerhalb eines Monats Klage erhoben werden.
+
+# y18 order to leave, urgent | decision leave refused | P innerhalb von einer Woche nach Bekanntgabe dieser > 23.12.2026; P innerhalb von einer Woche nach Zustellung Klage > 23.12.2026 | no
+Bundesamt für Migration und Flüchtlinge
+16.12.2026
+Der Antrag wird als offensichtlich unbegründet abgelehnt.
+Die Antragstellerin wird aufgefordert, die Bundesrepublik Deutschland innerhalb von einer Woche nach Bekanntgabe dieser Entscheidung zu verlassen.
+Gegen diesen Bescheid kann innerhalb von einer Woche nach Zustellung Klage erhoben werden.
+
+# y19 hospital Zuzahlung | - | D 20.01.2027 | invoice
+Städtisches Klinikum Karlsruhe
+18.12.2026
+Zuzahlung für Ihren Krankenhausaufenthalt
+Sehr geehrte Frau Karimi,
+gesetzlich Versicherte zahlen für höchstens 28 Tage im Jahr 10 Euro pro Tag. Für Ihren Aufenthalt sind das 50,00 Euro.
+Bitte überweisen Sie diesen Betrag bis 20.01.2027.
+
+# y20 no action: pension info | - | - | info
+Deutsche Rentenversicherung Bund
+14.12.2026
+Ihre Renteninformation
+Sehr geehrte Frau Karimi,
+wären Sie heute wegen gesundheitlicher Einschränkungen voll erwerbsgemindert, bekämen Sie von uns eine monatliche Rente von 812,40 EUR.
+Diese Information ist kein Rentenbescheid.
+
+# z1 the usual last sentence of a reminder | reminder | D 08.01.2027 | reminder
+Stadtwerke Halle
+21.12.2026
+1. Mahnung
+Sehr geehrte Frau Karimi,
+für die unten genannte Forderung konnten wir bis heute keinen Zahlungseingang feststellen.
+Bitte überweisen Sie den offenen Betrag von 64,20 Euro bis zum 08.01.2027.
+Bei zwischenzeitlicher Zahlung ist diese Mahnung gegenstandslos.
+
+# z2 same, "Haben Sie ... betrachten Sie" | reminder | D 08.01.2027 | reminder
+Beitragsservice
+21.12.2026
+Zahlungserinnerung
+Sehr geehrter Herr Karimi,
+Ihr Beitragskonto weist einen offenen Betrag von 55,08 Euro aus. Bitte zahlen Sie bis zum 08.01.2027.
+Haben Sie den Betrag bereits überwiesen, betrachten Sie diese Zahlungserinnerung bitte als gegenstandslos.
+
+# z3 physiotherapy with cancellation rule | appointment | A 12.01.2027 14:30 | appt
+Physiotherapie am Markt
+18.12.2026
+Ihre Terminbestätigung
+Sehr geehrter Herr Karimi,
+wir haben für Sie am 12.01.2027 um 14:30 Uhr einen Termin reserviert.
+Termine, die nicht mindestens 24 Stunden vorher abgesagt werden, stellen wir Ihnen privat in Rechnung.
+
+# z4 surgery, "muss abgesagt werden" | appointment | A 12.01.2027 8:00; ? Bei Verhinderung muss der Termin spätestens zwei | appt
+MVZ Radiologie Bonn
+18.12.2026
+Sehr geehrte Frau Karimi,
+Ihr MRT-Termin ist am 12.01.2027 um 8:00 Uhr.
+Bei Verhinderung muss der Termin spätestens zwei Werktage vorher abgesagt werden.
+Bringen Sie bitte die Überweisung und alte Bilder mit.
+
+# z5 cancellation not accepted | debit unclear | D 30.11.2027 | termrefused
+FitX Deutschland GmbH
+17.12.2026
+Ihr Vertrag 88231
+Hallo Herr Karimi,
+Ihre Kündigung vom 10.12.2026 können wir leider nicht akzeptieren, da die Mindestlaufzeit Ihres Vertrags noch bis zum 30.11.2027 läuft.
+Der Monatsbeitrag wird weiterhin abgebucht.
+
+# z6 cancellation did not arrive | unclear | - | termrefused
+Vodafone
+17.12.2026
+Sehr geehrte Frau Karimi,
+Sie haben uns am Telefon nach Ihrer Kündigung gefragt. Ihre Kündigung ist bei uns nicht eingegangen.
+Ihr Vertrag hat sich deshalb um zwölf Monate verlängert.
+
+# z7 bank transfer by mistake | repay | P in den nächsten zehn Tagen zurück > 27.12.2026 | repay
+Muster Zeitarbeit GmbH
+17.12.2026
+Sehr geehrter Herr Karimi,
+durch einen Buchungsfehler wurde Ihnen am 15.12.2026 der Betrag von 480,00 Euro doppelt überwiesen.
+Bitte überweisen Sie uns das Geld in den nächsten zehn Tagen zurück.
+
+# z8 new bank account | - | - | invoice
+Hausverwaltung Nord
+17.12.2026
+Neue Bankverbindung
+Sehr geehrte Mieterinnen und Mieter,
+unsere Bankverbindung hat sich geändert. Bitte überweisen Sie die Miete ab Januar nicht mehr auf das alte Konto bei der Commerzbank.
+Die neue Bankverbindung lautet: DE12 1001 0010 0123 4567 89.
+
+# z9 invoice with a free part | invoice | P Zahlungsziel: 14 Tage > 31.12.2026 | invoice
+Schlüsseldienst Kurz
+17.12.2026
+Rechnung 1022
+Sehr geehrte Frau Karimi,
+für den Einbau des neuen Schlosses berechnen wir 98,00 Euro. Für die Anfahrt entstehen Ihnen keine Kosten.
+Zahlungsziel: 14 Tage
+
+# w1 the usual Steuerbescheid with a payment: the time to object must be shown | decision tax | D 18.01.2027; P Frist für die Einlegung eines Einspruchs beträgt > 14.01.2027 | taxpay
+Finanzamt Köln-Süd
+Köln, 14.12.2026
+Bescheid für 2025 über Einkommensteuer und Solidaritätszuschlag
+Festsetzung
+Bitte zahlen Sie spätestens am 18.01.2027 368,00 EUR
+Rechtsbehelfsbelehrung
+Die Festsetzung der Einkommensteuer kann mit dem Einspruch angefochten werden.
+Die Frist für die Einlegung eines Einspruchs beträgt einen Monat. Sie beginnt mit Ablauf des Tages, an dem Ihnen dieser Bescheid bekannt gegeben worden ist.
+
+# w2 Familienkasse, payment date and the time to object | decision repay stopped | D 20.01.2027; P Frist für die Einlegung des Einspruchs beträgt > 14.01.2027 | withdraw
+Familienkasse Hessen
+14.12.2026
+Aufhebung und Erstattung von Kindergeld
+Sehr geehrte Frau Karimi,
+die Festsetzung des Kindergeldes für Ihren Sohn Ali wird ab Juli 2026 aufgehoben. Für Juli bis September 2026 sind 765,00 Euro zu erstatten.
+Bitte überweisen Sie den Betrag bis zum 20.01.2027.
+Rechtsbehelfsbelehrung: Gegen diesen Bescheid ist der Einspruch statthaft. Die Frist für die Einlegung des Einspruchs beträgt einen Monat.
+
+# w3 scanned: O for 0 in one of two dates | documents | D 15.01.2027; D 05.02.2027 | docs
+Jobcenter Hagen
+17.12.2026
+Sehr geehrte Frau Karimi,
+bitte legen Sie die Lohnabrechnungen bis zum 15.O1.2027 vor.
+Den Mietvertrag können Sie bis zum 05.02.2027 nachreichen.
+
+# w4 court: second time | - | P innerhalb von zwei Wochen nach Zustellung an > 26.12.2026; P Frist von weiteren drei Wochen zur Klageerwiderung > 02.01.2027 | courtorder
+Amtsgericht Bonn
+12.12.2026
+Sehr geehrter Herr Karimi,
+anbei erhalten Sie die Klageschrift. Wollen Sie sich verteidigen, zeigen Sie dies bitte innerhalb von zwei Wochen nach Zustellung an.
+Ihnen wird eine Frist von weiteren drei Wochen zur Klageerwiderung gesetzt.
+
+# n1 asylum seekers' benefit for a school trip | decision granted | P innerhalb eines Monats nach Bekanntgabe Widerspruch erheben > 15.01.2027 | ok
+Landkreis Vechta, Sozialamt
+Vechta, 15.12.2026
+Bescheid
+Sehr geehrte Frau Rahimi,
+auf Ihren Antrag vom 24.11.2026 bewillige ich Ihnen für die Klassenfahrt Ihres Sohnes Navid einen Betrag von 285,00 Euro.
+Das Geld wird auf Ihr Konto überwiesen.
+Gegen diesen Bescheid können Sie innerhalb eines Monats nach Bekanntgabe Widerspruch erheben.
+
+# n2 health insurance: home help | granted | - | ok
+KKH Kaufmännische Krankenkasse
+10.12.2026
+Haushaltshilfe
+Sehr geehrte Frau Yousefi,
+gern unterstützen wir Sie nach Ihrer Operation. Für die Zeit vom 11.01.2027 bis 31.01.2027 genehmigen wir Ihnen eine Haushaltshilfe für vier Stunden täglich.
+Pro Tag zahlen Sie einen Eigenanteil von 10 Euro.
+
+# n3 landlord allows subletting | unclear | - | ok
+Wohnbau Mitte GmbH
+Kassel, 16.12.2026
+Untervermietung Goethestr. 9
+Sehr geehrter Herr Bagheri,
+vielen Dank für Ihr Schreiben. Mit der Untervermietung eines Zimmers an Herrn Reza Amini sind wir einverstanden.
+
+# n4 residence permit extended | granted | D 13.12.2029; P innerhalb eines Monats Klage erhoben werden > 14.01.2027 | ok
+Ausländeramt der Stadt Aachen
+14.12.2026
+Sehr geehrter Herr Noori,
+Ihre Aufenthaltserlaubnis nach § 25 Abs. 2 AufenthG wird bis zum 13.12.2029 verlängert.
+Die Karte wird in Berlin gedruckt. Wir schreiben Ihnen, wenn sie da ist.
+Rechtsbehelf: Gegen diese Entscheidung kann innerhalb eines Monats Klage erhoben werden.
+
+# n5 paying by instalments accepted | unclear | D 15.01.2027 | ok
+Stadtkasse Bielefeld
+17.12.2026
+Ihr Antrag auf Ratenzahlung vom 02.12.2026
+Sehr geehrte Frau Kazemi,
+wir sind damit einverstanden, dass Sie den offenen Betrag von 480,00 Euro in sechs Raten zu je 80,00 Euro zahlen.
+Die erste Rate ist am 15.01.2027 fällig.
+
+# n6 the objection wins | decision granted | - | ok
+Jobcenter Region Hannover
+11.12.2026
+Widerspruchsbescheid
+Sehr geehrte Frau Ebrahimi,
+auf Ihren Widerspruch vom 20.10.2026 wird der Bescheid vom 05.10.2026 geändert. Die Kosten der Unterkunft werden ab dem 01.10.2026 in tatsächlicher Höhe von 690,00 Euro berücksichtigt.
+Damit ist Ihrem Widerspruch in vollem Umfang entsprochen.
+
+# n7 training place | - | D 08.01.2027 | ok
+Bäckerei Lohmann
+Minden, 18.12.2026
+Lieber Herr Haidari,
+Ihr Probearbeiten hat uns sehr gefallen. Wir möchten Sie gern zum 01.08.2027 als Auszubildenden einstellen.
+Den Ausbildungsvertrag legen wir bei. Bitte bringen Sie ihn bis zum 08.01.2027 unterschrieben vorbei.
+
+# n8 nursing care insurance | granted | - | ok
+Techniker Krankenkasse Pflegeversicherung
+09.12.2026
+Sehr geehrter Herr Tavakoli,
+Ihr Vater erhält ab dem 01.12.2026 Pflegegeld in Höhe von 347,00 Euro monatlich. Grundlage ist der Pflegegrad 2.
+
+# n9 no word of refusing | decision refused | P innerhalb eines Monats nach Bekanntgabe erheben > 14.01.2027 | no
+Wohngeldbehörde Stadt Essen
+14.12.2026
+Wohngeldbescheid
+Sehr geehrter Herr Farahani,
+nach der Berechnung ergibt sich für Ihren Haushalt kein Wohngeld, weil das Gesamteinkommen die Höchstgrenze übersteigt.
+Widerspruch können Sie innerhalb eines Monats nach Bekanntgabe erheben.
+
+# n10 what would have been | unclear | - | no
+Kinder- und Jugendhilfe Mainz
+16.12.2026
+Sehr geehrte Frau Soltani,
+hätten Sie den Antrag bis zum 30.09.2026 gestellt, wäre die Übernahme der Hortkosten bewilligt worden. Für das laufende Schuljahr kommt eine Förderung nun nicht mehr in Betracht.
+
+# n11 the word granted stands in the reason | refused | P innerhalb eines Monats möglich > 15.01.2027 | no
+Familienkasse Bayern Nord
+15.12.2026
+Sehr geehrte Frau Hashemi,
+Kinderzuschlag wird nur bewilligt, wenn Ihr Einkommen mindestens 900 Euro beträgt. Diese Grenze erreichen Sie nicht. Ihr Antrag vom 01.12.2026 war daher abzulehnen.
+Einspruch ist innerhalb eines Monats möglich.
+
+# n12 another person gets the flat | unclear | - | no
+Baugenossenschaft Heimat eG
+11.12.2026
+Sehr geehrter Herr Jafari,
+vielen Dank für Ihr Interesse an der Wohnung in der Lindenstraße 4. Wir haben die Wohnung inzwischen einer anderen Familie zugesagt.
+Gern merken wir Sie für spätere Angebote vor.
+
+# n13 bank | refused | - | no
+Sparkasse Vorderpfalz
+17.12.2026
+Ihr Antrag auf einen Dispositionskredit
+Sehr geehrte Frau Rostami,
+Ihrem Wunsch nach einem Dispositionskredit über 2.000 Euro können wir im Moment leider noch nicht entsprechen. Sprechen Sie uns gern in sechs Monaten wieder an.
+
+# n14 residence permit | decision refused | P innerhalb von zwei Wochen nach Zustellung Klage > 01.01.2027 | no
+Landratsamt Fürth, Ausländerwesen
+18.12.2026
+Sehr geehrter Herr Ansari,
+die Erteilung einer Niederlassungserlaubnis setzt voraus, dass Sie seit fünf Jahren eine Aufenthaltserlaubnis besitzen. Sie besitzen diese erst seit dem 04.05.2024. Die Niederlassungserlaubnis wird deshalb nicht erteilt.
+Gegen diesen Bescheid kann innerhalb von zwei Wochen nach Zustellung Klage erhoben werden.
+
+# n15 polite no of the employer to parental part time | unclear | - | no
+Autohaus Nagel GmbH & Co. KG
+15.12.2026
+Liebe Frau Moradi,
+wir hätten Ihrem Wunsch nach Teilzeit gern zugestimmt. Aus betrieblichen Gründen ist uns das aber zurzeit nicht möglich.
+
+# n16 insurance: treatment | refused | P innerhalb eines Monats Widerspruch einlegen > 14.01.2027 | no
+Mobil Krankenkasse
+14.12.2026
+Guten Tag Frau Sharifi,
+der Medizinische Dienst hat Ihren Fall geprüft. Danach ist die gewünschte Laserbehandlung keine Leistung der gesetzlichen Krankenversicherung. Bitte haben Sie Verständnis, dass wir uns daran nicht finanziell beteiligen.
+Sie können gegen diese Entscheidung innerhalb eines Monats Widerspruch einlegen.
+
+# n17 glasses yes, contact lenses no | unclear | P innerhalb eines Monats nach Bekanntgabe > 10.01.2027 | part
+Sozialamt Bremen
+10.12.2026
+Sehr geehrter Herr Qasemi,
+für die Brille bewilligen wir Ihnen 120,00 Euro. Die Kontaktlinsen können wir nicht bezahlen.
+Widerspruch: innerhalb eines Monats nach Bekanntgabe.
+
+# n18 fewer hours than asked | partly | P innerhalb eines Monats möglich > 11.01.2027 | part
+Eingliederungshilfe Landkreis Peine
+11.12.2026
+Sehr geehrte Frau Naseri,
+Sie haben für Ihre Tochter 20 Stunden Schulbegleitung in der Woche beantragt. Wir bewilligen 12 Stunden in der Woche.
+Den weitergehenden Antrag lehnen wir ab. Widerspruch ist innerhalb eines Monats möglich.
+
+# n19 provisional | decision provisional | P innerhalb eines Monats Widerspruch erhoben werden > 16.01.2027 | prov
+Jobcenter Duisburg
+16.12.2026
+Sehr geehrte Frau Zamani,
+da Ihr Einkommen aus selbständiger Tätigkeit schwankt, werden Ihnen für Januar bis Juni 2027 vorläufig Leistungen in Höhe von 742,00 Euro monatlich bewilligt.
+Gegen diesen Bescheid kann innerhalb eines Monats Widerspruch erhoben werden.
+
+# n20 the end of what was granted | decision | ? Damit die Zahlung nicht unterbrochen wird, stellen | info
+Jobcenter Trier
+15.12.2026
+Sehr geehrter Herr Sadri,
+mit Bescheid vom 12.07.2026 wurden Ihnen Leistungen bis zum 31.01.2027 bewilligt. Damit die Zahlung nicht unterbrochen wird, stellen Sie bitte rechtzeitig einen Weiterbewilligungsantrag.
+
+# n21 the grant is taken back | decision stopped | P innerhalb eines Monats Widerspruch einlegen > 14.01.2027 | withdraw
+Amt für Ausbildungsförderung Marburg
+14.12.2026
+Sehr geehrter Herr Alavi,
+Ihnen ist mit Bescheid vom 01.10.2026 Ausbildungsförderung von monatlich 580,00 Euro gewährt worden. Sie haben Ihr Studium zum 30.11.2026 abgebrochen. Der Bescheid wird daher ab dem 01.12.2026 aufgehoben.
+Dagegen können Sie innerhalb eines Monats Widerspruch einlegen.
+
+# n22 less from January | decision stopped | P innerhalb eines Monats Widerspruch einlegen > 09.01.2027 | withdraw
+Deutsche Rentenversicherung Bund
+09.12.2026
+Sehr geehrte Frau Mohammadi,
+ab dem 01.01.2027 erhalten Sie Ihre Rente nur noch in Höhe von 612,30 Euro, weil Ihr Hinzuverdienst zu hoch ist.
+Gegen diesen Bescheid können Sie innerhalb eines Monats Widerspruch einlegen.
+
+# n23 a grant once paid by mistake | repay unclear | D 20.01.2027 | repay
+Stadt Wolfsburg, Bildung und Teilhabe
+17.12.2026
+Sehr geehrte Frau Karami,
+wir haben Ihnen im September 2026 versehentlich zweimal 116,00 Euro für den Schulbedarf Ihres Kindes gewährt. Bitte überweisen Sie einmal 116,00 Euro bis zum 20.01.2027 an uns zurück.
+
+# n24 employer | repay | D 15.01.2027 | repay
+Pflegedienst Sonnenblick GmbH
+14.12.2026
+Sehr geehrter Herr Rahmani,
+mit dem Novembergehalt wurde Ihnen das Urlaubsgeld doppelt ausgezahlt. Wir bitten Sie, den Betrag von 410,00 Euro bis zum 15.01.2027 zurückzuzahlen.
+
+# n25 intends to cut | hearing | D 10.01.2027 | hearing
+Agentur für Arbeit Kiel
+16.12.2026
+Eintritt einer Sperrzeit – Anhörung
+Sehr geehrter Herr Hosseini,
+Sie haben Ihre Arbeit nach unseren Unterlagen selbst gekündigt. Es könnte deshalb eine Sperrzeit eintreten. Bevor wir entscheiden, haben Sie Gelegenheit, sich bis zum 10.01.2027 dazu zu äußern.
+
+# n26 hearing with a promise | hearing | P innerhalb von zwei Wochen dazu Stellung zu > 29.12.2026 | hearing
+Kreisverwaltung Mettmann, Ausländerbehörde
+15.12.2026
+Sehr geehrte Frau Akbari,
+wir erwägen, die Ihnen am 03.02.2024 erteilte Aufenthaltserlaubnis zu widerrufen. Ihnen wird Gelegenheit gewährt, innerhalb von zwei Wochen dazu Stellung zu nehmen. Danach wird entschieden.
+
+# n27 dismissal with leave and pay | notice | P innerhalb von drei Wochen beim Arbeitsgericht eingehen > 08.01.2027 | termination
+Reinigung Blitzblank GmbH
+18.12.2026
+Sehr geehrter Herr Yazdani,
+wir kündigen das zwischen uns bestehende Arbeitsverhältnis ordentlich zum 31.01.2027. Unter Anrechnung Ihres Resturlaubs stellen wir Sie ab sofort frei. Ihr Gehalt zahlen wir bis zum 31.01.2027 weiter.
+Eine Klage gegen die Kündigung muss innerhalb von drei Wochen beim Arbeitsgericht eingehen.
+
+# n28 landlord, own use | notice | - | termination
+Dr. Peter Kron
+Freiburg, 20.12.2026
+Eigenbedarfskündigung
+Sehr geehrte Familie Azimi,
+leider müssen wir Ihnen die Wohnung in der Talstraße 12 zum 30.06.2027 kündigen, weil unsere Tochter dort einziehen wird. Bei der Suche nach einer neuen Wohnung gewähren wir Ihnen gern Unterstützung.
+
+# n29 fixed-term job ends | notice | ? Bitte melden Sie sich umgehend bei der | termination
+Zeitarbeit Prisma AG
+17.12.2026
+Sehr geehrte Frau Fattahi,
+Ihr befristetes Arbeitsverhältnis endet am 31.01.2027. Eine Verlängerung ist nicht vorgesehen. Bitte melden Sie sich umgehend bei der Agentur für Arbeit arbeitsuchend.
+
+# n30 gym | notice_ok | - | terminationconfirm
+FitPoint Studio Halle
+15.12.2026
+Hallo Samira,
+schade, dass du gehst! Wir haben deine Kündigung erhalten und bestätigen das Ende deiner Mitgliedschaft zum 28.02.2027.
+
+# n31 power supplier | notice_ok | - | terminationconfirm
+Stadtwerke Jena
+11.12.2026
+Kündigungsbestätigung
+Sehr geehrter Herr Navabi,
+wir bestätigen Ihnen die Kündigung Ihres Stromvertrags zum 31.12.2026. Ihre Schlussrechnung erhalten Sie in sechs Wochen.
+
+# n32 mobile phone, too late | unclear | - | termrefused
+Mobilfunk Eins GmbH
+14.12.2026
+Ihre Kündigung vom 01.12.2026
+Guten Tag Herr Shams,
+gerne bestätigen wir Ihnen den Eingang Ihrer Kündigung. Da die Kündigungsfrist von einem Monat bereits am 30.11.2026 abgelaufen war, endet Ihr Vertrag erst am 31.12.2027.
+
+# n33 insurance wants a proof | unclear | - | termrefused
+Hausrat Direkt Versicherung
+16.12.2026
+Sehr geehrte Frau Bahrami,
+Sie haben Ihren Vertrag gekündigt. Diese Kündigung können wir ohne Ihre Unterschrift nicht bearbeiten. Der Vertrag besteht bis dahin unverändert fort.
+
+# n34 the usual last line | reminder | D 05.01.2027 | reminder
+Energie Waldeck GmbH
+17.12.2026
+Zahlungserinnerung
+Sehr geehrter Herr Daneshvar,
+Ihr Abschlag für Dezember in Höhe von 94,00 Euro ist noch nicht bei uns eingegangen. Bitte zahlen Sie bis zum 05.01.2027.
+Sollte sich Ihre Zahlung mit diesem Schreiben gekreuzt haben, ist es für Sie erledigt.
+
+# n35 the reminder counts as dropped only after paying | reminder | P innerhalb von 7 Tagen, dann sehen wir > 22.12.2026 | reminder
+Zahnarztpraxis Dr. Winter
+15.12.2026
+2. Mahnung
+Sehr geehrte Frau Parsa,
+unsere Rechnung vom 02.10.2026 über 61,40 Euro ist weiterhin offen. Überweisen Sie den Betrag innerhalb von 7 Tagen, dann sehen wir die Sache als erledigt an.
+
+# n36 grace period | reminder warning | D 04.01.2027 | lastreminder
+Wohnungsverwaltung Seidel
+18.12.2026
+Sehr geehrter Herr Mirzaei,
+mit der Miete für November und Dezember sind Sie im Rückstand. Wir gewähren Ihnen eine letzte Frist bis zum 04.01.2027. Danach werden wir das Mietverhältnis fristlos kündigen.
+
+# n37 the first reminder was wrong, the second is not | unclear | D 08.01.2027 | reminder
+Stadtbibliothek Ulm
+16.12.2026
+Sehr geehrte Frau Tehrani,
+unsere Mahnung vom 02.12.2026 enthielt leider einen falschen Betrag und ist gegenstandslos. Richtig ist: Es sind noch 6,50 Euro offen. Bitte zahlen Sie diesen Betrag bis zum 08.01.2027.
+
+# n38 a free part and a part to pay | invoice | D 15.01.2027 | invoice
+Musikschule Celle
+14.12.2026
+Rechnung 2027-118
+Sehr geehrte Frau Vahidi,
+die Probestunde am 20.11.2026 war kostenlos; dafür müssen Sie nichts bezahlen. Für den Kurs ab Januar berechnen wir 156,00 Euro.
+Der Betrag ist bis zum 15.01.2027 fällig.
+
+# n39 keep the old account out | invoice | P innerhalb von 10 Tagen auf unser Konto > 27.12.2026 | invoice
+Dachdeckerei Horn
+17.12.2026
+Rechnung Nr. 558
+Sehr geehrter Herr Salimi,
+für die Reparatur stellen wir Ihnen 312,00 Euro in Rechnung. Bitte überweisen Sie den Betrag nicht in bar, sondern innerhalb von 10 Tagen auf unser Konto.
+
+# n40 no invoice | nothing_due | - | contract
+Zentrum für Labormedizin Ulm
+12.12.2026
+Sehr geehrte Frau Amiri,
+anbei erhalten Sie eine Aufstellung der Laborleistungen. Die Kosten rechnen wir mit Ihrer Krankenkasse ab. Dies ist keine Rechnung.
+
+# n41 operating costs, money back | costs credit | - | credit
+Hausverwaltung Engel
+16.12.2026
+Betriebskostenabrechnung 2025
+Sehr geehrter Herr Karimzadeh,
+aus der Abrechnung ergibt sich für Sie ein Guthaben von 143,20 Euro. Wir überweisen es Ihnen im Januar.
+
+# n42 the credit is used up | - | D 31.01.2027 | invoice
+Gasversorgung Süd
+15.12.2026
+Jahresabrechnung
+Sehr geehrte Frau Khosravi,
+Ihr Guthaben aus dem Vorjahr von 25,00 Euro haben wir verrechnet. Es bleibt eine Nachzahlung von 188,00 Euro, die Sie bitte bis zum 31.01.2027 begleichen.
+
+# n43 cancellation rule | appointment | A 11.01.2027 9:20 | appt
+Praxis für Physiotherapie Weiß
+17.12.2026
+Hallo Herr Nikzad,
+Ihr nächster Termin ist am 11.01.2027 um 9:20 Uhr. Wird ein Termin nicht 24 Stunden vorher abgesagt, müssen wir ihn leider berechnen.
+
+# n44 the date stays | appointment refused | A 19.01.2027 13:00 | appt
+Amtsgericht Lüneburg
+16.12.2026
+Sehr geehrter Herr Asadi,
+Ihrem Antrag, die Verhandlung zu verlegen, wird nicht entsprochen. Der Termin am 19.01.2027 um 13:00 Uhr bleibt bestehen. Ihr Erscheinen ist erforderlich.
+
+# n45 moved | appointment called_off | A 25.01.2027 8:30 | apptmoved
+Augenklinik Dortmund
+18.12.2026
+Sehr geehrte Frau Ghorbani,
+Ihr Operationstermin am 12.01.2027 muss leider verschoben werden. Wir haben Sie nun für den 25.01.2027 um 8:30 Uhr eingeplant.
+
+# n46 course does not take place | called_off | - | apptcancel
+VHS Oldenburg
+16.12.2026
+Liebe Teilnehmerinnen und Teilnehmer,
+der Deutschkurs B1 am 07.01.2027 fällt wegen Krankheit der Lehrerin aus. Am 14.01.2027 geht es normal weiter.
+
+# n47 holidays of the office | - | - | info
+Bürgeramt Potsdam
+14.12.2026
+Sehr geehrte Damen und Herren,
+vom 24.12.2026 bis 03.01.2027 bleibt das Bürgeramt geschlossen. Bereits vereinbarte Termine finden statt und müssen nicht neu gebucht werden.
+
+# n48 do not come without the paper | appointment | A 13.01.2027 10:15 | appt
+Kfz-Zulassungsstelle Gotha
+17.12.2026
+Sehr geehrter Herr Zand,
+Ihr Termin: 13.01.2027, 10:15 Uhr. Ohne gültigen Ausweis kann der Termin nicht stattfinden.
+
+# n49 tax, two times | decision tax | D 25.01.2027; P Frist für die Einlegung des Einspruchs beträgt > 18.01.2027 | taxpay
+Finanzamt Gießen
+18.12.2026
+Bescheid für 2025 über Einkommensteuer und Solidaritätszuschlag
+Festgesetzt werden 1.204,00 Euro. Bitte zahlen Sie den Restbetrag von 96,00 Euro bis zum 25.01.2027.
+Rechtsbehelfsbelehrung
+Die Festsetzung kann mit dem Einspruch angefochten werden. Die Frist für die Einlegung des Einspruchs beträgt einen Monat.
+
+# n50 tax, money back | credit decision tax | P innerhalb eines Monats nach Bekanntgabe einzulegen > 17.01.2027 | taxrefund
+Finanzamt Zwickau
+17.12.2026
+Bescheid für 2025 über Einkommensteuer
+Es ergibt sich eine Erstattung von 233,00 Euro. Das Guthaben wird auf Ihr Konto überwiesen.
+Der Einspruch ist innerhalb eines Monats nach Bekanntgabe einzulegen.
+
+# n51 pay after it is final | decision fine | P innerhalb von zwei Wochen nach Zustellung einlegen > 30.12.2026; P binnen vier Wochen nach Rechtskraft > 13.01.2027 | fine
+Stadt Göttingen, Bußgeldstelle
+16.12.2026
+Bußgeldbescheid
+Sehr geehrter Herr Heydari,
+wegen Überschreitung der Höchstgeschwindigkeit wird gegen Sie eine Geldbuße von 128,00 Euro festgesetzt.
+Einspruch können Sie innerhalb von zwei Wochen nach Zustellung einlegen. Zahlen Sie den Betrag binnen vier Wochen nach Rechtskraft.
+
+# n52 eviction claim | - | P innerhalb von zwei Wochen an, ob Sie > 28.12.2026 | courtorder
+Amtsgericht Neukölln
+14.12.2026
+In dem Rechtsstreit Immo Süd GmbH gegen Mansouri
+wird Ihnen die Räumungsklage zugestellt. Dem Antrag der Klägerin auf Verkürzung der Frist wurde stattgegeben. Zeigen Sie innerhalb von zwei Wochen an, ob Sie sich verteidigen wollen.
+
+# n53 grant to the landlord | - | - | info
+Bauamt Stadt Fulda
+15.12.2026
+Information für Anwohner
+Sehr geehrte Damen und Herren,
+der Eigentümerin des Nachbargrundstücks Parkstraße 8 wurde die Baugenehmigung für ein Mehrfamilienhaus erteilt. Die Arbeiten beginnen im März 2027.
+
+# n54 loan | unclear | ? Mit nur einer Unterschrift wird Ihr Antrag | ad
+FlexiCredit24
+10.12.2026
+Glückwunsch, Herr Moghadam!
+Ihr Wunschkredit über 8.000 Euro ist bereits für Sie reserviert. Mit nur einer Unterschrift wird Ihr Antrag sofort genehmigt.
+
+# n55 phone contract | - | D 31.12.2026 | ad
+TeleFix GmbH
+12.12.2026
+Sehr geehrte Frau Rezaei,
+als treue Kundin gewähren wir Ihnen auf den neuen Tarif 20 % Rabatt. Das Angebot gilt nur bis zum 31.12.2026.
+
+# n56 camera errors in the date | documents | D 12.01.2027 | docs
+Elterngeldstelle Köln
+17.12.2026
+Sehr geehrte Frau Sabeti,
+wir bearbeiten gerade Ihren Elterngeldantrag. Es fehlt noch die Geburtsurkunde. Bitte reichen Sie sie biszum l2.O1.2027 ein.
+
+# n57 without the papers no money | documents pending | D 20.01.2027 | docs
+Studierendenwerk Rostock
+15.12.2026
+Sehr geehrter Herr Azadi,
+für Ihren BAföG-Antrag benötigen wir noch die Einkommenserklärung Ihrer Eltern. Bitte senden Sie uns diese bis 20.01.2027. Erst danach können wir Ihnen Leistungen bewilligen.
+
+# n58 general lines | documents | P innerhalb von drei Wochen zurück > 06.01.2027 | docs
+Versorgungsamt Suhl
+16.12.2026
+Sehr geehrte Frau Nouri,
+bitte lassen Sie das beiliegende Formular von Ihrem Hausarzt ausfüllen und schicken Sie es uns innerhalb von drei Wochen zurück. Kosten für das Attest werden nicht erstattet. Unleserliche Kopien können wir nicht anerkennen.
+
+# n59 consent wanted | pending rent | D 28.02.2027 | rentincrease
+Vonomia Immobilien
+14.12.2026
+Mieterhöhung zum 01.03.2027
+Sehr geehrter Herr Sohrabi,
+wir bitten Sie um Ihre Zustimmung zur Erhöhung der Kaltmiete um 38,00 Euro. Bitte erteilen Sie uns diese bis zum 28.02.2027. Wird die Zustimmung nicht erteilt, müssten wir klagen.
+
+# n60 neighbour | - | - | private
+Hallo Herr Rafiei,
+wie besprochen sind wir einverstanden, dass Sie Ihr Fahrrad im Hof abstellen. Den Schlüssel bekommen Sie am Samstag von mir. Viele Grüße, M. Klein
+
+# q1 heating costs | decision granted | P innerhalb eines Monats Widerspruch erhoben werden > 17.01.2027 | ok
+Jobcenter Plauen
+17.12.2026
+Bescheid
+Sehr geehrte Frau Rahmati,
+Ihrem Antrag auf Übernahme der Heizkostennachzahlung vom 05.12.2026 wird stattgegeben. Wir überweisen 214,80 Euro direkt an Ihren Vermieter.
+Gegen diesen Bescheid kann innerhalb eines Monats Widerspruch erhoben werden.
+
+# q2 recognition of a certificate | granted | - | ok
+IHK FOSA
+15.12.2026
+Sehr geehrter Herr Kamali,
+wir haben Ihre Unterlagen geprüft. Ihr Berufsabschluss als Elektriker wird in vollem Umfang als gleichwertig anerkannt.
+
+# q3 parental leave | granted | - | ok
+Kaufhaus Brandt KG
+14.12.2026
+Sehr geehrte Frau Mousavi,
+Ihrem Antrag auf Elternzeit für die Zeit vom 01.02.2027 bis 31.01.2028 stimmen wir zu.
+
+# q4 parking card for disabled persons | granted | D 30.11.2031; P innerhalb eines Monats möglich > 11.01.2027 | ok
+Straßenverkehrsamt Herne
+11.12.2026
+Sehr geehrter Herr Bakhtiari,
+auf Ihren Antrag erteilen wir Ihnen die Ausnahmegenehmigung zum Parken auf Behindertenparkplätzen. Sie gilt bis zum 30.11.2031.
+Widerspruch ist innerhalb eines Monats möglich.
+
+# q5 what the office paid until now | unclear | P innerhalb eines Monats > 14.01.2027 | no
+Krankenkasse Nordlicht
+14.12.2026
+Sehr geehrte Frau Shahbazi,
+bisher haben wir Ihnen die Fahrten zur Dialyse genehmigt. Seit dem 01.12.2026 ist dafür eine neue Verordnung nötig, die uns nicht vorliegt. Weitere Fahrten bezahlen wir daher nicht.
+Widerspruch: innerhalb eines Monats.
+
+# q6 the doctor thinks it is granted | unclear | - | no
+Beihilfekasse Rheinland
+16.12.2026
+Sehr geehrter Herr Ziaei,
+Ihr Arzt ging davon aus, dass wir die Kosten für die Akupunktur übernehmen. Das trifft leider nicht zu.
+
+# q7 nearly granted | refused | P binnen eines Monats möglich > 15.01.2027 | no
+Wohngeldstelle Zittau
+15.12.2026
+Sehr geehrte Frau Afshar,
+bei einem um 40 Euro niedrigeren Einkommen hätte Wohngeld bewilligt werden können. So müssen wir Ihren Antrag jedoch ablehnen.
+Widerspruch ist binnen eines Monats möglich.
+
+# q8 place given to others | unclear | - | no
+Kita Pusteblume
+12.12.2026
+Liebe Familie Taghavi,
+alle freien Plätze für das Kindergartenjahr 2027/28 sind an Geschwisterkinder vergeben worden. Ihre Tochter Parisa konnten wir dieses Mal nicht aufnehmen.
+
+# q9 objection without success | decision refused | P innerhalb eines Monats beim Sozialgericht erheben > 17.01.2027 | no
+Rentenversicherung Westfalen
+17.12.2026
+Widerspruchsbescheid
+Sehr geehrte Frau Fouladi,
+Ihr Widerspruch gegen die Ablehnung der Reha hat keinen Erfolg. Es bleibt bei unserer Entscheidung vom 02.09.2026.
+Klage können Sie innerhalb eines Monats beim Sozialgericht erheben.
+
+# q10 shorter | partly | P innerhalb eines Monats Widerspruch einlegen > 14.01.2027 | part
+AOK Rheinland
+14.12.2026
+Sehr geehrter Herr Lotfi,
+statt der beantragten sechs Wochen genehmigen wir Ihnen eine Kur von drei Wochen.
+Dagegen können Sie innerhalb eines Monats Widerspruch einlegen.
+
+# q11 permission ends | stopped | P innerhalb eines Monats nach Bekanntgabe möglich > 14.01.2027 | withdraw
+Untere Bauaufsicht Emden
+14.12.2026
+Sehr geehrter Herr Sepehri,
+die Ihnen erteilte Genehmigung für den Imbisswagen auf dem Marktplatz wird zum 31.01.2027 widerrufen.
+Widerspruch ist innerhalb eines Monats nach Bekanntgabe möglich.
+
+# q12 parent money cut | stopped | P innerhalb eines Monats erheben > 16.01.2027 | withdraw
+Elterngeldstelle Suhl
+16.12.2026
+Sehr geehrte Frau Ghaffari,
+wegen Ihrer Teilzeitarbeit wird das Ihnen bewilligte Elterngeld ab dem 01.01.2027 auf 412,00 Euro gekürzt.
+Widerspruch können Sie innerhalb eines Monats erheben.
+
+# q13 loan | repay | D 22.01.2027 | repay
+Studierendenwerk Kiel
+15.12.2026
+Sehr geehrter Herr Hatami,
+das Darlehen, das wir Ihnen 2024 bewilligt haben, ist jetzt zurückzuzahlen. Überweisen Sie die erste Rate von 50 Euro bis zum 22.01.2027.
+
+# q14 the other tenant | pending | P binnen 10 Tagen > 25.12.2026 | hearing
+Ordnungsamt Halle
+15.12.2026
+Sehr geehrte Frau Emami,
+nach Angaben eines Nachbarn halten Sie ohne Erlaubnis einen Hund, für den eine Genehmigung erteilt werden muss. Bitte äußern Sie sich dazu binnen 10 Tagen.
+
+# q15 with a friendly promise | notice | P innerhalb von drei Wochen möglich > 09.01.2027 | termination
+Café Rosengarten
+19.12.2026
+Liebe Frau Hamidi,
+hiermit kündige ich dein Arbeitsverhältnis zum 15.01.2027. Ein gutes Zeugnis bekommst du selbstverständlich. Deinen Wunsch, die letzte Woche frei zu haben, erfülle ich gern.
+Klage dagegen ist nur innerhalb von drei Wochen möglich.
+
+# q16 the bank ends the account | notice stopped | D 28.02.2027 | termination
+Volksbank Oderland
+15.12.2026
+Sehr geehrter Herr Najafi,
+die Ihnen eingeräumte Kontoüberziehung gewähren wir nicht länger. Zugleich kündigen wir den Girovertrag mit einer Frist von zwei Monaten zum 28.02.2027.
+
+# q17 newspaper | notice_ok | - | terminationconfirm
+Tagblatt Verlag
+16.12.2026
+Sehr geehrte Frau Bahmani,
+wir haben Ihre Kündigung des Abonnements zum 31.01.2027 vorgemerkt. Bis dahin erhalten Sie die Zeitung wie gewohnt.
+
+# q18 needs the original | documents unclear | - | termrefused
+Kabel Süd GmbH
+15.12.2026
+Guten Tag Frau Rezvani,
+Ihre Kündigung per WhatsApp haben wir erhalten. Bitte beachten Sie: Eine Kündigung ist bei uns nur mit Unterschrift gültig. Schicken Sie uns deshalb einen Brief.
+
+# q19 special cancellation not accepted | refused | D 31.10.2027 | termrefused
+Fitnessclub Olympia
+14.12.2026
+Hallo Amir,
+deine Sonderkündigung wegen Umzugs erkennen wir nicht an. Dein Vertrag läuft wie vereinbart bis zum 31.10.2027 weiter.
+
+# q20 the parking claim is not dropped | reminder | D 02.01.2027 | reminder
+Parkraum Service GmbH
+16.12.2026
+Zahlungserinnerung
+Sehr geehrter Herr Safavi,
+Ihren Einwand haben wir geprüft. Unsere Forderung von 35,00 Euro ist damit nicht erledigt. Bitte zahlen Sie bis zum 02.01.2027.
+
+# q21 proceedings end with payment | reminder | P innerhalb von 5 Tagen, wird unsere Mandantin > 22.12.2026 | reminder
+Kanzlei Berger & Voss
+17.12.2026
+Letzte Zahlungsaufforderung
+Sehr geehrte Frau Karimian,
+zahlen Sie 290,00 Euro innerhalb von 5 Tagen, wird unsere Mandantin das Verfahren einstellen und den Mahnantrag zurücknehmen.
+
+# q22 the case is closed | dropped | - | contract
+Staatsanwaltschaft Lübeck
+14.12.2026
+Sehr geehrter Herr Aslani,
+das gegen Sie geführte Ermittlungsverfahren wegen Diebstahls wurde nach § 170 Abs. 2 StPO eingestellt.
+
+# q23 the first month is free | invoice | D 20.01.2027 | invoice
+Internet Eifel GmbH
+15.12.2026
+Ihre Rechnung Januar
+Sehr geehrte Frau Golzari,
+im Dezember mussten Sie nichts bezahlen. Ab Januar kostet Ihr Anschluss 29,90 Euro. Bitte überweisen Sie den Betrag bis zum 20.01.2027.
+
+# q24 nothing to transfer | debit | - | debit
+Gemeindewerke Haar
+15.12.2026
+Sehr geehrter Herr Tabesh,
+am 04.01.2027 buchen wir den Wasserabschlag von 47,00 Euro von Ihrem Konto ab. Sie müssen nichts überweisen.
+
+# q25 rule | appointment | A 14.01.2027 11:00 | appt
+Zulassungsstelle Bad Tölz
+18.12.2026
+Sehr geehrte Frau Panahi,
+Ihr Termin ist am 14.01.2027 um 11:00 Uhr. Kommen Sie mehr als zehn Minuten zu spät, entfällt Ihr Termin.
+
+# q26 another event is off | appointment called_off | A 12.01.2027 9:00 | appt
+Grundschule am Wald
+17.12.2026
+Liebe Eltern von Dara,
+das Gespräch mit der Klassenlehrerin ist am 12.01.2027 um 9:00 Uhr. Der Sportunterricht entfällt an diesem Tag.
+
+# q27 earlier appointment | appointment called_off | A 28.01.2027 14:00 | apptmoved
+Kieferorthopädie Dr. Lang
+16.12.2026
+Sehr geehrter Herr Sharif,
+aus organisatorischen Gründen verlegen wir Ihren Termin vom 21.01.2027 auf den 28.01.2027 um 14:00 Uhr.
+
+# q28 someone else's grant | unclear | - | info
+Stadt Kamen, Jugendamt
+15.12.2026
+Sehr geehrter Herr Akhavan,
+wir teilen Ihnen mit, dass der Mutter Ihres Sohnes Unterhaltsvorschuss in Höhe von 299,00 Euro monatlich bewilligt wurde. Den Betrag fordern wir von Ihnen, sobald Ihr Einkommen feststeht.
+
+# q29 application received | - | - | info
+Einbürgerungsbehörde Lippstadt
+16.12.2026
+Sehr geehrte Frau Nikbakht,
+Ihr Antrag ist vollständig. Mit einer Entscheidung können Sie voraussichtlich in 18 Monaten rechnen. Ändert sich Ihre Adresse, teilen Sie uns das bitte mit.
+
+# q30 energy | unclear | - | ad
+SolarGut AG
+12.12.2026
+Sehr geehrte Eigentümer,
+der Staat gewährt Ihnen jetzt Zuschüsse von bis zu 70 % für eine neue Heizung. Wir übernehmen für Sie den kompletten Antrag. Rufen Sie uns an!

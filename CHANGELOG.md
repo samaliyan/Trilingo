@@ -1,5 +1,39 @@
 # Changelog
 
+## 2.08 — 2026-12-22
+
+**Translate**
+- **The right word first**: "danke" is thanks, "gleich" is right away, "run" is laufen. The built-in dictionary and the translation service are put together so that the German, English and Persian words shown mean the same.
+- **What you type is what is translated**: names, places and long words (Frankfurt, Beethoven, Umschulung) are no longer exchanged for one that looks like them. When the app is not sure it asks "Did you mean …?".
+- **Requests stay requests in Persian**: "Help me" is «به من کمک کن», not «به من کمک کردن».
+- **Schloss is the castle**, not a form of schließen; essen and Essen each have their own explanation, picture and examples. "das Haus" and "Haus." are found like Haus.
+- **A word that English and German share** says so: "Also an English word: fast", one tap away.
+- **About 3,000 more everyday words in the built-in dictionary**: days and months, weather, food, clothes, travel, office and health words, countries, and phrases such as "good morning". About 1,800 first translations were corrected ("doctor" is Arzt, "leave" is verlassen), and vulgar or old words are marked.
+- **Without internet far more is found**: "rufe an", "habe gekauft", "get up", «می روم», «کتابم», «میرم», «خونه». A wrong word is no longer shown because its ending looks alike.
+- **Articles, plurals and levels corrected**: die Kekse, die Seeleute, der Angestellte / ein Angestellter; rare words are no longer A1, everyday ones no longer C1.
+
+**Explain a letter**
+- **Yes, no, or only partly**: "Ihr Antrag kann leider nicht bewilligt werden" is a refusal. Good news is told only when the letter says it plainly; otherwise the app says that it is not sure and shows you the sentence.
+- **More deadlines are found**, also "binnen zwei Wochen nach Zustellung" and dates without a year. The app says from which day a time counts. The time to object is never left out.
+
+**Practice**
+- **"Put the words in order" accepts other right orders**: "Heute gehe ich ins Kino" as well as "Ich gehe heute ins Kino".
+- **Listen & write tells a typing slip from another word**: "Kirsche" for "Kirche", a different ending or a missing "nicht" is a mistake; "colour" and "color" are both right.
+- **Shadowing notices added words**: a "nicht" that is not in the sentence is never "Excellent". When the phone understood nothing, the app says why.
+- **Plurals**: a second right plural counts, and exceptions are called exceptions.
+- **Writing shows why a point is ticked**, and asks when it did not find one.
+- **Keys for ä ö ü ß** above the field where you write German. Music goes down while the app speaks and pauses while it records.
+
+**Check a sentence**
+- **Far fewer right sentences are marked as wrong**, and many more mistakes are found, also offline: missing commas, "Der Haus", "Ich habe nach Berlin gefahren", "He work", "didn't went".
+- British and American spelling are both right. Your text stays when you leave the page, and you see where it goes before you send it.
+
+**Your data**
+- **A restore never takes anything away**: words, finished stories, levels, results and the settings of this phone stay. Whole books are in the backup, and the app says which texts did not fit.
+- **Automatic backup is more reliable**: it also runs after learning, and two phones can share a folder.
+- **Updates** say their size, warn on mobile data and go on where they stopped.
+- **Where your texts go** (Settings → About): what is sent to whom and when. A text of more than three words that was translated without internet is only sent later if you ask for it. "Clear history" removes everything kept from looked-up words.
+
 ## 2.07 — 2026-12-22
 
 - **The first units of A1 have a theme**: "Unit 4 · Family". German begins with 58 units and English with 52: greetings, family, numbers, the days of the week, food, clothes, the body, getting around, jobs and more, with everyday words that were missing or came much later (Hose, Gurke, Haltestelle, Rechnung; trousers, weather, foot). Each of these words shows the meaning a beginner needs, not every meaning it has. Words you have already met stay where they were.

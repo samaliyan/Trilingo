@@ -263,7 +263,7 @@ public final class StudyTest {
         eq("study", e.base("studies", false), "studies → study");
         eq(null, e.base("London", false), "a name");
         List<String> ew = words(e.find("The committee postponed the decision because the evidence was ambiguous. Peter agreed.", "A2", w -> false));
-        ok((ew.contains("postpone") || ew.contains("postponed")) && ew.contains("ambiguous") && ew.contains("decision"), "harder English words: " + ew);
+        ok((ew.contains("postpone") || ew.contains("postponed")) && ew.contains("ambiguous") && ew.contains("evidence"), "harder English words: " + ew);
         ok(!ew.contains("the") && !ew.contains("because") && !ew.contains("Peter") && !ew.contains("peter"), "easy words and names out: " + ew);
 
         // each spelling is looked up once (a cache): the same words as a fresh look-up, also when a word

@@ -95,11 +95,18 @@ final class Letters {
     static final class Date {
         static final int DEADLINE = 0, APPOINTMENT = 1, OTHER = 2;
         final String date, time, context;
+        /** What the camera read here when it was no plain date ("15.O1.2027"): the screen asks to check it; else empty. */
+        final String misread;
         final int kind;
         /** The letter gives no year ("bis zum 15.03."): the year is worked out ({@link LetterTimes#complete}), and the screen says so. */
         final boolean yearAdded;
 
         Date(String date, String time, String context, int kind, boolean yearAdded) {
+            this(date, time, context, kind, yearAdded, "");
+        }
+
+        Date(String date, String time, String context, int kind, boolean yearAdded, String misread) {
+            this.misread = misread;
             this.date = date;
             this.time = time;
             this.context = context;
@@ -122,6 +129,8 @@ final class Letters {
         final List<LetterTimes.Period> times = new ArrayList<>();
         /** Sentences that speak of a deadline the app could not read ("bis Mitte März", "umgehend"). */
         final List<String> maybe = new ArrayList<>();
+        /** With the kind "unclear": the sentences that say yes or no in a way the app is not sure of. */
+        final List<String> doubt = new ArrayList<>();
         final List<String> amounts = new ArrayList<>(), references = new ArrayList<>(), ibans = new ArrayList<>();
 
         boolean isEmpty() {
@@ -149,11 +158,11 @@ final class Letters {
     private static final String UHR = "\\s*(?:(?:-|–|bis|und)\\s*(?:ca\\.|etwa|voraussichtlich)?\\s*[0-9]{1,2}(?:[:.][0-9]{2})?\\s*)?Uhr\\b";
     private static final Pattern TIME = Pattern.compile("\\b([0-9]{1,2})[:.]([0-9]{2})(?=" + UHR + ")|\\b([0-9]{1,2})(?=" + UHR + ")",
             Pattern.CASE_INSENSITIVE);
-    private static final Pattern BEFORE_DEADLINE = Pattern.compile(
+    private static final Pattern BEFORE_DEADLINE = LetterTimes.words(
             // ("fristgerecht zum …" names a contract's end; "endet am" too, unless what ends has to be asked for again)
             "\\b(bis|spätestens|frist(?!gerecht|gemäß|los)\\p{L}*|\\p{L}*frist|\\p{L}+schluss|fällig\\p{L}*|zahlbar|einzureichen|nachzureichen|vorzulegen|"
-                    + "eingehen|überweisen|zu zahlen|zahlen\\s+sie|nicht\\s+später\\s+als|letzter\\s+tag|(?:\\p{L}*bewilligung\\p{L}*|aufenthalts\\p{L}+|duldung|gültigkeit)\\s+endet|\\p{L}*(?:zahlungs|abgabe|fälligkeits|einreichungs|einsende|vorlage)termin\\p{L}*|"
-                    + "erwarten\\s+(?:wir\\s+)?(?:ihre|ihren|den|die|das)\\s+(?:zahlung|überweisung|unterlagen|rückmeldung|antwort|stellungnahme|nachweise?))\\b", Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
+                    + "eingehen|überweisen|zu zahlen|zahlen\\s+sie|nicht\\s+später\\s+als|stichtag|(?:räumen|übergeben|verlassen)\\s+sie|letzte[rn]?\\s+tag(?:\\s+für\\s+\\p{L}+(?:\\s+\\p{L}+)?)?(?:\\s+ist(?:\\s+der)?)?|(?:\\p{L}*bewilligung\\p{L}*|aufenthalts\\p{L}+|duldung|gültigkeit)\\s+endet|\\p{L}*(?:zahlungs|abgabe|fälligkeits|einreichungs|einsende|vorlage)termin\\p{L}*|"
+                    + "erwarten\\s+(?:wir\\s+)?(?:ihre|ihren|den|die|das)\\s+(?:zahlung|überweisung|unterlagen|rückmeldung|antwort|stellungnahme|nachweise?))\\b");
     /** "vom 01.01.2027 bis 30.06.2027": the end of a period that starts with a date, not a deadline. */
     private static final String DAY_PART = "[0-9]{1,2}\\.\\s?(?:[0-9]{1,2}\\.(?:\\s?[0-9]{2,4})?|(?:" + MONTHS + ")(?:\\s+[0-9]{4})?)";
     private static final String TO = "\\s*(?:bis(?:\\s+einschließlich|\\s+einschl\\.)?|-|–)\\s*(?:zum\\s*)?";
@@ -204,7 +213,7 @@ final class Letters {
     private static final Pattern NEAR_CUT = Pattern.compile(";|(?<!tag|woch|\\b(?:Mo|Di|Mi|Do|Fr|Sa|So)\\.?),|(?<![0-9]):(?![0-9])");
     /** What a deadline says after its date: "… ist zum 15.03.2027 fällig", "… müssen bis … vorliegen", "… zu zahlen". */
     private static final Pattern DEADLINE_AFTER = Pattern.compile(
-            "fällig|vorliegen|vorzulegen|eingegangen\\s+sein|\\beingehen|einzureichen|einreichen|nachzureichen|zahlbar|geräumt|abzugeben|"
+            "fällig|\\b(?:erreicht|vorgelegen)\\s+haben\\b|vorliegen|vorzulegen|eingegangen\\s+sein|\\beingehen|einzureichen|einreichen|nachzureichen|zahlbar|geräumt|abzugeben|"
                     + "zurückzusenden|zurückzuschicken|auszugleichen|überwiesen\\s+sein|"
                     + "\\bzu\\s+(?:zahlen|überweisen|begleichen|räumen|übergeben|entrichten|leisten|beantragen)\\b|"
                     // "… sind zurückzugeben", "… ist beizubringen", "… abzuschließen"
@@ -291,11 +300,10 @@ final class Letters {
                     + "beobachtet|überschritten|eingegangen(?!\\s+sein)|\\berfolgte\\b|erfasst|\\bangehalten|\\bwar\\b|\\bwaren\\b",
             Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
     /** What a "bis" tells about something else than the reader's duty: "Das Verfahren ruht bis …", "Die Praxis ist bis … geschlossen". */
-    private static final Pattern STATE_UNTIL = Pattern.compile(
-            "(?:karte|preise?|tarif|fahrplan)\\b.*\\bgültig\\b|\\bruh(?:t|en)\\b|\\bgeschlossen\\b|\\bgesperrt\\b|\\babge(?:schaltet|stellt)\\b|\\bdauer(?:t|n)\\b|\\bbefreit\\b|\\bbeurlaubt\\b|krankgeschrieben|arbeitsunfähig|"
-                    + "\\bunterbrochen\\b|\\bausgesetzt\\b|außer\\s+betrieb|\\bnicht\\s+(?:erreichbar|besetzt|geöffnet|verfügbar|im\\s+büro)\\b|\\bim\\s+urlaub\\b|"
-                    + "\\b(?:wird|werden)\\b[^.;]*\\b(?:bewilligt|gewährt|gezahlt|ausgezahlt|übernommen|weitergezahlt|durchgeführt|gestrichen|gebaut|renoviert)\\b",
-            Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
+    private static final Pattern STATE_UNTIL = LetterTimes.words(
+            "(?:karte|preise?|tarif|fahrplan|zusicherung|zusage)\\b.*\\bgültig\\b|\\bruh(?:t|en)\\b|\\bgeschlossen\\b|\\bgesperrt\\b|\\babge(?:schaltet|stellt)\\b|\\bdauer(?:t|n)\\b|\\bbefreit\\b|\\bbeurlaubt\\b|krankgeschrieben|arbeitsunfähig|"
+                    + "\\bunterbrochen\\b|\\bausgesetzt\\b|außer\\s+betrieb|\\bnicht\\s+(?:erreichbar|besetzt|geöffnet|verfügbar|im\\s+büro)\\b|\\bim\\s+urlaub\\b|\\bzahlen\\s+wir\\b|"
+                    + "\\b(?:wird|werden)\\b[^.;]*\\b(?:bewilligt|gewährt|gezahlt|ausgezahlt|übernommen|weitergezahlt|durchgeführt|gestrichen|gebaut|renoviert)\\b");
     private static final Pattern WITHIN_DAYS = LetterTimes.words("\\bin\\s+der\\s+zeit\\s+(?:vom|von|zwischen)\\b[^.;,]*");
     /** "vor dem 15.03.2027": a deadline when something is asked of the reader. */
     private static final Pattern VOR_DEM = Pattern.compile("\\bvor\\s+(?:dem|" + WEEKDAY + "(?:dem|den)?)\\s*$", Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
@@ -404,8 +412,22 @@ final class Letters {
             if (m.find() && seen.add(m.group().toLowerCase(Locale.GERMAN))) r.terms.put(m.group(), e);
         }
         LetterTimes.Text full = LetterTimes.complete(t, today);
-        r.kinds.addAll(LetterKinds.find(this, full.s));
+        List<String> doubt = new ArrayList<>();
+        r.kinds.addAll(LetterKinds.find(this, full.s, doubt));
+        for (String s : doubt) {
+            int at = full.s.indexOf(s);
+            r.doubt.add(LetterTimes.shown(full, new int[]{at, at + s.length()}));
+        }
         List<Integer> read = dates(full, r);
+        // a day with its hour to come to: an appointment, also when the letter does not use the word
+        boolean come = false;
+        for (Date d : r.dates) if (d.kind == Date.APPOINTMENT && !d.time.isEmpty()) come = true;
+        for (Entry e : r.kinds) if (e.id.matches("appointment|invitation|interview|summons|hearing")) come = false;
+        if (come) for (Entry e : kinds) if (e.id.equals("appointment")) {
+            int at = 0;
+            while (at < r.kinds.size() && kinds.indexOf(r.kinds.get(at)) < kinds.indexOf(e)) at++;
+            r.kinds.add(at, e);
+        }
         for (LetterTimes.Period p : LetterTimes.periods(full)) {
             r.times.add(p);
             r.periods.add(p.text);
@@ -642,6 +664,15 @@ final class Letters {
                     && lastEnd <= d.start() && d.start() - lastEnd <= 200 && sentenceStart(t.substring(lastEnd, d.start())) == 0
                     && ELLIPSIS_GAP.matcher(t.substring(lastEnd, d.start())).find() && ELLIPSIS_TAIL.matcher(after).matches())
                 kind = lastKind;
+            // the old day of an appointment ("nicht am 13.01., sondern am 26.01.", "Statt am 13.01. kommen Sie …") and a day before
+            // the letter was written ("Sie wurden am … um 14:32 Uhr gemessen") are no appointment to go to
+            if (kind == Date.APPOINTMENT && (OLD_DAY.matcher(near).find() || gone(date, full.written))) {
+                kind = Date.OTHER;
+                time = "";
+            }
+            // "bis zum 15.01. und 15.02. jeweils 50 Euro": both days are deadlines
+            if (kind == Date.OTHER && !reference && !fact && lastKind == Date.DEADLINE && lastEnd >= 0 && lastEnd <= d.start() && d.start() - lastEnd <= 30
+                    && CHAIN_GAP.matcher(t.substring(lastEnd, d.start())).matches() && (EACH.matcher(after).find() || AND_BY.matcher(t.substring(lastEnd, d.start())).matches())) kind = Date.DEADLINE;
             // an appointment called off ("Ihr Termin am … entfällt") is only a date now, and so is one the reader missed
             // ("wird vom 11.02. auf den 18.02.2027 verschoben": the second day is the new one)
             boolean moved = MOVED.matcher(wholeSentence(t, d.start(), d.end())).find();
@@ -657,9 +688,18 @@ final class Letters {
             read.add(d.start());
             boolean seen = false;
             for (Date x : r.dates) if (x.date.equals(date) && x.kind == kind) seen = true;
-            if (!seen) r.dates.add(new Date(date, time, context, kind, full.yearAdded(d.start())));
+            if (!seen) r.dates.add(new Date(date, time, context, kind, full.yearAdded(d.start()), full.misread(d.start())));
         }
         return read;
+    }
+
+    private static final Pattern OLD_DAY = LetterTimes.words("\\b(?:nicht|statt|anstatt)\\s+(?:am|vom)\\s+(?:" + WEEKDAY + "(?:(?:den|dem)\\s+)?)?$");
+    private static final Pattern AND_BY = LetterTimes.words("^\\s*(?:,|und|sowie)\\s*(?:bis\\s+zum\\s+)?$");
+    private static final Pattern EACH = LetterTimes.words("^\\s*(?:jeweils|je)\\b");
+
+    private static boolean gone(String date, java.time.LocalDate written) {
+        int[] y = ymd(date);
+        return written != null && y != null && java.time.LocalDate.of(y[0], y[1], y[2]).isBefore(written);
     }
 
     /** A word other than a function word: the part has words of its own ("Zimmer 214, am" has, ", am" after "Berlin" has not). */
@@ -699,7 +739,7 @@ final class Letters {
         String x = w.group();
         return Character.isLowerCase(x.charAt(0)) && !FUNCTION_WORDS.contains(x) && !PARTICIPLE_PHRASE.matcher(s).find() && !(PARTICIPLE_END.matcher(s).find() && !SUBJECT.matcher(s).find() && !s.matches("(?s).*\\b(?:ist|sind|wird|werden|hat|haben|bleibt)\\b.*"));
     }
-    private static final Pattern SUBJECT = Pattern.compile("\\b(?:Sie|wir|Wir|ich|Ich|er|es|man)\\b");
+    private static final Pattern SUBJECT = LetterTimes.words("\\b(?:Sie|wir|Wir|ich|Ich|er|es|man)\\b", 0);
     /** A participle phrase put in ("Ihr Antrag, eingegangen am …, …"): a past participle without a finite verb. */
     private static final Pattern PARTICIPLE_PHRASE = Pattern.compile("^\\s*(?:\\p{Ll}+\\s+)?(?:\\p{Ll}*ge\\p{Ll}+(?:t|en)|\\p{Ll}+iert)\\b");
 

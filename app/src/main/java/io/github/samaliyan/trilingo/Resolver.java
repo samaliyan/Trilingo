@@ -170,6 +170,9 @@ final class Resolver {
                 }
             }
         }
+        // one slip from a German word and in no English list (marketingassitentin): German, though the service may call
+        // it English or Dutch and translate it as that
+        if (forced == null && p.source == null && p.hint != null && !(en != null && en.known(p.text)) && !Names.is(p.text)) p.source = Lang.DE;
         // a word both languages have, read as German by someone learning German (war, Bank): decided here, so
         // the built-in dictionary's instant answer and the service both take it as German
         if (forced == null && p.source == null && Words.guessLatin(en, de, p.text) == null) p.source = forLearner(p.text);
@@ -402,16 +405,29 @@ final class Resolver {
     /**
      * A word typed with a capital that is English all the same, as at the start of a sentence: only the English
      * dictionary has it (Food, City, Turkey: the German word list knows them from films), or the German word is
-     * rare beside the English one (Police, Country, Rain, Not).
+     * rare beside the English one (Police, Country, Rain). "Not" is need in German, though "not" is so common.
      */
     private boolean readAsEnglish(String t) {
         if (enDict == null || deDict == null || t.length() < 2 || !Character.isUpperCase(t.charAt(0))) return false;
         Dict.Entry e = enDict.find(t), d = deDict.exact(t);
         if (e == null || !e.word.equalsIgnoreCase(t)) return false;
+        if (OWN_GERMAN.contains(t)) return false;
+        Nouns.Info n = nouns == null ? null : nouns.exact(t);
+        boolean loan = true;
+        if (n != null) for (String p : n.plurals) loan &= p.isEmpty() || p.endsWith("s");
+        if (d != null) return e.rank < 100 && d.rank > 1100 && loan || d.rank > 2500 && e.rank * 4 < d.rank;
         // a common German word the dictionary happens to lack stays German
-        if (d == null) return deDict.find(t) == null && !(de != null && en != null && de.rank(t) >= 0 && de.rank(t) * 2 < rank(en, t));
-        return e.rank < 100 && d.rank > 1100 || d.rank > 2500 && e.rank * 4 < d.rank;
+        if (deDict.find(t) != null || de != null && en != null && de.rank(t) >= 0 && de.rank(t) * 2 < rank(en, t)) return false;
+        // so does a noun of the list with a German plural (Lack, Quote, Beet, Halter); English are the most common words
+        // (More, Thing, Dress), what German texts hardly have (Dentist, Player), loan words with their -s or without a
+        // plural (City, Food), and what both languages call the same (Atom)
+        if (n == null || e.rank < 1400 || de == null || de.rank(t) < 0 || en != null && de.rank(t) / 8 > rank(en, t)) return true;
+        return loan || Dict.hasTerm(e, Lang.DE, t);
     }
+
+    /** German nouns the rules above would take for the English word of the same letters, which means something else. */
+    private static final java.util.Set<String> OWN_GERMAN = set("Mode Taste These Slip Tick Tube Ass Dung Gram Lid Billion Interpret "
+            + "Moderation Abort");
 
     private static int rank(Words words, String w) {
         int r = words.rank(w);
@@ -434,13 +450,15 @@ final class Resolver {
             return new Lookup(p.text, p.source, rs, NUMBER, now);
         }
         Lookup d = smallGerman(p, anyway, now);
+        if (d == null) d = nounFirst(p, now);
         if (d == null) d = Dict.choose(p.text, p.source, anyway, now, enDict, deDict, en, de);
         if (d == null && phrasal != null && (p.source == null || p.source == Lang.EN)) d = phrasal.lookup(p.text, now);
         if (d != null) return d;
         // a verb form that only looks like a compound (kauftest: kaufen, no Kauf + Test)
         String verb = p.split == null ? null : verbReading(p.text);
         if (verb != null) return formOf(p.text, deDict.exact(verb), null, "verb", now);
-        if (p.split != null && compounds != null) {
+        // fassungsloser is an adjective in -los, no "version loser"
+        if (p.split != null && compounds != null && !p.split.word.endsWith("loser")) {
             Lookup c = compounds.lookup(p.split, now);
             if (c != null) return c;
         }
@@ -469,13 +487,65 @@ final class Resolver {
         if (adj != null && (IRREGULAR_DE.containsKey(q) || adj.rank * 2 < noun.rank
                 || nouns != null && nouns.exact(noun.word) != null && nouns.exact(noun.word).plurals.isEmpty() && adj.rank < noun.rank
                 // an adjective with its ending that is a noun as well (alte: die Alte; not junge: der Junge, liebe: die Liebe)
-                || verb == null && nouns != null && nouns.exact(noun.word + "r") != null && adj.rank < noun.rank))
+                // nor süßen, frischen, made of the adjective
+                || verb != null && verb.word.equals(adj.word + "en") && adj.rank < verb.rank && adj.rank < noun.rank
+                || (verb == null || adj.rank < verb.rank) && nouns != null && nouns.exact(noun.word + "r") != null
+                && (adj.rank < noun.rank || q.endsWith("e"))))
             return formOf(q, adj, noun, "adjective", now);
         if (verb != null && verbFirst(q, verb, noun)) return formOf(q, verb, noun, "verb", now);
         Lookup l = deDict.lookup(noun.word, now);
         if (l != null && verb != null) l = Dict.joined(l, verb, "verb", false, "");
         if (l != null && adj != null) l = Dict.joined(l, adj, "adjective", false, "");
         return l;
+    }
+
+    /** {@link #nounFirst(String)} as an answer: the noun (Fragen: die Frage), then the small word (fragen). */
+    private Lookup nounFirst(Prepared p, long now) {
+        if (p.source != null && p.source != Lang.DE || p.source == null && enDict != null && enDict.find(p.text) != null) return null;
+        String q = Text.clean(p.text), noun = nounFirst(q);
+        Lookup l = noun == null ? null : formOf(q, deDict.exact(noun), null, "noun", now);
+        return l == null ? null : Dict.joined(l, deDict.find(q), null, false, noun);
+    }
+
+    /**
+     * The noun a word with a capital is a plural of (or the dative of one: Tagen, Gründen), where the dictionary has
+     * only a small word with the same letters: Stunden is die Stunde, not stunden (to defer); Fragen die Frage before
+     * fragen. Null for other words, and where hardly anybody means the noun (Bleiben, Lachen; Wegen).
+     */
+    String nounFirst(String word) {
+        String q = Text.clean(word);
+        if (deDict == null || nouns == null || !q.matches("[A-ZÄÖÜ][a-zäöüß]{2,}") || deDict.exact(q) != null || VERB_FIRST.contains(q)) return null;
+        Dict.Entry small = deDict.find(q);
+        if (small == null || Dict.FUNCTION.contains(deDict.firstKind(small)) || deDict.firstKind(small).equals("adverb")) return null;
+        String plural = commonest(nouns.singulars(q));
+        if (plural != null) return plural;
+        // the dative only of a noun about as common as the verb (Grüßen, Spielen; not Gehören, Wachsen)
+        if (!q.endsWith("n")) return null;
+        List<String> of = nouns.singulars(cut(q, 1));
+        Nouns.Info same = nouns.exact(cut(q, 1));               // Fingern: die Finger, der Finger
+        if (same != null && same.isPlural(cut(q, 1)) && !of.contains(same.noun)) of.add(same.noun);
+        String dative = commonest(of);
+        return dative != null && entryRank(dative) * 4 <= small.rank * 7 ? dative : null;
+    }
+
+    private String commonest(List<String> of) {
+        String best = null;
+        for (String s : of) {
+            Dict.Entry e = deDict.exact(s);
+            if (e != null && hasKind(e, "noun") && (best == null || e.rank < entryRank(best))) best = s;
+        }
+        return best;
+    }
+
+    /** Found by reading all words of {@link #nounFirst}: the plural is hardly ever meant, or of a noun few know (die Melde). */
+    private static final java.util.Set<String> VERB_FIRST = set("Beten Bleiben Ficken Führen Lachen Melden Schenken Schneiden Dauern "
+            + "Heiraten Schauen Suchen Lieben Lauten Nähern Drücken Besitzen Halten Steigen Borgen Klatschen Winken Betreffen Malen "
+            + "Sinnen Stürzen Loben Streichen Schlucken");
+
+    /** Whether a word is a verb at the beginning of its sentence: "Fragen Sie …", "Stellen wir …", "Suche ich …". */
+    static boolean opensWithVerb(String sentence, String word) {
+        return sentence != null && java.util.regex.Pattern.compile("(?:^|[.!?:…\\n–—-])[\\s\"„“”»«‚‘'(]*" + java.util.regex.Pattern.quote(word)
+                + "\\s+(?:Sie|sie|wir|ich|ihr|du|er|es|man|uns|mich|mir)(?![\\p{L}])").matcher(sentence).find();
     }
 
     /**
@@ -697,12 +767,28 @@ final class Resolver {
      * a German noun is put in its place. A form of a word is no typo.
      */
     String closest(String typed, List<Spelling.Candidate> near) {
-        String q = Text.clean(typed);
+        String q = Text.clean(typed), past = regularPast(q);
+        if (past != null) return past;
         if (near.isEmpty() || near.get(0).cost >= (q.length() < 6 ? NEAR : NEAR_LONG) || Names.is(q)) return null;
         String c = near.get(0).word;
+        // a word typed small is no German noun when an English word is as close (thier: their, not das Tier)
+        if (near.size() > 1 && Character.isLowerCase(q.charAt(0)) && Character.isUpperCase(c.charAt(0)) && en != null
+                && en.known(near.get(1).word) && near.get(1).cost - near.get(0).cost < 0.1) c = near.get(1).word;
         if (Character.isUpperCase(q.charAt(0)) && (nouns == null || nouns.exact(c) == null)) return null;
-        for (Lang l : Text.hasPersian(q) ? new Lang[]{Lang.FA} : new Lang[]{Lang.EN, Lang.DE}) if (!forms(q, l).isEmpty()) return null;
+        for (Lang l : Text.hasPersian(q) ? new Lang[]{Lang.FA} : new Lang[]{Lang.EN, Lang.DE}) {
+            // an English form nothing explains is none: writting is writing, no form of "writ"
+            for (String b : forms(q, l)) if (l != Lang.EN || enDict == null || enDict.find(b) != null) return null;
+        }
         return c;
+    }
+
+    /** The irregular verb a learner gave a regular past (eated, buyed, writed, runned: eat, buy, write, run), or null. */
+    private String regularPast(String q) {
+        if (en == null || enDict == null || !q.matches("[a-z]{3,}ed") || en.known(q)) return null;
+        String s = cut(q, 2);
+        for (String b : new String[]{s, s + "e", s.charAt(s.length() - 1) == s.charAt(s.length() - 2) ? cut(s, 1) : s})
+            if (EnglishVerbs.isIrregular(b) && enDict.find(b) != null) return b;
+        return null;
     }
 
     /**
@@ -803,7 +889,7 @@ final class Resolver {
         String adj = adjectiveBase(low);
         // a small word that takes endings, before a noun with the same letters (seine: sein, no old dative of das Sein)
         String small = null;
-        if (lower && deDict != null) for (String end : new String[]{"en", "em", "er", "es", "e"})
+        if (deDict != null) for (String end : new String[]{"en", "em", "er", "es", "e"})
             if (small == null && low.endsWith(end) && low.length() - end.length() >= 3) {
                 Dict.Entry p = deDict.exact(low.substring(0, low.length() - end.length()));
                 if (p != null && declined(p)) small = p.word;
@@ -819,12 +905,15 @@ final class Resolver {
         // typed in lower case, a verb form comes first (gefahren → fahren, not die Gefahr), and an
         // adjective before a noun (jungen → jung, roten → rot)
         if (lower) add(out, separable(low), w);
-        if (!lower) for (String n : noun) add(out, n, w);
+        // at the start of a sentence a verb, a pronoun or an adjective is meant, no old dative (Kaufe, Seine, Gute; but
+        // nach Hause) and no plural of a much rarer noun (Warte: warten, not der Wart)
+        boolean late = !lower && noun.size() == 1 && lateNoun(w, noun.get(0), known, guessed);
+        if (!lower && !late) for (String n : noun) add(out, n, w);
         if (adjFirst) add(out, adj, w);
         add(out, known, w);
         add(out, adj, w);
-        if (lower) for (String v : guessed) add(out, v, w);
-        add(out, small, w);
+        if (lower || late) for (String v : guessed) add(out, v, w);
+        if (lower || late) add(out, small, w);
         for (String n : noun) add(out, n, w);
         if (!lower) for (String v : guessed) add(out, v, w);
         // a du-imperative: mach, hör, sag, frag → machen, hören, sagen, fragen
@@ -844,6 +933,20 @@ final class Resolver {
                 if (p != null && declined(p)) add(out, p.word, w);
             }
     }
+
+    /** Whether a capitalised word is a noun only by the old ending of the dative, or by the plural of a much rarer noun. */
+    private boolean lateNoun(String w, String noun, String known, List<String> guessed) {
+        if (!w.endsWith("e") || !noun.equals(w.substring(0, w.length() - 1)) || w.equals("Hause")) return false;
+        Nouns.Info n = nouns.exact(noun);
+        if (n == null || !n.isPlural(w) || RARE_PLURAL.contains(w)) return true;
+        String v = known != null ? known : guessed.isEmpty() ? null : guessed.get(0);
+        Dict.Entry verb = v == null || deDict == null ? null : deDict.exact(v);
+        return verb != null && verb.rank < 1000 && verb.rank * 4 < entryRank(noun);
+    }
+
+    /** Found by reading all plurals that are also "ich …": hardly ever the noun (Beginne, Halte, Steige: beginnen, halten, steigen). */
+    private static final java.util.Set<String> RARE_PLURAL = set("Beginne Besitze Borge Greife Halte Klatsche Lobe Putze Steige Streite "
+            + "Tausche Wachse Wehre");
 
     /** Words the dictionary calls adverbs or numbers that take an adjective's endings all the same. */
     private static final java.util.Set<String> ENDING_WORDS = new java.util.HashSet<>(java.util.Arrays.asList(
@@ -914,6 +1017,21 @@ final class Resolver {
                 if (fits) add(out, s, cap);
             }
         }
+        // the dative of a plural the list has under its noun only (Kerlen), also where a noun nobody looks up has the same
+        // letters (Werken: Werke, no das Werken; Bossen, Romanen), and of a second plural (Worten, Keksen); only where the
+        // noun is far more common (Klatschen is no Klatsch, Hecken no Heck), and no other form is known (Standen, Seinen)
+        if (Character.isUpperCase(w.charAt(0)) && deDict != null && de != null && cap.endsWith("en") && cap.length() > 4 && deDict.find(cap) == null
+                && (out.isEmpty() || entryRank(out.get(0)) == Integer.MAX_VALUE)
+                && GermanVerbs.knownLemma(cap.toLowerCase(Locale.GERMAN)) == null && adjectiveBase(cap.toLowerCase(Locale.GERMAN)) == null) {
+            List<String> of = nouns.singulars(cut(cap, 1));
+            of.sort((a, b) -> Integer.compare(entryRank(a), entryRank(b)));
+            String s = cut(cap, 2);
+            Nouns.Info m = nouns.exact(s);
+            if (of.isEmpty() && out.isEmpty() && m != null && m.noun.equals(s) && !m.genders.contains("f")
+                    && deDict.exact(s.toLowerCase(Locale.GERMAN)) == null) of.add(s);
+            int r = of.isEmpty() ? Integer.MAX_VALUE : entryRank(of.get(0));
+            if (r != Integer.MAX_VALUE && (!of.get(0).equals(s) || r < 4000 && r < rank(de, cap) / 4)) out.add(0, of.get(0));
+        }
         // the female form of a male noun: Lehrerin, Lehrerinnen → Lehrer; Köchin → Koch, Kundin → Kunde (not der Termin)
         if (n == null || n.genders.contains("f") || n.genders.isEmpty()) {
             String f = cap.endsWith("innen") ? cap.substring(0, cap.length() - 3) : cap;
@@ -977,7 +1095,7 @@ final class Resolver {
         String w = Text.clean(word);
         if (deDict == null || nouns == null || de == null || w.length() < 6 || w.length() > 40 || !w.matches("[A-Za-zÄÖÜäöüß]+")) return null;
         String low = w.toLowerCase(Locale.GERMAN);
-        if (low.endsWith("ieren") || Names.is(w)) return null;
+        if (low.endsWith("ieren") || Names.is(w) || low.matches("ohrfeigen?|neurosen?")) return null;
         // a small word (a verb, an adjective), or an English one
         Nouns.Info whole = nouns.exact(Compounds.capital(w));
         boolean listed = whole != null;
@@ -988,7 +1106,8 @@ final class Resolver {
         int bestScore = 0, bestRank = 0, bestAt = 0;
         for (int i = 3; i <= low.length() - 3; i++) {
             Dict.Entry tail = nounEntry(Compounds.capital(low.substring(i)));
-            if (tail == null || !listed && tail.word.matches(NAME_ENDS)) continue;
+            // wohnungsloser is an adjective in -los, no Loser
+            if (tail == null || tail.word.equals("Loser") || !listed && tail.word.matches(NAME_ENDS)) continue;
             String head = low.substring(0, i);
             // überlebende is a form of überleben, no Ende
             if (tail.word.equals("Ende") && (de.known(head + "en") || verbOfDict(head + "en") || nouns.exact(Compounds.capital(low) + "r") != null)) continue;
@@ -1037,8 +1156,12 @@ final class Resolver {
         for (String link : new String[]{"s", "es"}) {
             if (!head.endsWith(link) || head.length() - link.length() < 3) continue;
             String cap = Compounds.capital(head.substring(0, head.length() - link.length()));
-            if (cap.equals(headNoun(cap, rare))) return new Object[]{cap, 3};
+            // the s after -ung, -heit, -ion … is sure (Integrations|kurs)
+            if (cap.equals(headNoun(cap, rare || link.equals("s") && cap.matches(".*(ung|heit|keit|schaft|ion|tät)")))) return new Object[]{cap, 3};
         }
+        // Sprach|kurs, Schul|buch: the noun without its e, in a compound of the noun list only
+        if (rare && deDict.exact(Compounds.capital(head) + "e") != null && nouns.exact(Compounds.capital(head) + "e") != null)
+            return new Object[]{Compounds.capital(head) + "e", 3};
         if (adjectiveOfDict(head, false)) return new Object[]{head, 2};
         // an adjective used as a noun (Krankenstation: krank)
         if (head.endsWith("en") && head.length() > 5 && adjectiveOfDict(head.substring(0, head.length() - 2), false))
@@ -1108,6 +1231,8 @@ final class Resolver {
         // comparisons of adjectives only: a carer is no car, a jumper not to jump
         for (String end : new String[]{"er", "est"}) {
             if (!low.endsWith(end) || low.length() < end.length() + 3) continue;
+            // a word with a capital that no list has is rather a German typo (Weter, Muter)
+            if (Character.isUpperCase(w.charAt(0)) && en != null && !en.known(w)) continue;
             String s = cut(low, end.length());
             if (s.endsWith("i")) english(out, cut(s, 1) + "y", w, "adjective|adverb");          // happier, happiest → happy
             if (s.length() > 3 && s.charAt(s.length() - 1) == s.charAt(s.length() - 2))
@@ -1129,6 +1254,9 @@ final class Resolver {
     }
 
     private void verb(List<String> out, String b, String w) {
+        // eated, buyed: a mistake, no form (learned, shined are listed)
+        String low = w.toLowerCase(Locale.ROOT);
+        if (b != null && low.endsWith("ed") && !low.equals(b) && EnglishVerbs.isIrregular(b) && en != null && !en.known(low)) return;
         english(out, b, w, "verb|noun");
     }
 
@@ -1149,18 +1277,28 @@ final class Resolver {
 
     private void persianForms(List<String> out, String w) {
         String u = Text.unifyPersian(w).replace("\u200c", "");
+        boolean plural = Text.unifyPersian(w).contains("\u200cها"), known = persianWord(w);
         // شکست‌های is شکست + ها, no شکسته‌ای (you have broken)
-        if (Text.unifyPersian(w).contains("\u200cها")) for (String n : PersianForms.nouns(w, x -> writtenNoun(x) != null)) add(out, writtenNoun(n), w);
+        if (plural) for (String n : PersianForms.nouns(w, x -> writtenNoun(x) != null)) add(out, writtenNoun(n), w);
         add(out, persianVerb(w), w);
         // as it is said: خونه → خانه, اگه → اگر
         add(out, PersianForms.spoken(w, this::persianWord), w);
         // a subjunctive without ب, as in compound verbs (کار کنی): کنی → کردن; not a word of its own (بینی, nose)
         if (out.isEmpty() && (enDict == null || enDict.fromPersian(w).isEmpty()) && (deDict == null || deDict.fromPersian(w).isEmpty()))
             add(out, PersianVerbs.infinitiveOfBare(w), w);
-        for (String n : PersianForms.nouns(w, x -> writtenNoun(x) != null)) add(out, writtenNoun(n), w);
+        // an order with its object: ببرش is ببر + ش (take it), no tiger
+        if (out.isEmpty() && !known && !PersianForms.whole(w) && u.startsWith("ب") && u.endsWith("ش") && u.length() > 3) add(out, PersianVerbs.infinitiveOf(cut(u, 1)), w);
+        // a plain plural, or the ی after a long a, explains the word: متهمان is متهم, no مته (drill); فردای is فردا, no فرد
+        if (PersianForms.plural(u, this::persianNoun)) add(out, cut(u, 2), w);
+        else if (u.endsWith("ای") && !u.endsWith("های") && u.length() > 3 && persianWord(cut(u, 1))) add(out, cut(u, 1), w);
+        // a word of its own is not taken apart
+        else if (!known) for (String n : PersianForms.nouns(w, x -> writtenNoun(x) != null)) add(out, writtenNoun(n), w);
         // only a real word (مرسی is not مرس + ی, بیمارستان not بیمارست + ان)
+        if (PersianForms.whole(w)) return;
         for (String end : new String[]{"ان", "ی", "ای"})
-            if (u.endsWith(end) && u.length() - end.length() >= 2) {
+            // ای only after ه (بچه‌ای) or written apart (باتری‌ای); سرای is سرا, no سر
+            if (u.endsWith(end) && u.length() - end.length() >= 2
+                    && (!end.equals("ای") || u.endsWith("های") || Text.unifyPersian(w).endsWith("\u200cای"))) {
                 String b = u.substring(0, u.length() - end.length());
                 if (persianNoun(b)) add(out, b, w);
             }
@@ -1188,7 +1326,8 @@ final class Resolver {
         if (verbForms != null) return verbForms;
         java.util.Map<String, String> m = new java.util.HashMap<>();
         for (Dict d : new Dict[]{enDict, deDict}) if (d != null) for (String inf : d.persianVerbs()) {
-            if (inf.equals("ریدن")) continue;              // its forms are those of رفتن as they are said
+            // their forms are those of رفتن as they are said, and of بستن (بندم, بندی)
+            if (inf.equals("ریدن") || inf.equals("ندیدن")) continue;
             Conjugation c = PersianVerbs.conjugate(inf);
             if (c != null) for (Conjugation.Tense t : c.tenses) for (String f : t.forms) {
                 String x = f.replace("\u200c", "").replace(" ", "");
@@ -1228,7 +1367,7 @@ final class Resolver {
                 "teeth", "tooth", "geese", "goose", "people", "person", "lice", "louse", "oxen", "ox", "dice", "die",
                 "better", "good", "best", "good", "worse", "bad", "worst", "bad", "further", "far", "furthest", "far", "farther", "far",
                 "farthest", "far", "elder", "old", "eldest", "old", "data", "datum", "criteria", "criterion",
-                "yourselves", "yourself", "phenomena", "phenomenon", "analyses", "analysis", "crises", "crisis", "theses", "thesis"};
+                "yourselves", "yourself", "yours", "your", "hers", "her", "ours", "our", "theirs", "their", "its", "it", "phenomena", "phenomenon", "analyses", "analysis", "crises", "crisis", "theses", "thesis"};
         for (int i = 0; i < pairs.length; i += 2) IRREGULAR_EN.put(pairs[i], pairs[i + 1]);
     }
 

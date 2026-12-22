@@ -27,6 +27,15 @@ final class WordOrders {
     private WordOrders() {
     }
 
+    /** Builds the tables that the first sentence needs (a second or so on a slow phone); off the screen thread. */
+    static void warmUp(Lang lang, Dict d, Nouns n) {
+        String s = lang == Lang.DE ? "Heute gehe ich mit meiner Schwester ins Kino." : "Yesterday I went to the cinema with my sister.";
+        List<String> p = SentenceDrills.pieces(s);
+        others(s, lang, d, n);
+        java.util.Collections.reverse(p);
+        OrderHelp.explain(p, s, lang, Lang.EN, d, n);
+    }
+
     /**
      * The other right orders, each as the sentence's pieces ({@link SentenceDrills#pieces}); never the sentence's own.
      * {@code d}: the dictionary of the sentence's language, {@code n}: the German nouns (null: fewer orders are found).
@@ -88,19 +97,24 @@ final class WordOrders {
     }
 
     /**
-     * The parts of a German sentence's main clauses, as {first piece, end}: what may stand before the verb as a whole;
-     * empty when they are not sure.
+     * The parts of a German sentence's main clauses, as {first piece, end, {@link Kind}, 1: a place where somebody or
+     * something goes (ins Kino), 2: the subject}: what may stand before the verb as a whole; empty when they are not sure.
      */
     static List<int[]> parts(String sentence, List<String> p, Dict d, Nouns n) {
         return new German(sentence, p, d, n).parts();
     }
 
     /**
-     * An English sentence's subject and the word that goes with it, as {subject's first piece, its end, the verb}: the
-     * verb after it (She lives), or before it in a question (Do you); null when they are not sure.
+     * An English sentence's subjects and the word that goes with each, as {subject's first piece, its end, the verb}: the
+     * verb after it (She lives), or before it in a question (Do you); none when they are not sure.
      */
-    static int[] subjectVerb(String sentence, List<String> p, Dict d) {
-        return new English(sentence, p, d).subjectVerb();
+    static List<int[]> subjectVerbs(String sentence, List<String> p, Dict d) {
+        return new English(sentence, p, d).subjectVerbs();
+    }
+
+    /** The time an English sentence of one clause ends or starts with, as {first piece, end}; null when there is none. */
+    static int[] time(String sentence, List<String> p, Dict d) {
+        return new English(sentence, p, d).time();
     }
 
     private static String key(List<String> words) {
@@ -175,7 +189,7 @@ final class WordOrders {
 
     private static final Set<String> TIME_ADVERBS = set("heute morgen gestern vorgestern übermorgen jetzt nun gerade abends morgens mittags "
             + "nachmittags vormittags nachts später bald damals früher manchmal oft meistens seitdem vorher nachher neulich "
-            + "inzwischen diesmal tagsüber montags dienstags mittwochs donnerstags freitags samstags sonntags anfangs");
+            + "inzwischen diesmal bisher tagsüber montags dienstags mittwochs donnerstags freitags samstags sonntags anfangs");
     /** Said after "heute", "gestern" … as one time: heute Abend, morgen früh. */
     private static final Set<String> DAY_PARTS = set("abend morgen früh mittag nachmittag vormittag nacht");
     private static final Set<String> SENTENCE_ADVERBS = set("leider vielleicht natürlich hoffentlich wahrscheinlich dann danach deshalb deswegen "
@@ -227,6 +241,8 @@ final class WordOrders {
     private static final Set<String> MOVES = set("bringen stellen legen setzen tragen schicken nehmen hängen ziehen stecken werfen holen laden "
             + "fahren gehen kommen laufen fliegen reisen ziehen steigen schreiben");
     private static final Set<String> VEHICLES = set("bus zug auto fahrrad rad bahn taxi flugzeug schiff straßenbahn");
+    /** Verbs without an object: a noun after them is their subject. */
+    private static final Set<String> ONLY_SUBJECT = set("kommen stehen liegen sitzen hängen passieren fehlen bleiben fahren warten wohnen klingeln laufen");
     /** Verbs with a dative and an accusative, or a dative only: der Frau after a noun may be their dative, not a genitive. */
     private static final Set<String> WITH_DATIVE = set("geben zeigen schicken bringen erklären helfen danken antworten sagen erzählen schenken "
             + "empfehlen leihen kaufen gehören gefallen schmecken fehlen passen passieren folgen gratulieren machen schreiben raten "
@@ -287,12 +303,21 @@ final class WordOrders {
                 int o = u[2] == 1 ? u[0] : OrderHelp.afterInterjections(w, u[0], u[1], d);
                 if (u[1] - o < 2) continue;
                 Clause c = u[2] == 1 ? afterVerb(o, u[1]) : clause(o, u[1]);
-                if (c == null) continue;
-                if (c.front != null) out.add(new int[]{c.front.from, c.front.to});
-                if (c.subject != null && c.subject != c.front) out.add(new int[]{c.subject.from, c.subject.to});
-                for (Part x : c.middle) out.add(new int[]{x.from, x.to});
+                while (c != null) {
+                    if (c.front != null) add(c.front, c.v, c.front == c.subject, out);
+                    if (c.subject != null && c.subject != c.front) add(c.subject, c.v, true, out);
+                    for (Part x : c.middle) add(x, c.v, false, out);
+                    int k = c.end + 1;
+                    c = k + 1 < u[1] && in(OrderHelp.CLAUSE_JOINS, k - 1) && !OrderHelp.verbAt(w, k, 0, d) ? clause(k, u[1]) : null;
+                }
             }
             return out;
+        }
+
+        private void add(Part x, int v, boolean subject, List<int[]> out) {
+            boolean to = x.kind == Kind.FIXED && x.to - x.from > 1 && in(set("in ins im nach zu zum zur auf aufs an ans"), x.from) && !in(set("zu ende"), x.to - 1)
+                    && w.upper(x.to - 1) && verb(v, MOVES);
+            out.add(new int[]{x.from, x.to, x.kind.ordinal(), to ? 1 : subject ? 2 : 0});
         }
 
         List<int[]> orders() {
@@ -344,6 +369,8 @@ final class WordOrders {
             if (c == null || c.end != e || c.subject == null || c.lead > 0) return out;
             // ruft Mina an: „…“; ruft den Kellner: „…“ do not say the words themselves
             if (verb(c.v, set("rufen"))) for (Part x : c.middle) if (x.kind == Kind.NOUN || low(x.from).equals("an")) return out;
+            // schreibt Mina eine Nachricht: „…“: not the words themselves either
+            for (Part x : c.middle) if (x.kind == Kind.NOUN && x.accusative && !x.person) return out;
             boolean says = verb(c.v, SAYING);
             for (Part x : c.middle) for (int i = x.from; i < x.to; i++) says |= verb(i, SAYING);
             if (!says) return out;
@@ -374,11 +401,21 @@ final class WordOrders {
             if (e - o < 3 || out.size() >= MAX) return out;
             // Seitdem trinken sie Tee: seitdem, da with the verb after it start a main clause
             boolean adverb = in(set("seitdem da"), o) && OrderHelp.verbAt(w, o + 1, o, d);
+            // Seit zwei Monaten sucht er …, Während der Arbeit …: a preposition, no clause after it
+            if (in(set("seit während bis"), o)) {
+                int c = o + 1;
+                while (c < e && !w.breakBefore(c)) c++;
+                adverb = c >= e || !wholeClause(o, c);
+            }
             if (!adverb && (in(OrderHelp.SUBORDINATORS, o) || in(MOVABLE_CLAUSES, o) && !w.breakBefore(o + 1))) {
                 subordinateFirst(o, e, out);
                 return out;
             }
             Clause c = clause(o, e);
+            if (c == null) {
+                int[] x = turned(o, e);
+                if (x != null) out.add(x);
+            }
             if (c == null || c.end - o < 3) return out;
             int[] tail = range(c.end, e);
             List<int[]> rest = Collections.singletonList(tail);
@@ -410,6 +447,97 @@ final class WordOrders {
             return out;
         }
 
+        /**
+         * A main clause whose parts are not all sure, but its start is: Seit gestern hat er …, Er hat seit gestern …: a
+         * time, a place or leider, dann … stands first or right behind the verb, its subject at the other place; the rest
+         * stays as it is. Null when it does not start so.
+         */
+        private int[] turned(int o, int e) {
+            int i = in(set("und aber denn oder doch sondern"), o) ? o + 1 : o;
+            if (i >= e - 3 || in(OrderHelp.W_WORDS, i)) return null;
+            Part f = part(i, e, true, true);
+            // Den ganzen Nachmittag ist er …
+            if (f != null && f.duration && low(i + 1).startsWith("ganze")) f = new Part(i, f.to, Kind.TIME);
+            int who = f != null && (f.kind == Kind.TIME || f.kind == Kind.SENTENCE || f.kind == Kind.PLACE) ? i : who(i, e, true);
+            if (who > i) {
+                if (w.breakBefore(who) || !OrderHelp.verbAt(w, who, o, d)) return null;
+                int k = weak(who + 1, e), v = who;
+                // Es kamen viele Leute: es is no subject there
+                if (low(i).equals("es") && !in(set("ist war gibt gab geht ging wird wurde regnet regnete dauert dauerte"), v)) return null;
+                if (k >= e || w.breakBefore(k)) return null;
+                Part x = part(k, e, false, false);
+                if (x == null || x.to >= e || !movable(x, v, e) || late(x, v) || x.to - x.from == 1 && in(NOT_TO_FRONT, x.from) || in(set("bis von zum"), x.from)) return null;
+                if (x.kind == Kind.PLACE && x.to - x.from > 1 && (w.breakBefore(x.to) || in(set("und oder"), x.to) || verb(v, LINKING) || !placeFirst(x))) return null;
+                // heute noch nicht, gestern erst: said together
+                if (x.kind != Kind.PLACE && in(set("noch schon erst"), x.to)) return null;
+                return join(range(o, i), range(x.from, x.to), new int[]{v}, range(i, who), range(v + 1, k), range(x.to, e));
+            }
+            while (f != null && f.kind == Kind.TIME && f.to < e && !OrderHelp.verbAt(w, f.to, o, d)) {
+                Part g = w.breakBefore(f.to) ? null : part(f.to, e, false, false);
+                f = g == null || g.kind != Kind.TIME ? null : new Part(f.from, g.to, Kind.TIME);
+            }
+            if (f == null || f.to >= e - 2 || w.breakBefore(f.to) || !OrderHelp.verbAt(w, f.to, o, d) || !movable(f, f.to, e)
+                    || f.to - f.from == 1 && in(NOT_TO_MIDDLE, f.from)) return null;
+            int v = f.to, a = weak(v + 1, e), b = who(a, e, false);
+            if (b <= a || b >= e) return null;
+            int k = weak(b, e);
+            // Seitdem weiß sie, dass …; not: Dann kam Mina, die …
+            if (k >= e || w.breakBefore(k) && !w.gap[k].contains(",") || w.breakBefore(k) && !in(OrderHelp.SUBJECTS, a) && !in(OrderHelp.SUBORDINATORS, k)
+                    && !in(OrderHelp.W_WORDS, k)) return null;
+            // Dann sieht sie der Verkäufer: sie may be the object
+            if (in(set("sie es"), a) && !p.get(a).equals("Sie") && k < e && (in(set("der ein"), k) || name(k))) return null;
+            if (f.kind == Kind.PLACE && verb(v, LINKING) && !in(OrderHelp.SUBJECTS, a)) return null;
+            // a place comes after a time (Er hat heute in Köln …), a short time before a long one
+            if (k < e) {
+                Part next = w.breakBefore(k) ? null : part(k, e, false, false);
+                if (next != null && (next.kind == Kind.TIME || next.kind == Kind.SENTENCE) && (f.kind == Kind.PLACE || next.to - next.from == 1)) return null;
+            }
+            return join(range(o, i), range(a, b), new int[]{v}, range(v + 1, a), range(b, k), range(f.from, f.to), range(k, e));
+        }
+
+        /** Ich komme eine halbe Stunde später: how much later, not when. */
+        private boolean late(Part x, int v) {
+            return x.to - x.from > 1 && low(x.to - 1).equals("später") && verb(v, set("kommen ankommen anfangen beginnen"));
+        }
+
+        /** A time, a place, leider, dann … that is sure to end where it does. */
+        private boolean movable(Part x, int v, int e) {
+            if (x.kind != Kind.TIME && x.kind != Kind.SENTENCE && x.kind != Kind.PLACE || x.duration) return false;
+            if (x.to >= e || x.to - x.from == 1) return true;
+            // in dem Haus, das …; am Anfang von …, in der Schule am Markt, am Montag um neun
+            if (w.breakBefore(x.to) && in(set("der die das den dem wo"), x.to) || in(set("von vom aus"), x.to)) return false;
+            return x.kind != Kind.PLACE || w.breakBefore(x.to) || !in(PREPS, x.to) && !in(CONTRACTED, x.to);
+        }
+
+        /** In the, at the …: a place people start a sentence with (beim Bürgeramt, in der Hütte), not in einem Büro. */
+        private boolean placeFirst(Part x) {
+            return in(set("im beim"), x.from) || in(set("in auf bei neben hinter"), x.from) && (OrderHelp.article(p.get(x.from + 1)) && !low(x.from + 1).startsWith("ein") || in(PLACES, x.from + 1));
+        }
+
+        /** Where the subject that starts at a ends, when it is one for sure: er, Mina, Mina und Navid, der Vermieter; else a. */
+        private int who(int a, int e, boolean first) {
+            if (a >= e) return a;
+            if (in(set("ich du er sie es wir man"), a)) return a + 1;
+            if (w.upper(a) && Names.is(p.get(a)) && !in(PLACES, a)) {
+                int k = a + 1;
+                if (k + 1 < e && low(k).equals("und") && w.upper(k + 1) && Names.is(p.get(k + 1))) k += 2;
+                else if (first && k < e && w.upper(k) && name(k)) k++;
+                // Mina Ahmadi: where the name ends is not sure (Mina Ghormeh Sabzi kochen: three words are no name)
+                return !first && k < e && w.upper(k) && !w.breakBefore(k) && name(k) && !(k + 1 < e && w.upper(k + 1) && !w.breakBefore(k + 1) && name(k + 1)) ? a : k;
+            }
+            Part n = first || low(a).equals("der") ? noun(a, e, false) : null;
+            if (n == null || n.kind != Kind.NOUN || !n.person || !n.nominative || n.accusative && !first) return a;
+            return !first && n.to < e && (preposition(new Part(n.to, n.to + 1, Kind.FIXED)) || in(set("der des und"), n.to)) ? a : n.to;
+        }
+
+        /** Where the short pronouns that start at i end: mich, ihm, sich; das without a noun. */
+        private int weak(int i, int e) {
+            int k = i;
+            while (k < e && !w.breakBefore(k) && (in(set("mich dich ihn mir dir ihm uns euch ihnen sich"), k) || p.get(k).equals("Ihnen") || low(k).equals("das")
+                    && (k + 1 >= e || w.breakBefore(k + 1) || !w.upper(k + 1) && !adjective(k + 1)))) k++;
+            return k;
+        }
+
         /** Als er kam, … / Weil es regnet, …: the verb of the sentence after the comma, then its subject. */
         private void subordinateFirst(int o, int e, List<int[]> out) {
             if (!in(MOVABLE_CLAUSES, o)) return;
@@ -417,7 +545,7 @@ final class WordOrders {
             for (int i = o + 1; i < e && c < 0; i++) if (w.breakBefore(i)) c = i;
             if (c < 0 || !w.gap[c].contains(",") || !wholeClause(o, c)) return;
             Clause m = afterVerb(c, e);
-            if (m == null || m.end != e || m.subject == null) return;
+            if (m == null || m.end != e || m.subject == null || in(POINTS_ON, e - 1)) return;
             // Als Leila kam, lachte sie: turned round, "sie" would be somebody else
             boolean named = false;
             for (int i = o + 1; i < c; i++) named |= w.upper(i) && !p.get(i).equals("Sie");
@@ -531,7 +659,7 @@ final class WordOrders {
                         swaps(rest, rests);
                     } else insert(front, rest, rests);
                     for (List<Part> r : rests) for (List<Part> q : withSubject(f, r)) {
-                        if (tail && !sameEnd(q)) continue;
+                        if (tail && !sameEnd(q) && !lastAlone(q)) continue;
                         int[] o = join(range(a, a + lead), f == middleOnly ? new int[0] : f.pieces(), new int[]{v});
                         for (Part x : q) o = join(o, x.pieces());
                         if (seen.add(Arrays.toString(o))) out.add(o);
@@ -543,6 +671,13 @@ final class WordOrders {
             /** The last part of the clause is the last one here too. */
             private boolean sameEnd(List<Part> q) {
                 return !q.isEmpty() && q.get(q.size() - 1).to == end;
+            }
+
+            /** Seitdem weiß sie, dass … → Sie weiß seitdem, dass …: nothing but short pronouns stood before the comma. */
+            private boolean lastAlone(List<Part> q) {
+                if (front == null || q.isEmpty() || q.get(q.size() - 1) != front || subject.kind != Kind.PRONOUN || !early(front)) return false;
+                for (Part x : middle) if (!weak(x)) return false;
+                return true;
             }
 
             /** The subject after the verb (when it is not first): before or after the short pronouns when it is a noun. */
@@ -566,7 +701,7 @@ final class WordOrders {
 
             /** The subject may leave its place after the verb: it is sure where it ends. */
             private boolean subjectMoves() {
-                if (subject.loose) return false;
+                if (subject.loose || front.duration && low(subject.from).startsWith("kein")) return false;       // Drei Tage lang kam keine Antwort
                 boolean linking = verb(v, LINKING);
                 if (linking && subject.kind == Kind.NOUN && low(front.from).equals("hier")) return false;        // Hier ist deine PIN
                 // Heute ist Samstag. Da ist kein Käse. Überall sind Menschen: what there is stays after the verb
@@ -584,7 +719,7 @@ final class WordOrders {
                     case NOUN:
                         return x.accusative && !x.loose && (x.definite || x.possessive);
                     default:
-                        return false;
+                        return x.duration && low(x.from + 1).startsWith("ganze");       // Den ganzen Nachmittag ist er zu Hause geblieben
                 }
             }
 
@@ -608,7 +743,7 @@ final class WordOrders {
                 boolean linking = verb(v, LINKING);
                 switch (x.kind) {
                     case TIME:
-                        return !x.duration && !(x.to - x.from == 1 && in(NOT_TO_FRONT, x.from)) && !in(set("bis von zum"), x.from);
+                        return !x.duration && !(x.to - x.from == 1 && in(NOT_TO_FRONT, x.from)) && !in(set("bis von zum"), x.from) && !late(x, v);
                     case SENTENCE:
                         return !(x.to - x.from == 1 && in(NOT_TO_FRONT, x.from));
                     case PLACE:
@@ -618,12 +753,12 @@ final class WordOrders {
                         return others > 0 && !tail && !reflexive() && !verb(v, WITH_OWN) && knownWith(x);
                     case PRONOUN:
                         if (low(x.from).equals("das")) return x.accusative && subject.kind == Kind.PRONOUN && !linking && !shared && !tail;
-                        return in(DATIVE_PRONOUNS, x.from) && i == 0 && (verb(v, DATIVE_FIRST) && subject.kind == Kind.NOUN
+                        return in(DATIVE_PRONOUNS, x.from) && i == 0 && (verb(v, DATIVE_FIRST) && subject.kind == Kind.NOUN && (front == subject || known(subject))
                                 || verb(v, set("gehen")) && low(subject.from).equals("es"));
                     case NOUN:
                         // den Film habe ich gestern gesehen: a known thing, with more of the sentence after the verb
                         return x.accusative && !x.person && x.definite && !linking && others > 0 && !hasDative() && !reflexive() && !shared && !tail
-                                && (subject.kind == Kind.PRONOUN && !low(subject.from).equals("es") || subject.person);
+                                && (subject.kind == Kind.PRONOUN && !low(subject.from).equals("es") || subject.person && (known(subject) || in(TITLES, subject.from)));
                     default:
                         return false;
                 }
@@ -658,16 +793,20 @@ final class WordOrders {
                     places.add(k);
                     int j = k;
                     while (j < rest.size() && early(rest.get(j))) places.add(++j);
+                } else if (x.duration) {
+                    places.add(k);
                 } else {
                     int j = k;
+                    // Drei Tage später geht es Reza besser: es geht Reza …
+                    boolean person = verb(v, set("gehen")) && low(subject.from).equals("es") && j < rest.size() && rest.get(j).kind == Kind.NOUN;
                     if (early(x)) {
-                        places.add(j);
+                        if (!person) places.add(j);
                         // leider and a time either way (deshalb am Freitag, am Freitag deshalb); jetzt before a longer time
                         if (j < rest.size() && early(rest.get(j))) {
                             Part y = rest.get(j);
                             boolean shortFirst = y.to - y.from == 1 && x.kind == Kind.TIME && y.kind == Kind.TIME && x.to - x.from > 1;
                             if (shortFirst) places.clear();
-                            if (shortFirst || x.kind != y.kind && !fixedAdverb(y)) places.add(j + 1);
+                            if (shortFirst || x.kind != y.kind && !fixedAdverb(y) && !low(y.from).equals("zum")) places.add(j + 1);
                         }
                     } else {
                         // a place comes after a time (Er kauft heute dort Brot), but before zuerst
@@ -773,6 +912,11 @@ final class WordOrders {
             c.v = k;
             if (!middle(c, e)) return null;
             c.front = f;
+            // Es kamen viele Leute, Es kommt ein Mann: es only holds the first place
+            if (low(f.from).equals("es")) {
+                if (!agrees(k, new Part(f.from, f.to, Kind.NOUN))) return null;
+                for (Part x : c.middle) if (x.kind == Kind.NOUN && x.nominative && (!x.accusative || verb(k, ONLY_SUBJECT))) return null;
+            }
             boolean pronounAfter = !c.middle.isEmpty() && c.middle.get(0).kind == Kind.PRONOUN && c.middle.get(0).nominative && c.middle.get(0).from == k + 1;
             // Die Bank hat sie vergessen: either may be the subject
             if (pronounAfter && f.kind == Kind.NOUN && f.nominative && agrees(k, f) && in(set("sie es"), k + 1) && !p.get(k + 1).equals("Sie")) return null;
@@ -882,6 +1026,8 @@ final class WordOrders {
             boolean origin = pr.equals("aus") || pr.equals("von") || pr.equals("vom");
             if (phrase && (n.to - n.from < 2 || !preposition(n))) return;
             if (n.kind == Kind.TIME || n.kind == Kind.SENTENCE) {
+                // einen Termin am Donnerstag um neun Uhr: the hour goes with the day
+                if (time && n.loose) x.loose = true;
                 if (!origin) return;                                                // am Montag in der Schule: two parts
             } else if (time) {
                 // a date belongs to what it is the date of (einen Termin am Montag); with haben it is free
@@ -940,6 +1086,11 @@ final class WordOrders {
                     Part x = i + 1 < e ? noun(i + 1, e, true) : null;
                     return x == null ? (front ? null : new Part(i, i + 1, Kind.FIXED)) : new Part(i, x.to, Kind.FIXED);
                 }
+                // Schon am nächsten Morgen, Fast jeden Abend
+                if (front && in(set("schon fast noch"), i)) {
+                    Part g = i + 1 < e ? part(i + 1, e, false, false) : null;
+                    return g == null || g.kind != Kind.TIME || g.duration || g.to - g.from == 1 ? null : new Part(i, g.to, Kind.TIME);
+                }
                 if (PREPS.contains(t) || CONTRACTED.contains(t)) {
                     Part x = phrase(i, e);
                     if (x != null) return x;
@@ -955,7 +1106,7 @@ final class WordOrders {
                 }
                 if (SENTENCE_ADVERBS.contains(t)) return new Part(i, i + 1, Kind.SENTENCE);
                 if (PLACE_ADVERBS.contains(t)) return new Part(i, i + 1, Kind.PLACE);
-                if (front && in(set("dafür damit dabei"), i)) return new Part(i, i + 1, Kind.SENTENCE);
+                if (front && in(set("dafür damit"), i)) return new Part(i, i + 1, Kind.SENTENCE);
                 if (front && in(set("zusammen gemeinsam langsam vorsichtig"), i)) return new Part(i, i + 1, Kind.WITH);
                 if (front && NOT_TO_MIDDLE.contains(t)) return new Part(i, i + 1, Kind.SENTENCE);
                 Part pro = pronoun(i, e, front);
@@ -1377,7 +1528,7 @@ final class WordOrders {
             boolean time = TIME_NOUNS.contains(h) || DAYS.contains(h);
             switch (t) {
                 case "am": case "an": case "im": case "in":
-                    if (time && (dative || det.equals(h) || number(k)) && !(t.equals("in") && set("zeit arbeit").contains(h) && !dative)) x.kind = Kind.TIME;
+                    if (time && (dative || det.equals(h) || number(k) || det.equals("den") && in(set("nächsten letzten ersten"), k + 1) && set("tagen wochen monaten jahren stunden minuten").contains(h)) && !(t.equals("in") && set("zeit arbeit").contains(h) && !dative)) x.kind = Kind.TIME;
                     else if (time) x.kind = Kind.FIXED;
                     else if (dative || t.equals("in") && k == head && place(head)) x.kind = Kind.PLACE;
                     else if (t.equals("in") && k == head && name(head)) x.kind = Kind.PLACE;
@@ -1396,7 +1547,7 @@ final class WordOrders {
                     if (time || EVENTS.contains(h)) x.kind = Kind.TIME;
                     break;
                 case "zum":
-                    if (set("frühstück mittagessen abendessen schluss geburtstag").contains(h)) x.kind = Kind.TIME;
+                    if (set("frühstück mittagessen abendessen schluss geburtstag mal").contains(h)) x.kind = Kind.TIME;
                     break;
                 case "seit": case "während": case "ab":
                     x.kind = Kind.TIME;
@@ -1438,7 +1589,7 @@ final class WordOrders {
         /** Where a clock time that starts at i ends: halb acht, zehn Uhr, Viertel nach neun, 8 30 Uhr; i when there is none. */
         private int clock(int i, int e) {
             int k = i;
-            if (k < e && in(set("kurz genau etwa ungefähr"), k)) k++;
+            if (k < e && in(set("kurz genau etwa ungefähr punkt"), k)) k++;
             if (k < e && in(set("vor nach"), k) && k > i) k++;
             boolean any = false;
             while (k < e && !(k > i && w.breakBefore(k) && !w.gap[k].contains(":"))) {
@@ -1465,7 +1616,7 @@ final class WordOrders {
 
     // ------------------------------------------------------------------ English
 
-    private static final Set<String> E_SUBJECTS = set("i you he she it we they there everyone everybody someone somebody nobody everything something nothing");
+    static final Set<String> E_SUBJECTS = set("i you he she it we they there everyone everybody someone somebody nobody everything something nothing");
     private static final Set<String> E_DETERMINERS = set("a an the my your his her its our their this that these those some every each no all both many most two three four five six");
     private static final Set<String> E_UNITS = set("day week month year night morning afternoon evening summer winter spring autumn weekend "
             + "monday tuesday wednesday thursday friday saturday sunday");
@@ -1479,7 +1630,7 @@ final class WordOrders {
     private static final Set<String> E_AFTER = set("work school lunch dinner breakfast class dessert that");
     private static final Set<String> E_BE = set("am is are was were");
     private static final Set<String> E_MODALS = set("can could will would should must may might");
-    private static final Set<String> E_SAYING = set("say says said ask asks asked answer answers answered reply replies replied explain explains explained "
+    static final Set<String> E_SAYING = set("say says said ask asks asked answer answers answered reply replies replied explain explains explained "
             + "shout shouts shouted whisper whispers whispered add adds added joke jokes joked write writes wrote think thinks thought repeat repeats "
             + "repeated admit admits admitted warn warns warned suggest suggests suggested");
     /** Words that open another clause: what stands before or after it does not belong to the whole sentence for sure. */
@@ -1531,7 +1682,24 @@ final class WordOrders {
             return out;
         }
 
-        int[] subjectVerb() {
+        int[] time() {
+            int e = p.size();
+            if (OrderHelp.units(w).size() > 1) return null;
+            int last = lastTime(0, e), first = time(0, e);
+            return last < e ? new int[]{last, e} : first > 0 && first < e && simple(first, e) ? new int[]{0, first} : null;
+        }
+
+        List<int[]> subjectVerbs() {
+            List<int[]> out = new ArrayList<>();
+            int[] first = subjectVerb();
+            if (first != null) out.add(first);
+            // … and she goes, … because they were: the next clause, when its subject is a pronoun
+            for (int i = 1; i + 2 < p.size(); i++) if (in(set("and but so because when if although while"), i) && in(E_SUBJECTS, i + 1) && verbForm(i + 2)
+                    && !w.breakBefore(i + 1) && (first == null || first[2] < i)) out.add(new int[]{i + 1, i + 2, i + 2});
+            return out;
+        }
+
+        private int[] subjectVerb() {
             for (int[] u : OrderHelp.units(w)) {
                 int s = u[0], e = u[1];
                 boolean question = w.gap[e].indexOf('?') >= 0;
@@ -1647,7 +1815,7 @@ final class WordOrders {
             // Yesterday I went to the cinema: the time last
             int t = time(s, e);
             if (t == s) t = place(s, e);
-            if (t > s && t < e && starts(t) && simple(t, e)) {
+            if (t > s && t < e && (starts(t) || w.gap[t].contains(",")) && simple(t, e)) {
                 int last = lastTime(t, e);
                 boolean clock = last < e && low(last).equals("at");
                 if ((last == e || clock) && !in(E_BE, e - 1)) out.add(join(range(t, e), range(s, t)));
@@ -1701,8 +1869,9 @@ final class WordOrders {
                 if (i > a && (w.breakBefore(i) || in(set("i he she we they it's he's she's i'm"), i) && !low(i - 1).equals("and"))) return false;
                 if (i > a && low(i).equals("it") && (in(E_BE, i + 1) || i + 1 < b && low(i + 1).endsWith("ed"))) return false;
                 if (in(E_CLAUSES, i) && !(i == a && low(i).equals("that"))) return false;
-                if (low(i).equals("and") && !in(E_DETERMINERS, i + 1) && !(w.upper(i + 1) && w.upper(i - 1))) return false;
-                if (low(i).equals("to") && i + 1 < b && i > a && !in(E_TO, i - 1) && !in(E_DETERMINERS, i + 1) && !w.upper(i + 1) && verb(i + 1)) return false;
+                // her passport and student card: two things; not … and showed her
+                if (low(i).equals("and") && !in(E_DETERMINERS, i + 1) && !(w.upper(i + 1) && w.upper(i - 1)) && !(i + 1 < b && noun(i + 1) && !verb(i + 1))) return false;
+                if (low(i).equals("to") && i + 1 < b && i > a && !in(E_TO, i - 1) && !in(set("begin begins began start starts started"), i - 1) && !in(E_DETERMINERS, i + 1) && !w.upper(i + 1) && verb(i + 1)) return false;
                 if (i > a && low(i).endsWith("ing") && !in(E_BE, i - 1) && !in(set("something nothing everything interesting boring living during"), i)
                         && !(d != null && Course.firstPos(d.find(p.get(i))).startsWith("noun"))) return false;                     // a meeting on Monday
             }

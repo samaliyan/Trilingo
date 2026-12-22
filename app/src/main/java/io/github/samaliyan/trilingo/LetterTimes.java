@@ -31,7 +31,11 @@ final class LetterTimes {
 
     /** A pattern (small and capital letters alike) whose {@code \\b} means the same on every machine. */
     static Pattern words(String s) {
-        return Pattern.compile(BORDER.matcher(s).replaceAll(Matcher.quoteReplacement(ENDS)).replace("\\b", STARTS), CI);
+        return words(s, CI);
+    }
+
+    static Pattern words(String s, int flags) {
+        return Pattern.compile(BORDER.matcher(s).replaceAll(Matcher.quoteReplacement(ENDS)).replace("\\b", STARTS), flags);
     }
 
     static final String[] MONTH = {"Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September",
@@ -66,7 +70,7 @@ final class LetterTimes {
      * kann nicht" / "bewilligt werden", "bis zum" / "15.03.2027"). Headings, addresses and lists keep their own lines.
      */
     static String unwrap(String text) {
-        String[] ls = text.replace("\r\n", "\n").replace('\r', '\n').replace("\u00AD", "").split("\n", -1);
+        String[] ls = GLUED.matcher(text.replace("\r\n", "\n").replace('\r', '\n').replace("\u00AD", "")).replaceAll("$1 $2").split("\n", -1);
         StringBuilder b = new StringBuilder(text.length());
         String before = "";                      // the line (as joined so far) the next one may go on from
         for (int i = 0; i < ls.length; i++) {
@@ -81,6 +85,27 @@ final class LetterTimes {
             b.append(l);
         }
         return b.toString();
+    }
+
+    /** Words the camera ran together: "biszum 15.01.2027". */
+    private static final Pattern GLUED = words("\\b(bis|spätestens)(zum|zur|spätestens|einschließlich|am)\\b");
+    /** A date as the camera may misread it: O for 0, l or I for 1, a comma for a dot ("15.O1.2027", "l5.01.2027", "15,01,2027"). */
+    private static final Pattern MISREAD = Pattern.compile("(?<![\\p{L}\\p{N}.,/-])([0-9OolI|]{1,2})([.,]\\s?)([0-9OolI|]{1,2})([.,]\\s?)([12lI|][09Oo][0-9OolI|]{2}|[0-9OolI|]{2})(?![\\p{L}\\p{N}]|[.,/-][0-9])");
+
+    /** {@code t} with the misread dates in it put right, letter for letter: every place in it stays the same. */
+    private static String readAgain(String t) {
+        StringBuilder b = null;
+        Matcher m = MISREAD.matcher(t);
+        while (m.find()) {
+            String as = m.group(), y = m.group(5);
+            if (as.matches("[0-9. \\n]+") || !as.matches("(?s).*[0-9].*") || y.length() == 2 && as.indexOf(',') >= 0) continue;
+            String now = as.replaceAll("[Oo]", "0").replaceAll("[lI|]", "1").replace(',', '.');
+            Matcher d = DAY_MONTH.matcher(now);
+            if (!d.find() || d.end() != now.length() || dateOf(read(d)) == null) continue;
+            if (b == null) b = new StringBuilder(t);
+            b.replace(m.start(), m.end(), now);
+        }
+        return b == null ? t : b.toString();
     }
 
     private static final int NEW_LINE = 0, SPACE = 1, NO_HYPHEN = 2, HYPHEN = 3;
@@ -157,6 +182,8 @@ final class LetterTimes {
         private final List<int[]> at = new ArrayList<>();
         private final List<String> own = new ArrayList<>();
         private final Set<Integer> noYear = new HashSet<>();
+        /** Dates put right after the camera ({@link #readAgain}), with what was read. */
+        private final java.util.Map<Integer, String> misread = new java.util.HashMap<>();
 
         private Text(String s, LocalDate written, LocalDate invoice) {
             this.s = s;
@@ -180,6 +207,12 @@ final class LetterTimes {
         /** Whether the date that starts here has its year from the app, not from the letter. */
         boolean yearAdded(int start) {
             return noYear.contains(start);
+        }
+
+        /** What the camera read where the date that starts here stands ("15.O1.2027"); empty when it was a plain date. */
+        String misread(int start) {
+            String s = misread.get(start);
+            return s == null ? "" : s;
         }
     }
 
@@ -216,7 +249,8 @@ final class LetterTimes {
                     .replace("DATE", "[0-9]{1,2}\\.\\s?(?:[0-9]{1,2}\\.|" + MONTH_WORD.replaceFirst("\\(", "(?:") + "\\.?)\\s?[0-9]{2,4}")
                     + "|^[\\p{L} -]{2,30},\\s*(?:den\\s+)?[0-9]{1,2}\\.\\s?[0-9]{1,2}\\.\\s?[0-9]{4}(?=\\s+Sehr geehrte)");
     /** The word right before a date in such a line that makes it another date: "bis 15.03.2027", "Termin am …". */
-    private static final Pattern NOT_LETTER_DATE = words("\\b(?:bis|am|zum|vom|ab|seit|frist|termin|fällig\\p{L}*|geboren|geb|spätestens|und|gültig)\\b");
+    private static final Pattern NOT_LETTER_DATE = words("\\b(?:bis|am|zum|vom|ab|seit|frist|termin|fällig\\p{L}*|geboren|geb|spätestens|und|gültig|ihre?|\\p{L}*antrag|\\p{L}*bescheid|\\p{L}*termin\\p{L}*|widerspruch|einspruch|kündigung|bewerbung|eingang\\p{L}*|eingegangen|"
+            + "\\p{L}*unfall|\\p{L}*schaden|\\p{L}*zahlung\\p{L}*|\\p{L}*buchung\\p{L}*|lieferung|gespräch|fälligkeit|beginn|ende|rate)\\b");
     private static final Pattern INVOICE_DATE = words("\\b(?:rechnungsdatum\\s*:?\\s*|rechnung\\s+(?:nr\\.\\s*\\S+\\s+)?vom\\s+)(?=[0-9])");
     private static final Pattern PAST = words("\\b(?:war|waren|wurden?|hatten?|haben|hat|gewesen|erschienen|erhalten|eingegangen)\\b");
     private static final Pattern PAST_DATE = words("\\b(?:vom|seit(?:\\s+dem)?)\\s*(?:" + DAY_WORD + "[.,]*\\s*(?:den|dem)?\\s*)?$");
@@ -229,7 +263,8 @@ final class LetterTimes {
      * ("vom 10.03. bis 14.03.2027"), else the one in which the day comes next after the letter was written (a "vom …" or
      * "seit …": came last before it), and when the letter has no date of its own, the nearest such day to {@code today}.
      */
-    static Text complete(String t, LocalDate today) {
+    static Text complete(String scanned, LocalDate today) {
+        String t = readAgain(scanned);
         LocalDate written = letterDate(t, today), invoice = null;
         Matcher iv = INVOICE_DATE.matcher(t);
         if (iv.find()) {
@@ -265,6 +300,7 @@ final class LetterTimes {
         List<int[]> at = new ArrayList<>();
         List<String> own = new ArrayList<>();
         List<Integer> added = new ArrayList<>();
+        java.util.Map<Integer, String> misread = new java.util.HashMap<>();
         int p = 0;
         LocalDate last = null;
         int lastTo = -1;
@@ -284,17 +320,18 @@ final class LetterTimes {
             if (d == null) continue;
             last = d;
             lastTo = f.to;
-            String as = t.substring(f.from, f.to), full = String.format(Locale.ROOT, "%02d.%02d.%d", d.getDayOfMonth(), d.getMonthValue(), y);
+            String as = t.substring(f.from, f.to), seen = scanned.substring(f.from, f.to), full = String.format(Locale.ROOT, "%02d.%02d.%d", d.getDayOfMonth(), d.getMonthValue(), y);
             // (a date written in full stays as it is, with its month's name)
             boolean whole = f.year != 0 && !f.lastDay && as.matches("[0-9]{1,2}\\.\\s?(?:[0-9]{1,2}\\.\\s?[0-9]{2,4}|(?:Januar|Jänner|Februar|März|Maerz|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)\\s+[0-9]{4})");
-            if (whole) continue;
+            if (whole && seen.equals(as)) continue;
             if (!as.matches("[0-9./ -]+") || f.lastDay) full = d.getDayOfMonth() + ". " + MONTH[d.getMonthValue() - 1] + " " + y;
             b.append(t, p, f.from);
             int start = b.length();
             b.append(full);
             if (f.stop) b.append('.');
             at.add(new int[]{start, b.length()});
-            own.add(as);
+            own.add(seen);
+            if (!seen.equals(as)) misread.put(start, seen);
             if (f.year == 0) added.add(start);
             p = f.to;
         }
@@ -303,6 +340,7 @@ final class LetterTimes {
         out[0].at.addAll(at);
         out[0].own.addAll(own);
         out[0].noYear.addAll(added);
+        out[0].misread.putAll(misread);
         return out[0];
     }
 
@@ -439,7 +477,10 @@ final class LetterTimes {
                 || PAST.matcher(before + " " + after).find() && !before.matches("(?isu).*\\b(?:bis|spätestens)\\b.*");
         int y = base.getYear();
         LocalDate d = make(f, y);
-        while (d == null) d = make(f, ++y);                    // 29 February
+        if (d == null) {                                       // 29 February: only when next year has one
+            if (make(f, y + 1) == null || make(f, y + 1).toEpochDay() - base.toEpochDay() > 366) return y;
+            d = make(f, ++y);
+        }
         long days = d.toEpochDay() - base.toEpochDay();
         if (past) return days > 0 ? y - 1 : y;
         // (no date in the letter: a day of the last weeks is this year's, gone by, not next year's)
@@ -493,11 +534,14 @@ final class LetterTimes {
         final int from, start, end;
         /** Its last day counted from the letter's (or the invoice's) own date; null when that date is not known. */
         final LocalDate day;
+        /** The date {@link #day} is counted from. */
+        final LocalDate base;
 
-        Period(String text, int from, LocalDate day, int start, int end) {
+        Period(String text, int from, LocalDate day, LocalDate base, int start, int end) {
             this.text = text;
             this.from = from;
             this.day = day;
+            this.base = base;
             this.start = start;
             this.end = end;
         }
@@ -512,21 +556,26 @@ final class LetterTimes {
             + "Rechnungszugang|Datum|Briefdatum|Ausstellung|Verkündung|Kenntnis\\p{L}*)";
     private static final Pattern PERIOD = words(
             "\\b(?:(?:innerhalb|binnen|innert)\\s+(?:(?:von|der|den|einer|gesetzlichen|gesetzten|nächsten|kommenden|folgenden|frist|zahlungsfrist|widerspruchsfrist|einspruchsfrist|klagefrist|"
-                    + "spätestens|längstens|höchstens|maximal|nur)\\s+){0,5}"
+                    + "spätestens|längstens|höchstens|maximal|nur|weiteren?|weiterer|notfrist)\\s+){0,5}"
                     + "|in\\s+den\\s+(?:nächsten|kommenden|folgenden)\\s+"
-                    + "|(?:(?<!\\p{L})|(?<=zahlungs|einspruchs|widerspruchs|klage|abgabe|einreichungs|rückmelde|antwort|nach|melde))frist(?:\\s+(?:von|beträgt|ist|läuft)|\\s*:)\\s+(?:nur\\s+|noch\\s+)?"
+                    // ("Die Frist für die Einlegung eines Einspruchs beträgt einen Monat")
+                    + "|(?<!\\p{L})\\p{L}*frist(?:[^.;:\\n]{0,70}\\s(?:von|beträgt|ist|sind|läuft)|\\s*:)\\s+(?:(?:nur|noch|jeweils|weiteren?|insgesamt)\\s+){0,2}"
+                    // "Der Einspruch ist innerhalb …" is above; "Widerspruch: 1 Monat"
+                    + "|\\b(?:widerspruch|einspruch|klage|berufung)\\s*:\\s*"
                     + "|zahlungsziel\\s*(?::|von|beträgt)?\\s*|zahlbar\\s+(?:in|nach|binnen)?\\s*|ablauf\\s+(?:von\\s+)?)" + COUNT + "[^.\\n]{0,60}\\p{L}*"
                     + "|\\b" + COUNT + "(?:" + START + "|\\s+(?:netto|Zeit)\\b)[^.\\n]{0,40}\\p{L}*");
     /** Times nobody has to act in: the notice period in a contract, how long papers are kept. */
-    private static final Pattern NO_TIME_TO_ACT = words("\\b(?:kündigungsfrist|aufbewahrungsfrist|verjährungsfrist|lieferfrist|lieferzeit|bearbeitungszeit|garantie|gewährleistung)\\p{L}*[^.;]{0,30}$");
+    private static final Pattern NO_TIME_TO_ACT = words("\\b(?:kündigungsfrist|aufbewahrungsfrist|verjährungsfrist|lieferfrist|lieferzeit|bearbeitungszeit|garantie|gewährleistung|vertragslaufzeit|laufzeit)\\p{L}*\\b[^.;]{0,30}$");
+    /** Papers thrown away, a contract that goes on: "werden nach Ablauf von sechs Monaten gelöscht". */
+    private static final Pattern AFTER_IT = words("\\bnach\\s+ablauf\\b.*\\b(?:gelöscht|löschen|vernichtet|vernichten|verlängert|zurückgeschickt|aufbewahrt)\\b|\\b(?:gelöscht|löschen|vernichtet|vernichten|verlängert)\\b.*\\bnach\\s+ablauf\\b|\\bkündig\\p{L}*\\b.*\\bmit\\s+einer\\s+(?:kündigungs)?frist\\s+von\\b");
     private static final Pattern OFFICE_ACTS = words(
             "\\b(?:wir|ich)\\s+(?:\\p{L}+\\s+){0,2}(?:melden|bearbeiten|prüfen|senden|schicken|überweisen|zahlen|erstatten|informieren|antworten|liefern|entscheiden|setzen|kommen|teilen|werden|buchen)\\b"
-                    + "|\\b(?:melden|bearbeiten|senden|schicken|überweisen|erstatten|informieren|antworten|liefern|entscheiden|setzen|kommen|teilen|werden|buchen)\\s+wir\\b"
+                    + "|\\b(?:melden|bearbeiten|senden|schicken|überweisen|erstatten|informieren|antworten|liefern|entscheiden|setzen|kommen|teilen|werden|buchen)\\s+wir\\b|\\b(?:wir|ich)\\b[^.;]*\\bklagen\\b"
                     + "|\\b(?:erhalten|bekommen)\\s+sie\\b|\\bsie\\s+(?:erhalten|bekommen)\\b|\\b(?:wird|werden)\\b[^.;]*\\b(?:ausgezahlt|geliefert|zugesandt|zugeschickt|bearbeitet|gutgeschrieben|erstattet)\\b");
     /** Something the reader has to do or may do: then the time is the reader's. */
     private static final Pattern READER_ACTS = words(
             "\\bbitte\\b|\\bbitten\\b|\\bmüssen\\s+sie\\b|\\bsie\\s+müssen\\b|\\bhaben\\s+sie\\b|\\bsie\\s+haben\\b|\\p{L}+en\\s+sie\\s+(?!eine\\s+antwort)(?:[^.;]*\\b(?:ein|ab|zurück|vor|mit|an|uns)\\b)|widerspr\\p{L}*|einspr\\p{L}*|klage\\b|erinnerung\\b|"
-                    + "\\bzahlen\\s+sie\\b|\\büberweisen\\s+sie\\b|aufgefordert|zu\\s+(?:zahlen|verlassen|begleichen)|\\bnachzuweisen\\b|einzureichen|\\bnicht\\s+innerhalb\\b|andernfalls|sonst\\b");
+                    + "\\bzahlen\\s+sie\\b|\\büberweisen\\s+sie\\b|aufgefordert|zu\\s+(?:zahlen|verlassen|begleichen)|\\bnachzuweisen\\b|einzureichen|\\bsetzen?\\s+(?:wir|ich)\\s+ihnen\\b|\\b(?:wir|ich)\\s+setzen?\\s+ihnen\\b|\\bihnen\\b[^.;]*\\bfrist\\b[^.;]*\\bgesetzt\\b|\\bnicht\\s+innerhalb\\b|andernfalls|sonst\\b");
     /** "Da Sie nicht innerhalb von 14 Tagen geantwortet haben": told about a time gone by. */
     private static final Pattern GONE_BY = words("(?s)^(?!.*\\b(?:wenn|falls|sofern|sollten|soweit)\\b).*\\bnicht\\s+(?:innerhalb|binnen)\\b[^.;,]*\\b(?:haben|hat|wurden?|worden)\\b");
 
@@ -540,7 +589,8 @@ final class LetterTimes {
             at = m.start() + 1;
             int[] s = sentenceOf(sentences, m.start());
             String sentence = s == null ? m.group() : t.substring(s[0], s[1]);
-            if (s != null && NO_TIME_TO_ACT.matcher(t.substring(s[0], m.start())).find()) continue;
+            // (the word may stand in the match itself: "Die Kündigungsfrist beträgt drei Monate")
+            if (NO_TIME_TO_ACT.matcher(t.substring(s == null ? m.start() : s[0], m.start(m.group(1) != null ? 1 : 3))).find() || AFTER_IT.matcher(sentence).find()) continue;
             boolean first = m.group(1) != null;
             // (the whole of the last word only; and not into the next sentence)
             String p = text.shown(m.start(), s == null ? m.end() : Math.min(m.end(), s[1])).trim().replaceAll("\\s+", " ").replaceAll(",\\s+(?:und|aber|sonst|oder)\\b.*$|[,;.?!]+$", "");
@@ -551,7 +601,7 @@ final class LetterTimes {
             if (known) continue;
             int from = from(p, sentence);
             LocalDate base = from == Period.INVOICE && text.invoice != null ? text.invoice : text.written;
-            out.add(new Period(p, from, base == null ? null : plus(base, count(m.group(first ? 1 : 3)), m.group(first ? 2 : 4)), m.start(), m.end(first ? 2 : 4)));
+            out.add(new Period(p, from, base == null ? null : plus(base, count(m.group(first ? 1 : 3)), m.group(first ? 2 : 4)), base, m.start(), m.end(first ? 2 : 4)));
         }
         return out;
     }
@@ -599,18 +649,29 @@ final class LetterTimes {
 
     private static final String UNTIL_WHAT = "(?:(?:spätestens|zum|zur|einschließlich|Ende|Anfang|Mitte|des|der|dieses|dieser|nächste[nrs]?|kommende[nrs]?|diese[nrs]?|Monats|den|dem)\\s+)*"
             + "(?:" + DAY_NAME + "|Wochenende|Monatsende|Monatsanfang|Monats|Monat|Woche|Jahresende|Jahres|Quartals\\p{L}*|KW|Kalenderwoche|" + MONTH_WORD + "|morgen|übermorgen|Ostern|Weihnachten|\\p{L}*ferien|"
-            + "Schuljahres\\p{L}*|Semester\\p{L}*|Ablauf|[0-9]{1,2}\\s?[./-]\\s?[0-9]{1,2})";
+            + "Schuljahres\\p{L}*|Semester\\p{L}*|Ablauf|[0-9]{1,2}\\s?[./-]\\s?[0-9]{1,2}|(?:(?:erst|zweit|dritt|viert|fünft|sechst|siebt|acht|neunt|zehnt|elft|zwölft)|\\p{L}+(?:zehnt|zigst|ßigst))en\\s+" + MONTH_WORD
+            // (a day the camera spoilt: "bis zum 15.O1.2O27", "bis zum 3. Werktag"; not an age, a floor, a page)
+            + "|(?<=zum\\s)(?=[^\\s]*[0-9])[^\\s]+(?!\\s*(?:lebensjahr|geburtstag|stock|obergeschoss|kapitel|prozent|euro|€|%|uhr))|[0-9]{1,2}\\.\\s*(?:werktag|tag|kalenderwoche|woche)\\p{L}*)";
     private static final Pattern STRONG = words(
             // ("bis Freitag", not "Montag bis Freitag", "Januar bis März", "8 bis 12 Uhr")
             "(?<!tags?\\s|tags?,\\s|woch\\s|(?:Mo|Di|Mi|Do|Fr)\\.?\\s|[0-9]\\s|Uhr\\s|(?:uar|ärz|ril|Mai|uni|uli|ust|ber)\\s)\\bbis\\s+" + UNTIL_WHAT
                     + "(?![^.;\\n]{0,12}\\bUhr\\b)|\\bspätestens\\b|\\b(?:innerhalb|binnen)\\b(?!\\s+(?:der\\s+(?:wohnung|stadt|familie|eu|europäischen)|des\\s+(?:hauses|gebäudes)|deutschlands|von\\s+deutschland))|\\bvor\\s+(?:dem|der)\\s+Ablauf\\b"
-                    + "|\\b(?:einsende|anmelde|bewerbungs|abgabe)schluss\\b"
+                    + "|\\b(?:einsende|anmelde|bewerbungs|abgabe)schluss\\b|\\bletzte[rn]?\\s+tag\\b|\\bmonatsfrist\\b"
+                    + "|\\b(?:bitten?|müssen|sollten)\\b[^.;\\n]*\\b(?:(?:noch\\s+)?vor\\s+(?:weihnachten|ostern|neujahr|pfingsten|jahresende|monatsende|den\\s+\\p{L}*ferien)|in\\s+der\\s+[0-9]{1,2}\\.\\s*(?:kalenderwoche|kw)|zum\\s+(?:monatsende|jahresende|quartalsende))\\b"
                     // "Bitte senden Sie den Bogen Mitte März zurück", "Bitte stimmen Sie bis dahin zu"
                     + "|\\b(?:bitten?|müssen|sollten)\\b[^.;\\n]*\\b(?:bis\\s+dahin|(?:Anfang|Mitte|Ende)\\s+(?:(?:des|der|nächste[nrs]?|kommende[nrs]?|dieses|dieser)\\s+)*(?:Monats|Woche|Jahres|" + MONTH_WORD + "))\\b");
     private static final Pattern WEAK = words(
             "\\b(?:umgehend|unverzüglich|schnellstmöglich|baldmöglichst|(?<!ab\\s)sofort|fristgerecht|fristgemäß|rechtzeitig|fällig)\\b|\\bso\\s+(?:bald|schnell)\\s+wie\\s+möglich\\b"
                     + "|(?<!kündigungs|aufbewahrungs|verjährungs|liefer)frist(?:en)?\\b");
     private static final Pattern WEAK_NOT = words("kündig|\\bnicht\\s+(?:fristgerecht|fristgemäß|rechtzeitig)\\s+(?:gestellt|eingegangen|eingereicht|gezahlt|bezahlt|erschienen)|\\bwir\\b[^.;]*\\b(?:umgehend|sofort|unverzüglich)\\b|\\b(?:umgehend|sofort|unverzüglich)\\s+(?:bei\\s+ihnen|nach\\s+eingang)");
+
+    /** A way to go against a decision; its time is never left out, whatever other days the letter names. */
+    private static final Pattern REMEDY = words("\\b(?:widerspruch\\p{L}*|widersprechen|einspruch\\p{L}*|klage|klageerwiderung|klageerhebung|berufung|beschwerde|revision|rechtsbehelf\\p{L}*|rechtsmittel|angefochten|anfechten|verteidig\\p{L}*)\\b");
+    private static final Pattern A_TIME = words("\\b" + COUNT + "|\\b(?:monatsfrist|wochenfrist|jahresfrist)\\b");
+    /** "Gegen diesen Bescheid ist der Einspruch gegeben": a way to go against it, but no time named with it. */
+    private static final Pattern MAY_OBJECT = words("\\bgegen\\s+(?:diese[nrs]?|den|die|das)\\b.*\\b(?:widerspruch|einspruch|klage|berufung|beschwerde|revision)\\b|\\b(?:widerspruch|einspruch|klage|berufung|beschwerde)\\b.*\\b(?:zulässig|statthaft|gegeben|möglich|erhoben\\s+werden|eingelegt\\s+werden|angefochten\\s+werden)\\b|\\bmit\\s+dem\\s+einspruch\\s+angefochten\\b");
+    private static final Pattern NOT_THIS_TIME = words("\\b(?:kündigungsfrist|aufbewahrungsfrist|verjährungsfrist|lieferfrist)\\p{L}*");
+    private static final Pattern A_FRIST = words("\\b\\p{L}*frist\\b");
 
     /**
      * Sentences that speak of a deadline the app could not read ("bis Mitte März", "umgehend"): shown as they stand.
@@ -619,8 +680,19 @@ final class LetterTimes {
      */
     static List<String> maybe(Text text, List<Integer> taken, boolean any) {
         List<String> out = new ArrayList<>();
+        String object = null;
+        boolean objectTimed = false;
         for (int[] s : sentences(text.s)) {
             String x = text.s.substring(s[0], s[1]);
+            boolean own = false, remedy = REMEDY.matcher(x).find(), timed = A_TIME.matcher(x).find();
+            for (int at : taken) if (at >= s[0] && at < s[1]) own = true;
+            if (remedy && (own || timed)) objectTimed = true;
+            if (remedy && object == null && MAY_OBJECT.matcher(x).find()) object = shown(text, s);
+            if (timed && !own && (remedy || A_FRIST.matcher(x).find() && !NOT_THIS_TIME.matcher(x).find()) && !AFTER_IT.matcher(x).find() && !GONE_BY.matcher(x).find()) {
+                String y = shown(text, s);
+                if (!out.contains(y)) out.add(0, y);
+                continue;
+            }
             boolean theirs = OFFICE_ACTS.matcher(x).find() && !READER_ACTS.matcher(x).find() || GONE_BY.matcher(x).find(), strong = false, has = false;
             Matcher m = STRONG.matcher(x);
             while (!theirs && m.find()) {
@@ -630,10 +702,16 @@ final class LetterTimes {
             }
             for (int at : taken) if (at >= s[0] && at < s[1]) has = true;
             if (!strong && (has || any || !WEAK.matcher(x).find() || WEAK_NOT.matcher(x).find())) continue;
-            String shown = text.shown(s[0], s[1]).trim().replaceAll("\\s+", " ");
-            if (shown.length() > 220) shown = shown.substring(0, 220).trim() + " …";
+            String shown = shown(text, s);
             if (out.size() < 4 && !out.contains(shown)) out.add(shown);
         }
+        if (object != null && !objectTimed && !out.contains(object)) out.add(0, object);
         return out;
+    }
+
+    /** The sentence {@code s} as the letter has it, in one line and not too long. */
+    static String shown(Text text, int[] s) {
+        String shown = text.shown(s[0], s[1]).trim().replaceAll("\\s+", " ");
+        return shown.length() > 220 ? shown.substring(0, 220).trim() + " …" : shown;
     }
 }

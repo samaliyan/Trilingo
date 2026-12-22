@@ -1484,3 +1484,2212 @@ Wasser trinken!
 Deutsch lernen und Freunde treffen.
 Tippe eine Null, um zum Anfang der Zeile zu gelangen.
 Standardmäßig kann das Plug-in eine Liste sein.
+Ich gebe ihn den Kindern.
+Wo ist der Ball? Ich habe ihn den Kindern gegeben.
+Er hat ihn den Gästen empfohlen.
+Sie schenkt ihn den Nachbarn.
+Können denn die Kinder schwimmen?
+Dürfen denn die Kinder mitkommen?
+Wollen denn die Eltern kommen?
+Das können aber die Kinder machen.
+Jetzt müssen aber die Kinder schlafen.
+Vor dem Essen die Hände waschen!
+Nach dem Kochen die Nudeln abgießen.
+Am Abend die Blumen gießen.
+Nach der Schule die Kinder abholen
+Heute die Rechnung bezahlen!
+Morgen das Auto waschen.
+Übersetzen Sie den Text.
+Wiederholen Sie bitte.
+Unterschreiben Sie hier.
+Unterstreichen Sie die Verben.
+Überlegen Sie kurz.
+Überprüfen Sie die Antworten.
+Umschreiben Sie das Wort.
+Bitte übernehmen Sie die Kosten.
+Bitte unterstützen Sie uns.
+Das hat einige Mühe gekostet.
+Das hat einige Überwindung gekostet.
+Es gab einige Aufregung.
+Dafür braucht man einige Übung.
+Zwei Espresso, bitte.
+Zwei Cappuccino, bitte!
+Ich nehme zwei Radler.
+Zwei Pils und drei Weizen, bitte.
+Wir hatten zwei Schnaps.
+Zwei Döner mit allem!
+Das kostet zehn Pfennig.
+Man braucht zwei Esslöffel Zucker und eine Prise Salz.
+Er wohnt zwei Stock höher.
+Das Elsass kam 1918 zu Frankreich.
+Das Saarland kam 1957 zu Deutschland.
+Südtirol kam nach dem Krieg zu Italien.
+Er stellt immer viele Fragen in der Stunde.
+Sie hat eine Frage in der Stunde gestellt.
+Ich habe den Antrag in der Botschaft gestellt.
+Er stellte die Frage in dem Interview.
+Er legte eine Pause in der Mitte der Stunde ein.
+Ich weiß nicht, warum er hat gehen müssen.
+Ich weiß nicht, wie lange er hat warten müssen.
+Ich finde das Essen versalzen.
+Ich finde die Reaktion übertrieben.
+Wir fanden das Kind verletzt.
+Ich finde das Buch überschätzt.
+Ich finde die Frage berechtigt.
+Ich finde die Kinder begabt.
+Er scheint wie die Kinder zu leiden.
+Das Restaurant ist um die Ecke zu finden.
+Die Ausgaben sind um ein Drittel zu kürzen.
+Der Termin ist um eine Woche zu verschieben.
+Anna helfen Freunde beim Umzug.
+Lisa fehlen die Worte.
+Das Kind plagen Albträume.
+Das Problem lösen Experten.
+Reza gefallen Actionfilme.
+Er hat mir gewunken.
+Ich habe das Bild gegoogelt.
+Sie hat den ganzen Abend gechattet.
+Wir haben lange geskypt.
+Ich habe das Foto gepostet.
+Er hat das Programm gedownloadet.
+Ich habe die App upgedatet.
+Sie hat ihre Haare geföhnt.
+Er hat Kaffee gemahlen.
+Er hat Holz gespalten.
+Der Teig ist gegangen.
+Er ist gut gelaunt.
+Er ist mir nicht gut gesinnt.
+Ich bin nicht gewillt, das zu akzeptieren.
+Wenn ich mich recht erinnere, er wohnt in Köln.
+Was mich betrifft, ich komme gern mit.
+Wer mir hilft, dem danke ich.
+Je mehr Leute kommen, desto besser.
+Ob Regen oder Sonne, wir gehen raus.
+Der Film, der gestern lief, war super, der von heute nicht.
+Die Frau, die Deutsch lernt, kommt aus Syrien.
+Die Kinder, die Hunger haben, essen jetzt.
+Der Mann, der Kaffee trinkt, ist mein Onkel.
+Das ist die Frau, der das Auto gehört.
+Das ist der Junge, den die Lehrerin gelobt hat.
+Er nahm das Buch, das auf dem Tisch lag, und ging.
+Ich kenne die Frau, der er hilft.
+Der Hund, dem ich Futter gab, folgte mir.
+Meine Eltern besuchen heute meine Tante.
+Meine Tante besuchen heute meine Eltern.
+Den Kindern gefallen die Ferien.
+Der Frau tun die Füße weh.
+Der Oma schmeckt der Kuchen.
+Der Klasse fehlt ein Lehrer.
+Der Mutter geht es besser.
+Meiner Schwester geht es gut.
+Der Regierung fehlt das Geld.
+Der Firma droht die Pleite.
+Der Stadt fehlen Wohnungen.
+Sie ist Mutter zweier Kinder.
+Er ist der Vater dreier Töchter.
+Das ist das Auto meiner Eltern Freunde.
+Einer der Schüler fehlt.
+Eine der Schülerinnen fehlt.
+Eines der Kinder weint.
+Er ist einer der Lehrer.
+Das Zimmer der Mädchen ist oben.
+Die Mutter der Mädchen arbeitet.
+Der Trainer der Spieler ist sauer.
+Die Arbeit der Lehrer ist wichtig.
+Die Fragen der neuen Schüler waren gut.
+Das Gehalt der deutschen Lehrer ist hoch.
+Die Hälfte der alten Fenster ist kaputt.
+Der Besitzer der beiden Wagen ist unbekannt.
+Die Rechte der ausländischen Arbeiter werden geschützt.
+Das Ergebnis der letzten Tests war gut.
+Die Kosten der ersten Monate sind hoch.
+Viele der jungen Männer waren arbeitslos.
+Die meisten der alten Computer funktionieren noch.
+Der größte der drei Brüder heißt Ali.
+Der Preis der frischen Tomaten ist gestiegen.
+Die Stimmen der kleinen Vögel wecken mich.
+Wegen der vielen Fehler war der Lehrer enttäuscht.
+Trotz der kleinen Fehler ist der Text gut.
+Während der letzten Tage hat es geregnet.
+Aufgrund der neuen Regeln dürfen wir das nicht.
+Er ist trotz der schweren Koffer schnell.
+Ein Teil der alten Möbel wird verkauft.
+Er kennt die Namen der einzelnen Teilnehmer.
+Das Fell der jungen Tiger ist weich.
+Die Zimmer der kranken Kinder sind im ersten Stock.
+Die Eltern der beiden Mädchen kommen später.
+Sie fährt an der Mosel entlang.
+Köln liegt am Rhein, Passau an der Donau.
+Koblenz liegt an der Mosel.
+Bremen liegt an der Weser.
+Berlin liegt an der Spree.
+München liegt an der Isar.
+Prag liegt an der Moldau.
+Hannover liegt an der Leine.
+Wir standen an der Kreuzung.
+Er sitzt an der Bar.
+Sie studiert an der TU.
+Der von mir gekaufte Tisch ist kaputt.
+Die von ihm geschriebenen Bücher sind bekannt.
+Das von ihr gemalte Bild hängt im Museum.
+Der mir empfohlene Arzt hatte Urlaub.
+Der bei uns beliebte Tee ist teuer.
+Die mit ihr befreundete Nachbarin half.
+Der für sie wichtige Termin fiel aus.
+Das für ihn neue Land gefiel ihm.
+Der von ihr geliebte Mann starb.
+Der von ihr gekaufte Wagen steht vor dem Haus.
+Der aus ihr sprechende Zorn erschreckte uns.
+Dem von ihr gegründeten Verein geht es gut.
+Dass die Eltern und die bekannten Freunde der Familie kamen, freute uns.
+Ich weiß, dass das Bad und die Küche der Wohnung renoviert wurden.
+Er sagt, dass der Dom und das Museum mit den bekannten Bildern der Maler geschlossen sind.
+Sie erzählte, dass die Mutter und der Vater der Braut weinten.
+Es heißt, dass die Brücke und der Turm von einem bekannten Architekten der Stadt stammen.
+Ich glaube, dass der Chef und die verwandten Kollegen der Abteilung kommen.
+Er meint, dass Berlin und die umliegenden Orte in den bekannten Führern der Region stehen.
+Weil Peter und die Kinder der Nachbarn krank sind, fällt das Fest aus.
+Ich habe gelesen, dass das Schloss und der Park mit den gepflegten Wegen der Stadt gehören.
+Wir hörten, dass der König und die Königin von den erkrankten Kindern der Schule wussten.
+Man weiß, dass die Post und die Bank des Ortes von den bekannten Banken der Schweiz abhingen.
+Ich spreche mit den Mädchen.
+Er spielt mit den Mädchen im Hof.
+Sie spielt mit den Kätzchen.
+Er liest den Kindern aus den Märchen vor.
+Im Park füttern wir Enten mit den Küken.
+Was machen wir mit den Brötchen?
+Was machst du mit den Kissen?
+Ich bin mit den Zeichen nicht vertraut.
+Mit den Treffen bin ich zufrieden.
+Sie kommt mit den Häschen.
+Ich helfe dir mit den Paketen.
+Von den Mädchen kommt nur eine aus Köln.
+Bei den Rennen gab es Unfälle.
+Die Feste sind immer schön.
+Die Laute sind schwer auszusprechen.
+Die Winde sind heute stark.
+Die Rabatte sind hoch.
+Die Akten sind hier.
+Die Schnitte sind tief.
+Die Zwecke sind gut.
+Die Hefte sind neu.
+Die Runde ist vorbei.
+Die Reichen sind nicht immer glücklich.
+Einer der besten Schüler heißt Ali.
+Eine Liste der wichtigsten Wörter liegt bei.
+Die Liste der häufigsten Fehler ist lang.
+Das ist einer der größten Fehler meines Lebens.
+Einer der jungen Männer half uns.
+Einer meiner besten Freunde heißt Peter.
+Viele der neuen Lehrer kommen aus Polen.
+Ich mag die Lieder der deutschen Sänger.
+Die Namen der neuen Mitarbeiter stehen auf der Liste.
+Die Meinung der meisten Politiker ist klar.
+Das Zimmer der beiden Brüder ist klein.
+Die Aufgabe der jungen Forscher war schwer.
+Die Zahl der ausländischen Studenten steigt.
+Die Zahl der freiwilligen Helfer steigt.
+Der Wunsch der meisten Bürger ist Frieden.
+Eines der schönsten Fenster ist im Dom.
+Eines der größten Probleme ist das Geld.
+Eines der neuen Zimmer ist frei.
+Eines der kleinen Mädchen weint.
+Die Räder der alten Wagen quietschen.
+Die Kosten der neuen Computer sind hoch.
+Der Name der schnellsten Läufer ist bekannt.
+Die Reste der alten Mauer sind zu sehen.
+Die Dächer der alten Häuser sind rot.
+Können denn die Leute das verstehen?
+Müssen denn die Kinder immer schreien?
+Sollen denn die Eltern alles bezahlen?
+Dürfen denn Hunde in den Park?
+Haben denn die Kinder schon gegessen?
+Sind denn die Gäste schon da?
+Kommen denn die Nachbarn auch?
+Warum können denn die Kinder nicht schlafen?
+Hier dürfen aber die Kinder spielen.
+Heute wollen aber die Kinder kochen.
+Am Sonntag können aber die Geschäfte öffnen.
+Das wissen aber die meisten nicht.
+Das machen aber die Eltern.
+Dann müssen aber wir bezahlen.
+Morgen müssen aber wir kochen.
+Nach dem Essen die Zähne putzen!
+Vor dem Schlafen die Fenster schließen.
+Nach dem Backen die Kekse abkühlen lassen.
+Vor dem Kochen die Kartoffeln schälen.
+Vor dem Kochen das Gemüse waschen.
+Nach dem Sport die Schuhe putzen.
+Am Montag die Bücher zurückbringen.
+Am Wochenende die Fenster putzen.
+Am Freitag die Eltern besuchen.
+Morgen die Kinder abholen.
+Heute Abend die Blumen gießen.
+Nach der Arbeit die Kinder abholen.
+Vor der Reise die Pflanzen gießen.
+Vor der Prüfung die Wörter wiederholen.
+Kinder abholen, Brot kaufen, Oma anrufen
+Einige Hoffnung bleibt.
+Das machte einige Schwierigkeiten.
+Er hat einige Berühmtheit erlangt.
+Wir haben zwei Espresso bestellt.
+Zwei Cola und zwei Wasser, bitte.
+Zwei Saft, bitte.
+Zwei Kakao, bitte.
+Drei Prosecco, bitte.
+Zwei Limonade, bitte.
+Zwei Apfelsaft, bitte.
+Vier Whisky, bitte.
+Zwei Kölsch, bitte.
+Zwei Wodka, bitte.
+Zwei Suppe und ein Salat, bitte.
+Wir wohnen drei Stock höher.
+Ich habe sie den Eltern gezeigt.
+Ich habe ihn den Eltern gezeigt.
+Er erklärt ihn den Schülern.
+Wo ist der Schlüssel? Ich gebe ihn den Nachbarn.
+Der Kuchen ist fertig, ich gebe ihn den Kindern.
+Er leiht ihn den Freunden.
+Den Brief? Wir geben ihn den Eltern.
+Ich empfehle ihn den Lesern.
+Die Lehrerin hat viele Fragen in der Prüfung gestellt.
+Er hat mir eine Frage in der Pause gestellt.
+Wir haben die Weichen in der Politik gestellt.
+Sie stellte ihr Können auf der Bühne unter Beweis.
+Er setzt ein Zeichen in der Politik.
+Sie legt Wert auf der Bühne darauf.
+Er legte ein Geständnis in der Zelle ab.
+Der Verkäufer legt die Ware in der Kühltruhe nach oben.
+Der Arzt hat die Diagnose in der Klinik gestellt.
+Sie hat einen Asylantrag in der Schweiz gestellt.
+Er hat Antrag auf Asyl in der Türkei gestellt.
+Ich weiß nicht, warum er hat gehen wollen.
+Ich verstehe nicht, wieso du nicht hast kommen können.
+Niemand weiß, warum sie hat sterben müssen.
+Der mit ihr verheiratete Mann ist Arzt.
+Die von ihr geliebte Musik war laut.
+Der bei ihr wohnende Student zahlt keine Miete.
+Das von ihr geschriebene Buch ist ein Erfolg.
+Der von ihnen gekaufte Wagen ist rot.
+Der von uns bestellte Tisch ist besetzt.
+Der von Ihnen bestellte Artikel ist nicht lieferbar.
+Das von Ihnen gewünschte Produkt ist ausverkauft.
+Der von euch gewählte Name gefällt mir.
+Der von seiner Frau gekaufte Wagen ist rot.
+Ich finde die Wohnung möbliert.
+Ich finde das Auto überteuert.
+Ich finde das Bild verzerrt.
+Ich finde die Diskussion übertrieben.
+Ich fand das Kind erschöpft.
+Ich finde das Konzept veraltet.
+Ich finde die Kritik berechtigt.
+Ich finde den Film gelungen.
+Ich finde das Ergebnis enttäuschend.
+Ich finde die Musik zu laut.
+Ich finde die Suppe versalzt.
+Ich glaube das Kind verloren.
+Er glaubt die Sache erledigt.
+Wir fanden die Tür verschlossen.
+Ich finde das Thema interessant.
+Ich finde das Wetter schrecklich.
+Ich finde die Idee super.
+Ich finde das Buch spannend.
+Ich finde das Spiel verdient.
+Ich fand das Gebäude zerstört.
+Ich finde das Haus verkauft vor.
+Ich finde das Hotel gepflegt.
+Ich finde das Ganze verwirrend.
+Ich finde das Ende verkorkst.
+Ich finde die Lehrerin begabt.
+Ich finde den Text gekürzt besser.
+Ich finde das Leben kompliziert.
+Ich finde das Team motiviert.
+Ich finde das Publikum begeistert.
+Ich finde das Kleid gestreift schöner.
+Sie glaubte das Geld gestohlen.
+Er dachte das Problem gelöst.
+Sie sagte das Treffen ab.
+Er sagte die Reise ab.
+Ich sage das Konzert ab.
+Wir sagen die Party ab.
+Sie wissen das Wort noch nicht.
+Wir denken die Sache zu Ende.
+Ich weiß die Antwort nicht.
+Er weiß die Hilfe zu schätzen.
+Sie findet er nett.
+Ich hoffe das Beste.
+Das alles wissen die Kinder längst.
+Er sagt das Gleiche wie du.
+Ich sage die Wahrheit.
+Ich finde es schade, dass du gehst.
+Ich finde sie nett.
+Ich finde ihr Kleid schön.
+Mir ist was Dummes passiert.
+Da hat wer angerufen.
+Ist wer da?
+Ich habe mir was Schönes gekauft.
+Er ist schneller gelaufen als die anderen Läufer.
+Sie singt besser als die meisten Sängerinnen.
+Er arbeitet mehr als die Hälfte der Woche.
+Es dauert länger als die Pause.
+Das kostet mehr als das Doppelte.
+Während die Kinder spielen, koche ich.
+Während der Pause spielen die Kinder.
+Seit die Schule begonnen hat, bin ich müde.
+Seit der Schulzeit kennen wir uns.
+Bis die Kinder kommen, ist alles fertig.
+Als die Kinder kamen, war alles fertig.
+Als die Älteste muss sie immer helfen.
+Als der Ältere bekommt er mehr.
+Als mein Freund solltest du mir helfen.
+Als deine Mutter sage ich dir das.
+Als Vater habe ich wenig Zeit.
+Als Mutter von drei Kindern arbeite ich halbtags.
+Bis der Bus kommt, dauert es noch.
+Wie die Eltern, so die Kinder.
+Wie der Vater, so der Sohn.
+Wie der Lehrer sagt, ist das falsch.
+Wie die Polizei mitteilte, gab es zwei Verletzte.
+Er macht es wie die Großen.
+Er trinkt wie ein Loch.
+Er fährt wie die Feuerwehr.
+Sie sieht aus wie ihre Mutter.
+Du siehst aus wie der Weihnachtsmann.
+Er verhält sich wie das letzte Kind.
+Wir leben wie die Könige.
+Sie schlafen wie die Murmeltiere.
+Ich fühle mich wie neu geboren.
+Es ist wie verhext.
+Je nach Wetter gehen wir wandern.
+Er wollte damit die Wähler überzeugen.
+Er hat damit die Wahl gewonnen.
+Damit können die Kinder spielen.
+Kannst du damit das Fenster öffnen?
+Ich will damit die Wand streichen.
+Er versucht, damit die Wähler zu überzeugen.
+Sie hat damit die Leute überzeugt.
+Damit hat das Team gewonnen.
+Ich möchte dir was sagen.
+Weißt du was?
+Wer weiß?
+Wer weiß, wer das war.
+Was weiß ich!
+So wie ich das sehe, hat er recht.
+So wie du bist, mag ich dich.
+Er kommt, egal wie das Wetter wird.
+Egal wo du bist, ich finde dich.
+Ganz gleich wer anruft, ich bin nicht da.
+Man lernt nur, wenn man will.
+Er kommt nur, wenn du kommst.
+Ich komme, auch wenn es regnet.
+Ich helfe dir, so gut ich kann.
+Ruf an, sobald du da bist.
+Er rief an, kurz nachdem du gegangen warst.
+Schon als Kind konnte er gut singen.
+Erst wenn du aufgegessen hast, darfst du spielen.
+Sowohl als Lehrer wie auch als Autor war er erfolgreich.
+Ich weiß nicht, ob und wann er kommt.
+Ich weiß nicht, wie und wo ich anfangen soll.
+Wann und wo wir uns treffen, ist noch offen.
+Sag mir, wer kommt und wer nicht.
+Er fragte wieder und wieder, wo sie sei.
+Dabei fand sie heraus, dass die Fliesen und die Glaskuppel des Bades von einem bekannten Künstler der Zwanzigerjahre stammten.
+Er erzählte, dass die Möbel und das Haus dem reichen Onkel der Kinder gehörten.
+Ich wusste nicht, dass sein Bruder und seine Frau bei einer bekannten Firma der Stadt arbeiteten.
+Weil es regnete und die nahen Berge der Region im Nebel lagen, blieben wir zu Hause.
+Sie schrieb, dass der Vater krank war und die reichen Verwandten der Mutter nicht halfen.
+Er sagte, dass er müde sei und bei einem bekannten Arzt der Stadt wartete.
+Ich glaube, dass Anna und Peter im freien Zimmer der Eltern schliefen.
+Es war schön, weil die Kinder und die Hunde im weiten Garten der Oma spielten.
+Obwohl die Mutter und der Vater im lauten Zentrum der Stadt wohnten, schliefen sie gut.
+Das ist der Mann, der jeden Tag kam und im engen Büro der Firma arbeitete.
+Wir lachten, weil Opa und Oma im leeren Zimmer der Kinder tanzten.
+Er zeigte uns das Haus, in dem die reichen Eltern der Schülerin wohnten.
+Das Buch, das von einem bekannten Autor der Region stammt, ist spannend.
+Ich hoffe, dass die bekannten Lieder der Band gespielt werden.
+Sie fragte, ob die leeren Flaschen der Nachbarn noch im Keller standen.
+Er freute sich, dass die Eltern der Kinder kamen.
+Ich glaube, dass das Auto der Nachbarn brannte.
+Sie ging nach Hause, weil die Schwester der Lehrerin anrief.
+Er war froh, dass der Hund der Familie wieder da war.
+Wir blieben, bis die Eltern der Kinder kamen.
+Ich weiß, dass die Tür der Wohnung offen stand.
+Es ist schade, dass die Bibliothek der Schule geschlossen ist.
+Er sagt, dass die Tochter der Nachbarin und der Sohn der Lehrerin heiraten.
+Sie erzählte, dass der Bruder der Braut und die Freunde der Familie zu spät kamen.
+Man sah, dass das Dach und die Fenster der alten Schule fehlten.
+Ich habe gehört, dass der Chef und die Mitarbeiter der neuen Firma streikten.
+Es stimmt, dass die Preise der Wohnungen und die Kosten der Heizung stiegen.
+Er wartete, während die Mutter der Kinder und die Tante der Braut kochten.
+Als die Kinder der Nachbarn und die Kinder der Lehrerin kamen, begann das Fest.
+Weil der Zug der Eltern und der Bus der Gruppe Verspätung hatten, warteten wir.
+Nachdem der Direktor der Schule und die Lehrer der Klasse gesprochen hatten, gab es Kuchen.
+Ich finde es gut, dass die Ärztin der Klinik und der Pfleger der Station so freundlich waren.
+Die Polizei teilte mit, dass die Fahrerin und die Besitzerin der Wagen der gleichen Marke unverletzt blieben.
+Er sagte, dass die Bücher und die Hefte der Schüler auf dem Tisch lagen.
+Sie glaubt, dass Ali und die Freundin der Lehrerin in Köln wohnten.
+Wir wissen, dass die Kunst und die Musik der Romantik ihn prägten.
+Es ist bekannt, dass die Bauern und die Handwerker der Region wenig verdienten.
+Er merkte, dass die Jacke und die Schuhe der Tochter nass waren.
+Ich sah, dass der Brief und das Paket der Bank auf dem Boden lagen.
+Man sagt, dass die Kirche und der Turm der Burg aus dem Mittelalter stammen.
+Der bekannte Sänger der Band sang.
+Die reiche Tante der Kinder half.
+Der reiche Onkel der Kinder half.
+Der bekannte Arzt der Stadt starb.
+Der bekannte Maler der Romantik starb 1840.
+Die bekannte Autorin der Romane kam.
+Der freie Platz der Schule fehlte.
+Das leere Haus der Nachbarn brannte.
+Das bekannte Lied der Band lief.
+Der laute Hund der Nachbarn bellte.
+Der faule Bruder der Lehrerin schlief.
+Die faule Schwester der Lehrerin schlief.
+Der nahe Verwandte der Familie half.
+Der enge Freund der Familie weinte.
+Die enge Freundin der Familie weinte.
+Der enge Freund der Familie ist gestorben.
+Mein bekannter Freund der Musik kam.
+Der kühle Wind der Nordsee wehte.
+Der kühle Wind der Nordsee tat gut.
+Der weite Weg der Kinder lohnte sich.
+Die reichen Freunde der Familie halfen.
+Die lauten Kinder der Nachbarn schliefen.
+Der frühe Tod der Mutter schmerzte.
+Der starke Regen der letzten Nacht hörte auf.
+Der rote Wagen der Feuerwehr kam.
+Die alte Katze der Nachbarin starb.
+Der alte Hund der Nachbarin starb.
+Der neue Chef der Firma lachte.
+Der kranke Vater der Kinder schlief.
+Der kranke Bruder der Lehrerin starb.
+Der junge Freund der Köchin wartete.
+Der kleine Sohn der Nachbarn schlief.
+Der große Bruder der Kinder kochte.
+Die große Schwester der Kinder kochte.
+Der tote Hund der Nachbarn wurde begraben.
+Die offene Tür der Wohnung quietschte.
+Das offene Fenster der Küche klapperte.
+Die treue Freundin der Königin schwieg.
+Der treue Diener der Königin schwieg.
+Der schnelle Wagen der Polizei kam.
+Der reiche Sohn der Familie studierte.
+Die warme Suppe der Oma schmeckte.
+Der warme Tee der Oma half.
+Der trockene Kuchen der Oma schmeckte nicht.
+Der spitze Schrei der Frau erschreckte ihn.
+Die leere Flasche der Milch stand da.
+Der gute Rat der Ärztin half.
+Der grüne Garten der Oma blüht.
+Der volle Bus der Linie 5 hielt.
+Der ruhige Teil der Stadt gefiel ihm.
+Der feste Freund der Kollegin kam mit.
+Der erste Tag der Woche begann.
+Der letzte Tag der Reise kam.
+Der zweite Teil der Prüfung folgte.
+Der schwere Koffer der Oma fiel um.
+Der kurze Brief der Freundin freute mich.
+Die lange Rede der Ministerin langweilte uns.
+Das lange Warten der Kinder endete.
+Die breite Straße der Stadt war leer.
+Der graue Himmel der Stadt störte uns nicht.
+Der blaue Mantel der Dame hing dort.
+Der wahre Grund der Reise blieb geheim.
+Der dunkle Keller der Schule roch.
+Das helle Licht der Sonne blendete.
+Der sichere Ort der Kinder blieb geheim.
+Die verlassene Fabrik der Familie brannte.
+Der verletzte Fahrer der Bahn schwieg.
+Die verletzte Fahrerin der Bahn schwieg.
+Der geplante Umzug der Familie klappte.
+Die gewünschte Größe der Schuhe fehlte.
+Der gesuchte Mann der Bank floh.
+Der bestellte Kuchen der Kundin fehlte.
+Der erlaubte Weg der Besucher endete.
+Am Abend kam der bekannte Sänger der Band.
+Der bekannte Sänger der Band kam und sang.
+Der bekannte Sänger der Band kommt.
+Der bekannte Sänger der Band ist krank.
+Die Kinder der reichen Tante der Lehrerin kamen.
+Ich glaube, der bekannte Sänger der Band kam.
+Er sagte, die reiche Tante der Kinder half.
+Unser bekannter Arzt der Klinik half.
+Das kleine Kind der Nachbarn schrie.
+Das müde Kind der Nachbarn schrie.
+Das arme Kind der Nachbarn fror.
+Das weiße Kleid der Braut glänzte.
+Das reiche Land der Mitte blühte.
+Der schöne Garten der Eltern blühte.
+Der heiße Sommer der Region endete.
+Der saure Apfel der Nachbarin fiel.
+Der ruhige Hund der Nachbarin schlief.
+Der scharfe Hund der Nachbarin bellte.
+Was machen wir mit den Fischen?
+Er redet mit den Vögeln.
+Sie half den Opfern und sprach mit den Opfern.
+Bei den Spielen gab es viele Zuschauer.
+Mit den Spielen kann man gut lernen.
+Von den Kriegen erzählte er nie.
+Er kennt sich mit den Werken von Goethe aus.
+Was mache ich mit den Kästen?
+Wir fahren mit den Taxis zum Hotel.
+Die Papas kamen mit den Kindern, die Mamas mit den Papas.
+Mit den Ringen kann man turnen.
+Kinder verkleiden sich mit den Hexen.
+Das kommt von den Gasen in der Luft.
+Bei den Vögeln ist das anders.
+Aus den Werken des Künstlers wird vorgelesen.
+Er kletterte mit den Seilen hinauf.
+Die Hunde wedeln mit den Schwänzen.
+Nach den Spielen gehen wir nach Hause.
+Seit den Kriegen ist die Stadt kleiner.
+Bei den Olympischen Spielen gewann sie Gold.
+Was machst du mit den Keksen?
+Mit den Jeans siehst du gut aus.
+Ich fahre mit den Rädern in die Werkstatt.
+Von den Morden wusste niemand.
+Ich heiße Parisa und komme aus dem Iran.
+Mein Bruder wohnt seit drei Jahren in Hamburg.
+Wie geht es dir heute?
+Danke, mir geht es gut.
+Am Montag habe ich einen Termin beim Zahnarzt.
+Wo ist denn die nächste Apotheke?
+Können Sie mir bitte helfen?
+Das macht zusammen vier Euro fünfzig.
+Haben Sie auch Käse?
+Nein, leider nicht.
+Der Bus kommt in fünf Minuten.
+Meine Schwester ist Lehrerin von Beruf.
+Wir fahren morgen nach Köln.
+Ich bin gestern um sieben Uhr aufgestanden.
+Das Kind spielt mit dem Ball.
+Die Kinder spielen im Garten.
+Gib mir bitte das Salz!
+Mach das Licht aus!
+Seid bitte leise!
+Setzen Sie sich, bitte.
+Ich habe Hunger.
+Sie hat blaue Augen und lange Haare.
+Ihr seid zu spät.
+Hast du Lust, ins Kino zu gehen?
+Ich lerne Deutsch, weil ich in Deutschland arbeiten möchte.
+Wenn es regnet, bleiben wir zu Hause.
+Er hat gesagt, dass er morgen kommt.
+Weißt du, wann der Zug abfährt?
+Ich weiß nicht, ob sie Zeit hat.
+Kannst du mir sagen, wo der Bahnhof ist?
+Der Mann, der dort steht, ist mein Lehrer.
+Die Frau, mit der ich gesprochen habe, heißt Anna.
+Das Buch, das du mir geschenkt hast, gefällt mir sehr.
+Das ist der Kollege, dem ich geholfen habe.
+Die Leute, deren Auto gestohlen wurde, haben die Polizei gerufen.
+Der Mann, dessen Sohn in meiner Klasse ist, arbeitet bei Siemens.
+Nichts, was er sagt, stimmt.
+Es gibt etwas, das ich dir sagen muss.
+Je mehr ich lerne, desto besser verstehe ich die Nachrichten.
+Je früher du kommst, umso besser.
+Sie sah aus, als hätte sie geweint.
+Er ging weg, ohne dass ich es bemerkte.
+Sie ist gegangen, ohne sich zu verabschieden.
+Statt zu lernen, spielt er den ganzen Tag am Computer.
+Ich bin nach Berlin gezogen, um dort zu studieren.
+Um die Prüfung zu bestehen, muss man viel üben.
+Es ist wichtig, genug zu schlafen.
+Ich versuche, jeden Tag eine halbe Stunde zu lesen.
+Es fängt an zu regnen.
+Er braucht nicht zu kommen.
+Das Baby hört nicht auf zu weinen.
+Das scheint zu stimmen.
+Das Rauchen ist hier verboten.
+Nach dem Essen gehen wir spazieren.
+Vor dem Schlafengehen putze ich mir die Zähne.
+Das Schwimmen macht mir Spaß.
+Ich bin mit dem Auto nach Italien gefahren.
+Er hat den Wagen in die Garage gefahren.
+Sie ist sehr schnell geschwommen.
+Der Schnee ist geschmolzen.
+Die Sonne hat den Schnee geschmolzen.
+Ich habe mir den Arm gebrochen.
+Das Glas ist gebrochen.
+Wir sind umgezogen.
+Ich habe mich schnell umgezogen.
+Der Zug ist pünktlich angekommen.
+Wir sind drei Wochen in Spanien gewesen.
+Sie sind sehr freundlich.
+Sie ist sehr freundlich.
+Haben Sie Ihre Tasche vergessen?
+Hat sie ihre Tasche vergessen?
+Sie hat ihrem Bruder geholfen.
+Ihr Mann ist krank.
+Ihr habt eure Jacken vergessen.
+Ist das Ihr Schlüssel?
+Der See ist im Winter zugefroren.
+Wir fahren im Sommer an die See.
+Das Steuer ist kaputt.
+Die Steuer ist hoch.
+Der Band hat 400 Seiten.
+Die Band spielt heute Abend.
+Das Band ist gerissen.
+Die Leiter ist zu kurz.
+Der Leiter der Abteilung ist im Urlaub.
+Der Tor hat nicht nachgedacht.
+Das Tor ist geschlossen.
+Der Gehalt an Vitamin C ist hoch.
+Das Gehalt ist zu niedrig.
+Der Kunde hat sich beschwert.
+Das Messer liegt auf dem Tisch.
+Leg das Messer bitte auf den Tisch.
+Häng das Bild an die Wand!
+Ich stelle die Vase neben den Fernseher.
+Die Vase steht neben dem Fernseher.
+Die Katze springt auf das Sofa.
+Die Katze schläft auf dem Sofa.
+Ich habe mich verlaufen.
+Wir haben uns lange unterhalten.
+Hast du dich schon angemeldet?
+Er hat sich beim Sport verletzt.
+Sie hat sich die Hände gewaschen.
+Ich wasche mir jetzt die Haare.
+Ich wasche mich.
+Setz dich!
+Beeilt euch!
+Freust du dich auf den Urlaub?
+Sie freut sich über die Blumen.
+Ich kann mir das nicht vorstellen.
+Ich habe mir das anders vorgestellt.
+Darf ich mich vorstellen?
+Er hat sich in sie verliebt.
+Wir kennen uns seit der Schulzeit.
+Sie lieben sich.
+Sie telefonieren jeden Abend miteinander.
+Er ist nach Amerika geflogen.
+Der Pilot hat die Maschine sicher nach Berlin geflogen.
+Sie ist gestern Marathon gelaufen.
+Er hat sich die Füße wund gelaufen.
+Wir sind den ganzen Tag gewandert.
+Das Kind ist hingefallen.
+Ich bin eingeschlafen.
+Ich habe gut geschlafen.
+Die Blumen sind verblüht.
+Er ist gestorben.
+Sie ist Ärztin geworden.
+Es ist kalt geworden.
+Wir sind zu Hause geblieben.
+Ich habe auf dem Sofa gesessen.
+Er hat eine Stunde im Regen gestanden.
+In Bayern sagt man: Ich bin gestanden.
+Der Hund ist mir gefolgt.
+Der Zug ist abgefahren.
+Er hat die Reifen abgefahren.
+Ich bin ihm auf der Straße begegnet.
+Der Ballon ist geplatzt.
+Wir haben getanzt und gelacht.
+Sie ist durch den Saal getanzt.
+Der Unterricht hat schon begonnen.
+Ich habe geduscht und bin dann losgegangen.
+Er hat gegessen und ist ins Bett gegangen.
+Sie ist aufgestanden und hat gefrühstückt.
+Ich bin geschwommen.
+Er hat das Auto gegen einen Baum gefahren.
+Wir sind Ski gefahren.
+Ich bin Auto gefahren.
+Er ist erschrocken.
+Du hast mich erschreckt.
+Er hat das Bild aufgehängt.
+Das Bild hat dort gehangen.
+Ich habe das Licht ausgemacht.
+Er hat den ganzen Kuchen aufgegessen.
+Ich habe ihr zum Geburtstag gratuliert.
+Er hat mir gedankt.
+Sie hat mir geantwortet.
+Ich habe ihn gefragt.
+Der Lehrer hat die Frage beantwortet.
+Das gehört nicht hierher.
+Wie schmeckt dir das Essen?
+Mir schmeckt's.
+Das passt mir gut.
+Das ist mir passiert.
+Ich vertraue dir.
+Ich glaube es nicht.
+Ich erinnere mich an ihn.
+Er hat mich an meinen Bruder erinnert.
+Ich gebe meinem Sohn einen Apfel.
+Ich gebe ihn ihm.
+Zeig es mir!
+Der Vater kauft seiner Tochter ein Fahrrad.
+Kannst du mir das Salz geben?
+Ich schicke dir morgen die Fotos.
+Den Schlüssel gebe ich dir später.
+Meiner Mutter habe ich nichts erzählt.
+Dem Chef muss man alles zweimal sagen.
+Der Großvater erzählt seinen Enkeln eine Geschichte.
+Ich besuche meine Großeltern jedes Wochenende.
+Die Mutter kocht, der Vater deckt den Tisch.
+Die Lehrerin lobt die Schülerin.
+Er kennt sie, aber sie kennt ihn nicht.
+Wenn sie kommt, sag ihr bitte Bescheid.
+Wenn sie kommen, sag ihnen bitte Bescheid.
+Wenn Sie kommen, sagen Sie bitte Bescheid.
+Ich habe Ihnen schon gesagt, dass Ihr Antrag bearbeitet wird.
+Ich habe ihr schon gesagt, dass ihr Antrag bearbeitet wird.
+Gehört das Ihnen?
+Können Sie Ihren Ausweis zeigen?
+Sie können ihren Ausweis nicht finden.
+Habt ihr eure Hausaufgaben gemacht?
+Ihr könnt jetzt gehen.
+Ihr Kind spielt draußen.
+Wo ist Ihr Gepäck?
+Woher kennt ihr euch?
+Heute ist das Wetter schön, gestern war es schlecht.
+Morgen soll es schneien.
+Der Himmel ist bewölkt.
+Es sind minus fünf Grad.
+Es wird langsam dunkel.
+Der Frühling kommt.
+Im Herbst fallen die Blätter von den Bäumen.
+Mein Lieblingsmonat ist Mai.
+Der Tisch ist aus Holz.
+Das T-Shirt ist aus Baumwolle.
+Ich trage Größe 38.
+Stimmt so.
+Die Rechnung, bitte!
+Haben Sie schon gewählt?
+Als Vorspeise nehme ich die Tomatensuppe.
+Ich bin Vegetarier.
+Ich esse kein Fleisch.
+Ich mag keinen Fisch.
+Ich mag weder Fisch noch Fleisch.
+Das Essen war lecker.
+Bitte einmal volltanken!
+Fahren Sie geradeaus und dann die zweite Straße links.
+Steigen Sie am Hauptbahnhof um.
+Gehen Sie die Straße entlang bis zur Ampel.
+Der Zug hat Verspätung.
+Dieser Zug endet hier.
+Nächster Halt: Alexanderplatz
+Ausstieg links
+Einmal nach Bonn und zurück, bitte.
+Hin und zurück?
+Wann fährt der letzte Bus?
+Ist dieser Platz noch frei?
+Darf man hier rauchen?
+Entschuldigen Sie, ist hier noch frei?
+Hey, bist du schon da?
+Bin gleich da, warte kurz.
+Komme heute später, sorry!
+Alles klar, bis dann :)
+Kein Problem, macht nichts.
+Sag mal, hast du Lisa gesehen?
+Na ja, geht so.
+Echt? Das wusste ich nicht!
+Ach so, jetzt verstehe ich.
+Hab dich lieb!
+Rufst du mich an, wenn du fertig bist?
+Melde dich, wenn du Zeit hast.
+Treffen wir uns um acht vorm Kino?
+Ich ruf dich später an.
+Das geht mir echt auf die Nerven.
+Hab keine Zeit, muss lernen.
+War gestern schön mit euch.
+Bis Samstag dann!
+Kannste mir das mal zeigen?
+Ich hab's vergessen.
+Wie war's?
+Geht's dir besser?
+Wo wart ihr denn gestern Abend?
+Boah, ist das teuer!
+Lass uns morgen telefonieren.
+Ich glaub, der kommt heute nicht mehr.
+Die ist doch schon längst zu Hause.
+Der kann das ja gar nicht wissen.
+Sehr geehrte Frau Schneider,
+ich schreibe Ihnen, weil ich eine Frage zu meiner Rechnung habe.
+hiermit bewerbe ich mich um die Stelle als Pflegekraft.
+Vielen Dank für Ihre schnelle Antwort.
+Liebe Oma, lieber Opa,
+wie geht es euch?
+Im Anhang finden Sie meinen Lebenslauf und meine Zeugnisse.
+Über eine Einladung zu einem persönlichen Gespräch würde ich mich sehr freuen.
+Leider muss ich Ihnen mitteilen, dass ich den Termin am Dienstag nicht wahrnehmen kann.
+Könnten Sie mir bitte einen neuen Termin nennen?
+Bitte bestätigen Sie den Eingang dieser E-Mail.
+Ich möchte mich für die Verspätung entschuldigen.
+Anbei schicke ich Ihnen die gewünschten Unterlagen.
+Falls Sie noch Fragen haben, stehe ich Ihnen gern zur Verfügung.
+Ich freue mich darauf, von Ihnen zu hören.
+Ich kündige hiermit meinen Vertrag zum 31. Dezember 2026.
+Bitte teilen Sie mir mit, welche Unterlagen Sie benötigen.
+Liebe Nachbarn, am Samstag feiern wir unseren Umzug.
+Es könnte etwas lauter werden.
+Liebe Grüße aus dem sonnigen Süden
+Zwiebeln schälen und klein schneiden.
+Das Mehl mit den Eiern und der Milch verrühren.
+Den Backofen auf 180 Grad vorheizen.
+Butter in der Pfanne erhitzen und die Zwiebeln darin anbraten.
+Alles gut umrühren und zehn Minuten kochen lassen.
+Mit Salz und Pfeffer würzen.
+Man nehme drei Eier, 200 g Zucker und eine Prise Salz.
+Den Teig eine Stunde ruhen lassen.
+Zum Schluss die Petersilie darüberstreuen.
+500 g Kartoffeln, 1 Zwiebel, 2 EL Öl
+Betreten verboten!
+Bitte nicht stören
+Vorsicht, frisch gestrichen!
+Rauchen verboten
+Eingang um die Ecke
+Kein Trinkwasser
+Heute geschlossen
+Einfahrt freihalten
+Bitte Tür schließen
+Nur für Mitarbeiter
+Notausgang freihalten
+Bäcker sucht Lehrling
+Regierung plant neue Steuer
+Zahl der Arbeitslosen gesunken
+Bahn streikt ab Mittwoch
+Unfall auf der A7: zwei Verletzte
+Kanzler trifft Präsidenten in Paris
+Mehr Geld für Schulen gefordert
+Berliner Polizei findet gestohlenes Gemälde
+Montag, 14 Uhr: Elternabend
+Wohnung zu vermieten
+Suche Fahrrad, gebraucht, bis 100 Euro
+Zimmer frei ab 1. März
+Milch, Eier, Brot, Käse
+Müll rausbringen
+Oma anrufen
+Zahnarzt 9:30 Uhr
+"Ich komme gleich", sagte er.
+„Wo warst du?“, fragte sie.
+„Das glaube ich nicht“, antwortete der Junge, „du lügst doch.“
+Er rief: „Halt! Bleib stehen!“
+„Wer den Pfennig nicht ehrt, ist des Talers nicht wert.“
+Goethe schrieb „Die Leiden des jungen Werthers“ im Jahr 1774.
+Aller Anfang ist schwer.
+Übung macht den Meister.
+Wer A sagt, muss auch B sagen.
+Es ist noch kein Meister vom Himmel gefallen.
+Lieber ein Ende mit Schrecken als ein Schrecken ohne Ende.
+Der Apfel fällt nicht weit vom Stamm.
+Herr Müller (52) leitet die Firma seit 2010.
+Die Prüfung findet am 12.05.2026 um 9:00 Uhr in Raum 214 statt.
+Der Eintritt kostet 12,50 € für Erwachsene und 6 € für Kinder.
+Etwa 60 % der Schüler haben die Prüfung bestanden.
+Nur ein Drittel der Befragten war zufrieden.
+Die Hälfte der Gäste ist schon gegangen.
+Eine Gruppe von Touristen steht vor dem Dom.
+Eine Menge Leute waren da.
+Ein bisschen Milch, bitte.
+Zwei Drittel der Fläche sind bewaldet.
+Zwanzig Euro sind mir zu viel.
+Drei Kilometer ist nicht weit.
+Fünf Jahre sind eine lange Zeit.
+Der Zug nach München fährt um 15.42 Uhr von Gleis 7 ab.
+Ali, Sara und Reza lernen zusammen Deutsch.
+Frau Dr. Weber hat heute keine Sprechstunde.
+Peter, mein bester Freund, heiratet im Mai.
+Am Freitag, dem 13. März, ist die Schule geschlossen.
+Mein Vater – er ist schon 80 – fährt immer noch Rad.
+Er wollte helfen – aber wie?
+Die Wohnung hat drei Zimmer, eine Küche und ein Bad.
+Das Haus meiner Eltern ist alt.
+Die Farbe des Autos gefällt mir nicht.
+Trotz des Regens sind wir spazieren gegangen.
+Wegen des schlechten Wetters fällt das Spiel aus.
+Während der Fahrt darf man nicht mit dem Fahrer sprechen.
+Innerhalb einer Woche war alles vorbei.
+Anstatt eines Autos hat er sich ein Fahrrad gekauft.
+Aufgrund der hohen Nachfrage sind alle Karten ausverkauft.
+Er wohnt außerhalb der Stadt.
+Gegenüber dem Rathaus steht eine Kirche.
+Meinem Vater geht es wieder besser.
+Der Hund gehört meiner Tante.
+Dieses Kleid steht dir ausgezeichnet.
+Dem Kind schmeckt die Suppe nicht.
+Den Kindern gefällt der neue Spielplatz.
+Einen solchen Fehler darf man nicht machen.
+Diesen Brief hat meine Großmutter geschrieben.
+Mich interessiert Politik überhaupt nicht.
+Ihm fehlt die Erfahrung.
+Uns hat niemand Bescheid gesagt.
+Gestern hat es den ganzen Tag geregnet.
+Nächsten Monat ziehen wir um.
+Eines Tages wird er es verstehen.
+Jeden Morgen trinkt sie eine Tasse grünen Tee.
+Ich trinke lieber Tee als Kaffee.
+Berlin ist größer als Hamburg.
+Er ist genauso groß wie sein Vater.
+Das ist das beste Restaurant der Stadt.
+Von allen Fächern mag ich Mathe am liebsten.
+Sie ist die jüngere der beiden Schwestern.
+Bevor du gehst, mach bitte das Fenster zu.
+Seitdem sie in Wien lebt, sehen wir uns selten.
+Als ich klein war, wohnten wir auf dem Land.
+Während ich koche, hört mein Mann Musik.
+Bis du zurückkommst, bin ich fertig.
+Sobald ich etwas weiß, sage ich dir Bescheid.
+Solange es hell ist, können die Kinder draußen bleiben.
+Da es schon spät war, nahmen wir ein Taxi.
+Indem man viel liest, erweitert man seinen Wortschatz.
+Er spart, damit seine Kinder studieren können.
+Es war so kalt, dass der See zufror.
+Sie lief so schnell, dass niemand sie einholen konnte.
+Ich hatte keine Zeit, sodass ich nicht kommen konnte.
+Wäre ich reich, würde ich um die Welt reisen.
+Hätte ich das gewusst, wäre ich nicht gekommen.
+Wenn ich du wäre, würde ich es ihm sagen.
+Wenn er doch nur anrufen würde!
+An deiner Stelle würde ich zum Arzt gehen.
+Sie behauptet, sie sei die ganze Zeit zu Hause gewesen.
+Man sagt, er sei sehr reich.
+Das Auto wird gerade repariert.
+Das Haus wurde 1920 gebaut.
+Der Brief ist gestern abgeschickt worden.
+Hier darf nicht geparkt werden.
+In Österreich wird Deutsch gesprochen.
+Er hat sein Auto reparieren lassen.
+Ich habe ihn nicht kommen hören.
+Sie hat nicht arbeiten können.
+Ich weiß, dass er es nicht hat machen wollen.
+Das ist kaum zu glauben.
+Die Aufgabe ist bis morgen zu erledigen.
+Er muss schon weggegangen sein.
+Sie dürfte jetzt etwa vierzig sein.
+Er will nichts davon gewusst haben.
+Bis dahin werden wir das Projekt abgeschlossen haben.
+Ich gehe schwimmen.
+Wir gehen heute Abend tanzen.
+Sie kommt mich morgen besuchen.
+Hilfst du mir kochen?
+Die Digitalisierung verändert nicht nur die Arbeitswelt, sondern auch unser Privatleben.
+Einerseits möchte ich reisen, andererseits fehlt mir das Geld.
+Entweder du kommst jetzt mit, oder wir fahren ohne dich.
+Weder mein Bruder noch meine Schwester spricht Persisch.
+Sowohl der Lehrer als auch die Schüler waren begeistert.
+Zwar ist die Wohnung klein, aber sie liegt sehr zentral.
+Ich mag ihn nicht, denn er lügt oft.
+Er ist müde, trotzdem arbeitet er weiter.
+Es regnet, deshalb nehme ich den Schirm mit.
+Zuerst duschen wir, dann frühstücken wir.
+Möchtest du Tee oder lieber Kaffee?
+Nicht du, sondern dein Bruder hat angerufen.
+Die Studie, auf die sich der Autor bezieht, stammt aus dem Jahr 2015.
+Die Gründe, weshalb das Projekt scheiterte, sind vielfältig.
+Das Dorf, in dem ich aufgewachsen bin, hat nur 300 Einwohner.
+Die Stadt, wo wir uns kennengelernt haben, liegt am Meer.
+Der Tag, an dem sie geboren wurde, war ein Sonntag.
+Das, worüber wir gesprochen haben, bleibt unter uns.
+Wer zuletzt lacht, lacht am besten.
+Wen du auch fragst, niemand kennt die Antwort.
+Was du heute kannst besorgen, das verschiebe nicht auf morgen.
+Die von der Regierung beschlossenen Maßnahmen stoßen auf Kritik.
+Das auf dem Tisch liegende Buch gehört mir.
+Der gestern verhaftete Mann wurde heute wieder freigelassen.
+Die steigenden Mieten machen vielen Menschen Sorgen.
+Angesichts der aktuellen Lage empfiehlt es sich, Abstand zu halten.
+Es handelt sich um einen der wichtigsten Romane des 20. Jahrhunderts.
+Meines Erachtens ist diese Entscheidung falsch.
+Im Großen und Ganzen bin ich zufrieden.
+Das Gute daran ist, dass wir mehr Zeit haben.
+Ich wünsche dir alles Gute zum Geburtstag!
+Es gibt nichts Neues.
+Ich habe etwas Interessantes gelesen.
+Wir haben viel Schönes erlebt.
+Die Armen werden immer ärmer.
+Ein Bekannter von mir arbeitet dort.
+Eine Verwandte hat uns besucht.
+Der Angestellte hat gekündigt.
+Im Folgenden werde ich die Vor- und Nachteile erläutern.
+Auf Deutsch heißt das anders.
+Er spricht fließend Deutsch und ein wenig Türkisch.
+Sie spricht gut Deutsch.
+Die deutsche Sprache ist nicht leicht.
+Abends lese ich gern.
+Heute Morgen war es neblig.
+Am Abend sehen wir fern.
+Sonntags schlafe ich immer lange.
+Es tut mir leid, dass ich dich gestört habe.
+Du hast recht.
+Er hat Angst vor Spinnen.
+Ich interessiere mich für Geschichte.
+Wir warten schon seit einer Stunde auf den Bus.
+Sie denkt oft an ihre Kindheit.
+Worauf wartest du?
+Woran denkst du gerade?
+Wessen Jacke ist das?
+Welchen Kurs besuchst du?
+Wie lange lernst du schon Deutsch?
+Seit wann wohnen Sie in Bremen?
+Um wie viel Uhr beginnt der Film?
+Woher kommst du, wenn ich fragen darf?
+Warum nicht?
+Wohin gehst du?
+Wer ist da?
+Wem gehört das Handy?
+Ja, gern.
+Ja, klar.
+Nein, danke.
+Doch, natürlich!
+Mir auch nicht.
+Vielleicht morgen.
+Weil ich müde bin.
+Aus Teheran.
+Seit zwei Jahren.
+Mit dem Zug.
+Um halb neun.
+Gleichfalls!
+Frohe Weihnachten und einen guten Rutsch!
+Viel Erfolg bei der Prüfung!
+Der Laptop meines Kollegen ist kaputt.
+Ich habe das Update schon installiert.
+Hast du die App heruntergeladen?
+Das Meeting wurde auf Donnerstag verschoben.
+Der Chef hat mir eine E-Mail geschickt.
+Sie hat ihr Baby Mila genannt.
+Wir haben uns ein neues Sofa gekauft.
+Das Café am Markt hat montags Ruhetag.
+Der Jogurt ist abgelaufen.
+Das Restaurant bietet auch vegane Gerichte an.
+Die Bundeskanzlerin hielt eine Rede vor dem Bundestag.
+Das Bundesverfassungsgericht hat die Klage abgewiesen.
+Die Krankenversicherung übernimmt die Kosten.
+Der Führerschein kostet inzwischen über 3000 Euro.
+Die Haltestelle heißt „Alte Brücke“.
+Die Geschwindigkeitsbegrenzung gilt auch nachts.
+Mein Deutschkurs beginnt um Viertel nach acht.
+Zeig mir mal dein neues Handy.
+Nimm eine Tablette und leg dich hin!
+Vergiss nicht, den Müll rauszubringen.
+Lies den Text und beantworte die Fragen.
+Hören Sie den Dialog und kreuzen Sie an.
+Kommt rein, es ist kalt draußen!
+Fahr vorsichtig!
+Sei nicht traurig.
+Haben Sie keine Angst.
+Gehen wir!
+Stell dir vor, ich habe im Lotto gewonnen!
+Der Arzt hat mir geraten, weniger Salz zu essen.
+Es macht Spaß, mit dir zu arbeiten.
+Sie hat angefangen, Klavier zu spielen.
+Hast du daran gedacht, Brot zu kaufen?
+Ich bin froh, dich zu sehen.
+Es freut mich, Sie kennenzulernen.
+Er bat mich, ihm zu helfen.
+Sie weigerte sich, das Dokument zu unterschreiben.
+Ich habe vor, im Sommer nach Portugal zu fliegen.
+Ich komme von zu Hause.
+Wir gehen in den Park.
+Sie sitzt in der Bibliothek.
+Er studiert an der Universität Heidelberg.
+Ich gehe zum Arzt.
+Sie kommt gerade vom Arzt.
+Mein Onkel lebt in der Schweiz.
+Wir fliegen in die Türkei.
+Sie kommt aus den USA.
+Der Iran ist viermal so groß wie Deutschland.
+Im Iran feiert man Nouruz am 20. oder 21. März.
+Nowruz ist das persische Neujahrsfest.
+Er ist Iraner, sie ist Afghanin.
+Ich bin Krankenpfleger.
+Als Kind wollte ich Pilot werden.
+Sie arbeitet als freiberufliche Übersetzerin.
+Meine Mutter ist eine sehr geduldige Frau.
+Unser neuer Nachbar kommt aus Polen.
+Mein kleiner Bruder hat ein rotes Fahrrad.
+Ich suche eine helle Wohnung mit kleinem Balkon.
+Bei schönem Wetter frühstücken wir auf der Terrasse.
+Frisches Brot riecht wunderbar.
+Kalter Kaffee macht schön.
+Er trägt gern bunte Hemden.
+Keine guten Nachrichten heute.
+Alle neuen Schüler bekommen einen Ausweis.
+Viele junge Leute ziehen in die Stadt.
+Manche alten Leute sind einsam.
+Mit großer Freude haben wir von der Geburt eurer Tochter erfahren.
+Der alte Mann und das Meer
+Der Herr der Ringe
+Er hat den Schlüssel in der Tür stecken lassen.
+Der Junge spielt mit seinem Freund.
+Fragen Sie bitte Herrn Schmidt.
+Das ist der Name des Kunden.
+Der Name des Präsidenten steht noch nicht fest.
+Ich glaube dem Zeugen nicht.
+Im Herzen der Stadt liegt ein kleiner Park.
+Das Fenster ist offen.
+Machen Sie das Fenster auf!
+Das Fenster öffnen
+Die Schere liegt in der Schublade.
+Wo sind meine Schuhe?
+Meine Brille ist weg.
+Die Hose passt mir nicht.
+Die Hosen sind im Angebot.
+Die Nudeln sind fertig.
+Das Obst ist frisch.
+Das Gemüse wird gewaschen.
+Die Polizei hat den Täter gefasst.
+Die Familie ist im Urlaub.
+Das Publikum klatschte begeistert.
+Die Eltern sind stolz auf ihre Tochter.
+Die Ferien beginnen nächste Woche.
+Die Möbel wurden gestern geliefert.
+Die Kosten sind gestiegen.
+Das Mädchen hat seine Puppe verloren.
+Das Mädchen hat ihre Puppe verloren.
+Weder Regen noch Schnee konnte ihn aufhalten.
+Meine Freundin und ich gehen zusammen einkaufen.
+Du und dein Bruder seid eingeladen.
+Er oder sie muss das entscheiden.
+Wie dem auch sei, wir müssen weitermachen.
+Was auch immer passiert, ich bin für dich da.
+Kaum war er zu Hause, klingelte das Telefon.
+So schnell kann es gehen.
+Umso wichtiger ist es, dass alle mitmachen.
+Nicht jeder, der viel arbeitet, verdient auch viel.
+Der Zug, der aus Leipzig kommt, hat 20 Minuten Verspätung.
+Alle, die mitkommen wollen, sollen sich bis Freitag anmelden.
+Diejenigen, die schon fertig sind, dürfen gehen.
+Das Kind, für das sie sorgt, ist drei Jahre alt.
+Die Firma, bei der er arbeitet, ist pleite.
+Der Stuhl, auf dem du sitzt, ist kaputt.
+Die Freunde, mit denen wir verreist sind, wohnen in Graz.
+Das ist das Schönste, was ich je gesehen habe.
+Der Grund, warum ich anrufe, ist folgender.
+Wir haben eine Radtour an der Donau gemacht.
+An der Mosel wird viel Wein angebaut.
+Sie macht Urlaub an der Ostsee.
+Einer der besten Spieler der Mannschaft ist verletzt.
+Eine der schönsten Städte Europas ist Prag.
+Das ist einer der teuersten Weine der Welt.
+Das Ende der langen Ferien ist traurig.
+Die Meinung der anderen Schüler ist mir egal.
+Die Zahl der offenen Stellen steigt.
+Die Namen der neuen Kollegen kann ich mir nicht merken.
+Trotz der vielen Probleme gab er nicht auf.
+Er ist der Sohn eines reichen Kaufmanns.
+Der Geschmack frischer Erdbeeren ist unvergleichlich.
+Statt teurer Geschenke wünsche ich mir Zeit mit dir.
+Die Preise der Wohnungen in München sind verrückt.
+Der Bus hält an der Ecke.
+An der Uni gibt es eine neue Mensa.
+Ich warte an der Kasse auf dich.
+Er klopft an die Tür.
+Sie steht an der Tür und wartet.
+Ich habe meinen Schlüssel an der Rezeption abgegeben.
+Der Kuchen steht auf dem Herd.
+Stell den Topf auf den Herd.
+Wir treffen uns vor dem Haupteingang der Bibliothek.
+Er läuft über die Straße, ohne nach links und rechts zu schauen.
+Das Flugzeug fliegt über den Wolken.
+Unter den Gästen waren auch einige Politiker.
+Zwischen den Häusern spielen Kinder.
+Hinter dem Haus ist ein kleiner Garten.
+Sie parkt das Auto hinter dem Haus.
+Sie saß die ganze Zeit neben mir.
+Ich gehe jetzt ins Bett.
+Ich liege schon im Bett.
+Heute gehen wir ins Schwimmbad.
+Wir waren gestern im Schwimmbad.
+Der Brief liegt in deinem Fach.
+Wirf das Papier in den Mülleimer.
+Die Kinder rennen durch den Wald.
+Ohne meinen Kaffee geht morgens gar nichts.
+Für meinen Vater ist das kein Problem.
+Gegen die Grippe hilft nur Ruhe.
+Mit meinen Eltern spreche ich Persisch.
+Seit dem Unfall kann er nicht mehr laufen.
+Außer meinem Bruder waren alle da.
+Bei meiner Oma schmeckt es am besten.
+Nach der Arbeit bin ich oft müde.
+Von meinem ersten Gehalt habe ich mir eine Uhr gekauft.
+Zum Frühstück esse ich Brot mit Marmelade.
+Zur Arbeit fahre ich mit der U-Bahn.
+Ich komme aus einer kleinen Stadt in der Nähe von Isfahan.
+Meine Familie wohnt noch im Iran, aber ich lebe seit 2022 in Deutschland.
+In meiner Freizeit höre ich gern Musik und treffe Freunde.
+Mein Tag beginnt um sechs Uhr. Zuerst dusche ich, dann frühstücke ich mit meiner Frau.
+Gestern war ich beim Friseur. Er hat mir die Haare viel zu kurz geschnitten!
+Ich habe zwei Kinder: einen Sohn und eine Tochter.
+Mein Sohn ist acht Jahre alt und geht in die zweite Klasse.
+Wir wohnen im dritten Stock.
+Die Wohnung ist 75 Quadratmeter groß und kostet 900 Euro warm.
+Das Wohnzimmer ist hell und gemütlich.
+Links neben der Tür steht ein großer Schrank.
+In der Küche fehlt noch ein Tisch.
+Mir gefällt die Wohnung, weil sie ruhig liegt und einen Balkon hat.
+Er hat mir erzählt, dass seine Mutter krank ist und er sie deshalb jeden Tag besucht.
+Ich hoffe, dass du bald wieder gesund bist.
+Ich hoffe, du bist bald wieder gesund.
+Ich glaube, er hat recht.
+Ich denke, wir sollten gehen.
+Er meint, das sei nicht nötig.
+Weißt du schon, was du anziehst?
+Ich habe keine Ahnung, wovon du redest.
+Es ist egal, wer gewinnt.
+Mich würde interessieren, wie viel das kostet.
+Frag ihn, ob er mitkommen möchte.
+Kannst du mir sagen, ob der Laden sonntags geöffnet hat?
+Sie hat gefragt, wann der Unterricht beginnt und wie lange er dauert.
+Dass du kommst, freut mich sehr.
+Ob er kommt, weiß ich nicht.
+Wie das geht, zeige ich dir morgen.
+Weil er krank war, konnte er nicht kommen.
+Ich rufe dich an, sobald ich zu Hause bin.
+Er blieb im Bett, weil er Fieber hatte, und schlief den ganzen Tag.
+Nur weil du älter bist, hast du nicht immer recht.
+Vor allem wenn es kalt ist, trinke ich gern Tee.
+Er fragte, ob ich, wenn ich Zeit hätte, mitkommen würde.
+Ich weiß, dass du müde bist und schlafen willst.
+Mach, was du willst.
+Komm, wann du willst.
+Sag mir, wen du meinst.
+Er weiß, wovon er spricht.
+Zeig mir, was du kannst!
+Ich verstehe nicht, warum er so wütend ist.
+Bis wann muss ich mich anmelden?
+Wissen Sie, wo man hier parken kann?
+Das ist genau das, was ich meine.
+Ich kaufe das, was du brauchst.
+Alles, was glänzt, ist nicht Gold.
+Er kam und sah, was passiert war.
+Ich weiß nicht, was ich sagen soll.
+Keine Ahnung, was er will.
+Egal, was passiert, wir bleiben Freunde.
+Du kannst essen, so viel du willst.
+Soviel ich weiß, ist er verheiratet.
+Soweit ich weiß, hat er zwei Kinder.
+Er spricht besser Deutsch, als ich dachte.
+Es war teurer, als wir erwartet hatten.
+Das ist so einfach, wie es klingt.
+Sie kocht besser als ich.
+Er ist älter, als er aussieht.
+Mehr als zwei Stunden haben wir gewartet.
+Ich habe weniger Geld als du.
+Er kann nichts anderes als schlafen.
+Wie gesagt, das ist kein Problem.
+Wie immer kam er zu spät.
+Als Arzt verdient er gut.
+Als Kind war ich oft krank.
+Wie ein Kind freute sie sich über das Geschenk.
+Entschuldigung, wo ist hier die Toilette?
+Hallo Maria, wie geht's?
+Guten Tag, mein Name ist Ahmadi.
+Tschüss, bis morgen!
+Frau Berger, können Sie kurz kommen?
+Papa, wann kommst du nach Hause?
+Nein, das geht nicht.
+Ach, wie schade!
+Oh, das tut mir leid.
+Komm schon, beeil dich!
+Kinder, das Essen ist fertig!
+Ich hätte gerne ein Kilo Tomaten und 200 Gramm Käse.
+Zwei Bier und eine Cola, bitte.
+Drei Stück Kuchen sind noch übrig.
+Er wiegt 80 Kilo.
+Das kostet nur einen Euro.
+Sie ist 1,70 m groß.
+Ich bin 34.
+Ich bin 34 Jahre alt.
+Mit 18 Jahren zog er aus.
+Er wird nächste Woche 40.
+Es ist zehn vor acht.
+Es ist halb sieben.
+Es ist Viertel vor drei.
+Von neun bis fünf arbeite ich.
+Zwischen acht und zehn Uhr bin ich erreichbar.
+Vor drei Tagen habe ich ihn noch gesehen.
+In einer Woche fängt die Schule wieder an.
+Seit einem Jahr mache ich Yoga.
+Einen Monat lang war sie im Krankenhaus.
+Zwei Jahre lang haben wir uns nicht gesehen.
+Er war schon zweimal in Rom.
+Das erste Mal war ich 2019 in Deutschland.
+Ich war noch nie in Paris.
+Der 3. Oktober ist ein Feiertag.
+Heute ist der 5. Mai.
+Heute haben wir den 5. Mai.
+Am 24. Dezember schließen die Geschäfte früher.
+Im Januar ist es am kältesten.
+Anfang März fahre ich nach Wien.
+Ende des Jahres läuft mein Visum ab.
+Letzten Sommer waren wir in Kroatien.
+Diesen Sommer bleiben wir hier.
+Jedes Jahr feiern wir zusammen Weihnachten.
+Den ganzen Tag habe ich gearbeitet.
+Die ganze Nacht hat das Baby geweint.
+Sie arbeitet Tag und Nacht.
+Schritt für Schritt kommen wir voran.
+Er hat Tag für Tag geübt.
+Sie trägt eine Brille.
+Er hat Grippe.
+Sie hat Fieber und Kopfschmerzen.
+Mir tut der Rücken weh.
+Meine Füße tun weh.
+Mir ist schlecht.
+Ich bin erkältet.
+Ich habe eine Erkältung.
+Nehmen Sie dreimal täglich eine Tablette nach dem Essen.
+Haben Sie Allergien?
+Ich brauche ein Rezept für meine Medikamente.
+Die Praxis ist mittwochs nachmittags geschlossen.
+Sie müssen nüchtern zur Blutabnahme kommen.
+Wer war das?
+Wer hat das Fenster offen gelassen?
+Wer kommt mit?
+Was machst du beruflich?
+Was gibt's Neues?
+Was ist los?
+Wie viel kostet die Fahrkarte?
+Wie heißt das auf Deutsch?
+Wie spät ist es?
+Welche Größe haben Sie?
+Welches Buch meinst du?
+In welchem Stock wohnst du?
+Aus welchem Land kommen Sie?
+Auf wen wartest du?
+Für wen ist das Geschenk?
+Bei wem hast du übernachtet?
+Von wem ist der Brief?
+Womit fährst du zur Arbeit?
+Wofür brauchst du das?
+Hast du einen Stift für mich?
+Ja, ich habe einen.
+Nein, ich habe keinen.
+Hast du kein Geld? Doch, aber nicht dabei.
+Brauchst du ein Messer? Hier ist eins.
+Meiner ist rot, deiner ist blau.
+Das ist nicht mein Auto, sondern seins.
+Mein Handy ist neu, ihres ist alt.
+Ich nehme den roten.
+Die blaue gefällt mir besser.
+Welchen möchtest du? Den großen oder den kleinen?
+Nimm doch noch ein Stück!
+Komm doch mal vorbei!
+Ich habe ja gesagt, dass es schwierig wird.
+Das ist eben so.
+Du bist aber groß geworden!
+Er ist halt ein bisschen langsam.
+Schau mal, da ist ein Eichhörnchen!
+Da kommt er ja!
+Da hinten steht mein Auto.
+Hier drinnen ist es warm.
+Oben wohnt eine alte Dame.
+Draußen ist es dunkel.
+Nebenan ist ein Kindergarten.
+Dorthin fahren wir morgen.
+Dann sehen wir weiter.
+Danach gehen wir essen.
+Trotzdem vielen Dank.
+Deshalb bin ich hier.
+Außerdem ist es zu teuer.
+Allerdings hat die Sache einen Haken.
+Jedoch war es schon zu spät.
+Sonst noch etwas?
+Zum Glück ist niemandem etwas passiert.
+Leider kann ich heute nicht kommen.
+Hoffentlich klappt alles.
+Eigentlich wollte ich früher gehen.
+Vielleicht hat er es vergessen.
+Wahrscheinlich regnet es morgen.
+Bestimmt hast du Hunger.
+Ehrlich gesagt gefällt es mir nicht.
+Kurz gesagt, wir haben verloren.
+Genau genommen ist das falsch.
+Dieses Jahr mache ich keinen Urlaub.
+Nichts zu danken.
+So was habe ich noch nie gesehen.
+Was für eine Überraschung!
+Wie schön du singst!
+Dass ich nicht lache!
+Wenn das kein Zufall ist!
+Und ob ich das kann!
+Ob das wohl stimmt?
+Wenn ich das nur wüsste.
+Die Zuschauer, die trotz des Regens gekommen waren, wurden nicht enttäuscht.
+Obwohl die Firma Verluste machte, wurden keine Mitarbeiter entlassen.
+Je länger er redete, desto unruhiger wurden die Zuhörer.
+Kein Wunder, dass niemand mehr hingeht.
+Es steht außer Frage, dass sich das Klima verändert.
+Die Frage, ob künstliche Intelligenz Arbeitsplätze vernichtet, wird heftig diskutiert.
+Die Tatsache, dass immer mehr Menschen allein leben, hat Folgen für den Wohnungsmarkt.
+Ihm wurde vorgeworfen, Steuern hinterzogen zu haben.
+Ohne es zu merken, hatte sie den falschen Zug genommen.
+Anstatt sich zu beschweren, sollte er lieber selbst etwas tun.
+Er behauptet, nichts davon gewusst zu haben.
+Der Versuch, das Feuer zu löschen, misslang.
+Die Möglichkeit, von zu Hause aus zu arbeiten, schätzen viele Angestellte.
+Um ehrlich zu sein, habe ich das Buch nie gelesen.
+Um es kurz zu machen: Wir haben gewonnen.
+Das Ziel ist, die Kosten zu senken.
+Mein Wunsch, einmal ans Meer zu fahren, ging endlich in Erfüllung.
+Sie half mir, den Koffer zu tragen.
+Er lief, ohne anzuhalten, bis nach Hause.
+Wer etwas erreichen will, muss bereit sein, dafür zu kämpfen.
+Der von ihr geschriebene Roman wurde in zwanzig Sprachen übersetzt.
+Die in den letzten Jahren gestiegene Nachfrage überrascht niemanden.
+Die Ergebnisse der im Jahr 2020 durchgeführten Studie sind eindeutig.
+Das zu lösende Problem ist komplex.
+Unter Berücksichtigung aller Umstände wurde er freigesprochen.
+Nach Angaben der Polizei wurde niemand verletzt.
+Laut einer Umfrage sind die meisten Deutschen zufrieden.
+Dem Bericht zufolge steigen die Temperaturen weiter.
+Den Angaben zufolge handelt es sich um einen technischen Defekt.
+Entsprechend den Vorschriften muss ein Helm getragen werden.
+Dank deiner Hilfe habe ich die Prüfung bestanden.
+Dank des guten Wetters kamen viele Besucher.
+Mithilfe eines Wörterbuchs konnte sie den Text übersetzen.
+Zugunsten der Kinder verzichtete er auf das Erbe.
+Infolge des Sturms fiel der Strom aus.
+Mangels Beweisen wurde das Verfahren eingestellt.
+Er kam eines Abends nicht nach Hause.
+Meines Wissens ist das Geschäft geschlossen.
+Guten Mutes ging sie in die Prüfung.
+Ich bin mir dessen bewusst.
+Sie ist ihrer Sache sicher.
+Er war des Diebstahls verdächtig.
+Man gedachte der Opfer.
+Die Regierung sah sich gezwungen, die Steuern zu erhöhen.
+Die Verhandlungen sind gescheitert, da keine Seite nachgeben wollte.
+Der Vertrag tritt am 1. Januar in Kraft.
+Das Gesetz wurde vom Bundestag verabschiedet.
+Die Opposition übte scharfe Kritik an dem Entwurf.
+Der Ausschuss kam zu dem Ergebnis, dass weitere Untersuchungen nötig seien.
+Es bleibt abzuwarten, wie sich die Lage entwickelt.
+Das Unternehmen, dessen Aktien stark gefallen sind, will Stellen abbauen.
+Die Autorin, deren Bücher weltweit gelesen werden, lebt zurückgezogen.
+Der Kandidat, für den ich gestimmt habe, hat verloren.
+Die Bedingungen, unter denen sie arbeiten, sind schlecht.
+Das Haus, vor dem wir standen, war unbewohnt.
+Der Moment, in dem alles begann, bleibt unvergessen.
+Der Lehrer, den alle mochten, geht in Rente.
+Die Nachbarin, der ich die Blumen gebracht habe, war gerührt.
+Alle Kollegen, mit deren Hilfe wir das geschafft haben, sind eingeladen.
+Ich kenne jemanden, der dir helfen kann.
+Gibt es hier jemanden, der Persisch spricht?
+Es gibt niemanden, den ich mehr bewundere.
+Es gibt vieles, worüber wir reden müssen.
+Wir fuhren nach Rom, wo wir zwei Wochen blieben.
+Er hat die Prüfung bestanden, was uns alle freute.
+Sie schenkte ihm ein Buch, worüber er sich sehr freute.
+Überall, wo er hinkommt, macht er sich Freunde.
+Jedes Mal, wenn ich ihn sehe, lacht er.
+Immer wenn ich dusche, klingelt das Telefon.
+Zu der Zeit, als meine Großeltern jung waren, gab es kein Fernsehen.
+Kaum hatte er das Haus verlassen, begann es zu regnen.
+Sollten Sie noch Fragen haben, rufen Sie mich an.
+Hätten wir doch früher angefangen!
+Käme er pünktlich, wären wir schon unterwegs.
+Er benahm sich, als wäre nichts geschehen.
+Sie tat, als wüsste sie von nichts.
+Er tut, als ob er mich nicht kennen würde.
+Es sieht so aus, als würde es bald schneien.
+Selbst wenn du recht hast, solltest du dich entschuldigen.
+Auch wenn es schwer ist, gib nicht auf.
+Es sei denn, du hast eine bessere Idee.
+Vorausgesetzt, dass das Wetter mitspielt, grillen wir am Sonntag.
+Angenommen, du gewinnst eine Million, was würdest du tun?
+Gesetzt den Fall, er kommt nicht, was dann?
+Geschweige denn, dass er sich entschuldigt hätte.
+Nicht dass ich wüsste.
+Er lügt, und das weißt du.
+Die Sonne schien, die Vögel sangen und die Kinder spielten im Hof.
+Ich kam, sah und siegte.
+Er öffnete die Tür, zog seine Schuhe aus und setzte sich.
+Sie las die Zeitung, während er das Frühstück machte, und sagte kein Wort.
+Weder hat er angerufen, noch hat er geschrieben.
+Nicht nur ist er zu spät gekommen, sondern er hat auch seine Unterlagen vergessen.
+Je nachdem, wie das Wetter wird, gehen wir wandern oder ins Museum.
+Bald lachte sie, bald weinte sie.
+Mal regnet es, mal scheint die Sonne.
+Halb zog sie ihn, halb sank er hin.
+Teils aus Neugier, teils aus Langeweile blieb er stehen.
+Er spielt nicht nur Gitarre, sondern singt auch.
+Rot, Gelb und Blau sind Grundfarben.
+Das Rot der Rosen leuchtet.
+Das Für und Wider muss abgewogen werden.
+Ohne Wenn und Aber!
+Das Ob ist klar, nur das Wie noch nicht.
+Beim Autofahren darf man nicht telefonieren.
+Zum Lesen setzt er sich ans Fenster.
+Vom vielen Sitzen tut mir der Rücken weh.
+Im Stehen isst man nicht.
+Durch ständiges Wiederholen lernt man Vokabeln.
+Mein Lieblingsessen ist Ghormeh Sabzi.
+Heute gibt es Spaghetti Bolognese.
+Das Team hat ein Brainstorming gemacht.
+Sie hat das Dokument gescannt und per Mail geschickt.
+Er hat die Datei gelöscht, statt sie zu speichern.
+Mein WLAN funktioniert nicht.
+Hast du das Passwort geändert?
+Das Smartphone meiner Tochter ist ins Wasser gefallen.
+Der Chat ist schon geschlossen.
+Mein Account wurde gesperrt.
+Der Download dauert eine Stunde.
+Liebe Anna,\n\nvielen Dank für deinen Brief. Ich habe mich sehr gefreut!\nMir geht es gut, nur die Arbeit ist im Moment stressig.\nWann kommst du mich besuchen?\n\nViele Grüße\nReza
+Sehr geehrter Herr Klein,\n\nleider ist meine Tochter Mina seit gestern krank und kann heute nicht zur Schule kommen.\nBitte entschuldigen Sie ihr Fehlen.\n\nMit freundlichen Grüßen\nLeila Rahimi
+Hallo zusammen,\n\nam Freitag habe ich Geburtstag und möchte euch herzlich einladen.\nWir treffen uns um 19 Uhr bei mir. Bringt gute Laune mit!\n\nLiebe Grüße\nOmid
+Einkaufsliste:\n- Brot\n- 6 Eier\n- 1 l Milch\n- Käse\n- Äpfel
+Öffnungszeiten:\nMo–Fr 9–18 Uhr\nSa 10–14 Uhr\nSo geschlossen
+1. Wasser kochen\n2. Nudeln ins Wasser geben\n3. 8 Minuten kochen
+Betreff: Kündigung meiner Mitgliedschaft
+Betreff: Ihre Anfrage vom 3. Mai
+Ihre Bestellung Nr. 4711 ist unterwegs.
+Ihr Paket kommt heute zwischen 10 und 12 Uhr.
+Sie haben eine neue Nachricht.
+Bitte geben Sie Ihre PIN ein.
+Karte entnehmen
+Bitte warten
+Bitte hier unterschreiben
+Name: Karimi, Vorname: Ali
+Geboren am 4.7.1990 in Maschhad
+Familienstand: ledig
+Beruf: Ingenieur
+Hobbys: Lesen, Schwimmen, Kochen
+Suche nette Mitbewohnerin für 3er-WG
+Verkaufe altes Fahrrad für 50 Euro
+Biete Nachhilfe in Mathe
+Schöne 2-Zimmer-Wohnung in ruhiger Lage, 55 qm, Balkon, ab sofort frei
+Junger Mann mit Hund sucht kleine Wohnung
+Katze entlaufen!
+Lehrer (m/w/d) gesucht
+Die Miete (ohne Heizung) beträgt 650 Euro.
+Das Museum (Eintritt frei!) ist täglich von 10 bis 18 Uhr geöffnet.
+Der Film (Regie: Fatih Akin) läuft ab Donnerstag.
+Sie wollte – wie immer – das letzte Wort haben.
+Eines ist sicher: So geht es nicht weiter.
+Ich habe drei Hobbys: Lesen, Kochen und Reisen.
+Der Lehrer sagte: „Macht die Bücher zu.“
+„Kommst du mit?“ – „Nein, ich muss noch arbeiten.“
+„Ich weiß nicht, was du meinst“, sagte sie leise.
+„Wenn du willst“, sagte er, „können wir jetzt gehen.“
+»Guten Morgen«, sagte der Wolf.
+Das Wort „Schadenfreude“ gibt es auch im Englischen.
+Das Lied „99 Luftballons“ kennt jeder.
+Sie liest gerade „Der Vorleser“.
+Hat jemand meinen Regenschirm gesehen?
+Jemand hat an der Tür geklingelt.
+Niemand hat mir geholfen.
+Man kann nie wissen.
+Man muss es versuchen.
+Eins von den Kindern weint.
+Keiner hat es gewusst.
+Jeder macht mal Fehler.
+Alle sind da.
+Alles ist gut.
+Beide haben recht.
+Beides ist möglich.
+Mehrere Personen wurden verletzt.
+Einige blieben noch länger.
+Viele denken so.
+Wenige wissen das.
+Andere Länder, andere Sitten.
+Das ist mein Mann, und das ist seine Mutter.
+Das sind meine Kinder.
+Das sind keine guten Ideen.
+Es sind noch zwei Plätze frei.
+Es war einmal ein König.
+Es klopft.
+Es geht um deine Zukunft.
+Es gibt einen Grund dafür.
+Es gibt viele Gründe dafür.
+Es fehlen noch zwei Stühle.
+Es kommen viele Gäste.
+Hier wohnen viele Studenten.
+Dort steht ein Polizist.
+Auf dem Dach sitzt ein Vogel.
+Im Kühlschrank ist noch Milch.
+Vor der Tür stehen Schuhe.
+In dem Haus dort drüben wohnt mein Chef.
+Das Kleid, das im Schaufenster hängt, möchte ich anprobieren.
+Lass das!
+Lass mich in Ruhe!
+Lasst uns anfangen!
+Seien Sie bitte pünktlich!
+Sei so nett und mach die Tür zu.
+Halt den Mund!
+Halten Sie bitte Abstand.
+Warte mal!
+Iss deine Suppe!
+Sprich lauter, ich verstehe dich nicht.
+Hilf mir bitte beim Tragen.
+Trink nicht so viel Kaffee!
+Ruf mich an!
+Steh auf!
+Räum dein Zimmer auf!
+Bring mir bitte ein Glas Wasser mit.
+Tu das nicht!
+Gebt mir eure Hefte.
+Nehmt eure Bücher und setzt euch.
+Fangen wir an!
+Füllen Sie das Formular aus und schicken Sie es an uns zurück.
+Alle mal herhören!
+Aufstehen, es ist schon sieben!
+Nicht anfassen!
+Nicht hinauslehnen
+Hände waschen nicht vergessen!
+Bitte die Schuhe ausziehen.
+Fahrkarten bitte!
+Der Nächste, bitte!
+Zurück bleiben, bitte!
+Der verheiratete Bruder der Braut hielt eine Rede.
+Der verdorbene Käse der Nachbarin stank.
+Die gebratene Ente der Köchin schmeckte allen.
+Der geplante Umbau der Schule beginnt im Mai.
+Der verlassene Hof der Familie verfiel.
+Der alte, bekannte Sänger der Band sang noch einmal.
+Der reiche und bekannte Onkel der Kinder starb.
+Ein bekannter Maler der Stadt malte das Bild.
+Bekannte Künstler der Stadt kamen zur Feier.
+Reiche Kunden der Bank bekamen einen Brief.
+Verletzte Spieler der Mannschaft fehlten.
+Im weiten Garten der Schule blühten Rosen.
+Am nahen Ufer der Donau standen viele Leute.
+Vom lauten Lärm der Straße wachte er auf.
+Mit dem verletzten Fahrer der Bahn sprach niemand.
+Er wusste, dass der verletzte Fahrer der Bahn schlief.
+Weil der verkaufte Wagen der Firma fehlte, nahm er den Bus.
+Das Kind und der kranke Bruder der Mutter schliefen.
+Die Lehrerin und der bekannte Autor der Bücher redeten lange.
+Zum bekannten Arzt der Stadt fuhren alle.
+Der leere Teller der Oma stand noch da.
+Der kühle Keller der Großeltern roch nach Äpfeln.
+Das ganze Leben der Leute änderte sich.
+Ein offener Brief der Eltern erschien in der Zeitung.
+Der von allen erwartete Brief der Bank kam nicht.
+Der gestern bestellte Kuchen der Bäckerei war trocken.
+Der spitze Bleistift der Schülerin brach ab.
+Der übermüdete Fahrer der Gruppe schlief ein.
+Der entlassene Leiter der Abteilung klagte.
+Die erkrankte Leiterin der Schule fehlt seit Montag.
+Beim ersten Treffen der Gruppe waren alle nervös.
+Nach dem langen Winter der Kälte kam der Frühling.
+Er erzählte vom vergessenen Koffer der Tante.
+Der blinde Hund der Nachbarin bellt nie.
+Der größte Wunsch der Kinder ging in Erfüllung.
+Das kann aber der Chef bezahlen.
+Das hat aber der Vater bezahlt.
+Das hat aber mein Bruder verkauft.
+Das muss aber die Schule entscheiden.
+Das wird aber meine Mutter machen.
+Dann wird aber das Haus verkauft.
+Dann muss aber das Zimmer renoviert werden.
+Ich möchte jetzt aber die Kinder besuchen.
+Ich will heute aber meine Eltern anrufen.
+Wir wollen dieses Jahr aber die Berge sehen.
+Hast du denn das Geld bezahlt?
+Hat denn der Lehrer die Tests korrigiert?
+Können wir denn das Auto benutzen?
+Darf denn der Hund mitkommen?
+Kann denn mein Freund hier schlafen?
+Soll denn der Bus wirklich kommen?
+Warum hat denn der Arzt nichts gesagt?
+Jetzt lassen wir aber die Kinder schlafen.
+Heute gehen aber die Kinder einkaufen.
+Morgen fahren aber meine Eltern los.
+Ich habe das aber der Lehrerin erzählt.
+Du musst aber den Kindern helfen.
+Am Abend müssen aber die Hausaufgaben fertig sein.
+Hier darf aber jeder parken.
+Ich finde den Preis übertrieben.
+Er findet das Zimmer aufgeräumt.
+Wir fanden das Haus verlassen vor.
+Ich finde Anna verändert.
+Ich finde das Kleid gelungen.
+Sie findet die Kinder verwöhnt.
+Er glaubt den Fall gelöst.
+Ich glaube der Frau kein Wort.
+Er sagte das Treffen gestern ab.
+Wir wissen das Ergebnis noch nicht.
+Sie fand den Mann verletzt am Boden.
+Die Kosten sind um die Hälfte zu senken.
+Der Preis ist um einen Euro zu erhöhen.
+Der Bus hat um die Ecke zu halten.
+Das Fest war leider um einen Tag zu verschieben.
+Es gilt, um die Ecke zu denken.
+Er glaubt um die Gefahr zu wissen.
+Sie scheint wie ihre Mutter zu denken.
+Er pflegt wie die Alten zu leben.
+Die Wohnung ist wie das Haus zu verkaufen.
+Es ist nicht wie im Film gewesen.
+Er weiß, was zu tun ist.
+Wir wissen nicht, wo anzufangen ist.
+Er kocht wie ein Profi.
+Sie läuft so schnell wie die Jungen.
+Er spricht Deutsch wie seine Lehrerin.
+Im Frühling die Fenster putzen!
+Am Montag die Rechnung bezahlen.
+Vor dem Schlafen die Tür abschließen!
+Bei Regen die Fenster schließen.
+Nach dem Kochen den Herd ausmachen.
+Am Abend die Oma anrufen.
+Morgen die Hemden bügeln.
+In der Pause die Tafel wischen.
+Im Winter die Vögel füttern.
+Vor dem Test die Regeln lesen und die Übungen machen.
+Heute die Mülltonne rausstellen!
+Um acht die Tabletten nehmen.
+Im Herbst die Blätter sammeln und die Beete umgraben.
+Am Sonntag Oma besuchen.
+Ich leihe ihn den Nachbarn.
+Er schenkt ihn den Chefs.
+Wir empfehlen ihn den Gästen.
+Hast du ihn den Kollegen gegeben?
+Ich habe ihn den Jungen gezeigt.
+Sie hat ihn den Kunden erklärt.
+Der Film ist gut, ich empfehle ihn den Eltern.
+Den Hund? Wir schenken ihn den Kindern.
+Ich erkläre ihn den Studenten noch einmal.
+Er gibt ihn den Babys.
+Wir haben den Antrag im Amt gestellt.
+Sie hat den Wecker auf dem Handy gestellt.
+Er hat die Regeln in der Klasse gesetzt.
+Sie legt die Karten auf dem Sofa.
+Das Huhn legt die Eier in dem Stall.
+Er legt die Fliesen in der Küche.
+Wir setzen die Bäume in dem Garten.
+Die Polizei stellte die Diebe in der Garage.
+Der Trainer setzt das Ziel in der Kabine.
+Er hat die Falle in dem Wald gestellt.
+Er legt die Prüfung in der Schule ab.
+Der Koch stellt die Soße in der Küche her.
+Sie stellt das Projekt in der Klasse vor.
+Er stellt den Motor in der Garage ab.
+Er hat das Buch auf den Tisch in der Küche gelegt.
+Sie hat Feuer in der Scheune gelegt.
+Schlesien kam nach dem Krieg zu Polen.
+Der Ort ging 1920 an Dänemark.
+Das Gebiet gehört heute zu Italien.
+Danach kam die Insel zu England.
+Sie passt gut zu Deutschland.
+Er hat Fragen zu Österreich.
+Einer der ältesten Lehrer geht in Rente.
+Ich kenne einen der neuen Schüler.
+Mit einem der alten Koffer reisen wir nach Rom.
+Das Büro der neuen Mitarbeiter ist im zweiten Stock.
+Die Arbeit der jungen Künstler wird gelobt.
+Während der heißen Sommer bleibt die Schule zu.
+Nach Meinung der meisten Leser ist das Buch zu lang.
+Trotz der schweren Fehler hat sie bestanden.
+Die Preise der neuen Fernseher sinken.
+Wegen der lauten Bagger konnte ich nicht schlafen.
+Die Eltern der kleinen Mädchen warten draußen.
+Die Federn der jungen Adler sind noch weich.
+Eines der alten Fenster ist kaputt.
+Statt der teuren Messer kaufte er billige.
+Die Zahl der deutschen Touristen steigt.
+Der Chef der italienischen Köche ist nett.
+Er ist der Sohn der reichen Bürger.
+Aufgrund der vielen Fehler muss ich alles neu schreiben.
+Die Größe der einzelnen Zimmer ist gleich.
+Das Ende der langen Ferien kam schnell.
+Die Stimmen der beiden Sänger passen gut zusammen.
+Anstelle der alten Schalter gibt es jetzt neue.
+Innerhalb der nächsten Tage kommt der Brief.
+Das ist das Zimmer der beiden Mädchen.
+Die Hälfte der grünen Äpfel ist schlecht.
+Er spielt gern mit den Hündchen.
+Was hast du mit den Zeichen gemacht?
+Bei den Treffen der Gruppe wird viel gelacht.
+Aus den Kissen kamen Federn.
+Nach den Rennen feierten die Fahrer.
+Ich habe Angst vor den Spinnen und den Schlangen.
+Von den Kuchen habe ich nichts gegessen.
+Mit den Wagen fahren wir in die Berge.
+Er kommt mit den Fragen nicht zurecht.
+Sie arbeitet mit den Opfern von Gewalt.
+Mit den Tieren kann er gut umgehen.
+Seit den Wahlen ist alles anders.
+Aus den Briefen lernte ich viel über ihn.
+Bei den Arbeiten im Garten hilft mir mein Sohn.
+Wir haben von seinen Reisen gehört.
+Mit meinen Schmerzen kann ich nicht arbeiten.
+Nach unseren Essen gehen wir immer spazieren.
+Er ist mit seinen Noten zufrieden.
+Mit den kleinen Mädchen spielt sie gern.
+Sie sprach mit den jungen Frauen.
+Mit den alten Schuhen kannst du nicht wandern.
+Bei den kleinen Läden zahlt man mehr.
+Ich träume von den Bergen und den Seen.
+Ich habe mit den Fahrern der Busse geredet.
+Aus den Gläsern trinken wir Wein.
+Der bei ihr gefundene Brief war alt.
+Die von ihr gebackenen Kekse waren lecker.
+Ein von ihr geliebter Hund lief weg.
+Das mit ihr geführte Gespräch dauerte lange.
+Mit ihr verwandte Personen dürfen hinein.
+Alle von ihr geschriebenen Briefe sind verloren.
+Der nach ihr benannte Platz ist schön.
+Mit ihr wird es nie langweilig.
+Ich habe mit ihr Tee getrunken.
+Ich spiele mit ihr Tennis.
+Er lernt mit ihr Deutsch.
+Er hat von ihr Geld bekommen.
+Wir haben bei ihr Urlaub gemacht.
+Er hat von ihr Abschied genommen.
+Er hat mit ihr Schluss gemacht.
+Ich habe von ihr Blumen bekommen.
+Ich frage mich, warum er hat kommen dürfen.
+Sie erklärt, warum sie hat gehen wollen.
+Weißt du, wann er hat aufhören müssen?
+Keiner weiß, wie er das hat schaffen können.
+Er fragt, ob sie wird bleiben können.
+Drei Kakao und zwei Wasser, bitte.
+Wir nehmen zwei Limonade.
+Ich hätte gern zwei Cappuccino.
+Zwei Pizza, bitte.
+Das kostet nur fünf Pfennig.
+Die Wohnung liegt drei Stock höher.
+Er hat einige Erfahrung als Koch.
+Es kostete einige Kraft.
+Mit etwas Glück und einiger Übung klappt es.
+Das macht einige Arbeit.
+Sie hat zwei Paar Schuhe gekauft.
+Die Reise dauert vier Tage.
+Ich brauche zwei Meter Stoff.
+Es sind minus zehn Grad.
+Wir sind um vier Uhr da.
+Er trinkt jeden Morgen zwei Tassen Kaffee.
+Ich habe drei Viertel des Buches gelesen.
+Um sechs Abendessen, um acht Kino.
+Das Haus ist hundert Meter hoch.
+Die Arbeit machen Studenten.
+Das Haus bauen Handwerker aus Polen.
+Diesen Kuchen backen Kinder.
+Das Gemüse kaufen Köche auf dem Markt.
+Die Stadt prägen Türme und Kirchen.
+Das Dorf umgeben Wälder.
+Die Wand schmücken Bilder.
+Die Berge bedeckt Schnee.
+Die Straßen füllt Musik.
+Der Frau gefallen die Blumen.
+Der Stadt fehlt Geld.
+Der Schule gehören zwei Busse.
+Der Lehrerin tun die Füße weh.
+Der Oma schmecken Kekse.
+Anna gefallen Filme aus Indien.
+Peter fehlen Freunde.
+Maria stehen kurze Haare gut.
+Ali fallen Prüfungen leicht.
+Reza machen Hunde Angst.
+Mein Hobby sind Briefmarken.
+Mein Problem sind lange Wörter.
+Das Schönste sind die Kinder.
+Ihr Thema sind Pflanzen.
+Sein Beruf sind Computer.
+Die Ecke ist dunkel.
+Die Decken sind warm.
+Die Schienen sind nass.
+Die Rechte der Frau sind wichtig.
+Die Reifen sind neu.
+Die Kohle ist schwarz.
+Das Fenster öffnen Kinder nicht allein.
+Das Lied singen Millionen.
+Diese Suppe essen Kranke gern.
+Die Kinder betreut eine Studentin.
+Als Kind wohnte ich in Shiraz.
+Als der Jüngste bekommt er alles.
+Als die Älteste muss sie helfen.
+Als der Chef bin ich dafür verantwortlich.
+Als der Film anfing, war es still.
+Als die Tür aufging, lachten alle.
+Als das Kind schlief, las sie ein Buch.
+Trotzdem gehe ich raus.
+Es regnet, trotzdem gehe ich raus.
+Ich habe angefangen, Deutsch zu lernen.
+Ich habe angefangen zu lernen.
+Er hat versucht, die Tür zu öffnen.
+Wir haben beschlossen, umzuziehen.
+Hast du vergessen, das Licht auszumachen?
+Wir haben die Kinder spielen lassen.
+Sie hat ihm kochen helfen wollen.
+Ich habe gestern nicht kommen können.
+Er hat das Auto in die Garage gefahren.
+Sie ist mit dem Auto nach Hause gefahren.
+Er hat uns nach Hause gefahren.
+Wir sind heute zehn Kilometer gelaufen.
+Es ist so kalt wie gestern.
+Er isst mehr als du.
+Ihm geht es besser als mir.
+Das gefällt ihr besser als ihm.
+Ich habe keine Zeit, aber die Kinder warten.
+Ich freue mich für dich.
+Ich freue mich für meine Schwester.
+Sie freut sich auf den Urlaub.
+Wir kümmern uns um die Oma.
+Ich bin beim Arzt gewesen.
+Er wohnt beim Bahnhof um die Ecke.
+Sie steht an der Kasse.
+Wir sitzen an der Bar.
+Das Handy liegt auf der Bank.
+Ich stelle mich in die Reihe.
+Er fährt zu Freunden nach Köln.
+Sie geht nach dem Unterricht in die Bibliothek.
+Heute kocht Papa.
+Den Brief hat Oma geschrieben.
+Die Hausaufgaben hat Ali vergessen.
+Gestern sind die Nachbarn umgezogen.
+Der Kaffee schmeckt den Gästen.
+Alle sagten, dass die Hochzeit der Prinzessin schön war.
+Als die Mutter der Kinder kam, war es schon dunkel.
+Bevor der Zug den Bahnhof erreichte, stand ich auf.
+Da die Zahl der Touristen steigt, wird es voller.
+Damit die Kinder den Weg finden, malen wir eine Karte.
+Das Auto, das der Sohn der Nachbarin fährt, ist rot.
+Das Dach der Hütte brannte.
+Das Lied, das die Kinder der Klasse sangen, war schön.
+Dass der Vater der Braut weinte, sah jeder.
+Der Anfang der Geschichte gefiel mir.
+Der Besitzer der Bar rief die Polizei.
+Der Künstler der Zwanzigerjahre stammte aus Wien.
+Der Tag, an dem die Mauer der Stadt fiel, war kalt.
+Die Frau, deren Sohn die Schule wechselte, war froh.
+Die Geschichte, die der Freund der Mutter erzählte, war lang.
+Die Kinder der Nachbarn spielen im Garten.
+Die Kleider der Puppe lagen auf dem Boden.
+Ein Haus, dessen Besitzer der Stadt Geld schuldet, wurde verkauft.
+Er behauptet, dass das Leben der Tiere besser wurde.
+Er erzählt, dass das Buch das Leben veränderte.
+Er erzählte, dass die Frau der Zukunft arbeitet.
+Er fragt, ob der Lehrer den Schüler kennt.
+Er fragte, wann der Zug der Eltern ankommt.
+Er kennt den Mann der Lehrerin.
+Er meint, dass die Farbe der Tür nicht passt.
+Er sagt, dass Gott die Welt schuf.
+Er sagt, dass der Bruder der Braut zu spät kam.
+Er sagt, dass die Aussprache der Wörter schwer ist.
+Er sagte, dass ein bekannter Maler der Renaissance das Bild malte.
+Er wusste, dass die Fenster das ganze Jahr offen standen.
+Es freut mich, dass das Essen den Gästen schmeckte.
+Es heißt, dass die Kinder der Nachbarin zwei Sprachen sprechen.
+Es ist bekannt, dass die Sonne der Mittelpunkt des Systems ist.
+Es ist schade, dass das Haus der Großeltern verkauft wurde.
+Es stimmt, dass der Preis der Wohnung stieg.
+Es wundert mich, dass die Mehrheit der Deutschen zufrieden ist.
+Ich finde, dass die Musik der Achtzigerjahre toll war.
+Ich glaube, dass das Kind dem Vater gehorcht.
+Ich glaube, dass die Kunst der Antike schöner war.
+Ich glaube, dass die Meinung der Leute wichtig ist.
+Ich habe gehört, dass das Auto der Nachbarn brannte.
+Ich habe gelesen, dass ein Schriftsteller der Romantik dort lebte.
+Ich habe gesehen, dass der Ball der Mädchen im Garten liegt.
+Ich hoffe, dass der Arzt die Ursache findet.
+Ich hoffe, dass die Wünsche der Gäste erfüllt werden.
+Ich möchte wissen, wie hoch der Anteil der Frauen ist.
+Ich sah, dass der Hund die Katze jagte.
+Ich weiß nicht, wo die Schuhe der Kinder stehen.
+Ich weiß, dass Anna die Blumen gießt.
+Ich weiß, dass Peter das Auto wäscht.
+Ich weiß, dass der Junge dem Mädchen hilft.
+Ich weiß, dass der Lehrer die Schüler mag.
+Ich weiß, dass die Hauptstadt der Schweiz Bern heißt.
+Ich weiß, dass die Tochter der Lehrerin krank ist.
+Ich weiß, dass die Wohnung der Tante gehört.
+In dem Artikel steht, dass die Temperatur der Meere steigt.
+Kannst du mir sagen, wie der Name der Straße lautet?
+Man erzählt, dass der König die Königin liebte.
+Man sieht, dass die Blätter der Bäume fallen.
+Nachdem die Rede der Kanzlerin endete, klatschten alle.
+Obwohl die Wohnung der Schwester klein ist, wohnen wir dort.
+Seit die Firma der Stadt gehört, läuft es besser.
+Sie ist traurig, weil der Hund der Nachbarn gestorben ist.
+Sie sagt, dass der Regen das Fest störte.
+Sie sagte, dass ein Freund der Familie helfen kann.
+Sie weiß, dass die Arbeit der Frauen schlecht bezahlt wird.
+Was der Sprecher der Regierung sagte, stimmt nicht.
+Weil der Fahrer das Auto der Polizei sah, bremste er.
+Weil der Mann das Kind schlug, kam die Polizei.
+Weil der Motor der Maschine lief, hörte er nichts.
+Weil die Lehrer der Schule streikten, blieben die Kinder zu Hause.
+Weißt du, ob das Büro der Chefin offen ist?
+Wenn das Ende der Welt kommt, trinke ich Tee.
+Wenn der Vater die Kinder abholt, freuen sie sich.
+Wenn die Ferien der Schüler beginnen, sind die Straßen voll.
+Wer das Lied der Vögel hört, ist glücklich.
+Wir freuten uns, weil die Eltern der Kinder kamen.
+Wir hoffen, dass das Geschenk den Eltern gefällt.
+Wir hörten, wie die Glocken der Kirche läuteten.
+Wir wissen, dass ein großer Teil der Bevölkerung arm ist.
+Während die Freunde der Familie feierten, regnete es.
+Ich möchte mit ihr Auto fahren.
+Er will mit ihr Kinder haben.
+Wir fahren mit ihr Fahrrad.
+Ich habe mit ihr Freunde besucht.
+Ich war mit ihr Eltern besuchen.
+Er hat von ihr Nachbarn und Kollegen kennengelernt.
+Ich habe mit ihr Zimmer gestrichen.
+Ich will mit ihr Lehrer werden.
+Er sagt - der Schule wegen - nichts.
+Ich mag das 😀 der Kinder wegen.
+Als Arzt muss er oft nachts arbeiten.
+Als Kind hatte ich Angst vor Hunden.
+Als einziger Schüler hat er bestanden.
+Als ich ankam, regnete es.
+Am Rand der Felder stehen Bäume.
+Auf Kosten der Schüler wird gespart.
+Auf Wunsch der Gäste spielt die Band noch ein Lied.
+Auf dem Dach sitzen Tauben.
+Aus Sicht der Eltern war das falsch.
+Beim Gehen das Licht ausmachen.
+Bitte vor dem Öffnen die Anleitung lesen.
+Brot backen wir selbst.
+Da liegen deine Handschuhe.
+Danach den Teig eine Stunde ruhen lassen.
+Dank der Hilfe der Nachbarn wurde alles fertig.
+Das Boot liegt am Ufer.
+Das Buch lesen alle in der Schule.
+Das Ergebnis sind saubere Straßen.
+Das Haus ist verkauft worden.
+Das Kind weint, aber die Mutter hört es nicht.
+Das Problem kennen viele.
+Das Tor schossen die Gäste.
+Das Wasser holen Frauen aus dem Brunnen.
+Das hätte ich nicht tun sollen.
+Das neue, von allen gelobte Buch ist teuer.
+Das sind keine guten Nachrichten.
+Das soll aber keiner wissen.
+Dass du hier bist, freut mich.
+Dem Bruder der Braut ist schlecht.
+Dem Lehrer sind zwei Fehler entgangen.
+Den Armen muss man helfen.
+Den Film sehen beide gern.
+Den Garten pflegen Freiwillige.
+Den Kindern der Nachbarin gefällt es hier.
+Den Kranken geht es besser.
+Den Mitarbeitern wurde gekündigt.
+Der Fehler war schnell zu finden.
+Der Film ist nicht leicht zu verstehen.
+Der Grund sind die Baustellen.
+Der Weg ist acht Kilometer lang.
+Der erste geschriebene Satz war falsch.
+Der seit Jahren leere Laden wird abgerissen.
+Der verlorene Sohn kam zurück.
+Die Firma stellt im Herbst neue Leute ein.
+Die Folge waren lange Staus.
+Die Miete zahlen meine Eltern.
+Die Milch ist sauer geworden.
+Die am Montag gelieferte Ware ist schlecht.
+Die gesuchte Straße liegt hinter dem Bahnhof.
+Diese Frage stellen Kinder oft.
+Diese Regel vergessen manche immer wieder.
+Dort arbeiten Leute aus aller Welt.
+Ein Problem sind die hohen Mieten.
+Ein gebrauchtes Auto reicht mir.
+Ein lachendes Kind lief vorbei.
+Eine große Rolle spielen dabei Hormone.
+Einige Bücher fehlen.
+Er findet seine Arbeit anstrengend.
+Er ging zur Tür und öffnete sie.
+Er ging, ohne ein Wort zu sagen.
+Er hat den Schlüssel unter der Matte gefunden.
+Er hat drei Bier getrunken.
+Er hat ihr Unrecht getan.
+Er hat sich die Haare schneiden lassen.
+Er hatte vor, nach Köln zu ziehen.
+Er ist Lehrer geworden.
+Er ist stehen geblieben.
+Er kommt aus der Türkei.
+Er lebt bei ihr.
+Er legte das Baby ins Bett.
+Er sagte nichts.
+Er stellte sein Fahrrad im Keller ab.
+Er trägt einen geliehenen Anzug.
+Er weiß, dass sie das nicht hat sagen wollen.
+Er will aber nicht der Erste sein.
+Er zeigte ihr Bilder aus dem Iran.
+Es fehlen noch Teller.
+Es hat aufgehört zu schneien.
+Es kommen immer mehr Touristen.
+Es waren viele Gäste da.
+Fleisch essen viele Deutsche jeden Tag.
+Gibst du ihr Bescheid?
+Hier gibt es viel zu sehen.
+Hier wohnen Studenten.
+Ich bin hier, um Deutsch zu lernen.
+Ich dachte an den vergangenen Sommer.
+Ich fahre an die Ostsee.
+Ich finde Lesen langweilig.
+Ich finde deinen Bruder nett.
+Ich gehe mit ihr Kaffee trinken.
+Ich gehe zur Post und danach zum Bäcker.
+Ich glaube an die Liebe.
+Ich habe das Buch lesen müssen.
+Ich habe einige Freunde in Wien.
+Ich habe ihn lachen hören.
+Ich habe ihr Rosen gekauft.
+Ich habe sie kennengelernt.
+Ich kaufe ihr Schuhe.
+Ich lege mich auf das Sofa.
+Ich sitze neben dir.
+Ich warte auf ihr Kind.
+Ihm wurden die Schuhe zu klein.
+Ihr Kinder, kommt herein!
+Im Büro bitte nicht rauchen.
+Im Hof spielen Kinder.
+Im Laufe der Jahre wurde er ruhiger.
+In den Augen der Leute war er ein Held.
+In der Tasche waren Schlüssel und Geld.
+Ist denn das Wasser kalt?
+Jetzt die Eier trennen und das Eiweiß schlagen.
+Kaffee trinken Erwachsene.
+Kommt denn der Zug nicht?
+Köln liegt am Rhein.
+Laut Aussage der Zeugen war der Fahrer betrunken.
+Mathe finden viele schwer.
+Mir sind die Schlüssel ins Wasser gefallen.
+Mir tun die Beine weh.
+Mit einiger Mühe öffnete er das Fenster.
+Mit gekochten Eiern macht man Salat.
+Mit ihr Schritt zu halten ist schwer.
+Morgens die Blumen gießen, abends den Hund füttern.
+Nach Ansicht der meisten Ärzte ist Schlaf wichtig.
+Nach dem Sport duschen.
+Obwohl es regnet, gehen wir raus.
+Seit dem Tod der Eltern lebt er allein.
+Sie fanden die Tür geöffnet.
+Sie hat das von ihr Gekochte gegessen.
+Sie hat keine Zeit zu kochen.
+Sie hat zu tun.
+Sie ist einkaufen gegangen.
+Sie lebt in den Niederlanden.
+Sie setzt ihre Brille nie auf.
+Sie stellt Fragen in jeder Stunde.
+Sie trinkt gekühlten Tee.
+Sie wird morgen arbeiten müssen.
+Tennis spielen beide gern.
+Trotz der Bitten der Mutter blieb er fort.
+Trotz des Regens gehen wir raus.
+Trotzdem hat er recht.
+Um ehrlich zu sein, mag ich ihn nicht.
+Uns fehlen noch zwei Stühle.
+Unser Ziel sind mehr Radwege.
+Unter den Büchern der Oma war auch ein altes Kochbuch.
+Von ihr lernte ich Geduld.
+Vor dem Essen Hände waschen!
+Vor einigen Jahren war hier ein Wald.
+Was ich brauche, sind gute Freunde.
+Wer das sagt, lügt.
+Wie er heißt, habe ich vergessen.
+Wie hat denn die Prüfung geklappt?
+Wien liegt an der Donau.
+Wir fahren in die Schweiz.
+Wir gehen zu Fuß nach Hause.
+Wir sind schwimmen gegangen.
+Wir waren an der Nordsee.
+Wo sind denn die Kinder hin?
+Zu Ehren der Sieger gab es ein Fest.
+Zu ihr passt Rot.
+Zum Schluss die Kerzen anzünden.
+Zum Schutz der Tiere darf man hier nicht baden.
+Zur Freude der Kinder schneit es.
+Die Herde sind neu.
+Die Feste sind immer laut.
+Die Winde sind heute stark.
+Die Hufe sind schmutzig.
+Meine Montage sind lang.
+Die Schnitte sind sauber.
+Diese Rabatte gelten nur heute.
+Die Pedale sind kaputt.
+Die Spaghetti sind heiß.
+Deine Jeans sind schmutzig.
+Die Spitze sind kluge Hunde.
+Er wohnt an der Elbe.
+Magdeburg liegt auch an der Elbe.

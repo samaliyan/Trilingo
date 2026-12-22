@@ -70,7 +70,8 @@ final class Shadowing {
         final String heard;
         /**
          * 0 to 100: a right word counts whole, a close one half; a skipped word does not count at all. With no
-         * word to count (all skipped) 0, and the try is not {@link #judged}.
+         * word to count (all skipped) 0, and the try is not {@link #judged}. Below {@link #GOOD} when a nicht, kein
+         * or not is missed or too many: the sentence said the opposite, however long it is.
          */
         final int percent;
         /**
@@ -80,12 +81,15 @@ final class Shadowing {
         final boolean judged;
         /** The words heard that are not in the sentence, as the recogniser wrote them. */
         final List<String> extra;
+        /** Whether a nicht, kein or not is missed or too many. */
+        final boolean opposite;
 
         Result(List<String> words, int[] marks, String heard) {
-            this(words, marks, heard, new ArrayList<>());
+            this(words, marks, heard, new ArrayList<>(), false);
         }
 
-        Result(List<String> words, int[] marks, String heard, List<String> extra) {
+        /** {@code opposite}: a nicht, kein or not was heard in the place of another word (keinen for einen). */
+        Result(List<String> words, int[] marks, String heard, List<String> extra, boolean opposite) {
             this.words = words;
             this.marks = marks;
             this.heard = heard;
@@ -100,11 +104,15 @@ final class Shadowing {
             // a whole word for "not"; the others, however many are heard, never take more than half of what was right
             int others = 0;
             for (String x : extra)
-                if (negates(x)) points -= RIGHT;
-                else others++;
+                if (negates(x)) {
+                    points -= RIGHT;
+                    opposite = true;
+                } else others++;
+            for (int i = 0; i < marks.length && i < words.size(); i++) opposite |= marks[i] == MISSED && negates(words.get(i));
+            this.opposite = opposite;
             points = Math.max(0, points - Math.min(others, points / 2));
             int p = counted == 0 ? 0 : Math.round(points * 50f / counted);
-            this.percent = extra.isEmpty() ? p : Math.min(99, p);
+            this.percent = Math.min(opposite ? GOOD - 1 : extra.isEmpty() ? 100 : 99, p);
         }
 
         /** A guess judged beats one not judged; then the higher score. */
@@ -176,7 +184,8 @@ final class Shadowing {
             Lattice b = rows.get(k);
             b.pairs(ids, wantIds);
             int[] marks = al.align(b);
-            Result r = new Result(words, marks, heard.get(k), al.extra(b, heardWords.get(k)));
+            List<String> extra = al.extra(b, heardWords.get(k));
+            Result r = new Result(words, marks, heard.get(k), extra, al.denied);
             if (best == null || r.beats(best)) best = r;
             if (best.judged && best.percent == 100) break;      // none can do better
         }
@@ -976,6 +985,8 @@ final class Shadowing {
         /** What the path of the last {@link #align} did, in order: MATCH (sentence edge, heard reading), MISS (sentence edge) or SKIP (heard reading). */
         private final List<int[]> path = new ArrayList<>();
         private static final int MATCH = 0, MISS = 1, SKIP = 2;
+        /** Told by {@link #extra}: a nicht, kein or not was heard for a word missed. */
+        private boolean denied;
 
         /**
          * The words heard that the sentence does not have, after {@link #align}. Not: a word heard in the place of
@@ -983,6 +994,7 @@ final class Shadowing {
          * one says while thinking, and what stands where the app is not sure how a word is said.
          */
         List<String> extra(Lattice b, List<String> heardWords) {
+            denied = false;
             Set<Integer> written = new HashSet<>(), said = new HashSet<>();
             for (int d = 0; d < a.edges; d++) written.add(a.tok[d]);
             for (int[] p : path) if (p[0] == MATCH) said.add(p[2]);
@@ -1002,7 +1014,7 @@ final class Shadowing {
                             here.remove(k);
                             missed--;
                         } else k++;
-                    while (missed-- > 0 && !here.isEmpty()) here.remove(0);
+                    while (missed-- > 0 && !here.isEmpty()) denied |= negates(heardWords, b.readings.get(here.remove(0)));
                     found.addAll(here);
                     here.clear();
                     missed = p[1] >= 0 && anyWay(p[1]) ? 1000 : 0;
@@ -1031,11 +1043,11 @@ final class Shadowing {
         private boolean free(Lattice b, int u, Set<Integer> written, Set<Integer> said) {
             for (List<String> way : b.readings.get(u).ways) {
                 boolean all = true;
-                for (String t : way) all &= written.contains(ids.find(t)) || way.size() == 1 && FILLERS.contains(t);
+                for (String t : way) all &= written.contains(ids.find(t)) || way.size() == 1 && FILLERS.contains(t) && !(lang == Lang.DE && t.equals("er"));
                 if (all) return true;
             }
-            // heard in part ("it's" where only "it" is written): only the "not" of "don't" is told
-            return said.contains(u) && !b.readings.get(u).ways.get(b.readings.get(u).ways.size() - 1).contains("not");
+            // heard in part ("it's" where only "it" is written): only the "not" of "don't" and "can't" is told
+            return said.contains(u) && b.readings.get(u).ways.stream().noneMatch(w -> w.contains("not") || w.contains("cannot"));
         }
 
         int[] align(Lattice b) {

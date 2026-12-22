@@ -1317,11 +1317,12 @@ public final class ResolveTest {
             eq(java.util.Arrays.asList("همان", "مثل"), fa.senses.get(0).terms, "the service's adjectives as they were");
             eq(java.util.Arrays.asList("الان", "فوراً"), fa.senses.get(1).terms, "the dictionary's adverbs");
 
-            // English the dictionary does not know either: the two answers are not overruled
+            // two words of the service that the dictionary does not have: its own pair instead, theirs below
             f.answers.put("sl=de&tl=en", CoreTest.gObj("even", "de", null, "\"de\""));
             f.answers.put("sl=de&tl=fa", CoreTest.gObj("حتی", "de", null, "\"de\""));
             l = eng.translate("gleich", Lang.DE, Services.GOOGLE, 1);
-            eq("حتی", l.result(Lang.FA).text, "the dictionary only corrects Persian the English contradicts");
+            eq("same · یکسان", l.result(Lang.EN).text + " · " + l.result(Lang.FA).text, "gleich is not even · حتی");
+            ok(l.result(Lang.EN).senses.get(0).terms.contains("even") && l.result(Lang.FA).senses.get(0).terms.contains("حتی"), "the service's words stay below");
             eng.shutdown();
         } finally {
             Engine.polish = before;
@@ -1522,7 +1523,7 @@ public final class ResolveTest {
         for (String w : new String[]{"said", "felt", "won", "thought"})
             eq("verb", Dict.choose(w, Lang.EN, true, 0, ed, dd, en, de).result(Lang.DE).senses.get(0).pos, w + ": the verb first");
         Lookup left = Dict.choose("left", Lang.EN, true, 0, ed, dd, en, de);
-        eq("adjective", left.result(Lang.DE).senses.get(0).pos, "left: the direction first");
+        eq("links", left.result(Lang.DE).text, "left: the direction first");
         ok(kinds(left.result(Lang.DE)).contains("verb"), "left: also leave");
         Lookup heiss = Dict.choose("heiß", Lang.DE, true, 0, ed, dd, en, de);
         ok(!kinds(heiss.result(Lang.EN)).contains("verb"), "heiß is no form of heißen (only its imperative)");

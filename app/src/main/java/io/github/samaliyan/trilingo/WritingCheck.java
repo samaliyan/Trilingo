@@ -38,6 +38,15 @@ final class WritingCheck {
         return n;
     }
 
+    /** Whether {@code b} is still the text {@code a}, corrected or longer: at least half of the shorter one's words are in both. */
+    static boolean sameText(String a, String b) {
+        java.util.Set<String> x = new java.util.HashSet<>(java.util.Arrays.asList(a.toLowerCase(java.util.Locale.ROOT).split("[^\\p{L}\\p{N}]+")));
+        java.util.Set<String> y = new java.util.HashSet<>(java.util.Arrays.asList(b.toLowerCase(java.util.Locale.ROOT).split("[^\\p{L}\\p{N}]+")));
+        int least = Math.min(x.size(), y.size());
+        x.retainAll(y);
+        return x.size() * 2 >= least;
+    }
+
     // ------------------------------------------------------------------ points
 
     /** For each point of the task: whether the text probably writes about it ({@link #evidence}). */
@@ -516,13 +525,13 @@ final class WritingCheck {
             out.add(new Check(OPENING, hello, de
                     ? (formal ? "Sehr geehrte Frau …, / Sehr geehrter Herr …, / Sehr geehrte Damen und Herren," : "Liebe …, / Lieber …, / Hallo …,")
                     : (formal ? "Dear Mr/Ms …, / Dear Sir or Madam," : "Hi …, / Dear …,"), other ? line : null));
-            String end = low(lastLines(t, 3));
+            String body = withoutContact(t), end = low(lastLines(body, 3));
             Pattern close = de ? (formal ? DE_FORMAL_CLOSE : DE_INFORMAL_CLOSE) : (formal ? EN_FORMAL_CLOSE : EN_INFORMAL_CLOSE);
             boolean bye = close.matcher(end).find();
             boolean ofTheOther = !bye && (de ? DE_ANY_CLOSE : EN_ANY_CLOSE).matcher(end).find();
             out.add(new Check(CLOSING, bye, de
                     ? (formal ? "Mit freundlichen Grüßen" : "Viele Grüße / Liebe Grüße")
-                    : (formal ? "Yours sincerely / Kind regards" : "Best wishes / See you soon"), bye || ofTheOther ? null : unknownClosing(t)));
+                    : (formal ? "Yours sincerely / Kind regards" : "Best wishes / See you soon"), bye || ofTheOther ? null : unknownClosing(body)));
             if (!de && formal) {
                 // the British pairs: a name and "sincerely", no name and "faithfully"
                 boolean named = !first.matches("dear (?:sir|madam|sirs)\\b.*") && first.startsWith("dear ");
@@ -540,6 +549,16 @@ final class WritingCheck {
         out.add(new Check(LENGTH, n >= task.minWords && n <= task.maxWords(), n + "/" + task.minWords + "/" + task.maxWords()));
         return out;
     }
+
+    /** {@code t} without the writer's address, telephone and e-mail lines under the name. */
+    private static String withoutContact(String t) {
+        String[] ls = t.split("\n");
+        int n = ls.length;
+        while (n > 2 && ls.length - n < 4 && (ls[n - 1].trim().isEmpty() || CONTACT.matcher(ls[n - 1]).find())) n--;
+        return String.join("\n", java.util.Arrays.copyOf(ls, n));
+    }
+
+    private static final Pattern CONTACT = Pattern.compile("^(?=.{0,60}$)(?:.*(?:[0-9]{5}|[0-9]{3,}[ /-]?[0-9]{3,}|\\S@\\S).*|.*(?:stra(?:ß|ss)e|str\\.|weg|allee|platz|gasse|street|road)\\s*[0-9]{1,3}\\s?[a-z]?\\s*,?.*)$", CI);
 
     /**
      * The line that stands where a closing stands and is none the app knows ("Liebe Grüse", "Sei gegrüßt"): a short last

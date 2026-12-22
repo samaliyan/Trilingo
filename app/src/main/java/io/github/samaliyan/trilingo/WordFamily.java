@@ -183,6 +183,10 @@ final class WordFamily {
             "apply", "reply", "fly", "July", "italy", "likely", "lovely", "lonely", "costly", "deadly", "daily",
             "weekly", "monthly", "yearly", "friendly", "lively", "orderly", "elderly", "kindly", "goodly", "badly"));
 
+    /** Of these the adverbs with a meaning of their own, never related although the dictionary has them. */
+    private static final Set<String> OWN_SENSE = new java.util.HashSet<>(java.util.Arrays.asList(
+            "hardly", "lately", "nearly", "shortly", "barely", "highly", "presently"));
+
     /**
      * Words a rule makes that only look like the family and even share a translation: die Fliege (the insect "fly")
      * is no noun of fliegen, die Lache (a puddle) none of lachen.
@@ -463,6 +467,7 @@ final class WordFamily {
     private Member check(Lang lang, String w, String kind, boolean listed) {
         if (w.length() < 2) return null;
         if (lang == Lang.DE && (kind.equals(NOUN) != Character.isUpperCase(w.charAt(0)))) return null;
+        if (lang == Lang.EN && kind.equals(ADVERB) && OWN_SENSE.contains(w)) return null;
         Dict.Entry e = entry(lang, w);
         if (e != null && kindsOf(e).contains(kind)) return member(lang, e, w, kind);
         if (!listed) return null;
@@ -848,6 +853,7 @@ final class WordFamily {
             }
             case ADVERB: {
                 // the adjective of an adverb: quickly → quick, happily → happy, simply → simple, basically → basic
+                if (OWN_SENSE.contains(w)) break;
                 if (w.endsWith("ally") && w.length() > 6) out.add(c(w.substring(0, w.length() - 4), ADJECTIVE, false, order));
                 if (w.endsWith("ily") && w.length() > 5) out.add(c(w.substring(0, w.length() - 3) + "y", ADJECTIVE, false, order));
                 if (w.endsWith("ly") && w.length() > 4) {

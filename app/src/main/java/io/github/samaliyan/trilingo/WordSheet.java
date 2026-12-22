@@ -35,7 +35,13 @@ final class WordSheet {
      * only the last part of a compound is known (Gesundheitsamt is no "Amt": see {@link Resolver#lastPart}).
      */
     static Lookup find(String word, Lang lang, long now) {
-        Lookup l = Lexicon.dictionary(word, lang, true, now);
+        return find(word, lang, now, null);
+    }
+
+    /** The same with the word's sentence, where "Fragen Sie …" is fragen and "Ihre Fragen" is die Frage. */
+    private static Lookup find(String word, Lang lang, long now, String sentence) {
+        String noun = lang == Lang.DE && !Resolver.opensWithVerb(sentence, word) ? Lexicon.resolver().nounFirst(word) : null;
+        Lookup l = Lexicon.dictionary(noun != null ? noun : word, lang, true, now);
         if (l != null) return l;
         // the first word of a sentence: "Danach", "Mit"
         String low = word.toLowerCase(Locale.ROOT);
@@ -128,7 +134,7 @@ final class WordSheet {
 
     static void show(Activity a, Ui ui, String word, Lang lang, String folder, Extra extra) {
         long now = System.currentTimeMillis();
-        Lookup l = find(word, lang, now);
+        Lookup l = find(word, lang, now, extra == null ? null : extra.sentence);
         String base = l == null ? unlisted(word, lang) : l.query;
         if (lang == Lang.DE && l != null) base = Lexicon.germanCase(base);
         String meaning = extra != null && extra.meaning != null ? extra.meaning : l == null ? "" : Notebook.summary(l);

@@ -27,13 +27,21 @@ public final class ShadowingHeardTest {
             // the opposite was said
             "D|Ich mag das.|ich mag das nicht|67|nicht",
             "D|Ich habe Zeit.|ich habe keine Zeit|67|keine",
-            "D|Ich kaufe einen Apfel.|ich kaufe keinen Apfel|75|",
-            "D|Ich mag keinen Kaffee.|ich mag einen Kaffee|75|",
-            "D|Ich bin nicht müde.|ich bin müde|75|",
+            "D|Ich kaufe einen Apfel.|ich kaufe keinen Apfel|69|",
+            "D|Ich mag keinen Kaffee.|ich mag einen Kaffee|69|",
+            "D|Ich bin nicht müde.|ich bin müde|69|",
             "E|It is raining.|it is not raining|67|not",
             "E|I like it.|I don't like it|67|don't",
-            "E|She has been here.|she has never been here|75|never",
+            "E|She has been here.|she has never been here|69|never",
             "E|I can't swim.|I can swim|67|",
+            // … in a longer sentence too, and "can't" for "can"
+            "D|Am Nachmittag geht Reza mit seiner Schwester in den großen Park.|am Nachmittag geht Reza nicht mit seiner Schwester in den großen Park|69|nicht",
+            "D|Am Montag haben wir in der Schule leider keine Zeit für eine Pause.|am Montag haben wir in der Schule leider eine Zeit für eine Pause|69|",
+            "E|In the evening we do not want to go to the big park.|in the evening we do want to go to the big park|69|",
+            "E|I can go.|I can't go|67|can't",
+            "E|You can sit here.|you can't sit here|69|can't",
+            "E|Where can I buy a ticket?|where can't I buy a ticket|69|can't",
+            "E|You cannot sit here.|you can't sit here|100|",
             // words more
             "D|Er kommt aus der Türkei.|er kommt aus der Türkei bitte danke schön|70|bitte, danke, schön",
             "D|Das ist mein Bruder.|das ist mein kleiner Bruder|88|kleiner",
@@ -41,7 +49,8 @@ public final class ShadowingHeardTest {
             // these cost nothing: said while thinking, said again, a word for another (that one is red already)
             "D|Das ist mein Bruder.|ja also das ist äh mein Bruder|100|",
             "D|Das ist mein Bruder.|das ist das ist mein Bruder|100|",
-            "E|I like this place.|well I like this place|100|",
+            "D|Sie fährt nach Hause.|sie fährt er nach Hause|88|er",
+            "E|I like this place.|er well I like this place|100|",
             "D|Das ist mein Auto.|das ist dein Auto|75|",
             "D|Der Zug fährt um acht.|der Zug fährt um 8 Uhr|100|",
             // the recogniser's spelling
@@ -104,7 +113,7 @@ public final class ShadowingHeardTest {
                 if (has) continue;
                 w.add(2, l == Lang.DE ? "nicht" : "not");
                 Shadowing.Result r = Shadowing.scoreOne(x.text, String.join(" ", w), l);
-                ok(r.percent < 95 && r.extra.size() == 1, "with a not: " + x.text + " " + r.percent + r.extra);
+                ok(r.percent < Shadowing.GOOD && r.extra.size() == 1, "with a not: " + x.text + " " + r.percent + r.extra);
             }
     }
 }

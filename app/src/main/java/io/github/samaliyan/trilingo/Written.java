@@ -148,6 +148,20 @@ final class Written {
         return out;
     }
 
+    /**
+     * Whether the full form {@code said} ("she has", "she is", "he had") goes with what follows it: "She's tired" is
+     * no "she has", "She's been here" no "she is".
+     */
+    static boolean stands(String said, String next) {
+        String n = next.toLowerCase(Locale.ROOT).replaceFirst("^(already|just|never|ever|always|only|not|also|really) ", "") + " ";
+        boolean perfect = n.matches("(been|got|had|become|come|seen|eaten|forgotten|gone \\S).*");
+        // the shop's closed, it's done, he's left: either
+        boolean either = n.matches("(gone|done|lost|left|made|taken|found|written|bought|broken|finished|started|stopped|given|changed) .*");
+        if (said.endsWith(" is") || said.endsWith(" would")) return !perfect && !(said.endsWith(" would") && n.startsWith("better "));
+        if (said.endsWith(" has")) return perfect || either;
+        return !said.endsWith(" had") || perfect || either || n.startsWith("better ");
+    }
+
     /** geht's or gehts → geht es; null for a word without "es". */
     static String withEs(String word) {
         String w = word.toLowerCase(Locale.ROOT).replace('’', '\'');

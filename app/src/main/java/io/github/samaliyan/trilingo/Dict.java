@@ -170,7 +170,7 @@ final class Dict {
     }
 
     /** Word kinds of small words a sentence often starts with (unter, bitte, will). */
-    private static final java.util.Set<String> FUNCTION = new java.util.HashSet<>(java.util.Arrays.asList(
+    static final java.util.Set<String> FUNCTION = new java.util.HashSet<>(java.util.Arrays.asList(
             "preposition", "conjunction", "pronoun", "article", "determiner", "particle"));
 
     /** German nouns meant by their capital: Ehe is the marriage, not "before"; Kraft the strength, not "by virtue of". */
@@ -185,6 +185,8 @@ final class Dict {
     private boolean sentenceStart(Entry cap, Entry low) {
         String ck = firstKind(cap), lk = firstKind(low);
         if (!ck.equals("noun") && !ck.equals("proper noun")) return false;
+        // all in capitals is an abbreviation, no beginning of a sentence: PIN is no needle
+        if (cap.word.length() > 1 && Character.isUpperCase(cap.word.charAt(1))) return false;
         if (FUNCTION.contains(lk)) return !NOUNS.contains(cap.word);
         return lang == Lang.EN && (RARE_NAMES.contains(cap.word) || sameMeaning(cap, low));
     }
@@ -194,19 +196,21 @@ final class Dict {
      * word comes first, then the name. Of the others (May, China, Turkey, Polish) the name comes first, then the word.
      */
     private static final java.util.Set<String> RARE_NAMES = new java.util.HashSet<>(java.util.Arrays.asList(
-            "Nice", "Job", "Set", "Lot", "Sound", "Van", "Acre", "Vote", "Pride", "Angle", "Romance", "Creek", "Crow", "Miss"));
+            "Nice", "Job", "Set", "Lot", "Sound", "Van", "Acre", "Vote", "Pride", "Angle", "Romance", "Creek", "Crow"));
 
     /** Whether two entries share a German translation (Sun, sun: Sonne; Lady, lady: Dame). */
     private static boolean sameMeaning(Entry cap, Entry low) {
         Lang other = Lang.DE;
         List<Lookup.Sense> a = cap.targets.get(other), b = low.targets.get(other);
         if (a == null || b == null) return false;
+        // a title beside a verb is another word, though both have a "Fräulein" (Miss Smith, to miss)
+        if (b.get(0).pos.equals("verb") && a.get(0).pos.equals("noun")) return false;
         for (Lookup.Sense x : a) for (String t : x.terms) if (has(b, t)) return true;
         return false;
     }
 
     /** The word kind of an entry's first meaning (in the first other language). */
-    private String firstKind(Entry e) {
+    String firstKind(Entry e) {
         List<Lookup.Sense> s = e.targets.get(lang == Lang.DE ? Lang.EN : Lang.DE);
         return s == null || s.isEmpty() ? "" : s.get(0).pos;
     }
@@ -702,6 +706,11 @@ final class Dict {
 
     private static boolean pair(Entry en, Entry de) {
         return has(en.targets.get(Lang.DE), de.word) || has(de.targets.get(Lang.EN), en.word);
+    }
+
+    /** Whether an entry has a translation (in any case). */
+    static boolean hasTerm(Entry e, Lang target, String word) {
+        return has(e.targets.get(target), word);
     }
 
     private static boolean has(List<Lookup.Sense> senses, String word) {

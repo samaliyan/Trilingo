@@ -1,0 +1,168 @@
+# Answers of the translation service to one word, recorded: language|word|base form|main word|word kinds|main word|word kinds|
+# the two main words the app shows. Read by OnlineAnswerTest.
+# the service's pair was wrong or poor
+de|mir|mir|me|pronoun:me,to me,myself|من||me|به من
+de|ihr|ihr|her|pronoun:her,their,you,to her,you-all|او||her|به او
+de|sich|sich|itself|pronoun:yourself,itself,themselves,oneself,himself,herself,self,to himself|خود||oneself|خود
+de|aus|aus|out of|preposition:from,of,out of;adjective:off;adverb:off,out,over,out of play|خارج از||out of|بیرون از
+de|mein|mein|my|pronoun:my|من||my|مال من
+de|werden|werden|become|verb:will,become,get,grow,turn,turn into,be going to be,go|تبدیل شود||become|شدن
+en|will|will|خواهد شد|noun:اراده,خواست,وصیت,میل,قصد,وصیتنامه,نیت,خواهش;verb:خواستن,اراده کردن|Wille|verb:werden,wollen,verfügen,bestimmen,vermachen,vererben,testieren,erzwingen;noun:Wille,Testament,Wunsch|فعل کمکی آینده|werden
+de|danke|Danke|Thanks|interjection:Thank you!,Thanks!,Ta!|با تشکر||thanks|ممنون
+de|ihm|ihm|him|pronoun:him|او||him|به او
+de|ihre|ihre|her|pronoun:their,her,hers,theirs|او||her|مال او
+de|seine|seine|his|pronoun:his,its|او||his|مال او
+de|zur||to||به||to the|به
+de|lass|lassen|let|verb:let,leave,allow,stop,let go,let be,leave in,leave alone|اجازه دهید||let|بگذار
+de|ab|ab|away|preposition:from,as of;adverb:off,away|دور||from|از
+de|unsere|unsere|our|pronoun:our,ours|ما||our|مال ما
+de|selbst|selbst|himself|pronoun:self,itself,themselves,himself,yourself,herself,myself,ourselves;adverb:even,alone|خودش||oneself|خود
+en|her|her|او|pronoun:اورا,مال او,باو,خودمانی,ان زن را,... او|ihr|pronoun:ihr,ihre,sie,die|مال او|ihr
+de|natürlich|natürlich|naturally|adverb:of course,naturally,certainly,unaffectedly,unpretentiously;adjective:natural,physical,unaffected,artless,unpretentious,unadorned,unsophisticated|به طور طبیعی||naturally|البته
+de|gleich|gleich|even|adjective:equal,same,identical,like,equivalent,similar,alike,even;adverb:the same,equally,right,immediately,just,alike,identically,at once;preposition:like|حتی||same|یکسان
+de|ihren||your||شما||her|مال او
+de|davon|davon|of that|adverb:thereof,of it,away,of that,from that,on that,from there,by that|از آن||of it|از آن
+de|dafür|dafür|for that|adverb:for that,in favor,in return,in exchange|برای آن||for it|برای آن
+de|wegen|wegen|because of|preposition:because of,due to,on account of,owing to,by reason of,for the sake of|به دلیل||because of|به خاطر
+de|hause|hausen|home|verb:live,wreak havoc,hang out|خانه||home|خانه
+de|sollen|sollen|should|auxiliary verb:must,ought;verb:be to,be supposed to,be meant to|باید||should|باید
+de|deinen||yours||مال شما||your|مال تو
+de|unser|unser|our|pronoun:our|ما||our|مال ما
+de|bleiben|bleiben|remain|verb:remain,stay,keep,be left,dwell,linger,tarry,bide|باقی می ماند||stay|ماندن
+de|gleichen|gleichen|same|verb:equal,resemble,be like,be similar to|همان||same|همان
+de|große|groß|size|noun:size,magnitude,quantity,height,greatness,dimensions,grandeur,extent;adjective:big,large,tall,great|اندازه||big|بزرگ
+en|lag|lag|تاخیر|noun:تاخیر,عقب ماندگی,کندی,پس افت,لنگی,واماندگی,محکوم;verb:عقب ماندن,لنگیدن,تاخیر کردن,عقب افتادن|Verzögerung|noun:Verzögerung,Zeitabstand,Knacki,Zeitdifferenz,ehemaliger Knacki;verb:zurückbleiben,langsam vergehen,dahinkriechen,umwickeln,isolieren|عقب ماندن|zurückbleiben
+de|Schloss||Lock|noun:castle,lock,palace,chateau,padlock,manor,mansion,manor house|قفل کنید||castle|قلعه
+de|eben|eben|even|adverb:just,precisely,simply,exactly,now;adjective:plane,level,flat,even,smooth|حتی||just|همین الان
+de|halt|halt|stop|adverb:just,simply|توقف||just|دیگر
+de|Leiter||Director|noun:conductor,ladder,head,manager,chief,leader,director,guide|کارگردان||ladder|نردبان
+en|Mine|mine|مال من|noun:مین,کان,نقب,راه زیر زمینی;pronoun:مال من,مرا,خودم,خودمانی;verb:کندن,معدن حفر کردن,استخراج کردن یا شدن|Meins|noun:Mine,Bergwerk,Grube,Zeche;adjective:meine;pronoun:meine,meiner,meines,meins;verb:abbauen,verminen,gewinnen,schürfen,fördern,graben,Bergbau betreiben,sprengen|مال من|meins
+de|Note|Note|note|noun:note,mark,grade,tone,bank note|توجه داشته باشید||grade|نمره
+de|Laster|Laster|Vice|noun:vice,truck,lorry,vise,wagon,waggon|معاون||lorry|کامیون
+de|Kind|Kind|child|noun:child,kid,baby,infant,offspring,youngster,sprog,sproglet|کودک||child|بچه
+en|you|you|شما|pronoun:شما,تو,ترا,شماها,شمارا,تورا|Du|pronoun:Sie,du,man,ihr,dich,dir,euch,ihnen|تو|du
+en|the|the|را||Die|article:die,der,den,das;pronoun:diejenige,derjenige,dasjenige|حرف تعریف معین|die
+en|it|it|آن را|pronoun:آن,او,ان,ان چیز,ان جانور|Es|pronoun:es,sie,er,ihn,das,ihm|آن|es
+en|me|me|من|pronoun:به من,مرا,خودم,بمن|Mich|pronoun:mich,mir,ich|مرا|mich
+en|my|my|من|pronoun:مال من,خودمانی,ای وای,متعلق بمن,مربوط بمن|Mein|pronoun:meine,mein|مال من|mein
+en|your|your|شما|pronoun:مال شما,مربوط به شما,متعلق بهشما,خودمانی,ت|dein|pronoun:Ihre,Ihr,deine,dein,die,das,eure,euer|مال تو|dein
+en|they|they|آنها|pronoun:آنها,ایشان,انها,خودشان,انان,خودشانرا|Sie|pronoun:sie,man|آن‌ها|sie
+en|get||دریافت کنید|verb:رسیدن,زدن,بدست اوردن,فراهم کردن,کسب کردن,تهیه کردن,فهمیدن,حاصل کردن;noun:زایش,تولد|erhalten|verb:erhalten,bekommen,lassen,kommen,holen,werden,bringen,erreichen|گرفتن|bekommen
+en|if|if|اگر|conjunction:اگر,چنانچه,چه,ایا,کاش,هر گاه,خواه,هر وقت;noun:شرط,تصور|Wenn|noun:Wenn;conjunction:wenn,ob,falls,insoweit,für den Fall, dass|اگر|wenn
+en|right|right|درست است|adjective:راست,درست,صحیح,بجا,درست کار,قائم,ذیحق,واقعی;noun:حق;adverb:در سمت راست;verb:درست کردن,درست شدن,اصلاح کردن,دفع ستم کردن از,قائم نگاداشتن|Rechts|adverb:rechts,direkt,richtig,gleich,gerade,genau,sehr;noun:Recht,Rechte,Anspruch,Berechtigung,Anrecht,Reservat;adjective:richtig,recht,geeignet|درست|richtig
+en|about|about|در مورد|preposition:در,در باره,در حدود,راجع به,پیرامون,در باب,در شرف,با;adverb:تقریبا,پیرامون,نزدیک,گرداگرد,بهر سو,بالاتر|um|preposition:über,um,von,an,um ... herum;adverb:etwa,ungefähr,rund,zirka,herum,umher,so|حدود|um
+en|well|well|خوب|adjective:خوب,خوش,بسیار خوب,سالم,راحت,تندرست,تمام و کمال,بدون اشکال;adverb:خوب,بخوبی,خوش,تماما;noun:چاه,خیر,چشمه,ابده,دوات,رو آمدن آب و مایع;verb:ببالا فوران کردن,در سطح آمدن و جاری شدن|Also|adverb:gut,wohl,nun,schön,also;noun:Brunnen,Bohrloch,Quelle,Schacht,Zisterne,Ölquelle,Born,Treppenhaus;verb:quellen|خوب|gut
+en|yeah|Yeah|بله||Ja|interjection:Ja!|بله|ja
+en|think|think|فکر کن|verb:اندیشیدن,فکر کردن,گمان کردن,فکر چیزی را کردن,خیال کردن,خیال داشتن,عقیده داشتن;noun:فکر کن|denken|verb:denken,glauben,meinen,nachdenken,überlegen,finden,vermuten,schätzen|فکر کردن|denken
+en|his|his|او|pronoun:برای او,مال او,خودمانی,مال انمرد,ضمیر ملکی سوم شخص مفردمذکر,... او|sein|pronoun:seine,seiner,sein,seines,dessen,seins|مال او|sein
+en|us|us|ما|pronoun:ما,به ما,خودمان,بما,مارا,نسبت بما|uns|pronoun:uns,wir,mich,mir|ما را|uns
+en|would|would|خواهد شد|noun:تمایل;verb:ایکاش|würde|auxiliary verb:würde,möchten|فعل کمکی شرطی|würde
+en|them|them|آنها|pronoun:ایشان را,بایشان,بانها|ihnen|pronoun:sie,ihnen|به آن‌ها|ihnen
+en|had|have|داشت|verb:داشتن,دارا بودن,گذاشتن,رسیدن به,دانستن,کردن,مالک بودن,وادار کردن|hatte|verb:haben,besitzen,sein,machen,bekommen,nehmen,erleben,kriegen|داشت|hatte
+en|our|our|ما|pronoun:ما,مان,برای ما,مال ما,مال خودمان,متعلق بما,موجود درما,متکی یا مربوط بما|unser|pronoun:unsere,unser|مال ما|unser
+en|some|some|برخی|pronoun:برخی,برخی از,بعضی,بعض,چندتا,کسی,شخص یا چیز معینی;adverb:تعدادی,چندین,اندکی,قدری,چندتا,چندی,تقریبا,تاحدی;adjective:کمی از|manche|adjective:einige,etwas,ein paar,manche,irgendein,ein bisschen,ziemlich,vielleicht ein;pronoun:einige,etwas,manche,irgendein,was,welche,irgendwelcher;adverb:etwas,etwa,ungefähr,ein bisschen,viel,zirka|بعضی|manche
+en|could|could|توانست|verb:میتوانست|könnte|auxiliary verb:könnte|توانست|könnte
+en|has|have|دارد|verb:داشتن,دارا بودن,گذاشتن,رسیدن به,دانستن,کردن,مالک بودن,وادار کردن|hat|verb:haben,besitzen,sein,machen,bekommen,nehmen,erleben,kriegen|دارد|hat
+en|people|people|مردم|noun:مردم,خلق,مردمان,قوم,ملت,جمعیت,طایفه;verb:اباد کردن,پرجمعیت کردن|Menschen|noun:Menschen,Personen,Leute,Volk,Bevölkerung;verb:besiedeln|مردم|Leute
+en|little|little|کمی|adjective:کوچک,کم,اندک,ناچیز,کوتاه,ریز,مختصر,جزئي;adverb:اندک,قدری|wenig|adjective:wenig,klein,gering;adverb:wenig;noun:Wenigkeit|کوچک|klein
+en|please|please|لطفا|verb:لطفا,خوشحال کردن,دلپذیر کردن,خشنود ساختن,کیف کردن,سرگرم کردن;adverb:خواهشمند است,بفرمایید|Bitte|verb:gefallen,erfreuen,freuen,zufrieden stellen,befriedigen,eine Freude machen,gefällig sein,belieben|لطفاً|bitte
+en|mean|mean|معنی|adjective:متوسط,بد,بدجنس,وسطی,پست,خسیس,پست فطرت,میانی;verb:قصد داشتن,معنی دادن,منظور داشتن;noun:میانگین,اعتدال,حد وسط,منابع درامد;noun:معنی|bedeuten|verb:bedeuten,meinen,heißen,sagen,bezeichnen,beabsichtigen,sagen wollen,vorhaben;noun:Mittelwert,Mittel,Durchschnitt,Mitte,Vermögen,Werkzeug;adjective:mittlere,gemein,durchschnittlich,fies,geizig,armselig,niedrig,kleinlich|معنی دادن|bedeuten
+en|said|said|گفت|adjective:گفته شده,مذکور,بیان شده|sagte|adjective:besagt|گفت|sagte
+en|sorry|sorry|متاسفم|adjective:متاسف,پشیمان,غمگین,ناجور,متاثر,بد بخت|Entschuldigung|adjective:traurig,jämmerlich,faul|ببخشید|Entschuldigung
+en|any|any|هر|adjective:هر,هیچگونه;pronoun:هیچ,کدام,چه,هیچ نوع,از نوع,چقدر,چه نوع|beliebig|adjective:alle,jeder,irgendein,beliebig;pronoun:jeder,ein,irgendein,jeglicher,etwas,welche,irgendwelcher,was|هر|irgendein
+en|fair|fair|منصفانه|noun:نمایشگاه,بازار مکاره,خوشگل,خوبرو;adjective:منصفانه,منصف,زیبا,نسبتا خوب,بیطرفانه,لطیف,بور,خوبرو|gerecht|noun:Messe,Markt,Kirmes,Kirchweih,Rummelplatz,Rummel,Handelshaus;adjective:fair,gerecht,angemessen,schön,ziemlich,billig,blond,klar;adverb:ganz schön,vielleicht|منصفانه|fair
+en|set|set|مجموعه|noun:مجموعه,دستگاه,دسته,جهت,دست,یک دست,دوره;adjective:روشن,دقیق,لجوج,واقع شده;verb:قرار دادن,قرار گرفته,نشاندن,نصب کردن,غروب کردن,گذاردن,نهادن,مرتب کردن|Satz|noun:Set,Satz,Reihe,Menge,Gruppe,Serie,Gerät,Sammlung;verb:setzen,einstellen,stellen,festlegen,legen,einrichten,richten,bestimmen;adjective:festgesetzt,fest,bestimmt,vorgegeben,untergegangen,bereit,fertig,entschlossen|مجموعه|Set
+en|run||اجرا کنید|verb:دویدن,راندن,اداره کردن,پیمودن,دایر بودن,پخش شدن,جاری شدن,دوام یافتن;noun:رانش,ترتیب,سلسله,تک,ردیف,محوطه,سفر و گردش,حدود|laufen|noun:Run,Lauf,Auflage,Fahrt,Laufzeit,Strecke,Serie,Ansturm;verb:laufen,verlaufen,starten,führen,ablaufen,fahren,rennen,durchführen|دویدن|laufen
+en|still|still|هنوز|adverb:هنوز,باز هم,همیشه,هنوز هم معذلک;adjective:ساکن,خاموش,بی حرکت,راکد,ارام,ساکت;noun:سکوت,خاموشی,دستگاه تقطیر;verb:آرام کردن,ساکت کردن,عرق گرفتناز|Trotzdem|adverb:noch,immer noch,dennoch,nach wie vor;conjunction:dennoch;adjective:still,ruhig,reglos,bewegungslos,ohne Kohlensäure,nicht moussierend;verb:stillen,beruhigen,besänftigen;noun:Stille,Destillierapparat|هنوز|noch
+en|match||مطابقت دادن|noun:تطابق,مسابقه,تطبیق,کبریت,حریف,جفت,همتا,چوب کبریت;verb:خوردن,وصلت دادن,جور بودن با,بهم آمدن,خواستگاری کردن,تطبیق کردن|übereinstimmen|noun:Spiel,Match,Begegnung,Partie,Kampf,Wettkampf,Zündholz,Paarung;verb:entsprechen,übereinstimmen,passen,zusammenpassen,abstimmen,harmonieren,gleichkommen,paaren|مطابقت داشتن|übereinstimmen
+en|bear|bear|خرس|noun:خرس,اقاخرس,لقب روسیه ودولت شوروی;verb:داشتن,حمل کردن,زاییدن,بردن,تاب اوردن,تحمل کردن,مربوط بودن,متحمل شدن|tragen|verb:tragen,ertragen,gebären,führen,ausstehen,fixen,bei sich tragen,mitnehmen;noun:Bär,Bärin,Brummbär,Baissier,Baissespekulant,Fixer|تحمل کردن|ertragen
+en|bat|bat|خفاش|noun:خفاش,چوب,چوگان,چماق,شبکور,شب پره,عصا,خشت;verb:بال بال زدن,چشمک زدن,مژگان راتکان دادن,چوگان زدن|Schläger|noun:Schläger,Fledermaus,Keule;verb:schlagen,klappern|خفاش|Fledermaus
+en|watch|watch|تماشا کن|noun:ساعت,دیدبان,مراقبت,کشیک,پاسداری,مدت کشیک,ساعت جیبی و مچی,پاس;verb:مراقبت کردن,مواظب بودن,بر کسی نظارت کردن,پاسداری کردن,نگهبانی دادن,نگهبان بودن,پاییدن|betrachten|noun:Uhr,Armbanduhr,Wache,Wächter,Wachdienst,Wachhabende,Wachmannschaft;verb:beobachten,sehen,ansehen,aufpassen,zusehen,zuschauen,wachen,überwachen|تماشا کردن|ansehen
+en|leave|leave|ترک|noun:مرخصی,اجازه,اذن,رخصت;verb:گذاشتن,ترک کردن,رها کردن,رفتن,رهسپار شدن,عزیمت کردن,باقی گذاردن,ول کردن|verlassen|verb:verlassen,lassen,hinterlassen,abgeben,gehen,überlassen,belassen,abreisen;noun:Urlaub,Erlaubnis|ترک کردن|verlassen
+en|present|present|حاضر|adjective:حاضر,موجود,فعلی,اکنون,اماده;noun:زمان حال,هدیه,زمان حاضر,تقدیم,پیشکش,تحفه,اهداء,بخشش;verb:ارائه دادن,معرفی کردن,بخشیدن,اهداء کردن,عرضه داشتن,تقدیم داشتن|gegenwärtig|verb:präsentieren,vorstellen,vorlegen,vortragen,zeigen,bieten,schenken,überreichen;noun:Gegenwart,Geschenk,Präsens,Präsent,Gabe;adjective:vorhanden,anwesend,gegenwärtig,präsent,zugegen,augenblicklich,derzeitig,laufend|حاضر|anwesend
+en|order||سفارش دهید|noun:سفارش,نظم,دستور,ترتیب,راسته,فرمان,نظام,حواله;verb:سفارش دادن,مرتب کردن,فرمان دادن,برات دستور دادن,تنظیم کردن,منظم کردن,فرمودن|Befehl|verb:bestellen,ordnen,anordnen,ordern,befehlen,verfügen,einordnen,verordnen;noun:Reihenfolge,Bestellung,Ordnung,Auftrag,Befehl,Order,Anordnung,Folge|سفارش|Bestellung
+en|rock|rock|سنگ|noun:سنگ,صخره,تکان,تخته سنگ,تخته سنگ یا صخره,سنگ خاره,جنبش;verb:تکان نوسانی دادن,جنباندن|Felsen|noun:Rock,Felsen,Fels,Gestein,Stein,Gebirge,Klippe,Rock'n'roll;verb:rocken,schaukeln,wiegen,erschüttern,schwanken,beben,wanken,zum Beben bringen|سنگ|Stein
+en|to wear|wear|پوشیدن|verb:پوشیدن,پوشاندن,ملبس شدن,در بر کردن,بر سر گذاشتن,پاکردن,دوام کردن|zu tragen|verb:tragen,anziehen,abnutzen,anhaben,sich abnutzen,abtragen,sich tragen,aufhaben|پوشیدن|tragen
+en|running|running|در حال اجرا|adjective:جاری,دونده,مداوم,مناسب برای مسابقه دو,پویا;noun:دویدن,دو|läuft|noun:Laufen,Rennen,Betrieb,Lauf,Durchführung,Leitung,Führung,Verwaltung;adjective:laufend,fließend,fortlaufend,im Gange|دویدن|Laufen
+en|ran|run|دوید|verb:دویدن,راندن,اداره کردن,پیمودن,دایر بودن,پخش شدن,جاری شدن,دوام یافتن|rannte|verb:laufen,verlaufen,starten,führen,ablaufen,fahren,rennen,durchführen|دوید|rannte
+en|gone|go|رفته|verb:رفتن,راه رفتن,شدن,گشتن,رهسپار شدن,روانه ساختن,کار کردن,رواج داشتن|gegangen|adjective:weg,vorbei,fort,dahin,futsch|رفته|gegangen
+fa|خانه|خانه|home|noun:house,home,cell,building,room,shack,lodge,domicile|heim||home|Zuhause
+fa|رفتن|رفتن|to go|verb:go,out,leave,come,betake,gang,sweep;noun:going|gehen||go|gehen
+fa|همان|همان|the same|adjective:same,identical,very,selfsame,idem,identic;noun:thingummy|das gleiche||same|derselbe
+fa|کار||work|noun:work,job,labor,task,function,thing,office,act|arbeiten||work|Arbeit
+fa|آمدن|امدن|to come|verb:come|kommen||come|kommen
+fa|خواندن||reading|verb:read,sing,study,learn,intone,invite,declaim,orate|Lektüre||read|lesen
+fa|نوشتن|نوشتن|writing|verb:write,write down,inscribe,pen,set down,character,indite|Schreiben||write|schreiben
+fa|دیدن||to see|verb:see,view,sight,vision,look,behold,witness,perceive|um zu sehen||see|sehen
+fa|گفتن||to say|verb:say,tell,utter,adduce,declare,tongue,intimate,rehearse;noun:utterance,iteration|zu sagen||say|sagen
+fa|دانستن||to know|verb:know,learn,knew,have,con,account,aim,adjudge;noun:wit|wissen||know|wissen
+fa|خواستن||to want|verb:want,ask,desire,solicit,wish,require,beg,bone|wollen||want|wollen
+fa|توانستن||to be able||können||can|können
+fa|درخت|درخت|the tree|noun:tree|der Baum||tree|Baum
+fa|ماشین|ماشین|the car|noun:machine,engine,mill,automaton,motor,apparatus,mechanism,plant|das Auto||car|Auto
+fa|شب|شب|the night|noun:night,evening,nighttime,eve,Nox|die Nacht||night|Nacht
+fa|امروز|امروز|today|noun:today|Heute||today|heute
+fa|یکسان|یکسان|the same|adjective:same,identical,similar,equal,alike,uniform,invariant,akin|das gleiche||same|gleich
+fa|برابر||equal to|adjective:equal,equivalent,double,tantamount,parallel,square,symmetric,equipollent;noun:equivalent;adverb:pari passu|gleich||equal|gleich
+fa|تند||sharp|adjective:spicy,steep,fast,sharp,harsh,pungent,rapid,rattling;noun:wrench|scharf||spicy|scharf
+# right as the service gives it: stays
+de|mit|mit|with|preposition:with,by,at,in,including,starring|با||with|با
+de|auf|auf|on|preposition:on,to,in,at,onto,upon,towards,toward;adverb:up|در||on|در
+de|noch|noch|still|adverb:yet,still,more,else;conjunction:nor|هنوز||still|هنوز
+de|gut|gut|good|adverb:well,fine,nicely,efficiently,safely;adjective:good,fine,nice,solid,beneficial,sharp,capable,keen|خوب||good|خوب
+de|schon|schon|already|adverb:already,yet,really,anyway,all right|در حال حاضر||already|دیگر
+de|jetzt|jetzt|now|adverb:now,presently,nowadays|اکنون||now|اکنون
+de|doch|doch|but|adverb:but,nevertheless,though,after all,anyway,all the same;conjunction:but,yet,however,but still,except;particle:yes|اما||but|ولی
+de|bitte|bitten|please|noun:request,petition,plea,appeal,suit;verb:ask,beg|لطفا||please|لطفاً
+de|über|über|above|preposition:by,about,over,via,above,across,for,beyond;adverb:upward of|بالا||above|بالای
+de|gibt|geben|gives|verb:give,pass,hand,put,send,lend,serve,deal|می دهد||gives|می دهد
+de|hatte|haben|had|verb:have,have got,possess,hold,keep,own,come up with,meet with|داشت||had|داشت
+de|sagte|sagen|said|verb:say,tell,speak,mean,utter|گفت||said|گفت
+de|hör||listen||گوش کن||listen|گوش کن
+de|sieht|sehen|sees|verb:see,view,look,watch,look at,behold,witness,spot|می بیند||sees|می بیند
+de|hin|hin|there|adjective:broken,kaput,bust;adverb:down the drain|وجود دارد||there|به آنجا
+de|warte|Warte|wait|noun:viewpoint,observation point|صبر کن||wait|صبر کردن
+de|schönen|schönen|beautiful|verb:brighten,dress up,clarify|زیبا||beautiful|زیبا
+de|ging|gehen|went|verb:go,walk,leave,move,go down,quit|رفت||went|رفت
+de|gelesen|lesen|read|verb:read,pick,glean,harvest|خواندن||read|خوانده‌شده
+de|geschrieben|geschrieben|written|adjective:written|نوشته شده است||written|نوشته‌شده
+de|gegessen|essen|eaten|verb:eat,dine|خورده شده||eaten|خورده شده
+de|Häuser|Haus|houses|noun:house,home,building|خانه ها||houses|خانه‌ها
+de|Bank|Bank|bank|noun:bank,bench,seat,pew,settle,form,squab|بانک||bank|بانک
+de|Termin|Termin|Appointment|noun:date,appointment,deadline,fixture|قرار ملاقات||appointment|قرار ملاقات
+de|Gift|Gift|Poison|noun:poison,venom,toxin,bane|سم||poison|سم
+de|Rat|Rat|Advice|noun:advice,council,counsel,piece of advice,senior official|مشاوره||advice|نصیحت
+de|Steuer|Steuer|Tax|noun:tax,duty,wheel,helm,rudder,steering wheel,levy,imposition|مالیات||tax|مالیات
+de|Tor|Tor|Goal|noun:gate,goal,door,gateway,port,fool,portal,hoop|هدف||goal|گل فوتبال
+de|Erde|Erde|Earth|noun:earth,ground,soil,world,globe,dirt|زمین||earth|زمین
+de|Hahn|Hahn|Faucet|noun:rooster,tap,cock,faucet,hammer|شیر آب||faucet|شیر آب
+de|Gericht|Gericht|Court|noun:court,dish,judgment,tribunal,trial,meal,law court,forum|دادگاه||court|دادگاه
+de|Zug||Train|noun:train,pull,move,procession,trait,draft,platoon,drag|قطار||train|قطار
+de|Decke|Decke|Ceiling|noun:ceiling,blanket,cover,cloth,quilt,covering,rug,layer|سقف||ceiling|سقف
+de|fast|fast|almost|adverb:almost,nearly,most,virtually,near,just about,all but|تقریبا||almost|تقریباً
+en|gift|gift|هدیه|noun:هدیه,موهبت,کادو,استعداد,بخشش,عطیه,نعمت,عطا;verb:هدیه دادن,بخشیدن,پیشکش کردن,دارای استعداد کردن|Geschenk|noun:Geschenk,Gabe,Schenkung,Begabung,Spende,Präsent|هدیه|Geschenk
+en|rat|rat|موش صحرایی|noun:موش,موش صحرایی,میهن فروش,ادم موش صفت;verb:موش گرفتن,کشتن,دسته خود را ترک کردن|Ratte|noun:Ratte,elender Verräter|موش صحرایی|Ratte
+en|hut|hut|کلبه|noun:کلبه,کاشانه,خانه کوچک,خانه رعیتی,الونک,خانه تابستانی,سپنج;verb:در کلبه جا دادن|Hütte|noun:Hütte,Baracke,Bude|کلبه|Hütte
+en|kind|kind|مهربان|noun:نوع,گونه,جنس,جور,قسم,طرز,در مقابل پولی,طبقه;adjective:مهربان,خوب,با محبت,خیر,مشفق,مهربانی شفقت آمیز,خوش خلق,خوش جنس|Art|noun:Art,Sorte,Gattung;adjective:freundlich,nett,gütig,lieb,liebenswürdig,gnädig,geneigt|نوع|Art
+en|is|is|است|verb:است، هست|Ist||است|ist
+en|way||راه|noun:راه,روش,مسیر,طریق,نحو,طرز,طور,طریقه|Weg|noun:Weg,Weise,Art,Art und Weise,Richtung,Mittel,Hinsicht,Strecke|راه|Weg
+en|love|love|عشق|noun:عشق,محبت,مهر,معشوقه,مهربانی,خاطرخواهی;verb:دوست داشتن,عشق داشتن|Liebe|noun:Liebe,Liebling,Schatz;verb:lieben,lieb haben,gern haben,gern mögen|عشق|Liebe
+en|light|light|نور|noun:نور,چراغ,پرتو,تابش,فانوس,اتش,کبریت,مشعل;adjective:روشن,سبک,سبک وزن,کم,خفیف,اندک,ضعیف,تابان;verb:روشن کردن,برق زدن,آشکار کردن,آتش زدن,آتش گرفتن,بچه زاییدن,آذرخش زدن,مشتعل شدن|Licht|noun:Licht,Leuchte,Beleuchtung,Lampe,Schein,Feuer;adjective:licht,leicht,hell,schwach,locker,luftig,leise,mild;verb:beleuchten,zünden,anzünden,entzünden,anmachen,anbrennen,anfeuern,feuern|نور|Licht
+en|left|left|سمت چپ|adjective:چپ,متروک,متروکه;adverb:در طرف چپ;noun:سمت چپ,جناح چپ|links|adverb:links;noun:Linke;adjective:übrig,link|سمت چپ|links
+en|spring|spring|بهار|noun:بهار,فصل بهار,چشمه,فنر,حالت فنری,سر چشمه,جهش یا حرکت فنری,عین;verb:پریدن,لی لی کردن,جهش کردن,جهیدن,قابل ارتجاع بودن|Frühling|noun:Feder,Frühling,Frühjahr,Quelle,Brunnen,Federung,Sprung,Sprungfeder;verb:springen,federn,entstehen,quellen,herrühren,auslösen,abstammen,hervorquellen|بهار|Frühling
+en|play|play|بازی کردن|noun:بازی,نمایشنامه,نمایش,لهو,تفریح,نواخت,ورزش,نواختن ساز و غیره;verb:بازی کردن,نواختن,زدن,تفریح کردن,الت موسیقی نواختن,رل بازی کردن,روی صحنه ء نمایش ظاهر شدن|spielen|verb:spielen,abspielen,gespielt werden,machen,aufspielen,einsetzen,darstellen,tanzen;noun:Spiel,Stück,Vergnügen,Spielraum,Theaterstück,Schauspiel,Vorstellung,Scherz|بازی کردن|spielen
+en|lie|lie|دروغ|noun:دروغ,کذب,افتادن,خلاف,وضع,چگونگی;verb:دروغ گفتن,دراز کشیدن,ماندن,قرار گرفتن,خوابیدن,سخن نادرست گفتن,واقع شدن,موقتا ماندن|Lüge|verb:liegen,lügen,ruhen,lagern,sitzen,sich legen;noun:Lüge,Lage,Schwindel,Position|دروغ|Lüge
+en|close|close|بستن|verb:بستن,مسدود کردن,محصور کردن,خاتمه دادن;adjective:نزدیک,تنگ,خودمانی;adverb:نزدیک;noun:پایان,خاتمه,جای محصور,محوطه,انتها,ایست,بن بست,توقف|schließen|verb:schließen,verschließen,abschließen,sperren,zumachen,sich schließen,versperren,löschen;adverb:in der Nähe,nah,dicht;adjective:nah,dicht,eng,knapp,genau,schwül,stickig,familiär;noun:Abschluss,Ende,Ausgang|بستن|schließen
+en|tear|tear|پاره کردن|noun:اشک,پارگی,چاک,گریه,سرشک;verb:دریدن,پاره کردن,گسستن,دراندن,گسیختن,چاک دادن|Träne|verb:reißen,zerreißen,ausreißen,aufreißen,zerren,rasen,preschen,anreißen;noun:Riss,Träne,Zähre|اشک|Träne
+en|book|book|کتاب|noun:کتاب,دفتر,سفر,فصل,فصل یاقسمتی از کتاب;verb:رزرو کردن,توقیف کردن,در کتاب یادفتر ثبت کردن|Buch|noun:Buch,Heft,Textbuch,Block,Schmöker,Wettbuch,Mitgliedliste;verb:buchen,bestellen,anmelden,belegen,reservieren lassen,vorbestellen,aufnehmen,notieren|کتاب|Buch
+en|sign||علامت بزنید|noun:نشانه,علامت,امضاء,نشان,تابلو,رمز,اعلان,ژست;verb:امضاء کردن,اشاره کردن,پاراف کردن|Zeichen|noun:Zeichen,Schild,Vorzeichen,Anzeichen,Spur,Wegweiser,Kennzeichen,Tafel;verb:unterzeichnen,unterschreiben,signieren,zeichnen,sich eintragen|نشانه|Zeichen
+en|to go|go|رفتن|verb:رفتن,راه رفتن,شدن,گشتن,رهسپار شدن,روانه ساختن,کار کردن,رواج داشتن|gehen|verb:gehen,fahren,kommen,machen,reisen,ziehen,laufen,ausgehen|رفتن|gehen
+en|went|went|رفت|verb:رفت|ging|verb:gehen,fahren,kommen,machen,reisen,ziehen,laufen,ausgehen|رفت|ging
+en|children|children|کودکان|noun:فرزندان|Kinder|noun:Kinder|کودکان|Kinder
+en|better|better|بهتر|adjective:بهتر,بیشتر,برتر,خوبتر,نیکوتر,چیز بهتر,افضل;verb:بهتر کردن,بهتر شدن,بهبودی یافتن;adverb:بطور بهتر;noun:شرط بندی کننده,کسی که شرط می بندد|besser|adjective:besser;adverb:besser,mehr,lieber;verb:verbessern,bessern,übertreffen,sich weiterbilden;noun:Wetter|بهتر|besser
+fa|شیر|شیر|milk|noun:milk,tap,valve,lion,faucet,plug|Milch||milk|Milch
+fa|کتاب|کتاب|book|noun:book,volume,jacket|Buch||book|Buch
+fa|خوب||good|adjective:good,well,nice,fine,OK,okay,pleasant,beautiful;adverb:well,fine,nobly,goodly,brawly|Gut||good|gut
+fa|خوردن||eat|verb:eat,drink,feed,devour,corrode,hit,gnaw,erode|essen||eat|essen
+fa|رفتم|رفتن|i went|verb:go,out,leave,come,betake,gang,sweep|Ich ging||i went|Ich ging
+fa|بخور|بخور|eat|noun:fumigation,pastil,pastille|essen||eat|essen

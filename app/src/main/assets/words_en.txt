@@ -98,6 +98,7 @@ could
 by
 need
 something
+Mr
 has
 too
 more
@@ -298,6 +299,7 @@ while
 since
 wife
 days
+Mrs
 guess
 tomorrow
 matter
@@ -398,6 +400,7 @@ deal
 different
 means
 point
+OK
 inside
 makes
 asked
@@ -798,6 +801,7 @@ dangerous
 bill
 army
 lead
+Jesus
 bought
 finished
 fair
@@ -898,6 +902,8 @@ agent
 blow
 dress
 missed
+America
+American
 scene
 killing
 standing
@@ -998,6 +1004,7 @@ village
 quit
 field
 wine
+Christmas
 decision
 south
 sleeping
@@ -1098,6 +1105,7 @@ mate
 drinking
 press
 bother
+English
 foot
 blame
 crap
@@ -1298,6 +1306,8 @@ grace
 consider
 weekend
 wondering
+London
+Paris
 lay
 plenty
 willing
@@ -1398,6 +1408,7 @@ milk
 powerful
 weapons
 practice
+Sunday
 manager
 pardon
 vote
@@ -1498,6 +1509,11 @@ onto
 concerned
 credit
 ugh
+England
+Friday
+German
+Russian
+Saturday
 invited
 discuss
 research
@@ -1598,6 +1614,8 @@ stayed
 falling
 season
 ends
+Chinese
+France
 suggest
 joy
 distance
@@ -1698,6 +1716,9 @@ heading
 streets
 damage
 silence
+British
+Japanese
+Monday
 doors
 ed
 success
@@ -1798,6 +1819,8 @@ ate
 grew
 professional
 goodness
+Europe
+Indian
 parts
 university
 square
@@ -1898,6 +1921,8 @@ powers
 ashamed
 assume
 glasses
+Germany
+Italian
 rise
 fixed
 request
@@ -1998,6 +2023,9 @@ threat
 jenny
 physical
 nation
+Mexico
+Thursday
+Tuesday
 source
 chose
 healthy
@@ -2098,6 +2126,8 @@ stronger
 rate
 deeply
 scream
+Africa
+Spanish
 desert
 vehicle
 illegal
@@ -2198,6 +2228,8 @@ uniform
 hated
 considered
 rice
+Jewish
+Russia
 exchange
 steps
 convince
@@ -2298,6 +2330,10 @@ magazine
 rocks
 dump
 rude
+Canada
+Irish
+Italy
+Wednesday
 searching
 clue
 connected
@@ -2398,6 +2434,7 @@ sports
 wanting
 debt
 wishes
+Berlin
 wire
 thee
 circle
@@ -2498,6 +2535,7 @@ pa
 gee
 custody
 ignore
+African
 naturally
 useful
 attempt
@@ -2598,6 +2636,7 @@ guide
 accused
 transfer
 guts
+honour
 quality
 fella
 roman
@@ -2698,6 +2737,9 @@ defeat
 lane
 blast
 wounded
+India
+July
+favourite
 anytime
 partners
 ages
@@ -2798,6 +2840,9 @@ financial
 industry
 bond
 sheep
+Jew
+June
+Spain
 scientists
 beaten
 heck
@@ -2898,6 +2943,9 @@ identify
 chip
 surveillance
 vampire
+April
+Greek
+October
 routine
 uses
 underneath
@@ -2998,6 +3046,12 @@ machines
 smaller
 determined
 blown
+Australia
+Britain
+December
+Egypt
+European
+September
 hail
 unhappy
 booth
@@ -3198,6 +3252,9 @@ farewell
 clouds
 slipped
 represent
+Iraq
+November
+centre
 deaf
 facing
 offense
@@ -3298,6 +3355,9 @@ creepy
 sneak
 studies
 destruction
+Ireland
+Israel
+grey
 protected
 monsters
 joining
@@ -3398,6 +3458,7 @@ peaceful
 humming
 washed
 drives
+defence
 talented
 aid
 elephant
@@ -3498,6 +3559,9 @@ banging
 honeymoon
 appeal
 critical
+January
+USA
+theatre
 creating
 crane
 enormous
@@ -3598,6 +3662,8 @@ paperwork
 obsessed
 lazy
 actors
+Swiss
+behaviour
 squeeze
 magical
 colleagues
@@ -3698,6 +3764,7 @@ leak
 item
 catholic
 sighing
+Scotland
 retired
 kings
 inner
@@ -3798,6 +3865,11 @@ sunshine
 acted
 undercover
 horror
+Arab
+Brazil
+Easter
+February
+colour
 tested
 smash
 contrary
@@ -3998,6 +4070,14 @@ closest
 combination
 nanny
 develop
+Iran
+Korea
+Korean
+Muslim
+Vienna
+neighbour
+programme
+realise
 detectives
 severe
 en
@@ -4198,6 +4278,10 @@ communicate
 fathers
 faithful
 hector
+Afghanistan
+Asia
+Scottish
+Turkish
 flame
 medal
 silk
@@ -4298,6 +4382,7 @@ folk
 replaced
 bailey
 heels
+apologise
 duties
 smarter
 existed
@@ -4498,6 +4583,12 @@ picnic
 assholes
 idol
 trucks
+Greece
+Persian
+Poland
+Swedish
+T-shirt
+café
 rank
 veronica
 blocked
@@ -4598,6 +4689,7 @@ connections
 privilege
 anyhow
 scent
+recognise
 naive
 daylight
 controls
@@ -4698,6 +4790,7 @@ expenses
 discussing
 pirate
 meals
+Switzerland
 performing
 remained
 prostitute
@@ -4798,6 +4891,8 @@ ransom
 bore
 loads
 waitress
+humour
+labour
 nurses
 spite
 rebel
@@ -4998,6 +5093,14 @@ hint
 peanut
 stark
 gamble
+Arabic
+Holland
+Sweden
+UK
+brother-in-law
+cheque
+grandad
+mother-in-law
 autumn
 bracelet
 contain
@@ -5198,6 +5301,8 @@ uniforms
 devoted
 shoots
 principles
+Portuguese
+harbour
 circuit
 nickname
 dot
@@ -5298,6 +5403,7 @@ trophy
 hallelujah
 es
 howdy
+father-in-law
 misses
 flush
 magician
@@ -5498,6 +5604,20 @@ harmony
 difficulty
 bands
 dried
+Austria
+Belgium
+Denmark
+Hebrew
+Iranian
+Islam
+Munich
+Norway
+Pakistan
+licence
+neighbourhood
+organisation
+sister-in-law
+travelling
 maker
 supporting
 brake
@@ -5798,6 +5918,9 @@ altar
 tourist
 conviction
 jelly
+Austrian
+jewellery
+son-in-law
 thrill
 lounge
 zip
@@ -5998,6 +6121,10 @@ frighten
 abused
 hath
 texts
+Buddhist
+Christianity
+metre
+moustache
 spaghetti
 bosses
 elephants
@@ -6198,6 +6325,7 @@ med
 sultan
 attraction
 courts
+daughter-in-law
 fortress
 peel
 petrol
@@ -6498,6 +6626,15 @@ perfection
 shutting
 iii
 mentor
+Hungary
+Portugal
+Syria
+Turk
+aeroplane
+coloured
+maths
+organise
+pyjamas
 branches
 enthusiasm
 arena
@@ -6798,6 +6935,8 @@ mild
 fourteen
 smuggling
 blend
+colourful
+rumour
 chancellor
 biscuits
 gorilla
@@ -6998,6 +7137,15 @@ disrespect
 underworld
 marble
 curly
+Finland
+Kabul
+Netherlands
+Romania
+Ukraine
+flavour
+practise
+seatbelt
+tyre
 judged
 bidding
 erased
@@ -7498,6 +7646,10 @@ torment
 mermaid
 rapist
 sanders
+Lebanon
+Ukrainian
+enquiry
+mould
 triggered
 expects
 reader
@@ -7998,6 +8150,11 @@ thudding
 blares
 dense
 pinned
+CV
+Istanbul
+favour
+litre
+omelette
 pending
 nod
 crunch
@@ -8498,6 +8655,10 @@ manic
 groove
 uncovered
 mailbox
+Bulgaria
+Serbia
+councillor
+kilometre
 objections
 lynch
 scrape
@@ -8798,6 +8959,7 @@ safest
 steroids
 fleeing
 genie
+Croatia
 witchcraft
 archives
 trance
@@ -8998,6 +9160,11 @@ transcript
 conceal
 holler
 chug
+Bavaria
+Dubai
+Farsi
+Tehran
+yoghurt
 paranoia
 compelled
 styles
@@ -9498,6 +9665,9 @@ arsenal
 underway
 donuts
 injected
+Quran
+diarrhoea
+manoeuvre
 digs
 billionaire
 cardboard
@@ -11998,6 +12168,11 @@ equations
 doubtful
 sexist
 buffer
+Armenia
+Kurd
+Kurdish
+Ramadan
+enrolment
 castles
 reproduce
 blueberry
@@ -13998,6 +14173,9 @@ sleepwalking
 hairstyle
 pastries
 casts
+Qatar
+aubergine
+whiteboard
 cabs
 spotless
 sobriety
@@ -14998,6 +15176,7 @@ demonstrating
 overflowing
 censorship
 bestowed
+Azerbaijan
 shuddering
 pathological
 silhouette
@@ -15998,6 +16177,9 @@ timely
 proofs
 appropriately
 vendors
+Uzbekistan
+housemate
+postcode
 recap
 dinky
 accountants
@@ -16998,6 +17180,7 @@ robs
 studs
 shudder
 taker
+courgette
 dowager
 heartburn
 imaginations
@@ -17998,6 +18181,8 @@ neurosurgeon
 operas
 programmer
 luxuries
+chickpea
+pushchair
 revoke
 abortions
 narration
@@ -19998,6 +20183,10 @@ psychoanalysis
 reminisce
 retards
 televised
+Dari
+Tajikistan
+seafront
+tenancy
 doctored
 scorch
 pioneering
@@ -21998,6 +22187,9 @@ seabed
 weasels
 councilwoman
 nationalism
+Nowruz
+payslip
+satnav
 handball
 pacifier
 magnificence
@@ -27998,6 +28190,7 @@ trimmer
 kopecks
 trams
 trepidation
+fenugreek
 hummingbirds
 signifying
 sympathizer

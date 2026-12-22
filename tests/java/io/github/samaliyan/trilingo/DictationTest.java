@@ -281,6 +281,42 @@ public final class DictationTest {
             "E|There is no one here.|There is no-one here|R",
             "E|My name is Anna.|My name is Ana|A|t",
             "E|Tom is my brother.|Tim is my brother|W",
+            // a letter doubled or not is a slip, but not when it makes a word
+            "D|Können Sie mir bitte helfen?|Können Sie mir bite helfen|A|t",
+            "D|Du musst mehr lernen.|Du must mehr lernen|A|t",
+            "D|Er hatte Hunger.|Er hattte Hunger|A|t",
+            "D|Sie sagte nichts.|Sie sagtte nichts|A|t",
+            "D|Wir fahren nach München.|Wir fahren nach Müncheen|A|t",
+            "D|Ich liege im Bett.|Ich liege im Bet|A|t",
+            "D|Ich bitte dich.|Ich biete dich|W",
+            "D|Wir kommen bald.|Wir komen bald|A|t",
+            "D|Sie hatte Hunger.|Sie hate Hunger|A|t",
+            "D|Ich weiß, wen du meinst.|Ich weiß wenn du meinst|W",
+            "D|Die Miete ist hoch.|Die Mitte ist hoch|W",
+            "E|I will see you later.|I will see you latter|W",
+            "E|We had dinner.|We had diner|W",
+            // times and sums in digits
+            "D|Mina kommt um neun Uhr.|Mina kommt um 9:00 Uhr|A|n",
+            "D|Der Zug fährt um halb neun ab.|Der Zug fährt um 8:30 ab|A|n",
+            "D|Der Zug fährt um halb neun ab.|Der Zug fährt um 9:30 ab|W",
+            "D|Es ist Viertel nach acht.|Es ist 8:15|A|n",
+            "D|Er bezahlt zwei Euro zwanzig.|Er bezahlt 2,20 €|A|n",
+            "D|Er bezahlt zwei Euro zwanzig.|Er bezahlt 2,30 €|W",
+            "D|Es kostet 12,50 Euro.|Es kostet zwölf Euro fünfzig|R",
+            "D|Der Zug fährt um halb neun nicht.|Der Zug fährt um 8:30|W",
+            "E|The meeting is at quarter past eight.|The meeting is at 8:15|A|n",
+            "E|The train leaves at half past nine.|The train leaves at 9:30|A|n",
+            // short forms: another one, or one that does not go on so
+            "E|You're right.|You've right|W",
+            "E|That's my bus.|What's my bus|W",
+            "E|You won't believe it.|You don't believe it|W",
+            "E|He mustn't smoke here.|He musn't smoke here|A|t",
+            "E|She's tired.|She has tired|W",
+            "E|She's tired.|She is tired|A|h",
+            "E|She's gone home.|She is gone home|W",
+            "E|She's gone home.|She has gone home|A|h",
+            "E|He'd better go.|He would better go|W",
+            "E|I'd like some tea.|I would like some tea|A|h",
     };
 
     public static void main(String[] args) throws IOException {
@@ -338,6 +374,16 @@ public final class DictationTest {
     static void typed() {
         ok(Dictation.check("zwanzig", "20", Lang.DE).grade == Dictation.Grade.WRONG, "20 typed for zwanzig");
         ok(Dictation.check("Ich brauche fünf Eier.", "Ich brauche 5 Eier", Lang.DE).grade == Dictation.Grade.WRONG, "5 typed for fünf");
+        ok(Dictation.check("um halb neun", "um 8:30", Lang.DE).grade == Dictation.Grade.WRONG, "8:30 typed for halb neun");
+        // nothing was heard: the short and the full form are the same
+        ok(Dictation.check("I'm tired.", "I am tired", Lang.EN).grade == Dictation.Grade.RIGHT, "I am typed for I'm");
+        ok(Dictation.check("Wie geht's dir?", "Wie geht es dir?", Lang.DE).grade == Dictation.Grade.RIGHT, "geht es typed for geht's");
+        for (String two : new String[]{"kennen können", "setzen sitzen", "hinten hinter", "zurückgeben zurückgehen", "leicht licht"}) {
+            String[] w = two.split(" ");
+            ok(Dictation.check(w[0], w[1], Lang.DE).grade == Dictation.Grade.WRONG && Dictation.check(w[1], w[0], Lang.DE).grade == Dictation.Grade.WRONG, two + " are two words");
+        }
+        ok(Dictation.check("reserve", "preserve", Lang.EN).grade == Dictation.Grade.WRONG, "reserve, preserve");
+        ok(Dictation.check("tschüss", "tschüs", Lang.DE).grade != Dictation.Grade.WRONG && Dictation.check("allein", "alleine", Lang.DE).grade != Dictation.Grade.WRONG, "but these are one");
         ok(Dictation.check("colour", "color", Lang.EN).grade == Dictation.Grade.RIGHT, "color typed for colour");
         ok(Dictation.check("می‌روم", "می روم", Lang.FA).grade != Dictation.Grade.WRONG, "a space for the half-space");
         ok(Dictation.check("من به خانه می‌روم", "من به خانه می‌رود", Lang.FA).grade != Dictation.Grade.RIGHT, "another Persian form");

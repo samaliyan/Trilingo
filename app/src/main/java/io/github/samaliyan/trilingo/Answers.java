@@ -17,6 +17,15 @@ final class Answers {
     }
 
     /**
+     * The answer with the word the resolver offers ({@code hint}, null for none) as its "Did you mean": when the
+     * service offers none, or only cuts the one typed word in two (marketingassitentin: "marketing assistentin").
+     */
+    static Lookup offered(Lookup l, String hint) {
+        if (hint == null || l.hasSuggestion() && (!l.suggestion.contains(" ") || hint.contains(" ") || l.query.contains(" "))) return l;
+        return l.withSuggestion(hint);
+    }
+
+    /**
      * Whether the answer kept for {@code kept} is one for {@code typed} as well. German words that differ in their
      * capital only are one word when both are written the same way in the end (haus, Haus), and two when they are not
      * (schloss, a form of schließen, and das Schloss). {@code germanCase}: how the word lists write a word.

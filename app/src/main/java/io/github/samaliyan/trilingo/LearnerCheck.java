@@ -385,6 +385,10 @@ final class LearnerCheck {
                 // also Zuerst essen wir, danach wir spielen
                 boolean then = c > 0 && !verbLast[c - 1] && cl.get(0).low.matches("danach|dann|deshalb|deswegen|trotzdem|darum|daher|später")
                         && s.substring(0, cl.get(0).start).trim().endsWith(",");
+                if (first && c + 1 < clauses.size() && (i = although(s, cl, clauses.get(c + 1), w)) != null) {
+                    out.add(i);
+                    continue;
+                }
                 if ((first || then) && (i = verbSecond(s, cl, w)) != null) out.add(i);
                 // after und with no verb before it (Mein Bruder und ich spielen): one subject of two, its verb plural
                 boolean shared = cl.get(0).afterCoord && c > 0 && noVerb(clauses.get(c - 1), w);
@@ -545,6 +549,8 @@ final class LearnerCheck {
         if (raw.isEmpty() || raw.matches("(?s).*[.!?:;][\"„“”‚‘'«»]*")) return true;
         // an opening quote: „ ‚ » always, " ' “ after a space or alone (Er rief "Der …), not after a word
         if (raw.endsWith("„") || raw.endsWith("‚") || raw.endsWith("»")) return true;
+        // after an emoji or a list sign (- Der Haus, 1) Der Haus) that itself starts the text, a sentence or a line
+        if (!Character.isLetterOrDigit(raw.charAt(raw.length() - 1)) && raw.matches("(?s)(.*[.!?:\\n])?[^\\p{L}\\p{N}.!?:;,()\"'“”‘’«…/&+=%€$]+|(.*\\n)?\\s*\\p{N}{1,2}\\)")) return true;
         return raw.matches("(?s)(.*\\s)?[\"'“]");
     }
 
@@ -737,6 +743,8 @@ final class LearnerCheck {
         // a comparison after the verb is standard German (dass sie immer arbeitet wie eine Maschine)
         String compared = cl.get(k + 1).low;
         if (compared.equals("wie") || compared.equals("als")) return null;
+        // Als der Ältere bekommt er mehr: als is "as", and the verb has its subject after it
+        if (cl.get(0).low.equals("als") && isFinite(x.low, l, persons(cl.get(k + 1), false))) return null;
         if (k > from) {
             // after other words only an unmistakable verb: haben, sein, werden, a modal; or another verb in a form
             // that is no infinitive (vermisse, liebt), or its infinitive (wir fahren) before a preposition or an
@@ -812,6 +820,18 @@ final class LearnerCheck {
         return false;
     }
 
+    // Trotzdem es regnet, gehe ich raus → Obwohl es regnet, gehe ich raus
+    private static Exercises.Issue although(String s, List<Tok> cl, List<Tok> next, Words w) {
+        Tok a = cl.get(0), end = cl.get(cl.size() - 1), v = next.get(0);
+        int[] sub = a.low.equals("trotzdem") ? nominative(cl, 1, w) : null, main = sub == null ? null : nominative(next, 1, w);
+        if (main == null || !v.clauseStart || !s.substring(end.end, v.start).trim().equals(",") || 1 + sub[1] >= cl.size()) return null;
+        String l = end.text.equals(end.low) ? lemma(end.low, w) : null, m = v.text.equals(v.low) ? lemma(v.low, w) : null;
+        if (l == null || m == null || !isFinite(end.low, l, sub[0]) || !isFinite(v.low, m, main[0])) return null;
+        String to = Character.isUpperCase(a.text.charAt(0)) ? "Obwohl" : "obwohl";
+        return issue(a, a, to, "ALTHOUGH", "„trotzdem“ means “still” and starts a main clause; “although” is „obwohl“, with the verb at the end.",
+                "«trotzdem» یعنی «با این حال» و جمله‌ی اصلی را شروع می‌کند؛ «با اینکه» در آلمانی «obwohl» است و فعلش در آخر می‌آید.");
+    }
+
     // Heute ich gehe ins Kino → Heute gehe ich ins Kino
     private static Exercises.Issue verbSecond(String s, List<Tok> cl, Words w) {
         if (cl.size() < 3) return null;
@@ -880,6 +900,46 @@ final class LearnerCheck {
         return n != null && !n.genders.contains("m");
     }
 
+    /**
+     * Feminine nouns learners know, spelled like the plural of a noun hardly anyone uses (das Eck, der Kris, der Hall):
+     * Die Ecke sind dunkel is a mistake, while Die Feste sind schön, Die Herde sind neu are right.
+     */
+    private static final Set<String> ONE_THING = set("Ecke", "Krise", "Halle", "Akte", "Quelle", "Bande", "Leine", "Granate", "Niete", "Mandarine", "Tapete", "Tanne");
+
+    /** What learners say people do with things: then a noun without an article after the verb is what they do it with. */
+    private static final Set<String> DAILY = set("haben", "essen", "trinken", "kaufen", "lesen", "schreiben", "kochen", "spielen", "lernen", "sprechen", "machen",
+            "brauchen", "hören", "sehen", "tragen", "bestellen", "mögen", "backen", "verkaufen", "suchen", "nehmen", "bekommen", "studieren", "fahren", "gehen", "kommen",
+            "wohnen", "arbeiten", "sein", "holen", "putzen", "waschen", "lieben", "treiben", "möchten", "wollen", "können", "müssen");
+    private static final String BOUGHT = "äpfel|bananen|orangen|tomaten|kartoffeln|eier|nudeln|brötchen|bücher|blumen|hausaufgaben|filme|lieder|schuhe|kleider|zeitungen"
+            + "|wörter|vokabeln|briefe|geschenke|spiele|computerspiele|videos|karten|süßigkeiten|kekse|pommes|zigaretten|hosen|jeans";
+
+    /**
+     * Whether a plural without an article after the verb can be its subject (Das Problem lösen Experten, Anna helfen
+     * Freunde): not what follows a preposition, nor a thing after a verb of daily life (Das Kind essen Äpfel).
+     */
+    static boolean pluralAfter(List<Tok> cl, int from, String verb, Words w) {
+        for (int k = from; k < cl.size(); k++) {
+            Tok t = cl.get(k);
+            // Das Buch lesen alle in der Schule: nobody's noun follows, nor an adjective before one
+            if (t.low.matches("alle|viele|beide|manche|einige|wenige|mehrere|andere") && !RELATIVE_PREPS.contains(cl.get(k - 1).low)
+                    && (k + 1 == cl.size() || !Character.isUpperCase(cl.get(k + 1).text.charAt(0)) && !GermanCase.adjective(cl.get(k + 1), w))) return true;
+            if (!Character.isUpperCase(t.text.charAt(0)) || t.part) continue;
+            Nouns.Info n = w.noun(t.text);
+            if (w.pluralNoun(t.text) == null && (n == null || !n.pluralOnly && !n.isPlural(t.text)) && !(t.low.endsWith("e") && adjectiveNoun(t.text, w))) continue;
+            int b = k - 1;
+            while (b >= from && cl.get(b).text.equals(cl.get(b).low) && GermanCase.adjective(cl.get(b), w)) b--;
+            String before = cl.get(b).low;
+            if (RELATIVE_PREPS.contains(before) || before.matches("im|am|beim|vom|zum|zur|ins|den|einen|dem|einem")) continue;
+            if (verb.equals("sein") || !(DAILY.contains(verb) && t.low.matches(BOUGHT))) return true;
+        }
+        return false;
+    }
+
+    /** Whether a noun without an article right after the verb can be its subject (Die Berge bedeckt Schnee; not Die Kinder spielt Fußball). */
+    private static boolean thingAfter(List<Tok> cl, int at, String verb) {
+        return at < cl.size() && Character.isUpperCase(cl.get(at).text.charAt(0)) && !DAILY.contains(verb);
+    }
+
     static final String DATIVE_PASSIVE = "geholfen|gedankt|gratuliert|widersprochen|vertraut|zugehört|geantwortet|geglaubt";
 
     /** Verbs a dative often stands before (Ihr geht es gut, Ihr ist kalt, Ihr schmeckt der Kuchen). */
@@ -905,12 +965,13 @@ final class LearnerCheck {
             // der Kinder, unser Karten: the article is no nominative of a plural, so the number is not sure
             if (many && !one && !subj.low.matches("die|meine|deine|seine|ihre|unsere|eure|diese|keine")
                     && !(subj.low.equals("der") && opensSentence(s, subj.start))) return null;
-            // a singular that is not feminine, spelled as the plural of another noun, after an article of the
-            // plural: the plural is meant (die Bremsen: of die Bremse, not das Bremsen), so nothing is said; a
-            // feminine singular stays one (die Ecke, not the plural of das Eck)
-            if (one && !many && subj.low.matches("die|meine|deine|seine|ihre|unsere|eure|diese|keine")
-                    && !n.genders.contains("f") && w.pluralNoun(cl.get(1).text) != null) return null;
+            // a singular spelled as the plural of another noun, after an article of the plural: the plural may be
+            // meant (die Bremsen: of die Bremse, not das Bremsen; die Feste sind: of das Fest, not die Feste)
+            if (one && !many && subj.low.matches("die|meine|deine|seine|ihre|unsere|eure|diese|keine") && w.pluralNoun(cl.get(1).text) != null
+                    && !ONE_THING.contains(cl.get(1).text)) return null;
             if (one == many) return null;
+            // Der Stadt fehlen Wohnungen, Der Frau tun die Füße weh: a dative first, no subject
+            if (one && subj.low.equals("der") && articleFits("der", n.noun, w) == 0) return null;
             // Der + a weak noun's -(e)n form starting the sentence (Der Studenten ist krank): the singular with a
             // wrong ending, which GermanCase explains (Der Student); not a plural whose verb is wrong
             if (many && !subj.low.matches("die|meine|deine|seine|ihre|unsere|eure|diese|keine")
@@ -932,6 +993,10 @@ final class LearnerCheck {
         // the object first and the subject after the verb (Die Hausaufgaben macht mein Bruder, Die Blumen hat Reza
         // gekauft, Das Problem sind die Kosten): the verb agrees with that
         if (persons(subj, true) == 0 && subjectAfter(cl, cl.indexOf(x) + 1, x.low, l, w)) return null;
+        // Das Problem lösen Experten, Die Straßen bedeckt Schnee: also a subject without an article
+        if (persons(subj, true) == 0 && !(GermanCase.masculine(cl, 0, w) && !l.equals("sein"))
+                && (p == 1 << 2 ? isFinite(x.low, l, 1 << 5) && pluralAfter(cl, cl.indexOf(x) + 1, l, w)
+                : isFinite(x.low, l, 1 << 2) && thingAfter(cl, cl.indexOf(x) + 1, l))) return null;
         // a clause of a list without its own verb, or a phrase with zu (eine Entscheidung treffen; die Prüfung
         // bestanden zu haben): no subject in it
         Tok end = cl.get(cl.size() - 1);
@@ -1286,6 +1351,15 @@ final class LearnerCheck {
             if (articleWord(last.low) || last.low.matches("lachen|reden") && before.low.matches("gut|leicht")) return out;
             if (ERSATZ.contains(last.low) && (lemma(before.low, w) != null
                     || last.low.equals("lassen") && before.text.equals(before.low) && infinitive(before.low, w))) return out;
+            // Ich habe angefangen Deutsch lernen: the participle is there, and what it takes has zu
+            for (int k = aux + 1; k < cl.size() - 1; k++)
+                if (cl.get(k).low.matches("angefangen|begonnen|versucht|beschlossen|vergessen|aufgehört|versprochen|entschieden|geplant|gehofft")) {
+                    Tok a = cl.get(k);
+                    String fix = a.text + ", " + (k + 1 < cl.size() - 1 ? between(s, a, before) + " " : "") + GermanSlips.withZu(last.low);
+                    out.add(issue(a, last, fix, "ZU_INFINITIVE", "After „" + a.text + "“ the infinitive needs „zu“: „" + fix + "“.",
+                            "بعد از «" + a.text + "» مصدر با «zu» می‌آید: «" + fix + "»."));
+                    return out;
+                }
             // Ich habe keine Lust kochen, Wir haben noch einiges besprechen: zu is missing, not the participle
             for (Tok t : cl) if (t.low.matches("lust|zeit|angst|möglichkeit|idee|gelegenheit|wunsch|einiges|vor")) return out;
             String pp = participle(last.low);
@@ -1398,6 +1472,7 @@ final class LearnerCheck {
             case "MODAL_INFINITIVE": return "de-modal-verbs";
             case "ZU_INFINITIVE": return "de-infinitive-zu";
             case "VERB_LAST": return "de-weil-dass";
+            case "ALTHOUGH": return "de-deshalb-trotzdem";
             case "VERB_LAST_QUESTION": return "de-indirect-questions";
             case "VERB_END": case "MODAL_ZU": return "de-modal-verbs";
             case "QUESTION_ORDER": return "de-questions";

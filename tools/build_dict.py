@@ -330,7 +330,8 @@ def drop_junk(entries, lang):
 
 
 def fixes():
-    """Hand corrections (tools/dict_fixes.tsv: dict, word, field, current, suggested, reason): kept over a rebuild."""
+    """Hand corrections (tools/dict_fixes.tsv: dict, word, field, current, suggested, reason): kept over a rebuild.
+    The field is the language of the column; "*" with "-" suggested takes the whole entry out."""
     out = {}
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dict_fixes.tsv")
     if os.path.exists(path):
@@ -344,7 +345,8 @@ def fixes():
 
 
 def additions():
-    """Hand-written entries (tools/dict_additions.txt: dict, then a dict line) for common words the extract misses."""
+    """Hand-written entries (tools/dict_additions.txt: dict, then a dict line) for common words the extract misses;
+    they stay as written when a newer extract has the word."""
     out = {}
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dict_additions.txt")
     if os.path.exists(path):
@@ -372,15 +374,14 @@ def write(name, entries, keep, langs):
         if len(parts) == len(langs):          # both target languages, or the word is left to the online service
             rows.append((keep.get(w.lower(), 10 ** 6), w, parts))
     fx, d = fixes(), name[len("dict_"):-len(".txt")]
+    own = dict(additions().get(d, []))
+    rows = [r for r in rows if fx.get((d, r[1], "*")) != "-" and r[1] not in own]
     for r in rows:
         for i, part in enumerate(r[2]):
             lang = part.split("=", 1)[0]
             if (d, r[1], lang) in fx:
                 r[2][i] = lang + "=" + fx[(d, r[1], lang)]
-    have = {r[1] for r in rows}
-    for w, parts in additions().get(d, []):
-        if w not in have:
-            rows.append((keep.get(w.lower(), 10 ** 6), w, parts))
+    rows += [(keep.get(w.lower(), 10 ** 6), w, parts) for w, parts in own.items()]
     rows.sort(key=lambda r: (r[0], r[1]))
     with open(os.path.join(ASSETS, name), "w", encoding="utf-8") as f:
         for _, w, parts in rows:

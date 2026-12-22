@@ -70,11 +70,13 @@ find out|discover|herausfinden, erfahren|فهمیدن, پی بردن
 fit in|be accepted in a group|sich einfügen, dazugehören|جور بودن با جمع, جا افتادن
 get across|make understood|klarmachen, vermitteln|فهماندن, رساندن
 get along|have a good relationship|sich verstehen, auskommen|کنار آمدن, با هم خوب بودن
+get along with|have a good relationship with|sich verstehen mit, auskommen mit|کنار آمدن با, با کسی خوب بودن
 get away|escape; go on holiday|entkommen, wegkommen|فرار کردن, به تعطیلات رفتن
 get away with|not be punished for|ungestraft davonkommen|قسر در رفتن
 get back|return; get again|zurückkommen, zurückbekommen|برگشتن, پس گرفتن
 get by|manage with little|auskommen, zurechtkommen|سر کردن, گذران کردن
 get in|enter (a car); arrive|einsteigen, ankommen|سوار شدن, رسیدن
+get married|become husband and wife|heiraten|ازدواج کردن
 get off|leave (a bus, train)|aussteigen|پیاده شدن
 get on|enter (a bus, train); have a good relationship|einsteigen, sich verstehen|سوار شدن, با هم خوب بودن
 get out|leave|hinausgehen, aussteigen|بیرون رفتن
@@ -109,9 +111,10 @@ hang up|end a phone call|auflegen|گوشی را گذاشتن
 hold on|wait; hold tightly|warten, sich festhalten|صبر کردن, محکم گرفتن
 hold back|restrain; hide (feelings)|zurückhalten|جلوی چیزی را گرفتن, پنهان کردن
 hold up|delay; rob|aufhalten, überfallen|معطل کردن, با اسلحه دزدی کردن
+hurry up|do something faster|sich beeilen|عجله کردن
 keep away|stay at a distance|sich fernhalten|دور ماندن, دوری کردن
 keep on|continue|weitermachen|ادامه دادن
-keep up|continue at the same level|mithalten, beibehalten|ادامه دادن, عقب نماندن
+keep up|continue at the same level|beibehalten, mithalten|ادامه دادن, عقب نماندن
 keep up with|stay at the same level as|Schritt halten mit, mithalten mit|پابه‌پای کسی رفتن
 kick off|start|anfangen, beginnen|شروع شدن, شروع کردن
 knock down|demolish; hit to the ground|abreißen, umwerfen|خراب کردن, به زمین زدن
@@ -120,9 +123,11 @@ lay off|dismiss from a job|entlassen|تعدیل کردن, اخراج کردن
 leave out|not include|weglassen, auslassen|جا انداختن, کنار گذاشتن
 let down|disappoint|enttäuschen, im Stich lassen|ناامید کردن
 let in|allow to enter|hereinlassen, einlassen|راه دادن
+listen to|hear with attention|zuhören, hören|گوش دادن به
 log in|sign in (to a computer)|sich einloggen, sich anmelden|وارد شدن به حساب
 log out|sign out|sich ausloggen, sich abmelden|خارج شدن از حساب
 look after|take care of|sich kümmern um, aufpassen auf|مراقبت کردن
+look at|turn the eyes to; examine|ansehen, anschauen|نگاه کردن به, بررسی کردن
 look down on|think you are better than|herabsehen auf|به چشم حقارت نگاه کردن
 look for|search for|suchen|دنبال چیزی گشتن
 look forward to|be excited about (the future)|sich freuen auf|مشتاقانه منتظر بودن
@@ -142,7 +147,7 @@ pass out|faint|ohnmächtig werden|از هوش رفتن
 pay back|return money|zurückzahlen|پس دادن پول
 pay off|finish paying; be successful|abbezahlen, sich lohnen|تسویه کردن بدهی, نتیجه دادن
 pick out|choose|aussuchen, auswählen|انتخاب کردن
-pick up|lift; collect someone; learn casually|abholen, aufheben|برداشتن, دنبال کسی رفتن
+pick up|lift; collect someone; learn casually|abholen, aufheben|دنبال کسی رفتن, برداشتن
 point out|indicate; mention|hinweisen auf, zeigen|اشاره کردن, خاطرنشان کردن
 pull over|stop a vehicle at the side of the road|anhalten, rechts ranfahren|کنار زدن ماشین
 pull through|recover|durchkommen, überstehen|جان سالم به در بردن
@@ -157,7 +162,7 @@ put up|build; let someone stay|aufstellen, unterbringen|برپا کردن, جا 
 put up with|tolerate|ertragen, sich gefallen lassen|تحمل کردن
 run away|escape|weglaufen, abhauen|فرار کردن
 run into|meet by chance|zufällig treffen|اتفاقی دیدن
-run out of|have no more of|ausgehen, nicht mehr haben|تمام کردن
+run out of|have no more of|nicht mehr haben, aufbrauchen|تمام کردن
 run over|hit with a vehicle|überfahren|زیر گرفتن
 see off|say goodbye at the departure|verabschieden|بدرقه کردن
 set off|start a journey; cause to explode|aufbrechen, losfahren, auslösen|راه افتادن, منفجر کردن
@@ -176,6 +181,8 @@ stand for|represent; tolerate|stehen für, bedeuten|نشانه‌ی چیزی ب�
 stand out|be noticeable|auffallen, herausragen|به چشم آمدن, برجسته بودن
 stand up|rise to your feet|aufstehen|بلند شدن, ایستادن
 stay up|not go to bed|aufbleiben|بیدار ماندن
+switch off|turn off|ausschalten, ausmachen|خاموش کردن
+switch on|turn on|einschalten, anmachen|روشن کردن
 take after|resemble (a parent)|ähneln, nach jemandem kommen|به کسی رفتن, شبیه بودن
 take away|remove|wegnehmen, mitnehmen|برداشتن و بردن, گرفتن
 take back|return; withdraw (words)|zurückbringen, zurücknehmen|پس دادن, پس گرفتن
@@ -200,6 +207,7 @@ turn off|switch off|ausschalten, ausmachen|خاموش کردن
 turn on|switch on|einschalten, anmachen|روشن کردن
 turn out|prove to be; attend|sich herausstellen|معلوم شدن, از آب درآمدن
 turn up|arrive; increase (volume)|auftauchen, lauter stellen|پیدا شدن, زیاد کردن صدا
+wait for|stay until someone or something comes|warten auf|منتظر ماندن
 wake up|stop sleeping|aufwachen, aufwecken|بیدار شدن, بیدار کردن
 walk out|leave in protest|hinausgehen, streiken|به اعتراض بیرون رفتن
 warm up|prepare for exercise; heat|sich aufwärmen, aufwärmen|گرم کردن

@@ -52,6 +52,8 @@ public final class WritingActivity extends Activity {
     private boolean checking;
     /** The writer's own ticks at the points: 0 none, 1 written about, 2 not; they stay when the text is checked again. */
     private int[] own;
+    /** The text those ticks were set for. */
+    private String ownText;
     static final int MAX_TEXT = 20_000;
     /** When the timer ends (SystemClock.elapsedRealtime), 0 when it is not running. */
     private long timerEnd;
@@ -113,6 +115,7 @@ public final class WritingActivity extends Activity {
             modelShown = saved.getBoolean("model");
             recheck = saved.getString("checked");
             own = saved.getIntArray("ticks");
+            ownText = saved.getString("checked");
         }
         page = new Page(this, ui, getString(R.string.writing_title));
         undoBar = new UndoBar(this, ui, page.root);    // "Removed from review · Undo" after a star is tapped off
@@ -621,7 +624,9 @@ public final class WritingActivity extends Activity {
      */
     private void showPoints(WritingTasks.Task t, String s, String[] found, LinearLayout box) {
         int green = ui.dark ? 0xFF4ADE80 : 0xFF15803D;
-        if (own == null || own.length != found.length) own = new int[found.length];
+        // (another text in its place: the ticks said something about the old one)
+        if (own == null || own.length != found.length || ownText != null && !WritingCheck.sameText(ownText, s)) own = new int[found.length];
+        ownText = s;
         TextView open = ui.text(13, ui.sub, Ui.REGULAR);
         open.setText(getString(R.string.writing_not_done, t.minWords, WritingCheck.pointsForDone(t)));
         for (int i = 0; i < found.length; i++) {

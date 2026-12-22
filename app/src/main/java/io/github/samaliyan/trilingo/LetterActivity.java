@@ -153,7 +153,7 @@ public final class LetterActivity extends Activity {
             Letters.Report r;
             try {
                 r = letters.analyze(text);
-            } catch (RuntimeException e) {
+            } catch (RuntimeException | StackOverflowError e) {
                 r = null;
             }
             Letters.Report done = r;
@@ -194,6 +194,11 @@ public final class LetterActivity extends Activity {
                     h.setText(R.string.letter_todo);
                     box.addView(h, Page.full(ui.dp(4), ui.dp(2)));
                     box.addView(para(todo, 15, ui.text), Page.full(0, ui.dp(10)));
+                }
+                if (!e.id.equals("unclear")) continue;
+                for (String s : r.doubt) {
+                    box.addView(para(getString(R.string.letter_doubt), 13, ui.sub), Page.full(0, ui.dp(2)));
+                    box.addView(para(s, 15, ui.text), Page.full(0, ui.dp(8)));
                 }
             }
         }
@@ -306,6 +311,7 @@ public final class LetterActivity extends Activity {
         ctx.setText("… " + d.context + " …");
         box.addView(ctx, Page.full(ui.dp(2), ui.dp(4)));
         int[] ymd = Letters.ymd(d.date);
+        if (!d.misread.isEmpty()) box.addView(para(getString(R.string.letter_misread, d.misread), 13, ui.sub), Page.full(0, ui.dp(4)));
         if (d.yearAdded && ymd != null) box.addView(para(getString(R.string.letter_no_year, String.valueOf(ymd[0])), 13, ui.sub), Page.full(0, ui.dp(4)));
         if (d.kind != Letters.Date.OTHER && ymd != null) {
             View add = ui.actionPill(Icons.Kind.PLUS, getString(R.string.letter_calendar));
@@ -324,13 +330,17 @@ public final class LetterActivity extends Activity {
                 : p.from == LetterTimes.Period.INVOICE ? R.string.letter_period_invoice
                 : p.from == LetterTimes.Period.LETTER ? R.string.letter_period_letter : R.string.letter_period_unsaid), 13, ui.sub), Page.full(0, ui.dp(2)));
         if (p.day == null) return box;
-        String day = String.format(java.util.Locale.ROOT, "%02d.%02d.%d", p.day.getDayOfMonth(), p.day.getMonthValue(), p.day.getYear());
-        box.addView(para(getString(R.string.letter_period_safe, day), 14, ui.text), Page.full(0, ui.dp(4)));
+        String day = day(p.day);
+        box.addView(para(getString(R.string.letter_period_safe, day, day(p.base)), 14, ui.text), Page.full(0, ui.dp(4)));
         Letters.Date d = new Letters.Date(day, "", p.text, Letters.Date.DEADLINE, false);
         View add = ui.actionPill(Icons.Kind.PLUS, getString(R.string.letter_calendar));
         add.setOnClickListener(v -> calendar(d, Letters.ymd(day), r));
         box.addView(add, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         return box;
+    }
+
+    private static String day(java.time.LocalDate d) {
+        return String.format(java.util.Locale.ROOT, "%02d.%02d.%d", d.getDayOfMonth(), d.getMonthValue(), d.getYear());
     }
 
     /** The phone's calendar app with a new event filled in: a deadline all day, an appointment at its time. */

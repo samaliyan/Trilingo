@@ -283,7 +283,7 @@ Berlin, 03.02.2027
 Einladung
 bitte kommen Sie am Montag, 15.02. um 9:30 Uhr in das Jobcenter, Zimmer 204. Wenn Sie verhindert sind, sagen Sie uns bitte bis Freitag, den 12.02. Bescheid.
 
-# appointment: meters read | - | A 12.01.2027 8:00
+# appointment: meters read | appointment | A 12.01.2027 8:00
 Hausverwaltung Meyer
 Berlin, 04.01.2027
 Die Heizung wird am Dienstag, 12.01., zwischen 8 und 12 Uhr abgelesen.
@@ -523,7 +523,7 @@ Wohnungsbaugesellschaft Nord
 Bremen, 10.02.2027
 Am Mittwoch, dem 24.02., werden zwischen 9 und 13 Uhr die Rauchmelder in Ihrer Wohnung geprüft. Bitte ermöglichen Sie unserem Techniker den Zutritt.
 
-# hospital admission | - | A 08.03.2027 7:30
+# hospital admission | appointment | A 08.03.2027 7:30
 Klinikum Fürth
 Fürth, 09.02.2027
 Ihre Operation ist für Montag, den 8. März um 7:30 Uhr geplant. Bitte kommen Sie nüchtern.

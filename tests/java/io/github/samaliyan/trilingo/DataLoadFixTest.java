@@ -124,7 +124,7 @@ public class DataLoadFixTest {
         Compounds.Split s = c.split("marketingassitentin");
         ok(s != null && s.corrected && "Marketingassistentin".equals(s.word), "a compound with a typo is still fixed");
         s = c.split("Kraftfahrzeughaftpflichtversicherung", true);
-        ok(s != null && s.parts.size() == 3, "a long real compound is still split");
+        ok(s != null && s.parts.size() == 2 && s.parts.get(0).base.equals("Kraftfahrzeug"), "a long real compound is still split");
     }
 
     // ------------------------------------------------------------------ completions

@@ -37,7 +37,7 @@ final class Dictation {
     static final String NOTE_NUMBER = "Write the number in letters";
     static final String NOTE_OLD = "that is the old spelling";
     static final String NOTE_APOSTROPHE = "mind the apostrophe";
-    static final String NOTE_SHORT = "write it as you hear it, the short or the full form";
+    static final String NOTE_SHORT = "the other form, short or full, was asked for";
     static final String NOTE_SPACES = "mind the spaces and hyphens";
 
     /** The notes, the one that is told first; more than one can be true of a sentence. */
@@ -63,12 +63,58 @@ final class Dictation {
         if (t.isEmpty()) return new Result(Grade.WRONG, "", missed);
         if (e.equals(t)) return new Result(Grade.RIGHT, "", new boolean[expected.length()]);
         int notes = new Compare(e, t, lang, heard).notes();
+        if (notes == WRONG && heard) {
+            // 8:30 for halb neun, 2,20 Euro for zwei Euro zwanzig: the rest is compared with it as written
+            String said = withTime(expected, typed, lang);
+            if (said != null) {
+                notes = new Compare(e, plain(said), lang, true).notes();
+                if (notes != WRONG && !expected.matches(".*[0-9].*")) notes |= NUMBER;
+            }
+        }
         if (notes == 0) return new Result(Grade.RIGHT, "", new boolean[expected.length()]);
         if (notes == WRONG) return new Result(Grade.WRONG, "", missed);
         String note = "";
         for (int i = 0; i < NOTES.length && note.isEmpty(); i++) if ((notes & 1 << i) != 0) note = NOTES[i];
         // only the capitals: these are the letters to look at
         return new Result(Grade.ALMOST, note, notes == CAPITAL ? missedCapitals(expected, typed, lang) : missed);
+    }
+
+    /** Words of a time or a sum of money beside its numbers. */
+    private static final Set<String> OF_NUMBERS = new java.util.HashSet<>(java.util.Arrays.asList(("halb viertel dreiviertel nach vor uhr minuten euro cent komma "
+            + "€ $ £ half quarter past to o'clock euros cents pound pounds pence dollar dollars").split(" ")));
+
+    /**
+     * The typed text with its time or sum in digits (or in words) changed for the one of {@code expected}, when both are
+     * said the same way; null when there are not one such in each, or they are not the same.
+     */
+    private static String withTime(String expected, String typed, Lang lang) {
+        if (lang == Lang.FA || !(expected + typed).matches("(?s).*[0-9].*")) return null;
+        String[] e = expected.trim().split("\\s+"), t = typed.trim().split("\\s+");
+        int[] a = numbers(e, lang), b = numbers(t, lang);
+        if (a == null || b == null) return null;
+        String want = part(e, a[0], a[1]), got = part(t, b[0], b[1]);
+        Shadowing.Result r = Shadowing.scoreOne(want.replaceAll("[.,!?;:]+$", ""), got.replaceAll("[.,!?;:]+$", ""), lang);
+        return r.judged && r.percent == 100 && r.extra.isEmpty() ? part(t, 0, b[0]) + " " + want + " " + part(t, b[1], t.length) : null;
+    }
+
+    private static String part(String[] w, int from, int to) {
+        return String.join(" ", java.util.Arrays.asList(w).subList(from, to));
+    }
+
+    /** The one place of the text with numbers (halb neun, 8:30 Uhr, zwei Euro zwanzig), {from, to}; null when there are none or more. */
+    private static int[] numbers(String[] w, Lang lang) {
+        int from = -1, to = -1;
+        for (int i = 0; i < w.length; i++) {
+            String x = plain(w[i]).toLowerCase(Locale.ROOT);
+            boolean number = w[i].matches(".*[0-9].*") || Shadowing.numberWord(umlautsWritten(x), lang) || x.matches("halb|(drei)?viertel|half|quarter");
+            if (!number && !(OF_NUMBERS.contains(x) && from >= 0 && to == i) || w[i].matches("(?i)eine?[nmrs]?")) continue;
+            if (from >= 0 && to < i) return null;
+            if (from < 0) from = i;
+            to = i + 1;
+        }
+        // … 5 nach, … acht vor: that word belongs to what follows
+        while (to > from && from >= 0 && plain(w[to - 1]).toLowerCase(Locale.ROOT).matches("nach|vor|to|past")) to--;
+        return from < 0 ? null : new int[]{from, to};
     }
 
     /**
@@ -111,7 +157,7 @@ final class Dictation {
             int best = WRONG;
             for (int m = 1; m <= 6 && i + m <= e.size() && best != 0; m++)
                 for (int n = 1; n <= 6 && j + n <= t.size() && best != 0; n++) {
-                    int here = m == 1 && n == 1 ? pair(e.get(i), t.get(j), i == 0) : some(join(e, i, m), join(t, j, n), m, n);
+                    int here = m == 1 && n == 1 ? pair(e.get(i), t.get(j), i == 0) : some(join(e, i, m), join(t, j, n), m, n, join(e, i + m, e.size() - i - m));
                     if (here == WRONG) continue;
                     int rest = rest(i + m, j + n);
                     // one slip in the whole text
@@ -153,19 +199,24 @@ final class Dictation {
             // Wie gehts? is right too
             if (p.equals(q)) return lang == Lang.DE && a.endsWith("'s") && b.equals(p) ? cap : APOSTROPHE | cap;
             if (p.replace("-", "").equals(q.replace("-", ""))) return SPACES | cap;
-            if (Written.shortForm(lang, a, b)) return SHORT;
+            if (Written.shortForm(lang, a, b)) return shortForm(a, b);
             int number = number(a, b);
             if (number != WRONG) return number;
             return slip(a, b, x) ? TYPO | cap : WRONG;
         }
 
-        /** A few words for a few others, {@code m} for {@code n}. */
-        private int some(String x, String y, int m, int n) {
+        /** I am for I'm: to be written as it was heard; from the meaning both are right (but in dem is not im everywhere). */
+        private int shortForm(String a, String b) {
+            return !heard && (lang == Lang.EN || Written.withEs(a) != null || Written.withEs(b) != null) ? 0 : SHORT;
+        }
+
+        /** A few words for a few others, {@code m} for {@code n}; {@code next}: what is expected after them. */
+        private int some(String x, String y, int m, int n, String next) {
             int cap = capital(x, y, false) & ~(e.get(0).length() > 0 && x.startsWith(e.get(0)) && lang == Lang.EN ? CAPITAL : 0);
             String a = x.toLowerCase(Locale.ROOT), b = y.toLowerCase(Locale.ROOT);
             if (Math.min(m, n) == 1 && Math.max(m, n) <= 3) {
                 if (Written.same(lang, a, b)) return 0;
-                if (Written.shortForm(lang, a, b)) return SHORT;
+                if (Written.shortForm(lang, a, b)) return n > 1 && lang == Lang.EN && !Written.stands(b, next) ? WRONG : shortForm(a, b);
             }
             if (m <= 3 && n <= 3 && join(a).equals(join(b))) return SPACES | cap;
             return number(a, b);
@@ -208,10 +259,40 @@ final class Dictation {
          */
         private boolean slip(String a, String b, String word) {
             if (distance(a, b) != 1) return sentence && Names.person(word) && sound(a).equals(sound(b));
-            if (!sentence) return a.length() >= 6 && !OtherWord.is(lang, a, b);
+            if (otherShort(a, b)) return false;
+            if (!sentence) return a.length() >= 6 && !OtherWord.is(lang, a, b) && !twoWords(a, b);
             if (words() == null) return join(e, 0, e.size()).length() >= 6 && !SMALL.contains(a) && !SMALL.contains(b);
             if (Names.person(word)) return sound(a).equals(sound(b)) || !known(b) && a.length() >= 4;
+            // bite for bitte, hattte: a letter doubled or not, when that is no word (denn for den is one)
+            if (a.replaceAll("(.)\\1+", "$1").equals(b.replaceAll("(.)\\1+", "$1"))) return a.length() >= 3 && !common(b) && !listed(b);
             return a.length() >= 5 && !known(b) && !ending(a, b);
+        }
+
+        /** Whether the dictionary has the word or one it is a form of (hopping, deserts): the word lists have foreign ones too (must in German). */
+        private boolean listed(String w) {
+            Dict d = lang == Lang.EN ? OtherWord.english : lang == Lang.DE ? OtherWord.german : null;
+            return d != null && d.find(w) != null;
+        }
+
+        /** Whether one short form was written for another: you've for you're, what's for that's, won't for don't. */
+        private boolean otherShort(String a, String b) {
+            int i = a.indexOf('\''), j = b.indexOf('\'');
+            if (lang != Lang.EN || i <= 0 || j <= 0) return false;
+            String x = b.substring(0, j);
+            boolean not = b.endsWith("n't");
+            return !a.substring(i).equals(b.substring(j)) || !a.startsWith(x) && (not ? x.matches("can|won|shan") || Written.CONTRACTED_NOT.contains(x.substring(0, x.length() - 1)) : known(x));
+        }
+
+        /** Whether both are everyday words of the dictionary that are not forms of each other: kennen and können, reserve and preserve. */
+        private boolean twoWords(String a, String b) {
+            Dict d = lang == Lang.EN ? OtherWord.english : lang == Lang.DE ? OtherWord.german : null;
+            Dict.Entry x = d == null ? null : d.find(a), y = d == null ? null : d.find(b);
+            if (x == null || y == null || x == y || !x.word.equalsIgnoreCase(a) || !y.word.equalsIgnoreCase(b) || !common(b)) return false;
+            int same = 0;
+            while (same < Math.min(a.length(), b.length()) && a.charAt(same) == b.charAt(same)) same++;
+            // Dusche and duschen, allein and alleine differ in their ending; Aktion and Action, darauf and drauf are close
+            return (same < Math.min(a.length(), b.length()) - 1 || a.length() == b.length()) && !sound(a).equals(sound(b))
+                    && !a.replaceFirst("^dar", "dr").equals(b.replaceFirst("^dar", "dr"));
         }
 
         private Words words() {

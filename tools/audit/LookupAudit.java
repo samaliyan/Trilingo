@@ -13,7 +13,6 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
-import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
@@ -517,16 +516,18 @@ final class LookupAudit {
                 r = firstMeaning(r);
                 final String serviceFix = r.suggestion;
                 rec.defined = r.defined();
+                // a slip of a German word the service took for English and read through (arbeitsvertag)
+                String meant = f == null ? WordCheck.germanSlip(r, query, d.lists) : null;
                 boolean unknown = prep.split == null && WordCheck.notAWord(r, prep, d.lists);
                 if (unknown) {
                     String word = WordCheck.asTyped(query, prep);
                     List<Spelling.Candidate> offered = WordCheck.near(word, f, serviceFix, d.lists);
                     if (umlautHint != null) offered.add(0, new Spelling.Candidate(umlautHint, 0));
-                    String sure = WordCheck.sure(word, offered, serviceFix);
+                    String sure = meant != null ? meant : WordCheck.sure(word, offered, serviceFix);
                     rec.unknown = new ArrayList<>();
                     for (Spelling.Candidate c : offered) rec.unknown.add(c.word);
                     if (sure != null) try {
-                        r = engine.translate(sure, f != null ? f : res.guess(sure), Services.GOOGLE, System.currentTimeMillis());
+                        r = engine.translate(sure, f != null ? f : meant != null ? Lang.DE : res.guess(sure), Services.GOOGLE, System.currentTimeMillis());
                         corrected = true;
                         rec.unknown = null;
                     } catch (Engine.Failure ignored) {
@@ -537,24 +538,25 @@ final class LookupAudit {
                 if (fix != null && fix.cost >= 0.85) fix = null;
                 boolean madeWord = (f == null || f == Lang.DE) && prefixVerb(query);
                 if (madeWord) fix = null;
+                if (meant != null && !unknown && !madeWord) fix = new Spelling.Candidate(meant, 0);
                 if (!unknown && !r.hasSuggestion() && echoes(r) && !madeWord) {
                     String near = f == null && !query.contains(" ") ? closestAny(query) : closest(query, r.source);
                     if (near == null && r.source == Lang.DE && prep.split != null) near = prep.split.word;
                     if (near != null) r = r.withSuggestion(near);
                 }
                 if (!r.hasSuggestion() && !echoes(r) && fix != null) r = r.withSuggestion(fix.word);
-                if (!r.hasSuggestion() && umlautHint != null && !corrected) r = r.withSuggestion(umlautHint);
+                if (!corrected) r = Answers.offered(r, umlautHint);
                 if (!unknown && !r.hasSuggestion() && fix == null && !madeWord && prep.split == null && !query.contains(" ")) {
                     String far = longFix(query, f);
                     if (far != null) r = r.withSuggestion(far);
                 }
-                Lang fixLang = fix == null ? null : res.guess(fix.word);
+                Lang fixLang = fix == null ? null : meant != null ? Lang.DE : res.guess(fix.word);
                 boolean sureFix = fix != null && r.hasSuggestion() && fix.word.equalsIgnoreCase(r.suggestion)
                         && (untranslated(r) || fix.word.equalsIgnoreCase(serviceFix)
                         || f == null && fixLang != null && fixLang != r.source);
-                if (!unknown && r.hasSuggestion() && (echoes(r) || sureFix)) {
+                if (!unknown && r.hasSuggestion() && (echoes(r) || sureFix) && WordCheck.mayReplace(query, r.suggestion, serviceFix)) {
                     try {
-                        r = engine.translate(r.suggestion, f != null ? f : res.guess(r.suggestion), Services.GOOGLE, System.currentTimeMillis());
+                        r = engine.translate(r.suggestion, f != null ? f : sureFix ? fixLang : res.guess(r.suggestion), Services.GOOGLE, System.currentTimeMillis());
                         corrected = true;
                     } catch (Engine.Failure ignored) {
                         // keep the first answer with its "Did you mean"
@@ -873,19 +875,7 @@ final class LookupAudit {
 
     /** LookupFlow.firstMeaning: an English phrasal verb opens with its first listed meaning. */
     private Lookup firstMeaning(Lookup res) {
-        if (res == null || res.source != Lang.EN || !res.sense.isEmpty()) return res;
-        String m = d.phrasal == null ? null : d.phrasal.meaning(Text.clean(res.query).toLowerCase(Locale.ROOT));
-        List<Senses.Option> options = m == null ? java.util.Collections.emptyList() : Senses.of(res, m);
-        if (options.isEmpty() || !options.get(0).verb) return res;
-        Senses.Option o = options.get(0);
-        try {
-            Lookup t = engine.translate(Senses.query(o), Lang.EN, Services.GOOGLE, System.currentTimeMillis());
-            Map<Lang, String> by = new EnumMap<>(Lang.class);
-            for (Lookup.Result r : t.results) by.put(r.lang, r.text);
-            return Senses.choose(res, o, by, Senses.gloss(o));
-        } catch (Engine.Failure e) {
-            return res;
-        }
+        return res == null || d.phrasal == null ? res : d.phrasal.ownWords(res);
     }
 
     static boolean echoes(Lookup l) {

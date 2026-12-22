@@ -40,6 +40,15 @@ public final class PluralDrillTest {
         }
         ok(PluralDrill.check("Haus", all.get("Haus")) == PluralDrill.WRONG && PluralDrill.check("Männers", all.get("Mann")) == PluralDrill.WRONG, "wrong ones");
 
+        // a second plural is shown and explained when the learner wrote it; the shown one is no plural of another noun
+        PluralDrill.Item wort = all.get("Wort"), fleck = all.get("Fleck");
+        ok(PluralDrill.written("die Worte", wort).plural.equals("Worte") && PluralDrill.written("Wörter", wort) == wort && PluralDrill.written("Woter", wort) == wort, "Worte is shown");
+        ok(PluralDrill.written("flecken", fleck).plural.equals("Flecken") && PluralDrill.rule(PluralDrill.written("Flecken", fleck), Lang.EN).startsWith("+en"), "Flecken and its rule");
+        for (String s : new String[]{"Lieferwagen Lieferwägen", "Wohnwagen Wohnwägen", "Kragen Krägen", "Sandwich Sandwiches"})
+            ok(PluralDrill.check(s.split(" ")[1], all.get(s.split(" ")[0])) == PluralDrill.RIGHT, s + " is right");
+        ok(PluralDrill.check("Stories", all.get("Story")) == PluralDrill.WRONG, "Stories is English");
+        ok(PluralDrill.check("Keks", new PluralDrill.Item("Keks", "der", "Kekse")) == PluralDrill.WRONG, "Keks is no plural");
+
         // the rule told is the one of the noun's gender: else it says that the noun is an exception
         String[][] exception = {{"Stadt", "Most feminine"}, {"Hand", "Most feminine"}, {"Nacht", "Most feminine"}, {"Wurst", "Most feminine"}, {"Maus", "Most feminine"},
                 {"Auge", "Most neuter"}, {"Bett", "Most neuter"}, {"Ohr", "Most neuter"}, {"Hemd", "Most neuter"}, {"Mann", "Most masculine"}, {"Wald", "Most masculine"},

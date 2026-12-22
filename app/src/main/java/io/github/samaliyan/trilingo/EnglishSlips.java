@@ -30,7 +30,7 @@ final class EnglishSlips {
             + "|may|might|let|let's|lets|make|makes|made|help|helps|helped|see|saw|hear|heard|watch|watched|have|had|having|than|nor|neither|either|and|or|both|not|to";
     /** Words that take the plain form in formal English: I suggest he work, It is important that she have …. */
     private static final Pattern SUBJUNCTIVE = Pattern.compile("(?i)\\b(suggest|recommend|insist|demand|propos|request|require|ask(ed|s)?\\b|order|urge|advis|important|essential"
-            + "|necessary|vital|crucial|imperative|wish|rather|lest|whether|god|long live)");
+            + "|necessary|vital|crucial|imperative|wish|rather|lest|whether|god|long live|better (if |that )?(he|she|it)|advice|motion|decree|stipulat|instruct|command|plead|beg(ged)?\\b|pray(ed)? (that )?(he|she|it)|condition|(rule|idea|aim|plan|deal) is that)");
 
     private static List<LearnerCheck.Tok> tokens(String s, int at) {
         List<LearnerCheck.Tok> out = new ArrayList<>();
@@ -71,6 +71,21 @@ final class EnglishSlips {
     /** Punctuation, or the sentence's end. */
     private static boolean stop(List<LearnerCheck.Tok> t, int i) {
         return i < 0 || i >= t.size() || !Character.isLetterOrDigit(t.get(i).text.charAt(0));
+    }
+
+    /**
+     * Whether the pronoun at {@code i} starts a clause: nothing or a comma before it, or because, when, I think …. After
+     * a noun it may start a clause without „that“ (The car we had was red, The clothes I don't want go to charity).
+     */
+    private static boolean opens(List<LearnerCheck.Tok> t, int i) {
+        return stop(t, i - 1) || low(t, i - 1).equals("and") && stop(t, i - 2)
+                || low(t, i - 1).matches("because|when|if|but|so|while|then|although|though|unless|until|think|thinks|thought|know|says?|said|hope|believe|where|now|today|yesterday|sometimes");
+    }
+
+    /** Whether the subject right before {@code i} is a pronoun or my brother, his mother … that starts its clause. */
+    private static boolean subject(List<LearnerCheck.Tok> t, int i) {
+        return low(t, i - 1).matches("i|you|he|she|it|we|they") && opens(t, i - 1)
+                || low(t, i - 1).matches(FAMILY) && low(t, i - 2).matches("my|his|her|our|your|their") && opens(t, i - 2);
     }
 
     private static boolean base(String w) {
@@ -124,6 +139,8 @@ final class EnglishSlips {
             return;
         }
         if (!base(x) || !x0.text.equals(x)) return;
+        // He need not come, He need only ask: need as a modal has no -s
+        if (x.equals("need") && (low(t, v + 1).matches("not|only|never|hardly|be") || base(low(t, v + 1)))) return;
         // My brother love songs …: with a noun, no other verb may follow (My sister work is hard: not said)
         if (!w.matches("he|she|it")) {
             for (int k = v + 1; k < t.size() && !stop(t, k); k++) if (low(t, k).matches("is|are|was|were|has|had|will|can|would|does|did")) return;
@@ -168,6 +185,8 @@ final class EnglishSlips {
         else return;
         if (v >= t.size()) return;
         String x = low(t, v), l = x.equals("saw") ? "see" : x.equals("got") && !w.startsWith("did") ? "have" : plain(x);
+        // Did he saw the board in half?
+        if (x.equals("saw")) for (int k = v; k < t.size(); k++) if (low(t, k).matches("wood|boards?|planks?|logs?|trees?|branch(es)?|half|pieces")) return;
         for (int k = 0; k < i; k++) if (low(t, k).startsWith("wish")) return;                      // I wish I didn't said: hadn't is meant
         // Did you had ever seen: more than this verb is wrong
         if (x.equals("had") && (stop(t, v + 1) || low(t, v + 1).matches("ever|been|to") || EnglishVerbs.irregularPast(low(t, v + 1)) != null)) return;
@@ -186,8 +205,10 @@ final class EnglishSlips {
     private static void afterModal(List<LearnerCheck.Tok> t, int i, List<Exercises.Issue> out) {
         String m = low(t, i);
         if (!m.matches("can|can't|cannot|could|couldn't|will|won't|would|wouldn't|should|shouldn't|must|mustn't|might|may")) return;
-        boolean subject = low(t, i - 1).matches("i|you|he|she|it|we|they") && !low(t, i - 2).matches("and|than|as");
         String x = low(t, i + 1);
+        // not The best you can is good enough, They will can the tomatoes
+        boolean subject = low(t, i - 1).matches("i|you|he|she|it|we|they") && !low(t, i - 2).matches("and|than|as") && (opens(t, i - 1) || !x.matches("is|are"))
+                && !(x.equals("can") && low(t, i + 2).matches("the|some|these|them|our|my"));
         if (i + 1 >= t.size()) return;
         LearnerCheck.Tok x0 = t.get(i + 1);
         if (subject && m.matches("will|won't") && x.equals("can")) {
@@ -247,7 +268,7 @@ final class EnglishSlips {
     }
 
     /** Words in a vowel letter that start with a consonant sound (a university, a one-way street). */
-    private static final Pattern CONSONANT = Pattern.compile("(uni(?!n|m|d)|us(e|a(ge|ble)|ual|ur|ing)|util|uten|euro|eul|euph|eu|ewe|uran|urin|utop|ubiq|unanim|ukul|ufo|uk|usa|once|one|ouija).*");
+    private static final Pattern CONSONANT = Pattern.compile("(uni(?!n|m|d)|us(e|a(ge|ble)|ual|ur|ing)|ut(il|en|er|op|ah)|euro|eul|euph|eu|ewe|ur(an|in|al|e|o|u)|uga|uvu|ubiq|unanim|ukul|ufo|uk|usa|once|one(?!r)|ouija).*");
     /** Words in h that start with a vowel sound. */
     private static final Pattern SILENT = Pattern.compile("(hour|honest|hono[u]?r|heir).*");
     private static final Set<String> H_WORDS = LearnerCheck.set("house", "home", "horse", "hand", "hat", "holiday", "hospital", "happy", "hard", "hot", "big", "healthy",
@@ -256,21 +277,23 @@ final class EnglishSlips {
     // a apple → an apple; an university → a university; a hour → an hour
     private static void article(List<LearnerCheck.Tok> t, int i, List<Exercises.Issue> out) {
         String w = low(t, i);
-        if (w.matches("have|has|had|need|needs|bought|buy") && ONE.contains(low(t, i + 1)) && !low(t, i + 1).matches("room|word|man|child|person|lesson|film|egg") && low(t, i - 1).matches("i|you|he|she|we|they|" + FAMILY)
-                && (stop(t, i + 2) && !low(t, i + 2).matches("[-'/]") || low(t, i + 2).matches("and|but|in|at"))) {
+        // not computer and language skills, dog, cat and fish food, pen and paper, book in hand
+        if (w.matches("have|has|had|need|needs|bought|buy") && ONE.contains(low(t, i + 1)) && !low(t, i + 1).matches("room|word|man|child|person|lesson|film|egg|language|country") && low(t, i - 1).matches("i|you|he|she|we|they|" + FAMILY)
+                && (low(t, i + 2).matches("[.!?;:]|") || low(t, i + 2).equals(",") && low(t, i + 3).matches("but|and|so|because|i|he|she|we|they|it") || low(t, i + 2).matches("but|in|at") && !low(t, i + 3).equals("hand")
+                || low(t, i + 2).equals("and") && (stop(t, i + 4) && !low(t, i + 1).matches("pen|phone|book") || low(t, i + 3).matches("i|he|she|we|they|it")))) {
             // I have car → a car
             String c = low(t, i + 1), fix = ("aeiou".indexOf(c.charAt(0)) >= 0 ? "an " : "a ") + c;
             add(out, t.get(i + 1), t.get(i + 1), fix, "EN_ARTICLE", "One thing one can count needs „a“ or „an“: „" + fix + "“.", "اسم مفردِ قابل شمارش «a» یا «an» می‌خواهد: «" + fix + "».");
         }
         if (w.equals("the") && low(t, i + 1).matches("iran|germany|tehran|berlin|england|london|canada|france|austria|vienna|turkey|italy|spain|america|europe|persia") && Character.isUpperCase(t.get(i + 1).text.charAt(0))
-                && (stop(t, i + 2) && !low(t, i + 2).matches("[-'/\"]") || stop(t, i - 1) && low(t, i + 2).matches("is|was|has"))) {
+                && (low(t, i + 2).matches("[.!?;]|") || low(t, i + 2).equals(",") && low(t, i + 3).matches("but|and|because|so|where|i|he|she|we|they|it") || stop(t, i - 1) && low(t, i + 2).matches("is|was|has"))) {
             String c = t.get(i + 1).text;
             add(out, t.get(i), t.get(i + 1), c, "EN_ARTICLE", "Cities and most countries have no „the“: „" + c + "“.", "نام شهرها و بیشتر کشورها the نمی‌گیرد: «" + c + "».");
         }
         if (!w.matches("an?") || i + 1 >= t.size()) return;
         LearnerCheck.Tok a = t.get(i), n = t.get(i + 1);
         String x = n.low;
-        if (x.matches("advice|information|homework|furniture|luggage|equipment|news") && (a.text.equals("a") || a.text.equals("an") || stop(t, i - 1)) && (stop(t, i + 2) && !low(t, i + 2).equals("-") || low(t, i + 2).matches(AFTER))) {
+        if (x.matches("advice|information|homework|furniture|luggage|equipment|news") && (a.text.equals("a") || a.text.equals("an") || stop(t, i - 1)) && (low(t, i + 2).matches("[.,!?;:]|") || after(t, i + 2))) {
             add(out, a, n, "some " + n.text, "EN_MUCH", "„" + x + "“ cannot be counted, so there is no „a“: „some " + x + "“.", "«" + x + "» قابل شمارش نیست و a نمی‌گیرد: «some " + x + "».");
             return;
         }
@@ -298,6 +321,11 @@ final class EnglishSlips {
             "teacher", "apple", "bottle", "language", "city", "country", "ticket", "picture", "letter", "son", "daughter", "cousin", "bag", "chair", "table", "room",
             "word", "mistake", "idea", "job", "shop", "person", "man", "woman", "colleague", "neighbour", "egg", "pen", "phone", "computer", "lesson", "exam", "film");
 
+    /** A word after which the noun before it is no part of a longer one (not: a news and media company). */
+    private static boolean after(List<LearnerCheck.Tok> t, int i) {
+        return low(t, i).matches(AFTER) && (!low(t, i).matches("and|or") || low(t, i + 1).matches("i|he|she|we|they|it|you|then|the|a|an"));
+    }
+
     private static String plural(String n) {
         return n.equals("child") ? "children" : n.equals("person") ? "people" : n.equals("man") ? "men" : n.equals("woman") ? "women" : EnglishVerbs.third(n);
     }
@@ -305,16 +333,18 @@ final class EnglishSlips {
     // much friends → many friends; many money → much money; There is many cars; two brother → two brothers
     private static void amounts(List<LearnerCheck.Tok> t, int i, List<Exercises.Issue> out) {
         String w = low(t, i), n = low(t, i + 1);
-        if (w.equals("many") && n.matches(MASS) && (stop(t, i + 2) || low(t, i + 2).matches(AFTER)))
+        if (w.equals("many") && n.matches(MASS) && (low(t, i + 2).matches("[.,!?;:]|") || after(t, i + 2)))
             add(out, t.get(i), t.get(i), "much", "EN_MUCH", "„" + n + "“ cannot be counted: „much " + n + "“ or „a lot of " + n + "“.",
                     "«" + n + "» قابل شمارش نیست: «much " + n + "» یا «a lot of " + n + "».");
-        if (w.equals("much") && n.matches(MANY) && (stop(t, i + 2) || low(t, i + 2).matches((low(t, i - 1).equals("how") ? "" : AFTER + "|") + "do|did|does|are|were|have|can|will|would|should|is")))
+        if (w.equals("much") && n.matches(MANY) && (stop(t, i + 2) || low(t, i - 1).equals("how") && low(t, i + 2).matches("do|did|does|have|can|will|should") && low(t, i + 3).matches("i|you|he|she|we|they") || !low(t, i - 1).equals("how") && low(t, i + 2).matches(AFTER) || stop(t, i - 1) && low(t, i + 2).matches("do|did|does|are|were|have|can|will|would|should|is")))
             add(out, t.get(i), t.get(i), "many", "EN_MUCH", "„" + n + "“ can be counted: „many " + n + "“.", "«" + n + "» قابل شمارش است: «many " + n + "».");
         if (w.equals("there") && n.matches("is|was") && low(t, i + 2).matches("many|several") && low(t, i + 3).matches("[a-z]+") && !low(t, i + 3).equals("a"))
             add(out, t.get(i + 1), t.get(i + 1), n.equals("is") ? "are" : "were", "EN_PLURAL_SUBJECT", "Several things: „there " + (n.equals("is") ? "are" : "were") + " " + low(t, i + 2) + " …“.",
                     "برای چند چیز «there " + (n.equals("is") ? "are" : "were") + "» می‌آید.");
-        if (w.matches("two|three|four|five|six|seven|eight|nine|ten|many|several") && ONE.contains(n) && (stop(t, i + 2) && !low(t, i + 2).equals("-") || low(t, i + 2).matches("and|but|in|at|from|who|because|here|there|today"))
-                && !low(t, i - 1).matches("page|chapter|room|number|one|unit|lesson|part|or"))
+        // not a year five student, World War Two book, two dog and cat owners
+        if (w.matches("two|three|four|five|six|seven|eight|nine|ten|many|several") && ONE.contains(n) && (low(t, i + 2).matches("[.,!?;:]|") || low(t, i + 2).matches("but|in|at|from|who|because|here|there|today")
+                || low(t, i + 2).equals("and") && (stop(t, i + 4) || low(t, i + 3).matches("an?|one|two|three|four|five|i|he|she|we|they|it")))
+                && (stop(t, i - 1) || low(t, i - 1).matches("have|has|had|got|are|were|with|my|his|her|our|your|the|these|those|buy|bought|need|see|saw|know|want|read|eat|ate|for|of|only|about|and|there|speak|speaks|write|wrote|meet|met|sold|sell|make|made")))
             add(out, t.get(i + 1), t.get(i + 1), plural(n), "EN_PLURAL", "After „" + w + "“ comes the plural: „" + w + " " + plural(n) + "“.",
                     "بعد از «" + w + "» اسم جمع می‌آید: «" + w + " " + plural(n) + "».");
         if (w.equals("one") && n.equals("of") && low(t, i + 2).matches("my|his|her|our|your|their|the") && ONE.contains(low(t, i + 3))
@@ -334,8 +364,13 @@ final class EnglishSlips {
         String w = low(t, i), n = low(t, i + 1);
         LearnerCheck.Tok a = t.get(i);
         if (a.text.equals(w) || i == 0) for (String[] f : FORMS)
-            if (w.equals(f[0])) {
+            if (w.equals(f[0]) && !(w.matches("mans|foots") && n.matches("the|a|an|it|this|his|her|their|our|my"))) {        // He mans the desk
                 boolean mass = f[0].equals(f[1] + "s") && !f[1].matches("sheep|children");
+                if (mass && low(t, i - 1).equals("many") && !low(t, i - 2).matches("how|so|too|as|not")) {
+                    add(out, t.get(i - 1), a, "a lot of " + f[1], "EN_MUCH", "„" + f[1] + "“ cannot be counted and has no plural: „a lot of " + f[1] + "“.",
+                            "«" + f[1] + "» قابل شمارش نیست و جمع ندارد: «a lot of " + f[1] + "».");
+                    return;
+                }
                 if (w.equals("childrens") && n.equals("'")) {
                     add(out, a, t.get(i + 1), "children's", "EN_PLURAL", "What belongs to children is „the children's …“.", "برای مالکیت بچه‌ها «children's» می‌آید.");
                     return;
@@ -345,9 +380,10 @@ final class EnglishSlips {
             }
         if (w.matches("my|his|her|your") && n.equals("hairs") && low(t, i + 2).matches("are|were"))
             add(out, t.get(i + 1), t.get(i + 2), low(t, i + 2).equals("are") ? "hair is" : "hair was", "EN_PLURAL", "All the hair on a head is „hair“, singular.", "به همه‌ی موهای سر «hair» گفته می‌شود و مفرد است.");
-        if (w.matches("play|plays|played|playing") && n.equals("the") && low(t, i + 2).matches("football|tennis|basketball|volleyball|chess|cards|soccer") && (stop(t, i + 3) || low(t, i + 3).matches(AFTER)))
+        if (w.matches("play|plays|played|playing") && n.equals("the") && low(t, i + 2).matches("football|tennis|basketball|volleyball|chess|soccer") && (stop(t, i + 3) || low(t, i + 3).matches(AFTER)))
             add(out, t.get(i + 1), t.get(i + 2), low(t, i + 2), "EN_ARTICLE", "Games have no „the“: „" + w + " " + low(t, i + 2) + "“.", "نام بازی‌ها the نمی‌گیرد: «" + w + " " + low(t, i + 2) + "».");
-        if (w.matches("closed?|opened|open|closes|opens") && n.equals("the") && low(t, i + 2).matches("lights?|tv|television|radio") && (stop(t, i + 3) || low(t, i + 3).matches(AFTER))) {
+        // He opened the radio to repair it: only a light, or closing
+        if (w.matches("closed?|opened|open|closes|opens") && n.equals("the") && low(t, i + 2).matches(w.startsWith("c") ? "lights?|tv|television|radio" : "lights?|tv") && (stop(t, i + 3) || low(t, i + 3).matches("when|before|because|at|in|if|please"))) {
             String to = (w.endsWith("ed") || w.equals("closed") ? "turned " : w.endsWith("s") ? "turns " : "turn ") + (w.startsWith("c") ? "off" : "on");
             add(out, a, a, to, "EN_WORD", "A light or a device is turned on and off: „" + to + " the " + low(t, i + 2) + "“.", "چراغ و دستگاه برقی را turn on و turn off می‌کنند: «" + to + " the " + low(t, i + 2) + "».");
         }
@@ -368,8 +404,10 @@ final class EnglishSlips {
     // I want go → want to go; want to going; enjoy to read → enjoy reading; made me to cry; listen music
     private static void afterVerb(List<LearnerCheck.Tok> t, int i, List<Exercises.Issue> out) {
         String w = low(t, i), n = low(t, i + 1);
-        if (w.matches("want|wants|wanted") && n.matches(TO_VERBS) && low(t, i - 1).matches("i|you|we|they|he|she|don't|doesn't|didn't|really|also")
-                && (stop(t, i + 2) || !low(t, i + 2).matches("is|are|was|were")))
+        // not the clothes I don't want go to charity, I want live music, I want leave in July
+        if (w.matches("want|wants|wanted") && n.matches(TO_VERBS) && (subject(t, i) || low(t, i - 1).matches("don't|doesn't|didn't|really|also") && subject(t, i - 1))
+                && (stop(t, i + 2) || !low(t, i + 2).matches("is|are|was|were")) && !(n.equals("live") && !low(t, i + 2).matches("in|with|here|there|near|alone|together|at"))
+                && !(n.equals("leave") && !stop(t, i + 2) && low(t, i + 2).matches("in|from|to|and|or")) && !(n.equals("read") && low(t, i + 2).startsWith("receipt")))
             add(out, t.get(i + 1), t.get(i + 1), "to " + n, "EN_TO", "After „want“ the verb needs „to“: „" + w + " to " + n + "“.",
                     "بعد از «want» فعل با to می‌آید: «" + w + " to " + n + "».");
         if (w.matches("want|wants|wanted|decided") && n.equals("to") && low(t, i + 2).endsWith("ing")) {
@@ -378,13 +416,14 @@ final class EnglishSlips {
                 add(out, t.get(i + 2), t.get(i + 2), b, "EN_TO", "After „" + w + " to“ the verb has its plain form: „" + b + "“.",
                         "بعد از «" + w + " to» فعل به شکل ساده می‌آید: «" + b + "».");
         }
-        if (w.matches("enjoy|enjoys|enjoyed|avoid|avoids|avoided|suggest|suggests|suggested") && n.equals("to") && (base(low(t, i + 2)) || low(t, i + 2).matches("read|be"))) {
+        if (w.matches("enjoy|enjoys|enjoyed|avoid|avoids|avoided|suggest|suggests|suggested") && n.equals("to") && (base(low(t, i + 2)) || low(t, i + 2).matches("read|be"))
+                && subject(t, i) && !low(t, 0).matches("what|which|who|whom|where|how")) {
             String ing = EnglishVerbs.ing(low(t, i + 2));
             add(out, t.get(i + 1), t.get(i + 2), ing, "EN_ING", "After „" + EnglishVerbs.lemma(w) + "“ the verb takes -ing: „" + w + " " + ing + "“.",
                     "بعد از «" + EnglishVerbs.lemma(w) + "» فعل با ing می‌آید: «" + w + " " + ing + "».");
         }
         if (w.matches("let|lets") && n.matches("me|us|him|her|you|them") && low(t, i + 2).equals("to") && base(low(t, i + 3))
-                || w.matches("made|makes") && n.matches("me|us") && low(t, i + 2).equals("to") && low(t, i + 3).matches("cry|laugh|go|do|feel|think|wait|work|eat|leave|want|study|clean|sit|stop")) {
+                || w.matches("made|makes") && n.matches("me|us") && low(t, i + 2).equals("to") && low(t, i + 3).matches("cry|laugh|go|do|feel|think|wait|work|leave|want|study|clean|sit|stop")) {
             String v = low(t, i + 3);
             add(out, t.get(i + 2), t.get(i + 3), v, "EN_TO", "After „" + w + " " + n + "“ there is no „to“: „" + w + " " + n + " " + v + "“.",
                     "بعد از «" + w + " " + n + "» دیگر to نمی‌آید: «" + w + " " + n + " " + v + "».");
@@ -392,7 +431,7 @@ final class EnglishSlips {
     }
 
     private static final String JOBS = "teacher|doctor|student|engineer|nurse|lawyer|driver|waiter|waitress|farmer|manager|architect|programmer|accountant|secretary|dentist|journalist"
-            + "|mechanic|electrician|hairdresser|housewife|musician|actor|actress|artist|pilot|translator|pharmacist|vegetarian|tourist";
+            + "|mechanic|electrician|hairdresser|housewife|musician|actor|actress|artist|pilot|translator|pharmacist|tourist";
 
     // I have 30 years old → am; I am teacher → a teacher; I am born → was; I am go
     private static void beInstead(List<LearnerCheck.Tok> t, int i, List<Exercises.Issue> out) {
@@ -406,13 +445,15 @@ final class EnglishSlips {
         }
         boolean am = w.matches("am|i'm") && (w.equals("i'm") || low(t, i - 1).equals("i")), is = w.matches("he's|she's") || w.equals("is") && low(t, i - 1).matches("he|she|" + FAMILY);
         String n = low(t, i + 1);
-        if ((am || is) && n.matches(JOBS) && (stop(t, i + 2) && !low(t, i + 2).matches("['-]") || low(t, i + 2).matches("in|at|and|from")) && t.get(i + 1).text.equals(n)) {
+        if ((am || is) && n.matches(JOBS) && (stop(t, i + 2) && !low(t, i + 2).matches("['-]") || low(t, i + 2).matches("in|at|from") && !n.matches("manager|secretary")) && t.get(i + 1).text.equals(n)) {
             String fix = ("aeiou".indexOf(n.charAt(0)) >= 0 ? "an " : "a ") + n;
             add(out, t.get(i + 1), t.get(i + 1), fix, "EN_JOB", "A job needs „a“ or „an“: „" + fix + "“.", "قبل از شغل «a» یا «an» می‌آید: «" + fix + "».");
         }
         if (am && n.equals("born") && w.equals("am") && low(t, i + 2).matches("in|on"))
             add(out, a, a, "was", "EN_BORN", "Birth is in the past: „I was born“.", "تولد در گذشته است: «I was born».");
-        if (am && n.matches("go|live|want|know|have|think|need|speak|understand|come|make|study|learn|eat|take") && stop(t, w.equals("i'm") ? i - 1 : i - 2)) {
+        if (am && n.matches("go|live|want|know|have|think|need|speak|understand|come|make|study|learn|eat|take") && stop(t, w.equals("i'm") ? i - 1 : i - 2)
+                // I'm live on Twitch, I am live now: on the air
+                && !(n.equals("live") && !(low(t, i + 2).matches("in|near") && i + 3 < t.size() && Character.isUpperCase(t.get(i + 3).text.charAt(0)) || low(t, i + 2).equals("with")))) {
             LearnerCheck.Tok v = t.get(i + 1);
             List<String> r = new ArrayList<>();
             String i0 = "I ";
@@ -432,6 +473,8 @@ final class EnglishSlips {
     private static void participle(List<LearnerCheck.Tok> t, int i, List<Exercises.Issue> out) {
         String w = low(t, i);
         if (!w.matches("have|has|had|haven't|hasn't|hadn't|i've|we've|you've|they've")) return;
+        // All I had was five dollars, The car we had was red, Everything I have came from my parents: have is the verb there
+        if (!w.endsWith("n't") && !(w.contains("'") ? opens(t, i) : subject(t, i) || low(t, i - 2).matches("the|my|his|her|our|your|their|this|that") && opens(t, i - 2) || low(t, i - 1).matches("should|could|would|must|might|may|shouldn't|couldn't|wouldn't|to"))) return;
         int k = i + 1;
         if (low(t, k).matches("never|already|just|not|ever|always")) k++;
         String x = low(t, k), l = k < t.size() ? EnglishVerbs.irregularPast(x) : null;
@@ -457,14 +500,16 @@ final class EnglishSlips {
         if (w.matches("is|are|am|was|were|i'm|he's|she's|it's") && low(t, i + 2).equals("than")) for (String[] f : SHORT)
             if (x.equals(f[0])) add(out, t.get(i + 1), t.get(i + 1), f[1], "EN_COMPARE", "Before „than“ comes the comparative: „" + f[1] + " than“.", "قبل از than شکل مقایسه‌ای صفت می‌آید: «" + f[1] + " than».");
         if (!w.matches("more|most")) return;
+        String before = low(t, i - 1), be = "(.*'(s|re|m)|is|are|am|was|were|be|been|looks?|seems?|feels?|much|even|far|not|also|a|my|his|her|our|their|your)";
         for (String[] f : SHORT) {
             boolean than = low(t, i + 2).equals("than");
             String to = null, why = null, fa = null;
-            if (w.equals("more") && x.equals(f[1]) && than || w.equals("most") && x.equals(most(f[1]))) {
+            // There are more younger than older people; Most best friends argue: more and most count something there
+            if (w.equals("more") && x.equals(f[1]) && than && !low(t, i + 3).endsWith("er") && !low(t, i - 2).equals("there") && !before.matches("have|has|had|need|want|get|got|see|some|any|buy|know|with|there") || w.equals("most") && x.equals(most(f[1])) && before.matches(be + "|the")) {
                 to = x;
                 why = "„" + x + "“ already says „" + w + "“.";
                 fa = "«" + x + "» خودش معنی «" + w + "» را دارد.";
-            } else if (w.equals("more") && x.equals(f[0]) && than && low(t, i + 3).matches("me|you|him|her|us|them|my|your|his|our|their|i|he|she")) {
+            } else if (w.equals("more") && x.equals(f[0]) && than && before.matches(be) && !low(t, i - 2).equals("there") && low(t, i + 3).matches("me|you|him|her|us|them|my|your|his|our|their|i|he|she")) {
                 to = f[1];
                 why = "Short adjectives take -er: „" + to + " than“.";
                 fa = "صفت‌های کوتاه با er مقایسه می‌شوند: «" + to + " than».";
@@ -472,7 +517,9 @@ final class EnglishSlips {
                     why = "The comparative of „" + x + "“ is „" + to + "“.";
                     fa = "شکل مقایسه‌ای «" + x + "»، «" + to + "» است.";
                 }
-            } else if (w.equals("most") && x.equals(f[0]) && low(t, i - 1).equals("the")) {
+            } else if (w.equals("most") && x.equals(f[0]) && before.equals("the") && low(t, i - 2).matches("is|was|.*'s|be|am|i'm|in|to")
+                    && !low(t, i + 2).matches(".+[^s]s|people|men|women|children|food|water|coffee|tea|beer|weather|music|meat|milk|news|money|air|stuff|work|snow|rain|wine|bread|and|or")) {
+                // not the most rich people, the most hot dogs, the most fast food
                 to = most(f[1]);
                 why = "Short adjectives take -est: „the " + to + "“.";
                 fa = "صفت‌های کوتاه با est می‌آیند: «the " + to + "».";
@@ -484,6 +531,17 @@ final class EnglishSlips {
         }
     }
 
+    private static final String SUBJECTS = "music|football|sports?|art|history|politics|books|films|movies|german|english|persian|languages|learning|computers|science|travelling|traveling|cooking"
+            + "|photography|cars|fashion|technology|mathematics|maths|math|literature|animals|nature|this|your|reading|working|buying|studying";
+    private static final String PLACES = "germany|tehran|berlin|england|london|canada|france|austria|vienna|turkey|italy|spain|america|europe|paris|rome|iran|istanbul|munich|hamburg|cologne"
+            + "|frankfurt|madrid|new|dubai|isfahan|shiraz|mashhad|tabriz|switzerland|zurich|amsterdam|brussels|sweden|norway|denmark|poland|greece|japan|china|india";
+
+    /** Whether only words that belong to one thing stand in t[from, to): the problem, this new word; no verb, no preposition. */
+    private static boolean last(List<LearnerCheck.Tok> t, int from, int to) {
+        for (int k = from; k < to; k++) if (low(t, k).matches("and|or|but|because|when|if|with|in|on|at|for|to|of|from|about|again|please|before|after|now|today|yesterday|tomorrow|way|is|are|was|i|you|he|she|we|they|it")) return false;
+        return true;
+    }
+
     // listen music → listen to music; discussed about; depends of; waiting you; explain me; in Monday
     private static void prepositions(List<LearnerCheck.Tok> t, int i, List<Exercises.Issue> out) {
         String w = low(t, i), n = low(t, i + 1), n2 = low(t, i + 2);
@@ -493,31 +551,40 @@ final class EnglishSlips {
             add(out, a, a, w + " to", "EN_PREPOSITION", "One listens to something: „" + w + " to " + n + "“.", "«listen» با to می‌آید: «" + w + " to " + n + "».");
         if (w.matches("discuss|discussed|discusses|discussing") && n.equals("about") && n2.matches("the|this|that|it|our|my|their|his|her|your|politics|them"))
             add(out, a, b, w, "EN_PREPOSITION", "„discuss“ takes no „about“: „" + w + " " + n2 + "“.", "بعد از «discuss» دیگر about نمی‌آید: «" + w + " " + n2 + "».");
-        if (w.matches("depends?|depended") && (n.equals("of") || n.equals("to") && n2.equals("the") && low(t, i + 3).matches("weather|situation|person|time|day|price|money"))) add(out, b, b, "on", "EN_PREPOSITION", "It is „depend on“.", "حرف اضافه‌ی «depend» on است: «depend on».");
+        if (w.matches("depends?|depended") && (n.equals("of") && !n2.equals("course") || n.equals("to") && n2.equals("the") && low(t, i + 3).matches("weather|situation|person|time|day|price|money"))) add(out, b, b, "on", "EN_PREPOSITION", "It is „depend on“.", "حرف اضافه‌ی «depend» on است: «depend on».");
         if (w.matches("look|looking|looks|looked") && n.equals("forward") && n2.equals("to") && low(t, i + 3).matches("see|meet|hear|get|go|be|have|read|learn|speak|know|eat|spend|receive"))
             add(out, t.get(i + 3), t.get(i + 3), EnglishVerbs.ing(low(t, i + 3)), "EN_ING", "After „look forward to“ the verb takes -ing: „look forward to " + EnglishVerbs.ing(low(t, i + 3)) + "“.",
                     "بعد از look forward to فعل با ing می‌آید: «look forward to " + EnglishVerbs.ing(low(t, i + 3)) + "».");
-        if (w.equals("interested") && n.equals("for") && !n2.matches("the|a|years|months|weeks|days|now|long|some|many|once|about|over|[0-9]+"))
+        if (w.equals("interested") && n.equals("for") && (n2.matches(SUBJECTS) || low(t, i + 3).matches(SUBJECTS) && !n2.matches("the|my|his|her|our|a")))
             add(out, b, b, "in", "EN_PREPOSITION", "It is „interested in“.", "حرف اضافه‌ی «interested» in است: «interested in».");
         // since five years → for five years
         if (w.equals("since") && n.matches("[2-9]|[1-9][0-9]|two|three|four|five|six|seven|eight|nine|ten|many") && n2.matches("years|months|weeks|days|hours") && !low(t, i + 3).matches("ago|before|earlier|after|of"))
             add(out, a, a, a.text.equals("Since") ? "For" : "for", "EN_SINCE", "„since“ needs a point in time (since 2020); for how long is „for“: „for " + n + " " + n2 + "“.",
                     "«since» با زمان شروع می‌آید (since 2020)؛ برای مدت «for» می‌آید: «for " + n + " " + n2 + "».");
-        if (w.equals("interested") && n.equals("on")) add(out, b, b, "in", "EN_PREPOSITION", "It is „interested in“.", "حرف اضافه‌ی «interested» in است: «interested in».");
+        if (w.equals("interested") && n.equals("on") && n2.matches(SUBJECTS)) add(out, b, b, "in", "EN_PREPOSITION", "It is „interested in“.", "حرف اضافه‌ی «interested» in است: «interested in».");
         if (w.equals("married") && n.equals("with") && (n2.matches("him|her") || n2.matches("a|an") && (low(t, i + 3).matches("man|woman|doctor|teacher") || low(t, i + 4).matches("man|woman|doctor|teacher"))))
             add(out, b, b, "to", "EN_PREPOSITION", "One is „married to“ somebody.", "حرف اضافه‌ی «married» to است: «married to».");
         if (w.matches("wait|waits|waited|waiting") && n.matches("you|him|her|me|us|them") && stop(t, i + 2))
             add(out, a, a, w + " for", "EN_PREPOSITION", "One waits for somebody: „" + w + " for " + n + "“.", "«wait» با for می‌آید: «" + w + " for " + n + "».");
-        if (w.matches("explain|explained|explains") && n.matches("me|us|him|them") && (stop(t, i + 2) || n2.matches("the|this|that|it|how|what|why|something|my|your|everything")))
+        // Can you explain them?, Nobody can explain him, I will explain them this way: right
+        int end = i + 2;
+        while (!stop(t, end)) end++;
+        if (w.matches("explain|explained|explains") && n.matches("me|us|him|them") && n2.matches("the|this|that|my|your") && !n.equals("them") && end - i > 3 && end - i < 7 && last(t, i + 3, end)) {
+            StringBuilder o = new StringBuilder();
+            for (int j = i + 2; j < end; j++) o.append(t.get(j).text).append(' ');
+            add(out, b, t.get(end - 1), o + "to " + n, "EN_PREPOSITION", "One explains something to somebody: „" + w + " " + o + "to " + n + "“.", "«explain» برای شخص to می‌گیرد: «" + w + " " + o + "to " + n + "».");
+        } else if (w.matches("explain|explained|explains") && (n.matches("me|us") && stop(t, i + 2) || n.matches("me|us|him") && n2.matches("the|this|that|it|how|what|why|something|my|your|everything")
+                || n.equals("them") && n2.matches("everything|something|what|why")))
             add(out, b, b, "to " + n, "EN_PREPOSITION", "One explains something to somebody: „" + w + " to " + n + "“.", "«explain» برای شخص to می‌گیرد: «" + w + " to " + n + "».");
-        if (w.matches("said|say|says") && n.matches("me|us") && !stop(t, i + 2)) {
+        // She said me too, He says me and Tom are late: right in talk
+        if (w.matches("said|say|says") && n.matches("me|us") && n2.matches("that|to|not|the|a|an|it|he|she|they|you|i|we|this|his|her|hello|hi|goodbye|something|nothing|how|what|where|why|when|about|yesterday")) {
             String to = w.equals("said") ? "told" : w.equals("says") ? "tells" : "tell";
             add(out, a, a, to, "EN_SAY_TELL", "Before a person it is „tell“: „" + to + " " + n + "“, or „" + w + " to " + n + "“.",
                     "وقتی بلافاصله شخص می‌آید، «tell» درست است: «" + to + " " + n + "» یا «" + w + " to " + n + "».");
         }
-        if (w.equals("in") && n.matches("(mon|tues|wednes|thurs|fri|satur|sun)day") && (stop(t, i + 2) || n2.matches("i|we|he|she|they|at|and|morning|evening|afternoon")))
+        if (w.equals("in") && n.matches("(mon|tues|wednes|thurs|fri|satur|sun)day") && (stop(t, i + 2) || n2.matches("i|we|he|she|they|at") || n2.matches("morning|evening|afternoon") && stop(t, i + 3)))
             add(out, a, a, "on", "EN_PREPOSITION", "Days take „on“: „on " + b.text + "“.", "برای روزها on می‌آید: «on " + b.text + "».");
-        if (w.matches("arrived|arrive|arrives") && n.equals("to") && t.size() > i + 2 && Character.isUpperCase(t.get(i + 2).text.charAt(0)))
+        if (w.matches("arrived|arrive|arrives") && n.equals("to") && n2.matches(PLACES) && Character.isUpperCase(t.get(i + 2).text.charAt(0)))
             add(out, b, b, "in", "EN_PREPOSITION", "One arrives in a city or a country: „" + w + " in " + t.get(i + 2).text + "“.", "برای شهر و کشور «arrive in» می‌آید: «" + w + " in " + t.get(i + 2).text + "».");
         if (w.matches("speaks?|spoke|speaking|learned") && n.matches("very|well") && n2.matches("well|english|german|persian|french")) {
             // She speaks very well English → English very well
@@ -531,13 +598,13 @@ final class EnglishSlips {
             add(out, g, g, "well", "EN_ADVERB", "How one does something is an adverb: „well“, not „good“.", "برای چگونگی انجام کار قید می‌آید: «well»، نه «good».");
         }
         if (w.matches("drives?|drove|speaks?|spoke|sings?|sang|works?|worked|dances?|danced|plays?|played|writes?|wrote|walks?|walked|driving|speaking") && n.equals("very")
-                && n2.matches("careful|quiet|quick|slow|bad|nice|beautiful|polite|loud|careless") && stop(t, i + 3))
+                && n2.matches("careful|quiet|bad|nice|beautiful|polite|careless") && stop(t, i + 3))
             add(out, t.get(i + 2), t.get(i + 2), n2 + "ly", "EN_ADVERB", "How one does something is an adverb with -ly: „" + n2 + "ly“.", "برای چگونگی انجام کار، قید با ly می‌آید: «" + n2 + "ly».");
-        if (w.matches("don't|doesn't|didn't") && !stop(t, i + 1) && n2.matches("nothing|nobody") && base(n) && stop(t, i + 3)) {
+        if (w.matches("don't|doesn't|didn't") && !stop(t, i + 1) && n2.matches("nothing|nobody") && base(n) && !n.equals("mean") && stop(t, i + 3)) {
             String to = n2.replace("no", "any");
             add(out, t.get(i + 2), t.get(i + 2), to, "EN_NEGATIVE", "One negative is enough: „" + w + " " + n + " " + to + "“.", "یک منفی کافی است: «" + w + " " + n + " " + to + "».");
         }
-        if (w.matches("likes?|loves?") && n.equals("very") && n2.equals("much") && !stop(t, i + 3) && !low(t, i + 3).matches("that|to|how|when|what|and|but|because|indeed|if|in|too|it|for|as|the|about|this")) {
+        if (w.matches("likes?|loves?") && n.equals("very") && n2.equals("much") && !stop(t, i + 3) && subject(t, i) && !low(t, i + 3).matches("that|to|how|when|what|and|but|because|indeed|if|in|too|it|for|as|the|about|this")) {
             int k = i + 3;
             while (!stop(t, k + 1)) k++;
             if (k - i - 3 < 3) {
@@ -572,7 +639,7 @@ final class EnglishSlips {
     private static void order(String s, int at, List<LearnerCheck.Tok> t, boolean alone, List<Exercises.Issue> out) {
         String q = low(t, 0), who = low(t, 1), v = low(t, 2);
         boolean question = low(t, t.size() - 1).equals("?");
-        if (q.equals("do") && who.matches("he|she|it") && base(v) && t.get(2).text.equals(v)) {
+        if (question && q.equals("do") && who.matches("he|she|it") && base(v) && t.get(2).text.equals(v) && !(who.equals("it") && !v.matches("work|rain|snow|mean|have|make|cost|need|open|close|start|happen"))) {
             add(out, t.get(0), t.get(0), fit(t.get(0).text, "does"), "EN_THIRD", "With he, she, it the question starts with „does“: „Does " + who + " " + v + " …?“",
                     "با he، she و it پرسش با does شروع می‌شود: «Does " + who + " " + v + " …?».");
             return;
@@ -603,11 +670,15 @@ final class EnglishSlips {
         int i = low(t, 0).equals("as") && low(t, 1).equals("soon") && low(t, 2).equals("as") ? 2 : 0;
         String c = low(t, i), who = low(t, i + 1), v = low(t, i + 3);
         if (!(i == 2 || c.matches("when|after|before|until|if")) || !who.matches("i|he|she|it|we|they") || !low(t, i + 2).equals("will") || !base(v) && !v.equals("be")) return;
+        // If it will help, I'll call her; If he will wait, …: with if, will may be right (it leads to that; he is willing)
+        if (c.equals("if") && !who.matches("i|we") && !v.matches("rain|snow|arrive|know|see|get|need|feel|find|miss|forget|win|lose|fall")) return;
         int comma = -1;
         for (int k = i + 3; k < t.size(); k++) if (low(t, k).equals(",")) comma = comma < 0 ? k : comma;
         if (comma < 0) return;
         boolean later = false;
         for (int k = comma + 1; k < t.size(); k++) later |= low(t, k).matches("will|won't|[a-z]+'ll|can");
+        // When he will come, only God can say
+        if (c.equals("when")) for (int k = comma + 1; k < t.size(); k++) if (low(t, k).matches("knows?|say|tell|guess|decide|matter|clear")) return;
         if (!later) return;
         String to = v.equals("be") ? who.equals("i") ? "am" : who.matches("we|they") ? "are" : "is" : who.matches("he|she|it") ? EnglishVerbs.third(v) : v;
         String w = i == 2 ? "as soon as" : c;
@@ -634,6 +705,8 @@ final class EnglishSlips {
             }
             if (ends) for (int k = i + 2; k < t.size(); k++) if (stop(t, k) && k < t.size() - 1 || low(t, k).matches("that|when|who|what|where|if|because|i|we|he|she|they|every|will|would|was|were|did|had")) ends = false;
             if (ends) {
+                // I visit the shop my brother opened yesterday: the time is the other verb's
+                for (int k = i + 2; i == 0 && k < t.size() - 2; k++) if (EnglishVerbs.irregularPast(low(t, k)) != null || low(t, k).matches("[a-z]{2,}ed")) return;
                 String to = EnglishVerbs.past(v);
                 add(out, x, x, to, "EN_PAST_TIME", "The time is over, so the past: „" + to + "“.", "زمان تمام شده است، پس گذشته: «" + to + "».");
             }
@@ -658,7 +731,7 @@ final class EnglishSlips {
                         "از آن زمان تا حالا با حال کامل گفته می‌شود: «" + t.get(0).text + " " + third + " been " + low(t, 2) + "».");
                 break;
             }
-            if (since && v.matches("am|is|are") && !low(t, 2).matches("not|better|happier|.*ing|.*er|married")) {
+            if (since && v.matches("am|is|are") && !low(t, 2).matches("not|better|happier|.*ing|.*er|married|much|so|even|a|no")) {
                 add(out, x, x, third + " been", "EN_SINCE", "From then until now is the present perfect: „" + t.get(0).text + " " + third + " been“.",
                         "از آن زمان تا حالا با حال کامل گفته می‌شود: «" + t.get(0).text + " " + third + " been».");
                 break;
@@ -666,7 +739,7 @@ final class EnglishSlips {
         }
     }
 
-    private static final String FEELING = "happy|tired|sick|ill|hungry|thirsty|sad|angry|busy|late|married|old|young|tall|beautiful|nice|good|bad|ready|sure|afraid|bored|cold|hot|kind|friendly|expensive|small|big";
+    private static final String FEELING = "happy|tired|sick|ill|hungry|thirsty|sad|angry|busy|late|old|young|tall|beautiful|nice|good|bad|ready|sure|afraid|bored|cold|hot|kind|friendly|expensive|small|big";
 
     // They happy. My brother very tired. → is; Is raining today. → It is raining
     private static void noVerb(List<LearnerCheck.Tok> t, List<Exercises.Issue> out) {

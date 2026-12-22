@@ -251,8 +251,10 @@ final class Engine {
      * lookup stays as it was.
      */
     private Lookup verb(Lookup l, long end, BooleanSupplier wanted) throws IOException {
-        l = noun(l, end, wanted);
         Polish p = polish;
+        // (a pair of the word's own dictionary entry is not asked about again)
+        if (p != null && p.settled(l)) return l;
+        l = noun(l, end, wanted);
         String vq = p == null ? null : p.verbQuery(l);
         if (vq == null) return l;
         try {

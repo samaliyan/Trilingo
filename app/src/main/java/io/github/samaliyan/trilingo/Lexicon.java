@@ -464,7 +464,7 @@ final class Lexicon {
 
     /** The built-in dictionary's entry for the word meant by a typo, when there is no internet; null when none is near. */
     static Lookup closest(String typed, Lang lang, long now) {
-        String c = resolver().closest(typed, spellings(typed, lang, 1));
+        String c = resolver().closest(typed, spellings(typed, lang, 2));
         return c == null ? null : dictionary(c, lang, true, now);
     }
 

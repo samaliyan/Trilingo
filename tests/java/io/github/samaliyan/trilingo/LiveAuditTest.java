@@ -1,7 +1,11 @@
 package io.github.samaliyan.trilingo;
 
+import java.io.ByteArrayInputStream;
 import java.io.FileInputStream;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -55,10 +59,15 @@ public class LiveAuditTest {
             audit3();
             audit4();
             audit5();
+            // the recorded answers are for words the dictionaries did not have then
+            Polish now = Engine.polish;
+            Engine.polish = new Polish(without(Lang.EN, "hire", "relieved"),
+                    without(Lang.DE, "Personalausweis", "Radfahren", "Lineal", "Bahnsteig"), en, de, nouns);
             audit6();
+            bigList1();
+            Engine.polish = now;
             pluralForms();
             unknownWords(en, de, nouns);
-        bigList1();
         } finally {
             eng.shutdown();
             Engine.polish = before;
@@ -109,7 +118,8 @@ public class LiveAuditTest {
         eq(null, EnglishVerbs.knownLemma("do"), "do: no form");
         // the typed word's own entry: habe is not die Habe, selbst not das Selbst; oder is the entry Oder ("or")
         eq(null, r.deDict.own("habe", r.de), "habe: not the noun Habe");
-        eq(null, r.deDict.own("selbst", r.de), "selbst: not the noun Selbst");
+        eq("selbst", r.deDict.own("selbst", r.de).word, "selbst: its own entry, not the noun Selbst");
+        eq("pronoun", r.deDict.own("selbst", r.de).targets.get(Lang.EN).get(0).pos, "selbst: a pronoun");
         ok(r.deDict.own("oder", r.de) != null, "oder: the conjunction Oder");
         eq("Morgen", r.deDict.own("Morgen", r.de).word, "Morgen: the noun");
         eq("morgen", r.deDict.own("morgen", r.de).word, "morgen: the adverb");
@@ -129,6 +139,15 @@ public class LiveAuditTest {
         dict = "[{\"pos\":\"interjection\",\"terms\":[\"Thank you!\",\"Thanks!\"],\"base_form\":\"Danke!\"}]";
         a = Services.parseGoogle(CoreTest.gObj("thanks", "de", dict, "\"de\""), Lang.EN);
         eq("Danke", a.baseForm, "danke: base Danke, without !");
+    }
+
+    /** The dictionary without these entries. */
+    static Dict without(Lang lang, String... words) throws IOException {
+        StringBuilder b = new StringBuilder();
+        for (String line : Files.readAllLines(Paths.get(A + "dict_" + lang.code + ".txt"))) {
+            if (!Arrays.asList(words).contains(line.split("\t")[0])) b.append(line).append('\n');
+        }
+        return Dict.read(lang, new ByteArrayInputStream(b.toString().getBytes(StandardCharsets.UTF_8)));
     }
 
     static Lookup de(String q, String enAnswer, String faAnswer) throws Engine.Failure {
@@ -455,7 +474,7 @@ public class LiveAuditTest {
                 + "{\"pos\":\"noun\",\"terms\":[\"قلم ها\"],\"base_form\":\"stiften\"}]";
         Lookup l = de("Stifte", g("Pens", dj("stiften", "verb", "cause|donate|establish|found")), g("باعث شدن", faDict));
         Lookup.Result fa = l.result(Lang.FA);
-        eq("خودکار\u200cها", fa.text, "Stifte: the noun's plural (der Stift: خودکار), not the verb باعث شدن");
+        eq("قلم\u200cها", fa.text, "Stifte: the noun's plural (der Stift: قلم), not the verb باعث شدن");
         eq("noun", fa.senses.get(0).pos, "Stifte: the noun's meanings first " + kinds(fa));
         ok(fa.senses.get(0).terms.contains("قلم\u200cها"), "Stifte: Google's noun قلم‌ها kept, with a half space " + fa.senses.get(0).terms);
         eq("Stift", l.baseForm, "Stifte: base form Stift, not stiften");
@@ -635,10 +654,10 @@ public class LiveAuditTest {
         // today → Heute (the noun): heute
         l = en("today", ge("امروز", dj("today", "noun", "امروز")), ge("Heute", dj("today", "adverb", "heute|heutzutage", "noun", "Heute|Gegenwart")));
         eq("heute", l.result(Lang.DE).text, "today → heute");
-        // please keeps Bitte (its German verbs are "to please")
+        // please stays bitte (its German verbs are "to please"), written as the dictionary has it
         l = en("please", ge("لطفا", dj("please", "verb", "لطفا|خوشحال کردن", "adverb", "خواهشمند است")),
                 ge("Bitte", dj("please", "verb", "gefallen|erfreuen")));
-        eq("Bitte", l.result(Lang.DE).text, "please → Bitte stays");
+        eq("bitte", l.result(Lang.DE).text, "please → bitte stays");
         // a gloss ("past of to come") is no translation
         l = en("came", ge("گذشته فعل امدن", dj("come", "verb", "امد|گذشته فعل امدن", "noun", "بتونه سربی")),
                 ge("kam", dj("come", "verb", "kommen|stammen")));
@@ -649,7 +668,7 @@ public class LiveAuditTest {
         // a word of another kind than the dictionary's: miss → خانم (Miss), must → باده (wine)
         l = en("miss", ge("خانم", dj("miss", "noun", "دوشیزه|خطا", "verb", "از دست دادن|گم کردن")),
                 ge("vermissen", dj("miss", "noun", "Fräulein", "verb", "verpassen|vermissen")));
-        eq("از دست دادن", l.result(Lang.FA).text, "miss → از دست دادن, not خانم");
+        eq("دلتنگ شدن", l.result(Lang.FA).text, "miss → vermissen · دلتنگ شدن, one sense, not خانم");
         l = en("must", ge("باده", dj("must", "verb", "باید|بایست|لابد شدن", "adjective", "فرض", "noun", "باده|پوراب")),
                 ge("muss", dj("must", "noun", "Muss|Most", "auxiliary verb", "müssen|sollen")));
         eq("باید", l.result(Lang.FA).text, "must → باید, not باده (wine) nor لابد شدن");
@@ -926,11 +945,11 @@ public class LiveAuditTest {
         f.answers.put("sl=en&tl=fa", ge("خیابان", null));
         l = eng.translate("Straße", Lang.DE, Services.GOOGLE, 1);
         eq("خیابان", l.result(Lang.FA).text, "Straße → خیابان unchanged");
-        // the singular not listed by the service: unchanged
+        // the singular not listed by the service: the dictionary's own
         f.answers.put("sl=de&tl=en", g("employees", dj("Arbeitnehmer", "noun", "staff|workforce")));
         f.answers.put("sl=de&tl=fa", g("کارمندان", null));
         l = eng.translate("Arbeitnehmer", Lang.DE, Services.GOOGLE, 1);
-        eq("employees", l.result(Lang.EN).text, "Arbeitnehmer: no singular listed, unchanged");
+        eq("employee", l.result(Lang.EN).text, "Arbeitnehmer: no singular listed, the dictionary's");
         // a Persian in Latin letters (Personalausweis → ID · ID): the English written out asked into Persian
         f.answers.clear();
         f.answers.put("sl=de&tl=en", g("ID", dj("Personalausweis", "noun", "identity card|ID card")));
@@ -951,10 +970,10 @@ public class LiveAuditTest {
         l = de("radfahren", g("bike", dj("radfahren", "noun", "bike|bicycle", "verb", "ride a bike")), g("دوچرخه", null));
         eq("bike", l.result(Lang.EN).text, "radfahren: bike listed as a noun, unchanged");
         // a noun and a verb, the dictionary's Persian no verb at all (suspect: مظنون, مشکوک), the German the verb:
-        // the service's own Persian verb
+        // a Persian verb that the dictionary and the service both list
         l = en("suspect", ge("مشکوک", dj("suspect", "adjective", "مورد شک", "verb", "سوء ظن داشتن|گمان کردن|شک داشتن", "noun", "مظنون")),
                 ge("vermuten", dj("suspect", "verb", "vermuten|verdächtigen", "noun", "Verdächtige")));
-        eq("سوء ظن داشتن", l.result(Lang.FA).text, "suspect → سوء ظن داشتن as vermuten, not مشکوک");
+        eq("گمان کردن", l.result(Lang.FA).text, "suspect → گمان کردن as vermuten, not مشکوک");
         // a German idiom answered word for word (Schwein haben → "have pig" · خوک داشته باشید): its meaning
         f.answers.put("sl=de&tl=en", g("have pig", dj("Schwein haben", "verb", "luck out")));
         f.answers.put("sl=de&tl=fa", g("خوک داشته باشید", null));

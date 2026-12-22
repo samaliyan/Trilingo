@@ -819,8 +819,8 @@ Saved words without a meaning, such as an imported list, are looked up there by 
     <string name="use_fix">Use %1$s</string>
     <string name="check_source">Checked by LanguageTool and Trilingo\'s own rules</string>
     <string name="sentence_check_partial">Offline: only the app\'s own rules were checked. Connect to the internet for a full check.</string>
-    <string name="check_busy">The checking service is busy: only the app\'s own rules were checked. Try again in a minute.</string>
-    <string name="check_busy_none">The checking service is busy. The app\'s own rules found no mistake; try again in a minute for the full check.</string>
+    <string name="check_busy">The checking service is busy: it has not checked all of the text, so there may be more mistakes. Try again in a minute.</string>
+    <string name="check_busy_none">The checking service is busy and has not checked all of the text. Try again in a minute.</string>
     <string name="check_ok_persian">Nothing found. There are only a few rules for Persian, so the text may still have mistakes.</string>
     <string name="check_other_language">This looks like %1$s.</string>
     <string name="check_as">Check as %1$s</string>
@@ -1541,7 +1541,7 @@ Saved words without a meaning, such as an imported list, are looked up there by 
     <string name="listening">Listening</string>
     <string name="order_task">Put the words in order to say:</string>
     <string name="order_mine_right">My order is right too</string>
-    <string name="order_right_too">Right too. The sentence here was:</string>
+    <string name="order_right_too">Also right. The sentence here was:</string>
     <string name="order_also_right">Also right: %1$s</string>
     <string name="tile_remove">Tap to take it back</string>
     <string name="listen_task">Listen, then choose what it means.</string>
@@ -1575,8 +1575,10 @@ Saved words without a meaning, such as an imported list, are looked up there by 
     <string name="letter_period_invoice">Counted from the date of the invoice.</string>
     <string name="letter_period_letter">Counted from the date of the letter.</string>
     <string name="letter_period_unsaid">The letter does not say from which day it counts. To be safe, count from the date of the letter.</string>
-    <string name="letter_period_safe">To be safe, act by %1$s: counted from the date in the letter.</string>
+    <string name="letter_period_safe">To be safe, act by %1$s: counted from the date in the letter (%2$s).</string>
     <string name="letter_no_year">The letter gives no year. Check that %1$s is right.</string>
+    <string name="letter_misread">The scan shows \"%1$s\". Check this date in the letter.</string>
+    <string name="letter_doubt">Read this sentence slowly:</string>
     <string name="letter_maybe">There may be a deadline here. Read this sentence again:</string>
     <string name="letter_no_deadline">No deadline found. Please check it yourself: look for bis, spätestens, innerhalb, binnen or Frist in the letter.</string>
     <string name="letter_amounts">Amounts</string>

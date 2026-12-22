@@ -82,7 +82,7 @@ public class OnlineAnswerTest {
             + "Tehran, Isfahan, Schiras, Shiraz, Tabriz, Mashhad, Kermanshah, Khorramabad, Hormozgan, Mazandaran, "
             + "Kurdistan, Afghanistan, Pakistan, Tadschikistan, Usbekistan, Kasachstan, Aserbaidschan, Armenien, "
             + "Georgien, Norwegen, Schweden, Finnland, Dänemark, Niederlande, Griechenland, Großbritannien, "
-            + "Grossbritannien, Osterreich, Oesterreich, Turkei, Tuerkei, Südafrika, Neuseeland, Island, Lettland, "
+            + "Südafrika, Neuseeland, Island, Lettland, "
             + "Litauen, Estland, Weißrussland, Slowakei, Slowenien, Kroatien, Bosnien, Montenegro, Mazedonien, "
             + "Rumänien, Bulgarien, Luxemburg, Liechtenstein";
 
@@ -106,7 +106,7 @@ public class OnlineAnswerTest {
             + "Berufsschule, Probezeit, Mindestlohn, Gehaltserhöhung, Betriebsrat, Elternzeit, Mutterschutz, "
             + "Rentenversicherung, Arbeitslosengeld, Jobcenter, Bundesagentur, Standesamt, Eheschließung, "
             + "Geburtsurkunde, Fahrschule, Zulassungsstelle, Verkehrszeichen, Autobahnausfahrt, Reifenwechsel, "
-            + "Winterreifen, Ausländerbehörde, Auslanderbehorde, Auslaenderbehoerde, Bürgergeld, Burgergeld, "
+            + "Winterreifen, Ausländerbehörde, Bürgergeld, Burgergeld, "
             + "Kindergeld, Elterngeld, Wohngeldantrag, Wohnberechtigungsschein, "
             + "Mietschuldenfreiheitsbescheinigung, Selbstauskunft, Hausordnung, Treppenhausreinigung, Kehrwoche, "
             + "Sperrmüllabholung, Rauchmelder, Heizkostenabrechnung, Nachsendeauftrag, Briefwahlunterlagen, "
@@ -246,6 +246,9 @@ public class OnlineAnswerTest {
             capitals();
             fitting();
             homonyms();
+            onePair();
+            phrasalVerbs();
+            germanSlips();
             olderVersion();
             chosenMeaning();
             kept();
@@ -289,12 +292,17 @@ public class OnlineAnswerTest {
     }
 
     static void compounds() {
+        // written without the dots: the word list has the right spelling
+        String[][] dots = {{"Grossbritannien", "Großbritannien"}, {"Osterreich", "Österreich"}, {"Oesterreich", "Österreich"}, {"Turkei", "Türkei"},
+                {"Tuerkei", "Türkei"}, {"Auslanderbehorde", "Ausländerbehörde"}, {"Auslaenderbehoerde", "Ausländerbehörde"}};
+        for (String[] d : dots) eq(d[1], p(d[0]).text, d[0] + " is looked up as " + d[1]);
         for (String w : COMPOUNDS.split(", ")) {
             Resolver.Prepared p = p(w);
             ok(p.text.equalsIgnoreCase(w), w + " is looked up as typed, not as " + p.text);
         }
         Resolver.Prepared p = p("marketingassitentin");
         eq("marketingassitentin", p.text, "a compound with a typo: as typed");
+        eq(Lang.DE, p.source, "read as German, whatever the service takes it for");
         eq("Marketingassistentin", p.hint, "the right one is offered");
         // English words made of two words are no German compounds
         for (String w : new String[]{"armrest", "bootcamp", "kindergartener", "wanderlust"}) {
@@ -424,6 +432,10 @@ public class OnlineAnswerTest {
         for (String w : new String[]{"hole", "lag", "leg", "sage", "pause", "pass", "west"}) eq(null, r.forLearner(w), w + ": the service decides");
         Lookup fast = plain("fast", Lang.DE, "almost", "تقریباً");
         eq(Lang.EN, r.alsoIn(fast), "fast is an English word too");
+        List<Lookup.Result> listed = new ArrayList<>();
+        listed.add(new Lookup.Result(Lang.EN, "almost", java.util.Collections.singletonList(new Lookup.Sense("adverb", java.util.Arrays.asList("almost", "nearly", "most", "virtually")))));
+        listed.add(new Lookup.Result(Lang.FA, "تقریباً", java.util.Collections.singletonList(new Lookup.Sense("adverb", java.util.Collections.singletonList("تقریباً")))));
+        eq(Lang.EN, r.alsoIn(new Lookup("fast", Lang.DE, listed, Services.NAMES[0], 1)), "also once the service has answered");
         eq(Lang.DE, r.alsoIn(plain("gift", Lang.EN, "Geschenk", "هدیه")), "gift: das Gift");
         eq(null, r.alsoIn(plain("Hand", Lang.DE, "hand", "دست")), "Hand means the same");
         eq(null, r.alsoIn(plain("Haus", Lang.DE, "house", "خانه")), "Haus is only German");
@@ -446,6 +458,106 @@ public class OnlineAnswerTest {
         List<Lookup.Result> rs = new ArrayList<>();
         for (Lang t : s.targets()) rs.add(new Lookup.Result(t, t == Lang.FA || s == Lang.FA && t == Lang.EN ? fa : other, new ArrayList<>()));
         return new Lookup(q, s, rs, Services.NAMES[Services.GOOGLE], 1);
+    }
+
+    /** The groups of "noun:a,b;verb:c" in tests/fixtures/service_pairs.txt. */
+    static List<Lookup.Sense> senses(String s) {
+        List<Lookup.Sense> out = new ArrayList<>();
+        for (String g : s.split(";")) {
+            int i = g.indexOf(':');
+            if (i > 0) out.add(new Lookup.Sense(g.substring(0, i), new ArrayList<>(java.util.Arrays.asList(g.substring(i + 1).split(",")))));
+        }
+        return out;
+    }
+
+    /**
+     * Recorded answers of the service (danke → "Thanks" · با تشکر, gleich → even · حتی, run → laufen · اجرا کردن): the
+     * two main words shown are one pair of the word's own dictionary entry, or the service's when they go together.
+     */
+    static void onePair() throws IOException {
+        int n = 0;
+        for (String line : java.nio.file.Files.readAllLines(new File("tests/fixtures/service_pairs.txt").toPath(), java.nio.charset.StandardCharsets.UTF_8)) {
+            if (line.startsWith("#")) continue;
+            String[] x = line.split("\\|", -1);
+            Lang s = Lang.of(x[0]);
+            List<Lookup.Result> rs = new ArrayList<>();
+            for (int i = 0; i < 2; i++) rs.add(new Lookup.Result(s.targets()[i], x[3 + 2 * i], senses(x[4 + 2 * i])));
+            Lookup l = Engine.polish.apply(new Lookup(x[1], s, rs, Services.NAMES[0], 1, "", x[2]));
+            eq(x[7] + " · " + x[8], l.results.get(0).text + " · " + l.results.get(1).text, x[1] + " (" + x[0] + ")");
+            n++;
+            // what the service gave is not lost: it stays among the meanings
+            for (int i = 0; i < 2; i++) {
+                Lookup.Result r = l.results.get(i);
+                for (Lookup.Sense g : r.senses) ok(g.terms.size() <= Services.MAX_TERMS, x[1] + ": no longer list");
+                if (!r.senses.isEmpty() && x[1].matches("gleich|run|think|mean")) ok(Polish.has(r.senses, r.text), x[1] + ": the main word is listed too");
+            }
+        }
+        ok(n > 140, n + " recorded words");
+        // settled by the entry, or a pair that is not of the rare verb the service lists (hausen): not asked about again
+        ok(Engine.polish.settled(plain("gleich", Lang.DE, "same", "یکسان")), "gleich is settled");
+        List<Lookup.Result> home = new ArrayList<>();
+        home.add(new Lookup.Result(Lang.EN, "home", senses("verb:live,hang out")));
+        home.add(new Lookup.Result(Lang.FA, "خانه", new ArrayList<>()));
+        ok(Engine.polish.settled(new Lookup("hause", Lang.DE, home, Services.NAMES[0], 1)), "hause → home · خانه, not زندگی کردن");
+        ok(!Engine.polish.settled(plain("zischen", Lang.DE, "hiss", "هیس")), "zischen → هیس is asked about: a verb");
+    }
+
+    /** An English phrasal verb of the list has the list's own words, not a translation of its English meaning. */
+    static void phrasalVerbs() throws IOException {
+        Phrasal ph = Phrasal.read(new FileInputStream(A + "phrasal_en.txt"));
+        String[][] x = {{"give up", "aufgeben", "تسلیم شدن", "aufgeben · دست کشیدن"}, {"put on", "aufsetzen", "قرار دادن", "anziehen · پوشیدن"},
+                {"take off", "abheben", "برخاستن", "ausziehen · درآوردن"}, {"look after", "betreuen", "مراقبت از", "sich kümmern um · مراقبت کردن"},
+                {"get up", "aufstehen", "بلند شدن", "aufstehen · بلند شدن"}, {"turn on", "einschalten", "روشن کردن", "einschalten · روشن کردن"}};
+        for (String[] w : x) {
+            Lookup l = ph.ownWords(plain(w[0], Lang.EN, w[1], w[2]));
+            eq(w[3], l.result(Lang.DE).text + " · " + l.result(Lang.FA).text, w[0]);
+        }
+        Lookup l = plain("find me", Lang.EN, "finde mich", "پیدایم کن");
+        ok(ph.ownWords(l) == l, "no phrasal verb of the list");
+    }
+
+    /** German words with a slip that the service calls English. */
+    static void germanSlips() {
+        WordCheck.Lists lists = new WordCheck.Lists() {
+            @Override public Words words(Lang l) {
+                return l == Lang.EN ? en : l == Lang.DE ? de : null;
+            }
+
+            @Override public Nouns nouns() {
+                return r.nouns;
+            }
+
+            @Override public Dict dict(Lang l) {
+                return l == Lang.EN ? r.enDict : l == Lang.DE ? r.deDict : null;
+            }
+
+            @Override public Resolver resolver() {
+                return r;
+            }
+        };
+        // the resolver sees the compound: German, the right word offered
+        for (String[] x : new String[][]{{"marketingassitentin", "Marketingassistentin"}, {"haustürschlüsel", "Haustürschlüssel"}, {"teamleterin", "Teamleiterin"},
+                {"kundenberatr", "Kundenberater"}, {"führerscheinprüfng", "Führerscheinprüfung"}}) {
+            Resolver.Prepared p = p(x[0]);
+            eq("DE " + x[1] + " " + x[0], p.source + " " + p.hint + " " + p.text, x[0]);
+        }
+        // else the service's own German says it
+        for (String[] x : new String[][]{{"arbeitsvertag", "Arbeitsvertrag"}, {"projektmanagerinn", "die Projektmanagerin"}, {"wohnungssuhe", "die Wohnungssuche"},
+                {"softwareentwikler", "Softwareentwickler"}, {"fahrkartenautomt", "Fahrkartenautomat"}})
+            eq(x[1].replaceFirst("^die ", ""), WordCheck.germanSlip(plain(x[0], Lang.EN, x[1], "…"), x[0], lists), x[0]);
+        // no slip: English words, names, a word written the same, another word
+        for (String[] x : new String[][]{{"blockchain", "Blockchain"}, {"wintersports", "Wintersport"}, {"centimeter", "Zentimeter"}, {"bookmaker", "Buchmacher"},
+                {"armrest", "Armlehne"}, {"frankfurt", "Frankfurt"}, {"landowner", "Landbesitzer"}, {"goldmine", "Goldmine"}, {"kindergartener", "Kindergärtner"}})
+            eq(null, WordCheck.germanSlip(plain(x[0], Lang.EN, x[1], "…"), x[0], lists), x[0] + " stays as typed");
+        Lookup rare = plain("clarinettist", Lang.EN, "Klarinettist", "نوازنده‌ی کلارینت");
+        rare.define();
+        eq(null, WordCheck.germanSlip(rare, "clarinettist", lists), "an English word the service explains");
+        // "Did you mean": the resolver's word, unless the service has one of its own
+        Lookup l = plain("marketingassitentin", Lang.DE, "marketing assistant", "دستیار بازاریابی");
+        eq("Marketingassistentin", Answers.offered(l, "Marketingassistentin").suggestion, "offered");
+        eq("Marketingassistentin", Answers.offered(l.withSuggestion("marketing assistentin"), "Marketingassistentin").suggestion, "not the word cut in two");
+        eq("Schule", Answers.offered(plain("schuhle", Lang.DE, "…", "…").withSuggestion("Schule"), "Schuhe").suggestion, "the service's own word");
+        eq("", Answers.offered(l, null).suggestion, "nothing to offer");
     }
 
     static String fa(String q, Lang s, String other, String fa) {
@@ -476,7 +588,7 @@ public class OnlineAnswerTest {
     }
 
     static void capitals() {
-        for (String[] x : new String[][]{{"you", "Sie", "شما"}, {"your", "Ihr", "شما"}, {"yours", "Ihre", "مال شما"},
+        for (String[] x : new String[][]{{"you", "Sie", "شما"}, {"your", "Ihr", "شما"}, {"yours", "Ihrer", "مال شما"},
                 {"ground", "Boden", "زمین"}, {"meeting", "Treffen", "ملاقات"}, {"sink", "Waschbecken", "سینک"}, {"words", "Worte", "کلمات"},
                 {"shopping", "Einkaufen", "خرید"}, {"cookies", "Kekse", "کوکی\u200Cها"}, {"lie", "Lüge", "دروغ"}})
             eq(x[1], shown(x[0], Lang.EN, Lang.DE, x[1], x[2]), x[0] + " → " + x[1] + " keeps its capital");
@@ -494,11 +606,12 @@ public class OnlineAnswerTest {
 
     /** The Persian word is replaced only by one that goes with the other translation beside it. */
     static void fitting() {
-        String[][] kept = {{"en", "lead", "Leine", "قلاده"}, {"en", "row", "rudern", "پارو زدن"}, {"en", "jam", "Stau", "ترافیک"},
-                {"en", "play", "Theaterstück", "نمایشنامه"}, {"en", "knock", "klopfen", "در زدن"}, {"en", "fall", "Sturz", "زمین خوردن"},
-                {"de", "Achtung", "attention", "توجه"}, {"de", "ihr", "her", "به او"}};
+        String[][] kept = {{"en", "row", "rudern", "پارو زدن"}, {"en", "knock", "klopfen", "در زدن"}, {"de", "Achtung", "attention", "توجه"}, {"de", "ihr", "her", "به او"}};
         for (String[] x : kept) eq(x[3], fa(x[1], Lang.of(x[0]), x[2], x[3]), x[1] + " · " + x[2] + " · " + x[3]);
         ok(Polish.faKey(fa("verlegen", Lang.DE, "embarrassed", "خجالت زده")).equals(Polish.faKey("خجالت زده")), "verlegen · embarrassed is not گم کردن");
+        // a word the entry does not have gives way to the entry's of the same sense
+        String[][] entry = {{"en", "jam", "Stau", "ترافیک", "راه\u200Cبندان"}, {"en", "play", "Theaterstück", "نمایشنامه", "نمایش"}, {"en", "fall", "Sturz", "زمین خوردن", "سقوط"}};
+        for (String[] x : entry) eq(x[4], fa(x[1], Lang.of(x[0]), x[2], x[3]), x[1] + " · " + x[2]);
         // and the service's stray word still goes
         String[][] put = {{"de", "Tisch", "table", "جدول", "میز"}, {"de", "einsteigen", "board", "تخته", "سوار شدن"},
                 {"de", "gehen", "go", "برو", "رفتن"}, {"de", "anziehen", "put on", "قرار دادن", "پوشیدن"}};
@@ -518,8 +631,9 @@ public class OnlineAnswerTest {
                 {"bringen", "take", "گرفتن", "بردن"}, {"leisten", "perform", "اجرا کردن", "انجام دادن"}};
         for (String[] x : put) eq(x[3], fa(x[0], Lang.DE, x[1], x[2]), x[0] + " · " + x[1] + " · " + x[2]);
         String[][] kept = {{"gehen", "walk", "راه رفتن"}, {"tragen", "wear", "پوشیدن"}, {"bringen", "take", "بردن"}, {"Achtung", "attention", "توجه"},
-                {"Termin", "appointment", "قرار ملاقات"}, {"Strom", "electricity", "برق"}, {"sein", "his", "او"}, {"sein", "his", "مال او"}};
+                {"Termin", "appointment", "قرار ملاقات"}, {"Strom", "electricity", "برق"}, {"sein", "his", "مال او"}};
         for (String[] x : kept) eq(x[2], fa(x[0], Lang.DE, x[1], x[2]), x[0] + " · " + x[1] + " keeps " + x[2]);
+        eq("مال او", fa("sein", Lang.DE, "his", "او"), "sein · his is مال او, not او alone");
     }
 
     /** Words saved and looked up in an older version, which kept them as they were typed ("the dog", "Hilfe!"). */

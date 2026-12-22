@@ -312,8 +312,10 @@ final class LookupFlow {
                 // An English phrasal verb opens with its first (most common) meaning from the built-in list:
                 // "put on" as wear (پوشیدن · tragen), not the service's word-for-word قرار دادن. The others are
                 // a tap away under "Which meaning?".
-                res = firstMeaning(res, service, wanted);
+                res = firstMeaning(res);
                 final String serviceFix = res.suggestion;
+                // a slip of a German word the service took for English and read through (arbeitsvertag)
+                String meant = !exact && f == null ? WordCheck.germanSlip(res, query, Lexicon.LISTS) : null;
                 // A word nothing knows (kumm, isch, nain, dange): the answer is the sound written in Persian
                 // letters or another word altogether, never its meaning
                 boolean unknown = prep.split == null && WordCheck.notAWord(res, prep, Lexicon.LISTS);
@@ -321,10 +323,10 @@ final class LookupFlow {
                     String word = WordCheck.asTyped(query, prep);
                     List<Spelling.Candidate> near = WordCheck.near(word, f, serviceFix, Lexicon.LISTS);
                     if (umlautHint != null) WordCheck.offer(near, word, umlautHint);
-                    String sure = WordCheck.sure(word, near, serviceFix);
+                    String sure = meant != null ? meant : WordCheck.sure(word, near, serviceFix);
                     none = near;
                     if (sure != null) try {
-                        res = engine.translate(sure, f != null ? f : Lexicon.guessLatin(sure), service, System.currentTimeMillis(), wanted);
+                        res = engine.translate(sure, f != null ? f : meant != null ? Lang.DE : Lexicon.guessLatin(sure), service, System.currentTimeMillis(), wanted);
                         corrected = true;
                         none = null;
                     } catch (Engine.Failure ignored) {
@@ -338,6 +340,7 @@ final class LookupFlow {
                 // a prefix and a known verb (anräumen): a real word the lists lack, not a typo of abräumen
                 boolean madeWord = (f == null || f == Lang.DE) && Lexicon.prefixVerb(query);
                 if (madeWord) fix = null;
+                if (meant != null && !unknown && !madeWord) fix = new Spelling.Candidate(meant, 0);
                 // No correction from the service for a word it does not know: the closest word of the built-in list.
                 if (!unknown && !res.hasSuggestion() && echoes(res) && !madeWord) {
                     // automatic and one word: English and German both (Termien is German, though the
@@ -349,7 +352,7 @@ final class LookupFlow {
                 // The service "translated" a word no list knows (hous → Haus): a very likely correction is
                 // still offered, without replacing the answer.
                 if (!res.hasSuggestion() && !echoes(res) && fix != null) res = res.withSuggestion(fix.word);
-                if (!res.hasSuggestion() && umlautHint != null && !corrected) res = res.withSuggestion(umlautHint);
+                if (!corrected) res = Answers.offered(res, umlautHint);
                 // a long word with two typos (liblingsplaz): the word meant, offered as "Did you mean"
                 // (also when the service guessed a translation: it reads through typos, the dictionaries do not)
                 if (!unknown && !res.hasSuggestion() && fix == null && !madeWord && prep.split == null && !query.contains(" ")) {
@@ -361,13 +364,13 @@ final class LookupFlow {
                 // letters (anzeihen → آنزیهن), or itself suggested the same word we are sure of.
                 // Or, in automatic mode, when the service read the typo as another language than the word meant
                 // (Schmeterling as English): its "translation" is only a guess at a word that does not exist.
-                Lang fixLang = fix == null ? null : Lexicon.guessLatin(fix.word);
+                Lang fixLang = fix == null ? null : meant != null ? Lang.DE : Lexicon.guessLatin(fix.word);
                 boolean sureFix = fix != null && res.hasSuggestion() && fix.word.equalsIgnoreCase(res.suggestion)
                         && (untranslated(res) || fix.word.equalsIgnoreCase(serviceFix)
                         || f == null && fixLang != null && fixLang != res.source);
                 if (!unknown && !exact && res.hasSuggestion() && (echoes(res) || sureFix) && WordCheck.mayReplace(query, res.suggestion, serviceFix)) {
                     try {
-                        Lookup fixed = engine.translate(res.suggestion, f != null ? f : Lexicon.guessLatin(res.suggestion), service, System.currentTimeMillis(), wanted);
+                        Lookup fixed = engine.translate(res.suggestion, f != null ? f : sureFix ? fixLang : Lexicon.guessLatin(res.suggestion), service, System.currentTimeMillis(), wanted);
                         res = fixed;
                         corrected = true;
                     } catch (Engine.Failure ignored) {
@@ -484,23 +487,10 @@ final class LookupFlow {
         return p;
     }
 
-    /** For an English phrasal verb with listed meanings: the lookup with the first one chosen (network). */
-    private Lookup firstMeaning(Lookup res, int service, java.util.function.BooleanSupplier wanted) {
-        if (res == null || res.source != Lang.EN || !res.sense.isEmpty()) return res;
+    /** An English phrasal verb of the built-in list, with the list's first meaning first. */
+    private static Lookup firstMeaning(Lookup res) {
         Phrasal ph = Lexicon.phrasal();
-        String m = ph == null ? null : ph.meaning(Text.clean(res.query).toLowerCase(Locale.ROOT));
-        List<Senses.Option> options = m == null ? java.util.Collections.emptyList() : Senses.of(res, m);
-        if (options.isEmpty() || !options.get(0).verb) return res;
-        Senses.Option o = options.get(0);
-        try {
-            // given up as soon as the user types on (its requests would hold the threads the next lookup needs)
-            Lookup t = engine.translate(Senses.query(o), Lang.EN, service, System.currentTimeMillis(), wanted);
-            java.util.Map<Lang, String> by = new java.util.EnumMap<>(Lang.class);
-            for (Lookup.Result r : t.results) by.put(r.lang, r.text);
-            return Senses.choose(res, o, by, Senses.gloss(o));
-        } catch (Engine.Failure e) {
-            return res;
-        }
+        return ph == null || res == null ? res : ph.ownWords(res);
     }
 
     private static boolean r0IsOnDevice(Lookup l) {

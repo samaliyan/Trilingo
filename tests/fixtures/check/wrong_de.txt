@@ -580,3 +580,96 @@ Ich weiß nicht was das ist.	Ich weiß nicht, was das ist.
 Vor zwei Jahre war ich dort.	Vor zwei Jahren war ich dort.
 Ich komme mit drei Kinder.	Ich komme mit drei Kindern.
 Mein Bruder ist größer wie ich.	Mein Bruder ist größer als ich.
+Ich habe gestern nach Hause gegangen.	Ich bin gestern nach Hause gegangen.
+Meine Vater ist krank.	Mein Vater ist krank.
+Mein Mutter kommt morgen.	Meine Mutter kommt morgen.
+Ich möchte eine Kaffee.	Ich möchte einen Kaffee.
+Ich habe ein Bruder und ein Schwester.	Ich habe einen Bruder und eine Schwester.
+Das ist mein Frau.	Das ist meine Frau.
+Ich kaufe ein Apfel.	Ich kaufe einen Apfel.
+Er gibt der Mann das Buch.	Er gibt dem Mann das Buch.
+Ich helfe meinen Mutter.	Ich helfe meiner Mutter.
+Ich fahre mit der Bus.	Ich fahre mit dem Bus.
+Ich fahre mit den Zug.	Ich fahre mit dem Zug.
+Ich wohne in der Iran.	Ich wohne im Iran.
+Gestern ich war im Kino.	Gestern war ich im Kino.
+Heute ich habe keine Zeit.	Heute habe ich keine Zeit.
+Am Montag ich habe einen Termin.	Am Montag habe ich einen Termin.
+Ich lerne Deutsch, weil ich möchte in Deutschland arbeiten.	Ich lerne Deutsch, weil ich in Deutschland arbeiten möchte.
+Ich bleibe zu Hause weil ich krank bin.	Ich bleibe zu Hause, weil ich krank bin.
+Ich weiß nicht wo er wohnt.	Ich weiß nicht, wo er wohnt.
+Ich glaube, dass er ist krank.	Ich glaube, dass er krank ist.
+Wenn ich habe Zeit, komme ich.	Wenn ich Zeit habe, komme ich.
+Wenn ich Zeit habe, ich komme.	Wenn ich Zeit habe, komme ich.
+Der Mann der dort steht ist mein Chef.	Der Mann, der dort steht, ist mein Chef.
+Ich habe das Buch gelest.	Ich habe das Buch gelesen.
+Ich habe gestern viel geesst.	Ich habe gestern viel gegessen.
+Er hat mir geholft.	Er hat mir geholfen.
+Ich muss zu gehen.	Ich muss gehen.
+Ich möchte zu schlafen.	Ich möchte schlafen.
+Ich kann schwimme.	Ich kann schwimmen.
+Er kann gut kocht.	Er kann gut kochen.
+Er gehen nach Hause.	Er geht nach Hause.
+Du haben recht.	Du hast recht.
+Wir geht ins Kino.	Wir gehen ins Kino.
+Meine Eltern wohnt in Teheran.	Meine Eltern wohnen in Teheran.
+Der Kind weint.	Das Kind weint.
+Das Tisch ist groß.	Der Tisch ist groß.
+Die Haus ist alt.	Das Haus ist alt.
+Ich habe ein neue Auto.	Ich habe ein neues Auto.
+Der Zug ankommt um acht.	Der Zug kommt um acht an.
+Ich freue mich für den Urlaub.	Ich freue mich auf den Urlaub.
+Er ist größer wie ich.	Er ist größer als ich.
+Ich habe nicht Zeit.	Ich habe keine Zeit.
+Ich habe keine Auto.	Ich habe kein Auto.
+Ich wohne in ein Haus.	Ich wohne in einem Haus.
+Ich fahre nach die Schweiz.	Ich fahre in die Schweiz.
+Ich war bei der Kino.	Ich war beim Kino.
+Seit zwei Jahren ich lerne Deutsch.	Seit zwei Jahren lerne ich Deutsch.
+Vor zwei Jahre bin ich gekommen.	Vor zwei Jahren bin ich gekommen.
+Ich habe zwei Kinds.	Ich habe zwei Kinder.
+Ich habe viele Buch.	Ich habe viele Bücher.
+Ich brauche zwei Stuhl.	Ich brauche zwei Stühle.
+Was du machst?	Was machst du?
+Warum du bist traurig?	Warum bist du traurig?
+Ich kann sprechen Deutsch.	Ich kann Deutsch sprechen.
+Ich möchte kaufen ein Auto.	Ich möchte ein Auto kaufen.
+Er sagt dass er keine Zeit hat.	Er sagt, dass er keine Zeit hat.
+Ich bin hier um Deutsch zu lernen.	Ich bin hier, um Deutsch zu lernen.
+Ich habe angefangen Deutsch lernen.	Ich habe angefangen, Deutsch zu lernen.
+Mein Name bin Ali.	Mein Name ist Ali.
+Ich arbeite bei ein Firma.	Ich arbeite bei einer Firma.
+Er hat sein Haus verkaufen.	Er hat sein Haus verkauft.
+Ich nicht verstehe.	Ich verstehe nicht.
+Das Film war gut.	Der Film war gut.
+Der Wetter ist schön.	Das Wetter ist schön.
+Die Auto ist kaputt.	Das Auto ist kaputt.
+Diese Buch ist gut.	Dieses Buch ist gut.
+Ich trage ein blaue Hemd.	Ich trage ein blaues Hemd.
+Sie hat eine schönes Kleid.	Sie hat ein schönes Kleid.
+Mit meine Freunde gehe ich ins Kino.	Mit meinen Freunden gehe ich ins Kino.
+Nach die Arbeit gehe ich nach Hause.	Nach der Arbeit gehe ich nach Hause.
+Ich komme von die Arbeit.	Ich komme von der Arbeit.
+Er wascht sich.	Er wäscht sich.
+Er lauft schnell.	Er läuft schnell.
+Sie schlaft noch.	Sie schläft noch.
+Du sprecht gut Deutsch.	Du sprichst gut Deutsch.
+Er nehmt den Bus.	Er nimmt den Bus.
+Er lest ein Buch.	Er liest ein Buch.
+Sie seht mich nicht.	Sie sieht mich nicht.
+Er musst arbeiten.	Er muss arbeiten.
+Er wollt nach Hause gehen.	Er will nach Hause gehen.
+Trotzdem es regnet, gehe ich raus.	Obwohl es regnet, gehe ich raus.
+Ich bin müde, deshalb ich gehe schlafen.	Ich bin müde, deshalb gehe ich schlafen.
+Ich bin müde aber ich muss arbeiten.	Ich bin müde, aber ich muss arbeiten.
+Die Leute ist nett.	Die Leute sind nett.
+Mein Haare sind braun.	Meine Haare sind braun.
+😀 Der Haus ist groß.	😀 Das Haus ist groß.
+- Der Haus ist groß.	- Das Haus ist groß.
+1) Der Haus ist groß.	1) Das Haus ist groß.
+Hallo! 😀 Der Haus ist groß.	Hallo! 😀 Das Haus ist groß.
+Ich war mit ihr Mann im Kino.	Ich war mit ihrem Mann im Kino.
+Ich gehe mit ihr Bruder nach Hause.	Ich gehe mit ihrem Bruder nach Hause.
+Die Ecke sind dunkel.	Die Ecke ist dunkel.
+Die Quelle sind sauber.	Die Quelle ist sauber.
+Ich wohne bei der Nachbarn.	Ich wohne bei dem Nachbarn.

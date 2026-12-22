@@ -148,10 +148,11 @@ public final class LearnPathTest {
             ok(!by.get("enA1").contains(x), "English A1 does not teach " + x);
         for (String x : new String[]{"mensch", "Mache", "herzen", "Schau"}) ok(!by.get("deA1").contains(x), "no form of another word: " + x);
         ok(!by.get("enA2").contains("adulterer"), "nor a rare one under A2");
-        for (String x : new String[]{"whole", "though", "boss", "worried", "lost", "dead"}) ok(by.get("enA2").contains(x), "English A2 teaches " + x);
+        for (String x : new String[]{"whole", "though", "since", "unlike", "boss", "worried", "lost", "dead"}) ok(by.get("enA2").contains(x), "English A2 teaches " + x);
         for (String x : new String[]{"recht", "wohl", "eben", "halt"}) ok(by.get("deA2").contains(x), "German A2 teaches " + x);
         themes();
         ok(by.get("deB1").contains("Seele"), "the other levels as before");
+        for (String x : new String[]{"entlang", "außerhalb"}) ok(by.get("deB1").contains(x), "German B1 teaches " + x);
         // the noun that is meant, not the rare word with the same letters in small ones
         String[][] nouns = {{"A1", "Ei", "تخم‌مرغ"}, {"A1", "Regen", "باران"}, {"A1", "Wagen", "ماشین"}, {"A1", "Licht", "نور"}, {"A1", "Klasse", "کلاس"},
                 {"A1", "Weg", "راه"}, {"A2", "Plan", "برنامه"}, {"A2", "Rücken", "پشت"}, {"A2", "Fest", "جشن"}, {"B1", "Rauch", "دود"}, {"B2", "Schal", "شال‌گردن"}};
@@ -635,7 +636,8 @@ public final class LearnPathTest {
             ok(end.met >= Math.min(end.words.size(), 350), name + ": words met in half a year: " + end.met);
             if (saves > 0) ok(ownAsked >= Math.min(saves, 300), name + ": the own words come too: " + ownAsked);
             ok(written >= end.met / 2, name + ": most of them written right: " + written);
-            ok(grammarDone >= Math.min(lessons.size(), 12), name + ": grammar lessons done: " + grammarDone);
+            // the lessons are spread over the words of the level: as far as the words have come, and a dozen is enough
+            ok(grammarDone >= Math.min(12, lessons.size() * end.met / end.words.size()), name + ": grammar lessons done: " + grammarDone);
             ok(longestGap <= 3, name + ": new words come nearly every day: " + longestGap);
             ok(most <= 90, name + ": no day is too long: " + most);
             ok(upOffers <= days / 7 + 1, name + ": Move up at most once a week: " + upOffers);

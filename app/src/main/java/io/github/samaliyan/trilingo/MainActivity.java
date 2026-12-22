@@ -881,7 +881,8 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         View groups = topicRow(l);
         // a false friend's note under the first translation: the answer stays at the top
         View falseFriend = falseFriendRow(l);
-        View also = detected && falseFriend == null && suggestion == null && !corrected ? alsoRow(l) : null;
+        // also under a false friend's note: that says what the other word means, this row opens it (fast)
+        View also = detected && suggestion == null && !corrected ? alsoRow(l) : null;
         // the language being learned first, then the learner's own language
         List<Lookup.Result> results = new ArrayList<>(l.shownIn(store.shownTranslations()));
         Lang learning = store.learning(), own = store.explainLang();

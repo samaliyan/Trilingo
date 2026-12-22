@@ -4,11 +4,13 @@ import android.annotation.SuppressLint;
 import android.content.Context;
 import android.text.Editable;
 import android.text.InputType;
+import android.text.Selection;
 import android.text.TextUtils;
 import android.view.Gravity;
 import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
 import android.view.inputmethod.BaseInputConnection;
+import android.view.inputmethod.EditorInfo;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -36,6 +38,8 @@ final class LetterKeys extends LinearLayout implements ViewTreeObserver.OnPreDra
         super(c);
         this.field = field;
         this.german = german;
+        // held sideways most keyboards take the whole screen and hide the keys; a long text is better written so
+        if ((field.getInputType() & InputType.TYPE_TEXT_FLAG_MULTI_LINE) == 0) field.setImeOptions(field.getImeOptions() | EditorInfo.IME_FLAG_NO_FULLSCREEN);
         setGravity(Gravity.START);
         setLayoutDirection(LAYOUT_DIRECTION_LTR);
         for (int i = 0; i < keys.length; i++) {
@@ -59,7 +63,7 @@ final class LetterKeys extends LinearLayout implements ViewTreeObserver.OnPreDra
         k.setPadding(0, 0, 0, 0);
         ui.textSize(k, 18);
         LayoutParams lp = new LayoutParams(ui.dp(48), ViewGroup.LayoutParams.WRAP_CONTENT);
-        lp.rightMargin = ui.dp(6);
+        if (getChildCount() > 0) lp.leftMargin = ui.dp(4);
         lp.bottomMargin = ui.dp(8);
         addView(k, lp);
         return k;
@@ -83,7 +87,10 @@ final class LetterKeys extends LinearLayout implements ViewTreeObserver.OnPreDra
         turned = false;
         // a word the keyboard is still composing is taken as it is, else it would write over the letter
         BaseInputConnection.removeComposingSpans(t);
-        t.replace(Math.min(a, b), Math.max(a, b), letter);
+        int from = Math.min(a, b);
+        t.replace(from, Math.max(a, b), letter);
+        // what was selected is replaced, the letter for it would be selected
+        Selection.setSelection(t, Math.min(from + letter.length(), t.length()));
         if (!field.hasFocus()) field.requestFocus();
     }
 

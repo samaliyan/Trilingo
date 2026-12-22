@@ -185,6 +185,27 @@ final class WordCheck {
         return t.isEmpty() || t.contains(" ") || !Character.isUpperCase(t.charAt(0)) || word.equalsIgnoreCase(serviceFix) || slip(t, word);
     }
 
+    /**
+     * The German word meant by a slip of it that the service took for English and put right in its German answer
+     * (arbeitsvertag → "Arbeitsvertrag"), else null: a noun of the lists or a compound of their words, a letter or so
+     * from the typed text, which is no English word: none of the lists, of two of their words, or that the service
+     * explains (clarinettist; only the first service does).
+     */
+    static String germanSlip(Lookup l, String typed, Lists lists) {
+        String q = Text.clean(typed);
+        Lookup.Result r = l == null || l.source != Lang.EN || l.defined() || !Services.NAMES[Services.GOOGLE].equals(l.service) ? null : l.result(Lang.DE);
+        Words en = lists.words(Lang.EN), de = lists.words(Lang.DE);
+        Resolver r0 = lists.resolver();
+        if (r == null || q.length() < 7 || !oneLatinWord(q) || en == null || de == null || r0 == null || Spelling.known(en, q) || Names.is(q)) return null;
+        String g = Text.clean(r.text).replaceFirst("^(der|die|das) ", "");
+        if (!oneLatinWord(g) || !Character.isUpperCase(g.charAt(0)) || g.equalsIgnoreCase(q)
+                || q.equalsIgnoreCase(g + "s")                      // an English plural (wintersports)
+                || Spelling.distance(Lang.DE, q.toLowerCase(Locale.ROOT), g.toLowerCase(Locale.ROOT), 1) > 1) return null;
+        Compounds.Split s = r0.compounds == null ? null : r0.compounds.split(g);
+        boolean word = de.known(g) || lists.nouns() != null && lists.nouns().lookup(g) != null || s != null && !s.corrected;
+        return word && !r0.englishParts(q) ? g : null;
+    }
+
     /** The app's own correction {@code hint} put first among the words offered, with how far it is from the typed word. */
     static void offer(List<Spelling.Candidate> near, String typed, String hint) {
         near.removeIf(c -> c.word.equalsIgnoreCase(hint));
