@@ -173,6 +173,10 @@ final class Dict {
     private static final java.util.Set<String> FUNCTION = new java.util.HashSet<>(java.util.Arrays.asList(
             "preposition", "conjunction", "pronoun", "article", "determiner", "particle"));
 
+    /** German nouns meant by their capital: Ehe is the marriage, not "before"; Kraft the strength, not "by virtue of". */
+    private static final java.util.Set<String> NOUNS = new java.util.HashSet<>(java.util.Arrays.asList(
+            "Dank", "Ehe", "Gen", "Kraft", "Ober", "Paar"));
+
     /**
      * Whether a capitalized entry is only a rarer noun or name of a word written with a capital because it starts
      * a sentence: German Unter (the card) of unter (a preposition); English Sun or Man, a name for the same thing
@@ -181,8 +185,7 @@ final class Dict {
     private boolean sentenceStart(Entry cap, Entry low) {
         String ck = firstKind(cap), lk = firstKind(low);
         if (!ck.equals("noun") && !ck.equals("proper noun")) return false;
-        // a common noun is meant by its capital: Ehe (marriage), not ehe (before); Paar, Dank
-        if (FUNCTION.contains(lk)) return lang != Lang.DE || !SameLetters.two(cap.word);
+        if (FUNCTION.contains(lk)) return !NOUNS.contains(cap.word);
         if (lang != Lang.EN || !ck.equals("proper noun")) return false;
         Lang other = Lang.DE;
         List<Lookup.Sense> a = cap.targets.get(other), b = low.targets.get(other);

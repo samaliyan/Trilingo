@@ -340,6 +340,7 @@ public final class PhrasesActivity extends Activity {
                     nb.undoRemove(removed);
                     // the list drawn again meanwhile (Cover, a search): its own star shows it
                     if (star.isAttachedToWindow()) update.run();
+                    else if (situation != null) open(situation);
                     else fill();
                 });
             }

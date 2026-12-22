@@ -276,6 +276,7 @@ public final class ReviewActivity extends Activity {
         missed.clear();
         drill = null;
         noUndo();
+        takeBack = new ArrayList<>();
         extra.clear();
         long now = System.currentTimeMillis();
         queue.addAll(hardOnly() ? nb.hardDue(folder(), anyway ? Long.MAX_VALUE : now, SESSION)
@@ -1145,6 +1146,7 @@ public final class ReviewActivity extends Activity {
         if (w.isEmpty() || w.split(" ").length > 3) return;
         String a = c.lang == Lang.DE ? ReviewModes.articleOf(w, Lexicon.nouns()) : null;
         Course course = Store.course(this);
+        boolean met = course.state(c.lang, w) != null;
         Course.WordState s = course.adopt(c.lang, w, a != null ? a + " " + w : w, c.back, a != null, false);
         s.seen = System.currentTimeMillis();
         int wrong = s.wrong, before = s.mistakes[skill];
@@ -1159,6 +1161,7 @@ public final class ReviewActivity extends Activity {
         back.add(() -> {
             s.wrong = Math.max(0, s.wrong - moreWrong);
             s.mistakes[skill] = Math.max(0, s.mistakes[skill] - more);
+            if (!met) course.unadopt(s);                    // it joined the course only by this mistake
             course.save();
         });
     }
@@ -1876,6 +1879,8 @@ public final class ReviewActivity extends Activity {
             if (!nb.undoAnswer(l.answered)) return;         // answered on the widget since: that answer stands
         } else nb.undoPracticed(l.answer != Notebook.AGAIN, l.at);
         for (Runnable r : l.takeBack) r.run();
+        for (Runnable r : takeBack) r.run();               // of the card now on screen, answered but not yet graded
+        takeBack = new ArrayList<>();
         Notebook.Card c = l.card;
         dueHere.put(c.key(), c.due);
         if (l.answer == Notebook.AGAIN) {

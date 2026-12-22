@@ -679,6 +679,11 @@ final class Course {
         return adopt(candidate(l, word, display, back, noun, verb));
     }
 
+    /** Takes a word out again that joined by {@link #adopt} only, when nothing was answered on it since. */
+    void unadopt(WordState s) {
+        if (s.right == 0 && s.wrong == 0 && s.mistakeCount() == 0) words.remove(s.key(), s);
+    }
+
     /**
      * An own saved word as a course word, without adding it to the course: the course's own state when it has
      * one, else a new one that joins only when it is answered ({@link #adopt(WordState)}), so that opening Learn

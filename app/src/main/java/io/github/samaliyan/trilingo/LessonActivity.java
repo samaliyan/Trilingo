@@ -35,6 +35,7 @@ import java.util.Set;
  * that mistake; the last card asks for a sentence of one's own ("Now you"); examples can be saved for Review.
  */
 public final class LessonActivity extends Activity {
+    private UndoBar undoBar;
     static final String EXTRA_ID = "id", EXTRA_WHOLE = "whole", EXTRA_REVIEW = "review";
     /**
      * Opened where no path is behind it (a word's grammar on Translate): "Back to path" opens the Grammar
@@ -157,7 +158,7 @@ public final class LessonActivity extends Activity {
                 }
             });
         }
-        root.addView(buildUndoBar());                  // "Removed from review · Undo" after a star is tapped off
+        undoBar = new UndoBar(this, ui, root);         // "Removed from review · Undo" after a star is tapped off
         setContentView(root);
 
         // the app-wide voice: once it has answered, the examples get their speaker buttons
@@ -185,7 +186,7 @@ public final class LessonActivity extends Activity {
     }
 
     @Override protected void onDestroy() {
-        if (undoBar != null) undoBar.removeCallbacks(hideUndo);
+        if (undoBar != null) undoBar.hide();
         stopMoving();
         Speech.cancel(speechReady);
         super.onDestroy();
@@ -1938,12 +1939,12 @@ public final class LessonActivity extends Activity {
                 getString(was ? R.string.unsave_sentence : R.string.save_sentence));
         star.setOnClickListener(v -> {
             boolean now = !nb.isSaved(lesson.lang, sentence);
-            if (now) {
+            if (now && !undoBar.takeBack(Notebook.Card.key(lesson.lang, sentence))) {
                 nb.save(lesson.lang, sentence, back, "", System.currentTimeMillis());
                 android.widget.Toast.makeText(this, R.string.saved_to_review, android.widget.Toast.LENGTH_SHORT).show();
-            } else {
+            } else if (!now) {
                 Notebook.Removed removed = nb.remove(lesson.lang, sentence, System.currentTimeMillis());
-                if (removed != null) showUndo(getString(R.string.sentence_unsaved), () -> {
+                if (removed != null) undoBar.show(getString(R.string.sentence_unsaved), Notebook.Card.key(lesson.lang, sentence), () -> {
                     if (isFinishing() || isDestroyed()) return;
                     nb.undoRemove(removed);
                     starState(star, nb.isSaved(lesson.lang, sentence));
@@ -1957,56 +1958,6 @@ public final class LessonActivity extends Activity {
     private void starState(ImageButton star, boolean saved) {
         star.setImageDrawable(Icons.of(saved ? Icons.Kind.STAR_ON : Icons.Kind.STAR, ui.accent));
         star.setContentDescription(getString(saved ? R.string.unsave_sentence : R.string.save_sentence));
-    }
-
-    // ------------------------------------------------------------------ Undo
-
-    private LinearLayout undoBar;
-    private TextView undoText;
-    private Runnable undoAction;
-    private final Runnable hideUndo = () -> {
-        if (undoBar != null) undoBar.setVisibility(View.GONE);
-        undoAction = null;
-    };
-
-    /** Shows {@code text} with Undo for 8 seconds (as in Saved words). */
-    private void showUndo(String text, Runnable undo) {
-        undoText.setText(text);
-        undoAction = undo;
-        undoBar.setVisibility(View.VISIBLE);
-        Feel.appear(undoBar);
-        undoBar.announceForAccessibility(text);
-        undoBar.removeCallbacks(hideUndo);
-        undoBar.postDelayed(hideUndo, 8000);
-    }
-
-    private View buildUndoBar() {
-        undoBar = new LinearLayout(this);
-        undoBar.setGravity(Gravity.CENTER_VERTICAL);
-        undoBar.setPadding(ui.dp(18), ui.dp(4), ui.dp(6), ui.dp(4));
-        undoBar.setMinimumHeight(ui.dp(52));
-        undoBar.setBackground(ui.round(ui.dark ? 0xFFE6E9EE : 0xFF232A33, 14));
-        undoText = ui.line(14, ui.dark ? 0xFF12161C : 0xFFF2F4F7, Ui.REGULAR);
-        undoBar.addView(undoText, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-        TextView undo = ui.text(14, ui.dark ? 0xFF2563EB : 0xFF7AB0FF, Ui.MEDIUM);
-        undo.setText(R.string.undo);
-        undo.setGravity(Gravity.CENTER);
-        undo.setMinHeight(ui.dp(48));
-        undo.setMinWidth(ui.dp(48));
-        undo.setPadding(ui.dp(14), 0, ui.dp(14), 0);
-        undo.setBackground(ui.ripple(null, 0));
-        undo.setOnClickListener(v -> {
-            Runnable r = undoAction;
-            hideUndo.run();
-            if (r != null) r.run();
-        });
-        undoBar.addView(undo);
-        undoBar.setVisibility(View.GONE);
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT);
-        lp.setMargins(ui.sidePadding(640, 12), 0, ui.sidePadding(640, 12), ui.dp(12));
-        undoBar.setLayoutParams(lp);
-        return undoBar;
     }
 
     // ================================================================== the progress bar of the cards

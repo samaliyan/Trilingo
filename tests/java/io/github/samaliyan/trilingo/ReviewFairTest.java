@@ -95,6 +95,7 @@ public class ReviewFairTest {
             eq(x, r.germanCase(x), x + " is saved as it is typed");
         }
         eq("ازدواج", dict.find("Ehe").targets.get(Lang.FA).get(0).terms.get(0), "Ehe is the marriage, not \"before\"");
+        for (String x : new String[]{"Dank", "Ehe", "Gen", "Kraft", "Ober", "Paar"}) eq(x, dict.find(x).word, x + " is the noun");
         eq("unter", dict.find("Unter").word, "Unter is unter at the start of a sentence");
         // the words of the class plan: typed small or as they are, a lookup is saved as the word the plan looks for
         List<String> lost = new ArrayList<>();
@@ -267,6 +268,15 @@ public class ReviewFairTest {
     }
 
     static void undo() throws IOException {
+        // a word that joined the course only by a mistake that was taken back leaves it; one answered since stays
+        Course course = new Course(null);
+        Course.WordState w = course.adopt(Lang.DE, "Tisch", "der Tisch", "میز", true, false);
+        course.unadopt(w);
+        eq(null, course.state(Lang.DE, "Tisch"), "taken out again");
+        w = course.adopt(Lang.DE, "Tisch", "der Tisch", "میز", true, false);
+        w.right++;
+        course.unadopt(w);
+        eq(w, course.state(Lang.DE, "Tisch"), "answered since: it stays");
         Notebook nb = new Notebook(file());
         long now = 1_700_000_000_000L, day = Progress.day(now);
         Notebook.Card c = nb.save(Lang.DE, "Tisch", "میز", "Haus", now);

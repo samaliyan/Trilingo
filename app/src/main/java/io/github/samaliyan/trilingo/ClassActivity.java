@@ -39,6 +39,7 @@ import java.util.Set;
  * when the learner comes back from a lesson. {@link #homeCard} is the "Lektion N — continue" card of Home.
  */
 public final class ClassActivity extends Activity {
+    private UndoBar undoBar;
     /** The Lektion to open (its number); none: the list. */
     static final String EXTRA_LEKTION = "lektion";
 
@@ -237,7 +238,7 @@ public final class ClassActivity extends Activity {
         getWindow().setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE
                 | android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_HIDDEN);
         page = new Page(this, ui, getString(R.string.class_title));
-        page.root.addView(buildUndoBar());              // "Removed from your words · Undo" after a star is tapped off
+        undoBar = new UndoBar(this, ui, page.root);     // "Removed from your words · Undo" after a star is tapped off
         if (saved != null) {
             shown = saved.getInt("shown", 0);
             part = saved.getInt("part", OVERVIEW);
@@ -363,7 +364,7 @@ public final class ClassActivity extends Activity {
     }
 
     @Override protected void onDestroy() {
-        if (undoBar != null) undoBar.removeCallbacks(hideUndo);
+        if (undoBar != null) undoBar.hide();
         handler.removeCallbacks(searchNow);             // a search typed just before the screen closed
         Speech.cancel(quizVoice);
         Speech.stop();
@@ -2093,7 +2094,7 @@ public final class ClassActivity extends Activity {
             Notebook.Card c = card(w);
             if (c != null && c.saved) {
                 Notebook.Removed removed = nb.remove(Lang.DE, c.word, now);
-                if (removed != null) showUndo(getString(R.string.removed_word, c.word), () -> {
+                if (removed != null) undoBar.show(getString(R.string.removed_word, c.word), c.key(), () -> {
                     if (isFinishing() || isDestroyed()) return;
                     nb.undoRemove(removed);
                     // the page may have been drawn again since the tap: then this star is no longer on it
@@ -2104,6 +2105,8 @@ public final class ClassActivity extends Activity {
                 ClassPlan.Save sv = ClassPlan.saveAs(w, c, folder);
                 if (sv != null && !room) {
                     sameLetters(w);
+                } else if (sv != null && undoBar.takeBack(Notebook.Card.key(Lang.DE, sv.word))) {
+                    return;                              // just taken off: back as it was
                 } else if (sv != null) {
                     nb.save(Lang.DE, sv.word, sv.back, sv.folder, now);
                     Toast.makeText(this, sv.folder.isEmpty() ? getString(R.string.saved_word)
@@ -2736,56 +2739,6 @@ public final class ClassActivity extends Activity {
         LinearLayout.LayoutParams bp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(48));
         bp.topMargin = ui.dp(8);
         c.addView(back, bp);
-    }
-
-    // ------------------------------------------------------------------ Undo
-
-    private LinearLayout undoBar;
-    private TextView undoText;
-    private Runnable undoAction;
-    private final Runnable hideUndo = () -> {
-        if (undoBar != null) undoBar.setVisibility(View.GONE);
-        undoAction = null;
-    };
-
-    /** Shows {@code text} with Undo for 8 seconds (as in a lesson and in Saved words). */
-    private void showUndo(String text, Runnable undo) {
-        undoText.setText(text);
-        undoAction = undo;
-        undoBar.setVisibility(View.VISIBLE);
-        Feel.appear(undoBar);
-        undoBar.announceForAccessibility(text);
-        undoBar.removeCallbacks(hideUndo);
-        undoBar.postDelayed(hideUndo, 8000);
-    }
-
-    private View buildUndoBar() {
-        undoBar = new LinearLayout(this);
-        undoBar.setGravity(Gravity.CENTER_VERTICAL);
-        undoBar.setPadding(ui.dp(18), ui.dp(4), ui.dp(6), ui.dp(4));
-        undoBar.setMinimumHeight(ui.dp(52));
-        undoBar.setBackground(ui.round(ui.dark ? 0xFFE6E9EE : 0xFF232A33, 14));
-        undoText = ui.line(14, ui.dark ? 0xFF12161C : 0xFFF2F4F7, Ui.REGULAR);
-        undoBar.addView(undoText, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-        TextView undo = ui.text(14, ui.dark ? 0xFF2563EB : 0xFF7AB0FF, Ui.MEDIUM);
-        undo.setText(R.string.undo);
-        undo.setGravity(Gravity.CENTER);
-        undo.setMinHeight(ui.dp(48));
-        undo.setMinWidth(ui.dp(48));
-        undo.setPadding(ui.dp(14), 0, ui.dp(14), 0);
-        undo.setBackground(ui.ripple(null, 0));
-        undo.setOnClickListener(v -> {
-            Runnable r = undoAction;
-            hideUndo.run();
-            if (r != null) r.run();
-        });
-        undoBar.addView(undo);
-        undoBar.setVisibility(View.GONE);
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT);
-        lp.setMargins(ui.sidePadding(640, 12), 0, ui.sidePadding(640, 12), ui.dp(12));
-        undoBar.setLayoutParams(lp);
-        return undoBar;
     }
 
     // ------------------------------------------------------------------ the card on Home

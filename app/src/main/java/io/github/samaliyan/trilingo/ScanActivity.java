@@ -82,6 +82,8 @@ public final class ScanActivity extends Activity implements TextToSpeech.OnInitL
     /** Counts {@link #read} calls: only the latest one's picture is shown. */
     private int readGeneration;
     private UndoBar undoBar;
+    /** Draws the star of the word panel on screen. */
+    private Runnable showStar;
     /**
      * When any scan screen last opened the camera: a screen that is closed deletes the photo only when no
      * other one has opened the camera since (its new photo is on the way into the same file).
@@ -759,6 +761,7 @@ public final class ScanActivity extends Activity implements TextToSpeech.OnInitL
                 photoView.recolor();
                 WidgetProvider.updateAll(this);
             };
+            showStar = update;
             star.setOnClickListener(v -> {
                 if (!nb.isSaved(found.source, found.query)) {
                     if (undoBar.takeBack(Notebook.Card.key(found.source, found.query))) {
@@ -777,6 +780,7 @@ public final class ScanActivity extends Activity implements TextToSpeech.OnInitL
                         if (isFinishing() || isDestroyed()) return;
                         nb.undoRemove(removed);
                         update.run();
+                        if (showStar != update) showStar.run();         // the word tapped again meanwhile: its new star
                     });
                 }
                 update.run();
