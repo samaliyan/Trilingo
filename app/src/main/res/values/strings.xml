@@ -354,6 +354,7 @@
     <string name="speak_slow_hint">Tap again or hold for slow speech</string>
     <string name="false_friend">⚠ Watch out: false friend</string>
     <string name="word_of_day">Word of the day · %1$s</string>
+    <string name="day_plural">plural: die %1$s</string>
     <string name="day_open_desc">Double-tap to show its meaning and an example</string>
     <string name="daily_pictures">Picture for the word of the day</string>
     <string name="daily_pictures_hint">Once a day, the word is looked up on the internet for a picture of it</string>

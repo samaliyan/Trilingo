@@ -1862,13 +1862,13 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
 
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.VERTICAL);
-        Ui on = ui.onStrong();                             // white on the card's own strong colour
+        Ui on = ui.onStrong();                             // the colours for the card's own strong colour
         int[] colors = DayColors.of(ui.style, ui.dark);
         DayPicture scene = new DayPicture(colors[0], colors[1], on.dp(20));
         card.setBackground(on.ripple(scene, 20));
         // the photo is cut to the card's rounded corners (the background's outline, see DayPicture)
         card.setClipToOutline(true);
-        card.setPadding(on.dp(18), on.dp(8), on.dp(6), on.dp(8));
+        card.setPadding(on.dp(18), on.dp(8), on.dp(6), on.dp(10));
         card.setMinimumHeight(on.dp(190));
 
         // Word of the day · B1                                    ☆
@@ -1877,7 +1877,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         ImageView sun = new ImageView(this);
         sun.setImageDrawable(Icons.of(Icons.Kind.SUNRISE, DayColors.SUN));
         head.addView(sun, new LinearLayout.LayoutParams(on.dp(22), on.dp(22)));
-        TextView h = on.line(15, on.text, Ui.MEDIUM);
+        TextView h = on.line(15, on.sub, Ui.MEDIUM);
         h.setText(getString(R.string.word_of_day, level));
         LinearLayout.LayoutParams hp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
         hp.leftMargin = on.dp(8);
@@ -1894,7 +1894,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         card.addView(head, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, on.dp(48)));
         scene.setTop(on.dp(56));                         // a drawing's tile under the header's star
 
-        // the text takes the whole width; once a picture is shown it keeps to the card's start
+        // the word takes the whole width; once a picture is shown it keeps to the card's start
         LinearLayout body = new LinearLayout(this);
         LinearLayout text = new LinearLayout(this);
         text.setOrientation(LinearLayout.VERTICAL);
@@ -1906,7 +1906,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         wordRow.setGravity(Gravity.CENTER_VERTICAL);
         CharSequence shownWord = noun != null ? withArticle(noun, word, on) : word;
         int len = word.length();
-        TextView big = on.text(len <= 8 ? 32 : len <= 12 ? 26 : 22, on.text, Ui.MEDIUM);
+        TextView big = on.text(len <= 8 ? 32 : len <= 12 ? 28 : 22, on.text, Ui.MEDIUM);
         big.setTypeface(Ui.BOLD);
         big.setText(shownWord);
         // a long compound (die Geschwindigkeitsbegrenzung) breaks with a hyphen instead of being cut, the article
@@ -1934,36 +1934,24 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         wp.topMargin = on.dp(4);
         text.addView(wordRow, wp);
 
-        // DE  noun  · Plural die Berge
+        // noun · plural: die Berge (one quiet line; a long plural wraps, never cut)
         StringBuilder said = new StringBuilder(getString(R.string.word_of_day, level)).append(": ")
                 .append(noun != null ? spokenNoun(noun, word) : word);
-        LinearLayout kindRow = new LinearLayout(this);
-        kindRow.setGravity(Gravity.CENTER_VERTICAL);
-        kindRow.addView(langChip(learning, on));
-        if (!kind.isEmpty()) {
-            TextView k = on.line(12, on.accent, Ui.MEDIUM);
-            k.setText(kind);
-            k.setBackground(on.round(on.accentSoft, 10));
-            k.setPadding(on.dp(8), on.dp(2), on.dp(8), on.dp(2));
-            LinearLayout.LayoutParams kp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            kp.leftMargin = on.dp(8);
-            kindRow.addView(k, kp);
-            said.append(", ").append(kind);
-        }
+        StringBuilder about = new StringBuilder(kind);
+        if (!kind.isEmpty()) said.append(", ").append(kind);
         String plural = noun == null || noun.pluralOnly ? "" : noun.pluralsShown();
         if (!plural.isEmpty() && !plural.equals(word)) {
-            TextView pl = on.text(13, on.sub, Ui.REGULAR);           // a long plural wraps, never cut
-            android.text.SpannableStringBuilder b = new android.text.SpannableStringBuilder(getString(R.string.plural)).append(' ');
-            b.append(pluralArticle(on)).append(' ').append(plural);
-            pl.setText(b);
-            LinearLayout.LayoutParams pp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
-            pp.leftMargin = on.dp(8);
-            kindRow.addView(pl, pp);
-            said.append(", ").append(getString(R.string.plural)).append(' ').append(pluralArticle().toString()).append(' ').append(plural);
+            if (about.length() > 0) about.append(" · ");
+            about.append(getString(R.string.day_plural, plural));
+            said.append(", ").append(getString(R.string.plural)).append(" die ").append(plural);
         }
-        LinearLayout.LayoutParams kp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        kp.topMargin = on.dp(4);
-        text.addView(kindRow, kp);
+        if (about.length() > 0) {
+            TextView k = on.text(14, on.sub, Ui.REGULAR);
+            k.setText(about);
+            LinearLayout.LayoutParams kp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            kp.topMargin = on.dp(2);
+            text.addView(k, kp);
+        }
 
         // its meaning in the other two languages, Persian last: hidden until "Show meaning" is tapped (a guess
         // first fixes the word better than reading it); once shown it stays shown all day
@@ -1971,27 +1959,40 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         dailyMeaningShown = open;
         LinearLayout meanings = new LinearLayout(this);
         meanings.setOrientation(LinearLayout.VERTICAL);
-        text.addView(meanings, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         StringBuilder saidMeaning = new StringBuilder();
-        if (l != null) for (Lang t : new Lang[]{learning == Lang.DE ? Lang.EN : Lang.DE, Lang.FA}) {
+        Lang[] others = {learning == Lang.DE ? Lang.EN : Lang.DE, Lang.FA};
+        if (l != null) for (Lang t : others) {
             for (Lookup.Result r : l.results) {
                 if (r.lang != t) continue;
                 String m = r.summary(1);
                 if (m.isEmpty()) continue;
+                // English | cup, mug: the language's name, a bar and the meaning in the language's own colour
                 LinearLayout row = new LinearLayout(this);
                 row.setGravity(Gravity.CENTER_VERTICAL);
-                row.addView(langChip(t, on));
-                TextView v = on.text(16, on.text, Ui.REGULAR);
+                int color = on.langColor(t);
+                TextView name = on.line(13, color, Ui.MEDIUM);
+                name.setText(t.label);
+                float widest = 0;                          // the bars stand under each other, at any text size
+                for (Lang o : others) widest = Math.max(widest, name.getPaint().measureText(o.label));
+                row.addView(name, new LinearLayout.LayoutParams(Math.max(on.dp(56), (int) Math.ceil(widest) + on.dp(6)), ViewGroup.LayoutParams.WRAP_CONTENT));
+                View bar = new View(this);
+                bar.setBackground(on.round(color, 2));
+                LinearLayout.LayoutParams bp = new LinearLayout.LayoutParams(on.dp(3), ViewGroup.LayoutParams.MATCH_PARENT);
+                bp.topMargin = bp.bottomMargin = on.dp(3);
+                row.addView(bar, bp);
+                TextView v = on.text(19, color, Ui.MEDIUM);
+                v.setTypeface(Ui.BOLD);
                 v.setText(m);
                 v.setMaxLines(2);
                 v.setEllipsize(android.text.TextUtils.TruncateAt.END);
                 if (t == Lang.FA) Ui.bidi(v);
                 // as wide as the meaning: a short Persian one stays next to its label, not at the column's end
                 LinearLayout.LayoutParams vp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-                vp.leftMargin = on.dp(10);
+                vp.leftMargin = on.dp(12);
                 row.addView(v, vp);
                 LinearLayout.LayoutParams rp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-                rp.topMargin = on.dp(8);
+                rp.topMargin = on.dp(meanings.getChildCount() == 0 ? 12 : 6);
+                rp.rightMargin = on.dp(12);
                 meanings.addView(row, rp);
                 saidMeaning.append(". ").append(t.label).append(": ").append(m);
             }
@@ -2019,18 +2020,24 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
                 meanings.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
             });
         }
-        // a sentence with the word, from the app's own phrases, conversations and stories: shown while the
-        // card has no picture (see dailyExample)
+        card.addView(body, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        card.addView(meanings, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+        // under a thin line, over the card's whole width: a sentence with the word, from the app's own phrases,
+        // conversations and stories (see dailyExample)
+        LinearLayout under = new LinearLayout(this);
+        under.setOrientation(LinearLayout.VERTICAL);
+        under.setVisibility(View.GONE);
+        View line = new View(this);
+        line.setBackgroundColor(DayColors.LINE);
+        under.addView(line, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, on.dp(1)));
         LinearLayout example = new LinearLayout(this);
         example.setOrientation(LinearLayout.VERTICAL);
-        example.setVisibility(View.GONE);
-        example.setBackground(on.round(DayColors.INSET, 12));
-        example.setPadding(on.dp(12), on.dp(8), on.dp(12), on.dp(8));
+        under.addView(example, Page.full(on.dp(12), on.dp(6)));
         LinearLayout.LayoutParams ep = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        ep.topMargin = on.dp(10);
-        ep.rightMargin = on.dp(8);
-        text.addView(example, ep);
-        card.addView(body, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        ep.topMargin = on.dp(16);
+        ep.rightMargin = on.dp(12);
+        card.addView(under, ep);
         View yesterday = yesterdayRow(learning, day, nb, now);
         if (yesterday != null) card.addView(yesterday, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
@@ -2060,7 +2067,11 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         dailyRoom = room;
         dailyExampleBox = example;
         dailyExampleShown = null;
-        dailyPictured = false;
+        // the word in the sentence has a line of its article's colour under it
+        dailyMark = noun == null || noun.pluralOnly ? on.sub : DayColors.article(noun.articles().split(" / ")[0].trim());
+        // a photo ends where a text over the card's whole width begins
+        card.addOnLayoutChangeListener((v, x0, y0, x1, y1, a0, b0, a1, b1) ->
+                scene.setEnd(pictureEnd(x1 - x0, meanings, under, yesterday)));
         dailyCardView = card;
         dailySaid = said.toString();
         if (l != null && picturable && store.dailyPictures()) dailyPicture(l, word, day);
@@ -2081,19 +2092,18 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         return g;
     }
 
-    /** "DE", "EN", "FA" on the language's colour, before a line in that language. */
-    private TextView langChip(Lang l, Ui ui) {
-        // the letters in white or black, whichever reads better on the colour (the dark theme's light
-        // amber, blue and teal need dark letters; white on them is under 2.5:1)
-        TextView c = ui.line(10, ui.strong ? ui.onAccent : Ui.onColor(ui.langColor(l)), Ui.MEDIUM);
-        c.setText(l.code.toUpperCase(Locale.ROOT));
-        c.setTypeface(Ui.BOLD);
-        c.setGravity(Gravity.CENTER);
-        c.setMinWidth(ui.dp(26));
-        c.setPadding(ui.dp(5), ui.dp(1), ui.dp(5), ui.dp(1));
-        c.setBackground(ui.round(ui.langColor(l), 5));
-        c.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        return c;
+    /**
+     * Where the day's picture has to be gone (px from the card's top): at the first meaning too long for the text
+     * column beside it, else at the example or yesterday's word; 0 when nothing stands under the word.
+     */
+    private static float pictureEnd(int width, ViewGroup meanings, View... below) {
+        if (meanings.getVisibility() == View.VISIBLE) for (int i = 0; i < meanings.getChildCount(); i++) {
+            ViewGroup row = (ViewGroup) meanings.getChildAt(i);
+            View v = row.getChildAt(row.getChildCount() - 1);
+            if (meanings.getLeft() + row.getLeft() + v.getRight() > width * DayPicture.TEXT_TO) return meanings.getTop() + row.getTop();
+        }
+        for (View v : below) if (v != null && v.getVisibility() == View.VISIBLE) return v.getTop();
+        return 0;
     }
 
     /** Whether the home page shows a word of the day, drawn with a speaker (as {@link Speech#canSpeak} said then). */
@@ -2105,9 +2115,9 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
     private Ui dailyUi;
     private TextView dailyCredit;
     private View dailyRoom;
-    /** The card's example box, whether its picture is shown (then the example is not), the card and what it reads aloud. */
+    /** The card's example box, the colour of the line under its word, the card and what it reads aloud. */
     private LinearLayout dailyExampleBox;
-    private boolean dailyPictured;
+    private int dailyMark;
     /** Whether today's meaning is shown (else hidden behind "Show meaning"); the example shown on the card. */
     private boolean dailyMeaningShown = true;
     private Stories.Line dailyExampleShown;
@@ -2217,8 +2227,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
 
     /**
      * An example sentence for the day's word (or one of its {@code forms}, the word first), found in the app's
-     * own sentences (offline) in the background once per app run, and shown on the card unless it shows a
-     * picture.
+     * own sentences (offline) in the background once per app run, and shown on the card.
      */
     private void dailyExample(List<String> forms, boolean verb, Lang learning, String level) {
         String word = forms.get(0);
@@ -2259,13 +2268,12 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         });
     }
 
-    /** The example on the card (the word in bold, its meaning below), unless there is none or a picture is shown. */
+    /** The example on the card (the word in bold, its meaning below), unless there is none. */
     private void showDailyExample(Stories.Line e, List<String> forms, Lang learning) {
         if (dailyExampleBox == null || e == null) return;
-        String meaning = DayExample.fill(dailyUi, dailyExampleBox, e, forms, learning, store.explainLang(), false);
-        dailyExampleBox.setVisibility(View.VISIBLE);
+        String meaning = DayExample.fill(dailyUi, dailyExampleBox, e, forms, learning, store.explainLang(), false, dailyMark);
+        ((View) dailyExampleBox.getParent()).setVisibility(View.VISIBLE);
         dailyExampleShown = e;
-        if (dailyPictured) compactExample();
         // the sentence's meaning would give the word's away: shown with it
         if (!dailyMeaningShown) for (int i = 1; i < dailyExampleBox.getChildCount(); i++) dailyExampleBox.getChildAt(i).setVisibility(View.GONE);
         if (dailyCardView != null) dailyCardView.setContentDescription(dailySaid + ". " + e.text
@@ -2279,17 +2287,6 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         if (dailyExampleShown != null) {
             String m = dailyExampleShown.meaning(store.explainLang());
             dailySaid = dailySaid + ". " + dailyExampleShown.text + (m.isEmpty() ? "" : ". " + m);
-        }
-    }
-
-    /** With a picture beside it the example is kept short: two lines of the sentence, one of its meaning. */
-    private void compactExample() {
-        if (dailyExampleBox == null) return;
-        for (int i = 0; i < dailyExampleBox.getChildCount(); i++) {
-            View v = dailyExampleBox.getChildAt(i);
-            if (!(v instanceof TextView)) continue;
-            ((TextView) v).setMaxLines(i == 0 ? 2 : 1);
-            ((TextView) v).setEllipsize(android.text.TextUtils.TruncateAt.END);
         }
     }
 
@@ -2376,9 +2373,6 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
     /** The picture on the card, the text kept to the card's start beside it, and who it is by. */
     private void showDailyPicture(android.graphics.Bitmap b, String source) {
         if (dailyScene == null || dailyCredit == null) return;
-        // the picture and the example both: the example kept short so the card does not grow too tall
-        dailyPictured = true;
-        compactExample();
         dailyScene.setPicture(b, Pictograms.SOURCE.equals(source));
         if (dailyRoom != null) {
             LinearLayout.LayoutParams rp = (LinearLayout.LayoutParams) dailyRoom.getLayoutParams();
@@ -2508,7 +2502,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         return coloredArticles(articles, ui);
     }
 
-    /** On the word of the day's strong colour each stands on white. */
+    /** On the word of the day's strong colour in lighter shades. */
     private static CharSequence coloredArticles(String articles, Ui ui) {
         android.text.SpannableStringBuilder b = new android.text.SpannableStringBuilder();
         String[] parts = articles.split(" / ");
@@ -2516,8 +2510,8 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             if (i > 0) b.append(" / ");
             int st = b.length();
             b.append(parts[i]);
-            b.setSpan(ui.strong ? new PillSpan(0xFFFFFFFF, articleColor(parts[i], false), ui.dp(5))
-                    : new android.text.style.ForegroundColorSpan(articleColor(parts[i], ui.dark)), st, b.length(), 0);
+            b.setSpan(new android.text.style.ForegroundColorSpan(ui.strong ? DayColors.article(parts[i])
+                    : articleColor(parts[i], ui.dark)), st, b.length(), 0);
             b.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD), st, b.length(), 0);
         }
         return b;

@@ -1343,6 +1343,7 @@ public final class ReviewActivity extends Activity {
         int gen = ++shown;
         LinearLayout content = page.content;
         content.removeAllViews();
+        page.scroll.scrollTo(0, 0);                    // the verdict stands at the top
         Feel.say(content, result);
         if (result != null) {
             TextView r = ui.text(16, resultColor, Ui.MEDIUM);
@@ -1409,14 +1410,16 @@ public final class ReviewActivity extends Activity {
         flip(box);
         if (Speech.has(c.lang)) speak(c);       // said by itself only when there is a voice
         if (retype != null) {
-            content.addView(retypeRow(c, suggested, retype, form == null ? Text.clean(c.word) : form), Page.full(ui.dp(18), 0));
+            // in the fixed bar above the keyboard: the field never scrolls what was wrong ("Not quite – you typed …")
+            // and the card's word out of sight
+            page.footer().addView(retypeRow(c, suggested, retype, form == null ? Text.clean(c.word) : form), Page.full());
             return;
         }
         grades(c, suggested);
     }
 
     /**
-     * After a miss: "Type it once" under the card, before the answer buttons (writing the word right once fixes
+     * After a miss: "Type it once" in the bar under the card, before the answer buttons (writing the word right once fixes
      * it better than reading it); Skip goes straight to them.
      */
     private View retypeRow(Notebook.Card c, int suggested, java.util.function.Function<String, Dictation.Result> judge, String form) {
@@ -1442,13 +1445,13 @@ public final class ReviewActivity extends Activity {
             }
             Feel.right(col);
             hideKeyboard(page.content);
-            page.content.removeView(col);
+            page.clearFooter();
             grades(c, suggested);
             return true;
         }, () -> {
             if (gen != shown) return;
             hideKeyboard(page.content);
-            page.content.removeView(col);
+            page.clearFooter();
             grades(c, suggested);
         }), Page.full());
         return col;

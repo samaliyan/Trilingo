@@ -67,14 +67,22 @@ final class DayExample {
      * Fills {@code box} with the sentence (the first of {@code forms} in it in bold) and its meaning in
      * {@code explain} (Persian, else the third language's when it has no Persian). {@code centered}: as on the
      * back of a review card (centred, both in the secondary colour, a little more space between lines);
-     * else as on the word of the day's card. Gives the meaning shown ("" for none).
+     * else as on a lesson's word. Gives the meaning shown ("" for none).
      */
     static String fill(Ui ui, LinearLayout box, Stories.Line e, List<String> forms, Lang learning, Lang explain, boolean centered) {
+        return fill(ui, box, e, forms, learning, explain, centered, 0);
+    }
+
+    /** As above; on the word of the day's card (its colours) larger, the word with a line of the colour {@code under} (0: none). */
+    static String fill(Ui ui, LinearLayout box, Stories.Line e, List<String> forms, Lang learning, Lang explain, boolean centered, int under) {
         box.removeAllViews();
-        TextView s = ui.text(15, centered ? ui.sub : ui.text, Ui.REGULAR);
+        TextView s = ui.text(ui.strong ? 17 : 15, centered ? ui.sub : ui.text, Ui.REGULAR);
         android.text.SpannableString t = new android.text.SpannableString(e.text);
         int[] at = WordOfDay.place(e.text, forms);
-        if (at != null) t.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD), at[0], at[1], 0);
+        if (at != null) {
+            t.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD), at[0], at[1], 0);
+            if (under != 0) t.setSpan(new UnderSpan(under, ui.dp(2)), at[0], at[1], 0);
+        }
         s.setText(t);
         s.setTextLocale(learning == Lang.DE ? Locale.GERMAN : Locale.ENGLISH);
         if (centered) center(s);
@@ -86,12 +94,12 @@ final class DayExample {
             shown = learning == Lang.DE ? Lang.EN : Lang.DE;
         }
         if (!meaning.isEmpty()) {
-            TextView m = ui.text(centered ? 14 : 13, ui.sub, Ui.REGULAR);
+            TextView m = ui.text(ui.strong ? 15 : centered ? 14 : 13, ui.sub, Ui.REGULAR);
             m.setText(meaning);
             if (shown == Lang.FA) Ui.bidi(m);
             if (centered) center(m);
             LinearLayout.LayoutParams mp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            mp.topMargin = ui.dp(centered ? 4 : 2);
+            mp.topMargin = ui.dp(centered || ui.strong ? 4 : 2);
             box.addView(m, mp);
         }
         if (centered) {

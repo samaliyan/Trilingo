@@ -14,6 +14,8 @@
   - The reminder comes only on a day without practice.
 - **Every Persian text was read again and most of them rewritten**: stories, conversations, phrases, letters, writing, sounds, My class, the topics, the explanations after a mistake, and the word meanings (about 7,000 of the 14,400 words of the offline dictionaries corrected). Words that were wrong (Kreuzfahrt was a holy war, Streichholz a match in sport, Takt a bar to drink in) are right now, and spoken, bookish and translated-sounding sentences are plain Persian. The Persian of the grammar lessons follows in 2.05.
 - **Persian paragraphs run from right to left** also when they begin with a German or English word.
+- **Word of the day**: the card's texts say by their colour what they are. The meanings stand under each other as "English | …" and "Persian | …", each language in its own colour; der, die and das have theirs; the kind and the plural are one quiet line. The example stands under a thin line over the card's whole width, without a box, its word in bold with a line in the article's colour. A photo ends above it.
+- **Review**: after a wrong typed answer "Not quite – you typed …" and the word stay in sight; the field to type it once more is in the bar above the keyboard.
 - **Letters and offices**: Bürgergeld is called Grundsicherungsgeld since July 2026; the letters and the words say so.
 
 ## 2.03 — 2026-12-22

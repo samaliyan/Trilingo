@@ -137,7 +137,10 @@ final class Ui {
         cardLine = 0;
         strong = true;
         bg = surface = onAccent = DayColors.of(u.style, u.dark)[0];
-        text = accent = en = de = fa = DayColors.TEXT;
+        text = accent = DayColors.TEXT;
+        en = DayColors.EN;
+        de = DayColors.DE;
+        fa = DayColors.FA;
         sub = DayColors.SUB;
         accentSoft = DayColors.SOFT;
         line = 0x33FFFFFF;

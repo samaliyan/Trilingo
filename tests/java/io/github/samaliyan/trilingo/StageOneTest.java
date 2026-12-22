@@ -286,19 +286,42 @@ public final class StageOneTest {
     static void dayCard() {
         for (int style = 0; style < 3; style++) for (boolean dark : new boolean[]{false, true}) {
             String where = "style " + style + (dark ? " dark" : " light");
+            int[] texts = {DayColors.TEXT, DayColors.SUB, DayColors.EN, DayColors.DE, DayColors.FA,
+                    DayColors.article("der"), DayColors.article("die"), DayColors.article("das")};
             for (int ground : DayColors.of(style, dark)) {
-                int soft = over(DayColors.SOFT, ground), inset = over(DayColors.INSET, ground);
-                for (int g : new int[]{ground, soft, inset}) {
-                    contrast(DayColors.TEXT, g, 4.5, where + " text");
-                    contrast(over(DayColors.SUB, g), g, g == soft ? 4.2 : 4.5, where + " second-rank text");
-                }
+                for (int t : texts) contrast(over(t, ground), ground, 4.5, where + String.format(" text %08X", t));
+                contrast(DayColors.TEXT, over(DayColors.SOFT, ground), 4.5, where + " text on a quiet pill");
                 contrast(DayColors.SUN, ground, 3, where + " sun");
                 contrast(ground, 0xFFFFFFFF, 4.5, where + " white button's text");
             }
-            // a white photo under the end of the text column
-            int photo = over(DayColors.OVER_PHOTO << 24 | DayColors.of(style, dark)[0] & 0xFFFFFF, 0xFFFFFFFF);
-            contrast(DayColors.TEXT, photo, 4.5, where + " text's end over a photo");
+            // a white photo under the end of the text column (the card's colour about in its middle there)
+            int[] g = DayColors.of(style, dark);
+            int photo = over(DayColors.PHOTO_LEFT << 24 | 0xFFFFFF, over(0x99 << 24 | g[1] & 0xFFFFFF, g[0]));
+            for (int t : new int[]{DayColors.TEXT, DayColors.SUB, DayColors.EN, DayColors.DE, DayColors.FA})
+                contrast(over(t, photo), photo, 4.5, where + String.format(" text %08X", t) + "'s end over a photo");
         }
+        // no two of the colours that mean something look alike (the user: das and Persian were both green)
+        int[] tell = {DayColors.EN, DayColors.FA, DayColors.article("der"), DayColors.article("die"), DayColors.article("das")};
+        for (int i = 0; i < tell.length; i++) for (int j = i + 1; j < tell.length; j++)
+            ok(apart(tell[i], tell[j]) >= 30, String.format("%06X and %06X look alike: %.0f", tell[i] & 0xFFFFFF, tell[j] & 0xFFFFFF, apart(tell[i], tell[j])));
+    }
+
+    /** How far apart two colours look (CIE 1976: distance in Lab). */
+    static double apart(int a, int b) {
+        double[] x = lab(a), y = lab(b);
+        return Math.sqrt(Math.pow(x[0] - y[0], 2) + Math.pow(x[1] - y[1], 2) + Math.pow(x[2] - y[2], 2));
+    }
+
+    private static double[] lab(int c) {
+        double[] v = new double[3];
+        for (int i = 0; i < 3; i++) {
+            double x = (c >> (16 - 8 * i) & 255) / 255.0;
+            v[i] = x <= 0.04045 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4);
+        }
+        double[] n = {(0.4124 * v[0] + 0.3576 * v[1] + 0.1805 * v[2]) / 0.9505, 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2],
+                (0.0193 * v[0] + 0.1192 * v[1] + 0.9505 * v[2]) / 1.089};
+        for (int i = 0; i < 3; i++) n[i] = n[i] > 0.008856 ? Math.cbrt(n[i]) : 7.787 * n[i] + 16 / 116.0;
+        return new double[]{116 * n[1] - 16, 500 * (n[0] - n[1]), 200 * (n[1] - n[2])};
     }
 
     /** {@code top} (see-through) laid over {@code ground}. */

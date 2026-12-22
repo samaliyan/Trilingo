@@ -1173,7 +1173,7 @@ shot 03z11_check 1
 expect "possible mistake" "^\d+ possible mistakes?$"
 # 1.64: the app's own rules: haben → bin for gehen, explained in Persian; the fix taken, the sentence is right
 expect "the app's fix" "^bin$"
-scroll_to "explained in Persian" ".*Perfekt آن با .{0,2}«.{0,2}sein.{0,2}».{0,2} ساخته.*"
+scroll_to "explained in Persian" ".*Perfekt.{0,3}آن با .{0,2}«.{0,2}sein.{0,2}».{0,2} ساخته.*"
 tap "the app's fix" "^bin$"
 wait_for "right after the fix" "^No mistakes found\.$" 30
 back
@@ -1730,6 +1730,8 @@ for i in $(seq 1 25); do
   [ -n "$(nfind "No internet connection.")" ] && break
   [ -n "$(nfind "closest word" "$OFFLINE_GUESS")" ] && break
   [ -n "$(nfind "PERSIAN")" ] && break
+  # still online, and the service answered without its explanation of the word: not translated (2.01)
+  [ "$i" -gt 8 ] && [ -n "$(nfind "not a word" "^“quokka” is not a word we know$")" ] && break
 done
 shot 13_offline_new 1
 if [ -n "$(nfind "closest word" "$OFFLINE_GUESS")" ]; then
@@ -1739,6 +1741,10 @@ if [ -n "$(nfind "closest word" "$OFFLINE_GUESS")" ]; then
 elif [ -n "$(nfind "PERSIAN")" ]; then
   log "offline message test skipped: this emulator stayed online"
   net_on
+elif [ -n "$(nfind "not a word" "^“quokka” is not a word we know$")" ]; then
+  log "offline message test skipped: this emulator stayed online (the service gave no explanation of the word)"
+  net_on
+  tap "Translate it anyway" "^Translate it anyway( .*)?$"
 else
   expect "No internet connection."
   net_on
@@ -2637,7 +2643,8 @@ expect "its meaning is to be guessed" "^Guess first, then tap to see the meaning
 shot 29_day_card 1
 tap "Guess first" "^Guess first, then tap to see the meaning$"; sleep 1
 expect_not "Guess first, then tap to see the meaning"
-expect "its meaning" "^(EN|FA)$"
+expect "its meaning in English" "^English$"
+expect "its meaning in Persian" "^Persian$"
 shot 29_day_card_meaning 0.5
 day_dark() {   # $1: Dark or Light
   open_app; back; tab Me; scroll_to "Settings"; tap "Settings"
