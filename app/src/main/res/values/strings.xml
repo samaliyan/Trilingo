@@ -311,7 +311,8 @@
     <string name="grammar_nothing_hint">Try a topic such as “Perfekt” or “passive”, or a word such as “fernsehen”.</string>
     <string name="grammar_table">Table</string>
     <string name="cheat_title">Cheat sheets</string>
-    <string name="cheat_row_note">All the tables on one page</string>
+    <string name="cheat_row_note">Tables by topic</string>
+    <string name="level_jump_desc">Go to %1$s</string>
     <string name="cheat_intro">Each topic on one page: the tables and the key rules, to look up fast. The full lessons are linked at the end of each sheet.</string>
     <string name="cheat_none">No cheat sheets</string>
     <string name="cheat_levels">%1$s · %2$s</string>
@@ -1178,8 +1179,6 @@
     <string name="grammar_in_progress">In progress · %1$d of %2$d cards</string>
     <string name="grammar_review_due">Review due</string>
     <string name="grammar_stars_desc">%1$d of 3 stars</string>
-    <string name="grammar_lesson_done_desc">done</string>
-    <string name="grammar_lesson_current_desc">your next lesson</string>
     <plurals name="grammar_suggest">
         <item quantity="one">“Check a sentence” found %1$d mistake that “%2$s” explains. Open the lesson?</item>
         <item quantity="other">“Check a sentence” found %1$d mistakes that “%2$s” explains. Open the lesson?</item>
@@ -1196,7 +1195,7 @@
     <string name="lesson_skip">Skip</string>
     <string name="lesson_almost_title">Almost there</string>
     <string name="lesson_almost_note">Get at least half of the questions right to finish the lesson.</string>
-    <string name="lesson_try_again">Try the questions again</string>
+    <string name="lesson_try_again">Try again</string>
     <string name="lesson_done_title">Lesson done!</string>
     <string name="lesson_review_done_title">Review done!</string>
     <string name="lesson_score">%1$d of %2$d right</string>
@@ -1212,7 +1211,6 @@
     <string name="lesson_word_desc">Word: %1$s</string>
     <!-- 1.32: grammar path states, streak, certificate, daily grammar review, My mistakes, Find my level -->
     <string name="gx_more">More</string>
-    <string name="gx_mastered">mastered</string>
     <string name="gx_node_todo">Lesson %1$d, not started</string>
     <string name="gx_node_current">Lesson %1$d, your next lesson</string>
     <string name="gx_node_done">Lesson %1$d, done</string>
@@ -1232,8 +1230,13 @@
     <string name="gx_cert_head">Certificate of completion</string>
     <string name="gx_cert_title">%1$s grammar %2$s</string>
     <string name="gx_cert_facts">%1$d lessons done\n%2$d of %3$d stars</string>
+    <plurals name="gx_cert_known">
+        <item quantity="one">%2$d of %3$d lessons done, %1$d known from the level test\n%4$d of %5$d stars</item>
+        <item quantity="other">%2$d of %3$d lessons done, %1$d known from the level test\n%4$d of %5$d stars</item>
+    </plurals>
     <string name="gx_cert_date">Completed on %1$s</string>
     <string name="gx_cert_share">I finished all %3$d lessons of %1$s grammar %2$s in Trilingo (%4$d of %5$d stars) on %6$s.</string>
+    <string name="gx_cert_share_known">I finished %1$s grammar %2$s in Trilingo: %3$d lessons done, %4$d known from the level test, on %5$s.</string>
     <string name="gx_share">Share</string>
     <string name="gx_daily_title">Today\'s grammar review</string>
     <plurals name="gx_daily_questions">
@@ -1248,6 +1251,16 @@
     <string name="gx_question_of">Question %1$d of %2$d</string>
     <string name="gx_daily_result">%1$d of %2$d right</string>
     <string name="gx_daily_done_today">Today\'s grammar review is done. See you tomorrow!</string>
+    <string name="gx_daily_done_more">Today\'s grammar review is done.</string>
+    <plurals name="gx_daily_left">
+        <item quantity="one">%1$d more lesson is due for review.</item>
+        <item quantity="other">%1$d more lessons are due for review.</item>
+    </plurals>
+    <string name="gx_daily_go_on">Go on reviewing</string>
+    <plurals name="gx_daily_left_row">
+        <item quantity="one">Grammar: %1$d more lesson due</item>
+        <item quantity="other">Grammar: %1$d more lessons due</item>
+    </plurals>
     <string name="gx_daily_nothing">No grammar lesson is due for review today.</string>
     <string name="gx_next">Next</string>
     <string name="gx_finish">Finish</string>

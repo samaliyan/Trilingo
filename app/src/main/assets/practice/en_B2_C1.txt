@@ -48,6 +48,7 @@ also: She ___ if she had studied more. | would've passed
 also: We ___ if our best player hadn't been injured. | might've won | could have won | could've won
 hint: What would you ___ if you had lost your passport? | do, past
 hint: ___ about the problem, I would have fixed it. | know, without "if"
+also: If she ___ so shy, she would have spoken to him. | wasn't | hadn't been
 
 === en-wish
 right: I wish I had a garden. | کاش باغچه داشتم.
@@ -92,6 +93,9 @@ hint: I wish you ___ to me. | listen, now
 also: I wish you ___ to me. | listened
 hint: I'd rather you ___ anyone. | not, tell
 also: I'd rather you ___ anyone. | not tell
+also: ___ I could speak German fluently. | If only
+also: ___ it would stop raining. | If only
+also: ___ you would listen to me. | If only
 
 === en-modals-past
 right: You should have told me earlier. | باید زودتر به من می‌گفتی.
@@ -228,6 +232,7 @@ also: I'm going to have my eyes ___. | checked | examined
 also: Where do you ___ your hair cut? | have
 also: You should ___ that tooth checked by a dentist. | have
 also: You should get that tooth ___ by a dentist. | examined | looked at | seen | checked out
+also: I'm going to ___ my eyes tested. | get
 
 === en-linking-contrast
 right: Although the test was hard, everyone passed. | با اینکه امتحان سخت بود، همه قبول شدند.
@@ -894,3 +899,8 @@ hint: The law requires that every driver ___ a licence. | carries, subjunctive
 hint: The manager insisted that everyone ___ the meeting. | attends, subjunctive
 hint: We recommend that passengers ___ their bags unattended. | don't leave, subjunctive
 also: ___ you, I'd accept the offer. | Were I | If I was
+also: He talks ___ he were the boss. | as though
+also: ___ she go to the doctor. | I suggest that | I recommend | I recommend that
+also: ___ he be on time for the interview. | It's necessary that | It's important that
+also: We ___ passengers not leave their bags unattended. | recommend | advise that
+also: The manager ___ everyone attend the meeting. | insisted | demanded that

@@ -408,7 +408,7 @@ cat: tenses
 title.fa: حال استمراری (Present continuous): I am working
 title.en: Present continuous: I am working
 title.de: Present continuous: I am working
-keys: present continuous, progressive, حال استمراری, دارم, now, right now, -ing, am is are + ing, Verlaufsform, gerade, at the moment, الان, فرق حال ساده و حال استمراری, کی ing بگذارم, دارم کار می‌کنم به انگلیسی, I work یا I am working, present progressive, continuous, ing form, زمان حال استمراری
+keys: present continuous, progressive, حال استمراری, دارم, now, right now, -ing, am is are + ing, Verlaufsform, gerade, at the moment, الان, فرق حال ساده و حال استمراری, کی ing بگذارم, دارم کار می‌کنم به انگلیسی, I work یا I am working, present progressive, continuous, ing form, زمان حال استمراری, ing, ing form, am is are ing
 tags: en-verb
 see: en-present-simple, en-be, en-future
 --- fa
@@ -926,7 +926,7 @@ cat: nouns
 title.fa: جمع اسم‌ها و جمع‌های بی‌قاعده
 title.en: Plural nouns and irregular plurals
 title.de: Plural im Englischen und unregelmäßige Formen
-keys: plural, جمع, -s, -es, -ies, irregular plural, children, men, women, people, feet, teeth, Plural, after numbers, بعد از عدد, jeans, trousers, جمع اسم در انگلیسی چطور است, جمع child چه می‌شود, بعد از عدد اسم جمع بیاورم, کی es بگذارم, plurals, plural form, plural forms, plural nouns, plural of nouns, singular and plural, اسم جمع, جمع بستن, مفرد و جمع
+keys: plural, جمع, -s, -es, -ies, irregular plural, children, men, women, people, feet, teeth, Plural, after numbers, بعد از عدد, jeans, trousers, جمع اسم در انگلیسی چطور است, جمع child چه می‌شود, بعد از عدد اسم جمع بیاورم, کی es بگذارم, plurals, plural form, plural forms, plural nouns, plural of nouns, singular and plural, اسم جمع, جمع بستن, مفرد و جمع, اسم, اسامی, noun, nouns
 words: children, men, women, people, feet, teeth, mice, knives, wives, jeans, trousers, glasses, sheep, fish
 see: en-articles, en-countable
 --- fa

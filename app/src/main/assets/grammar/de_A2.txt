@@ -1730,7 +1730,7 @@ see: de-conjunctions, de-weil-dass, de-word-order-v2, de-causal-connectors, de-c
 
 اشتباه رایج: بعضی‌ها بعد از deshalb هم مثل weil فعل را به آخر جمله می‌برند: …, deshalb ich zu Hause bleibe. → …, deshalb bleibe ich zu Hause.
 
-نکته: قبل از deshalb، trotzdem و sonst ویرگول یا نقطه می‌گذاریم. اگر قبل از deshalb کلمه‌ی und بیاید، باز هم فعل درست بعد از deshalb است: …, und deshalb bleibe ich zu Hause.
+نکته: قبل از deshalb، trotzdem و sonst ویرگول یا نقطه می‌گذاریم. اگر قبل از deshalb کلمه‌ی und بیاید، باز هم فعل بلافاصله بعد از deshalb است: …, und deshalb bleibe ich zu Hause.
 --- en
 Some words link two sentences in meaning, but they are themselves a part of the sentence and take position 1. So the conjugated verb comes right after them, and the subject after the verb: Ich bin krank. Deshalb bleibe ich zu Hause.
 

@@ -70,20 +70,57 @@ final class CommonMistake {
 
     /**
      * The note for answering {@code given} where {@code right} was right (either may be empty), in the
-     * explanation language; null when no note is about the mistake and the lesson has no summary.
+     * explanation language; else the line of the lesson's summary about it; null when none is.
      */
     static Note note(Grammar.Lesson l, Lang explain, String right, String given) {
+        return note(l, explain, right, given, right);
+    }
+
+    /** {@link #note(Grammar.Lesson, Lang, String, String)} where the form asked for ({@code form}) is a part of {@code right}. */
+    static Note note(Grammar.Lesson l, Lang explain, String right, String given, String form) {
         if (l == null) return null;
         List<String> notes = notes(l, explain);
         String best = best(notes, right, given);
         if (best != null) return new Note(best, bodyLang(l, explain), false);
-        List<String> sum = l.summary(explain);
-        if (!sum.isEmpty()) {
-            String first = sum.get(0).trim();
-            if (first.startsWith("•")) first = first.substring(1).trim();
-            return new Note(first, summaryLang(l, explain), true);
+        String line = summaryLine(l.summary(explain), form, given);
+        return line == null ? null : new Note(line, summaryLang(l, explain), true);
+    }
+
+    private static final Pattern ORDER_LINE = Pattern.compile("جایگاه|آخر جمله|اول جمله|ترتیب|بخش دوم|second|position|word order|at the end|to the end|before the|after the"
+            + "|Position|Stelle|Wortstellung|am Ende|ans Ende|vor dem|nach dem", Pattern.CASE_INSENSITIVE);
+
+    /**
+     * Of a summary's lines the one about this answer: it names the right form (and best the wrong one too), or, for words
+     * in the wrong order, says where a word stands. The first line whatever it says was no help. null: none; a
+     * summary of one line is the rule itself.
+     */
+    static String summaryLine(List<String> summary, String form, String given) {
+        List<String> r = words(form), g = words(given);
+        Set<String> key = new HashSet<>(r), wrong = new HashSet<>(g);
+        key.removeAll(g);
+        wrong.removeAll(r);
+        boolean order = key.isEmpty() && wrong.isEmpty() && !g.isEmpty();
+        String best = null;
+        int top = 0;
+        for (String s : summary) {
+            String line = s.trim();
+            if (line.startsWith("•")) line = line.substring(1).trim();
+            int score = summary.size() == 1 && !order ? 1 : 0;
+            if (order) {
+                if (ORDER_LINE.matcher(line).find()) score += 2;
+            } else {
+                List<String> w = words(line);
+                int k = 0, x = 0;
+                for (String y : key) if (w.contains(y)) k += SMALL.contains(y) ? 2 : 3;
+                for (String y : wrong) if (w.contains(y)) x++;
+                if (k > 0) score += k + x;
+            }
+            if (score > top) {
+                top = score;
+                best = line;
+            }
         }
-        return null;
+        return best;
     }
 
     /** The language {@link Grammar.Lesson#summary} gives its lines in. */

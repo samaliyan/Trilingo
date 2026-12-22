@@ -270,7 +270,7 @@ why.de: Did zeigt schon die Vergangenheit, also bleibt das Verb in der Grundform
 right: Who made this cake? | این کیک را چه کسی درست کرد؟
 wrong: Who did made this cake?
 wrong: Who is made this cake?
-why.fa: وقتی who خودش فاعل است، did لازم نیست و فعل درست بعد از who می‌آید.
+why.fa: وقتی who خودش فاعل است، did لازم نیست و فعل بلافاصله بعد از who می‌آید.
 why.en: When who is the subject, no did is needed: Who + verb.
 why.de: Wenn who selbst das Subjekt ist, braucht man kein did: Who + Verb.
 

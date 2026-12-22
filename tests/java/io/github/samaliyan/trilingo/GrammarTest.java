@@ -218,6 +218,29 @@ public final class GrammarTest {
         s = g.search("sein haben", nouns, de, en);
         ok(top(s, "de-pronouns-sein-haben", 2), "two words: " + ids(s));
         eq(0, g.search("", nouns, de, en).size(), "empty search");
+        // 2.06: plurals, other spellings of a letter, questions in English and German, the tab's language first, a typing slip
+        for (String[] f : new String[][]{{"سؤال", "de-questions"}, {"سوالی کردن", "de-questions"}, {"فعلهای جداشدنی", "de-separable-verbs"},
+                {"فعل‌های جداشدنی", "de-separable-verbs"}, {"افعال جداشدنی", "de-separable-verbs"}, {"افعال مدال", "de-modal-verbs"}, {"ضمایر", "de-pronouns-cases"},
+                {"صفات", "de-adjectives-sein"}, {"حروف تعریف", "de-gender-articles"}, {"حروف اضافه", "de-prep-accusative"}, {"آینده", "de-future"},
+                {"اینده", "de-future"}, {"Praeteritum", "de-praeteritum"}, {"articles", "de-gender-articles"}, {"چه موقع از sein استفاده کنم", "de-perfekt"},
+                {"چه وقت از sein استفاده کنم؟", "de-perfekt"}, {"کی از sein استفاده کنم", "de-perfekt"}, {"wann benutzt man sein", "de-pronouns-sein-haben"},
+                {"wann ist es dass oder das", "de-weil-dass"}, {"how to use some and any", "en-countable"}, {"when do I use in or on", "en-prepositions-time-place"},
+                {"difference between say and tell", "en-say-tell"}, {"how to say the time", "de-time-date"}, {"akusativ", "de-nominative-accusative"},
+                {"passiv", "de-passive"}, {"presnt perfect", "en-present-perfect"}, {"went", "en-irregular-verbs"}, {"present perfect", "en-present-perfect"}}) {
+            s = g.search(f[0], nouns, de, en, Lang.DE);
+            ok(top(s, f[1], f[0].startsWith("how to say") ? 2 : f[0].equals("akusativ") ? 3 : 1), "German tab: " + f[0] + " → " + f[1] + ": " + ids(s));
+        }
+        for (String[] f : new String[][]{{"حرف اضافه", "en-prepositions-time-place"}, {"حرف تعریف", "en-articles"}, {"آینده", "en-future"}, {"جمع", "en-plural"},
+                {"مجهول", "en-passive"}, {"گذشته", "en-past-simple"}, {"modal verbs", "en-can"}, {"dativ", "de-dative"}, {"fernsehen", "de-separable-verbs"}}) {
+            s = g.search(f[0], nouns, de, en, Lang.EN);
+            eq(f[1], first(s), "English tab: " + f[0] + ": " + ids(s));
+        }
+        s = g.search("in on at", nouns, de, en, Lang.EN);
+        ok(s.size() < 20, "not every lesson with a small word: " + s.size());
+        eq("فعل جداشدن", String.join(" ", GrammarSearch.stem("فعلهای"), GrammarSearch.stem("جداشدنی")), "stems");
+        eq("سوال", GrammarSearch.norm("سؤال"), "hamza");
+        ok(GrammarSearch.oneLetter("akusativ", "akkusativ") && GrammarSearch.oneLetter("simpel", "simple") && !GrammarSearch.oneLetter("dativ", "dativ")
+                && !GrammarSearch.oneLetter("dativ", "genitiv"), "one letter away");
         eq(0, g.search("   ", nouns, de, en).size(), "blank search");
         eq(0, g.search("qqqzzz", nouns, de, en).size(), "nothing found");
 
@@ -628,11 +651,14 @@ public final class GrammarTest {
         eq(3, p.stars(id), "better result kept");
         ok(!p.due(id, t0 + day + 2 * day) && p.due(id, t0 + day + 3 * day), "then after 3 days");
         p.finish(id, 0, 3, t0 + 4 * day);
-        ok(p.due(id, t0 + 7 * day) && !p.due(id, t0 + 6 * day), "a poor review: again after the same time");
+        ok(p.due(id, t0 + 5 * day) && !p.due(id, t0 + 4 * day + 1000), "a poor review: one step back, again the next day");
         eq(3, p.stars(id), "best result stays");
-        p.finish(id, 3, 3, t0 + 7 * day);
-        p.finish(id, 3, 3, t0 + 14 * day);
-        p.finish(id, 3, 3, t0 + 35 * day);
+        ok(!p.mastered(id), "but not mastered until a review is passed");
+        p.finish(id, 3, 3, t0 + 5 * day);
+        ok(p.mastered(id) && p.due(id, t0 + 8 * day) && !p.due(id, t0 + 7 * day), "passed: mastered again, then 3 days");
+        p.finish(id, 3, 3, t0 + 8 * day);
+        p.finish(id, 3, 3, t0 + 15 * day);
+        p.finish(id, 3, 3, t0 + 36 * day);
         ok(!p.due(id, t0 + 400 * day), "after 1, 3, 7, 21 days: no more reviews");
         p.finish(id, 1, 3, t0 + 40 * day);
         eq(3, p.stars(id), "not due: doing it again keeps the best");

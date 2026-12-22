@@ -15,7 +15,7 @@ import android.graphics.drawable.Drawable;
 final class Icons {
     private Icons() { }
 
-    enum Kind { BACK, CLOSE, SETTINGS, COPY, SPEAK, PASTE, SEARCH, SHARE, EXAMPLES, TABLE, FAMILY, BOOK, CHEVRON, MIC, PLAY, PAUSE, STAR, STAR_ON, CAMERA, CHECK, CARDS, FOLDER, PLUS, PEN, EAR, LIST, SORT, BUBBLE, CHART, BELL, PERSON, GLOBE, SUNRISE, UNDO, MORE, MISTAKE }
+    enum Kind { BACK, CLOSE, SETTINGS, COPY, SPEAK, PASTE, SEARCH, SHARE, EXAMPLES, TABLE, FAMILY, BOOK, CHEVRON, MIC, PLAY, PAUSE, STAR, STAR_ON, CAMERA, CHECK, CARDS, FOLDER, PLUS, PEN, EAR, LIST, SORT, BUBBLE, CHART, BELL, PERSON, GLOBE, SUNRISE, UNDO, MORE, MISTAKE, PROOF }
 
     static Drawable of(Kind kind, int color) {
         return new IconDrawable(kind, color);
@@ -138,6 +138,16 @@ final class Icons {
                     line(c, 4, 9.5f, 20, 9.5f);
                     line(c, 4, 14.75f, 20, 14.75f);
                     line(c, 10, 9.5f, 10, 20);
+                    break;
+                case PROOF:
+                    // lines of text, checked
+                    line(c, 4, 6, 20, 6);
+                    line(c, 4, 11.5f, 12.5f, 11.5f);
+                    line(c, 4, 17, 9, 17);
+                    path.moveTo(12.5f, 16.5f);
+                    path.lineTo(15.5f, 19.5f);
+                    path.lineTo(20.5f, 13);
+                    c.drawPath(path, stroke);
                     break;
                 case FAMILY:
                     // one word branching into three (verb → its phrasal verbs)

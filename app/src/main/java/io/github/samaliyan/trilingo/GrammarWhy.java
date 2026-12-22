@@ -16,16 +16,29 @@ import java.util.regex.Pattern;
 final class GrammarWhy {
     private GrammarWhy() { }
 
+    private static final String AFTER_CLAUSE = "Word order: after the clause the main clause begins with its verb";
+    private static final Pattern CLAUSE_FIRST = Pattern.compile("((?:Wenn|Weil|Als|Ob|Dass|Obwohl|Nachdem|Bevor|Falls|Damit|Sobald|Solange|Während|Da|Seit|Seitdem) [^,]+,) (\\S+) .+");
+
+    /** Whether the words {@code given} have the German clause in front right, and go on with another word than the verb (Wenn ich Zeit habe, ich rufe …). */
+    private static boolean afterClause(String right, String given) {
+        Matcher m = given == null ? null : CLAUSE_FIRST.matcher(right);
+        if (m == null || !m.matches() || !given.regionMatches(true, 0, m.group(1), 0, m.group(1).length())) return false;
+        String rest = given.substring(m.group(1).length()).trim();
+        return !rest.isEmpty() && !rest.split(" ")[0].equalsIgnoreCase(m.group(2));
+    }
+
     /** The prompt of Exercises' "find the mistake" questions (their explain is the reason). */
     static final String MISTAKE_PROMPT = "Which sentence is correct?";
 
     private static final Pattern PLURAL = Pattern.compile("Article: die (\\S.*) is plural");
     private static final Pattern ARTICLE = Pattern.compile("Article: (der|die|das) (\\S.*)");
     /** "Case: vor der Arbeit (Dativ) – die Arbeit is feminine", "Case: here der Kinder (Genitiv plural) – Kinder is plural". */
-    private static final Pattern CASE = Pattern.compile("Case: (?:here )?(?:(\\S+) )?(der|die|das) (\\S+)(?: \\(([^)]+)\\))? – "
-            + "(?:(der|die|das) )?\\S+ is (masculine|feminine|neuter|plural)");
+    private static final Pattern CASE = Pattern.compile("Case: (?:here )?(?:(\\S+) )?(der|die|das|den|dem|des|(?:[Ee]in|[Kk]ein|[Mm]ein|[Dd]ein|[Ss]ein|[Ii]hr|[Uu]nser|[Ee]ur)e[mnrs]) (\\S+)(?: \\(([^)]+)\\))? – "
+            + "(?:(der|die|das) )?(\\S+) is (masculine|feminine|neuter|plural)");
     private static final String V2 = "Word order: in a main clause the verb is in second position";
     private static final Pattern FORM = Pattern.compile("Verb form: (\\S+) (\\S+)");
+    /** "Form: gearbeitet = arbeiten, Partizip II", "Form: arbeitest = arbeiten, Präsens, du", "Form: went = go, past simple". */
+    private static final Pattern TYPED = Pattern.compile("Form: (\\S+) = ([^,]+), ([^,]+)(?:, (.+))?");
     private static final Pattern LAST = Pattern.compile("Word order: after \"(\\S+)\" the verb goes to the end");
     private static final String A_AN = "a before a consonant sound, an before a vowel sound";
     private static final String THIRD = "he / she / it: the verb needs -s";
@@ -48,9 +61,11 @@ final class GrammarWhy {
      * question, what is wrong with the sentence tapped ({@link Exercises.Question#reasons}), when it is known.
      */
     static String of(Exercises.Question q, String given, Lang in) {
+        if (q != null && !q.rule.isEmpty()) return reason(q.rule, in);
+        if (q != null && !q.why.isEmpty()) return q.why.get(in);
+        if (q != null && q.type == Exercises.Question.ORDER && afterClause(q.explain, given)) return reason(AFTER_CLAUSE, in);
         if (q == null || q.type != Exercises.Question.CHOICE || q.explain.isEmpty()) return null;
         if (MISTAKE_PROMPT.equals(q.prompt)) {
-            if (!q.why.isEmpty()) return q.why.get(in);
             String own = given == null ? null : q.reason(q.options.indexOf(given));
             return reason(own != null ? own : q.explain, in);
         }
@@ -121,6 +136,13 @@ final class GrammarWhy {
                         + "second word): Heute gehe ich …, Der alte Mann geht …";
             }
         }
+        if (w.equals(AFTER_CLAUSE)) {
+            switch (in) {
+                case FA: return "وقتی جمله‌ی وابسته اول می‌آید، جمله‌ی اصلی بعد از ویرگول با فعل شروع می‌شود: Wenn ich Zeit habe, komme ich.";
+                case DE: return "Steht der Nebensatz vorn, beginnt der Hauptsatz nach dem Komma mit dem Verb: „Wenn ich Zeit habe, komme ich.“";
+                default: return "When the subordinate clause comes first, the main clause begins with its verb after the comma: Wenn ich Zeit habe, komme ich.";
+            }
+        }
         if ((m = FORM.matcher(w)).matches()) {
             String who = m.group(1), form = m.group(2);
             switch (in) {
@@ -129,6 +151,7 @@ final class GrammarWhy {
                 default: return "With “" + who + "” the verb is “" + form + "”.";
             }
         }
+        if ((m = TYPED.matcher(w)).matches()) return typed(m.group(1), m.group(2), m.group(3), m.group(4), in);
         if ((m = LAST.matcher(w)).matches()) {
             String conj = m.group(1);
             switch (in) {
@@ -182,41 +205,79 @@ final class GrammarWhy {
      */
     private static String caseReason(Matcher m, Lang in) {
         String prep = m.group(1), art = m.group(2), n = m.group(3), kase = m.group(4), nom = m.group(5);
-        boolean plural = "plural".equals(m.group(6));
+        String base = m.group(6);                         // des Tages: der Tag
+        boolean plural = "plural".equals(m.group(7));
         String form = (prep == null ? "" : prep + " ") + art + " " + n;
+        boolean article = art.matches("der|die|das|den|dem|des");
+        String its = in == Lang.FA ? article ? "حرف تعریفش " : "شکل درست " : in == Lang.DE ? article ? "der Artikel ist " : "die Form ist "
+                : article ? "the article is " : "the form is ", hier = in == Lang.DE ? its + "hier " : its, fa = article ? " می‌شود: " : " است: ";
         String k = kase == null ? null : kase.replace(" plural", "");
         if (plural) {
             switch (in) {
                 case FA: return "«" + n + "» اینجا جمع است" + (k == null ? "" : prep != null ? " و بعد از «" + prep + "» حالت " + k.replace(" or ", " یا ") + " لازم است"
-                        : " و در حالت " + k.replace(" or ", " یا ") + " قرار دارد") + ". پس حرف تعریفش " + art + " می‌شود: " + form + ".";
+                        : " و در حالت " + k.replace(" or ", " یا ") + " قرار دارد") + ". پس " + its + art + fa + form + ".";
                 case DE: return "„" + n + "“ ist hier Plural" + (prep != null ? "; nach „" + prep + "“ steht der " : " im ")
-                        + (k == null ? "" : k.replace(" or ", " oder ")) + ", der Artikel ist hier " + art + ": " + form + ".";
+                        + (k == null ? "" : k.replace(" or ", " oder ")) + ", " + hier + art + ": " + form + ".";
                 default: return "“" + n + "” is plural here" + (prep != null ? "; after “" + prep + "” it is in the " : ", in the ")
-                        + (k == null ? "" : k) + ", so the article is " + art + ": " + form + ".";
+                        + (k == null ? "" : k) + ", so " + its + art + ": " + form + ".";
             }
         }
         String g = nom == null ? "" : gender(nom, in);
-        String own = nom == null ? "" : " (" + nom + " " + n + ")";
+        String own = nom == null ? "" : " (" + nom + " " + base + ")";
         // these take both: in der Schule (Wo?), in die Schule (Wohin?); a verb or noun may ask for one (Angst vor + Dativ)
         boolean both = prep != null && ("Dativ".equals(k) || "Akkusativ".equals(k))
                 && prep.toLowerCase(java.util.Locale.ROOT).matches("in|an|auf|hinter|neben|über|unter|vor|zwischen");
         switch (in) {
-            case FA: return "«" + n + "» " + g + " است" + own + ". "
+            case FA: return "«" + base + "» " + g + " است" + own + ". "
                     + (prep != null ? "بعد از «" + prep + "» " : "در این جمله ")
                     + (k == null ? "" : prep != null ? "حالت " + k.replace(" or ", " یا ") + " لازم است و "
                             : "در حالت " + k.replace(" or ", " یا ") + " قرار دارد و ")
-                    + "حرف تعریفش " + art + " می‌شود: " + form + "."
+                    + its + art + fa + form + "."
                     + (both ? " این حرف اضافه در جواب Wo? و Wann? با Dativ و در جواب Wohin? با Akkusativ می‌آید." : "");
-            case DE: return "„" + n + "“ ist " + g + own + ", aber "
+            case DE: return "„" + base + "“ ist " + g + own + ", aber "
                     + (prep != null ? "nach „" + prep + "“ " : "hier ")
                     + (k == null ? "" : "steht " + (both ? "hier " : "") + "der " + k.replace(" or ", " oder ")
                             + (both ? " (Wo? und Wann?: Dativ, Wohin?: Akkusativ)" : "") + " und ")
-                    + "der Artikel ist " + art + ": " + form + ".";
-            default: return "“" + n + "” is " + g + own + ", but "
+                    + its + art + ": " + form + ".";
+            default: return "“" + base + "” is " + g + own + ", but "
                     + (prep != null ? "after “" + prep + "” " : "here ")
                     + (k == null ? "" : "it is in the " + k
                             + (both ? " here (Wo? and Wann?: Dativ, Wohin?: Akkusativ)" : "") + ", so ")
-                    + "the article is " + art + ": " + form + ".";
+                    + its + art + ": " + form + ".";
+        }
+    }
+
+    /** Which form of its verb the right answer is: "«gearbeitet» شکل Partizip II فعل «arbeiten» است." */
+    private static String typed(String form, String verb, String what, String who, Lang in) {
+        if (what.equals("he / she / it")) switch (in) {
+            case FA: return "«" + form + "» شکل فعل «" + verb + "» برای he، she و it در حال ساده است.";
+            case DE: return "„" + form + "“ ist die Form von „" + verb + "“ für he / she / it im Present Simple.";
+            default: return "“" + form + "” is the form of “" + verb + "” for he / she / it in the present simple.";
+        }
+        if (what.equals("plural")) switch (in) {
+            case FA: return "جمع «" + verb + "» می‌شود «" + form + "».";
+            case DE: return "„" + form + "“ ist der Plural von „" + verb + "“.";
+            default: return "“" + form + "” is the plural of “" + verb + "”.";
+        }
+        if (what.equals("Imperativ")) switch (in) {
+            case FA: return "«" + form + "» شکل امر مؤدبانه‌ی فعل «" + verb + "» است: فعل اول می‌آید و بلافاصله بعد از آن «Sie».";
+            case DE: return "„" + form + "“ ist der Imperativ mit „Sie“ von „" + verb + "“: zuerst das Verb, gleich danach „Sie“.";
+            default: return "“" + form + "” is the polite imperative of “" + verb + "”: the verb first, “Sie” right after it.";
+        }
+        if (what.startsWith("Konjunktiv")) switch (in) {
+            case FA: return "«" + form + "» شکل " + what + " فعل «" + verb + "» است.";
+            case DE: return "„" + form + "“ ist der " + what + " von „" + verb + "“.";
+            default: return "“" + form + "” is the " + what + " of “" + verb + "”.";
+        }
+        String fa = what.equals("Partizip II") ? "Partizip II (اسم مفعول)" : what.equals("Präsens") ? "Präsens (زمان حال)"
+                : what.equals("Präteritum") ? "Präteritum (گذشته‌ی ساده)" : what.equals("past simple") ? "گذشته‌ی ساده (past simple)"
+                : "شکل سوم (past participle)";
+        String person = who == null ? "" : who.replace("er/sie/es", "er / sie / es").replace("sie/Sie", "sie / Sie");
+        switch (in) {
+            case FA: return "«" + form + "» " + fa + " فعل «" + verb + "» است" + (person.isEmpty() ? "." : "؛ شکلی که با " + person + " می‌آید.");
+            case DE: return "„" + form + "“ ist das " + what.replace("past simple", "Past Simple").replace("past participle", "Past Participle")
+                    + " von „" + verb + "“" + (person.isEmpty() ? "." : " mit „" + person + "“.");
+            default: return "“" + form + "” is the " + what + " of “" + verb + "”" + (person.isEmpty() ? "." : ", with “" + person + "”.");
         }
     }
 

@@ -1172,7 +1172,7 @@ cat: verbs
 title.fa: فعل بعد از فعل: like doing / want to do
 title.en: like doing / want to do: verb after verb
 title.de: like doing / want to do: Verb nach Verb
-keys: gerund, infinitive, -ing, to, like doing, want to, enjoy, would like, verb patterns, Gerundium, go swimming, not to, promise to, keep doing, suggest, would like to, mind doing, zu + Infinitiv, بعد از want چه بیاید, ing یا to, فعل بعد از فعل چه شکلی دارد, enjoy با ing یا to, gerunds, infinitives, gerund or infinitive, ing or to, ing form, مصدر, اسم مصدر
+keys: gerund, infinitive, -ing, to, like doing, want to, enjoy, would like, verb patterns, Gerundium, go swimming, not to, promise to, keep doing, suggest, would like to, mind doing, zu + Infinitiv, بعد از want چه بیاید, ing یا to, فعل بعد از فعل چه شکلی دارد, enjoy با ing یا to, gerunds, infinitives, gerund or infinitive, ing or to, ing form, مصدر, اسم مصدر, ing, ing form
 words: like, love, enjoy, hate, want, would like, need, hope, decide, finish, mind, promise, agree, refuse, keep, suggest, avoid, learn
 see: en-gerund-infinitive
 --- fa

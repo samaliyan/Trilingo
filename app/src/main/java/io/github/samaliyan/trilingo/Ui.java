@@ -199,6 +199,15 @@ final class Ui {
         return style == s.style() && dark == isDark(c, s.theme()) && scale == Store.SCALES[s.textScale()];
     }
 
+    /** This version of the app (versionCode), 0 when it cannot be read. */
+    static int versionCode(Context c) {
+        try {
+            return c.getPackageManager().getPackageInfo(c.getPackageName(), 0).versionCode;
+        } catch (android.content.pm.PackageManager.NameNotFoundException e) {
+            return 0;
+        }
+    }
+
     static boolean isDark(Context c, int themeSetting) {
         if (themeSetting == Store.THEME_DARK) return true;
         if (themeSetting == Store.THEME_LIGHT) return false;

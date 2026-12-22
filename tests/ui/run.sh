@@ -613,12 +613,12 @@ expect "card 1 again" "^Card 1 of \d+$"
 # past the guess card (a question too, but not counted) to the first counted question
 tap "Next" "^Next$"
 sleep 1
-for i in $(seq 1 14); do [ -n "$(nfind q "^(Answer|Word): .*")" ] && break; p=$(nfind next "^Next$"); [ -n "$p" ] && adb shell input tap $p; sleep 1; done
+for i in $(seq 1 14); do [ -n "$(nfind q "^(Answer|Word): .*")" ] && break; p=$(nfind next "^(Next|Skip)$"); [ -n "$p" ] && adb shell input tap $p; sleep 1; done
 shot 03p2_lesson_question 1
 expect "a question card" "^(Answer|Word): .*"
 for i in $(seq 1 14); do
   [ -n "$(nfind fb "^(Correct!|Richtig!|Not quite\.)$")" ] && break
-  p=$(nfind a "^(Answer|Word): .*"); [ -n "$p" ] && adb shell input tap $p; sleep 0.7
+  p=$(nfind a "^(Answer|Word): .*"); [ -z "$p" ] && p=$(nfind next "^(Next|Skip)$"); [ -n "$p" ] && adb shell input tap $p; sleep 0.7
 done
 shot 03p3_lesson_answered 1
 expect "answer checked" "^(Correct!|Richtig!|Not quite\.)$"
@@ -629,7 +629,7 @@ shot 03p4_lesson_done 1
 expect "lesson result" "^(Lesson done!|Almost there)$"
 expect "score" "^\d+ of \d+ right .*"
 expect "Back to path"
-expect "Next lesson, or the questions again" "^(Next lesson|Try the questions again)$"
+expect "Next lesson, or the questions again" "^(Next lesson|Try again)$"
 LESSON_PASSED=""; [ -n "$(nfind d "^Lesson done!$")" ] && LESSON_PASSED=1
 [ -z "$LESSON_PASSED" ] && expect "what finishes it" "^Get at least half of the questions right to finish the lesson\.$"
 # 1.31: the lesson in short — its own card right before the result, opened again from the result card
@@ -690,11 +690,11 @@ sleep 1.5
 shot 03p8_back_to_path 1
 expect "German grammar"
 if [ -n "$LESSON_PASSED" ]; then
-  scroll_to "lesson done on the path" "^Separable verbs \(like fernsehen, anrufen\), A1, done.*" && log "ok: lesson done on the path"
+  scroll_to "lesson done on the path" "^Lesson \d+, (done|mastered).*: Separable verbs \(like fernsehen, anrufen\), A1.*" && log "ok: lesson done on the path"
 else
   # skipped questions: under half right, so the lesson is not done yet (1.96)
-  scroll_to "lesson on the path" "^Separable verbs \(like fernsehen, anrufen\), A1.*"
-  expect_not "not done with under half right" "^Separable verbs \(like fernsehen, anrufen\), A1, done.*"
+  scroll_to "lesson on the path" "^Lesson \d+, .*: Separable verbs \(like fernsehen, anrufen\), A1.*"
+  expect_not "not done with under half right" "^Lesson \d+, (done|mastered).*: Separable verbs \(like fernsehen, anrufen\), A1.*"
 fi
 shot 03p9_path_done 1
 back                     # grammar screen
@@ -708,6 +708,12 @@ shot 03q_grammar_screen 1
 expect "reference title" "^Grammar reference$"
 expect "German grammar"
 scroll_to "first German lesson" "^Personal pronouns, sein and haben$"
+# 2.06: the level chips go to a level (B1 was about eighty rows down)
+scroll_top
+tap "to B1" "^Go to B1$"
+sleep 1.5
+expect "the B1 lessons" "^B1 · .*"
+shot 03q0_level_jump 0.5
 scroll_top
 expect_not "no Continue card on the reference" "^(Start|Continue)$"
 expect_not "no streak on the reference" "^Streak: .*"
@@ -747,13 +753,13 @@ if [ -n "$LESSON_PASSED" ]; then
   scroll_to "a done lesson's circle" "^Lesson \d+, (done|mastered).*" && log "ok: a done lesson's circle says so"
 else
   # 1.96: the lesson above ended under half right, so no lesson is done yet
-  scroll_to "a lesson's circle not started" "^Lesson \d+, not started$" && log "ok: a lesson's circle says not started"
+  scroll_to "a lesson's circle not started" "^Lesson \d+, not started: .*" && log "ok: a lesson's circle says not started"
 fi
 scroll_top                # the done lesson may sit far below the next one
 scroll_top
 [ -z "$LESSON_PASSED" ] && expect_not "no lesson done yet" "^Lesson \d+, (done|mastered).*"
 # the lesson to go on with: the one in progress (Learn's A2 lesson, opened above), far below the 55 of A1
-scroll_down_to "the next lesson's circle" "^Lesson \d+, your next lesson$" && log "ok: the next lesson's circle says so"
+scroll_down_to "the next lesson's circle" "^Lesson \d+, your next lesson: .*" && log "ok: the next lesson's circle says so"
 back                     # reference → Practice
 fi  # part grammar
 if part placement; then

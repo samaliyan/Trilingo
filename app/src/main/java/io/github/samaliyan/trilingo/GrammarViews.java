@@ -194,7 +194,10 @@ final class GrammarViews {
         String why = q == null ? null : GrammarWhy.of(q, given, explain);
         String right = q == null ? "" : q.type == Exercises.Question.CHOICE || q.type == Exercises.Question.ARTICLE
                 ? Exercises.spoken(q) : q.right();
-        afterWrong(a, ui, into, why, explain, CommonMistake.note(lesson, explain, right, given));
+        CommonMistake.Note note = CommonMistake.note(lesson, explain, right, given, q == null ? "" : q.right());
+        // a reason of its own says it better than a line of the summary
+        if (why != null && note != null && note.summary) note = null;
+        afterWrong(a, ui, into, why, explain, note);
     }
 
     // ------------------------------------------------------------------ colours of the lessons (light / dark)

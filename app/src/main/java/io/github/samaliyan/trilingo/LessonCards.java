@@ -109,26 +109,80 @@ final class LessonCards {
     static List<Card> plan(Grammar.Lesson l, Lang explain, int questions, boolean guess) {
         List<Card> out = new ArrayList<>();
         if (guess) out.add(new Card(GUESS, Collections.emptyList()));
-        for (List<Integer> g : group(l.body(explain))) out.add(new Card(EXPLAIN, g));
+        java.util.ArrayDeque<List<Integer>> examples = new java.util.ArrayDeque<>(examples(l.examples.size()));
+        List<List<Integer>> body = group(l.body(explain));
         int q = 0;
+        for (int i = 0; i < body.size(); i++) {
+            out.add(new Card(EXPLAIN, body.get(i)));
+            // a long explanation (17 cards before the first question): examples and a question after every few cards of it
+            if ((i + 1) % STRETCH != 0 || body.size() - i - 1 < 2) continue;
+            if (examples.size() > 1) out.add(new Card(EXAMPLES, examples.poll()));
+            if (q < questions - 1) out.add(question(q++));
+        }
         if (q < questions) out.add(question(q++));
         if (!l.table.isEmpty()) out.add(new Card(TABLE, Collections.emptyList()));
-        List<Integer> ex = new ArrayList<>();
-        int n = l.examples.size();
-        for (int i = 0; i < n; i++) {
-            ex.add(i);
-            // 5 examples: 3 + 2; 4: 2 + 2 (no card with a single example when it can be avoided)
-            int left = n - i - 1;
-            if (ex.size() == PER_CARD || left == 0 || ex.size() == 2 && left == 2) {
-                out.add(new Card(EXAMPLES, ex));
-                ex = new ArrayList<>();
-                if (left > 0 && q < questions - 1) out.add(question(q++));
-            }
+        while (!examples.isEmpty()) {
+            out.add(new Card(EXAMPLES, examples.poll()));
+            if (!examples.isEmpty() && q < questions - 1) out.add(question(q++));
         }
         while (q < questions) out.add(question(q++));
         if (!l.summary(explain).isEmpty()) out.add(new Card(SUMMARY, Collections.emptyList()));
         out.add(new Card(DONE, Collections.emptyList()));
         return out;
+    }
+
+    /** Explanation cards one after another at most, when more follow. */
+    static final int STRETCH = 3;
+
+    /** The numbers of {@code n} examples by card: 5 are 3 + 2, 4 are 2 + 2 (no card with a single one when it can be avoided). */
+    static List<List<Integer>> examples(int n) {
+        List<List<Integer>> out = new ArrayList<>();
+        List<Integer> ex = new ArrayList<>();
+        for (int i = 0; i < n; i++) {
+            ex.add(i);
+            int left = n - i - 1;
+            if (ex.size() == PER_CARD || left == 0 || ex.size() == 2 && left == 2) {
+                out.add(ex);
+                ex = new ArrayList<>();
+            }
+        }
+        return out;
+    }
+
+    /**
+     * A question between the cards of a long explanation is about an example seen by then, when there is one: the first
+     * {@code own} of {@code questions} (the lesson's; the ones after them are left where they are) change places for it.
+     * The cards of the English explanation decide, so that the order is the same in every explanation language.
+     */
+    static void seenFirst(List<Exercises.Question> questions, int own, Grammar.Lesson l) {
+        List<Card> cards = plan(l, Lang.EN, questions.size());
+        int lastExplain = -1;
+        for (int i = 0; i < cards.size(); i++) if (cards.get(i).type == EXPLAIN) lastExplain = i;
+        java.util.Set<String> seen = new java.util.HashSet<>();
+        for (int i = 0; i < lastExplain; i++) {
+            Card c = cards.get(i);
+            if (c.type == EXAMPLES) for (int e : c.items) seen.add(Exercises.foldAnswer(l.examples.get(e)[0], true));
+            if (c.type != QUESTION) continue;
+            for (int k = c.items.get(0); k < own; k++) {
+                if (Collections.disjoint(seen, Exercises.sentences(questions.get(k)))) continue;
+                if (c.items.get(0) == 0 && questions.get(k).typed()) continue;        // the first one is one to tap
+                Collections.swap(questions, c.items.get(0), k);
+                break;
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ the seed of a run's questions
+
+    /** A new seed for a run's questions, marked with the app's version: another version makes other questions of it. */
+    static long seed(java.util.Random rnd, int version) {
+        long s = rnd.nextLong() & ~1023L | version & 1023;
+        return s == 0 ? 1024 : s;
+    }
+
+    /** Whether the questions of {@code seed} are the same now (made by this version of the app). */
+    static boolean sameQuestions(long seed, int version) {
+        return seed != 0 && (seed & 1023) == (version & 1023);
     }
 
     /**
@@ -396,6 +450,26 @@ final class LessonCards {
         StringBuilder b = new StringBuilder();
         for (int i = 0; i < 3; i++) b.append(i < stars ? '★' : '☆');
         return b.toString();
+    }
+
+    /**
+     * Fills a lesson's questions up to {@code n} with "which is the translation?": first of examples no question has yet,
+     * then of any.
+     */
+    static void fill(List<Exercises.Question> questions, Grammar.Lesson l, int n, Random rnd) {
+        java.util.Set<String> asked = new java.util.HashSet<>();
+        for (Exercises.Question q : questions) asked.addAll(Exercises.sentences(q));
+        List<Integer> order = new ArrayList<>(), again = new ArrayList<>();
+        for (int i = 0; i < l.examples.size(); i++) order.add(i);
+        Collections.shuffle(order, rnd);
+        for (int i : order) if (asked.contains(Exercises.foldAnswer(l.examples.get(i)[0], true))) again.add(i);
+        order.removeAll(again);
+        order.addAll(again);
+        for (int i : order) {
+            if (questions.size() >= n) return;
+            Exercises.Question q = translation(l, i, rnd);
+            if (q != null) questions.add(q);
+        }
     }
 
     /**

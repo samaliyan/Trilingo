@@ -545,6 +545,7 @@ hint: ___ Sie einen Moment Zeit? | haben, Konjunktiv II
 hint: ___ ich kurz Ihr Telefon benutzen? | dürfen, Konjunktiv II
 hint: ___, wenn wir früher anfangen würden. | = it would be better
 also: ___, wenn wir früher anfangen würden. | Besser wäre es
+also: Dürfte ich kurz Ihr Telefon ___? | verwenden | nutzen
 
 === de-indem
 right: Er bleibt fit, indem er jeden Morgen schwimmt. | هر روز صبح شنا می‌کند و این‌طور سرحال می‌ماند.
@@ -589,6 +590,7 @@ also: Es hat stark geregnet, wodurch viele Keller ___. | überflutet worden sind
 hint: Du kannst den Fehler beheben, ___ du das Programm neu startest. | = by (doing)
 hint: Du kannst den Fehler beheben, indem du das Programm neu ___. | starten
 also: ___, spielt er den ganzen Tag Computerspiele. | Anstatt zu lernen
+also: Es hat stark geregnet, ___ viele Keller überflutet wurden. | sodass | so dass
 
 === de-correlates
 right: Ich habe mich daran gewöhnt, früh aufzustehen. | به زود بیدار شدن عادت کرده‌ام.
@@ -773,6 +775,7 @@ hint: Er kann das nicht ___. | wissen, Infinitiv Perfekt
 hint: Das muss ein Missverständnis ___. | sein, Infinitiv Perfekt
 hint: Der Täter soll über die Grenze ___. | fliehen, Infinitiv Perfekt
 hint: Sie dürfte schon ___. | gehen, Infinitiv Perfekt
+hint: Sie ___ schon gegangen sein. | dürfen, Konjunktiv II
 
 === de-verb-noun-phrases
 right: Kann ich dir eine Frage stellen? | می‌توانم یک سؤال از تو بپرسم؟
@@ -860,6 +863,8 @@ hint: Es sieht so aus, als ob es gleich regnen ___. | werden, Konjunktiv II
 hint: Sie lächelte, ___ nichts passiert. | als, sein, Konjunktiv II
 hint: Sie lächelte, als wäre nichts ___. | passieren
 hint: Sie spricht Deutsch, ___ es ihre Muttersprache. | als, sein, Konjunktiv II
+also: Er tut so, ___ er keine Zeit hätte. | als wenn | wie wenn
+hint: Er tut so, ___ er nichts gehört. | als, haben, Konjunktiv II
 
 === de-prefix-verbs-both
 right: Ich habe den Text ins Persische übersetzt. | متن را به فارسی ترجمه کرده‌ام.
@@ -972,7 +977,7 @@ why.fa: ضمیر dich داخل قاب می‌ماند و بعد از فعل آخ
 why.en: The pronoun dich stays inside the bracket and does not follow the final verb.
 why.de: Das Pronomen dich bleibt in der Klammer und steht nicht nach dem letzten Verb.
 
-hint: Er hat mehrmals versucht, ___. | anrufen
+hint: Er hat mehrmals versucht, ___. | ich, anrufen
 also: Er hat mehrmals versucht, ___. | bei mir anzurufen
 hint: Ich habe gestern gehört, ___. | dass, er, umziehen
 hint: Sie hat mir versprochen, ___. | pünktlich, sein

@@ -112,7 +112,7 @@ public class GrammarLearnTest {
         ok(n > 50, "many find-the-mistake questions checked (" + n + ")");
     }
 
-    static void commonMistake(Grammar g) {
+    static void commonMistake(Grammar g) throws IOException {
         Grammar.Lesson pron = g.get("de-pronouns-sein-haben");
         ok(pron != null, "the lesson is there");
         List<String> fa = CommonMistake.notes(pron, Lang.FA), en = CommonMistake.notes(pron, Lang.EN);
@@ -126,10 +126,13 @@ public class GrammarLearnTest {
         ok(!n.summary, "a mistake note, not the summary");
         n = CommonMistake.note(pron, Lang.EN, "Sie ist Ärztin.", "Er ist Ärztin.");
         eq(en.get(1), n.text, "sie for a woman: the note about er and sie");
-        // nothing fits: the first summary line
-        n = CommonMistake.note(pron, Lang.EN, "Wir gehen.", "Wir geht.");
-        ok(n.summary, "nothing fits: the summary");
-        eq(pron.summary(Lang.EN).get(0).replaceFirst("^•\\s*", ""), n.text, "its first line, without the bullet");
+        // nothing fits: no line of the summary that is about something else (it used to be the first one, whatever it said)
+        eq(null, CommonMistake.note(pron, Lang.EN, "Wir gehen.", "Wir geht."), "nothing fits: nothing");
+        List<String> sum = Arrays.asList("• Wohin? → Akkusativ: in die Stadt.", "• Wo? → Dativ: in der Stadt.", "• Das Verb steht an Position 2.");
+        eq("Wo? → Dativ: in der Stadt.", CommonMistake.summaryLine(sum, "der", "den"), "the line with the form asked for");
+        eq("Wohin? → Akkusativ: in die Stadt.", CommonMistake.summaryLine(sum, "die", "der"), "the other one");
+        eq("Das Verb steht an Position 2.", CommonMistake.summaryLine(sum, "Heute gehe ich", "Heute ich gehe"), "words in the wrong order: the line about places");
+        eq(null, CommonMistake.summaryLine(sum, "gegangen", "geht"), "no line about it");
         eq(null, CommonMistake.note(null, Lang.FA, "a", "b"), "no lesson: no note");
 
         // the word-order lesson: the verb second
@@ -145,7 +148,7 @@ public class GrammarLearnTest {
         int lessons = 0;
         for (Grammar.Lesson l : g.all()) {
             for (Lang x : Grammar.EXPLAIN) {
-                CommonMistake.Note m = CommonMistake.note(l, x, "", "");
+                CommonMistake.Note m = CommonMistake.note(l, x, l.examples.isEmpty() ? "" : l.examples.get(0)[0], "");
                 if (m == null) continue;
                 lessons++;
                 if (!m.summary) ok(CommonMistake.isNote(m.text), l.id + ": a note starts as one");
@@ -153,6 +156,7 @@ public class GrammarLearnTest {
             }
         }
         ok(lessons > 100, "notes for the lessons (" + lessons + ")");
+        questions(g);
         // matching words
         eq(Arrays.asList("er", "sprecht"), CommonMistake.words("Er sprecht!"), "Latin words, lower case");
         String speak = "er sprecht → er spricht, du fahrst → du fährst", the = "Ich sehe der Mann. → Ich sehe den Mann.",
@@ -342,5 +346,98 @@ public class GrammarLearnTest {
             for (WritingTasks.Phrase ph : x.phrases) b.append(ph.text.replace("…", "Berlin")).append(' ');
             eq(x.phrases.size(), WritingCheck.phrasesUsedCount(x, b.toString()), x.id + ": all phrases written: all used");
         }
+    }
+
+    /** 2.06: the questions of a set: about the lesson, each sentence once, forms of the same word, a reason after a mistake. */
+    static void questions(Grammar plain) throws IOException {
+        Grammar g = PracticeDataTest.grammar();
+        String a = "app/src/main/assets/";
+        Nouns nouns = Nouns.read(new FileInputStream(a + "de_nouns.txt"));
+        Levels levels = Levels.read(new FileInputStream(a + "levels_de.txt"));
+        Words words = Words.read(Lang.DE, new FileInputStream(a + "words_de.txt"));
+        // the right-answer line of a pronoun is the pronoun, not "ich mir"
+        for (String id : new String[]{"de-a1-pronouns-akk-dat", "de-pronouns-cases", "de-reflexive-verbs", "de-possessive", "en-pronouns-possessive", "en-reflexive"})
+            for (Exercises.Question q : new Exercises(g, nouns, levels, words, new Random(3)).tableQuestions(g.get(id)))
+                eq(q.right(), Exercises.spoken(q), id + ": the answer alone: " + q.prompt);
+        for (Exercises.Question q : new Exercises(g, nouns, levels, words, new Random(3)).tableQuestions(g.get("en-be")))
+            ok(!Exercises.spoken(q).startsWith("I I"), "I'm not, not I I'm not: " + Exercises.spoken(q));
+        // forms of the same word as wrong options
+        int same = 0;
+        for (Exercises.Question q : new Exercises(g, nouns, levels, words, new Random(3)).tableQuestions(g.get("de-konjunktiv2-forms"))) {
+            ok(!(q.options.contains("bliebe") && q.options.contains("käme")), "not solved by the first letter: " + q.options);
+            if (q.right().equals("bliebe")) same += q.options.contains("blieb") || q.options.contains("bleibte") || q.options.contains("bleibe") ? 1 : 0;
+            ok(!q.right().equals("bräuchte") || !q.options.contains("brauchte"), "brauchte is right as well");
+        }
+        ok(same > 0, "bliebe among forms of bleiben");
+        eq(Arrays.asList("peoples", "persones", "person"), WrongForms.of(Lang.EN, "plural", "person", "people", new String[]{"person", "people"}, new String[]{"singular", "plural"}), "persons is no mistake");
+        // sets
+        Set<String> rare = new HashSet<>(Arrays.asList("Arsch", "Arschloch", "Tod", "Luft", "Geld"));
+        int own = 0, all = 0, twice = 0, sets = 0;
+        for (Grammar.Lesson l : g.all()) for (int seed = 0; seed < 4; seed++) {
+            List<Exercises.Question> qs = new Exercises(g, nouns, levels, words, new Random(seed)).practice(l, 6);
+            Set<String> had = new HashSet<>();
+            int listen = 0, order = 0;
+            boolean again = false;
+            for (Exercises.Question q : qs) {
+                Set<String> s = Exercises.sentences(q);
+                again |= !java.util.Collections.disjoint(had, s);
+                had.addAll(s);
+                if (q.type == Exercises.Question.LISTEN) listen++;
+                else if (q.type == Exercises.Question.ORDER) order++;
+                else own++;
+                all++;
+                for (String r : rare) ok(!q.prompt.matches(".*\\b" + r + "\\b → .*"), "not asked: " + q.prompt);
+                ok(!q.prompt.contains("It ___ every day"), "a sentence that makes sense: " + q.prompt);
+                if (!q.rule.isEmpty()) for (Lang x : Grammar.EXPLAIN) {
+                    String why = GrammarWhy.reason(q.rule, x);
+                    ok(why != null && !why.isEmpty() && (x == Lang.EN) == (why.matches(".*\\b(is|the)\\b.*") && !Text.hasPersian(why)), l.id + ": its reason in " + x + ": " + q.rule + " → " + why);
+                }
+            }
+            sets++;
+            if (again) twice++;
+            if (l.examples.size() >= 6 && !l.practice.choices.isEmpty() && !l.id.contains("sound")) {
+                ok(!again, l.id + ": each sentence once in a set");
+                ok(listen <= 1 && order <= 1, l.id + ": one to hear, one to put in order at most: " + listen + ", " + order);
+            }
+        }
+        ok(own > all * 0.65, "most questions are about the lesson: " + own + " of " + all);
+        ok(twice < sets / 40, "sets with a sentence twice: " + twice + " of " + sets);
+        // reasons
+        eq("«gearbeitet» Partizip II (اسم مفعول) فعل «arbeiten» است.", GrammarWhy.reason("Form: gearbeitet = arbeiten, Partizip II", Lang.FA), "a participle");
+        eq("“arbeitest” is the Präsens of “arbeiten”, with “du”.", GrammarWhy.reason("Form: arbeitest = arbeiten, Präsens, du", Lang.EN), "a person");
+        eq("«Bruder» مذکر است (der Bruder). بعد از «für» حالت Akkusativ لازم است و شکل درست meinen است: für meinen Bruder.",
+                GrammarWhy.reason(Exercises.formReason("meinen", "Bruder", nouns.exact("Bruder"), false, "für"), Lang.FA), "mein with a preposition");
+        eq("«Tag» مذکر است (der Tag). در این جمله در حالت Genitiv قرار دارد و حرف تعریفش des می‌شود: des Tages.",
+                GrammarWhy.reason(Exercises.articleReason("des", "Tages", nouns.exact("Tag"), false, ""), Lang.FA), "the genitive: der Tag, not der Tages");
+        eq("", Exercises.formReason("meine", "Lampe", nouns.exact("Lampe"), false, "suche"), "Nominativ or Akkusativ: nothing said");
+        // hints
+        java.util.Map<String, String> hint = new java.util.HashMap<>();
+        for (Grammar.Lesson l : g.all()) for (int seed = 0; seed < 3; seed++)
+            for (Exercises.Question q : new Exercises(g, nouns, levels, words, new Random(seed)).typeQuestions(l)) {
+                hint.put(q.right(), q.target);
+                ok(!q.target.matches("gekochen|bekennen|gekommen|gesehen|gelassen"), l.id + ": the base form: " + q.prompt);
+            }
+        for (String[] h : new String[][]{{"gestört zu haben", "stören"}, {"geparkt werden", "parken"}, {"does look", "do, look"}, {"used to live", "live"}, {"had read", "read"}})
+            if (hint.containsKey(h[0])) ok(Arrays.asList(hint.get(h[0]).split(", ")).containsAll(Arrays.asList(h[1].split(", "))),
+                    "the verb, not only its helper: " + h[0] + ": " + hint.get(h[0]));
+        // the cards of a long lesson: never more than STRETCH + 1 explanation cards in a row before the last ones
+        for (Grammar.Lesson l : g.all()) for (Lang x : Grammar.EXPLAIN) {
+            List<LessonCards.Card> cards = LessonCards.plan(l, x, 6, true);
+            int run = 0, longest = 0;
+            for (LessonCards.Card c : cards) {
+                run = c.type == LessonCards.EXPLAIN ? run + 1 : 0;
+                longest = Math.max(longest, run);
+            }
+            int shown = 0, asked = 0;
+            for (LessonCards.Card c : cards) {
+                if (c.type == LessonCards.EXAMPLES) shown += c.items.size();
+                if (c.type == LessonCards.QUESTION) eq(asked++, c.items.get(0), "the questions in their order");
+            }
+            eq(l.examples.size(), shown, l.id + ": every example");
+            eq(6, asked, l.id + ": every question");
+            if (l.examples.size() > 9) ok(longest <= LessonCards.STRETCH + 1, l.id + " " + x + ": " + longest + " explanation cards in a row");
+        }
+        long seed = LessonCards.seed(new Random(1), 412);
+        ok(LessonCards.sameQuestions(seed, 412) && !LessonCards.sameQuestions(seed, 413) && !LessonCards.sameQuestions(0, 1024), "an update makes other questions");
     }
 }

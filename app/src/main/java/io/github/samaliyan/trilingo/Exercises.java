@@ -52,6 +52,9 @@ final class Exercises {
         /** "Which sentence is correct?" of the lesson's own ({@link PracticeData.Choice}): the rule, by language. Else empty. */
         java.util.Map<Lang, String> why = Collections.emptyMap();
 
+        /** Why a typed form or an article is the right one, as {@link GrammarWhy#reason} reads it ("Article: der Hund"); else "". */
+        String rule = "";
+
         /** What is wrong with option {@code i} ({@link #reasons}), or null when it is not known. */
         String reason(int i) {
             return i >= 0 && i < reasons.size() && !reasons.get(i).isEmpty() ? reasons.get(i) : null;
@@ -101,7 +104,7 @@ final class Exercises {
         String text() {
             String p = prompt;
             if (type == ORDER) {
-                List<String> words = new ArrayList<>(options);
+                List<String> words = orderWords(explain);      // not the tiles: they may be in small letters
                 words.sort(String.CASE_INSENSITIVE_ORDER);
                 p = prompt + ": " + String.join(" / ", words);
             }
@@ -141,6 +144,11 @@ final class Exercises {
         return false;
     }
 
+    /** Whether the words put in order are the sentence of an ORDER question (its tiles have no full stop and no first capital). */
+    static boolean ordered(Question q, String given) {
+        return q != null && given != null && foldAnswer(given, true).equals(foldAnswer(q.explain, true));
+    }
+
     /** An answer as it is compared: see {@link #accepts}. */
     static String foldAnswer(String s, boolean sentence) {
         String x = s.toLowerCase(Locale.ROOT).replace('’', '\'').replace('‘', '\'').replace('`', '\'')
@@ -175,15 +183,23 @@ final class Exercises {
         List<Question> classic = new ArrayList<>();
         for (int round = 0; round < 3 && classic.size() < n * 3; round++) classic.addAll(candidates(l));
         Collections.shuffle(classic, rnd);
-        // the other kinds, one of each in turn (their order differs from set to set)
-        List<List<Question>> kinds = new ArrayList<>(Arrays.asList(typeQuestions(l), listenQuestions(l),
-                articleQuestions(l), transformQuestions(l), mistakes(l.lang, l, n), order(l, n)));
-        for (List<Question> k : kinds) Collections.shuffle(k, rnd);
-        Collections.shuffle(kinds, rnd);
+        // the other kinds, one of each in turn (their order differs from set to set): first those about the lesson's rule,
+        // then the others; hearing a sentence and putting its words in order at most once each
+        List<List<Question>> kinds = new ArrayList<>(Arrays.asList(typeQuestions(l), mistakes(l.lang, l, n)));
+        List<List<Question>> more = new ArrayList<>(Arrays.asList(listenQuestions(l), articleQuestions(l), transformQuestions(l), order(l, n)));
+        for (List<List<Question>> ks : Arrays.asList(kinds, more)) {
+            for (List<Question> k : ks) Collections.shuffle(k, rnd);
+            Collections.shuffle(ks, rnd);
+        }
+        kinds.addAll(more);
         List<Question> out = new ArrayList<>();
         Set<String> now = new HashSet<>();
-        for (int pass = 0; pass < 2 && out.size() < n; pass++) {
-            boolean fresh = pass == 0;                       // first only questions not asked before
+        // first only questions not asked before, each sentence once in the set (one question gives away another's answer);
+        // then those asked before; a sentence twice only when the set would be too short (a lesson with few sentences,
+        // as on sounds, has a shorter set)
+        for (int pass = 0; pass < 3 && out.size() < (pass < 2 ? n : Math.min(n, ENOUGH)); pass++) {
+            boolean fresh = pass == 0;
+            once = pass < 2;
             take(classic, out, now, Math.min(n, out.size() + Math.max(1, n / 2)), fresh);
             for (boolean any = true; any && out.size() < n; ) {
                 any = false;
@@ -191,10 +207,11 @@ final class Exercises {
             }
             take(classic, out, now, n, fresh);
         }
+        once = false;
         for (Question q : out) seen.add(key(q));
         // filled up (asked before or not), but never a question twice in one set
-        if (out.size() < n) addNew(mistakes(l.lang, l, n), out, now, n);              // spares for those in the set
-        if (out.size() < n && allowed.contains(Question.ORDER)) addNew(order(l, n), out, now, n);
+        if (out.size() < Math.min(n, ENOUGH)) addNew(mistakes(l.lang, l, n), out, now, n);              // spares for those in the set
+        if (out.size() < Math.min(n, ENOUGH) && allowed.contains(Question.ORDER)) addNew(order(l, n), out, now, n);
         Collections.shuffle(out, rnd);
         tapFirst(out, l);
         return out;
@@ -208,13 +225,42 @@ final class Exercises {
         }
     }
 
+    /** Questions that are enough for a set when more would ask for a sentence twice. */
+    private static final int ENOUGH = 5;
+
+    /** While a set is made: no sentence twice, and one question each to listen to and to put in order. */
+    private boolean once;
+
+    /** The sentences a question shows or asks for, as they are compared: the right one, and the examples offered besides it. */
+    static Set<String> sentences(Question q) {
+        Set<String> out = new HashSet<>();
+        if (q.type == Question.LISTEN) for (String o : q.options) out.add(foldAnswer(o, true));
+        else if (q.type == Question.TRANSFORM) {
+            out.add(foldAnswer(q.sentence, true));
+            out.add(foldAnswer(q.right(), true));
+        } else if (q.type == Question.ORDER || q.type == Question.TYPE) out.add(foldAnswer(q.explain, true));
+        else if (q.prompt.equals(GrammarWhy.MISTAKE_PROMPT)) out.add(foldAnswer(q.right(), true));
+        else if (q.prompt.contains("___") && !q.hint.isEmpty()) out.add(foldAnswer(spoken(q), true));
+        return out;
+    }
+
+    /** Whether {@code q} may join the set {@code out} while {@link #once} is on. */
+    private static boolean fits(Question q, List<Question> out) {
+        Set<String> own = sentences(q);
+        for (Question o : out) {
+            if (o.type == q.type && (q.type == Question.LISTEN || q.type == Question.ORDER)) return false;
+            if (!Collections.disjoint(own, sentences(o))) return false;
+        }
+        return true;
+    }
+
     /** Moves questions from {@code from} to {@code out} until it has {@code upTo}; false when none was taken. */
     private boolean take(List<Question> from, List<Question> out, Set<String> now, int upTo, boolean fresh) {
         boolean took = false;
         for (java.util.Iterator<Question> it = from.iterator(); it.hasNext() && out.size() < upTo; ) {
             Question q = it.next();
             String k = key(q);
-            if (!allowed.contains(q.type) || now.contains(k) || fresh && seen.contains(k)) continue;
+            if (!allowed.contains(q.type) || now.contains(k) || fresh && seen.contains(k) || once && !fits(q, out)) continue;
             it.remove();
             now.add(k);
             out.add(q);
@@ -238,7 +284,8 @@ final class Exercises {
         Set<String> in = new HashSet<>();
         for (int i = 1; i < out.size(); i++) in.add(key(out.get(i)));
         List<Question> tap = new ArrayList<>();
-        for (Question q : mistakes(l.lang, l, 3)) if (!in.contains(key(q))) tap.add(q);
+        for (Question q : mistakes(l.lang, l, 3)) if (!in.contains(key(q)) && fits(q, out)) tap.add(q);
+        if (tap.isEmpty()) for (Question q : mistakes(l.lang, l, 3)) if (!in.contains(key(q))) tap.add(q);
         if (tap.isEmpty()) for (Question q : order(l, 3)) if (!in.contains(key(q))) tap.add(q);
         if (tap.isEmpty()) {
             for (Question q : listenQuestions(l)) if (allowed.contains(q.type) && !in.contains(key(q))) { tap.add(q); break; }
@@ -265,9 +312,9 @@ final class Exercises {
                 if (pass == 0 && seen.contains(k) || containsQuestion(out, e[0])) continue;
                 List<String> words = orderWords(e[0]);
                 if (words.size() < 3 || words.size() > 9) continue;
-                List<String> shuffled = new ArrayList<>(words);
-                for (int t = 0; t < 10 && shuffled.equals(words); t++) Collections.shuffle(shuffled, rnd);
-                if (shuffled.equals(words)) continue;
+                List<String> tiles = orderTiles(words, l.lang), shuffled = new ArrayList<>(tiles);
+                for (int t = 0; t < 10 && shuffled.equals(tiles); t++) Collections.shuffle(shuffled, rnd);
+                if (shuffled.equals(tiles)) continue;
                 seen.add(k);
                 out.add(new Question(Question.ORDER, "Put the words in order", e[1], shuffled, -1, String.join(" ", words), l.id));
             }
@@ -286,6 +333,62 @@ final class Exercises {
         for (String w : sentence.trim().split("\\s+")) if (!w.isEmpty()) out.add(w);
         return out;
     }
+
+    /**
+     * The words to tap: without the full stop, and the first one in small letters unless it is written with a capital
+     * anywhere (a noun, a name, I, Sie), so that neither shows which word is the first and which the last. Where another
+     * part of the sentence could stand first as well (Morgen fahre ich … / Ich fahre morgen …) the capital stays: it says
+     * which of the right orders is meant.
+     */
+    private List<String> orderTiles(List<String> words, Lang lang) {
+        List<String> out = new ArrayList<>(words);
+        int last = out.size() - 1;
+        out.set(last, out.get(last).replaceAll("[.!?]+$", ""));
+        String first = out.get(0), plain = bare(first);
+        if (plain.isEmpty() || !Character.isUpperCase(plain.charAt(0)) || plain.matches("I|I'.*|Sie|Ihr|Ihre|Ihnen")) return out;
+        if (otherStart(words, lang)) return out;
+        String low = plain.toLowerCase(Locale.ROOT);
+        boolean small = lang == Lang.DE ? DE_FIRST.contains(low) || germanVerb(plain, true, true) != null && (nouns == null || nouns.exact(plain) == null)
+                : EN_FIRST.contains(low);
+        if (small) out.set(0, first.substring(0, 1).toLowerCase(Locale.ROOT) + first.substring(1));
+        return out;
+    }
+
+    /** Whether another part of the statement could stand first: it has a time, a place, "bitte", or a second clause. */
+    private static boolean otherStart(List<String> words, Lang lang) {
+        if (words.get(words.size() - 1).endsWith("?")) return false;
+        String first = bare(words.get(0)).toLowerCase(Locale.ROOT);
+        if (lang == Lang.DE && !DE_SUBJECT.contains(first)) return true;
+        for (int i = 0; i < words.size(); i++) if ((lang == Lang.DE ? DE_MOVES : EN_MOVES).contains(bare(words.get(i)).toLowerCase(Locale.ROOT))) return true;
+        return false;
+    }
+
+    /** What a German statement begins with when it begins with its subject. */
+    private static final Set<String> DE_SUBJECT = new HashSet<>(Arrays.asList(("ich du er es wir ihr man der die das ein eine kein keine mein meine dein deine "
+            + "sein seine unser unsere wer was viele alle niemand jemand diese dieser dieses jeder jede jedes").split(" ")));
+    /** Words that begin (or are) a part of the sentence that can stand first. */
+    private static final Set<String> DE_MOVES = new HashSet<>(Arrays.asList(("heute morgen gestern übermorgen vorgestern jetzt dann danach später bald gleich "
+            + "sofort hier dort da oben unten draußen drinnen oft manchmal immer nie selten meistens abends morgens mittags nachmittags nachts montags leider "
+            + "vielleicht natürlich bitte trotzdem deshalb deswegen darum am im um in an auf mit nach bei beim von vom zu zum zur seit für ohne gegen "
+            + "durch vor hinter unter über neben zwischen trotz wegen während aus bis ab ins ans jeden jede jedes nächste nächsten letzte letzten diese diesen "
+            + "wenn weil als ob dass obwohl nachdem bevor falls damit sobald solange indem je").split(" ")));
+    private static final Set<String> EN_MOVES = new HashSet<>(Arrays.asList(("yesterday today tomorrow tonight now then later soon sometimes usually often "
+            + "every last next at in on after before since until if unless when while although though because please here there maybe perhaps").split(" ")));
+
+    /** Words a sentence may start with that are written small inside one. */
+    private static final Set<String> DE_FIRST = new HashSet<>(Arrays.asList(("ich du er es wir man der die das den dem ein eine einen einem einer "
+            + "kein keine keinen mein meine meinen dein deine unser unsere sein seine was wer wen wem wie wo woher wohin wann warum wieso wessen welche "
+            + "welcher welches welchen womit worauf worüber wofür woran heute morgen gestern jetzt dann danach zuerst später bald hier dort da "
+            + "am im um in an auf mit nach bei von vom zum zur seit für ohne gegen durch vor hinter unter über neben zwischen trotz wegen während aus "
+            + "wenn weil als ob dass obwohl nachdem bevor falls damit sobald je nicht auch leider vielleicht natürlich eigentlich zwar entweder "
+            + "weder sowohl alle viele einige manche jeder jede jedes diese dieser dieses diesen beide niemand jemand etwas nichts letzte nächste nächsten "
+            + "ja nein bitte danke guten gute hast ist sind bist habe haben hat kann kannst können darf soll muss möchtest würde").split(" ")));
+    private static final Set<String> EN_FIRST = new HashSet<>(Arrays.asList(("you he she it we they my your his her its our their this that these those "
+            + "the a an there here what who whose whom which when where why how do does did don't doesn't didn't is are am was were isn't aren't have has had "
+            + "can can't could will would should must may might let's let if unless when while although though because before after since until as "
+            + "in on at by for from with without to of about under over every each some any no not never always usually often sometimes "
+            + "yesterday today tomorrow last next someone somebody everyone everybody nobody nothing something people children both neither either "
+            + "one two three it's he's she's they're we're you're that's there's what's who's please turn open close look go come take give").split(" ")));
 
     /** Up to {@code n} new questions from all lessons of a language up to a level (e.g. "B1"). */
     List<Question> practice(Lang lang, String upTo, int n) {
@@ -406,15 +509,36 @@ final class Exercises {
                 for (int k = 1; k < l.table.size() && !same; k++)
                     if (k != r && c < l.table.get(k).length) same = overlap(row[c], l.table.get(k)[c]);
                 if (same || l.practice.skip.contains(PracticeData.cell(row[0], head[c]))) continue;
-                List<String> wrong = new ArrayList<>(column);
+                // forms of the same word when there are some: "bleiben → bliebe / bräuchte / fände" is solved by its first letter
+                List<String> wrong = WrongForms.of(l.lang, head[c], row[0], row[c], row, head);
+                if (wrong.isEmpty()) wrong = new ArrayList<>(column);
                 wrong.remove(row[c]);
+                if (givenAway(row[0], row[c], wrong)) continue;
                 Collections.shuffle(wrong, rnd);
-                String prompt = person(row[0]) ? row[0] + " ___  (" + head[c] + ")" : head[c] + ": " + row[0] + " → ___";
+                // "ich ___ (Akkusativ)" and "I ___ (negative)" with "I'm not" would read "ich mich", "I I'm not"
+                String prompt = person(row[0]) && !PRONOUN_HEADS.contains(head[c]) && !hasSubject(row[c]) ? row[0] + " ___  (" + head[c] + ")" : head[c] + ": " + row[0] + " → ___";
                 Question q = make(prompt, head[0].isEmpty() ? "" : head[0] + " · " + head[c], row[c], wrong, row[0] + " · " + head[c] + " = " + row[c], l.id);
                 if (q != null) out.add(q);
             }
         }
         return out;
+    }
+
+    /** Whether a word of the question stands in the right cell alone, so that it can be told without knowing it (I → I'm working). */
+    private static boolean givenAway(String asked, String right, List<String> wrong) {
+        for (String t : asked.split("[^\\p{L}]+")) {
+            if (t.isEmpty() || !hasWord(right, t)) continue;
+            boolean elsewhere = false;
+            for (String x : wrong) elsewhere |= hasWord(x, t);
+            if (!elsewhere) return true;
+        }
+        return false;
+    }
+
+    /** {@code t} as a word of {@code s}, or (three letters or more) at the start of one: some in someone. */
+    private static boolean hasWord(String s, String t) {
+        for (String x : s.split("[^\\p{L}]+")) if (x.equalsIgnoreCase(t) || t.length() >= 3 && x.toLowerCase(Locale.ROOT).startsWith(t.toLowerCase(Locale.ROOT))) return true;
+        return false;
     }
 
     /**
@@ -439,6 +563,15 @@ final class Exercises {
     /** Tables whose rows ask something clear (persons, cases, base forms); not word-order or overview tables. */
     private static final Set<String> TABLE_KINDS = new HashSet<>(Arrays.asList("Person", "", "Kasus", "Nominativ", "Infinitiv",
             "base", "adjective", "Positiv", "singular", "subject", "Verb", "Konnektor", "Verbalstil", "phrasal verb"));
+
+    /** Columns with a word for the person of the row, not a verb form to go with it. */
+    private static final Set<String> PRONOUN_HEADS = new HashSet<>(Arrays.asList("Akkusativ", "Dativ", "Nominativ", "m / n", "f / Plural",
+            "object", "possessive", "pronoun", "reflexive pronoun"));
+
+    /** A form with its subject in it: I'm not, she's working. */
+    private static boolean hasSubject(String form) {
+        return form.matches("(?i)(I|you|he|she|it|we|they)\\b.*");
+    }
 
     private static final Set<String> PERSONS = new HashSet<>(Arrays.asList("ich", "du", "er / sie / es", "er/sie/es", "wir", "ihr",
             "sie / Sie", "sie/Sie", "I", "you", "he / she / it", "we", "they", "I / you / we / they", "er / es", "sie", "es"));
@@ -561,9 +694,11 @@ final class Exercises {
         if (nounPool != null) return nounPool;
         nounPool = new ArrayList<>();
         if (deLevels == null || nouns == null) return nounPool;
+        // everyday nouns, the ones Learn teaches: no rude or odd ones, and none whose plural nobody uses (Lüfte, Tode)
         for (String level : new String[]{"A1", "A2"}) {
             for (String w : deLevels.words(level)) {
                 String cap = Character.toUpperCase(w.charAt(0)) + w.substring(1);
+                if (!CourseWords.taught(Lang.DE, level, cap, deWords == null ? 0 : deWords.rank(w)) || !PluralDrill.asked(cap)) continue;
                 Nouns.Info n = nouns.exact(cap);           // only nouns in the data: a guessed compound may be wrong
                 boolean noun = deWords == null || deWords.known(w) && Character.isUpperCase(deWords.canonical(w).charAt(0));
                 if (noun && n != null && n.noun.equals(cap) && n.genders.size() == 1 && cap.length() >= 3) nounPool.add(cap);
@@ -577,7 +712,9 @@ final class Exercises {
         if (w == null) return null;
         Nouns.Info n = nouns.exact(w);
         String a = Nouns.article(n.genders.get(0));
-        return article("___ " + w, "der, die or das?", a, a + " " + w, lesson);
+        Question q = article("___ " + w, "der, die or das?", a, a + " " + w, lesson);
+        if (q != null) q.rule = "Article: " + a + " " + w;
+        return q;
     }
 
     private Question pluralQuestion(String lesson) {
@@ -586,30 +723,65 @@ final class Exercises {
         Nouns.Info n = nouns.exact(w);
         String pl = n.plurals.isEmpty() ? "" : n.plurals.get(0);
         if (pl.isEmpty() || pl.equals(w) || !n.also.isEmpty()) return null;     // die Bank: Banken and Bänke
-        Set<String> wrong = new LinkedHashSet<>();
-        String en = w.endsWith("e") || w.endsWith("el") || w.endsWith("er") ? w + "n" : w + "en";
-        for (String x : new String[]{w + "e", en, w + "er", w + "s", umlaut(w) + "e", umlaut(w) + "er"})
-            if (!x.equals(pl)) wrong.add(x);
+        if (PluralDrill.ALSO.containsKey(w)) return null;                           // Kontos is right besides Konten
+        Set<String> wrong = new LinkedHashSet<>(wrongPlurals(w));
+        wrong.remove(pl);
         List<String> wl = new ArrayList<>(wrong);
         Collections.shuffle(wl, rnd);
-        return make(Nouns.article(n.genders.get(0)) + " " + w + " → die ___", "Plural", pl, wl, "die " + pl, lesson);
+        String art = Nouns.article(n.genders.get(0));
+        Question q = make(art + " " + w + " → die ___", "Plural", pl, wl, "die " + pl, lesson);
+        if (q != null) {
+            PluralDrill.Item item = new PluralDrill.Item(w, art, pl);
+            q.why = new java.util.EnumMap<>(Lang.class);
+            for (Lang x : Lang.values()) q.why.put(x, PluralDrill.rule(item, x));
+        }
+        return q;
     }
 
-    private static String umlaut(String w) {
-        for (int i = w.length() - 1; i >= 0; i--) {
-            char c = w.charAt(i);
-            if (c == 'a' || c == 'o' || c == 'u') {
-                if (c == 'u' && i > 0 && w.charAt(i - 1) == 'a') return w.substring(0, i - 1) + "äu" + w.substring(i + 1);
-                return w.substring(0, i) + (c == 'a' ? 'ä' : c == 'o' ? 'ö' : 'ü') + w.substring(i + 1);
-            }
+    /** Plurals a learner could make of {@code w}; none that German spelling rules out (Zitronee, Bosss, Firmäer, Aügenblicke). */
+    static List<String> wrongPlurals(String w) {
+        Set<String> out = new LinkedHashSet<>();
+        String u = umlaut(w);
+        // the umlaut stands in the last syllable of the stem only (Fußballspiel: no Fußbällspiel)
+        if (!w.toLowerCase(Locale.ROOT).matches(".*(au|[aou])[^aeiouäöüy]*(e[lrn]?)?")) u = w;
+        if (w.matches(".*[aiouy]")) {                      // Sofa, Firma
+            out.add(w + "s");
+            out.add(w + "n");
+            out.add(w.substring(0, w.length() - 1) + "en");
+            return new ArrayList<>(out);
         }
-        return w;
+        boolean e = w.endsWith("e");
+        out.add(e ? w + "n" : w.matches(".*e[lr]") ? w + "n" : w + "en");
+        if (!e) {
+            out.add(w + "e");
+            out.add(w + "er");
+            out.add(u + "e");
+            out.add(u + "er");
+        } else if (!w.endsWith("ee")) out.add(w + "r");
+        if (!w.matches(".*(s|ß|z|x|sch)")) out.add(w + "s");
+        if (!w.endsWith("ee")) out.add(u);                 // zwei Kaffee is said too
+        return new ArrayList<>(out);
+    }
+
+    /** The noun with an umlaut (Haus → Häus), or itself: none on an ending (Computer) or next to another vowel (Toaster). */
+    private static String umlaut(String w) {
+        String u = WrongForms.umlaut(w);
+        for (int i = 0; i < w.length() && i < u.length(); i++) if (w.charAt(i) != u.charAt(i)) {
+            boolean au = u.startsWith("äu", i);
+            if (!au && i > 0 && "aeiou".indexOf(w.charAt(i - 1)) >= 0) return w;
+            break;
+        }
+        return u;
     }
 
     private List<String> verbsFor(String lesson) {
         List<String> all = GermanVerbs.practiceVerbs(), out = new ArrayList<>();
+        boolean high = lesson.equals("de-praeteritum");
         for (String v : all) {
-            if (v.contains(" ") || GermanVerbs.analyze(v) == null) continue;
+            if (v.contains(" ") || GermanVerbs.analyze(v) == null || IMPERSONAL.contains(v)) continue;
+            // everyday verbs only: ich ___ (genesen) teaches nothing at A1
+            String at = deLevels == null ? "A1" : deLevels.get(v);
+            if (at == null || at.compareTo(high ? "B1" : "A2") > 0) continue;
             GermanVerbs.Parts p = GermanVerbs.analyze(v);
             if (!p.sep.isEmpty() || !p.insep.isEmpty()) continue;
             boolean modal = GermanVerbs.isModal(v);
@@ -629,6 +801,13 @@ final class Exercises {
         }
         return out;
     }
+
+    /** Verbs without ich, du or wir: es regnet, es gelingt mir; and ones whose Perfekt or person is asked nowhere (müssen: hat gemusst). */
+    private static final Set<String> IMPERSONAL = new HashSet<>(Arrays.asList("regnen", "schneien", "gelingen", "misslingen", "geschehen",
+            "passieren", "klappen", "stattfinden", "gehören", "dauern", "kosten", "stimmen", "funktionieren", "hageln", "donnern", "blitzen",
+            "gelten", "scheinen", "schmecken", "ficken", "scheißen", "pissen", "kotzen", "bestehen", "wachsen", "brennen", "blühen",
+            "klingeln", "bedeuten", "enthalten", "entstehen", "reichen", "wehtun", "wirken", "platzen", "explodieren",
+            "regen", "sterben", "gleichen"));
 
     private Question germanFormQuestion(String lesson) {
         String v = any(verbsFor(lesson));
@@ -677,16 +856,25 @@ final class Exercises {
         String perf = c.tense("Perfect").forms[0];
         String pp = perf.substring(perf.lastIndexOf(' ') + 1);
         String stem = v.endsWith("en") ? v.substring(0, v.length() - 2) : v.substring(0, v.length() - 1);
-        Set<String> wrong = new LinkedHashSet<>(Arrays.asList("ge" + stem + "t", "ge" + stem + "en", c.tense("Simple past").forms[0], stem + "t"));
+        // spelled as German does: gebittet, not gebittt; geöffnt has an e too
+        String t = stem.matches(".*([td]|[^aeiouäöürlh][mn])") ? "et" : "t";
+        Set<String> wrong = new LinkedHashSet<>(Arrays.asList("ge" + stem + t, "ge" + stem + "en", c.tense("Simple past").forms[0], stem + t));
         wrong.remove(pp);
         List<String> wl = new ArrayList<>(wrong);
         Collections.shuffle(wl, rnd);
         return make(v + " → Partizip II: ___", "Perfekt", pp, wl, perf.replace("habe", "ich habe").replace("bin ", "ich bin "), lesson);
     }
 
+    /** Separable verbs that make no whole sentence without an object (Ich lade heute … ein). */
+    private static final Set<String> NEEDS_OBJECT = new HashSet<>(Arrays.asList("einladen", "aufmachen", "zumachen", "mitnehmen", "anrufen",
+            "mitbringen", "anziehen", "ausziehen", "anmachen", "ausmachen", "abholen", "ausfüllen", "vorstellen", "anbieten", "vorschlagen", "unterschreiben",
+            "abgeben", "zurückgeben", "ausgeben", "abschließen", "vorbereiten", "aufschreiben", "wegwerfen", "anschauen", "ansehen", "kennenlernen", "vorlesen",
+            "anprobieren", "herunterladen", "weitergeben", "einschalten", "ausschalten"));
+
     private Question separableQuestion(String lesson) {
         List<String> seps = new ArrayList<>();
         for (Grammar.Lesson l : grammar.of(Lang.DE)) if (l.id.equals("de-separable-verbs")) seps.addAll(l.words);
+        seps.removeIf(NEEDS_OBJECT::contains);
         String v = any(seps);
         if (v == null) return null;
         GermanVerbs.Parts p = GermanVerbs.analyze(v);
@@ -700,10 +888,8 @@ final class Exercises {
     }
 
     private Question englishPastQuestion(String lesson, boolean participle) {
-        List<String> verbs = new ArrayList<>(EnglishVerbs.irregularVerbs());
-        verbs.removeAll(HAS_REGULAR);
-        String v = any(verbs);
-        if (v == null) return null;
+        String v = any(EN_IRREGULAR);
+        if (participle && (v.equals("get") || v.equals("be"))) return null;     // got or gotten
         Conjugation c = EnglishVerbs.conjugate(v);
         if (c == null) return null;
         String past = c.tense("Simple past").forms[0];
@@ -724,25 +910,36 @@ final class Exercises {
             "fit", "bet", "broadcast", "dive", "sneak", "strive", "weave", "thrive", "mow", "sew", "swell", "show", "saw", "shear",
             "plead", "bid", "forecast", "spit", "string", "stink"));
 
-    private static String regular(String v) {
+    /** The irregular verbs of everyday English, each with one past only (not dream, learn: dreamed and dreamt). */
+    static final List<String> EN_IRREGULAR = Arrays.asList(("go see buy eat drink write read take give make come find lose meet pay say tell "
+            + "think know get have do break bring begin build catch choose cut draw drive fall feel fly forget hear hold keep leave lend put "
+            + "ride run sell send sing sit sleep speak spend stand steal swim teach throw understand wear win").split(" "));
+
+    static String regular(String v) {
         if (v.endsWith("e")) return v + "d";
+        // swimmed, getted, forgetted: the last consonant is doubled as in stopped
+        if (v.matches("[^aeiou]*[aeiou][bdgmnpt]") || v.matches("begin|forget")) return v + v.charAt(v.length() - 1) + "ed";
         if (v.endsWith("y") && v.length() > 2 && "aeiou".indexOf(v.charAt(v.length() - 2)) < 0) return v.substring(0, v.length() - 1) + "ied";
         return v + "ed";
     }
 
-    private static final List<String> EN_REGULAR = Arrays.asList("watch", "play", "work", "study", "wash", "live", "cook", "try",
-            "fix", "miss", "carry", "finish", "listen", "travel", "help", "teach", "go", "do", "have", "kiss", "push", "relax");
+    /** Everyday verbs with what makes a sentence of them (She ___ TV every day). */
+    static final String[][] EN_DAILY = {{"watch", "TV"}, {"play", "football"}, {"work", "in an office"}, {"study", "English"},
+            {"wash", "the dishes"}, {"cook", "dinner"}, {"fix", "bikes"}, {"miss", "the bus"}, {"carry", "a big bag"}, {"finish", "work at five"},
+            {"listen", "to music"}, {"travel", "by train"}, {"help", "at home"}, {"teach", "children"}, {"go", "to the gym"}, {"do", "the housework"},
+            {"have", "breakfast at seven"}, {"brush", "the dog"}, {"relax", "after work"}, {"try", "a new recipe"}, {"read", "the news"}};
 
     private Question englishThirdQuestion(String lesson) {
-        String v = any(EN_REGULAR);
+        String[] daily = EN_DAILY[rnd.nextInt(EN_DAILY.length)];
+        String v = daily[0];
         Conjugation c = EnglishVerbs.conjugate(v);
         String s = c.tense("Present").forms[2];
-        Set<String> wrong = new LinkedHashSet<>(Arrays.asList(v, v + "s", v + "es", c.tense("Present continuous").forms[2].substring(3)));
+        Set<String> wrong = new LinkedHashSet<>(Arrays.asList(v, "is " + v, "do " + v, c.tense("Present continuous").forms[2].substring(3)));
         wrong.remove(s);
         List<String> wl = new ArrayList<>(wrong);
         Collections.shuffle(wl, rnd);
-        String who = any(Arrays.asList("She", "He", "My brother", "It"));
-        return make(who + " ___ every day.  (" + v + ")", "present simple", s, wl, who + " " + s + " every day.", lesson);
+        String who = any(Arrays.asList("She", "He", "My brother", "My friend"));
+        return make(who + " ___ " + daily[1] + " every day.  (" + v + ")", "present simple", s, wl, who + " " + s + " " + daily[1] + " every day.", lesson);
     }
 
     // ================================================================== type the form, article, transform, listen
@@ -817,9 +1014,110 @@ final class Exercises {
             String gap = PracticeData.gap(plain, m);
             List<String> right = variants(part, l.lang);
             for (String also : l.practice.also(gap)) for (String v : variants(also, l.lang)) if (!right.contains(v)) right.add(v);
-            out.add(new Question(Question.TYPE, gap + (h.isEmpty() ? "" : "  (" + h + ")"), ex[1], right, 0, plain, l.id, "", h));
+            Question q = new Question(Question.TYPE, gap + (h.isEmpty() ? "" : "  (" + h + ")"), ex[1], right, 0, plain, l.id, "", h);
+            q.rule = typeRule(l, plain, m, h);
+            out.add(q);
         }
         return out;
+    }
+
+    /**
+     * Why the form typed in the gap {@code m} is the right one, for {@link GrammarWhy#reason}; "" when there is nothing to
+     * say or it is not sure (no reason is better than a wrong one).
+     */
+    private String typeRule(Grammar.Lesson l, String plain, int[] m, String hint) {
+        String part = plain.substring(m[0], m[1]), before = plain.substring(0, m[0]).trim(), prev = before.substring(before.lastIndexOf(' ') + 1);
+        String[] w = part.split(" ");
+        if (l.lang == Lang.DE && w.length == 2 && nouns != null && w[0].matches("(?i)der|die|das|den|dem|des|(ein|kein|mein|dein|sein|ihr|unser|eue?r)(e[mnrs]?)?")) {
+            String noun = bare(w[1]);
+            Nouns.Info n = noun.isEmpty() || !Character.isUpperCase(noun.charAt(0)) ? null : nouns.exact(noun);
+            if (n == null || n.genders.size() != 1 || n.pluralOnly) return "";
+            String art = w[0].toLowerCase(Locale.GERMAN);
+            boolean n_en = art.matches("den|.*en") && n.genders.get(0).equals("m");
+            // den Kunden, einen Löwen: one customer (Akkusativ) or, after a dative preposition, several
+            if (n_en && n.plurals.contains(noun) && !art.equals("einen") && !DE_DAT_PREP.contains(prev.toLowerCase(Locale.ROOT))) return "";
+            boolean plural = !noun.equals(n.noun) && !art.matches("dem|des|.*e[ms]|einen") && !(n_en && !n.plurals.contains(noun));
+            return settled(art.matches("d..") ? articleReason(art, noun, n, plural, prev) : formReason(w[0], noun, n, plural, prev), before, prev);
+        }
+        String verb = "";                                 // "do, look": look; "stören, Infinitiv Perfekt": stören
+        for (String h : hint.split(", ")) if (h.matches("\\p{Ll}+")) verb = h;
+        if (verb.isEmpty()) return "";
+        if (l.id.startsWith("en-plural")) return part.equals(verb) || part.contains(" ") ? "" : "Form: " + part + " = " + verb + ", plural";
+        for (int i = w.length - 1; i >= 0; i--) {
+            String x = bare(w[i]).toLowerCase(Locale.ROOT);
+            if (x.isEmpty() || x.equals(verb)) continue;
+            String label = l.lang == Lang.DE ? germanForm(l.id, verb, x, hint, plain, m, w.length) : englishForm(verb, x, before + (i == 0 ? "" : " " + String.join(" ", Arrays.copyOf(w, i))));
+            if (label != null) return "Form: " + x + " = " + verb + ", " + label;
+        }
+        return "";
+    }
+
+    /** {@code reason} with "Dativ or Genitiv" decided by the word before: das Auto der Mutter (Genitiv), Ich schenke der Mutter … (Dativ). */
+    private String settled(String reason, String before, String prev) {
+        if (!reason.contains("(Dativ or Genitiv)")) return reason;
+        String p = bare(prev);
+        boolean noun = !p.isEmpty() && Character.isUpperCase(p.charAt(0)) && nouns.exact(p) != null && !before.equals(prev);
+        return reason.replace("(Dativ or Genitiv)", noun ? "(Genitiv)" : "(Dativ)");
+    }
+
+    /**
+     * "Partizip II", "Präsens, du", "Konjunktiv II", "Imperativ, Sie" …: which form of the German verb {@code inf} the word
+     * is in the sentence; null when it is none, more than one, or not sure.
+     */
+    private static String germanForm(String lesson, String inf, String word, String hint, String plain, int[] m, int typed) {
+        Conjugation c = inf.equals("möchten") ? null : GermanVerbs.conjugate(inf);
+        if (c == null) return null;
+        GermanVerbs.Parts p = GermanVerbs.analyze(inf);
+        String perf = c.tense("Perfect").forms[0], after = plain.substring(m[1]).trim().replaceFirst("[^\\p{L}].*", "");
+        if (perf.substring(perf.lastIndexOf(' ') + 1).equals(word)) return finiteAs(c, p, word) ? null : "Partizip II";
+        String all = " " + plain.toLowerCase(Locale.GERMAN).replaceAll("[^\\p{L}]+", " ") + " ";
+        if (m[0] == 0 && typed == 1 && (after.equals("Sie") || lesson.contains("imperative"))) return after.equals("Sie") && !plain.trim().endsWith("?") && lesson.contains("imperative") ? "Imperativ, Sie" : null;
+        // reported or unreal: "er habe" is no Präsens, "du solltest" no Präteritum
+        boolean unreal = hint.contains("Konjunktiv") || lesson.contains("konjunktiv") || lesson.contains("conditional") || lesson.contains("irreal")
+                || lesson.contains("als-ob") || lesson.contains("reported") || lesson.contains("wish");
+        List<String> found = new ArrayList<>();
+        for (String t : new String[]{"Present", "Simple past"}) {
+            List<String> who = new ArrayList<>();
+            for (int i = 0; i < 6; i++) if (same(c.tense(t).forms[i], p, word)) who.add(GermanVerbs.PERSONS[i]);
+            if (who.isEmpty()) continue;
+            // a form of one person: only when that person is there ("er möchte" is not the ich form)
+            if (who.size() == 1 && who.get(0).matches("ich|du|ihr") && !all.contains(" " + who.get(0) + " ")) return null;
+            found.add((t.equals("Present") ? "Präsens" : "Präteritum") + (who.size() == 1 ? ", " + who.get(0) : ""));
+        }
+        if (unreal) return hint.contains("Konjunktiv II") && !hint.contains("Konjunktiv III") ? "Konjunktiv II" : hint.contains("Konjunktiv I") ? "Konjunktiv I" : null;
+        return found.size() == 1 ? found.get(0) : null;
+    }
+
+    private static boolean same(String form, GermanVerbs.Parts p, String word) {
+        return p != null && !p.sep.isEmpty() ? form.split(" ")[0].equals(word) : form.equals(word);
+    }
+
+    /** Whether a participle is a present or past form as well (ihr besucht, er bekommt / bekommen). */
+    private static boolean finiteAs(Conjugation c, GermanVerbs.Parts p, String word) {
+        for (String t : new String[]{"Present", "Simple past"}) for (String f : c.tense(t).forms) if (same(f, p, word)) return true;
+        return false;
+    }
+
+    /** What may stand between have / be and the participle: has already left, have you ever met. */
+    private static final Set<String> EN_BETWEEN = new HashSet<>(Arrays.asList("not", "never", "ever", "already", "just", "always", "recently",
+            "often", "also", "only", "probably", "still", "finally", "really", "been", "i", "you", "he", "she", "it", "we", "they", "yet", "being"));
+
+    /** "past simple", "past participle" (have or be stand before it in {@code upTo}), "he / she / it": the form of an English verb; or null. */
+    private static String englishForm(String base, String word, String upTo) {
+        Conjugation c = EnglishVerbs.conjugate(base);
+        if (c == null || base.equals("be")) return null;
+        String past = c.tense("Simple past").forms[0], pp = c.tense("Perfect").forms[0].substring(5);
+        if (word.equals(c.tense("Present").forms[2])) return "he / she / it";
+        if (word.equals(past) && word.equals(pp)) {
+            String clause = upTo.toLowerCase(Locale.ROOT).replace('’', '\'').replaceAll("(?s).*[,.;:!?]", "").trim();
+            String[] w = clause.split("[^\\p{L}']+");
+            for (int i = w.length - 1; i >= 0 && i >= w.length - 3; i--) {
+                if (w[i].matches("have|has|had|having|been|be|is|are|was|were|being|.+'(ve|s|re)|(has|have|had|is|are|was|were)n't")) return "past participle";
+                if (!EN_BETWEEN.contains(w[i])) break;
+            }
+            return w.length > 0 && w[w.length - 1].matches("i|you|he|she|it|we|they|who") ? "past simple" : null;
+        }
+        return word.equals(past) ? "past simple" : word.equals(pp) ? "past participle" : null;
     }
 
     /** The accepted answers: the answer, and in English also with its short forms written out (don't → do not) or the other way round. */
@@ -903,7 +1201,21 @@ final class Exercises {
             String word = bare(w[i]);
             if (word.isEmpty()) continue;
             boolean start = m[0] == 0 && i == 0;
-            String inf = lang == Lang.DE ? germanVerb(word, start) : englishVerb(word, i == 0 ? prev : bare(w[i - 1]).toLowerCase(Locale.ROOT), part);
+            String last = i == 0 ? prev : bare(w[i - 1]).toLowerCase(Locale.ROOT);
+            String inf = lang == Lang.DE ? germanVerb(word, start, w.length > 1 && part.matches(".*\\b(zu|hab\\w*|hat\\w*|hätte\\w*|sein|ist|war\\w*|w[ei]rd\\w*|w[uü]rde\\w*|worden|müssen|können|lassen|dürfen)\\b.*")
+                    && !word.matches("(?i)(viel|sein|mein|dein|kein|ein|ihr)(e[mnrs]?)?")) : englishVerb(word, last, part);
+            if (lang == Lang.EN && i > 0) {
+                String x = word.toLowerCase(Locale.ROOT);
+                // had read, would have come: a participle like the base form
+                if (inf == null && last.matches("have|has|had") && EnglishVerbs.isIrregular(x) && EnglishVerbs.participle(x).equals(x)) inf = x;
+                // used to live: live; does look: do and look (looks is as right without the do)
+                boolean base = x.length() > 2 && !EN_NOT_BASE.contains(x);
+                if (part.toLowerCase(Locale.ROOT).startsWith("used to ") && i == 2) best = null;
+                if (part.toLowerCase(Locale.ROOT).startsWith("used to ") && i == 2) inf = x;
+                if (w.length == 2 && base && last.matches("do|does|did") && inf == null) return "do, " + x;
+                // have done, been doing: do is the verb here
+                if (best != null && AUX.contains(best) && inf != null && x.matches("done|doing|had") && last.matches("have|has|had|been")) best = null;
+            }
             if (inf == null) continue;
             if (best == null || AUX.contains(best) && !AUX.contains(inf)) best = inf;
         }
@@ -949,18 +1261,33 @@ final class Exercises {
         return "";
     }
 
-    /** The infinitive of a German verb form in a sentence ("gearbeitet" → "arbeiten"), or null. */
-    private String germanVerb(String word, boolean sentenceStart) {
+    /** Words after do that are no verb of it (Neither did we). */
+    private static final Set<String> EN_NOT_BASE = new HashSet<>(Arrays.asList("you", "she", "they", "the", "not", "was", "were", "this", "that",
+            "his", "her", "its", "our", "your", "their", "any", "so"));
+
+    /** Adjectives that only look like a verb form (bekannt: no form of bekennen). */
+    private static final Set<String> DE_NOT_VERBS = new HashSet<>(Arrays.asList("bekannt", "verwandt", "beliebt", "berühmt", "geeignet", "gesamt", "gespannt",
+            "verschieden", "entfernt", "geduldig", "interessiert"));
+
+    /**
+     * The infinitive of a German verb form in a sentence ("gearbeitet" → "arbeiten"), or null. {@code more}: other words
+     * stand in the gap with it (gestört zu haben): then any verb of the word list counts, not only the everyday ones.
+     */
+    private String germanVerb(String word, boolean sentenceStart, boolean more) {
         if (word.isEmpty() || Character.isUpperCase(word.charAt(0)) && !sentenceStart) return null;
         String w = word.toLowerCase(Locale.GERMAN);
         if (!w.matches("[a-zäöüß]+")) return null;
         String inf;
         try {
-            inf = knownVerb(w) ? w : GermanVerbs.lemma(w);      // gefallen is a verb, not the participle of fallen
+            if (DE_NOT_VERBS.contains(w)) return null;
+            String sure = w.startsWith("ge") ? GermanVerbs.knownLemma(w) : null;      // gekommen: kommen, no verb of its own
+            inf = sure != null ? sure : knownVerb(w) ? w : GermanVerbs.lemma(w);      // gefallen is a verb, not the participle of fallen
+            // gekochte Eier: kochen
+            if (inf != null && inf.startsWith("ge") && deWords != null && !deWords.known(inf) && deWords.known(inf.substring(2))) return inf.substring(2);
         } catch (RuntimeException e) {
             return null;
         }
-        if (inf == null || !GermanVerbs.isKnownForm(w) && !knownVerb(inf)) return null;
+        if (inf == null || !GermanVerbs.isKnownForm(w) && !knownVerb(inf) && !(more && !inf.equals(w) && deWords != null && deWords.known(inf))) return null;
         Conjugation c = GermanVerbs.conjugate(inf);
         return c != null && hasForm(c, w) ? inf : null;
     }
@@ -1043,7 +1370,10 @@ final class Exercises {
                 if (!own.equals(art)) continue;
                 String prompt = plain.substring(0, at) + "___" + plain.substring(at + w[k].length());
                 Question q = article(prompt, ex[1], art, plural ? "die " + noun + " (Plural)" : own + " " + n.noun, l.id);
-                if (q != null) out.add(q);
+                if (q != null) {
+                    q.rule = articleReason(art, noun, n, plural, k > 0 ? w[k - 1] : "");
+                    out.add(q);
+                }
                 break;                                     // one gap per sentence
             }
         }
@@ -1157,10 +1487,14 @@ final class Exercises {
             if (part.contains(" ") || !part.matches("\\p{L}+")) continue;
             List<String> alts = new ArrayList<>();
             List<String> column = l.table.isEmpty() ? null : columnOf(l, part);
-            if (column != null) alts.addAll(column);
+            if (column != null) for (String x : column) {
+                if (x.contains("(")) continue;             // "(ein)hundert", "(machte)" are no sentence's words
+                // a cell's own capital (Mein in a table of titles) is not the sentence's; Sie, Ihr, Ihnen keep theirs
+                alts.add(m[0] > 0 && Character.isLowerCase(part.charAt(0)) && !x.matches("I|Sie|Ihr\\p{L}*|Ihnen") ? x.substring(0, 1).toLowerCase(Locale.ROOT) + x.substring(1) : x);
+            }
             else {
                 String lw = part.toLowerCase(Locale.ROOT);
-                String inf = l.lang == Lang.DE ? germanVerb(part, m[0] == 0) : englishVerb(part, "", part);
+                String inf = l.lang == Lang.DE ? germanVerb(part, m[0] == 0, false) : englishVerb(part, "", part);
                 Conjugation c = inf == null ? null : l.lang == Lang.DE ? GermanVerbs.conjugate(inf) : EnglishVerbs.conjugate(inf);
                 if (c != null) for (Conjugation.Tense t : c.tenses) {
                     boolean has = false;
@@ -1377,6 +1711,8 @@ final class Exercises {
     /** Prepositions that take the dative, or a place (wo?) with the dative: after them a feminine "der" is dative. */
     private static final Set<String> DE_DAT_PREP = new HashSet<>(Arrays.asList("aus", "bei", "mit", "nach", "seit", "von",
             "zu", "ab", "außer", "gegenüber", "in", "an", "auf", "hinter", "neben", "über", "unter", "vor", "zwischen"));
+    /** Prepositions with the accusative. */
+    private static final Set<String> DE_AKK_PREP = new HashSet<>(Arrays.asList("für", "ohne", "gegen", "durch", "um", "bis"));
     /** Prepositions with the genitive. */
     private static final Set<String> DE_GEN_PREP = new HashSet<>(Arrays.asList("wegen", "während", "trotz", "statt",
             "anstatt", "innerhalb", "außerhalb", "oberhalb", "unterhalb", "ungeachtet", "seitens", "mangels", "aufgrund",
@@ -1395,14 +1731,34 @@ final class Exercises {
         if (art.equals(nominative)) return "Article: " + (plural ? "die " + noun + " is plural" : nominative + " " + n.noun);
         String prep = before.replaceAll("[,;:]", "").toLowerCase(Locale.ROOT);
         String kase;
-        if (plural) kase = "der".equals(art) ? "Genitiv plural" : null;
+        if ("den".equals(art)) kase = plural ? "Dativ plural" : "Akkusativ";
+        else if ("dem".equals(art)) kase = "Dativ";
+        else if ("des".equals(art)) kase = "Genitiv";
+        else if (plural) kase = "der".equals(art) ? "Genitiv plural" : null;
         else if (DE_DAT_PREP.contains(prep)) kase = "Dativ";
         else if (DE_GEN_PREP.contains(prep)) kase = "Genitiv";
         else kase = "der".equals(art) && "f".equals(n.genders.get(0)) ? "Dativ or Genitiv" : null;
-        boolean own = DE_DAT_PREP.contains(prep) || DE_GEN_PREP.contains(prep);
+        boolean own = DE_DAT_PREP.contains(prep) || DE_GEN_PREP.contains(prep) || "den".equals(art) && !plural && DE_AKK_PREP.contains(prep);
         String here = (own ? prep + " " : "") + art + " " + noun;
         String what = plural ? noun + " is plural" : nominative + " " + n.noun + " is " + genderName(n.genders.get(0));
         return "Case: " + (own ? "" : "here ") + here + (kase == null ? "" : " (" + kase + ")") + " – " + what;
+    }
+
+    /** {@link #articleReason} for ein, kein, mein …: "Case: für meinen Bruder (Akkusativ) – der Bruder is masculine"; "" when its case is not sure. */
+    static String formReason(String word, String noun, Nouns.Info n, boolean plural, String before) {
+        String g = n.genders.get(0), prep = before.replaceAll("[,;:]", "").toLowerCase(Locale.ROOT);
+        String end = word.replaceFirst("(?i)^(ein|kein|mein|dein|sein|ihr|unser|euer|eur)", "");
+        boolean dat = DE_DAT_PREP.contains(prep), gen = DE_GEN_PREP.contains(prep), akk = DE_AKK_PREP.contains(prep);
+        String kase;
+        if (end.equals("en")) kase = plural ? "Dativ plural" : g.equals("m") ? "Akkusativ" : null;
+        else if (end.equals("em")) kase = plural || g.equals("f") ? null : "Dativ";
+        else if (end.equals("es")) kase = plural || g.equals("f") ? null : "Genitiv";
+        else if (end.equals("er")) kase = plural ? "Genitiv plural" : !g.equals("f") ? null : dat ? "Dativ" : gen ? "Genitiv" : "Dativ or Genitiv";
+        else kase = null;                                 // mein, meine: Nominativ and Akkusativ look the same
+        if (kase == null) return "";
+        boolean own = dat || gen || akk;
+        return "Case: " + (own ? prep + " " : "here ") + word + " " + noun + " (" + kase + ") – "
+                + (plural ? noun + " is plural" : Nouns.article(g) + " " + n.noun + " is " + genderName(g));
     }
 
     private static String genderName(String g) {
@@ -1431,6 +1787,21 @@ final class Exercises {
     private static final Set<String> EN_SUBJECTS = new HashSet<>(Arrays.asList("i", "you", "he", "she", "it", "we", "they", "who"));
 
     private static final Set<String> EN_HE = new HashSet<>(Arrays.asList("he", "she", "it"));
+
+    private static Map<String, String> pastForms;
+
+    /** The irregular past forms and their verbs (went → go), made once: conjugating every verb for every word took long. */
+    private static synchronized Map<String, String> pastForms() {
+        if (pastForms != null) return pastForms;
+        Map<String, String> m = new java.util.HashMap<>();
+        for (String v : EnglishVerbs.irregularVerbs()) {
+            Conjugation c = EnglishVerbs.conjugate(v);
+            if (c == null || v.equals("be") || v.equals("have") || v.equals("do") || HAS_REGULAR.contains(v)) continue;
+            String past = c.tense("Simple past").forms[0];
+            if (!past.equals(v) && !past.equals(regular(v))) m.putIfAbsent(past, v);
+        }
+        return pastForms = m;
+    }
 
     /** Wrong versions of a correct English sentence, each with what is wrong. */
     List<String[]> englishMistakes(String sentence) {
@@ -1477,17 +1848,12 @@ final class Exercises {
             if (b.length() < 3) continue;
             // "Turn left", "a bit cheaper", "I saw a saw": only after its subject is it surely the verb
             if (NOT_ONLY_PAST.contains(b) && (i == 0 || !EN_SUBJECTS.contains(w[i - 1].toLowerCase(Locale.ROOT)))) continue;
-            for (String v : EnglishVerbs.irregularVerbs()) {
-                Conjugation c = EnglishVerbs.conjugate(v);
-                if (c == null || v.equals("be") || v.equals("have") || v.equals("do") || HAS_REGULAR.contains(v)) continue;
-                if (c.tense("Simple past").forms[0].equals(b) && !b.equals(v) && !b.equals(regular(v))) {
-                    String[] x = w.clone();
-                    x[i] = w[i].replace(w[i].replaceAll("[.,!?]", ""), regular(v));
-                    out.add(new String[]{String.join(" ", x), "Irregular verb: " + v + " – " + b});
-                    i = w.length;
-                    break;
-                }
-            }
+            String v = pastForms().get(b);
+            if (v == null) continue;
+            String[] x = w.clone();
+            x[i] = w[i].replace(w[i].replaceAll("[.,!?]", ""), regular(v));
+            out.add(new String[]{String.join(" ", x), "Irregular verb: " + v + " – " + b});
+            break;
         }
         return out;
     }

@@ -528,7 +528,7 @@ cat: articles
 title.fa: جنس اسم و حرف تعریف: der، die، das
 title.en: Noun gender and articles: der, die, das
 title.de: Genus und Artikel: der, die, das
-keys: Artikel, article, gender, Genus, جنس, آرتیکل, der die das, ein eine, maskulin, feminin, neutral, bestimmt, unbestimmt, definite, indefinite, معین, نامعین, حرف تعریف, der die das را چطور بفهمم, فرق der و ein, کی ein و کی eine, جنس اسم در آلمانی, حرف تعریف چیست, حروف تعریف, حرف تعریف‌ها, articles, bestimmter Artikel, unbestimmter Artikel, مذکر, مؤنث, مونث, خنثی, مذکر و مونث در آلمانی
+keys: Artikel, article, gender, Genus, جنس, آرتیکل, der die das, ein eine, maskulin, feminin, neutral, bestimmt, unbestimmt, definite, indefinite, معین, نامعین, حرف تعریف, der die das را چطور بفهمم, فرق der و ein, کی ein و کی eine, جنس اسم در آلمانی, حرف تعریف چیست, حروف تعریف, حرف تعریف‌ها, articles, bestimmter Artikel, unbestimmter Artikel, مذکر, مؤنث, مونث, خنثی, مذکر و مونث در آلمانی, اسم, اسامی, noun, nouns, Nomen, Substantiv
 words: der, die, das, ein, eine
 tags: de-noun
 see: de-plural, de-nominative-accusative, de-negation, de-gender-endings, de-article-declension

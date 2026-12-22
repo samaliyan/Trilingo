@@ -17,11 +17,14 @@ import java.util.Map;
 import java.util.Random;
 
 /**
- * Today's grammar review: two or three questions from the lessons due for review (from Review, Learn and the
- * Grammar screen). Each shows the lesson's title and "Open lesson"; a wrong answer goes to "My mistakes".
+ * Today's grammar review: two questions from each of the lessons due longest (from Review, Learn and the Grammar
+ * screen), and more rounds of it while lessons are left ({@link #EXTRA_MORE}). Each shows the lesson's title and "Open lesson"; a wrong answer goes to "My mistakes".
  * When a lesson's questions are answered its review moves on like a lesson review ({@link GrammarProgress#reviewed}).
  */
 public final class GrammarReviewActivity extends Activity {
+    /** Another round after today's was done: the lessons still due. */
+    static final String EXTRA_MORE = "more";
+
     /** Kept while the app runs, so the next day's questions are not the same. */
     private static Exercises exercises;
 
@@ -35,6 +38,28 @@ public final class GrammarReviewActivity extends Activity {
     /** Per lesson: questions left, right answers, questions asked. */
     private final Map<String, int[]> perLesson = new LinkedHashMap<>();
     private int at, right;
+    /** The question shown was answered; all were, and the result is shown. */
+    private boolean answered, over;
+
+    /** What a new screen (dark mode, another font size) goes on with. */
+    @Override public Object onRetainNonConfigurationInstance() {
+        return questions.isEmpty() ? null : this;
+    }
+
+    /** Goes on where the screen before this one was: the same questions, from the one not answered yet. */
+    private boolean goOn(Object kept) {
+        if (!(kept instanceof GrammarReviewActivity)) return false;
+        GrammarReviewActivity old = (GrammarReviewActivity) kept;
+        questions.addAll(old.questions);
+        owners.addAll(old.owners);
+        perLesson.putAll(old.perLesson);
+        right = old.right;
+        at = old.at + (old.answered && !old.over ? 1 : 0);
+        if (old.over) result();
+        else if (at < questions.size()) show();
+        else done();
+        return true;
+    }
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
@@ -46,8 +71,9 @@ public final class GrammarReviewActivity extends Activity {
         TextView wait = ui.text(15, ui.sub, Ui.REGULAR);
         wait.setText(R.string.loading);
         page.content.addView(wait);
+        Object kept = getLastNonConfigurationInstance();
         Lexicon.load(this, () -> runOnUiThread(() -> {
-            if (!isDestroyed()) start();
+            if (!isDestroyed() && !goOn(kept)) start();
         }));
     }
 
@@ -71,7 +97,9 @@ public final class GrammarReviewActivity extends Activity {
             exercises = new Exercises(g, Lexicon.nouns(), Lexicon.germanLevels(), Lexicon.words(Lang.DE), new Random())
                     // this screen shows tap answers only (GrammarQuiz): no typing, listening or transform cards
                     .allow(Exercises.Question.CHOICE, Exercises.Question.ORDER, Exercises.Question.ARTICLE);
-        List<String> plan = progress.dailyPlan(allLessons(g), System.currentTimeMillis());
+        long now = System.currentTimeMillis();
+        List<String> plan = getIntent().getBooleanExtra(EXTRA_MORE, false) ? progress.plan(allLessons(g), now)
+                : progress.dailyPlan(allLessons(g), now);
         Map<String, Integer> count = new LinkedHashMap<>();
         for (String id : plan) count.merge(id, 1, Integer::sum);
         Map<String, List<Exercises.Question>> made = new HashMap<>();
@@ -83,7 +111,7 @@ public final class GrammarReviewActivity extends Activity {
             made.put(l.id, new ArrayList<>(qs));
             perLesson.put(l.id, new int[]{qs.size(), 0, 0});
         }
-        // in the order of the plan (the lesson due longest first; two questions of one lesson apart)
+        // in the order of the plan (the lesson due longest first, the two questions of one lesson apart)
         for (String id : plan) {
             List<Exercises.Question> qs = made.get(id);
             if (qs == null || qs.isEmpty()) continue;
@@ -103,10 +131,11 @@ public final class GrammarReviewActivity extends Activity {
         c.removeAllViews();
         boolean done = progress.dailyDone(System.currentTimeMillis());
         TextView t = ui.text(18, ui.text, Ui.MEDIUM);
-        t.setText(done ? R.string.gx_daily_done_today : R.string.gx_daily_nothing);
+        t.setText(!done ? R.string.gx_daily_nothing : left() > 0 ? R.string.gx_daily_done_more : R.string.gx_daily_done_today);
         t.setGravity(Gravity.CENTER);
         t.setPadding(ui.dp(16), ui.dp(40), ui.dp(16), 0);
         c.addView(t, Page.full());
+        more(c);
         TextView back = ui.pill(getString(R.string.gx_back_to_path), false);
         back.setOnClickListener(v -> finish());
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(48));
@@ -115,7 +144,34 @@ public final class GrammarReviewActivity extends Activity {
         c.addView(back, lp);
     }
 
+    /** Lessons still due for review. */
+    private int left() {
+        Grammar g = Lexicon.grammar();
+        return g == null ? 0 : progress.dueLessons(allLessons(g), System.currentTimeMillis()).size();
+    }
+
+    /** "7 more lessons are due for review." and the button for the next round; false when none is. */
+    private boolean more(LinearLayout c) {
+        int left = left();
+        if (left == 0) return false;
+        TextView t = ui.text(15, ui.sub, Ui.REGULAR);
+        t.setText(getResources().getQuantityString(R.plurals.gx_daily_left, left, left));
+        t.setGravity(Gravity.CENTER);
+        t.setPadding(ui.dp(16), ui.dp(16), ui.dp(16), 0);
+        c.addView(t, Page.full());
+        TextView go = ui.pill(getString(R.string.gx_daily_go_on), true);
+        go.setOnClickListener(Ui.once(v -> {
+            startActivity(new Intent(this, GrammarReviewActivity.class).putExtra(EXTRA_MORE, true));
+            finish();
+        }));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(50));
+        lp.topMargin = ui.dp(16);
+        c.addView(go, lp);
+        return true;
+    }
+
     private void show() {
+        answered = false;
         LinearLayout c = page.content;
         c.removeAllViews();
         Exercises.Question q = questions.get(at);
@@ -132,6 +188,8 @@ public final class GrammarReviewActivity extends Activity {
                 new GrammarQuiz.Answered() {
                     @Override public void answered(boolean ok, String given, String correct) {
                         long now = System.currentTimeMillis();
+                        answered = true;
+                        Store.notebook(GrammarReviewActivity.this).practiced(ok, now);        // the progress page counts it
                         if (ok) right++;
                         else progress.recordMistake(owner, GrammarQuiz.questionText(q), given, correct, now);
                         int[] s = perLesson.get(owner);
@@ -150,6 +208,7 @@ public final class GrammarReviewActivity extends Activity {
                         return () -> {
                             right++;
                             progress.rightAfterAll(GrammarQuiz.questionText(q));
+                            Store.notebook(GrammarReviewActivity.this).rightAfterAll(System.currentTimeMillis());
                             int[] s = perLesson.get(owner);
                             if (s == null) return;
                             s[1]++;
@@ -170,6 +229,12 @@ public final class GrammarReviewActivity extends Activity {
     private void done() {
         long now = System.currentTimeMillis();
         progress.dailyFinished(now);
+        result();
+    }
+
+    private void result() {
+        over = true;
+        long now = System.currentTimeMillis();
         LinearLayout c = page.content;
         c.removeAllViews();
         page.title.setText(R.string.gx_daily_title);
@@ -194,7 +259,8 @@ public final class GrammarReviewActivity extends Activity {
             lp.topMargin = ui.dp(24);
             c.addView(m, lp);
         }
-        TextView back = ui.pill(getString(R.string.gx_done), true);
+        boolean more = more(c);
+        TextView back = ui.pill(getString(R.string.gx_done), !more);
         back.setOnClickListener(v -> finish());
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(50));
         lp.topMargin = ui.dp(12);

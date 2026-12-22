@@ -1,5 +1,19 @@
 # Changelog
 
+## 2.06 — 2026-12-22
+
+- **Grammar questions are about the lesson and fair**:
+  - A set starts with the lesson's own rule, has at most one sentence to hear and one to put in order, and uses each sentence once.
+  - In questions from a table the wrong answers are forms of the same word (bliebe, blieb, bleibte), so the first letter no longer gives the answer away. Verbs and nouns are everyday ones of the level.
+  - After a mistake the reason is the reason for this question: the form and its verb, the article with its case, the ending of the plural. A note that does not fit is not shown.
+  - "Put the words in order" no longer shows the last word by its full stop. Where two orders are right ("Morgen fahre ich …", "Ich fahre morgen …") the first word keeps its capital, so that the one asked for is clear; elsewhere the capital is gone. Words already placed stay when the phone is turned.
+  - Numbers to write as words are shown in digits first (23), and wrong options are forms the language could have (no "Zitronee", "swimed").
+- **Long lessons ask sooner**: examples and a question come after every three cards of explanation. "Try again" brings new questions, and a lesson left at "Almost there" goes on at its questions.
+- **A lesson keeps its questions** when "Explain in" is changed and the phone is turned; before, the answers were lost.
+- **Reviews of grammar lessons are honest**: a review counts as passed with two thirds right, stars come only from a full set, and the day's review goes on when more is due. Answers in lessons count on the progress page.
+- **The grammar search understands questions and plurals**: «سوال» and «سؤال», «افعال جداشدنی», "how to use some and any", "wann benutzt man sein"; a typing slip is forgiven, and the lessons of the chosen language come first.
+- **Grammar reference**: A1, A2, B1 and B2 / C1 at the top go straight to the level; the search and the place on the page are kept; nothing is cut with large text.
+
 ## 2.05 — 2026-12-22
 
 - **The grammar lessons were checked rule by rule** (222 lessons, German and English): wrong and incomplete rules are put right, missing exceptions added, and lessons no longer contradict each other.

@@ -1767,8 +1767,8 @@ public class FeatureTest {
         // a backup's grammar progress never lowers a lesson's best result
         GrammarProgress mine = new GrammarProgress(null), theirs = new GrammarProgress(null);
         mine.finish("l", 10, 10, t);
-        theirs.finish("l", 5, 10, t - 40 * GrammarProgress.DAY);
-        theirs.finish("l", 5, 10, t - 30 * GrammarProgress.DAY);      // a review passed: it got further
+        theirs.finish("l", 7, 10, t - 40 * GrammarProgress.DAY);
+        theirs.finish("l", 7, 10, t - 30 * GrammarProgress.DAY);      // a review passed: it got further
         ok(theirs.get("l").rank() > mine.get("l").rank(), "the backup's copy got further");
         mine.merge(theirs.toJson());
         eq(10, mine.get("l").best, "the better result is kept");

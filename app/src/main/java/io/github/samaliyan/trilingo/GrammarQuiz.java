@@ -328,10 +328,12 @@ final class GrammarQuiz {
                 for (TextView t : chips) t.setClickable(false);
                 built.setClickable(false);
                 String given = String.join(" ", placed);
-                boolean ok = given.equals(q.explain);
+                boolean ok = Exercises.ordered(q, given);
                 built.setTextColor(ok ? green(ui) : ui.danger);
-                if (ok) Feel.right(built);
-                else Feel.wrong(built);
+                if (ok) {
+                    built.setText(q.explain);          // with its capital and full stop
+                    Feel.right(built);
+                } else Feel.wrong(built);
                 done.answered(ok, given, q.explain);
             }
         };

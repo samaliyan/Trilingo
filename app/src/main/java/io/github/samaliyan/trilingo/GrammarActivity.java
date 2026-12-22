@@ -147,12 +147,27 @@ public final class GrammarActivity extends Activity {
         root.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
         setContentView(root);
 
-        String q = saved == null ? getIntent().getStringExtra(EXTRA_QUERY) : null;
+        // made anew (dark mode, the process ended): what was searched for, and the same place on the page
+        String q = saved == null ? getIntent().getStringExtra(EXTRA_QUERY) : saved.getString("query");
+        int at = saved == null ? 0 : saved.getInt("scroll", 0);
         if (q != null) search.setText(q);
         render();
+        Lexicon.load(this, () -> {
+            // what the search compares is made now, not at the first letter typed
+            Grammar loaded = Lexicon.grammar();
+            if (loaded != null) new Thread(loaded::prepareSearch, "grammar-search").start();
+        });
         Lexicon.load(this, () -> runOnUiThread(() -> {
-            if (!isDestroyed()) render();
+            if (isDestroyed()) return;
+            render();
+            if (at > 0) scroll.post(() -> scroll.scrollTo(0, at));
         }));
+    }
+
+    @Override protected void onSaveInstanceState(Bundle out) {
+        super.onSaveInstanceState(out);
+        out.putString("query", search.getText().toString());
+        out.putInt("scroll", scroll.getScrollY());
     }
 
     @Override protected void onRestart() {
@@ -182,7 +197,7 @@ public final class GrammarActivity extends Activity {
             path(g, explain);
             return;
         }
-        List<Grammar.Lesson> found = Lexicon.searchGrammar(q);
+        List<Grammar.Lesson> found = Lexicon.searchGrammar(q, store.grammarLang());
         if (found.isEmpty()) {
             note(getString(R.string.grammar_nothing), getString(R.string.grammar_nothing_hint));
             return;
@@ -209,6 +224,8 @@ public final class GrammarActivity extends Activity {
         List<Grammar.Lesson> all = g.of(store.grammarLang());
         // the lesson to go on with is outlined on the path; the plan for today (and the streak) is in Learn
         String current = p.continueId(all);
+        LinearLayout levels = levelChips(all, current);
+        list.addView(levels, Page.full(ui.dp(8), 0));
         View sug = suggestionCard(g, p, explain, now);
         if (sug != null) list.addView(sug, Page.full(ui.dp(10), 0));
         List<Grammar.Lesson> both = new ArrayList<>(g.of(Lang.DE));
@@ -217,6 +234,10 @@ public final class GrammarActivity extends Activity {
         if (daily > 0) list.addView(smallRow(GrammarBadge.of(GrammarBadge.Kind.CLOCK, GrammarViews.orange(ui)),
                 getResources().getQuantityString(R.plurals.gx_daily_questions, daily, daily), getString(R.string.gx_daily_note),
                 v -> startActivity(new android.content.Intent(this, GrammarReviewActivity.class))), Page.full(ui.dp(10), 0));
+        int left = daily > 0 ? 0 : p.dueLessons(both, now).size();          // today's round is done, lessons are left
+        if (left > 0) list.addView(smallRow(GrammarBadge.of(GrammarBadge.Kind.CLOCK, GrammarViews.orange(ui)),
+                getResources().getQuantityString(R.plurals.gx_daily_left_row, left, left), getString(R.string.gx_daily_note),
+                v -> startActivity(new android.content.Intent(this, GrammarReviewActivity.class).putExtra(GrammarReviewActivity.EXTRA_MORE, true))), Page.full(ui.dp(10), 0));
         list.addView(exerciseTiles());
         list.addView(smallRow(Icons.of(Icons.Kind.TABLE, ui.accent), getString(R.string.cheat_title), getString(R.string.cheat_row_note),
                 v -> startActivity(new android.content.Intent(this, CheatSheetActivity.class))), Page.full(ui.dp(8), 0));
@@ -231,9 +252,41 @@ public final class GrammarActivity extends Activity {
             if (ls.isEmpty()) continue;
             int done = 0;
             for (Grammar.Lesson l : ls) if (p.done(l.id)) done++;
-            list.addView(levelHeader(part, done, ls, p));
+            View header = levelHeader(part, done, ls, p);
+            list.addView(header);
+            View chip = levels.findViewWithTag(part[0]);
+            if (chip != null) chip.setOnClickListener(v -> {
+                hideKeyboard();
+                scroll.smoothScrollTo(0, header.getTop());
+                header.sendAccessibilityEvent(android.view.accessibility.AccessibilityEvent.TYPE_VIEW_FOCUSED);
+            });
             for (int i = 0; i < ls.size(); i++) list.addView(pathRow(ls.get(i), i, ls.size(), p, current, explain, now));
         }
+    }
+
+    /** A1 · A2 · B1 · B2 / C1: a tap goes to that level's lessons (B1 was about eighty rows down). The level of the next lesson is filled. */
+    private LinearLayout levelChips(List<Grammar.Lesson> all, String current) {
+        LinearLayout row = new LinearLayout(this);
+        String now = "";
+        for (Grammar.Lesson l : all) if (l.id.equals(current)) now = l.level;
+        for (int i = 0; i < PARTS.length; i++) {
+            boolean on = Arrays.asList(PARTS[i]).contains(now);
+            String name = String.join(" / ", PARTS[i]);
+            TextView t = ui.text(14, on ? ui.accent : ui.text, Ui.MEDIUM);
+            t.setText(name);
+            t.setTag(PARTS[i][0]);
+            t.setContentDescription(getString(R.string.level_jump_desc, name));
+            t.setGravity(Gravity.CENTER);
+            t.setMinHeight(ui.dp(48));
+            t.setPadding(ui.dp(4), 0, ui.dp(4), 0);
+            t.setBackground(ui.ripple(on ? ui.outline(ui.accentSoft, ui.accent, 14) : ui.outline(ui.surface, ui.line, 14), 14));
+            t.setClickable(true);
+            t.setFocusable(true);
+            LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, i == PARTS.length - 1 ? 1.4f : 1);
+            if (i > 0) p.leftMargin = ui.dp(8);
+            row.addView(t, p);
+        }
+        return row;
     }
 
     /** The menu of the top bar: Find my level, My mistakes, today's grammar review. */
@@ -259,16 +312,24 @@ public final class GrammarActivity extends Activity {
         i.setImageDrawable(icon);
         i.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         r.addView(i, new LinearLayout.LayoutParams(ui.dp(22), ui.dp(22)));
-        TextView t = ui.line(15, ui.text, Ui.MEDIUM);
+        TextView t = ui.text(15, ui.text, Ui.MEDIUM), n = ui.text(13, ui.sub, Ui.REGULAR);
         t.setText(title);
+        n.setText(note);
         LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
         tp.leftMargin = ui.dp(12);
-        r.addView(t, tp);
-        TextView n = ui.line(13, ui.sub, Ui.REGULAR);
-        n.setText(note);
-        LinearLayout.LayoutParams np = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        np.leftMargin = ui.dp(8);
-        r.addView(n, np);
+        if (getResources().getConfiguration().fontScale > 1.2f) {
+            // large text: the note under the title, both whole (side by side they were cut)
+            LinearLayout both = new LinearLayout(this);
+            both.setOrientation(LinearLayout.VERTICAL);
+            both.addView(t, Page.full());
+            both.addView(n, Page.full(ui.dp(2), 0));
+            r.addView(both, tp);
+        } else {
+            r.addView(t, tp);
+            LinearLayout.LayoutParams np = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            np.leftMargin = ui.dp(8);
+            r.addView(n, np);
+        }
         r.setContentDescription(title + ", " + note);
         r.setClickable(true);
         r.setFocusable(true);
@@ -401,7 +462,8 @@ public final class GrammarActivity extends Activity {
         title.setGravity(Gravity.CENTER);
         frame.addView(title, Page.full(ui.dp(6), 0));
         TextView facts = ui.text(15, ui.text, Ui.REGULAR);
-        facts.setText(getString(R.string.gx_cert_facts, c.lessons, c.stars, c.maxStars));
+        facts.setText(c.known == 0 ? getString(R.string.gx_cert_facts, c.lessons, c.stars, c.maxStars)
+                : getResources().getQuantityString(R.plurals.gx_cert_known, c.known, c.known, c.lessons - c.known, c.lessons, c.stars, c.maxStars));
         facts.setGravity(Gravity.CENTER);
         facts.setLineSpacing(0, 1.3f);
         frame.addView(facts, Page.full(ui.dp(10), 0));
@@ -410,7 +472,8 @@ public final class GrammarActivity extends Activity {
         when.setGravity(Gravity.CENTER);
         frame.addView(when, Page.full(ui.dp(8), 0));
         v.addView(frame, Page.full());
-        String share = getString(R.string.gx_cert_share, langName, c.level, c.lessons, c.stars, c.maxStars, date);
+        String share = c.known == 0 ? getString(R.string.gx_cert_share, langName, c.level, c.lessons, c.stars, c.maxStars, date)
+                : getString(R.string.gx_cert_share_known, langName, c.level, c.lessons - c.known, c.known, date);
         new android.app.AlertDialog.Builder(this, ui.dialogTheme())
                 .setView(v)
                 .setPositiveButton(R.string.gx_share, (d, w) -> {
@@ -436,7 +499,7 @@ public final class GrammarActivity extends Activity {
         FrameLayout left = new FrameLayout(this);
         left.addView(new PathLine(this, i > 0, i < count - 1), new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         int green = GrammarViews.green(ui);
-        left.addView(node(p.node(l.id, current, now), i + 1, p.stars(l.id)),
+        left.addView(node(p.node(l.id, current, now), i + 1),
                 new FrameLayout.LayoutParams(ui.dp(48), ui.dp(48), Gravity.CENTER));
         row.addView(left, new LinearLayout.LayoutParams(ui.dp(48), ViewGroup.LayoutParams.MATCH_PARENT));
 
@@ -458,7 +521,7 @@ public final class GrammarActivity extends Activity {
             texts.addView(sub, Page.full(ui.dp(4), 0));
         }
         card.addView(texts, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-        StringBuilder desc = new StringBuilder(l.title(explain)).append(", ").append(l.level);
+        StringBuilder desc = new StringBuilder(nodeText(p.node(l.id, current, now), i + 1, p.stars(l.id))).append(": ").append(l.title(explain)).append(", ").append(l.level);
         if (due) {
             TextView chip = ui.line(11, GrammarViews.orangeText(ui), Ui.MEDIUM);
             chip.setText(R.string.grammar_review_due);
@@ -467,13 +530,10 @@ public final class GrammarActivity extends Activity {
             LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             cp.leftMargin = ui.dp(8);
             card.addView(chip, cp);
-            desc.append(", ").append(getString(R.string.grammar_review_due));
         }
         if (done) {
             boolean mastered = p.mastered(l.id);
             int stars = mastered ? 3 : p.stars(l.id);
-            desc.append(", ").append(getString(R.string.grammar_lesson_done_desc));
-            if (mastered) desc.append(", ").append(getString(R.string.gx_mastered));
             if (stars > 0) {
                 TextView st = ui.line(12, green, Ui.MEDIUM);
                 st.setText(LessonCards.starText(stars));
@@ -481,13 +541,13 @@ public final class GrammarActivity extends Activity {
                 LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
                 sp.leftMargin = ui.dp(8);
                 card.addView(st, sp);
-                desc.append(", ").append(getString(R.string.grammar_stars_desc, stars));
             }
-        } else if (cur) {
-            desc.append(", ").append(getString(R.string.grammar_lesson_current_desc));
-        }
-        card.setContentDescription(desc.toString());
-        card.setOnClickListener(Ui.once(v -> {
+        } else if (cur && s != null && s.inProgress()) desc.append(", ").append(getString(R.string.grammar_in_progress, s.pos, s.cards));
+        // the circle and the card are one thing to tap, and one stop for TalkBack
+        card.setDuplicateParentStateEnabled(true);
+        left.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
+        row.setContentDescription(desc.toString());
+        row.setOnClickListener(Ui.once(v -> {
             hideKeyboard();
             if (due) GrammarViews.openReview(this, l);
             else GrammarViews.open(this, l);
@@ -508,9 +568,9 @@ public final class GrammarActivity extends Activity {
     /**
      * A lesson's circle on the path, with its number inside: grey (not started), outlined in the accent colour
      * (the lesson to continue), light green with a tick badge (done), solid green with a tick badge (mastered),
-     * orange with a clock badge (review due). Says its state in words.
+     * orange with a clock badge (review due).
      */
-    private View node(GrammarProgress.Node state, int number, int stars) {
+    private View node(GrammarProgress.Node state, int number) {
         FrameLayout box = new FrameLayout(this);
         FrameLayout circle = new FrameLayout(this);
         int green = GrammarViews.green(ui), white = ui.dark ? ui.bg : 0xFFFFFFFF;
@@ -557,16 +617,18 @@ public final class GrammarActivity extends Activity {
             badge.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
             box.addView(badge, new FrameLayout.LayoutParams(ui.dp(19), ui.dp(19), Gravity.BOTTOM | Gravity.END));
         }
-        String desc;
-        switch (state) {
-            case MASTERED: desc = getString(R.string.gx_node_mastered, number); break;
-            case READ: desc = stars > 0 ? getResources().getQuantityString(R.plurals.gx_node_done_stars, stars, number, stars) : getString(R.string.gx_node_done, number); break;
-            case DUE: desc = getString(R.string.gx_node_due, number); break;
-            case CURRENT: desc = getString(R.string.gx_node_current, number); break;
-            default: desc = getString(R.string.gx_node_todo, number);
-        }
-        box.setContentDescription(desc);
         return box;
+    }
+
+    /** "Lesson 3, done, 2 stars": what the circle shows, in words (the row says it, with the title). */
+    private String nodeText(GrammarProgress.Node state, int number, int stars) {
+        switch (state) {
+            case MASTERED: return getString(R.string.gx_node_mastered, number);
+            case READ: return stars > 0 ? getResources().getQuantityString(R.plurals.gx_node_done_stars, stars, number, stars) : getString(R.string.gx_node_done, number);
+            case DUE: return getString(R.string.gx_node_due, number);
+            case CURRENT: return getString(R.string.gx_node_current, number);
+            default: return getString(R.string.gx_node_todo, number);
+        }
     }
 
     /** The vertical line that joins the circles of the path (from the row above, to the row below). */
@@ -595,7 +657,7 @@ public final class GrammarActivity extends Activity {
         LinearLayout row = new LinearLayout(this);
         row.setPadding(0, ui.dp(10), 0, ui.dp(2));
         String[] labels = {getString(R.string.practice), getString(R.string.find_mistake), getString(R.string.check_sentence)};
-        Icons.Kind[] icons = {Icons.Kind.PEN, Icons.Kind.CHECK, Icons.Kind.TABLE};
+        Icons.Kind[] icons = {Icons.Kind.PEN, Icons.Kind.CHECK, Icons.Kind.PROOF};
         for (int i = 0; i < 3; i++) {
             LinearLayout t = ui.actionTile(icons[i], labels[i]);
             final int k = i;

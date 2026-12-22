@@ -527,7 +527,7 @@ why.fa: کشور Schweiz حرف تعریف دارد و بعد از aus حالت 
 why.en: Schweiz has an article, and aus takes the dative: aus der Schweiz.
 why.de: Schweiz hat einen Artikel, und aus steht mit Dativ: aus der Schweiz.
 right: Am Sonntag gehe ich zu meiner Tante. | یکشنبه پیش عمه‌ام می‌روم.
-wrong: Am Sonntag gehe ich in meine Tante.
+wrong: Am Sonntag gehe ich nach meiner Tante.
 wrong: Am Sonntag gehe ich zu meine Tante.
 why.fa: وقتی پیش کسی می‌رویم، zu می‌گوییم و بعد از آن Dativ می‌آید: zu meiner Tante.
 why.en: Going to a person is zu + dative: zu meiner Tante.
@@ -538,6 +538,7 @@ wrong: Ich komme gerade von Zahnarzt.
 why.fa: وقتی از پیش کسی می‌آییم، von می‌گوییم. شکل کوتاه von dem کلمه‌ی vom است.
 why.en: Coming from a person is von, and von + dem becomes vom.
 why.de: Woher? Bei Personen steht von, und von + dem wird zu vom.
+also: Ich komme ___. | aus Iran
 
 === de-es-gibt-man
 also: Heute ___ Fisch. | gibt's
@@ -582,6 +583,17 @@ also: Das Zimmer kostet ___ Euro. | dreihundertundfünfzig
 also: Das kostet ___. | vier Euro und fünfzig Cent | vier Euro fünfzig Cent | viereinhalb Euro
 also: Der Kaffee kostet ___. | zwei Euro und zwanzig Cent | zwei Euro zwanzig Cent
 hint: Ich bin ___ geboren. | 1990, als Wort
+hint: Ich bin ___ Jahre alt. | 23, als Wort
+hint: Das kostet ___. | 4,50 €, als Wort
+hint: Wir haben ___ Kinder. | 2, als Wort
+hint: Ich wohne in der Goethestraße ___. | 17, als Wort
+hint: Der Bus Nummer ___ fährt zum Bahnhof. | 21, als Wort
+hint: In meinem Kurs sind ___ Leute. | 16, als Wort
+hint: Das Zimmer kostet ___ Euro. | 350, als Wort
+hint: Mein Vater ist ___. | 58, als Wort
+hint: Wie alt sind Sie? – Ich bin ___. | 42, als Wort
+hint: Der Kaffee kostet ___. | 2,20 €, als Wort
+hint: Ein Brötchen kostet ___. | 0,65 €, als Wort
 also: Ich bin ___ geboren. | im Jahr neunzehnhundertneunzig
 also: Mein Vater ist ___. | achtundfünfzig Jahre alt
 also: Wie alt sind Sie? – Ich bin ___. | zweiundvierzig Jahre alt
@@ -1457,6 +1469,7 @@ wrong: Ja, ich gern mitkomme.
 why.fa: فعل mitkommen جداشدنی است. بخش komme در جایگاه دوم است و mit آخر جمله.
 why.en: mitkommen is separable: komme in position 2, mit at the end.
 why.de: mitkommen ist trennbar: komme auf Position 2, mit am Ende.
+also: ___ wir am Samstag ins Kino gehen? | Sollen
 
 === de-health
 also: Ich gehe heute ___. | zur Ärztin | zum Doktor
@@ -1806,7 +1819,7 @@ right: Die Post ist heute zu. | پست امروز بسته است.
 wrong: Die Bost ist heute zu.
 why.fa: کلمه‌ی Post با p شروع می‌شود که فوت محکمی دارد. حرف b فوت ندارد.
 why.en: Post starts with p, said with a strong breath; b has no breath.
-why.de: Post beginnt mit p, mit viel Luft; b spricht man ohne Luft.
+why.de: Post beginnt mit p, mit viel Luft; b spricht man ohne Hauch.
 right: Das Rad ist kaputt. | دوچرخه خراب است.
 wrong: Das Rat ist kaputt.
 why.fa: آخر کلمه «ت» شنیده می‌شود، ولی در جمع d را می‌شنویم: Räder. پس Rad را با d می‌نویسیم.

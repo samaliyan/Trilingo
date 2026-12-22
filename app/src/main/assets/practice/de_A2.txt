@@ -687,25 +687,26 @@ why.de: Nach oder ist die zweite Frage gebaut wie die erste: erst das Verb, dann
 right: Ich dusche und dann mache ich Frühstück. | دوش می‌گیرم و بعد صبحانه درست می‌کنم.
 wrong: Ich dusche und dann ich mache Frühstück.
 wrong: Ich dusche und dann Frühstück ich mache.
-why.fa: کلمه‌ی und در ترتیب جمله حساب نمی‌شود، ولی dann جایگاه اول است. پس فعل درست بعد از dann می‌آید.
+why.fa: کلمه‌ی und در ترتیب جمله حساب نمی‌شود، ولی dann جایگاه اول است. پس فعل بلافاصله بعد از dann می‌آید.
 why.en: und takes no position, but dann does; so the verb comes right after dann.
 why.de: und zählt nicht als Position, aber dann schon; also steht das Verb direkt nach dann.
 
 also: Das Hotel ist schön, ___ teuer. | jedoch | doch
 also: Ich habe Hunger, ___ der Kühlschrank ist leer. | doch | jedoch
+also: Ich nehme ein Taxi, ___ es regnet. | weil | da
 
 === de-deshalb-trotzdem
 right: Ich bin krank, deshalb bleibe ich im Bett. | مریضم، برای همین در رختخواب می‌مانم.
 wrong: Ich bin krank, deshalb ich bleibe im Bett.
 wrong: Ich bin krank, deshalb ich im Bett bleibe.
-why.fa: کلمه‌ی deshalb جایگاه اول را می‌گیرد، پس فعل درست بعد از آن می‌آید.
+why.fa: کلمه‌ی deshalb جایگاه اول را می‌گیرد، پس فعل بلافاصله بعد از آن می‌آید.
 why.en: deshalb takes the first position, so the verb comes right after it.
 why.de: deshalb steht auf Position 1, also kommt das Verb direkt danach.
 
 right: Es ist kalt. Trotzdem trägt er keine Jacke. | هوا سرد است. با این حال کاپشن نمی‌پوشد.
 wrong: Es ist kalt. Trotzdem er trägt keine Jacke.
 wrong: Es ist kalt. Obwohl trägt er keine Jacke.
-why.fa: کلمه‌ی trotzdem جمله‌ی اصلی می‌سازد و فعل درست بعد از آن می‌آید. ولی obwohl جمله‌ی وابسته می‌سازد.
+why.fa: کلمه‌ی trotzdem جمله‌ی اصلی می‌سازد و فعل بلافاصله بعد از آن می‌آید. ولی obwohl جمله‌ی وابسته می‌سازد.
 why.en: Trotzdem starts a main clause and the verb follows it; obwohl starts a subordinate clause.
 why.de: Trotzdem beginnt einen Hauptsatz, und das Verb folgt direkt; obwohl beginnt einen Nebensatz.
 
@@ -1091,7 +1092,7 @@ why.de: Nach möchte steht der Infinitiv ohne zu: bezahlen.
 also: Ich ___ einen Kaffee. | hätte gerne
 also: Ich ___ ein Kilo Tomaten. | hätte gerne
 hint: ___ Sie das bitte wiederholen? | können, höflich
-hint: Ich ___ einen Kaffee. | haben, höflich
+hint: Ich ___ einen Kaffee. | haben + gern, höflich
 hint: ___ du mir kurz helfen? | werden, höflich
 hint: ___ ich bitte die Rechnung haben? | können, höflich
 hint: Es ___ schön, wenn du kommen würdest. | sein, Konjunktiv II

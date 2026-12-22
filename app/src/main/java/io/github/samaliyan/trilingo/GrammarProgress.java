@@ -14,8 +14,9 @@ import java.util.TreeSet;
 /**
  * How far the learner is in each grammar lesson: the card to continue at, done, the best result, when it was
  * finished and when it comes back for review (after 1, 3, 7 and 21 days; a review is the lesson's questions
- * again). Also the lesson that "Check a sentence" suggests after a mistake, the grammar day streak (days with a
- * lesson card finished or a grammar review answered), the daily grammar review (2–3 questions from lessons due),
+ * again, passed with two thirds right). Also the lesson that "Check a sentence" suggests after a mistake, the
+ * grammar day streak (days with a grammar question answered or a lesson finished), the daily grammar review (two
+ * questions from each of the lessons due longest, a few lessons at a time),
  * the "My mistakes" notebook (wrong answers, until answered right twice) and the data of a level's certificate.
  * Kept in a file (grammar.json), included in the backup. Pure Java.
  */
@@ -36,8 +37,10 @@ final class GrammarProgress {
         int best = -1, of;
         /** When it was first finished, last opened, last reviewed; when it is due again (0: no review planned). */
         long completed, opened, reviewed, next;
-        /** Reviews passed (index into {@link #REVIEW_DAYS}). */
+        /** Reviews passed (index into {@link #REVIEW_DAYS}; one back after a review not passed). */
         int stage;
+        /** The last review was not passed: the lesson is not "mastered" until one is. */
+        boolean weak;
         /** The seed the run's questions were made with, so the same questions come back with their answers. */
         long seed;
 
@@ -141,7 +144,8 @@ final class GrammarProgress {
     /** At card {@code pos} of {@code cards}, with the answers so far to the questions made with {@code seed}. */
     void at(String id, int pos, int cards, String answers, long seed) {
         State s = state(id);
-        if (pos > s.pos) addDay(now());                  // a card was finished: a grammar day
+        // a card after an answer: a grammar day (turning over the first cards alone is none)
+        if (pos > s.pos && answers != null && (answers.indexOf('1') >= 0 || answers.indexOf('0') >= 0)) addDay(now());
         s.pos = pos;
         s.cards = cards;
         s.answers = answers == null ? "" : answers;
@@ -152,8 +156,9 @@ final class GrammarProgress {
     /**
      * The lesson's last card was reached with {@code right} of {@code of} answers right. The first time it
      * becomes done and comes back tomorrow; a review (or the lesson again once due) moves the next review
-     * further when at least half was right, else it comes back after the same time. Without questions
-     * ({@code of} 0) nothing is scored: the review stage stays and the best result is kept.
+     * further when it was passed ({@link #passed}), else one step back and soon again. Without questions
+     * ({@code of} 0) nothing is scored: the review stage stays and the best result is kept. The best result is
+     * one of a whole set: the three questions of a review do not replace the eight of the lesson.
      */
     void finish(String id, int right, int of, long now) {
         State s = state(id);
@@ -165,12 +170,12 @@ final class GrammarProgress {
             s.next = Progress.dueFrom(now, now + REVIEW_DAYS[0] * DAY);
         } else if (review) {
             s.reviewed = now;
-            if (of > 0 && right * 2 >= of) s.stage++;
-            s.next = s.stage >= REVIEW_DAYS.length ? 0 : Progress.dueFrom(now, now + REVIEW_DAYS[s.stage] * DAY);
+            if (of > 0) moveOn(s, passed(right, of), now);
+            else s.next = Progress.dueFrom(now, now + REVIEW_DAYS[s.stage] * DAY);
         } else if (s.next == 0 && s.stage < REVIEW_DAYS.length) {
             s.next = Progress.dueFrom(now, now + REVIEW_DAYS[s.stage] * DAY);     // read in an earlier version, now done here: reviews start
         }
-        if (of > 0 && (s.best < 0 || s.of <= 0 || right * s.of > s.best * of)) {
+        if (of > 0 && (s.best < 0 || s.of <= 0 || of * 4 >= s.of * 3 && right * s.of > s.best * of)) {
             s.best = right;
             s.of = of;
         }
@@ -179,6 +184,22 @@ final class GrammarProgress {
         s.seed = 0;
         addDay(now);
         save();
+    }
+
+    /** A review is passed with two thirds right (2 of 2, 2 of 3, 6 of 8): half may be luck. */
+    static boolean passed(int right, int of) {
+        return of > 0 && right * 3 >= of * 2;
+    }
+
+    /** Days until a lesson comes back after a review not passed, at most. */
+    static final int AGAIN_DAYS = 3;
+
+    /** After a review: passed, the next one is further; not passed, one step back and asked again within three days. */
+    private static void moveOn(State s, boolean pass, long now) {
+        s.weak = !pass;
+        s.stage = pass ? s.stage + 1 : Math.max(0, s.stage - 1);
+        s.next = s.stage >= REVIEW_DAYS.length ? 0
+                : Progress.dueFrom(now, now + (pass ? REVIEW_DAYS[s.stage] : Math.min(AGAIN_DAYS, REVIEW_DAYS[s.stage])) * DAY);
     }
 
     /**
@@ -255,11 +276,11 @@ final class GrammarProgress {
 
     /**
      * Done with all answers right (three stars) or at least 90 % right (a lesson marked as known, without a
-     * result, is not mastered).
+     * result, is not mastered), and the last review passed.
      */
     boolean mastered(String id) {
         State s = lessons.get(id);
-        if (s == null || !s.done || s.best < 0 || s.of <= 0) return false;
+        if (s == null || !s.done || s.best < 0 || s.of <= 0 || s.weak) return false;
         return LessonCards.stars(s.best, s.of) == 3 || s.best * 10 >= s.of * 9;
     }
 
@@ -349,23 +370,37 @@ final class GrammarProgress {
 
     // ------------------------------------------------------------------ the daily grammar review
 
-    /** Questions of the daily review at most. */
-    static final int DAILY = 3;
+    /** Questions about each lesson in the daily review: one lucky tap is not enough to put it off. */
+    static final int PER_LESSON = 2;
     /** The day the daily review was last finished (a day number, {@link Long#MIN_VALUE}: never). */
     long dailyDay = Long.MIN_VALUE;
 
-    /**
-     * Today's grammar review: the lesson of each question (2–3 questions) from the lessons due, the one due
-     * longest first (one lesson due: two questions of it). Empty when nothing is due or it was done today.
-     */
-    List<String> dailyPlan(List<Grammar.Lesson> all, long now) {
-        List<String> out = new ArrayList<>();
-        if (dailyDone(now)) return out;
+    /** The lessons due for review, the one due longest first; each once. */
+    List<String> dueLessons(List<Grammar.Lesson> all, long now) {
         List<String> ids = new ArrayList<>();
         for (Grammar.Lesson l : all) if (due(l.id, now) && !ids.contains(l.id)) ids.add(l.id);
         ids.sort((a, b) -> Long.compare(lessons.get(a).next, lessons.get(b).next));
-        for (int i = 0; i < Math.min(DAILY, ids.size()); i++) out.add(ids.get(i));
-        if (out.size() == 1) out.add(out.get(0));
+        return ids;
+    }
+
+    /** Lessons in one round of the review when {@code due} are due: three, up to five when many wait. */
+    static int round(int due) {
+        return Math.min(due, due > 9 ? 5 : due > 3 ? 4 : 3);
+    }
+
+    /** Today's grammar review ({@link #plan}), empty when it was done today. */
+    List<String> dailyPlan(List<Grammar.Lesson> all, long now) {
+        return dailyDone(now) ? new ArrayList<>() : plan(all, now);
+    }
+
+    /**
+     * A round of the grammar review: the lesson of each question. The lessons due longest, each twice, its two
+     * questions apart (a b c a b c). Empty when nothing is due.
+     */
+    List<String> plan(List<Grammar.Lesson> all, long now) {
+        List<String> ids = dueLessons(all, now), out = new ArrayList<>();
+        ids = ids.subList(0, round(ids.size()));
+        for (int i = 0; i < PER_LESSON; i++) out.addAll(ids);
         return out;
     }
 
@@ -382,19 +417,17 @@ final class GrammarProgress {
 
     /**
      * Questions of a due lesson were answered in a short review ({@code right} of {@code of}): like a lesson
-     * review, the next review moves further when at least half was right, else it comes back after the same
-     * time. The lesson's best result (its stars) stays: a few questions are not the lesson. A lesson not due
+     * review, the next review moves further when it was passed ({@link #passed}), else it is soon asked again. The lesson's best result (its stars) stays: a few questions are not the lesson. A lesson not due
      * is left as it is.
      */
     void reviewed(String id, int right, int of, long now) {
         State s = lessons.get(id);
         addDay(now);
         if (s != null && s.done && s.next > 0 && now >= s.next && of > 0) {
-            before = new long[]{s.reviewed, s.next, s.stage};
+            before = new long[]{s.reviewed, s.next, s.stage, s.weak ? 1 : 0};
             beforeId = id;
             s.reviewed = now;
-            if (right * 2 >= of) s.stage++;
-            s.next = s.stage >= REVIEW_DAYS.length ? 0 : Progress.dueFrom(now, now + REVIEW_DAYS[s.stage] * DAY);
+            moveOn(s, passed(right, of), now);
         }
         save();
     }
@@ -410,6 +443,7 @@ final class GrammarProgress {
         s.reviewed = before[0];
         s.next = before[1];
         s.stage = (int) before[2];
+        s.weak = before[3] == 1;
         before = null;
         reviewed(id, right, of, now);
     }
@@ -555,13 +589,15 @@ final class GrammarProgress {
         final Lang lang;
         /** When its last lesson was finished. */
         final long date;
-        final int lessons, stars, maxStars;
+        /** All its lessons; {@code known} of them were only marked as known ("Find my level"), not done here. */
+        final int lessons, known, stars, maxStars;
 
-        Certificate(String level, Lang lang, long date, int lessons, int stars) {
+        Certificate(String level, Lang lang, long date, int lessons, int known, int stars) {
             this.level = level;
             this.lang = lang;
             this.date = date;
             this.lessons = lessons;
+            this.known = known;
             this.stars = stars;
             this.maxStars = lessons * 3;
         }
@@ -581,13 +617,14 @@ final class GrammarProgress {
     Certificate certificate(String level, Lang lang, List<Grammar.Lesson> ls) {
         if (!allDone(ls)) return null;
         long date = 0;
-        int stars = 0;
+        int stars = 0, known = 0;
         for (Grammar.Lesson l : ls) {
             State s = lessons.get(l.id);
             date = Math.max(date, s.completed);
             stars += stars(l.id);
+            if (s.best < 0) known++;
         }
-        return new Certificate(level, lang, date, ls.size(), stars);
+        return new Certificate(level, lang, date, ls.size(), known, stars);
     }
 
     // ------------------------------------------------------------------ totals (the Progress screen)
@@ -677,7 +714,7 @@ final class GrammarProgress {
                     .append(",\"b\":").append(s.best).append(",\"of\":").append(s.of)
                     .append(",\"done\":").append(s.completed).append(",\"open\":").append(s.opened)
                     .append(",\"rev\":").append(s.reviewed).append(",\"next\":").append(s.next)
-                    .append(",\"st\":").append(s.stage).append(",\"seed\":").append(Json.quote(Long.toString(s.seed))).append('}');
+                    .append(",\"st\":").append(s.stage).append(s.weak ? ",\"w\":1" : "").append(",\"seed\":").append(Json.quote(Long.toString(s.seed))).append('}');
         }
         return b.append("}}").toString();
     }
@@ -726,6 +763,7 @@ final class GrammarProgress {
             s.reviewed = (long) Json.num(x, "rev", 0);
             s.next = (long) Json.num(x, "next", 0);
             s.stage = Math.max(0, Math.min(REVIEW_DAYS.length, (int) Json.num(x, "st", 0)));
+            s.weak = Json.num(x, "w", 0) == 1;
             try {
                 s.seed = Json.str(x, "seed") == null ? 0 : Long.parseLong(Json.str(x, "seed"));
             } catch (NumberFormatException bad) {
@@ -736,8 +774,9 @@ final class GrammarProgress {
     }
 
     /**
-     * Adds a backup's progress: a lesson missing here is added, a lesson both have keeps the state that got
-     * further (done before not done, then more reviews, a better result, a later card). Nothing is removed.
+     * Adds a backup's progress: a lesson missing here is added, a lesson both have keeps the state that was
+     * reviewed last, or else the one that got further (done before not done, then more reviews, a better result,
+     * a later card). Nothing is removed.
      * The grammar days of both count for the streak (the best streak is the higher one), and the mistakes of
      * both are kept (one per question, the newer).
      */
@@ -754,9 +793,13 @@ final class GrammarProgress {
                 lessons.put(e.getKey(), theirs);
                 continue;
             }
-            State win = theirs.rank() > mine.rank() ? theirs : mine, lose = win == theirs ? mine : theirs;
+            boolean later = mine.done && theirs.done && mine.reviewed != theirs.reviewed
+                    ? theirs.reviewed > mine.reviewed : theirs.rank() > mine.rank();
+            State win = later ? theirs : mine, lose = later ? mine : theirs;
             // the better result and the first finish are kept, whichever copy got further (stars never go down)
-            if (lose.best >= 0 && (win.best < 0 || (long) lose.best * Math.max(1, win.of) > (long) win.best * Math.max(1, lose.of))) {
+            // as in finish(): the three questions of a review do not replace the eight of the lesson
+            if (lose.best >= 0 && (win.best < 0 || lose.of * 4 >= win.of * 3
+                    && (long) lose.best * Math.max(1, win.of) > (long) win.best * Math.max(1, lose.of))) {
                 win.best = lose.best;
                 win.of = lose.of;
             }

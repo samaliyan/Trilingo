@@ -178,7 +178,9 @@ final class PluralDrill {
                 {"Kaktus", "Kakteen", "Kaktusse"}, {"Lexikon", "Lexika", "Lexiken"}, {"Bank", "Bänke", "Banken"},
                 {"Balkon", "Balkone", "Balkons"}, {"Park", "Parks", "Parke"}, {"Test", "Tests", "Teste"},
                 {"Saldo", "Salden", "Saldos"}, {"Espresso", "Espressos", "Espressi"}, {"Cello", "Cellos", "Celli"},
-                {"Klima", "Klimas", "Klimata"}, {"Zirkus", "Zirkusse"}, {"Mechanismus", "Mechanismen"}};
+                {"Klima", "Klimas", "Klimata"}, {"General", "Generale", "Generäle"},
+                {"Toast", "Toasts", "Toaste"}, {"Sauna", "Saunen", "Saunas"}, {"Stau", "Staus", "Staue"}, {"Couch", "Couchs", "Couches", "Couchen"},
+                {"Ding", "Dinge", "Dinger"}, {"Kerl", "Kerle", "Kerls"}, {"Zirkus", "Zirkusse"}, {"Mechanismus", "Mechanismen"}};
         for (String[] t : two) ALSO.put(t[0], java.util.Arrays.copyOfRange(t, 1, t.length));
     }
 

@@ -434,8 +434,8 @@ also: Should we ___ an umbrella? | bring
 also: The bus ___ be here in five minutes. | ought to | will probably
 also: What ___ I wear to the interview? | shall
 also: You ___ apologise. | should | had better
-also: You ___ drink more water. | ought to
-also: You ___ work so much. | ought not to | oughtn't to
+also: You ___ drink more water. | ought to | had better
+also: You ___ work so much. | ought not to | oughtn't to | had better not
 also: ___ leave now – it's getting dark. | We should | We ought to
 also: ___ we take an umbrella? | Shall
 
@@ -963,6 +963,7 @@ also: When I ___ school, I'm going to study medicine. | leave | have finished
 also: ___ I arrive, I'll text you. | Once | The moment | The minute
 also: ___ I finish school, I'm going to study medicine. | Once | After
 also: ___ we eat, we'll go for a walk. | Once
+also: I'll send you a message ___ the film ends. | once | as soon as | after
 
 === en-adjective-prepositions
 right: I'm afraid of spiders. | از عنکبوت می‌ترسم.
@@ -1086,3 +1087,4 @@ why.en: Away from a surface is off, with double f, directly before the place: of
 why.de: Von einer Fläche weg heißt off, mit zwei f, direkt vor dem Ort: off the table.
 
 hint: The dog jumped ___ the wall. | to the other side
+also: We walked ___ the river after dinner. | by | beside

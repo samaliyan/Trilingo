@@ -284,11 +284,11 @@ final class Lexicon {
         return g != null && g.isAbout(lesson, word, nouns, lesson.lang == Lang.DE ? de : en);
     }
 
-    /** Lessons for what is typed in the grammar search. */
-    static List<Grammar.Lesson> searchGrammar(String query) {
+    /** Lessons for what is typed in the grammar search, those of {@code first} (the chosen tab) before equally good ones. */
+    static List<Grammar.Lesson> searchGrammar(String query, Lang first) {
         Grammar g = grammar;
         if (g == null) return new ArrayList<>();
-        return g.search(query, nouns, de, en);
+        return g.search(query, nouns, de, en, first);
     }
 
     /**

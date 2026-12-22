@@ -371,7 +371,7 @@ public final class ClassPlanTest {
             List<String> p = ClassPlan.pluralChoices(w, new java.util.Random(k.number), nouns);
             if (p == null) continue;
             asked++;
-            // a plural the noun data has too is right, not wrong (die Couchs beside die Couches)
+            // a plural the noun data has too is right, not wrong (die Lifte beside die Lifts)
             Nouns.Info info = nouns.lookup(w.bare());
             if (info != null) for (String x : p.subList(1, p.size()))
                 ok(!info.isPlural(x.substring(4)), w.de + ": " + x + " is a plural in the noun data");
@@ -385,14 +385,15 @@ public final class ClassPlanTest {
         }
         ok(asked > 400, "most nouns of the plan get plural questions: " + asked);
         // the data's other plural, numbers' plurals and words of their own: never offered
-        Nouns couchs = new Nouns(Arrays.asList("Couch\tf:Couchs", "Paprika\tf:Paprika"));
+        Nouns lifts = new Nouns(Arrays.asList("Lift\tm:Lifte", "Paprika\tf:Paprika"));
         for (long s = 0; s < 30; s++) {
-            List<String> cc = ClassPlan.pluralChoices(new ClassBook.Word("die Couch", "", "", "Couches", ""), new java.util.Random(s), couchs);
-            ok(cc != null && !cc.contains("die Couchs"), "die Couch: Couchs is right too " + cc);
-            List<String> pp = ClassPlan.pluralChoices(new ClassBook.Word("die Paprika", "", "", "Paprikas", ""), new java.util.Random(s), couchs);
+            List<String> cc = ClassPlan.pluralChoices(new ClassBook.Word("der Lift", "", "", "Lifts", ""), new java.util.Random(s), lifts);
+            ok(cc != null && !cc.contains("die Lifte"), "der Lift: Lifte is right too " + cc);
+            ok(ClassPlan.pluralChoices(new ClassBook.Word("die Couch", "", "", "Couches", ""), new java.util.Random(s)) == null, "die Couch: more than one plural, not asked");
+            List<String> pp = ClassPlan.pluralChoices(new ClassBook.Word("die Paprika", "", "", "Paprikas", ""), new java.util.Random(s), lifts);
             ok(pp == null || !pp.contains("die Paprika"), "die Paprika: Paprika is right too " + pp);
             List<String> t = ClassPlan.pluralChoices(new ClassBook.Word("der Toast", "", "", "Toasts", ""), new java.util.Random(s));
-            ok(t != null && !t.contains("die Toaster") && !t.contains("die Toaste"), "der Toast: no Toaster " + t);
+            ok(t == null || !t.contains("die Toaster") && !t.contains("die Toaste"), "der Toast: no Toaster " + t);
             List<String> kf = ClassPlan.pluralChoices(new ClassBook.Word("der Kaffee", "", "", "Kaffees", ""), new java.util.Random(s));
             ok(kf == null || !kf.contains("die Kaffee"), "zwei Kaffee: no Kaffee " + kf);
         }

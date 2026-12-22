@@ -729,7 +729,15 @@ public final class LearnTest {
         ok(!order.isEmpty(), "word order questions");
         for (Exercises.Question q : order) {
             eq(Exercises.Question.ORDER, q.type, "type");
-            List<String> sorted = new ArrayList<>(q.options), want = Exercises.orderWords(q.explain);
+            // the tiles: no full stop; a capital that tells the first word only where another part could stand first
+            ok(q.options.stream().noneMatch(w -> w.matches(".*[.!?]")), "no tile shows the end: " + q.options);
+            String joined = String.join(" ", q.options), start = Exercises.orderWords(q.explain).get(0);
+            boolean either = q.explain.matches(".*(?i)\\b(heute|morgen|nach|in|am|um|jetzt|jeden|dann|weil|wenn|dass|oft|mit|zu|im|zum|zur|seit|immer|leider|hier|bitte|auf)\\b.*");
+            ok(either || start.matches("[^A-ZÄÖÜ].*") || !q.options.contains(start) || GermanVerbs.lemma(start) == null, "nor the first word: " + q.options + " / " + start);
+            ok(!Exercises.ordered(q, joined) && Exercises.ordered(q, q.explain) && Exercises.ordered(q, q.explain.replaceAll("[.!?]$", "").toLowerCase()), "checked without them");
+            List<String> sorted = new ArrayList<>(), want = new ArrayList<>();
+            for (String w : q.options) sorted.add(w.toLowerCase());
+            for (String w : Exercises.orderWords(q.explain)) want.add(w.toLowerCase().replaceAll("[.!?]$", ""));
             Collections.sort(sorted);
             Collections.sort(want);
             eq(want, sorted, "same words as the sentence");

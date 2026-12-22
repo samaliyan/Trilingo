@@ -86,6 +86,7 @@ public final class PracticeActivity extends Activity {
                 current.addAll(kept.questions);
                 given = kept.given;
                 setId = keptId;
+                restorePlaced(saved, placing);
                 answered = 0;
                 right = 0;
                 render(lesson());
@@ -93,8 +94,32 @@ public final class PracticeActivity extends Activity {
         }));
     }
 
+    /** "Put the words in order": the words placed so far, for each question. */
+    private final java.util.HashMap<Integer, ArrayList<String>> placing = new java.util.HashMap<>();
+
+    /** Reads what a screen saved under "placing" into {@code into}. */
+    @SuppressWarnings("unchecked")
+    static void restorePlaced(Bundle saved, java.util.Map<Integer, ArrayList<String>> into) {
+        Object kept = saved == null ? null : saved.getSerializable("placing");
+        if (kept instanceof java.util.Map) into.putAll((java.util.Map<Integer, ArrayList<String>>) kept);
+    }
+
+    /** The words placed before the card was drawn again: in the sentence, and gone from the words to tap. */
+    static void showPlaced(List<String> placed, List<TextView> chips, TextView built) {
+        if (placed.isEmpty()) return;
+        List<TextView> free = new ArrayList<>(chips);
+        for (String w : placed) for (TextView t : free) if (t.getText().toString().equals(w)) {
+            t.setVisibility(View.INVISIBLE);
+            t.setClickable(false);
+            free.remove(t);
+            break;
+        }
+        built.setText(String.join(" ", placed));
+    }
+
     @Override protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
+        out.putSerializable("placing", new java.util.HashMap<>(placing));
         if (setId != 0) out.putLong("set", setId);
     }
 
@@ -122,6 +147,7 @@ public final class PracticeActivity extends Activity {
         boolean mistakes = MODE_MISTAKES.equals(getIntent().getStringExtra(EXTRA_MODE));
         Grammar.Lesson l = lesson();
         current.clear();
+        placing.clear();
         if (mistakes && l == null) current.addAll(ex.mistakesUpTo(lang(), getIntent().getStringExtra(EXTRA_LEVEL), N));
         else if (mistakes) current.addAll(ex.mistakes(lang(), l, N));
         else if (l != null) current.addAll(ex.practice(l, N));
@@ -440,7 +466,8 @@ public final class PracticeActivity extends Activity {
         b.addView(built, Page.full(ui.dp(10), 0));
         Flow words = new Flow(this, ui.dp(8));
         b.addView(words, Page.full(ui.dp(10), 0));
-        List<String> placed = new ArrayList<>();
+        ArrayList<String> placed = placing.containsKey(qi) ? placing.get(qi) : new ArrayList<>();
+        placing.put(qi, placed);
         List<TextView> chips = new ArrayList<>();
         Runnable[] refresh = new Runnable[1];
         refresh[0] = () -> {
@@ -450,8 +477,9 @@ public final class PracticeActivity extends Activity {
                 given[qi] = String.join(" ", placed);
                 for (TextView t : chips) t.setClickable(false);
                 built.setClickable(false);
-                boolean ok = String.join(" ", placed).equals(q.explain);
+                boolean ok = Exercises.ordered(q, String.join(" ", placed));
                 built.setTextColor(ok ? ui.good : ui.danger);
+                if (ok) built.setText(q.explain);          // with its capital and full stop
                 if (ok) Feel.right(built);
                 else {
                     Feel.wrong(built);
@@ -488,9 +516,10 @@ public final class PracticeActivity extends Activity {
             refresh[0].run();
         });
         built.setContentDescription(getString(R.string.order_desc));
+        if (given[qi] == null) showPlaced(placed, chips, built);
         if (given[qi] != null) {                       // shown again (a rotation): the order given
-            boolean ok = given[qi].equals(q.explain);
-            built.setText(given[qi]);
+            boolean ok = Exercises.ordered(q, given[qi]);
+            built.setText(ok ? q.explain : given[qi]);
             built.setClickable(false);
             built.setTextColor(ok ? ui.good : ui.danger);
             for (TextView t : chips) {

@@ -100,16 +100,18 @@ public final class GrammarExtrasTest {
         eq(null, p.mistake("Q1"), "one kept before others goes too");
         ok(p.mistake("Q3") != null && p.mistake("Q2") != null, "the others stay");
 
-        // the daily review: one of two right moves it on, none does not
+        // the daily review: two of two right move it on, fewer do not
         GrammarProgress.State s = p.state("de-y");
         s.done = true;
         s.stage = 1;
         s.next = T0 + DAY;
         long next = s.next, now = T0 + 2 * DAY;
         p.reviewed("de-y", 0, 2, now);
-        eq(1, s.stage, "none right: the same time again");
-        p.reviewedAfterAll("de-y", 1, 2, now);
-        eq(2, s.stage, "one right after all: further");
+        eq(0, s.stage, "none right: one step back");
+        ok(s.weak && s.next == Progress.dueFrom(now, now + DAY), "asked again the next day");
+        p.reviewedAfterAll("de-y", 2, 2, now);
+        eq(2, s.stage, "right after all: further");
+        ok(!s.weak, "and not weak any more");
         ok(s.next > now && s.next != next, "and due again later");
         long kept = s.next;
         p.reviewedAfterAll("de-y", 2, 2, now);
@@ -169,17 +171,19 @@ public final class GrammarExtrasTest {
         t.active(T0 + 20 * 3_600_000L);                          // 23:30 Tehran
         t.active(T0 + 21 * 3_600_000L);                          // 00:30 Tehran, the next day
         eq(2, t.streak(T0 + 21 * 3_600_000L), "the phone's time zone decides the day");
-        // a lesson card finished counts; going back or opening at the same card does not
+        // a card counts once a question was answered; reading the first cards or going back does not
         GrammarProgress c = fresh(UTC);
         long[] now = {T0 + 5_000};
         c.clock = () -> now[0];
         c.at("x", 0, 8, "");
         eq(0, c.streak(now[0]), "opening a lesson at its first card is not a grammar day");
-        c.at("x", 1, 8, "");
-        eq(1, c.streak(now[0]), "a card finished: a grammar day");
+        c.at("x", 1, 8, "---");
+        eq(0, c.streak(now[0]), "a card turned over without an answer: no grammar day");
+        c.at("x", 2, 8, "1--");
+        eq(1, c.streak(now[0]), "a question answered: a grammar day");
         now[0] += DAY;
-        c.at("x", 1, 8, "");
-        c.at("x", 0, 8, "");
+        c.at("x", 2, 8, "1--");
+        c.at("x", 0, 8, "1--");
         eq(1, c.streak(now[0]), "back a card: not counted (yesterday still counts)");
         ok(!c.activeToday(now[0]), "nothing today yet");
         c.finish("x", 2, 3, now[0]);
@@ -264,7 +268,11 @@ public final class GrammarExtrasTest {
         p.finish("a1-2", 3, 3, T0 + 2000);
         p.finish("a1-3", 3, 3, T0 + 3000);
         List<String> plan = p.dailyPlan(ls, T0 + 2 * DAY);
-        eq(Arrays.asList("a1-0", "a1-1", "a1-2"), plan, "four due: three questions, the one due longest first");
+        eq(Arrays.asList("a1-0", "a1-1", "a1-2", "a1-3", "a1-0", "a1-1", "a1-2", "a1-3"), plan,
+                "four due: two questions of each, apart, the one due longest first");
+        eq(Arrays.asList(0, 1, 3, 4, 4, 5, 5), Arrays.asList(GrammarProgress.round(0), GrammarProgress.round(1), GrammarProgress.round(3),
+                GrammarProgress.round(4), GrammarProgress.round(9), GrammarProgress.round(10), GrammarProgress.round(80)),
+                "a round: three lessons, up to five when many wait");
         // answering moves the review on like a lesson review, the stars stay
         int stars = p.stars("a1-1");
         p.reviewed("a1-1", 1, 1, T0 + 2 * DAY);
@@ -273,10 +281,15 @@ public final class GrammarExtrasTest {
         eq(stars, p.stars("a1-1"), "one right question does not give three stars");
         eq(T0 + 2 * DAY, p.get("a1-1").reviewed, "when reviewed");
         p.reviewed("a1-0", 0, 2, T0 + 2 * DAY);
-        eq(0, p.get("a1-0").stage, "wrong: the same stage");
-        eq(T0 + 3 * DAY, p.get("a1-0").next, "back after the same time (1 day)");
+        eq(0, p.get("a1-0").stage, "wrong: the first stage stays the first");
+        eq(T0 + 3 * DAY, p.get("a1-0").next, "back the next day");
+        ok(p.mastered("a1-2"), "all right in the lesson: mastered");
         p.reviewed("a1-2", 1, 2, T0 + 2 * DAY);
-        eq(1, p.get("a1-2").stage, "half right is enough");
+        eq(0, p.get("a1-2").stage, "half right may be luck: not passed");
+        ok(!p.mastered("a1-2") && p.stars("a1-2") == 3, "not mastered for now, the stars stay");
+        // the lessons not in today's round are left for another one
+        eq(Arrays.asList("a1-3"), p.dueLessons(ls, T0 + 2 * DAY + 1), "one lesson left today");
+        eq(Arrays.asList("a1-3", "a1-3"), p.plan(ls, T0 + 2 * DAY + 1), "and its questions");
         long next = p.get("a1-1").next;
         p.reviewed("a1-1", 1, 1, T0 + 2 * DAY + 5);
         eq(next, p.get("a1-1").next, "not due any more: nothing changes");
@@ -419,6 +432,7 @@ public final class GrammarExtrasTest {
         eq("A2", c.level, "its level");
         eq(Lang.DE, c.lang, "its language");
         eq(4, c.lessons, "its lessons");
+        eq(1, c.known, "one of them only marked as known, not done");
         eq(3 + 2 + 1, c.stars, "its stars");
         eq(12, c.maxStars, "stars at most");
         eq(T0 + 3 * DAY, c.date, "the day its last lesson was done");
@@ -548,7 +562,7 @@ public final class GrammarExtrasTest {
         p.finish(g.of(Lang.EN).get(0).id, 3, 3, T0 + 1);
         List<Grammar.Lesson> both = new ArrayList<>(g.of(Lang.DE));
         both.addAll(g.of(Lang.EN));
-        eq(Arrays.asList(g.of(Lang.DE).get(0).id, g.of(Lang.EN).get(0).id), p.dailyPlan(both, T0 + DAY + 5), "both languages in the review");
+        eq(Arrays.asList(g.of(Lang.DE).get(0).id, g.of(Lang.EN).get(0).id), p.dueLessons(both, T0 + DAY + 5), "both languages in the review");
     }
 
     static void fileAndBackup() throws IOException {

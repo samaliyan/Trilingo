@@ -550,7 +550,7 @@ why.de: weder … noch ist schon negativ, also steht kein nicht im Satz.
 right: Je mehr ich übe, desto besser spreche ich. | هرچه بیشتر تمرین می‌کنم، بهتر حرف می‌زنم.
 wrong: Je mehr ich übe, desto besser ich spreche.
 wrong: Je mehr übe ich, desto besser spreche ich.
-why.fa: در بخش je فعل آخر می‌آید. در بخش desto فعل درست بعد از صفت می‌آید.
+why.fa: در بخش je فعل آخر می‌آید. در بخش desto فعل بلافاصله بعد از صفت می‌آید.
 why.en: In the je part the verb is last; after desto + comparative the verb follows at once.
 why.de: Im je-Teil steht das Verb am Ende; nach desto + Komparativ folgt sofort das Verb.
 

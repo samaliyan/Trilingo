@@ -143,7 +143,7 @@ public final class PracticeHubActivity extends Activity implements DueCount.List
                         .putExtra(SentenceDrillActivity.EXTRA_MODE, SentenceDrillActivity.MODE_ORDER))));
         reading.add(tile(Icons.Kind.EXAMPLES, getString(R.string.writing_title), getString(R.string.tile_writing_note),
                 v -> open(WritingActivity.class)));
-        reading.add(tile(Icons.Kind.SEARCH, getString(R.string.check_sentence), getString(R.string.tile_check_note),
+        reading.add(tile(Icons.Kind.PROOF, getString(R.string.check_sentence), getString(R.string.tile_check_note),
                 v -> open(CheckActivity.class)));
         group(c, R.string.hub_read_write, reading);
 

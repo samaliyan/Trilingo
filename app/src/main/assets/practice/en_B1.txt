@@ -131,9 +131,10 @@ also: If you ___ hard, you'll pass the exam. | work
 also: If you ___ this button, the machine stops. | push
 also: If you ___ tired, go to bed early. | are
 also: If you press this button, the machine ___. | turns off | switches off
-also: You can borrow my car ___ you're careful. | provided | provided that | providing | so long as
+also: You can borrow my car ___ you're careful. | provided | provided that | providing | so long as | if
 also: ___ you as soon as I arrive. | I'll phone | I'll ring
 hint: If water reaches 100 degrees, it ___. | boil, always true
+skip: What will you ___ you don't get the job?
 
 === en-conditional-2
 right: If I had a garden, I would grow tomatoes. | اگر باغچه داشتم، گوجه می‌کاشتم.
@@ -173,6 +174,8 @@ why.de: „An deiner Stelle“ heißt if I were you, ohne instead und ohne would
 
 also: I wouldn't do that if I ___ you. | was
 also: If I ___ you, I would talk to her. | was
+also: If he ___ German, he could work in Vienna. | could speak
+skip: Where would you ___ you could choose?
 
 === en-passive
 right: This bread is made with milk. | این نان با شیر درست می‌شود.
@@ -257,6 +260,7 @@ also: That's the restaurant ___ we first met. | in which | at which
 also: The man ___ called you didn't leave his name. | that
 also: The woman ___ lives upstairs is a teacher. | that
 also: This is the phone ___ I bought last week. | which
+skip: Is this ___ were talking about?
 
 === en-reported-speech
 right: My brother said that he needed money. | برادرم گفت که پول لازم دارد.
@@ -303,6 +307,7 @@ hint: He said he ___ busy. | be, past
 hint: She told me she ___ the film. | see, past perfect
 hint: They asked me ___. | work, past
 hint: They told us they ___ to Berlin. | move, past perfect
+also: He ___ he was busy. | said that
 
 === en-gerund-infinitive
 right: I stopped eating meat last year. | پارسال گوشت خوردن را کنار گذاشتم.

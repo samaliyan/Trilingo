@@ -206,6 +206,7 @@ public final class LessonActivity extends Activity {
         out.putLong("seed", seed);
         out.putStringArray("typed", typed);
         out.putStringArray("drafts", drafts);
+        out.putSerializable("placing", new java.util.HashMap<>(placing));
         out.putIntegerArrayList("played", new ArrayList<>(played));
         out.putBoolean("guess", guess != null);
         out.putInt("guessAnswer", guessAnswer);
@@ -290,11 +291,52 @@ public final class LessonActivity extends Activity {
         progress.opened(lesson.id, now);
         if (review && !progress.done(lesson.id)) review = false;
         int n = review ? 3 : LessonCards.questionCount(lesson, store.explainLang());
-        // the same seed makes the same questions: after a rotation, or when the lesson is continued
-        boolean resume = saved == null && !review && s != null && s.midway() && s.seed != 0;
-        if (saved != null && saved.getLong("seed", 0) != 0) seed = saved.getLong("seed", 0);
+        // the same seed makes the same questions: after a rotation, or when the lesson is continued. After an update of
+        // the app it makes others: then new ones, not answered yet, and the lesson goes on before its first question
+        int version = Ui.versionCode(this);
+        if (saved != null && !LessonCards.sameQuestions(saved.getLong("seed", 0), version)) saved = null;
+        boolean midway = saved == null && !review && s != null && s.midway(), resume = midway && LessonCards.sameQuestions(s.seed, version);
+        int left = s == null ? 0 : s.pos;
+        // the run goes on with as many questions as it had: the explanation language, changed meanwhile, has more or fewer
+        String kept = saved != null ? saved.getString("answers", "") : resume ? s.answers : "";
+        if (!kept.isEmpty() && !review) n = kept.length();
+        if (saved != null) seed = saved.getLong("seed", 0);
         else if (resume) seed = s.seed;
-        else while (seed == 0) seed = new Random().nextLong();
+        else seed = LessonCards.seed(new Random(), version);
+        make(n, saved != null && saved.containsKey("guess") ? (Boolean) saved.getBoolean("guess") : null, resume, s);
+        if (saved != null) {
+            pos = saved.getInt("pos", 0);
+            finished = saved.getBoolean("finished", false);
+            finishedWith = saved.getString("finishedWith");
+            String a = saved.getString("answers", "");
+            boolean same = a.length() == answers.length;
+            if (same) answers = a.toCharArray();
+            String[] t = saved.getStringArray("typed");
+            if (t != null && t.length == typed.length) typed = t;
+            String[] d = saved.getStringArray("drafts");
+            if (d != null && d.length == drafts.length) drafts = d;
+            if (same) PracticeActivity.restorePlaced(saved, placing);
+            ArrayList<Integer> heard = saved.getIntegerArrayList("played");
+            if (heard != null) played.addAll(heard);
+        } else if (resume) {
+            // go on where the lesson was left, with its questions: the same card in the cards planned now
+            // (another explanation language groups them differently; the guess card may not be there now)
+            pos = leftPlan != null ? LessonCards.map(leftPlan, left, cards) : left;
+            if (s.answers.length() == answers.length) answers = s.answers.toCharArray();
+        } else if (midway) pos = Math.min(left, Math.max(0, LessonCards.firstQuestion(cards)));
+    }
+
+    /** The cards a run continued was left on ({@link LessonCards#savedPlan}); null: not continued, or not known. */
+    private List<LessonCards.Card> leftPlan;
+
+    /**
+     * The questions of {@link #seed} and the cards with them. {@code guessing}: with a guess card or without one; null: as a
+     * new run or the one continued ({@code resume}, {@code s}) has it.
+     */
+    private void make(int n, Boolean guessing, boolean resume, GrammarProgress.State s) {
+        questions.clear();
+        translationQs.clear();
+        guess = null;
         Random rnd = new Random(seed);
         Exercises ex = null;
         if (Lexicon.grammar() != null) {
@@ -306,23 +348,16 @@ public final class LessonActivity extends Activity {
             }
         }
         while (questions.size() > n) questions.remove(questions.size() - 1);
-        List<Integer> order = new ArrayList<>();
-        for (int i = 0; i < lesson.examples.size(); i++) order.add(i);
-        java.util.Collections.shuffle(order, rnd);
-        for (int i : order) {
-            if (questions.size() >= n) break;
-            Exercises.Question q = LessonCards.translation(lesson, i, rnd);
-            if (q == null) continue;
-            translationQs.add(questions.size());
-            questions.add(q);
-        }
+        int own = questions.size();
+        LessonCards.fill(questions, lesson, n, rnd);
+        for (int i = own; i < questions.size(); i++) translationQs.add(i);
+        LessonCards.seenFirst(questions, own, lesson);
         // a lesson not done yet starts with a guess (made after the questions: they stay the same for the seed);
         // a lesson continued gets it only when it was started with it (progress kept before had no guess card).
         // The cards it was left on are found again even when the explanation language was changed since.
-        List<LessonCards.Card> left = resume ? LessonCards.savedPlan(lesson, store.explainLang(),
+        leftPlan = resume ? LessonCards.savedPlan(lesson, store.explainLang(),
                 s.answers.isEmpty() ? questions.size() : s.answers.length(), s.cards) : null;
-        boolean withGuess = saved != null && saved.containsKey("guess") ? saved.getBoolean("guess")
-                : !review && LessonCards.guessFirst(progress.done(lesson.id), resume, left);
+        boolean withGuess = guessing != null ? guessing : !review && LessonCards.guessFirst(progress.done(lesson.id), resume, leftPlan);
         if (withGuess && ex != null) {
             ex.allow(Exercises.Question.CHOICE, Exercises.Question.ARTICLE);
             // not one of the scored questions (a set may repeat questions): its answer would be seen first
@@ -341,24 +376,6 @@ public final class LessonActivity extends Activity {
         typed = new String[questions.size()];
         drafts = new String[questions.size()];
         cards = review ? LessonCards.review(questions.size()) : LessonCards.plan(lesson, store.explainLang(), questions.size(), guess != null);
-        if (saved != null) {
-            pos = saved.getInt("pos", 0);
-            finished = saved.getBoolean("finished", false);
-            finishedWith = saved.getString("finishedWith");
-            String a = saved.getString("answers", "");
-            if (a.length() == answers.length && saved.getLong("seed", 0) == seed) answers = a.toCharArray();
-            String[] t = saved.getStringArray("typed");
-            if (t != null && t.length == typed.length && saved.getLong("seed", 0) == seed) typed = t;
-            String[] d = saved.getStringArray("drafts");
-            if (d != null && d.length == drafts.length && saved.getLong("seed", 0) == seed) drafts = d;
-            ArrayList<Integer> heard = saved.getIntegerArrayList("played");
-            if (heard != null) played.addAll(heard);
-        } else if (resume) {
-            // go on where the lesson was left, with its questions: the same card in the cards planned now
-            // (another explanation language groups them differently; the guess card may not be there now)
-            pos = left != null ? LessonCards.map(left, s.pos, cards) : s.pos;
-            if (s.answers.length() == answers.length) answers = s.answers.toCharArray();
-        }
     }
 
     private int right() {
@@ -409,6 +426,13 @@ public final class LessonActivity extends Activity {
             finishedWith = now;
         }
         if (last && !notYet) finished = true;
+        if (notYet) {
+            // left here, the lesson goes on at its questions (new ones), not at its first card
+            int at = LessonCards.firstQuestion(cards);
+            char[] none = new char[answers.length];
+            Arrays.fill(none, '-');
+            if (at > 0) progress.at(lesson.id, at, cards.size(), new String(none), LessonCards.seed(new Random(), Ui.versionCode(this)));
+        }
         segments.set(cards.size(), pos, last);
         segments.setContentDescription(getString(R.string.lesson_progress_desc, pos + 1, cards.size()));
         noSwipeViews.clear();
@@ -505,12 +529,35 @@ public final class LessonActivity extends Activity {
     /** Fewer than half right on a lesson not done yet: its last card, whose button gives the questions again. */
     private boolean notYet;
 
-    /** The questions once more, from the first, answered anew (the same questions: what was missed is asked again). */
+    /**
+     * Questions once more, from the first: new ones, not those whose answers were just shown (of a few sets the one with
+     * the fewest of them).
+     */
     private void tryAgain() {
-        Arrays.fill(answers, '-');
-        Arrays.fill(typed, null);
-        Arrays.fill(drafts, null);
+        Set<String> had = new HashSet<>();
+        for (Exercises.Question q : questions) had.add(Exercises.key(q));
+        int n = questions.size(), version = Ui.versionCode(this), fewest = Integer.MAX_VALUE;
+        boolean guessing = guess != null;
+        long best = seed;
+        Random rnd = new Random();
+        for (int i = 0; i < 4 && fewest > 0; i++) {
+            seed = LessonCards.seed(rnd, version);
+            make(n, guessing, false, null);
+            int same = 0;
+            for (Exercises.Question q : questions) if (had.contains(Exercises.key(q))) same++;
+            if (questions.size() < n) same += 100;
+            if (same < fewest) {
+                fewest = same;
+                best = seed;
+            }
+        }
+        if (seed != best) {
+            seed = best;
+            make(n, guessing, false, null);
+        }
+        placing.clear();
         played.clear();
+        guessAnswer = -1;                                  // another question to guess, not answered yet
         finishedWith = null;
         finished = false;
         notYet = false;
@@ -1017,6 +1064,7 @@ public final class LessonActivity extends Activity {
         answers[qi] = ok ? '1' : '0';
         if (qi < typed.length) typed[qi] = given;
         if (!review && !finished) progress.at(lesson.id, pos, cards.size(), new String(answers), seed);
+        Store.notebook(this).practiced(ok, System.currentTimeMillis());       // the answers on the progress page, and the streak
         if (ok) Feel.right(where);
         else {
             Feel.wrong(where);
@@ -1032,6 +1080,8 @@ public final class LessonActivity extends Activity {
     private String[] typed = new String[0];
     /** Typed and not checked yet, for each question: kept when the card is drawn again (a rotation, Explain in). */
     private String[] drafts = new String[0];
+    /** "Put the words in order": the words placed so far, for each question. */
+    private final java.util.HashMap<Integer, ArrayList<String>> placing = new java.util.HashMap<>();
     /** The answers the result was last kept with ({@link GrammarProgress#finish}); null: not kept in this run. */
     private String finishedWith;
     /** Listening questions already played once (each plays by itself only the first time it is shown). */
@@ -1250,6 +1300,7 @@ public final class LessonActivity extends Activity {
                     answers[qi] = '1';
                     typed[qi] = null;
                     progress.rightAfterAll(q.text());
+                    Store.notebook(this).rightAfterAll(System.currentTimeMillis());
                     if (!review) progress.at(lesson.id, pos, cards.size(), new String(answers), seed);
                     View built = f.getParent() instanceof View ? ((View) f.getParent()).findViewWithTag("order") : null;
                     if (built instanceof TextView) {
@@ -1415,7 +1466,9 @@ public final class LessonActivity extends Activity {
         }
         PracticeActivity.Flow words = new PracticeActivity.Flow(this, ui.dp(8));
         box.addView(words, Page.full(ui.dp(12), 0));
-        List<String> placed = new ArrayList<>();
+        // the words placed so far are kept when the card is drawn again (a rotation, the next card and back)
+        ArrayList<String> placed = placing.containsKey(qi) ? placing.get(qi) : new ArrayList<>();
+        placing.put(qi, placed);
         List<TextView> chips = new ArrayList<>();
         Runnable[] refresh = new Runnable[1];
         refresh[0] = () -> {
@@ -1423,7 +1476,8 @@ public final class LessonActivity extends Activity {
             if (placed.size() == q.options.size()) {
                 for (TextView t : chips) t.setClickable(false);
                 built.setClickable(false);
-                boolean ok = String.join(" ", placed).equals(q.explain);
+                boolean ok = Exercises.ordered(q, String.join(" ", placed));
+                if (ok) built.setText(q.explain);                  // with its capital and full stop
                 built.setTextColor(ok ? GrammarViews.green(ui) : ui.danger);
                 answered(qi, ok, feedback, q, false, built, String.join(" ", placed));
             }
@@ -1448,6 +1502,7 @@ public final class LessonActivity extends Activity {
             chips.add(chip);
             words.addView(chip);
         }
+        PracticeActivity.showPlaced(placed, chips, built);
         built.setOnClickListener(v -> {
             if (placed.isEmpty() || placed.size() == q.options.size()) return;
             String last = placed.remove(placed.size() - 1);
