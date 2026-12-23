@@ -29,8 +29,9 @@ public final class MeActivity extends Activity {
         themeAtStart = store.look();             // the light/dark choice and the style
         scaleAtStart = store.textScale();
         page = new Page(this, ui, getString(R.string.tab_me));
-        page.showBack(false);
-        page.root.addView(new TabBar(this, ui, TabBar.ME));
+        boolean over = TabBar.overAnother(getIntent());         // above a test: Back leads there, no tab bar
+        page.showBack(over);
+        if (!over) page.root.addView(new TabBar(this, ui, TabBar.ME));
         build();
     }
 

@@ -12,6 +12,7 @@
     <item name="text_words_input" type="id" />
     <item name="letter_input" type="id" />
     <item name="bubble_input" type="id" />
+    <item name="tab_bar" type="id" />
     <item name="action_save" type="id" />
     <item name="action_remove" type="id" />
     <item name="undo_text" type="id" />

@@ -318,7 +318,7 @@ public class SmallFixTest {
         eq(text, Reading.decode(latin, "text/html;charset=\"Windows-1252\""), "quoted, no space, any case");
         String plain = "<p>Grüße aus Köln</p>";
         eq(plain, Reading.decode(plain.getBytes(StandardCharsets.ISO_8859_1), "text/html; charset=ISO-8859-1"), "latin-1 header");
-        ok(!plain.equals(Reading.decode(plain.getBytes(StandardCharsets.ISO_8859_1), null)), "without the header it is broken");
+        eq(plain, Reading.decode(plain.getBytes(StandardCharsets.ISO_8859_1), null), "without the header: seen in its bytes");
         // UTF-8 pages are unchanged, with or without a header
         byte[] utf8 = text.getBytes(StandardCharsets.UTF_8);
         eq(text, Reading.decode(utf8, "text/html; charset=utf-8"), "utf-8 header");

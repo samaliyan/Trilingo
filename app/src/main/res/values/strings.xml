@@ -137,11 +137,14 @@
     <string name="reader_loading_file">Opening the file…</string>
     <string name="reader_reading_pdf">Reading the PDF…</string>
     <string name="reader_reading_pdf_page">Reading page %1$d of %2$d…</string>
+    <string name="reader_reading_pdf_part">Reading page %1$d of %2$d (the PDF has %3$d pages)…</string>
     <string name="reader_page_failed">The page could not be loaded. Check the address and the connection.</string>
     <string name="reader_no_text">No readable text was found on that page.</string>
     <string name="reader_no_files">No app to choose files was found.</string>
     <string name="reader_file_failed">The file could not be read.</string>
     <string name="reader_pdf_failed">No text was found in the PDF (or it could not be opened).</string>
+    <string name="reader_pdf_end">The other pages of this PDF have no text.</string>
+    <string name="reader_link_too_big">This is too large to open from a link. Download it, then open it here as a file.</string>
     <string name="reader_too_short">The text is too short.</string>
     <string name="reader_no_space">There is not enough free storage on the phone to keep this text. Free some space, then open it again.</string>
     <string name="reader_full_title">The reader is full</string>
@@ -162,6 +165,24 @@
     <string name="reader_all_known">I know all %1$d blue words here</string>
     <string name="reader_previous">Previous</string>
     <string name="reader_next">Next page</string>
+    <plurals name="reader_marked">
+        <item quantity="one">%1$d word marked as known</item>
+        <item quantity="other">%1$d words marked as known</item>
+    </plurals>
+    <string name="reader_pdf_pages">Pages %1$d to %2$d of %3$d.</string>
+    <string name="reader_part">A long text, part %1$d.</string>
+    <string name="reader_part_more">You can read on at its end.</string>
+    <string name="reader_part_gone">For the rest, open it again.</string>
+    <plurals name="reader_pdf_lost">
+        <item quantity="one">%1$d page could not be read.</item>
+        <item quantity="other">%1$d pages could not be read.</item>
+    </plurals>
+    <string name="reader_read_on">Read pages %1$d to %2$d</string>
+    <string name="reader_next_part">Open the next part</string>
+    <string name="reader_options">Text options</string>
+    <string name="reader_other_language">The text is in %1$s</string>
+    <string name="reader_go_on">Go on</string>
+    <string name="reader_stop_reading">Stop reading aloud</string>
     <string name="reader_i_know">I know this word</string>
     <string name="reader_not_known">Not known yet</string>
     <string name="reader_share_label">Read in Trilingo</string>
@@ -203,7 +224,21 @@
     <string name="offline_hint">Used only when Google and MyMemory cannot be reached. Plainer than the online translation: one translation, no meanings.</string>
     <string name="offline_not_yet">Not on this phone · German and Persian, about %1$d MB</string>
     <string name="offline_ready">On this phone · about %1$d MB · tap to delete</string>
-    <string name="offline_downloading">Downloading…</string>
+    <string name="offline_downloading">Downloading… · tap to stop</string>
+    <string name="offline_waiting">Waiting for Wi-Fi… · tap to use mobile data or to stop</string>
+    <string name="offline_waiting_title">Waiting for Wi-Fi</string>
+    <string name="offline_waiting_message">The download (about %1$d MB) has not begun. It starts by itself when the phone is on Wi-Fi, as long as Trilingo is not closed.</string>
+    <string name="offline_no_net">No internet: the download waits · tap to stop</string>
+    <string name="offline_no_net_message">The download (about %1$d MB) starts by itself when the phone has internet again, as long as Trilingo is not closed.</string>
+    <string name="offline_paused">Goes on when the phone is on Wi-Fi again · tap to stop</string>
+    <string name="offline_running_message">German and Persian are being downloaded (about %1$d MB). You can leave this page meanwhile.</string>
+    <string name="offline_stop_note">After Stop, what is already on its way may still arrive. It then stays on the phone for the next time.</string>
+    <string name="offline_wifi_next">What is on its way now goes on as it began. The rest follows the switch.</string>
+    <string name="offline_use_mobile">Use mobile data</string>
+    <string name="offline_keep_waiting">Keep waiting</string>
+    <string name="offline_go_on">Keep downloading</string>
+    <string name="offline_stop">Stop</string>
+    <string name="offline_stopping">Stopping…</string>
     <string name="offline_download">Download</string>
     <string name="offline_delete">Delete</string>
     <string name="offline_download_message">Downloads Google\'s translation models for German and Persian (about %1$d MB, once). English needs no download. Every translation uses both, because they are translated through English.\n\nThey are then used whenever there is no internet.</string>
@@ -214,7 +249,7 @@
     <string name="offline_failed_title">The download did not finish</string>
     <string name="offline_failed_blocked">Google\'s servers refused the download. Google blocks its model downloads in some countries (for example Iran). With a VPN it usually works; the models then stay on the phone.</string>
     <string name="offline_failed_network">Google\'s download servers could not be reached. Check the connection and try again; if other Google services are blocked where you are, try with a VPN.</string>
-    <string name="offline_failed_wifi">The download waited for Wi-Fi and did not start. Connect to Wi-Fi, or turn off "Download on Wi-Fi only".</string>
+    <string name="offline_failed_wifi">The download waited for Wi-Fi and did not finish. Connect to Wi-Fi, or turn off "Download on Wi-Fi only".</string>
     <string name="offline_failed_space">There is not enough free space on the phone (about 60 MB is needed).</string>
     <string name="offline_failed_incomplete">ML Kit reported no error, but the models are not on the phone.</string>
     <string name="offline_failed_detail">Details: %1$s</string>
@@ -223,6 +258,9 @@
     <string name="offline_tip">Tip: download offline translation in Settings to translate without internet.</string>
     <string name="via_on_device_stays">Translated on the phone (offline). Tap here to translate it online.</string>
     <string name="via_on_device">Translated on the phone (offline). The online translation replaces it when you are back online.</string>
+    <string name="section_learning">Learning</string>
+    <string name="learning_in_me">Language, level and reminder</string>
+    <string name="learning_in_me_hint">In Me: what you are learning, your level, the language of the explanations and the daily reminder</string>
     <string name="section_display">Display</string>
     <string name="section_history">History</string>
     <string name="section_widget">Widget</string>
@@ -270,7 +308,7 @@
     <string name="privacy_translate">Text you translate → Google or MyMemory</string>
     <string name="privacy_translate_text">What you type, say, scan, share, select in another app or open with the bubble goes to Google Translate. It goes to MyMemory if you choose that service, or when Google does not answer. While you type, a short pause is enough, and the first suggestion is looked up too. Words and sentences you tap in a text are sent in the same way.\n\nSaved words without a meaning, such as an imported list, are looked up there by the app itself.</string>
     <string name="privacy_word">The word → dictionaries and picture sites</string>
-    <string name="privacy_word_text">For meanings, examples, recordings and pictures, the word you look up or review goes to Wiktionary, Wikipedia, Wikimedia Commons, the Free Dictionary API, Tatoeba, ARASAAC, Pixabay and Unsplash. Once a day the word of the day is sent for its picture; you can turn this off under Display.</string>
+    <string name="privacy_word_text">For meanings, examples, recordings and pictures, the word you look up or review goes to Wiktionary, Wikipedia, Wikimedia Commons, the Free Dictionary API, Tatoeba, ARASAAC, Pixabay and Unsplash. Once a day the word of the day is sent for its picture; you can turn off this picture and those in Review under Display.</string>
     <string name="privacy_check">A sentence you check → LanguageTool</string>
     <string name="privacy_check_text">Only when you tap \"Check\": in Check a sentence, Writing practice, My class and at the end of a grammar lesson.</string>
     <string name="privacy_speak">Your voice → your phone\'s speech service</string>
@@ -353,7 +391,12 @@
     <string name="hub_mistakes_note">The words and grammar you got wrong, to practise again.</string>
     <string name="hub_reference">Grammar reference</string>
     <string name="intro5_title">Your languages</string>
-    <string name="intro5_body">What are you learning, how much do you know, and in which language should the explanations be? You can change all of it later in Me.</string>
+    <string name="intro5_body">You can change all of it later in Me.</string>
+    <!-- the three questions of the introduction in Persian, each under its English label -->
+    <string name="intro_ask_language">کدام زبان را یاد می‌گیرید؟</string>
+    <string name="intro_ask_level">این زبان را چقدر بلدید؟</string>
+    <string name="intro_ask_explain">توضیح‌ها به چه زبانی باشد؟</string>
+    <string name="intro_more">More below</string>
     <string name="profile_my_level">My level</string>
     <string name="intro_level_a1">New to the language, or a few words</string>
     <string name="intro_level_a2">Simple sentences about everyday things</string>
@@ -419,8 +462,8 @@
     <string name="word_of_day">Word of the day · %1$s</string>
     <string name="day_plural">plural: die %1$s</string>
     <string name="day_open_desc">Double-tap to show its meaning and an example</string>
-    <string name="daily_pictures">Picture for the word of the day</string>
-    <string name="daily_pictures_hint">Once a day, the word is looked up on the internet for a picture of it</string>
+    <string name="daily_pictures">Pictures on the day card and in Review</string>
+    <string name="daily_pictures_hint">Looks for a picture on the internet: once a day for the word of the day, and for each word you review</string>
     <string name="word_of_day_short">Word of the day: %1$s</string>
     <string name="print_list">Print or save as PDF</string>
     <string name="print_failed">Could not print</string>
@@ -784,6 +827,7 @@
     <string name="review_empty_hint">Look up words or save them with the star; they come back here to review.</string>
     <string name="review_recent">Review looked-up words</string>
     <string name="review_recent_hint">Words you look up also come back for review, not only saved ones</string>
+    <string name="review_recent_off">Off while looked-up words are not saved (see History below)</string>
 
     <!-- Exercises -->
     <string name="practice">Practice</string>
@@ -832,9 +876,22 @@
     <string name="choose_picture">Choose picture</string>
     <string name="scan_reading">Reading the text…</string>
     <string name="scan_failed">Could not read the picture</string>
+    <string name="scan_reading_part">Reading the text… part %1$d of %2$d</string>
     <string name="scan_no_text">No text found in this picture.</string>
+    <string name="scan_latin_only">Only Latin letters are read (English and German), no Persian ones.</string>
+    <string name="scan_few_words">Hardly any English or German words found. Only Latin letters are read, no Persian ones.</string>
+    <string name="scan_first_part">Only the first part of this picture was read. Cut out the rest and share it as a picture of its own.</string>
+    <string name="scan_picture_gone">The picture can no longer be opened. Its text is still here.</string>
+    <string name="scan_photo_gone">The picture is no longer there. Please choose it or take it again.</string>
+    <string name="scan_leave_question">Leave this text? What you corrected in it will be lost.</string>
+    <string name="scan_leave">Leave</string>
+    <string name="scan_stay">Stay</string>
+    <string name="scan_picture_of">Picture %1$d of %2$d</string>
+    <string name="scan_picture_before_desc">Previous picture</string>
+    <string name="scan_picture_next_desc">Next picture</string>
     <string name="scan_again">New photo</string>
     <string name="copy_all_text">Copy all text</string>
+    <string name="scan_photo_reading">Photo. Its text is being read</string>
     <string name="scan_photo_desc">Photo with %1$d words. Tap a word to translate it</string>
     <string name="no_camera">No camera app found</string>
     <string name="no_picker">No app to choose pictures found</string>
@@ -920,6 +977,7 @@
     <string name="select_all">Select all</string>
     <string name="select_none">Select none</string>
     <string name="times_n">×%1$d</string>
+    <string name="text_words_cut">A long text: these are the words of its first %1$,d letters. The Reader takes it whole.</string>
     <string name="text_words_tip">The most useful words are ticked. Tap a word to tick it or not; long press to open it.</string>
     <string name="text_words_tip_none">Tap a word to tick it; long press to open it.</string>
     <string name="choose_words">Choose words to save</string>
@@ -955,6 +1013,10 @@
     <string name="bubble_lang_desc">Language: %1$s. Tap to change it.</string>
     <string name="bubble_unknown">No translation found.</string>
     <string name="open_in_app">Open in Trilingo</string>
+    <string name="bubble_link">This is a link. It is not translated.</string>
+    <string name="bubble_link_read">Read the page in the Reader</string>
+    <string name="bubble_replace">Replace</string>
+    <string name="bubble_replace_desc">Replace the selected text with the %1$s translation</string>
 
     <!-- Settings: vibration, backup, introduction -->
     <string name="haptics">Vibration</string>
@@ -1026,7 +1088,7 @@
         <item quantity="other">Restored. %d new words added.</item>
     </plurals>
     <string name="show_intro">Show the introduction</string>
-    <string name="show_intro_hint">A short tour of what Trilingo can do</string>
+    <string name="show_intro_hint">Your languages and your level, then a short tour</string>
 
     <!-- Introduction (first start) -->
     <string name="skip">Skip</string>
@@ -1034,9 +1096,7 @@
     <string name="get_started">Get started</string>
     <string name="intro_page">Page %1$d of %2$d</string>
     <string name="intro1_title">Translate in a moment</string>
-    <string name="intro1_body">Type, paste or say a word and see it in English, German and Persian. Common words work even without internet.</string>
-    <string name="intro2_title">Understand the meaning</string>
-    <string name="intro2_body">Switch to Meaning to read the word explained in its own language, with a picture and its level.</string>
+    <string name="intro1_body">Type, paste or say a word and see it in English, German and Persian, with its meaning and a picture. Common words work even without internet.</string>
     <string name="intro3_title">Keep what you learn</string>
     <string name="intro3_body">Star a word to save it. Review brings it back at the right time, and Listen &amp; write trains your spelling.</string>
     <string name="intro4_title">Learn from real texts</string>
@@ -1072,8 +1132,8 @@
     <string name="scan_copy">Copy</string>
     <string name="read_aloud">Read aloud</string>
     <string name="scan_saved">Saved “%1$s”</string>
-    <string name="scan_languages_note">Reads English and German text (Latin letters). Works with screenshots too: share a picture to “Scan text”.</string>
-    <string name="scan_tap_or_drag">Tap a word to translate it. Drag over the photo to choose some lines.</string>
+    <string name="scan_languages_note">Reads English and German text (Latin letters). Works with screenshots too: share one or more pictures to “Scan text”.</string>
+    <string name="scan_tap_or_drag">Tap a word to translate it. To choose lines, hold your finger on one and draw over the others.</string>
     <string name="scan_legend">Orange: above your level (%1$s) · Green: saved</string>
     <string name="scan_rotate">Turn photo</string>
     <string name="scan_the_text">The text · %1$s</string>
@@ -1081,6 +1141,18 @@
     <string name="scan_fix_hint">A word read wrongly? Correct it here before you translate.</string>
     <string name="scan_translate_text">Translate the text</string>
     <string name="scan_chosen_text">Chosen lines</string>
+    <plurals name="scan_lines">
+        <item quantity="one">%1$d line</item>
+        <item quantity="other">%1$d lines</item>
+    </plurals>
+    <string name="scan_line_more">Choose one line more</string>
+    <string name="scan_line_less">Choose one line fewer</string>
+    <string name="scan_choose_line">Choose this line</string>
+    <string name="scan_word_saved">%1$s, saved</string>
+    <string name="scan_word_above">%1$s, above your level</string>
+    <string name="scan_translating_part">Translating… part %1$d of %2$d</string>
+    <string name="scan_translated_so_far">%1$d of %2$d characters are translated.</string>
+    <string name="scan_next_part">Translate the next part</string>
     <string name="widget_voice">Speak a word</string>
     <string name="widget_daily_desc">Word of the day: %1$s, %2$s</string>
     <string name="widget_review">Review saved words</string>
@@ -1095,6 +1167,9 @@
     <string name="widget_card_empty">Save words with the star to review them here.</string>
     <string name="widget_card_none">No saved words yet</string>
     <string name="widget_card_find">Find words to save</string>
+    <string name="article_der" translatable="false">der</string>
+    <string name="article_die" translatable="false">die</string>
+    <string name="article_das" translatable="false">das</string>
     <string name="widget_card_to">→ %1$s</string>
     <string name="widget_recent_empty">Words you look up appear here</string>
     <string name="widget_card_preview_title">Review · 5 due</string>
@@ -1204,6 +1279,8 @@
     <string name="learn_reminder">Daily reminder</string>
     <string name="learn_reminder_off">Off. Tap to choose a time.</string>
     <string name="learn_reminder_at">Every day at %1$02d:%2$02d, when you have not practised yet.</string>
+    <string name="learn_reminder_blocked">%1$02d:%2$02d, but notifications are off for Trilingo, so it cannot appear. Tap to change this.</string>
+    <string name="learn_reminder_allow">Turn on notifications</string>
     <string name="learn_reminder_pick">Choose a time</string>
     <string name="learn_reminder_turn_off">Turn off</string>
     <string name="learn_reminder_title">Your %1$s lesson for today</string>
@@ -1265,7 +1342,7 @@
     <string name="learn_done">Done</string>
     <string name="learn_reminder_no_notifications">Notifications are off for Trilingo, so the reminder cannot appear. Turn them on in the phone\'s settings (Apps → Trilingo → Notifications).</string>
     <string name="shown_translations">Translations shown</string>
-    <string name="shown_translations_hint">Choose the languages you want to see as translations. A word in one of them still shows the others; the meaning is not changed.</string>
+    <string name="shown_translations_hint">The languages you see for a word you look up: in the result, your recent words, texts, Scan text, the bubble and the widget. A word in one of them still shows the others. Saved words and lessons keep their meaning.</string>
     <string name="shown_translations_all">English · German · Persian</string>
     <string name="shown_translations_none">Choose at least one language</string>
     <plurals name="history_count">
@@ -1486,6 +1563,10 @@
     <string name="sheet_form">%1$s → %2$s · %3$s</string>
     <!-- a compound the built-in dictionary does not have: its last part with its meaning ("das Amt – office") -->
     <string name="sheet_contains">Contains: %1$s</string>
+    <!-- under the meaning a story gives its key word: the dictionary's other meanings -->
+    <string name="sheet_also">Also: %1$s</string>
+    <!-- in place of a meaning, for "Klein" in "Frau Klein" -->
+    <string name="sheet_name">A name</string>
     <string name="translate_sentence">Translate sentence</string>
     <string name="sentence_not_translated">The sentence could not be translated. Try again.</string>
     <string name="saved_word">Saved</string>

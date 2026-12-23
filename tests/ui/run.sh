@@ -135,6 +135,19 @@ net_on() { adb shell cmd connectivity airplane-mode disable 2>/dev/null || { adb
 net_dead() { adb shell settings put global http_proxy 127.0.0.1:9; sleep 2; }
 net_alive() { adb shell settings put global http_proxy :0; sleep 2; }
 clear_field() { tap "Clear" > /dev/null || true; }
+# pass_intro → past the introduction with its questions as they are (German, A1, Persian): Next on the questions (more
+# than once where they do not fit on one screen), then Skip. Builds before 2.09 have Skip on their first page; without an
+# introduction on the screen nothing is tapped. A new install starts slowly: its first page is waited for.
+pass_intro() {
+  local i
+  wait_for "the first page of a new install" "^(Next|Skip|Type a word)$" 20 || return 1
+  for i in 1 2 3 4; do
+    [ -n "$(nfind "Skip" "^Skip$")" ] && { tap "Skip" "^Skip$"; sleep 2; break; }
+    [ -n "$(nfind "Next" "^Next$")" ] || break
+    tap "Next" "^Next$"; sleep 1
+  done
+  expect_not "the introduction still open" "^(Next|Skip)$"
+}
 # choose ROW OPTION → a row of Settings with a list of choices (once more when a page still moving took the first tap)
 choose() {
   scroll_to "$1" "^$1$"; sleep 0.5; tap "$1" "^$1$"; sleep 0.5
@@ -301,36 +314,48 @@ timeout 30 adb logcat -c
 LOGCAT_PID=$!
 # the app drawn with OpenGL (the workflow also starts the emulator without Vulkan)
 [ "$API" -ge 29 ] && adb shell setprop debug.hwui.renderer skiagl
+# The emulator's own launcher or Google services can hang while it starts, and their "isn't responding" then comes back over
+# the app every few seconds: no such dialogs. The app itself hanging is looked for in the log, at the end.
+adb shell settings put global hide_error_dialogs 1
 adb shell settings put global window_animation_scale 0
 
-# 1. First start: the introduction (4 pages and the learning profile), then the main screen, keyboard down
+# 1. First start: the introduction (its questions, then three pages), then the main screen, keyboard down
 adb shell am start -W -n "$PKG/.MainActivity" > /dev/null; sleep 3
 shot 00_intro_1
-expect "Translate in a moment"
+# 2.09: the learning profile is asked first, all of it on the first screen (German, A1 and Persian unless changed),
+# each question in Persian too; nothing to skip here
+expect "Your languages"
+expect_not "Skip" "^Skip$"
+expect_not "More below" "^More below$"
+expect "the language in Persian" "^کدام زبان را یاد می‌گیرید؟$"
+expect "learning: German" "^I'm learning: German$"
+# 2.03: the level is asked too (A1 for a new learner); the parts below use A2
+expect "level A1" "^My level: A1$"
+expect "what A1 means" "^New to the language, or a few words$"
+expect "test for who is not sure" "^Not sure\? Take a short test$"
+expect "explanations: Persian" "^Explanations in: Persian$"
+# left with Back before it is answered: asked again at the next start
+back; sleep 1
+expect_not "Your languages"
+adb shell am start -W -n "$PKG/.MainActivity" > /dev/null; sleep 3
+expect "Your languages"
+tap "level A2" "^My level: A2$"
+expect "what A2 means" "^Simple sentences about everyday things$"
 tap "Next" "^Next$"; shot 00_intro_2 0.6
-expect "Understand the meaning"
+expect "Translate in a moment"
+expect "Skip" "^Skip$"
+tap "Where your texts go" "^Where your texts go$"; sleep 1
+expect "what is sent" "^Text you translate → Google or MyMemory$"
+back
 # swipe to the next page
 adb shell input swipe 900 1000 150 1000 200; sleep 1
-if [ -n "$(nfind "Understand the meaning")" ]; then      # a busy emulator loses a swipe now and then: once more
+if [ -n "$(nfind "Translate in a moment")" ]; then      # a busy emulator loses a swipe now and then: once more
   log "the swipe did not arrive: again"; adb shell input swipe 900 1000 150 1000 300; sleep 1.5
 fi
 shot 00_intro_3 0.6
 expect "Keep what you learn"
 tap "Next" "^Next$"; shot 00_intro_4 0.6
 expect "Learn from real texts"
-# the learning profile: German and Persian unless changed (both kept as they are here)
-tap "Next" "^Next$"; shot 00_intro_5 0.6
-expect "Your languages"
-scroll_to "learning: German" "^I'm learning: German$"
-expect "learning: German" "^I'm learning: German$"
-# 2.03: the level is asked too (A1 for a new learner); the parts below use A2
-scroll_to "level A1" "^My level: A1$"
-expect "what A1 means" "^New to the language, or a few words$"
-expect "test for who is not sure" "^Not sure\? Take a short test$"
-tap "level A2" "^My level: A2$"
-expect "what A2 means" "^Simple sentences about everyday things$"
-scroll_to "explanations: Persian" "^Explanations in: Persian$"
-expect "explanations: Persian" "^Explanations in: Persian$"
 tap "Get started"
 sleep 2.5
 shot 01_first_start
@@ -728,6 +753,8 @@ scroll_top
 tap "to B1" "^Go to B1$"
 sleep 1.5
 expect "the B1 lessons" "^B1 · .*"
+# 2.09: the levels stay above the list
+expect "the levels still in sight" "^Go to A2$"
 shot 03q0_level_jump 0.5
 scroll_top
 expect_not "no Continue card on the reference" "^(Start|Continue)$"
@@ -1158,15 +1185,50 @@ wait_for "reader" "^Paste text$" 10
 shot 03z10b_reader_home 1
 tap "Paste text" "^Paste text$"
 sleep 1
-type_text "Der%sHund%sliegt%sim%sGarten.%sDie%sKatze%ssieht%sden%sVogel%sund%swartet%sgeduldig."
+type_text "Sara%sruft%sden%sArzt%san.%sDer%sHund%sliegt%sim%sGarten.%sDie%sKatze%ssieht%sden%sVogel%sund%swartet%sgeduldig."
 if keyboard_up 1; then back; fi
 tap "Read" "^READ$|^Read$"
 wait_for "known share" "^You know [0-9]+% of the words$" 20
 shot 03z10c_reader_text 1
 if [ -n "$(nfind "all blue" "^I know all [0-9]+ blue words here$")" ]; then
   tap "all blue" "^I know all [0-9]+ blue words here$"
-  sleep 1
+  t0=$SECONDS
+  # 2.09: one slip is taken back. The bar is there for 8 seconds only: a slow emulator may miss it, so it is found and tapped with one look
+  p=$(nfind "Undo" "^Undo$")
+  if [ -n "$p" ]; then
+    adb shell input tap $p
+    if [ $((SECONDS - t0)) -lt 7 ]; then wait_for "the words are new again" "^I know all [0-9]+ blue words here$" 5
+    else log "(Undo was tapped too late to be sure of it)"; fi
+  else log "(the Undo bar was gone before it was found)"; fi
+  if [ -n "$(nfind "all blue" "^I know all [0-9]+ blue words here$")" ]; then tap "all blue" "^I know all [0-9]+ blue words here$"; sleep 1; fi
   wait_for "all known" "^You know 100% of the words$" 5
+fi
+# 2.09: a tap on one part of a separated verb shows the whole verb ("Sara " is about 40 dp wide, "ruft" about 30)
+DPI=$(adb shell wm density | sed -n 's/.*: *\([0-9]*\).*/\1/p' | tail -1)
+p=$(dump; python3 find_node.py "$OUT/.ui.xml" "" "^Sara ruft den Arzt an\." left:$(( 56 * ${DPI:-420} / 160 )) top:$(( 14 * ${DPI:-420} / 160 )))
+if [ -n "$p" ]; then
+  adb shell input tap $p; sleep 1.5
+  wait_for "word sheet in the Reader" "^Open in Translate$" 8
+  shot 03z10c1_reader_word 0.5
+  [ -n "$(nfind "form" "^ruft … an → anrufen · German$")" ] && log "ok: ruft … an → anrufen" || log "note: the tap hit another word"
+  back                   # the sheet closes
+else fail "the text is not on the page"; fi
+# 2.09: the language of a text can be corrected
+tap "text options" "^Text options$"
+expect "the other language" "^The text is in English$"
+back
+# 2.09: the page read aloud waits and goes on (the text is short: on a slow emulator it may be over before)
+if [ -n "$(nfind "Listen" "^Listen$")" ]; then
+  tap "Listen" "^Listen$"
+  p=$(nfind "Pause" "^Pause$")          # found and tapped with one look: the text takes some seconds only
+  if [ -n "$p" ]; then
+    adb shell input tap $p; sleep 0.8
+    if [ -n "$(nfind "Go on" "^Go on$")" ]; then
+      log "ok: paused, can go on"
+      shot 03z10c2_reader_aloud 0
+      tap "stop" "^Stop reading aloud$"
+    else log "(the text was over before Pause was tapped)"; fi
+  else log "(no voice, or the text was read before Pause was found)"; fi
 fi
 back
 wait_for "your texts" "^Your texts$" 5
@@ -1253,32 +1315,108 @@ else
 fi
 back
 
-# 3z12. Scan text: a shared picture with three German words
-adb push scan_sample.png /sdcard/Pictures/scan_sample.png > /dev/null
-adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Pictures/scan_sample.png > /dev/null 2>&1
-sleep 3
-MID=$(adb shell content query --uri content://media/external/images/media --projection _id:_display_name 2>/dev/null | grep scan_sample | head -1 | sed -n 's/.*_id=\([0-9]*\).*/\1/p')
-if [ -n "$MID" ]; then
-  adb shell am start -a android.intent.action.SEND -t image/png -d "content://media/external/images/media/$MID" --grant-read-uri-permission -n "$PKG/.ScanActivity" > /dev/null
-  wait_for "scan result" "^(Tap a word to translate it\..*|No text found in this picture\.|Could not read.*)$" 30
+# 3z12. Scan text: shared pictures. Each word of a picture is an element of its own (as for a screen reader), so it is found
+# by its name.
+# scan_share NAME → shares tests/ui/NAME.png to Scan text (fails when the media store does not have it)
+scan_share() {
+  local id i
+  adb push "$1.png" "/sdcard/Pictures/$1.png" > /dev/null
+  adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d "file:///sdcard/Pictures/$1.png" > /dev/null 2>&1
+  for i in 1 2 3; do
+    sleep 3
+    id=$(adb shell content query --uri content://media/external/images/media --projection _id:_display_name 2>/dev/null | grep "$1" | head -1 | sed -n 's/.*_id=\([0-9]*\).*/\1/p')
+    [ -n "$id" ] && break
+    adb shell content call --uri content://media --method scan_volume --arg external_primary > /dev/null 2>&1 || true
+  done
+  [ -n "$id" ] || return 1
+  adb shell am start -a android.intent.action.SEND -t image/png -d "content://media/external/images/media/$id" --grant-read-uri-permission -n "$PKG/.ScanActivity" > /dev/null
+}
+# scan_answer WORD MEANING → after a tap on WORD: its meaning is on the screen without scrolling, and the word still above it
+scan_answer() {
+  local w s
+  wait_for "the translation of $1, on the screen" "(?i)($2)" 25
+  sleep 1
+  expect "its language" "^German$"
+  expect "the word can be opened" "^Open the word$"
+  # (the word in the photo comes first; hidden, only the panel's title would be found, which is as high as its speaker)
+  w=$(nfind "$1" "^$1(,.*)?$"); s=$(nfind "its speaker" "^Listen in German$")
+  if [ -n "$w" ] && [ -n "$s" ] && [ $(( ${s#* } - ${w#* } )) -gt 60 ]; then log "ok: $1 is in view above its translation"
+  else fail "$1 is hidden by its translation (word at '$w', panel at '$s')"; fi
+}
+if scan_share scan_sample; then
+  wait_for "the words of the photo" "^(Photo with \d+ words.*|Could not read.*)$" 40
   shot 03z12_scan 1
-  expect "Tap a word to translate it." "^Tap a word to translate it\. Drag over the photo.*$"
+  expect "Tap a word to translate it." "^Tap a word to translate it\. To choose lines, hold your finger on one and draw over the others\.$"
   expect "turn photo" "^Turn photo$"
-  P=$(nfind "photo" "^Photo with \d+ words.*")
-  if [ -n "$P" ]; then
-    set -- $P
-    # the first word ("Bahnhof") is near the top of the picture
-    adb shell input tap 250 $(( $2 - 175 ))
-    wait_for "translation" "(?i).*(station|ایستگاه).*" 25
-    shot 03z13_scan_word 1
-  fi
+  tap "Bahnhof" "^Bahnhof(,.*)?$"
+  scan_answer "Bahnhof" "station|ایستگاه"
+  shot 03z13_scan_word 1
+  tap "Close" "^Close$"
+  expect_not "Open the word" "^Open the word$"
+  # 2.09: a finger held on a line chooses it; one line more, one fewer
+  longpress "Schmetterling" "^Schmetterling(,.*)?$"
+  wait_for "one line chosen" "^1 line$" 5
+  wait_for "its translation" "(?i).*(butterfly|پروانه).*" 25
+  tap "Choose one line more" "^Choose one line more$"
+  expect "two lines chosen" "^2 lines$"
+  shot 03z13c_scan_lines 1
+  tap "Choose one line fewer" "^Choose one line fewer$"
+  expect "one line again" "^1 line$"
+  tap "Close" "^Close$"
   # 1.9: the whole text, editable, translated as a whole
   scroll_to "the text" "^The text · German$"
   scroll_to "translate the text" "^Translate the text$"
   tap "Translate the text" "^Translate the text$"
   wait_for "text translated" "(?i)^ENGLISH$" 25
   shot 03z13b_scan_text 1
+  # 2.09: Back asks before a correction of the text is lost
+  for i in $(seq 1 6); do
+    [ -n "$(nfind "the text to correct" "^The text read from the photo\. You can correct it$")" ] && break
+    adb shell input swipe 540 650 540 1100 400; sleep 0.6
+  done
+  tap "the text to correct" "^The text read from the photo\. You can correct it$"
+  adb shell input text x
+  sleep 1
+  keyboard_up 1 && back
   back
+  expect "Leave this text?" "^Leave this text\?.*"
+  tap "Stay" "^Stay$"
+  expect "the text is still there" "^The text read from the photo\. You can correct it$"
+  back
+  tap "Leave" "^Leave$"
+  expect_not "the text" "^The text read from the photo\. You can correct it$"
+  # 2.09: a picture higher than the screen: the answer is not below it, also for a word far down
+  scan_share scan_tall || fail "scan_tall.png is not in the media store"
+  wait_for "the words of the tall photo" "^Photo with \d+ words.*$" 40
+  tap "Fahrrad" "^Fahrrad(,.*)?$"
+  scan_answer "Fahrrad" "bicycle|bike|دوچرخه"
+  shot 03z13d_scan_tall_top 1
+  tap "Close" "^Close$"
+  for i in $(seq 1 10); do [ -n "$(nfind "Schlüssel" "^Schlüssel(,.*)?$")" ] && break; adb shell input swipe 540 1300 540 1000 300; sleep 0.6; done
+  tap "Schlüssel" "^Schlüssel(,.*)?$"
+  scan_answer "Schlüssel" "key|کلید"
+  shot 03z13e_scan_tall_low 1
+  # 2.09: Back closes the answer first, then the screen
+  back
+  expect_not "Open the word" "^Open the word$"
+  expect "the picture is still there" "^Schlüssel(,.*)?$"
+  back
+  # 2.09: a long screenshot (5200 px, 201 words) is read in parts, at its full size, and no line twice
+  scan_share scan_long || fail "scan_long.png is not in the media store"
+  wait_for "the words of the long photo" "^Photo with \d+ words.*$" 90
+  dump; N=$(sed -n 's/.*Photo with \([0-9]*\) words.*/\1/p' "$OUT/.ui.xml" | head -1)
+  if [ "${N:-0}" -ge 180 ] && [ "$N" -le 204 ]; then log "ok: $N of 201 words read"; else fail "long picture: ${N:-no} words read, expected about 201"; fi
+  shot 03z13f_scan_long 1
+  scroll_down_to "Flughafen" "^Flughafen(,.*)?$"
+  tap "Flughafen" "^Flughafen(,.*)?$"
+  scan_answer "Flughafen" "airport|فرودگاه"
+  shot 03z13g_scan_long_end 1
+  back
+  back
+  # (the shell cannot share a list of pictures: only that Scan text is offered for several)
+  if adb shell cmd package query-activities --brief -a android.intent.action.SEND_MULTIPLE -t image/png 2>/dev/null | grep -q ScanActivity; then
+    log "ok: several pictures can be shared to Scan text"
+  else fail "Scan text is not offered for several pictures"; fi
 else
   log "scan test skipped: the picture could not be found in the media store"
 fi
@@ -1446,7 +1584,12 @@ expect "answers this week" "^answers$"
 expect "streak counts words and grammar" "^Best: \d+ · A day with words or grammar counts\.$"
 expect "mistakes to practise" "^Mistakes to practise$"
 # --- phase34 end
-scroll_to "weekly goal" "^Weekly goal: \d+ of 20 new words$"
+# 2.09: no goal until the learner sets one
+scroll_to "no weekly goal yet" "^No weekly goal$"
+expect "how to set one" "^Tap to set a goal of new words a week\.$"
+tap "No weekly goal" "^No weekly goal$"; sleep 0.5
+tap "20 a week" "^20 new words a week$"; sleep 1
+expect "weekly goal" "^Weekly goal: \d+ of 20 new words$"
 shot 03z15e_progress 1
 # --- phase34 begin: the parts Words, Grammar and Certificates
 scroll_to "Words part" "^Words$" && log "ok: sees 'Words part'"
@@ -1730,6 +1873,16 @@ sleep 1.5
 expect "German chosen" "^German ▾$"
 shot 08c_small_window_german 0.5
 back; sleep 1
+# 2.09: a whole sentence stays in the small window too (more than six words, or two lines, opened the app), and a
+# word broken at the line's end is one word again
+T=$'Morgen fahren wir alle zusammen mit dem Zug zu den Groß-\neltern nach Hamburg.'
+adb shell "am start -a android.intent.action.PROCESS_TEXT -t text/plain --es android.intent.extra.PROCESS_TEXT '$T' -n $PKG/.TextMenuActivity" > /dev/null
+sleep 2
+wait_for "a sentence in the small window" "^Open in Trilingo$" 15
+expect "the broken word joined" "zu den Großeltern nach Hamburg"
+expect_not "not the whole app for a sentence" "^Learn$"
+shot 08d_small_window_sentence 1
+back; sleep 1
 fi  # part lookups
 
 if part recent; then
@@ -1784,7 +1937,9 @@ expect "Haus" "Haus"
 open_app; back
 tap "Me tab" "^Me$"; sleep 1
 scroll_to "Settings" "^Settings$"; tap "Settings" "^Settings$"; sleep 1.5
-scroll_to "Save looked-up words" "^Save looked-up words$"; tap "Save looked-up words" "^Save looked-up words$"
+scroll_to "Save looked-up words" "^Save looked-up words$"; tap "Save looked-up words" "^Save looked-up words$"; sleep 1
+# 2.09: words that are not saved are not reviewed either, and the switch says so
+scroll_top; expect "their review is off too" "^Off while looked-up words are not saved.*"
 back; sleep 1
 open_app; back
 shot 11b_history_off 1
@@ -1881,6 +2036,34 @@ tab Me                   # Settings is in the Me tab
 scroll_to "Settings"
 tap "Settings"
 shot 16_settings
+# 2.09: what people look for first is in Me: a row leads there
+tap "Language, level and reminder" "^Language, level and reminder$"; sleep 1
+expect "Me, from Settings" "^Explanations in.*"
+# 2.09: the daily reminder's row says when notifications are off (it promised a reminder that could never appear)
+scroll_to "Daily reminder"; tap "Daily reminder"; sleep 1
+tap "Choose a time"; sleep 1
+tap_any "OK" "Ok"; sleep 1.5
+if [ "$API" -ge 33 ]; then
+  tap "no notifications" "^Don.t allow$"; sleep 1
+  scroll_to "Daily reminder"
+  expect "a reminder that cannot appear" "^20:00, but notifications are off for Trilingo"
+  shot 16b_reminder_blocked 0.5
+else
+  # (before Android 13 there is no question to refuse; adb cannot switch the notifications of an app off there the
+  # way the phone's settings do)
+  log "the row of a reminder that cannot appear: checked on API 33 and later only"
+  scroll_to "Daily reminder"
+  expect "the reminder's row with its time" "20:00"
+  expect_not "nothing blocks it" "^20:00, but notifications are off"
+fi
+tap "Daily reminder"; sleep 1
+tap "Turn off"; sleep 1
+expect "reminder off again" "^Off\. Tap to choose a time\.$"
+scroll_to "Settings"; tap "Settings"
+# 2.09: the app icon shows the app as it was left (begun by a widget, it put an empty Translate above the open page)
+adb shell input keyevent KEYCODE_HOME; sleep 1
+adb shell am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -f 0x10200000 -n "$PKG/.MainActivity" > /dev/null; sleep 2
+expect "the page left open, after the app icon" "^Translation service$"
 tap "Translation service"
 shot 17_service_choice
 tap_any "MyMemory (one translation per word)"
@@ -1892,7 +2075,9 @@ wait_for "a result" "^(Translated by MyMemory|PERSIAN|GERMAN)$" 25
 shot 18_mymemory 1.5
 back; tab Me; scroll_to "Settings"; tap "Settings"
 tap "Translation service"; tap_any "Google Translate (recommended, shows all meanings)"
-scroll_to "Theme" "^Theme$"; tap "Theme" "^Theme$"; tap "Dark"
+scroll_to "Theme" "^Theme$"; tap "Theme" "^Theme$"; tap "Dark"; sleep 1
+# 2.09: made anew in the new colours, the page stays where it was
+expect "the same place after the change" "^Theme$"
 shot 19_settings_dark
 back
 open_app
@@ -1917,6 +2102,17 @@ open_app; type_text "Haus"; wait_result 20; back
 shot 20e_english_only 1
 expect "English translation" "^ENGLISH$"
 expect_not "Persian translation" "^PERSIAN$"
+# 2.09: "Which meaning?" and the home page (Recent, the word of the day) keep to the languages shown too
+expect_not "a Persian meaning to choose" "^خانه$"
+# ... and the word family below
+open_app; type_text "Freund"; wait_result 20; back
+if scroll_to "closed word family" "^Word family: .*Collapsed"; then
+  tap "closed word family" "^Word family: .*Collapsed"
+  scroll_to "freundlich row" "^freundlich$"
+  expect "freundlich in English" "^(friendly|kind|amiable)$"
+  expect_not "freundlich in Persian" "^مهربان$"
+  scroll_to "open word family" "^Word family: .*Expanded"; tap "open word family" "^Word family: .*Expanded"
+fi
 open_app; back; tab Me; scroll_to "Settings"; tap "Settings"
 tap "Translations shown" "^Translations shown$"
 sleep 1
@@ -1933,6 +2129,7 @@ scroll_to "Copy English"; tap "Copy English"
 tab Me
 scroll_to "Settings"
 tap "Settings"
+scroll_to "Quick-translate bubble"
 tap "Quick-translate bubble"
 sleep 1
 [ "$API" -ge 33 ] && { tap_any "Allow" "ALLOW" > /dev/null 2>&1 || true; }      # Android 13+ asks for the notification permission
@@ -1965,15 +2162,16 @@ if scroll_to "Translate without internet" "^Translate without internet$" quiet; 
   if [ -n "$(nfind "not yet" "^Not on this phone.*")" ]; then
     tap "Translate without internet" "^Translate without internet$"
     sleep 1
-    # the emulator's network may count as mobile data: the download must not wait for Wi-Fi
-    if [ -n "$(nfind "waits for Wi-Fi" "(?s).*waits for Wi-Fi.*")" ]; then
-      tap_any "CANCEL" "Cancel"
-      tap "Wi-Fi only switch" "^Download on Wi-Fi only$"
-      sleep 1
-      tap "Translate without internet" "^Translate without internet$"
-      sleep 1
-    fi
     tap_any "DOWNLOAD" "Download"
+    sleep 5
+    # the emulator's network may count as mobile data. 2.09: then the row says that the download waits, and it can go on
+    if [ -n "$(nfind "waits for Wi-Fi" "^Waiting for Wi-Fi….*")" ]; then
+      log "ok: the row says that the download waits for Wi-Fi"
+      shot 26c1_waiting_for_wifi 0.5
+      tap "Translate without internet" "^Translate without internet$"; sleep 1
+      tap_any "Use mobile data" "USE MOBILE DATA"; sleep 3
+      expect_not "it waits no longer" "^Waiting for Wi-Fi….*"
+    fi
     for i in $(seq 1 60); do
       [ -n "$(nfind "ready" "^On this phone.*")" ] && break
       [ -n "$(nfind "failed" "^The download did not finish$")" ] && break
@@ -2086,9 +2284,20 @@ if scroll_down_to "Add widget to home screen"; then
           expect_not "no small window" "^(Copy text, or type here|Open in Trilingo)$"
           if keyboard_up 10; then
             log "ok: keyboard up after the widget"
-            expect "Learn tab above the keyboard (widget)" "^Learn$"
             back; sleep 0.5
           else fail "keyboard not open after the widget opened the app"; fi
+          # 2.09: it came over the page left open in the app (a test or a lesson was closed): Back goes back to it
+          back; sleep 1
+          expect "the page left open, after Back" "^A tap on the widget opens$"
+          # from a tab it is the Translate tab, with the tab bar
+          back; sleep 1
+          adb shell input keyevent KEYCODE_HOME; sleep 2
+          if [ -z "$(nfind "Translate" "^Translate$")" ]; then adb shell input swipe 900 1200 150 1200 300; sleep 2; fi
+          tap "@id/hint"; sleep 2.5
+          if keyboard_up 10; then
+            expect "Learn tab above the keyboard (widget)" "^Learn$"
+            back; sleep 0.5
+          else fail "keyboard not open after the widget opened the Translate tab"; fi
         else
           fail "widget not found to open the app"
         fi
@@ -2782,8 +2991,13 @@ if part dayword; then
 net_off
 adb shell pm clear "$PKG" > /dev/null; sleep 1
 adb shell am start -W -n "$PKG/.MainActivity" > /dev/null; sleep 3
-tap "Skip" "^Skip$"; sleep 2
+pass_intro
 keyboard_up 1 && back
+# 2.09: an empty page has the way on
+tab Me; tap "Saved words"; sleep 1
+expect "no words yet" "^No saved words yet$"
+tap "Open Translate" "^Open Translate$"; sleep 1
+expect "Translate from the empty page" "^Type a word$"
 scroll_to "the word of the day" "^Word of the day · A1$"
 expect "its meaning is to be guessed" "^Guess first, then tap to see the meaning$"
 shot 29_day_card 1
@@ -2834,6 +3048,7 @@ fi  # part dayword
 # (with a time limit: without a device, adb logcat waits for one for ever)
 timeout 60 adb logcat -d -b crash > "$OUT/crash.txt" 2>/dev/null
 if grep -q "$PKG" "$OUT/crash.txt"; then fail "app crashed (see crash.txt)"; else log "ok: no crash"; fi
+if grep -aqs "ANR in $PKG" "$OUT/logcat_live.txt"; then fail "app hung (ANR in logcat_live.txt)"; else log "ok: never hung"; fi
 timeout 60 adb logcat -d | grep -iE "AndroidRuntime|$PKG" | tail -200 > "$OUT/logcat.txt"
 
 if part update; then
@@ -2849,7 +3064,7 @@ elif [ -f old.apk ]; then
   adb shell appops set "$PKG" REQUEST_INSTALL_PACKAGES allow
   adb shell am start -n "$PKG/.MainActivity" > /dev/null
   sleep 4
-  [ -n "$(nfind "Skip" "^Skip$")" ] && tap "Skip" "^Skip$"          # a new install shows the introduction first
+  pass_intro                                  # a new install shows the introduction first
   # a bar at the top of the main screen says so; a tap on it asks, with the size of the download
   wait_for "Update available" "^Update available: Trilingo " 90
   shot 27_update_offered 1

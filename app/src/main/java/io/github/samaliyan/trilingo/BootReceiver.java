@@ -10,15 +10,30 @@ public final class BootReceiver extends BroadcastReceiver {
         String a = intent == null ? null : intent.getAction();
         // the clock or the time zone changed: the daily reminder is set for the new local time, nothing else
         if (Intent.ACTION_TIMEZONE_CHANGED.equals(a) || Intent.ACTION_TIME_CHANGED.equals(a)) {
-            Reminder.schedule(c);
+            final PendingResult done = goAsync();
+            final Context app = c.getApplicationContext();
+            new Thread(() -> {
+                try {
+                    Reminder.schedule(app);
+                } finally {
+                    done.finish();
+                }
+            }, "reminder-set").start();
             return;
         }
         if (!Intent.ACTION_BOOT_COMPLETED.equals(a) && !Intent.ACTION_MY_PACKAGE_REPLACED.equals(a)) return;
         if (new Store(c).bubble()) BubbleService.start(c);
-        Reminder.schedule(c);
         // After an update the home screen still shows the widgets as the old version drew them, with the old
         // version's taps (the whole widget opening the app): draw them anew. The history and the saved words
         // they show are read in the background first (not on the main thread, at boot of all times).
-        Store.afterLoad(goAsync(), c, () -> WidgetProvider.updateAll(c));
+        final PendingResult done = goAsync();
+        final Context app = c.getApplicationContext();
+        new Thread(() -> {
+            try {
+                Reminder.schedule(app);
+            } finally {
+                WidgetUpdate.run(done, app, () -> WidgetProvider.updateAll(app));
+            }
+        }, "reminder-set").start();
     }
 }

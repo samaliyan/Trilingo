@@ -37,6 +37,12 @@ final class WordCards {
      * words it reviews), so the card and its count agree with the app's.
      */
     static Pick pick(Notebook nb, List<Lookup> recent, List<Notebook.Card> due, long now, String current, boolean next) {
+        return pick(nb, recent, due, now, current, next, null);
+    }
+
+    /** As above; {@code langs}: the languages a word only looked up is shown in (null: all; a saved one keeps its meaning). */
+    static Pick pick(Notebook nb, List<Lookup> recent, List<Notebook.Card> due, long now, String current, boolean next,
+                     java.util.Set<Lang> langs) {
         if (!due.isEmpty()) {
             Notebook.Card c = due.get(0);
             if (!next && current != null) for (Notebook.Card d : due) if (d.key().equals(current)) c = d;
@@ -45,7 +51,7 @@ final class WordCards {
         List<Notebook.Card> saved = new ArrayList<>();
         for (Notebook.Card c : nb.saved(null)) if (!c.back.isEmpty()) saved.add(c);
         if (!saved.isEmpty()) return new Pick(rotate(saved, current, next), PRACTICE, 0);
-        List<Notebook.Card> rec = recentCards(recent);
+        List<Notebook.Card> rec = recentCards(recent, langs);
         if (!rec.isEmpty()) return new Pick(rotate(rec, current, next), RECENT, 0);
         return new Pick(null, EMPTY, 0);
     }
@@ -85,12 +91,12 @@ final class WordCards {
     }
 
     /** Cards for recent lookups of a word or short phrase with a translation, newest first (at most 30). */
-    private static List<Notebook.Card> recentCards(List<Lookup> recent) {
+    private static List<Notebook.Card> recentCards(List<Lookup> recent, java.util.Set<Lang> langs) {
         List<Notebook.Card> rec = new ArrayList<>();
         if (recent == null) return rec;
         for (Lookup l : recent) {
             String w = Text.clean(l.query);
-            String back = Notebook.summary(l);
+            String back = Notebook.summary(l.shownIn(langs));
             if (w.isEmpty() || w.split(" ").length > 3 || back.isEmpty()) continue;
             Notebook.Card c = new Notebook.Card();
             c.lang = l.source;

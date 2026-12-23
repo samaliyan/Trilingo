@@ -424,7 +424,7 @@ public final class WritingActivity extends Activity {
         Lang l = task.lang;
         // the back of the card: the translation in the explanation language (the phrase's English for an English
         // speaker learning German), else the Persian
-        String back = store.explainLang() == Lang.EN && l == Lang.DE && !p.en.isEmpty() ? p.en : p.fa;
+        String back = Profile.translationLang(store, l) == Lang.EN && !p.en.isEmpty() ? p.en : p.fa;
         boolean was = nb.isSaved(l, p.text);
         android.widget.ImageButton star = ui.iconButton(was ? Icons.Kind.STAR_ON : Icons.Kind.STAR, ui.accent,
                 getString(was ? R.string.unsave_sentence : R.string.save_sentence));

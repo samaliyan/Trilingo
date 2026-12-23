@@ -38,6 +38,15 @@ enum Lang {
     }
 
     /**
+     * The language a sentence in {@code of} (the language being learned) is translated into for a learner whose
+     * explanations are in {@code explain}: the same one, but Persian when that is the language of the sentence itself.
+     * English explained in English has no translation of its own, and the third language, German, may not be known at all.
+     */
+    static Lang translation(Lang explain, Lang of) {
+        return explain == null || explain == of ? FA : explain;
+    }
+
+    /**
      * The order a learner reads the translations of a word typed in {@code source}: the language being learned
      * first (unless it was typed), then the learner's own language (the explanations' language), then the rest in
      * {@link #targets()} order. A Persian speaker learning German: Haus → Persian, English; رفتن → German, English;

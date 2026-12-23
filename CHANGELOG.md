@@ -1,5 +1,45 @@
 # Changelog
 
+## 2.09 — 2026-12-23
+
+**Reader**
+- **The whole text is shown**: short lines ("Nein", sagte sie.), lists, recipes, tables and opening times are no longer left out, and headlines stay in their place. Menus, cookie notices and page feet are left out better.
+- **Long books and PDFs go on**: the app says "Pages 1 to 60 of 312" and reads the next pages when you get there. A PDF page that cannot be read is skipped, not the whole PDF.
+- **Listen where you are**: tap a word and "Play from here", pause and go on from the same sentence, or read slowly. The screen stays on while the voice reads.
+- **Undo for "I know all blue words here"**, and your place on the page is kept.
+- **Share more to the Reader**: PDF, EPUB and text files, and messages with a link in them. "Words from a text" takes a link too.
+- **Poems, songs and word lists keep their lines**; umlauts from older Windows files, words with hidden hyphens and e-mails with a line break in every line are read right.
+- **Wrong language?** Change it in the text's menu.
+
+**A tapped word**
+- **The verb that is meant**: "kommt" or "an" in "Der Zug kommt um acht an" shows ankommen, and Save keeps that word. English: "lost" and "left" show lose and leave where they are verbs; "looking for" shows look for.
+- **Stories**: the meaning the word has in this story comes first, other meanings below it.
+- **A word the dictionary does not have** no longer shows another word's meaning: Gesundheitsamt says "Contains: das Amt – office".
+- **Names are said to be names**, and the share of words you know is counted better.
+
+**First start and settings**
+- **The introduction asks first**: which language, your level and the language of the explanations, each question in Persian too, on one screen. Closed too early, it asks again next time.
+- **English explained in English**: stories, phrases, conversations and examples are now translated into Persian, not into German. Saved phrases and story words get their Persian; what you wrote yourself, your folders and your reviews stay.
+- **Translations shown** now also counts for the word of the day, "Which meaning?", the word family, example sentences and words tapped in a text.
+- **Settings** starts with language, level and reminder, and stays where you were when you change theme, style or text size.
+- **Offline translation** says when it waits for Wi-Fi or for the internet; you can use mobile data instead, or stop.
+- **No weekly goal** until you set one. If you already work with a goal, it stays.
+
+**Small window, widgets, reminder**
+- **Nothing you left open is closed any more**: a widget, the reminder, the app icon or "Open in Trilingo" leaves your test, lesson, review or text as it was, and Back leads back to it.
+- **The daily reminder comes on time**, within about ten minutes, and at most once a day. If notifications are off for Trilingo, its row in Me says so and leads to the setting.
+- **A whole text, up to 450 characters, stays in the small window** over the app you are reading in. A longer one can be read in the Reader.
+- **Replace**: select a word in a message you are writing, choose Trilingo, and put the translation in its place.
+- **A copied link** is not sent to the translator; in a message with a link, the message is translated.
+- **The bubble** stays at its side when you turn the phone. Search widget: today's word is there without opening the app.
+
+**Scan text**
+- **The answer is always in view**: tap a word and its meaning opens in a panel at the bottom; the photo moves so that the word stays above it.
+- **Long screenshots can be read**: a whole chat or article, at full size.
+- **Choose lines with your finger**: hold it on a line and draw over the others. "+" and "−" add or remove a line.
+- **Whole sentences are translated**, not single lines; lists stay lists; words are looked up in the language of the page.
+- **Several pictures at once** can be shared to Scan text. Your corrections stay, and Scan asks before they are lost.
+
 ## 2.08 — 2026-12-23
 
 **Translate**

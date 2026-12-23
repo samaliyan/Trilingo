@@ -63,6 +63,28 @@ final class Backfill {
         if (Store.notebook(context.getApplicationContext()).dropTitles(titles) > 0) start(context);
     }
 
+    /**
+     * Cards saved before 2.09 with the app's own German under an English sentence get its Persian, for who has English
+     * translated into Persian ({@link FormerGerman}). On the main thread, at every start and after a restore; the
+     * stories are read, away from it, only when there are texts it has not compared yet.
+     */
+    static void formerGerman(Context context) {
+        Context app = context.getApplicationContext();
+        Store store = new Store(app);
+        if (Profile.translationLang(store, Lang.EN) != Lang.FA) return;     // German was chosen: it stays
+        int open = FormerGerman.open(Store.notebook(app));
+        if (open == 0 || open == store.germanSeen()) return;
+        Content.load(app, () -> new Thread(() -> {
+            FormerGerman lines = new FormerGerman(Content.stories(Lang.EN), Content.phrases());
+            if (lines.isEmpty()) return;
+            Net.MAIN.post(() -> {
+                Notebook nb = Store.notebook(app);
+                lines.apply(nb);
+                store.setGermanSeen(FormerGerman.open(nb));
+            });
+        }, "former-german").start());
+    }
+
     /** Call on the main thread (the notebook lives there). */
     static synchronized void start(Context context) {
         // words saved while a run is going are taken by another run right after it

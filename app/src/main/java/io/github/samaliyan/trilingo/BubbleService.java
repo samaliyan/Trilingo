@@ -38,6 +38,31 @@ public final class BubbleService extends Service {
     private WindowManager.LayoutParams bp, tp;
     private SharedPreferences pos;
     private Ui ui;
+    /** The service running, if it is. */
+    private static BubbleService running;
+    /** Told when "Display over other apps" is switched off (or on) for the app while the bubble is there. */
+    private android.app.AppOpsManager ops;
+    private final android.app.AppOpsManager.OnOpChangedListener permission = (op, pkg) -> {
+        BubbleService s = running;
+        FrameLayout b = s == null ? null : s.bubble;
+        // (a moment later: the answer changes after this call)
+        if (b != null) b.postDelayed(s::permissionChanged, 500);
+    };
+
+    private void permissionChanged() {
+        if (running == this && !canDraw(this)) stopSelf();      // no bubble any more: no notification that says so
+    }
+
+    /** A screen of the app came or went (see {@link Pages}): the bubble hides while the app or its window is in view. */
+    static void pagesChanged() {
+        if (running != null) running.showOrHide();
+    }
+
+    private void showOrHide() {
+        if (bubble == null) return;
+        int v = Pages.cover() ? android.view.View.GONE : android.view.View.VISIBLE;
+        if (bubble.getVisibility() != v) bubble.setVisibility(v);
+    }
 
     static boolean canDraw(Context c) {
         return Settings.canDrawOverlays(c);
@@ -77,6 +102,10 @@ public final class BubbleService extends Service {
         }
         wm = (WindowManager) getSystemService(WINDOW_SERVICE);
         addBubble();
+        running = this;
+        showOrHide();
+        ops = (android.app.AppOpsManager) getSystemService(APP_OPS_SERVICE);
+        if (ops != null) ops.startWatchingMode(android.app.AppOpsManager.OPSTR_SYSTEM_ALERT_WINDOW, getPackageName(), permission);
     }
 
     @Override public int onStartCommand(Intent intent, int flags, int startId) {
@@ -93,30 +122,40 @@ public final class BubbleService extends Service {
         return START_STICKY;
     }
 
-    /** Turning the phone (or folding it) changes the screen: the bubble is moved back onto it. */
+    /** Turning the phone (or folding it) changes the screen: the bubble goes to its side of the new one, as high as it was. */
     @Override public void onConfigurationChanged(android.content.res.Configuration newConfig) {
         super.onConfigurationChanged(newConfig);
         if (bubble == null || bp == null) return;
         showTarget(false);
-        clamp();
+        if (sliding != null) sliding.cancel();
+        place();
         update();
         bubble.post(() -> {                     // once more when the new size has surely arrived
             if (bubble != null && bp != null) {
-                clamp();
+                place();
                 update();
             }
         });
     }
 
-    /** Keeps the bubble on the screen (it may be drawn beyond its edges). */
-    private void clamp() {
+    /** Puts the bubble where it was left: at its side of the screen, as high as it was ({@link BubblePlace}). */
+    private void place() {
         int screenW = getResources().getDisplayMetrics().widthPixels, screenH = getResources().getDisplayMetrics().heightPixels;
         int size = bp.width;
-        bp.x = Math.max(0, Math.min(bp.x, screenW - size));
-        bp.y = Math.max(0, Math.min(bp.y, screenH - size));
+        if (pos.contains("part")) {
+            bp.x = BubblePlace.x(pos.getBoolean("right", true), screenW, size, ui.dp(6));
+            bp.y = BubblePlace.y(pos.getFloat("part", 0.3f), screenH, size, ui.dp(24), ui.dp(48));
+            return;
+        }
+        // never moved, or the place of a version before 2.09 (in pixels of the screen upright)
+        int x = pos.getInt("x", screenW), y = pos.getInt("y", screenH / 3);
+        bp.x = BubblePlace.x(BubblePlace.rightBefore(x, screenW, screenH, size), screenW, size, ui.dp(8));
+        bp.y = Math.max(0, Math.min(y, screenH - size));
     }
 
     @Override public void onDestroy() {
+        if (running == this) running = null;
+        if (ops != null) ops.stopWatchingMode(permission);
         removeViews();
         super.onDestroy();
     }
@@ -130,7 +169,7 @@ public final class BubbleService extends Service {
             ch.setShowBadge(false);
             nm.createNotificationChannel(ch);
         }
-        PendingIntent open = PendingIntent.getActivity(this, 0, MainActivity.internal(this),
+        PendingIntent open = PendingIntent.getActivity(this, 0, DoorActivity.intent(this, WayIn.APP),
                 PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
         PendingIntent stop = PendingIntent.getService(this, 1, new Intent(this, BubbleService.class).setAction(ACTION_STOP),
                 PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
@@ -168,10 +207,7 @@ public final class BubbleService extends Service {
         bubble.setContentDescription(getString(R.string.bubble_desc));
         bubble.setAlpha(0.9f);
         bp = params(size, size);
-        int screenW = getResources().getDisplayMetrics().widthPixels, screenH = getResources().getDisplayMetrics().heightPixels;
-        bp.x = pos.getInt("x", screenW - size - ui.dp(8));
-        bp.y = pos.getInt("y", screenH / 3);
-        clamp();
+        place();
         try {
             wm.addView(bubble, bp);
         } catch (RuntimeException e) {
@@ -245,9 +281,12 @@ public final class BubbleService extends Service {
     private void snap() {
         int screenW = getResources().getDisplayMetrics().widthPixels, screenH = getResources().getDisplayMetrics().heightPixels;
         int size = bp.width;
-        int endX = bp.x + size / 2 < screenW / 2 ? ui.dp(6) : screenW - size - ui.dp(6);
-        bp.y = Math.max(ui.dp(24), Math.min(bp.y, screenH - size - ui.dp(48)));
+        boolean right = BubblePlace.right(bp.x, screenW, size);
+        float part = BubblePlace.part(bp.y, screenH, size, ui.dp(24), ui.dp(48));
+        int endX = BubblePlace.x(right, screenW, size, ui.dp(6));
+        bp.y = BubblePlace.y(part, screenH, size, ui.dp(24), ui.dp(48));
         ValueAnimator a = ValueAnimator.ofInt(bp.x, endX);
+        sliding = a;
         a.setDuration(220);
         a.setInterpolator(new DecelerateInterpolator());
         a.addUpdateListener(x -> {
@@ -255,8 +294,11 @@ public final class BubbleService extends Service {
             update();
         });
         a.start();
-        pos.edit().putInt("x", endX).putInt("y", bp.y).apply();
+        pos.edit().putBoolean("right", right).putFloat("part", part).apply();
     }
+
+    /** The bubble on its way to the side. */
+    private ValueAnimator sliding;
 
     private void open() {
         Feel.tick(bubble);

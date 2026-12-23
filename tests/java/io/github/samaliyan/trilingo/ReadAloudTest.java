@@ -74,6 +74,16 @@ public class ReadAloudTest {
 
     /** A full stop of a short form, a date or a number does not end a sentence read aloud (it was said cut off). */
     static void shortForms() {
+        // before a number, and "GmbH & Co. KG" (each piece is said and saved alone)
+        for (String x : new String[]{"Er wohnt in der Hauptstr. 5 im Hof.", "Lesen Sie S. 12 bis 14.", "Frau Berg sitzt in Zi. 204.", "Das dauert min. 5 Tage.",
+                "Die Firma Kern & Co. KG baut Türen.", "Der Kurs beginnt am 15. 12. 2026 um neun Uhr.", "Bitte bis Freitag, den 15. Jan. 2027.", "1. Öffnen Sie die Tür.", "- 12. Schalten Sie das Licht aus."})
+            eq(List.of(x), said(x), "one sentence: " + x);
+        eq(List.of("Er wohnt in der Schulstr.", "Dort ist es laut."), said("Er wohnt in der Schulstr. Dort ist es laut."), "Schulstr. at the end");
+        eq(List.of("Ich heiße Jan.", "Ich komme aus Ulm."), said("Ich heiße Jan. Ich komme aus Ulm."), "Jan is a name too");
+        eq(List.of("Warte 20 min.", "5 Tropfen reichen."), said("Warte 20 min. 5 Tropfen reichen."), "20 min. ends one");
+        for (String x : new String[]{"She lives at No. 10 now.", "We met Gen. Miller and Sen. Ortiz.", "See p. 12 for more.", "It starts on Jan. 5 at nine.", "2. Turn off the light."})
+            eq(1, Reading.sentenceRanges(x, 1500, Lang.EN).size(), "one English sentence: " + x);
+        eq(2, Reading.sentenceRanges("He said no. 10 minutes later he came back.", 1500, Lang.EN).size(), "no. is the word no");
         eq(List.of("Ich esse gern Obst, z. B. Äpfel und Birnen.", "Dann gehe ich."),
                 said("Ich esse gern Obst, z. B. Äpfel und Birnen. Dann gehe ich."), "z. B.");
         eq(List.of("Das heißt, d. h. wir kommen.", "Gut."), said("Das heißt, d. h. wir kommen. Gut."), "d. h.");

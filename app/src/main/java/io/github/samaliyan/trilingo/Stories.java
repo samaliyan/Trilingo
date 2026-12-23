@@ -43,7 +43,7 @@ final class Stories {
             this.part = part;
         }
 
-        /** The translation in {@code explain} (Persian, else the third language). */
+        /** The translation in {@code explain}: Persian, else the third language ({@link Lang#translation} says which). */
         String meaning(Lang explain) {
             return explain == Lang.FA || other.isEmpty() ? fa : other;
         }
@@ -318,9 +318,9 @@ final class Stories {
         return out;
     }
 
-    /** The key of a story's key word in {@link Extra#glossary}: "die Anmeldung" → anmeldung, "sich melden" → melden. */
+    /** The key of a story's key word in {@link KeyWords}: "die Anmeldung" → anmeldung, "sich melden" → melden, "die Beweise (Pl.)" → beweise. */
     static String glossaryKey(String keyword) {
-        String k = keyword.trim().toLowerCase(Locale.ROOT).replaceAll("[.,!?;:]", "");
+        String k = keyword.replaceAll("\\s*\\([^)]*\\)", "").trim().toLowerCase(Locale.ROOT).replace('’', '\'').replaceAll("[.,!?;:]", "");
         k = k.replaceFirst("^(der|die|das|the|a|an|to|sich|ein|eine)\\s+", "");
         return k.trim();
     }

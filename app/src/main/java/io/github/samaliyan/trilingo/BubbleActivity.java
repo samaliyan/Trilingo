@@ -34,7 +34,7 @@ import java.util.Locale;
  * once, then the translation service), and offers the language to read it as, Save, listen, copy and "Open
  * in Trilingo". The word looked up goes into Recent, as in the app. Tap outside or Back to close.
  */
-public final class BubbleActivity extends Activity {
+public class BubbleActivity extends Activity {
     private final Handler handler = new Handler(Looper.getMainLooper());
     private Ui ui;
     private Store store;
@@ -80,11 +80,22 @@ public final class BubbleActivity extends Activity {
     private Notebook.Removed unsaved;
     /** The folder list the star opened, closed with the window. */
     private android.app.AlertDialog folderDialog;
+    /** The whole of a text longer than a lookup takes (the field has its start), its lines kept; or null. */
+    private String whole;
+    private boolean settingText;
+    /** The one link of the text in the field ({@link Text#menuLink}): for the Reader, not translated; or null. */
+    private String link;
+    /** The choices the result was drawn with (languages shown), and the look of the window. */
+    private String drawnWith = "";
+    private int themeAtStart, scaleAtStart;
+    private long openedAt;
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
         ui = Ui.of(this);
         store = new Store(this);
+        themeAtStart = store.look();
+        scaleAtStart = store.textScale();
         history = Store.history(this);
         engine = new Engine(Engine.NET);
         engine.fallback = OnDevice::translate;      // no service answers: translated on the phone, if its models are there
@@ -93,7 +104,11 @@ public final class BubbleActivity extends Activity {
 
         FrameLayout scrim = new FrameLayout(this);
         scrim.setBackgroundColor(0x66000000);
-        scrim.setOnClickListener(v -> finish());
+        // (the bubble goes when the window comes: the second tap of a double tap on it is not one outside the window)
+        openedAt = android.os.SystemClock.uptimeMillis();
+        scrim.setOnClickListener(v -> {
+            if (android.os.SystemClock.uptimeMillis() - openedAt > 500) finish();
+        });
         scrim.setContentDescription(getString(R.string.close));
 
         LinearLayout card = new LinearLayout(this);
@@ -166,6 +181,7 @@ public final class BubbleActivity extends Activity {
             @Override public void beforeTextChanged(CharSequence s, int a, int b, int c) { }
             @Override public void onTextChanged(CharSequence s, int a, int b, int c) { }
             @Override public void afterTextChanged(Editable s) {
+                if (!settingText) whole = null;     // typed on: no longer the text that was cut
                 generation++;       // an answer still on its way is for the text before
                 handler.removeCallbacks(typed);
                 handler.removeCallbacks(keepIdle);
@@ -201,13 +217,10 @@ public final class BubbleActivity extends Activity {
 
         TextView open = ui.pill(getString(R.string.open_in_app), false);
         open.setOnClickListener(v -> {
-            String t = Text.clean(input.getText().toString());
-            Intent it = MainActivity.internal(this).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
-            if (!t.isEmpty()) it.putExtra(MainActivity.EXTRA_TEXT, t);
+            String t = Text.clean(input.getText().toString()), link = Text.menuLink(all()), words = link == null ? all() : Text.withoutLinks(all());
             // read as chosen here (a language sent with a word: only for that word)
-            if (!t.isEmpty() && forced != null && (forcedFor == null || forcedFor.equals(t)))
-                it.putExtra(MainActivity.EXTRA_LANG, forced.code);
-            startActivity(it);
+            Lang l = forced != null && (forcedFor == null || forcedFor.equals(t)) ? forced : null;
+            startActivity(link != null && !Text.hasLetter(words) ? DoorActivity.read(this, link) : DoorActivity.word(this, words, l));
             finish();
         });
         LinearLayout.LayoutParams op = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(46));
@@ -222,9 +235,34 @@ public final class BubbleActivity extends Activity {
         setContentView(scrim);
         Feel.appear(card);
         if (saved == null) showWord(getIntent());
-        else readClipboard = true;      // turned: what was typed stays, the clipboard is not read over it
+        else readClipboard = saved.getBoolean("read", true);      // turned: what was typed stays, the clipboard is not read over it
 
         Speech.whenReady(this, voiceReady);
+    }
+
+    /** The text as a whole: what is in the field, or the longer one it has the start of. */
+    private String all() {
+        if (whole != null) return whole;
+        String typed = input.getText().toString();
+        return Text.tooLong(typed) ? Text.forReader(typed) : Text.clean(typed);
+    }
+
+    /** Over a rotation: the long text the field has the start of. */
+    @Override public Object onRetainNonConfigurationInstance() {
+        return whole;
+    }
+
+    @Override protected void onRestoreInstanceState(Bundle saved) {
+        super.onRestoreInstanceState(saved);      // (the field gets its text back, as if it were typed)
+        Object kept = getLastNonConfigurationInstance();
+        whole = kept instanceof String ? (String) kept : null;
+    }
+
+    /** Opened again after a while: in the look and the languages chosen in Settings meanwhile. */
+    @Override protected void onResume() {
+        super.onResume();
+        if (store.look() != themeAtStart || store.textScale() != scaleAtStart) recreate();
+        else if (shown != null && !drawnWith.equals(String.valueOf(store.shownTranslations()))) show(shown, shownHead);
     }
 
     /** Kept, so that a closed panel can be taken off the voice's waiting list. */
@@ -238,6 +276,7 @@ public final class BubbleActivity extends Activity {
         super.onNewIntent(intent);
         setIntent(intent);
         readClipboard = false;               // opened again from the bubble: read what is copied now
+        openedAt = android.os.SystemClock.uptimeMillis();
         // new text from outside is read anew (a language chosen for "Gift" is not the one of the next word)
         boolean wasForced = forced != null;
         forced = null;
@@ -254,6 +293,7 @@ public final class BubbleActivity extends Activity {
         super.onSaveInstanceState(out);
         if (forced != null) out.putString("forced", forced.code);
         if (forcedFor != null) out.putString("forcedFor", forcedFor);
+        out.putBoolean("read", readClipboard);
     }
 
     /** A word sent from the widget is translated at once (and what is copied is not read in), in its language if sent. */
@@ -267,7 +307,7 @@ public final class BubbleActivity extends Activity {
             forcedFor = Text.clean(w);
             showLang();
         }
-        setText(Text.clean(w));
+        setText(w);
     }
 
     /** Android 10+ lets an app read the clipboard only while its window has focus. */
@@ -277,7 +317,7 @@ public final class BubbleActivity extends Activity {
         readClipboard = true;
         boolean typing = getIntent() != null && getIntent().getBooleanExtra(EXTRA_TYPE, false);
         String t = typing ? "" : clipboard();
-        if (!t.isEmpty() && !t.equals(Text.clean(input.getText().toString()))) setText(t);
+        if (!t.isEmpty() && !Text.clean(Text.joined(t)).equals(Text.clean(input.getText().toString()))) setText(t);
         else if (t.isEmpty() && (typing || input.getText().length() == 0)) {
             if (typing) input.selectAll();
             openKeyboard();
@@ -353,7 +393,8 @@ public final class BubbleActivity extends Activity {
             ClipData clip = cm != null ? cm.getPrimaryClip() : null;
             if (clip != null && sensitive(clip.getDescription())) return "";      // a password: not read in, not sent
             CharSequence cs = clip != null && clip.getItemCount() > 0 ? clip.getItemAt(0).coerceToText(this) : null;
-            return cs == null ? "" : Text.clean(cs.toString());
+            String t = cs == null ? "" : Text.forReader(cs.toString());
+            return Text.collapse(t).isEmpty() ? "" : t;
         } catch (RuntimeException e) {
             return "";
         }
@@ -367,8 +408,13 @@ public final class BubbleActivity extends Activity {
         return extras != null && extras.getBoolean("android.content.extra.IS_SENSITIVE", false);
     }
 
-    private void setText(String t) {
-        input.setText(t);
+    /** Looks up a text from outside or a word offered: as one line, its start when it is longer than a lookup takes. */
+    private void setText(String raw) {
+        String t = Text.joined(raw);
+        settingText = true;
+        input.setText(Text.clean(t));
+        settingText = false;
+        whole = Text.tooLong(t) ? Text.forReader(raw) : null;
         input.setSelection(input.getText().length());
         handler.removeCallbacks(typed);
         translate(true);
@@ -377,13 +423,21 @@ public final class BubbleActivity extends Activity {
     private void translate(boolean save) {
         // a reading still waiting to be kept is not kept: another one takes its place now (the chip, Search)
         handler.removeCallbacks(keepIdle);
-        String typed = Text.clean(input.getText().toString());
-        if (forcedFor != null && !forcedFor.equals(typed)) {
+        final String field = Text.clean(input.getText().toString());
+        if (forcedFor != null && !forcedFor.equals(field)) {
             forced = null;                       // the language sent with a word: not for what is typed after it
             forcedFor = null;
             showLang();
         }
         int g = ++generation;
+        // the address of a page (often a private one) is not sent to a translator: what a message says beside it is
+        link = Text.menuLink(all());
+        final String typed = link == null ? field : Text.clean(Text.withoutLinks(all()));
+        if (link != null && !Text.hasLetter(typed)) {
+            busy.setVisibility(View.INVISIBLE);
+            message(getString(R.string.bubble_link));
+            return;
+        }
         // the same reading as the main screen: numbers, umlauts, compound typos, language (or the one chosen)
         final Lang chosen = Text.fitting(forced, typed);
         Resolver.Prepared prep = Lexicon.resolver().prepare(typed, chosen, null);
@@ -404,9 +458,9 @@ public final class BubbleActivity extends Activity {
         final Lookup oldGuess = instant != null && LookupFlow.guessKept(instant) ? instant : null;
         if (oldGuess != null) instant = null;
         if (instant == null) instant = LookupFlow.builtIn(prep, false);
-        if (instant != null) show(instant, null, typed);
+        if (instant != null) show(instant, null, field);
         // a longer text translated on the phone stays there (in the app itself it can be sent on request)
-        if (instant == null && (instant = OnDevice.kept(q, forced, history)) != null) show(instant, null, typed);
+        if (instant == null && (instant = OnDevice.kept(q, forced, history)) != null) show(instant, null, field);
         if (OnDevice.staysHere(instant) || instant != null && !Dict.SERVICE.equals(instant.service) && !Compounds.SERVICE.equals(instant.service)
                 && !OnDevice.SERVICE.equals(instant.service)          // translated on the phone: asked again
                 && !(instant.sense.isEmpty() && store.stale(q))) {
@@ -464,7 +518,7 @@ public final class BubbleActivity extends Activity {
                 // (the backup's one word does not take the place of the dictionary's entry with its meanings)
                 if (res != null && !none && !(phone && first != null)
                         && (first == null || Answers.replaces(res.withSuggestion(""), null, correction != null, service))) {
-                    show(res, correction == null ? null : getString(R.string.showing_results_for) + " " + correction, typed);
+                    show(res, correction == null ? null : getString(R.string.showing_results_for) + " " + correction, field);
                     store.fresh(q);
                     if (save) keep(res);            // while the word is typed: once it has stayed a moment
                     else handler.postDelayed(keepIdle, 2000);
@@ -473,12 +527,12 @@ public final class BubbleActivity extends Activity {
                     // no answer and an inflected form (habe, Häuser, went): its base form's entry, said so
                     Lookup base = any == null && res == null && prep.number < 0
                             ? Lexicon.resolver().offlineBase(q, prep.source, System.currentTimeMillis()) : null;
-                    if (any != null) show(any, null, typed);
-                    else if (base != null) show(base, getString(R.string.form_of, Text.clean(base.query), base.source.label), typed);
+                    if (any != null) show(any, null, field);
+                    else if (base != null) show(base, getString(R.string.form_of, Text.clean(base.query), base.source.label), field);
                     else {
                         String m = getString(res != null ? R.string.bubble_unknown
                                 : LookupFlow.noInternet(BubbleActivity.this, why) ? R.string.error_offline : R.string.error_service);
-                        String parts = res != null ? "" : LookupFlow.partsOf(prep);
+                        String parts = res != null ? "" : LookupFlow.partsOf(prep, store.shownTranslations());
                         message(parts.isEmpty() ? m : m + "\n\n" + getString(R.string.parts_known, parts));
                     }
                 } else if (save) {
@@ -594,6 +648,7 @@ public final class BubbleActivity extends Activity {
         t.setText(m);
         t.setPadding(0, ui.dp(12), ui.dp(10), 0);
         results.addView(t);
+        if (link != null) results.addView(reader(R.string.bubble_link_read, link), offeredAt());
     }
 
     /**
@@ -614,6 +669,15 @@ public final class BubbleActivity extends Activity {
         results.removeAllViews();
         // a new result from its top (a long one scrolled down stayed scrolled)
         if (other && results.getParent() instanceof android.widget.ScrollView) ((android.widget.ScrollView) results.getParent()).scrollTo(0, 0);
+        drawnWith = String.valueOf(store.shownTranslations());
+        String all = all();
+        boolean cut = link == null && Text.tooLong(all);
+        if (cut) {
+            TextView first = ui.text(13, ui.sub, Ui.REGULAR);
+            first.setText(getString(R.string.text_cut, Text.MAX_LEN));
+            first.setPadding(0, ui.dp(6), ui.dp(10), 0);
+            results.addView(first);
+        }
         if (note != null && head == null) {
             TextView changed = ui.text(13, ui.sub, Ui.REGULAR);
             changed.setText(note);
@@ -667,6 +731,7 @@ public final class BubbleActivity extends Activity {
             main.setTextIsSelectable(true);
             Ui.bidi(main);
             texts.addView(main);
+            View instead = link == null ? replace(r) : null;         // (the link would be gone from the text)
             java.util.List<String> more = new java.util.ArrayList<>();
             for (Lookup.Sense s : r.senses)
                 for (String t : s.terms) if (more.size() < 3 && !t.equalsIgnoreCase(r.text) && !more.contains(t)) more.add(t);
@@ -676,6 +741,7 @@ public final class BubbleActivity extends Activity {
                 Ui.bidi(m);
                 texts.addView(m);
             }
+            if (instead != null) texts.addView(instead, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
             row.addView(texts, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
             // a speaker once the voice has answered, for each language it has (Persian too, when installed)
             if (voiceAnswered && Speech.has(r.lang)) {
@@ -703,6 +769,31 @@ public final class BubbleActivity extends Activity {
             results.addView(label);
             results.addView(offered(offer), offeredAt());
         }
+        if (cut && readable(all)) results.addView(reader(R.string.text_cut_reader, all), offeredAt());
+        if (link != null) results.addView(reader(R.string.bubble_link_read, link), offeredAt());
+    }
+
+    /** Under a translation: a button that uses it; none here (see {@link ReplaceActivity}). */
+    View replace(Lookup.Result r) {
+        return null;
+    }
+
+    /** The Reader takes German and English texts only. */
+    private static boolean readable(String text) {
+        Words de = Lexicon.words(Lang.DE), en = Lexicon.words(Lang.EN);
+        if (de == null || en == null) return false;
+        Lang l = Reading.language(text, de::known, en::known);
+        return l == Lang.DE || l == Lang.EN;
+    }
+
+    /** Opens the Reader with a page's address or the whole text. */
+    private View reader(int label, String text) {
+        TextView b = ui.pill(getString(label), false);
+        b.setOnClickListener(Ui.once(v -> {
+            startActivity(DoorActivity.read(this, text));
+            finish();
+        }));
+        return b;
     }
 
     /** A word the typed one may be; a tap translates it. */

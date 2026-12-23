@@ -8,7 +8,29 @@ final class WeekGoal {
     /** The goals to choose from (new words a week); 0 = no goal. */
     static final int[] GOALS = {0, 10, 20, 35, 50};
 
+    /**
+     * The settings' names: the goal chosen, and the mark of a learner who began without one (2.09). Before that everybody
+     * had {@link #FORMER} without having been asked; who worked with it keeps it.
+     */
+    static final String KEY = "weekGoal", NONE = "weekGoalNone";
+    static final int FORMER = 20;
+
     private WeekGoal() {
+    }
+
+    /** The goal in effect: the one {@code chosen} (null: none was), else none for who began without one. */
+    static int inEffect(Integer chosen, boolean none) {
+        return chosen != null && Backup.settingOk(KEY, chosen) ? chosen : none ? 0 : FORMER;
+    }
+
+    /** No goal from now on: none was chosen, and nothing was ever saved or practised with the former one. */
+    static boolean beginsWithout(boolean chosen, boolean notebookKept) {
+        return !chosen && !notebookKept;
+    }
+
+    /** A backup of a learner who had the former goal without choosing it (a version before 2.09 does not say so): it comes along. */
+    static void fromBackup(java.util.Map<String, String> settings) {
+        if (!settings.isEmpty() && !settings.containsKey(KEY) && !settings.containsKey(NONE)) settings.put(KEY, "i:" + FORMER);
     }
 
     /** The Monday of the week of {@code day} (days since 1970-01-01, a Thursday). */

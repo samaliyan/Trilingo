@@ -131,6 +131,15 @@ public final class ReviewActivity extends Activity {
         }
     };
 
+    /** Asked for again from outside (a widget, the reminder): a review begun goes on; after its end the words due now begin. */
+    @Override protected void onNewIntent(android.content.Intent intent) {
+        super.onNewIntent(intent);
+        TabBar.tabNow(this, false, intent, false);      // above a test now: its "Open Translate" stays above it too
+        if (waiting != null || shown == 0 || !queue.isEmpty() || drill != null) return;
+        setIntent(intent);
+        start(false);
+    }
+
     @Override protected void onDestroy() {
         Speech.stop();
         Speech.cancel(begin);
@@ -208,12 +217,12 @@ public final class ReviewActivity extends Activity {
 
     private List<Lookup> recent() {
         // one folder: only its saved words
-        return fromHome() && !scope().startsWith("folder:") && new Store(this).reviewRecent()
+        return fromHome() && !scope().startsWith("folder:") && new Store(this).recentInReview()
                 ? Notebook.reviewable(Store.history(this).items(), Lexicon.resolver()::isWord) : null;
     }
 
     private List<Lookup> allRecent() {
-        return fromHome() && new Store(this).reviewRecent()
+        return fromHome() && new Store(this).recentInReview()
                 ? Notebook.reviewable(Store.history(this).items(), Lexicon.resolver()::isWord) : null;
     }
 
@@ -419,7 +428,7 @@ public final class ReviewActivity extends Activity {
         if (grammar != null) c.addView(grammar, Page.full(ui.dp(24), 0));
         if (!any) {
             TextView hint = ui.text(14, ui.sub, Ui.REGULAR);
-            hint.setText(R.string.review_empty_hint);
+            hint.setText(new Store(this).recentInReview() ? R.string.review_empty_hint : R.string.hub_review_none);
             hint.setGravity(Gravity.CENTER);
             hint.setLineSpacing(0, 1.25f);
             hint.setPadding(ui.dp(16), ui.dp(16), ui.dp(16), 0);
@@ -430,7 +439,12 @@ public final class ReviewActivity extends Activity {
             button(c, getString(R.string.review_continue_n, more), true, v -> start(false));
             button(c, getString(R.string.review_stop), false, v -> finish());
         } else {
-            button(c, getString(R.string.done), true, v -> finish());
+            // nothing to review at all: words are looked up and saved in Translate
+            if (!any && !finished) button(c, getString(R.string.drill_none_open), true, v -> {
+                TabBar.open(this, TabBar.TRANSLATE);
+                finish();
+            });
+            button(c, getString(R.string.done), any || finished, v -> finish());
             if (any) {
                 TextView extra = button(c, getString(R.string.review_extra), false, v -> start(true));
                 extra.setContentDescription(getString(R.string.review_extra_desc));
@@ -990,12 +1004,14 @@ public final class ReviewActivity extends Activity {
         skip.setOnClickListener(Ui.once(v -> otherWay.run()));
         content.addView(skip, Page.full(ui.dp(8), 0));
         content.postDelayed(otherWay, SENTENCE_WAIT);
+        final Lang own = Profile.translationLang(new Store(this), c.lang);
         Net.run(() -> {
             for (String f : new String[]{Examples.FILTERS[1], Examples.FILTERS[2]}) {
                 List<Examples.Candidate> all = Examples.parse(Engine.NET.get(Examples.url(c.word, c.lang, f), Engine.TIMEOUT), c.lang);
                 for (Examples.Example e : Examples.select(all, c.lang, null, 6)) {
                     if (ReviewModes.cloze(e.text, c.word, c.lang) == null) continue;
-                    String tr = e.translations.get(Lang.FA);
+                    String tr = e.translations.get(own);
+                    if (tr == null) tr = e.translations.get(Lang.FA);
                     if (tr == null) tr = e.translations.get(c.lang == Lang.EN ? Lang.DE : Lang.EN);
                     return new String[]{e.text, tr == null ? "" : tr};
                 }

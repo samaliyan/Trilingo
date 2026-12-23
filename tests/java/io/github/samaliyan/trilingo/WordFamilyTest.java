@@ -48,6 +48,7 @@ public class WordFamilyTest {
         merge();
         rules();
         adverbs();
+        shownLanguages();
         common();
         data();
         System.out.println(checks + " checks, " + failures + " failures");
@@ -348,5 +349,38 @@ public class WordFamilyTest {
         eq("Adverb", WordFamily.kind("adverb"), "adverb");
         WordFamily.Family f = de("Freund");
         eq("Freundschaft, freundlich", f.words(), "the closed card's words");
+    }
+
+    /** A row of the family keeps to the languages chosen in Settings (Translations shown): the words of the level lists. */
+    static void shownLanguages() throws IOException {
+        java.util.Set<Lang> all = java.util.EnumSet.allOf(Lang.class), noPersian = java.util.EnumSet.of(Lang.EN, Lang.DE),
+                persian = java.util.EnumSet.of(Lang.FA);
+        int rows = 0, left = 0, same = 0;
+        for (Lang l : new Lang[]{Lang.DE, Lang.EN}) {
+            java.util.Set<String> seen = new java.util.HashSet<>();
+            for (String line : java.nio.file.Files.readAllLines(new java.io.File(A + (l == Lang.DE ? "levels_de.txt" : "levels_en.txt")).toPath())) {
+                String w = line.split("\t")[0].trim();
+                if (w.isEmpty() || w.startsWith("#") || !seen.add(w)) continue;
+                for (WordFamily.Member m : wf.of(l, w).members()) {
+                    if (!m.hasMeaning()) continue;
+                    rows++;
+                    String[] full = m.said(Shown.of(l, all)), less = m.said(Shown.of(l, noPersian)), only = m.said(Shown.of(l, persian));
+                    if (!m.fa.isEmpty() && full[0].equals(m.fa) && full[1].equals(m.en)) same++;
+                    else if (m.fa.isEmpty() && full[0].equals(m.en) && full[1].isEmpty()) same++;
+                    if (Text.hasPersian(less[0] + less[1])) left++;
+                    if (less[0].isEmpty() || only[0].isEmpty()) eq("a meaning", "none", w + ": " + m.word);
+                    if (!m.fa.isEmpty() && !only[1].isEmpty()) eq("", only[1], w + ": " + m.word + " with Persian only");
+                }
+            }
+        }
+        System.out.println("word family: " + rows + " rows, without Persian " + left + " still Persian");
+        eq(rows, same, "with all languages as before: the Persian, a German word's English under it");
+        ok(rows > 3000, "enough rows looked at: " + rows);
+        eq(0, left, "without Persian none is left in the family");
+        WordFamily.Family f = wf.of(Lang.DE, "arbeiten");
+        for (WordFamily.Member m : f.members()) if (m.word.equals("Arbeit")) eq("work", m.said(Shown.of(Lang.DE, noPersian))[0], "Arbeit without Persian");
+        eq("[" + Lang.EN + "]", Shown.of(Lang.DE, noPersian).toString(), "a German word, Persian off");
+        eq("[" + Lang.DE + "]", Shown.of(Lang.EN, noPersian).toString(), "an English word, Persian off");
+        eq("[" + Lang.FA + ", " + Lang.DE + "]", Shown.of(Lang.EN, java.util.EnumSet.of(Lang.EN)).toString(), "an English word, only English: both, as for its translations");
     }
 }

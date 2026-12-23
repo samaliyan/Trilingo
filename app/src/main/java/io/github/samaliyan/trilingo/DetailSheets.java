@@ -271,7 +271,7 @@ final class DetailSheets {
         return Examples.eachAtOnce(list, 3, e -> {
             Examples.Example x = e;
             boolean missing = false;
-            for (Lang l : src.targets()) missing |= !e.translations.containsKey(l);
+            for (Lang l : Shown.of(src, new Store(act).shownTranslations())) missing |= !e.translations.containsKey(l);
             if (!missing) return x;
             try {
                 Lookup t = host.engine().translate(e.text, src, host.service(), System.currentTimeMillis());
@@ -355,7 +355,10 @@ final class DetailSheets {
             }
             card.addView(row);
 
-            for (Lang l : src.targets()) {
+            // in the languages shown (Settings, Translations shown); a sentence that has none of them, in those it has
+            List<Lang> langs = Shown.of(src, new Store(act).shownTranslations());
+            if (java.util.Collections.disjoint(langs, e.translations.keySet())) langs = java.util.Arrays.asList(src.targets());
+            for (Lang l : langs) {
                 String t = e.translations.get(l);
                 if (t == null) continue;
                 TextView tag = ui.line(11, ui.langColor(l), Ui.MEDIUM);
@@ -430,8 +433,8 @@ final class DetailSheets {
 
     /**
      * English phrasal verbs (give up, give in …) and German prefix verbs (ankommen, mitkommen …) of the
-     * looked-up verb, in tabs. Each row shows the meaning and the Persian translation; tapping one
-     * translates it on the main screen.
+     * looked-up verb, in tabs. Each row shows the meaning and the translation (in the languages shown, {@link Shown});
+     * tapping one translates it on the main screen.
      */
     void showFamilies(Map<Lang, List<Phrasal.Entry>> families, Map<Lang, String> verbs, Lang source,
                       java.util.function.BiConsumer<String, Lang> open) {
@@ -480,6 +483,8 @@ final class DetailSheets {
         card.setOrientation(LinearLayout.VERTICAL);
         card.setBackground(ui.round(ui.surface, 18));
         List<TextView[]> rows = new ArrayList<>();
+        // the English meaning of a German verb is a translation: hidden when only Persian is shown
+        boolean english = lang == Lang.EN || Shown.of(lang, new Store(act).shownTranslations()).contains(Lang.EN);
         for (Phrasal.Entry e : list) {
             LinearLayout row = new LinearLayout(act);
             row.setOrientation(LinearLayout.VERTICAL);
@@ -491,7 +496,7 @@ final class DetailSheets {
             row.addView(ui.withSpeaker(verb, e.verb, lang));
             TextView meaning = ui.text(14, ui.sub, Ui.REGULAR);
             meaning.setText(e.meaning);
-            meaning.setVisibility(e.meaning.isEmpty() ? View.GONE : View.VISIBLE);
+            meaning.setVisibility(e.meaning.isEmpty() || !english ? View.GONE : View.VISIBLE);
             LinearLayout.LayoutParams mp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             mp.topMargin = ui.dp(2);
             row.addView(meaning, mp);
@@ -511,7 +516,7 @@ final class DetailSheets {
         }
         sheet.body.addView(card);
 
-        // Meanings: English for German prefix verbs, Persian for all; four at a time, filled in as they arrive.
+        // Meanings, four at a time, filled in as they arrive.
         if (pool[0] != null) pool[0].shutdownNow();          // the tab shown before: its requests not waited for
         pool[0] = java.util.concurrent.Executors.newFixedThreadPool(4);
         for (int i = 0; i < list.size(); i++) {
@@ -529,6 +534,10 @@ final class DetailSheets {
                 try {
                     t = host.engine().translate(e.verb, lang, host.service(), System.currentTimeMillis());
                 } catch (Engine.Failure | RuntimeException x) {
+                    // no answer: the meaning known without one, rather than none
+                    act.runOnUiThread(() -> {
+                        if (views[0].getText().length() > 0) views[0].setVisibility(View.VISIBLE);
+                    });
                     return;
                 }
                 familyCache.put(key, t);
@@ -542,8 +551,12 @@ final class DetailSheets {
     }
 
     private void fillFamilyRow(TextView[] views, Lookup t, Lang lang) {
-        Lookup.Result fa = t.result(Lang.FA);
-        if (fa != null && !fa.text.isEmpty()) {
+        List<Lang> langs = Shown.of(lang, new Store(act).shownTranslations());
+        Lookup.Result fa = t.result(Lang.FA), de = lang == Lang.EN && !langs.contains(Lang.FA) ? t.result(Lang.DE) : null;
+        if (de != null && !de.text.isEmpty()) {
+            views[1].setText(de.summary(1));
+            views[1].setVisibility(View.VISIBLE);
+        } else if (langs.contains(Lang.FA) && fa != null && !fa.text.isEmpty()) {
             // Prefer the infinitives of the verb meanings (دریافت کردن), not the main translation, which for a
             // lone verb is often an imperative (دریافت کنید).
             List<String> inf = new ArrayList<>();
@@ -557,13 +570,15 @@ final class DetailSheets {
             views[1].setText(inf.isEmpty() ? fa.summary(1) : String.join("\u060C ", inf));
             views[1].setVisibility(View.VISIBLE);
         }
-        if (lang == Lang.DE && views[0].getText().length() == 0) {
+        if (lang == Lang.DE && langs.contains(Lang.EN) && views[0].getText().length() == 0) {
             Lookup.Result en = t.result(Lang.EN);
             if (en != null && !en.text.isEmpty()) {
                 views[0].setText(en.summary(2));
                 views[0].setVisibility(View.VISIBLE);
             }
         }
+        // the answer has none of the languages shown: the meaning known without it, rather than none
+        if (views[1].getVisibility() != View.VISIBLE && views[0].getText().length() > 0) views[0].setVisibility(View.VISIBLE);
     }
 
     // ------------------------------------------------------------------ Conjugation

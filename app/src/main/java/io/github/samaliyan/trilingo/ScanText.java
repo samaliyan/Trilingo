@@ -1,63 +1,40 @@
 package io.github.samaliyan.trilingo;
 
-import java.util.ArrayList;
 import java.util.List;
 
 /**
- * The words read from a photo, with their place: which ones lie in a chosen area, in reading order.
- * Pure Java, so it is tested without a phone.
+ * The words read from a photo, with their place: which one a tap means. Pure Java, so it is tested without a phone.
  */
 final class ScanText {
     private ScanText() {
     }
 
     static final class Item {
-        final String text;
-        final int left, top, right, bottom, line;
+        /** The word without the signs at its ends ("" for a number), and as it was read ("Haus,"). */
+        final String text, raw;
+        final int left, top, right, bottom;
+        /** The number of its line in the page. */
+        int line;
+        /** A word divided at the line's end ("Bear-" "beitung"): its other half, and the whole word. */
+        Item other;
+        String whole;
+        /** The language it is looked up in, and whether it is above the learner's level (known once the page is read). */
+        Lang lang;
+        boolean above;
 
-        Item(String text, int left, int top, int right, int bottom, int line) {
-            this.text = text;
+        Item(String raw, int left, int top, int right, int bottom) {
+            this.raw = raw;
+            text = ScanSentence.token(raw);
             this.left = left;
             this.top = top;
             this.right = right;
             this.bottom = bottom;
-            this.line = line;
         }
 
-        float cx() {
-            return (left + right) / 2f;
+        /** The word to look up. */
+        String word() {
+            return other == null ? text : whole;
         }
-
-        float cy() {
-            return (top + bottom) / 2f;
-        }
-    }
-
-    /** True when the middle of the word lies in the area (so a word half inside counts once, not never). */
-    static boolean inside(Item w, float l, float t, float r, float b) {
-        float x = w.cx(), y = w.cy();
-        return x >= Math.min(l, r) && x <= Math.max(l, r) && y >= Math.min(t, b) && y <= Math.max(t, b);
-    }
-
-    /** The words in the area, line by line as they were read ("Ausgang\nExit"). */
-    static String textIn(List<Item> words, float l, float t, float r, float b) {
-        List<Item> in = new ArrayList<>();
-        for (Item w : words) if (inside(w, l, t, r, b)) in.add(w);
-        return join(in);
-    }
-
-    /** Words in reading order: by line, then left to right; a new line where the recognised line changes. */
-    static String join(List<Item> in) {
-        List<Item> s = new ArrayList<>(in);
-        s.sort((a, b) -> a.line != b.line ? Integer.compare(a.line, b.line) : Integer.compare(a.left, b.left));
-        StringBuilder out = new StringBuilder();
-        int line = Integer.MIN_VALUE;
-        for (Item w : s) {
-            if (out.length() > 0) out.append(w.line == line ? ' ' : '\n');
-            out.append(w.text);
-            line = w.line;
-        }
-        return out.toString();
     }
 
     /** The word nearest to a tap (inside it, or within {@code reach}), or null. */
@@ -65,9 +42,9 @@ final class ScanText {
         Item best = null;
         float bestD = Float.MAX_VALUE;
         for (Item w : words) {
-            boolean in = x >= w.left && x <= w.right && y >= w.top && y <= w.bottom;
-            float dx = w.cx() - x, dy = w.cy() - y;
-            float d = in ? 0 : dx * dx + dy * dy;
+            // to its edge, not its middle: a tap just above the end of a long word means that word
+            float dx = Math.max(0, Math.max(w.left - x, x - w.right)), dy = Math.max(0, Math.max(w.top - y, y - w.bottom));
+            float d = dx * dx + dy * dy;
             if (d < bestD) {
                 bestD = d;
                 best = w;
@@ -81,29 +58,15 @@ final class ScanText {
         return wordLevel != null && myLevel != null && wordLevel.compareTo(myLevel) > 0;
     }
 
+    /** How long a photo may be on its way to a scan screen that Android closed while the camera was open. */
+    static final long PHOTO_WAITS_MS = 15 * 60_000L;
+
     /**
-     * A long text in parts of at most {@code max} characters, cut after a sentence or a line where possible
-     * (a translation service takes the text in its address: a long Persian text would be refused whole).
+     * True for a camera photo nobody needs any more: no scan screen is open, and it was written ({@code written}) so long
+     * ago that none waits for it (or in the future: the phone's clock was changed).
      */
-    static java.util.List<String> chunks(String text, int max) {
-        java.util.List<String> out = new java.util.ArrayList<>();
-        String t = text == null ? "" : text.trim();
-        while (t.length() > max) {
-            int cut = -1;
-            for (int i = max; i > max / 2; i--) {
-                char c = t.charAt(i - 1);
-                if (c == '\n' || ((c == '.' || c == '!' || c == '?' || c == '؟' || c == '。') && Character.isWhitespace(t.charAt(i)))) {
-                    cut = i;
-                    break;
-                }
-            }
-            if (cut < 0) cut = t.lastIndexOf(' ', max);
-            if (cut <= 0) cut = max;
-            out.add(t.substring(0, cut).trim());
-            t = t.substring(cut).trim();
-        }
-        if (!t.isEmpty()) out.add(t);
-        return out;
+    static boolean photoLeft(long written, long now, boolean scanOpen) {
+        return !scanOpen && (now - written > PHOTO_WAITS_MS || written - now > PHOTO_WAITS_MS);
     }
 
     /**

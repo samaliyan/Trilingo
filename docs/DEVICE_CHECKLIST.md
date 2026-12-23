@@ -14,7 +14,9 @@ Before you start, make a backup on the phone with the **previous** release: Sett
 - [ ] The version in Settings → About is the new `versionName`.
 - [ ] In-app update: on a phone with the previous release, "Check for updates now" finds the new release.
       Android shows its own install confirmation, and the data is kept after the update.
-- [ ] Fresh install (uninstall first, or use a second phone): the introduction (onboarding) shows once.
+- [ ] Fresh install (uninstall first, or use a second phone): the introduction (onboarding) asks for language, level and
+      explanations first; closed there (Back, or swiped away) it asks again at the next start, answered it shows once.
+      On a small phone or with the largest text "More below" says that there is more, and Next shows it first.
       "Show the introduction" in Settings shows it again.
 - [ ] First start without internet: the app opens and the built-in dictionary works. Nothing hangs on "Loading…".
 
@@ -26,6 +28,9 @@ Before you start, make a backup on the phone with the **previous** release: Sett
 - [ ] German nouns show der/die/das in colour with the plural.
 - [ ] Airplane mode: a common word still translates (offline dictionary). An unknown word or a sentence gives a
       clear message, not an endless spinner.
+- [ ] On mobile data with "Download on Wi-Fi only" on: the row says "Waiting for Wi-Fi…"; "Use mobile data" starts the
+      download, "Stop" ends it (the row offers the download again). On Wi-Fi it begins by itself, also with a VPN on. In airplane
+      mode the row says "No internet"; Wi-Fi switched off during the download, that it goes on with Wi-Fi.
 - [ ] Offline translation (Settings → Translate without internet): download it (respect "Download on Wi-Fi only"), then
       translate a sentence in airplane mode. Delete it again.
 - [ ] Translation service: switch to MyMemory and back to Google, and translate a word after each switch.
@@ -33,6 +38,8 @@ Before you start, make a backup on the phone with the **previous** release: Sett
       tile opens it.
 - [ ] Quick-translate bubble: turn it on (the overlay permission is asked), copy text in another app, tap the
       bubble and see the translation. Drag the bubble to × to turn it off.
+      Turn the phone: the bubble stays at its side. Open Trilingo: the bubble is gone until you leave the app.
+- [ ] Select a word in a text you are writing (a message, a note) → Trilingo → Replace: the translation takes its place.
 - [ ] Voice search: say a word. The phone's own recogniser opens (Trilingo asks for no permission here) and the
       word it heard is looked up.
 - [ ] Record on the meaning page: the microphone permission is asked once; after "Don't ask again", Record says
@@ -57,7 +64,7 @@ Before you start, make a backup on the phone with the **previous** release: Sett
       meaning in the other two languages.
 - [ ] With a picture: the picture and its credit show, and the photo's edge does not show in the dark theme.
 - [ ] A pictogram (ARASAAC drawing) word: the drawing shows instead of a photo.
-- [ ] Without a picture (airplane mode, or "Picture for the word of the day" off in Settings): the card has no
+- [ ] Without a picture (airplane mode, or "Pictures on the day card and in Review" off in Settings): the card has no
       empty frame and no picture of another word. It shows an example sentence with the word in bold and the
       sentence's meaning below (also in airplane mode).
 - [ ] The speaker sits right after the word, with or without a picture, and stays there when the picture
@@ -105,6 +112,13 @@ Before you start, make a backup on the phone with the **previous** release: Sett
 - [ ] Scan text with the camera: the permission is asked, text is recognised (ML Kit) and a tap on a word
       translates it. Also try a shared picture from the gallery.
 - [ ] Scan in airplane mode: recognition still works on the phone.
+- [ ] Scan: hold a finger on a line and draw over others (also down past the edge: the page moves on); a finger that
+      moves at once only scrolls. With TalkBack each word is read out and a double tap translates it.
+- [ ] Scan: a scrolling screenshot (many screens long) is read in parts, its first words can be tapped meanwhile.
+- [ ] Scan: correct a word in the text, switch the phone's dark mode: the correction is still there. Back asks before
+      it is lost; with the answer open, Back closes the answer first.
+- [ ] Scan: a photo held a little askew: a finger held on a line chooses that line only, also near the lower edge.
+- [ ] Scan: share two or three pictures at once from the gallery: "Picture 1 of 3", Next and Previous.
 - [ ] Words from a text at your level: they are found, and "save all" adds them to a folder.
 
 ## Backup and restore
@@ -124,7 +138,11 @@ Before you start, make a backup on the phone with the **previous** release: Sett
 
 - [ ] Daily reminder (Learn): set a time a few minutes ahead. On Android 13+ the notification permission is asked.
       The notification comes, and a tap opens the app.
-- [ ] Restart the phone: the reminder still comes (boot receiver).
+- [ ] Restart the phone: the reminder still comes (boot receiver). It comes within about ten minutes of its time,
+      also with the phone lying still in the evening, and only once a day.
+- [ ] Leave a level test, a lesson and a review half done, press Home, then tap each button of the search widget, the
+      Word card's word and the reminder: the page asked for comes, and Back leads to the test, lesson or review as it
+      was. The same after the phone has closed the app in the background (Developer options, background process limit).
 - [ ] Search widget: add it from Settings, try a small and a tall widget, the small translate window, and the
       speak, review and scan buttons.
 - [ ] Word card widget: it shows a due word. Show turns it over, and Again or Got it answers it and brings the

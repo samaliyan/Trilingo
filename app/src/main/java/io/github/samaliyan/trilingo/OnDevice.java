@@ -1,6 +1,5 @@
 package io.github.samaliyan.trilingo;
 
-import com.google.android.gms.tasks.Task;
 import com.google.android.gms.tasks.Tasks;
 import com.google.mlkit.common.model.DownloadConditions;
 import com.google.mlkit.common.model.RemoteModelManager;
@@ -46,8 +45,59 @@ final class OnDevice {
 
     /** Languages whose model is on the phone; null until first asked (see {@link #refresh}). */
     private static volatile Set<Lang> have;
-    /** A download running now. */
-    static volatile boolean downloading;
+    /** The download running or waiting now (Settings says how it stands), null when none does. */
+    private static volatile ModelDownload running;
+
+    static boolean downloading() {
+        return running != null;
+    }
+
+    /** How the download stands, null when none runs. */
+    static ModelDownload.State state() {
+        ModelDownload d = running;
+        return d == null ? null : d.state();
+    }
+
+    /** Stops the download running or waiting now. */
+    static void stop() {
+        ModelDownload d = running;
+        if (d != null) d.stop();
+    }
+
+    /** The download goes on over any network, or on Wi-Fi only; false when what is on its way now keeps to what it was asked for with. */
+    static boolean changeNetwork(boolean onlyWifi) {
+        ModelDownload d = running;
+        return d == null || d.onWifiOnly(onlyWifi);
+    }
+
+    private static android.net.ConnectivityManager net(android.content.Context c) {
+        return (android.net.ConnectivityManager) c.getSystemService(android.content.Context.CONNECTIVITY_SERVICE);
+    }
+
+    private static boolean online(android.content.Context c) {
+        android.net.ConnectivityManager cm = net(c);
+        return cm == null || cm.getActiveNetwork() != null;
+    }
+
+    /** A Wi-Fi that does not count as mobile data is in use, also under a VPN (which may count as metered by itself). */
+    @SuppressWarnings("deprecation")                        // getAllNetworks: what is under a VPN, asked once
+    private static boolean wifi(android.content.Context c) {
+        android.net.ConnectivityManager cm = net(c);
+        if (cm == null) return true;
+        android.net.Network used = cm.getActiveNetwork();
+        android.net.NetworkCapabilities n = used == null ? null : cm.getNetworkCapabilities(used);
+        if (n == null) return false;
+        if (freeWifi(n)) return true;
+        if (n.hasTransport(android.net.NetworkCapabilities.TRANSPORT_VPN))
+            for (android.net.Network x : cm.getAllNetworks()) if (freeWifi(cm.getNetworkCapabilities(x))) return true;
+        return false;
+    }
+
+    private static boolean freeWifi(android.net.NetworkCapabilities n) {
+        return n != null && n.hasTransport(android.net.NetworkCapabilities.TRANSPORT_WIFI)
+                && n.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_NOT_METERED);
+    }
+
     private static final Map<String, Translator> OPEN = new HashMap<>();
 
     /** Every model needed is on the phone: lookups can be translated offline. */
@@ -156,43 +206,73 @@ final class OnDevice {
         return d.length() > 300 ? d.substring(0, 300) + "…" : d;
     }
 
-    /** Downloads every model that is missing; {@code done} on the main thread. */
-    static void download(boolean wifiOnly, Done done) {
-        if (downloading) return;
-        downloading = true;
-        // its own thread: up to half an hour, not on the few shared ones (pictures, lookups)
-        new Thread(() -> {
-            Exception err = null;
-            try {
-                // from now on the models may be on the phone: asked again at the next start, also when the
-                // app is closed during the download
-                android.content.Context c = TrilingoApp.context();
-                if (c != null) remember(c, ModelState.SOME);
-                start();
-                DownloadConditions.Builder b = new DownloadConditions.Builder();
-                if (wifiOnly) b.requireWifi();
-                DownloadConditions cond = b.build();
-                Set<Lang> h = refreshNow(true);
-                if (c != null) remember(c, ModelState.SOME);     // that check found none yet: still "some"
-                List<Task<Void>> tasks = new ArrayList<>();
-                for (Lang l : MODELS)
-                    if (h == null || !h.contains(l))
-                        tasks.add(RemoteModelManager.getInstance().download(model(l), cond));
-                // ~60 MB over a slow line: up to half an hour before it counts as failed
-                for (Task<Void> t : tasks) Tasks.await(t, 30, TimeUnit.MINUTES);
-            } catch (Exception | LinkageError e) {
-                err = e instanceof Exception ? (Exception) e : new IOException(e);
+    interface Loaded {
+        /** {@code onlyWifi}: it was asked for on Wi-Fi only. */
+        void on(boolean ok, Exception e, boolean onlyWifi);
+    }
+
+    /** Downloads every model that is missing, once the network fits ({@link ModelDownload}); {@code done} on the main thread. */
+    static void download(android.content.Context c, boolean onlyWifi, Loaded done) {
+        if (running != null) return;
+        final android.content.Context app = c.getApplicationContext();
+        final ModelDownload d = new ModelDownload(new ModelDownload.Phone() {
+            @Override public boolean online() {
+                return OnDevice.online(app);
             }
+
+            @Override public boolean wifi() {
+                return OnDevice.wifi(app);
+            }
+
+            @Override public void load(Lang l, boolean wifi) throws Exception {
+                // from now on the model may be on the phone: asked again at the next start, also when the
+                // app is closed during the download
+                remember(app, ModelState.SOME);
+                OnDevice.load(l, wifi);
+            }
+
+            @Override public void giveUp(Lang l) {
+                OnDevice.giveUp(l);
+            }
+        }, onlyWifi);
+        running = d;
+        // its own thread: up to half an hour for a model, not on the few shared ones (pictures, lookups)
+        new Thread(() -> {
+            Set<Lang> h = refreshNow(true);
+            List<Lang> missing = new ArrayList<>();
+            for (Lang l : MODELS) if (h == null || !h.contains(l)) missing.add(l);
+            final Exception x = d.run(missing);
             refreshNow(true);
-            // not finished (waiting for Wi-Fi, too slow): ML Kit may still bring the models later
-            android.content.Context app = TrilingoApp.context();
-            if (err != null && app != null) remember(app, ModelState.SOME);
-            final Exception x = err;
+            // asked for and not finished (too slow, stopped): ML Kit may still bring it later
+            if (x != null && d.asked()) remember(app, ModelState.SOME);
             Net.MAIN.post(() -> {
-                downloading = false;
-                done.on(x == null && ready(), x);
+                running = null;
+                done.on(x == null && ready(), x, d.onlyWifi());
             });
         }, "offline-models").start();
+    }
+
+    /** One request for a model, until it is here. */
+    private static void load(Lang l, boolean onlyWifi) throws Exception {
+        try {
+            start();
+            DownloadConditions.Builder b = new DownloadConditions.Builder();
+            if (onlyWifi) b.requireWifi();
+            // ~30 MB over a slow line: up to half an hour before it counts as failed
+            Tasks.await(RemoteModelManager.getInstance().download(model(l), b.build()), 30, TimeUnit.MINUTES);
+        } catch (LinkageError e) {
+            throw new IOException(e);
+        }
+    }
+
+    /** Takes back the request for a model that is not here; one that has arrived meanwhile stays. */
+    private static void giveUp(Lang l) {
+        Set<Lang> h = refreshNow(true);
+        if (h != null && !h.contains(l)) try {
+            Tasks.await(RemoteModelManager.getInstance().deleteDownloadedModel(model(l)), 20, TimeUnit.SECONDS);
+        } catch (Exception | LinkageError e) {
+            // it may still arrive (the page says so before Stop)
+        }
     }
 
     /** Removes the models (frees the space); {@code done} on the main thread. */

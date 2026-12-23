@@ -21,6 +21,7 @@ public final class SettingsActivity extends Activity {
     private Ui ui;
     private Store store;
     private LinearLayout content;
+    private ScrollView sv;
     private Updater updater;
     private int themeAtStart, styleAtStart;
 
@@ -35,6 +36,7 @@ public final class SettingsActivity extends Activity {
         if (saved != null) {
             wantBubble = saved.getBoolean("wantBubble");
             wantAutoMode = saved.getInt("wantAutoMode", AutoBackup.OFF);
+            place = saved.getIntArray("place");
         }
         live = new java.lang.ref.WeakReference<>(this);
         updater = new Updater(this, ui);
@@ -54,7 +56,7 @@ public final class SettingsActivity extends Activity {
         bar.addView(title);
         root.addView(bar);
 
-        ScrollView sv = new ScrollView(this);
+        sv = new ScrollView(this);
         content = new LinearLayout(this);
         content.setOrientation(LinearLayout.VERTICAL);
         content.setPadding(0, 0, 0, ui.dp(24));
@@ -88,12 +90,51 @@ public final class SettingsActivity extends Activity {
         warnIfNotSaved();
         takePendingRestore();
         sayAutoBackupMoved();
+        content.postDelayed(followDownload, 3000);
+    }
+
+    @Override protected void onPause() {
+        content.removeCallbacks(followDownload);
+        super.onPause();
+    }
+
+    // ------------------------------------------------------------------ the place on the page
+
+    /**
+     * The row at the top of the screen and how much of it is above ({@link #placeNow}), to go to once the rows made anew
+     * are laid out: the same row after a change of theme, style or text size and a rotation, also at another height.
+     */
+    private int[] place;
+
+    private int[] placeNow() {
+        if (place != null) return place;                // not gone to yet
+        int y = sv.getScrollY();
+        for (int i = 0; y > 0 && i < content.getChildCount(); i++) {
+            View row = content.getChildAt(i);
+            if (row.getBottom() > y) return new int[]{i, y - row.getTop()};
+        }
+        return new int[]{0, 0};
+    }
+
+    /** Goes back to {@link #place} before the new rows are drawn. */
+    private void backToPlace() {
+        sv.getViewTreeObserver().addOnPreDrawListener(new android.view.ViewTreeObserver.OnPreDrawListener() {
+            @Override public boolean onPreDraw() {
+                sv.getViewTreeObserver().removeOnPreDrawListener(this);
+                int[] to = place;
+                place = null;
+                View row = to == null ? null : content.getChildAt(to[0]);
+                if (row != null) sv.scrollTo(0, row.getTop() + Math.min(to[1], row.getHeight()));
+                return true;
+            }
+        });
     }
 
     @Override protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
         out.putBoolean("wantBubble", wantBubble);
         out.putInt("wantAutoMode", wantAutoMode);
+        out.putIntArray("place", placeNow());
     }
 
     @Override public void onRequestPermissionsResult(int request, String[] permissions, int[] results) {
@@ -461,6 +502,7 @@ public final class SettingsActivity extends Activity {
                             if (a != null && !a.isDestroyed()) a.warnIfNotSaved();
                         });
                     }, "restore-flush").start();
+                    Backfill.formerGerman(this);        // cards of an older version
                     Reminder.schedule(this);            // a reminder time from the backup is set at once
                     // Android 13+: the restored reminder needs notifications, asked as when it is set in Learn
                     if (store.reminder() >= 0 && android.os.Build.VERSION.SDK_INT >= 33
@@ -500,8 +542,53 @@ public final class SettingsActivity extends Activity {
         super.onDestroy();
     }
 
+    /** The row used last, a screen reader or the keyboard may be on it: its number in the list, -1 for none. */
+    private int used = -1;
+
+    /** The rows are made anew: a screen reader and a keyboard go on where they were, not at the top. */
+    private void keepFocus() {
+        int read = -1, typed = -1;
+        for (int i = 0; i < content.getChildCount(); i++) {
+            if (read(content.getChildAt(i))) read = i;
+            if (content.getChildAt(i).hasFocus()) typed = i;
+        }
+        int to = read >= 0 ? read : typed >= 0 ? typed : used;       // (a choice's window had it until now)
+        used = -1;
+        if (to < 0) return;
+        boolean keys = !content.isInTouchMode();
+        content.post(() -> {
+            View row = content.getChildAt(to);
+            if (row == null) return;
+            // (does nothing without a screen reader)
+            row.performAccessibilityAction(android.view.accessibility.AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS, null);
+            if (keys) row.requestFocus();
+        });
+    }
+
+    /** A screen reader is on this view or on one in it. */
+    private static boolean read(View v) {
+        if (v.isAccessibilityFocused()) return true;
+        if (v instanceof android.view.ViewGroup)
+            for (int i = 0; i < ((android.view.ViewGroup) v).getChildCount(); i++) if (read(((android.view.ViewGroup) v).getChildAt(i))) return true;
+        return false;
+    }
+
     private void build() {
+        place = placeNow();
+        keepFocus();
         content.removeAllViews();
+        backToPlace();
+
+        // what people look for first is in Me: the way there
+        section(R.string.section_learning);
+        item(getString(R.string.learning_in_me), getString(R.string.learning_in_me_hint), Ui.once(v -> {
+            TabBar.open(this, TabBar.ME);
+            finish();
+        }));
+        // without the words looked up there are none to review
+        boolean kept = store.saveHistory();
+        toggle(getString(R.string.review_recent), getString(kept ? R.string.review_recent_hint : R.string.review_recent_off),
+                store.recentInReview(), kept ? store::setReviewRecent : null);
 
         section(R.string.section_translation);
         String[] services = {getString(R.string.service_google), getString(R.string.service_mymemory)};
@@ -546,6 +633,7 @@ public final class SettingsActivity extends Activity {
         toggle(getString(R.string.save_history), getString(R.string.save_history_hint), store.saveHistory(), b -> {
             store.setSaveHistory(b);
             WidgetProvider.updateAll(this);
+            content.post(this::build);              // "Review looked-up words" goes with it
         });
         int n = Store.history(this).items().size();
         // also with an empty list: with saving off there are still pictures, sounds and answers of words looked up
@@ -563,8 +651,6 @@ public final class SettingsActivity extends Activity {
                     })
                     .setNegativeButton(android.R.string.cancel, null)
                     .show());
-
-        toggle(getString(R.string.review_recent), getString(R.string.review_recent_hint), store.reviewRecent(), store::setReviewRecent);
 
         section(R.string.section_backup);
         item(getString(R.string.backup_now), getString(R.string.backup_hint), v -> backup());
@@ -715,18 +801,74 @@ public final class SettingsActivity extends Activity {
         int mb = OnDevice.MB_EACH * OnDevice.MODELS.length;
         java.util.Set<Lang> have = OnDevice.known();
         boolean ready = have != null && have.containsAll(java.util.Arrays.asList(OnDevice.MODELS));
-        String state = OnDevice.downloading ? getString(R.string.offline_downloading)
+        downloadState = downloadState();
+        String state = downloadState != 0 ? getString(downloadState)
                 : have == null ? getString(R.string.loading)
                 : ready ? getString(R.string.offline_ready, mb) : getString(R.string.offline_not_yet, mb);
         item(getString(R.string.offline_translation), state + "\n" + getString(R.string.offline_hint), v -> {
-            if (OnDevice.downloading || have == null) return;
-            if (ready) confirmOfflineDelete(mb);
+            if (OnDevice.downloading()) offlineRunning(mb);
+            else if (have == null) return;
+            else if (ready) confirmOfflineDelete(mb);
             else confirmOfflineDownload(mb);
         });
-        toggle(getString(R.string.offline_wifi), getString(R.string.offline_wifi_hint), store.offlineWifiOnly(), store::setOfflineWifiOnly);
+        toggle(getString(R.string.offline_wifi), getString(R.string.offline_wifi_hint), store.offlineWifiOnly(), b -> {
+            store.setOfflineWifiOnly(b);
+            // also for a download that waits or runs now; what is on its way already cannot be changed: said
+            if (!OnDevice.changeNetwork(b)) Toast.makeText(this, R.string.offline_wifi_next, Toast.LENGTH_LONG).show();
+            if (OnDevice.downloading()) build();
+        });
         if (have == null) OnDevice.refresh(() -> {
             if (!isFinishing() && !isDestroyed() && OnDevice.known() != null) build();
         });
+    }
+
+    /** What the offline row says while a download waits or runs (a text), 0 when none does. */
+    private int downloadState() {
+        ModelDownload.State now = OnDevice.state();
+        if (now == null) return 0;
+        switch (now) {
+            case STOPPING: return R.string.offline_stopping;
+            case WAIT_WIFI: return R.string.offline_waiting;
+            case WAIT_NET: return R.string.offline_no_net;
+            case PAUSED: return R.string.offline_paused;
+            default: return R.string.offline_downloading;
+        }
+    }
+
+    private int downloadState;
+    /** While this screen is open: the row says so when Wi-Fi comes or goes, and when the download is over. */
+    private final Runnable followDownload = new Runnable() {
+        @Override public void run() {
+            if (downloadState() != downloadState) {
+                used = -1;                                  // nothing was tapped just now
+                build();
+            }
+            content.postDelayed(this, 3000);
+        }
+    };
+
+    /**
+     * The offline row tapped while its download waits or runs. Waiting here, nothing is asked for yet: Stop ends it, and it
+     * can go on over mobile data. Once a model is on its way only the wait for it can be ended, and the text says so.
+     */
+    private void offlineRunning(int mb) {
+        ModelDownload.State now = OnDevice.state();
+        if (now == null || now == ModelDownload.State.STOPPING) return;
+        boolean wifi = now == ModelDownload.State.WAIT_WIFI, waits = wifi || now == ModelDownload.State.WAIT_NET;
+        AlertDialog.Builder b = new AlertDialog.Builder(this, ui.dialogTheme())
+                .setTitle(wifi ? R.string.offline_waiting_title : R.string.offline_translation)
+                .setMessage(waits ? getString(wifi ? R.string.offline_waiting_message : R.string.offline_no_net_message, mb)
+                        : getString(R.string.offline_running_message, mb) + "\n\n" + getString(R.string.offline_stop_note))
+                .setNegativeButton(R.string.offline_stop, (d, w) -> {
+                    OnDevice.stop();
+                    build();
+                });
+        if (wifi) b.setPositiveButton(R.string.offline_use_mobile, (d, w) -> {
+            OnDevice.changeNetwork(false);
+            build();
+        }).setNeutralButton(R.string.offline_keep_waiting, null);
+        else b.setPositiveButton(waits ? R.string.offline_keep_waiting : R.string.offline_go_on, null);
+        b.show();
     }
 
     private void confirmOfflineDownload(int mb) {
@@ -735,12 +877,15 @@ public final class SettingsActivity extends Activity {
                 .setMessage(getString(R.string.offline_download_message, mb)
                         + (store.offlineWifiOnly() ? "\n\n" + getString(R.string.offline_wifi_note) : ""))
                 .setPositiveButton(R.string.offline_download, (d, w) -> {
-                    boolean wifiOnly = store.offlineWifiOnly();
-                    OnDevice.download(wifiOnly, (ok, e) -> {
-                        boolean here = !isFinishing() && !isDestroyed();
-                        if (ok || !here) Toast.makeText(getApplicationContext(), ok ? R.string.offline_done : R.string.offline_failed, Toast.LENGTH_LONG).show();
-                        else offlineFailed(e, wifiOnly);
-                        if (here) build();
+                    final android.content.Context app = getApplicationContext();
+                    OnDevice.download(app, store.offlineWifiOnly(), (ok, e, onlyWifi) -> {
+                        SettingsActivity a = live.get();        // the screen now (made anew meanwhile: a rotation)
+                        boolean here = a != null && !a.isFinishing() && !a.isDestroyed();
+                        if (!(e instanceof ModelDownload.Stopped)) {
+                            if (ok || !here) Toast.makeText(app, ok ? R.string.offline_done : R.string.offline_failed, Toast.LENGTH_LONG).show();
+                            else a.offlineFailed(e, onlyWifi);
+                        }
+                        if (here) a.build();
                     });
                     build();
                 })
@@ -805,6 +950,7 @@ public final class SettingsActivity extends Activity {
                         return;
                     }
                     store.setShownTranslations(chosen);
+                    WidgetProvider.profileChanged(this);    // its rows show a word's translation too, the word of the day as well
                     build();
                 })
                 .setNegativeButton(android.R.string.cancel, null)
@@ -842,7 +988,10 @@ public final class SettingsActivity extends Activity {
         row.setGravity(Gravity.CENTER_VERTICAL);
         if (click != null) {                    // a row without an action shows no touch feedback
             row.setBackground(ui.ripple(null, 0));
-            row.setOnClickListener(click);
+            row.setOnClickListener(v -> {
+                used = content.indexOfChild(row);
+                click.onClick(v);
+            });
         }
         TextView t = ui.text(16, ui.text, Ui.REGULAR);
         t.setText(title);
@@ -875,12 +1024,28 @@ public final class SettingsActivity extends Activity {
         row.addView(texts, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         final Switch sw = new Switch(this);
         sw.setChecked(on);
+        if (cb == null) {                       // cannot be switched now: its hint says why
+            row.setEnabled(false);
+            sw.setEnabled(false);
+            texts.setAlpha(0.6f);
+        }
         int[][] states = {{android.R.attr.state_checked}, {}};
         sw.setThumbTintList(new ColorStateList(states, new int[]{ui.accent, ui.dark ? 0xFFB8BEC8 : 0xFFFFFFFF}));
         sw.setTrackTintList(new ColorStateList(states, new int[]{ui.accent & 0x80FFFFFF, ui.dark ? 0xFF3A414C : 0xFFC5CBD3}));
-        sw.setOnCheckedChangeListener((b, c) -> cb.on(c));
+        if (cb != null) sw.setOnCheckedChangeListener((b, c) -> {
+            used = content.indexOfChild(row);
+            cb.on(c);
+        });
         sw.setContentDescription(title);
         row.addView(sw);
+        // the row is read with its state, as the switch beside it
+        row.setAccessibilityDelegate(new View.AccessibilityDelegate() {
+            @Override public void onInitializeAccessibilityNodeInfo(View v, android.view.accessibility.AccessibilityNodeInfo info) {
+                super.onInitializeAccessibilityNodeInfo(v, info);
+                info.setCheckable(true);
+                info.setChecked(sw.isChecked());
+            }
+        });
         row.setOnClickListener(v -> sw.toggle());
         content.addView(row);
     }

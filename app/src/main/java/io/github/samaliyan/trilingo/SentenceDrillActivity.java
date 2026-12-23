@@ -71,7 +71,7 @@ public final class SentenceDrillActivity extends Activity {
         ui.applyWindow(this);
         store = new Store(this);
         lang = store.learning();
-        explain = store.explainLang() == Lang.FA ? Lang.FA : lang == Lang.DE ? Lang.EN : Lang.DE;
+        explain = Profile.translationLang(store, lang);
         order = !MODE_LISTEN.equals(getIntent().getStringExtra(EXTRA_MODE));
         page = new Page(this, ui, getString(order ? R.string.word_order : R.string.listening));
         seed = saved == null ? System.nanoTime() : saved.getLong("seed");

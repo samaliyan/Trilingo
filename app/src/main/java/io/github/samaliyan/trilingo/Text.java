@@ -35,7 +35,7 @@ final class Text {
     }
 
     /** A mark without a shape: soft hyphen, zero-width space, direction marks, byte order mark. Not the half-space. */
-    private static boolean unseen(char c) {
+    static boolean unseen(char c) {
         return c == 0xAD || c >= 0x200B && (c == 0x200B || c == 0x200E || c == 0x200F || c >= 0x202A && c <= 0x202E
                 || c == 0x2060 || c >= 0x2066 && c <= 0x2069 || c == 0xFEFF);
     }
@@ -135,7 +135,7 @@ final class Text {
         return persian(text) == (chosen == Lang.FA) ? chosen : null;
     }
 
-    private static final String OUTER = ".,;:!?…\"„“”‚‘’»«›‹()[]¿¡،؛؟";
+    private static final String OUTER = ".,;:!?…\"„“”‚‘’»«›‹()[]¿¡،؛؟–—•·*'`/|_{}<>";
 
     /** The text without the marks around it ("Haus." → Haus, „Danke!“ → Danke); as it is when nothing else is left. */
     static String withoutMarks(String s) {
@@ -225,19 +225,27 @@ final class Text {
         return b.toString();
     }
 
-    /** What text from another app's text menu or Share is: a word or short phrase, a longer text, a link. */
+    /** What text from another app's text menu or Share is: a text one lookup takes, a longer one, a link. */
     static final int MENU_SHORT = 0, MENU_LONG = 1, MENU_LINK = 2;
 
     /**
-     * A link ({@link #MENU_LINK}: see {@link #menuLink}), a word or short phrase of at most {@code maxWords} words
-     * on one line ({@link #MENU_SHORT}), or a longer text ({@link #MENU_LONG}).
+     * A link ({@link #MENU_LINK}: see {@link #menuLink}), a word, a sentence or a few that one lookup takes whole
+     * ({@link #MENU_SHORT}: the small window, whose reader stays in their app), or a longer text ({@link #MENU_LONG}).
      */
-    static int menuKind(String text, int maxWords) {
-        String raw = text == null ? "" : text;
-        String t = collapse(raw);
-        if (menuLink(raw) != null) return MENU_LINK;
-        if (raw.trim().contains("\n") || t.length() > 80) return MENU_LONG;
-        return t.split(" ").length <= maxWords ? MENU_SHORT : MENU_LONG;
+    static int menuKind(String text) {
+        if (menuLink(text) != null) return MENU_LINK;
+        return tooLong(joined(text)) ? MENU_LONG : MENU_SHORT;
+    }
+
+    /**
+     * A text of several lines as one: a word a PDF or a narrow column broke with a hyphen at the line's end is one
+     * word again ("die Woh-" "nung"), else a space stands for the line's end.
+     */
+    static String joined(String raw) {
+        if (raw == null) return "";
+        if (raw.indexOf('\n') < 0 && raw.indexOf('\r') < 0) return raw;
+        java.util.List<String> lines = Arrays.asList(raw.split("\r\n|\r|\n"));
+        return ScanSentence.flow(lines, java.util.Collections.nCopies(lines.size(), 0)).text;
     }
 
     private static final java.util.regex.Pattern LINK = java.util.regex.Pattern.compile("(?i)https?://\\S+");
@@ -268,6 +276,11 @@ final class Text {
             link = link.substring(0, link.length() - 1);
         }
         return LINK.matcher(link).matches() ? link : null;
+    }
+
+    /** A text without its links, for one that has words beside the link ({@link #menuLink}): "Mehr Infos: https://…" is "Mehr Infos:". */
+    static String withoutLinks(String text) {
+        return collapse(LINK.matcher(text == null ? "" : text).replaceAll(" ")).replaceAll("[\\s(\\[<«\"„“]+$", "");
     }
 
     private static int count(String s, char ch) {

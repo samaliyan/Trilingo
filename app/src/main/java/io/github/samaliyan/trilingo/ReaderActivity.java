@@ -5,11 +5,8 @@ import android.app.AlertDialog;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Intent;
-import android.graphics.Bitmap;
-import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
-import android.os.ParcelFileDescriptor;
 import android.text.InputType;
 import android.text.Spannable;
 import android.text.Spanned;
@@ -23,15 +20,12 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import java.io.File;
-import java.io.IOException;
-import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.concurrent.TimeUnit;
 
 /**
  * Read any text — pasted, from a web link, an EPUB book, a PDF (read on the phone with text recognition) or a
@@ -42,12 +36,6 @@ import java.util.concurrent.TimeUnit;
  */
 public final class ReaderActivity extends Activity {
     private static final int PICK_FILE = 41;
-    /** The largest file opened (a book of a few MB; a PDF is read page by page). */
-    private static final int MAX_FILE = 40 << 20;
-    /** A text or web page file: more than the reader keeps ({@link Reading#MAX_CHARS}) is not read. */
-    private static final int MAX_TEXT = 2 << 20, MAX_HTML = 8 << 20;
-    /** Pages of a PDF read at most (text recognition takes about a second a page). */
-    private static final int MAX_PDF_PAGES = 60;
 
     private Ui ui;
     private Page page;
@@ -60,29 +48,44 @@ public final class ReaderActivity extends Activity {
     private int at;
     /** Each different word of the text (as written) → how well it is known. */
     private final Map<String, Reading.Status> status = new HashMap<>();
+    /** The open text's words as they are counted and coloured ("kommt … an": ankommen). */
+    private ReaderWords words;
     private Reading.Stats stats;
     /** Bumped when another text opens: late work for the old one is dropped. */
     private volatile int gen;
     /** The dictionary is loaded (languages can be told); a file picked before that waits in {@link #pendingPick}. */
     private boolean ready;
     private Uri pendingPick;
-    /** The page is being read aloud (its Listen button is then a Stop button); a newer reading has a new number. */
-    private boolean listening;
+    /** The rest of a long text, to go on with at its end; null when there is none here. */
+    private File rest;
+    /** The page read aloud: not, now, or stopped in the middle (it goes on from that sentence); a newer reading has a new number. */
+    private static final int SILENT = 0, READS = 1, PAUSED = 2;
+    private int voice;
     private int listenRun;
+    private boolean slow;
     private LinearLayout listenPill;
+    /** The bar under the page while it is read aloud: go on or pause, slow, stop. */
+    private LinearLayout playPill;
+    /** The page's sentences, and the one read (or to go on from). */
+    private List<int[]> ranges = new ArrayList<>();
+    private int line;
     /** The page's text view, and the sentence being read aloud in it (start, end), or null. */
     private TextView pageView;
     private int[] reading;
     private BackgroundColorSpan readMark;
     /** Holds "Check my words" at the end of the page. */
     private LinearLayout checkHolder;
+    /** The menu of an open text (its language), in the top bar; the bar "60 words marked as known · Undo". */
+    private android.widget.ImageButton menu;
+    private UndoBar undo;
     /** The words looked up in the open text (for "Check my words"), with their sentences; cleared for another text. */
     private final java.util.LinkedHashMap<String, WordSheet.Recall> looked = new java.util.LinkedHashMap<>();
 
     private static Library shared;
 
     static synchronized Library library(android.content.Context c) {
-        if (shared == null) shared = new Library(new File(c.getApplicationContext().getFilesDir(), "reader"));
+        if (shared == null) shared = new Library(new File(c.getApplicationContext().getFilesDir(), "reader"),
+                new File(c.getApplicationContext().getNoBackupFilesDir(), "reader"));
         return shared;
     }
 
@@ -95,6 +98,12 @@ public final class ReaderActivity extends Activity {
         store = new Store(this);
         nb = Store.notebook(this);
         page = new Page(this, ui, getString(R.string.reader));
+        menu = ui.iconButton(Icons.Kind.MORE, ui.sub, getString(R.string.reader_options));
+        menu.setVisibility(View.GONE);
+        menu.setOnClickListener(v -> options());
+        page.action(menu);
+        undo = new UndoBar(this, ui);
+        slow = saved != null && saved.getBoolean("slow");
         lib = library(this);
         String open = saved == null ? null : saved.getString("open");
         int openAt = saved == null ? 0 : saved.getInt("at");
@@ -118,6 +127,7 @@ public final class ReaderActivity extends Activity {
 
     @Override protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
+        out.putBoolean("slow", slow);
         if (item != null) {
             out.putString("open", item.id);
             out.putInt("at", at);
@@ -157,15 +167,30 @@ public final class ReaderActivity extends Activity {
 
     @Override protected void onDestroy() {
         gen++;              // a page or PDF still being read in the background stops
-        if (isFinishing()) full = null;
+        if (isFinishing() && full != null) {
+            full.in.drop();
+            full = null;
+        }
         if (fullDialog != null) fullDialog.dismiss();       // turned: the new screen asks again
         super.onDestroy();
     }
 
     @Override protected void onPause() {
         super.onPause();
-        keepPlace();
-        Speech.stop();
+        keepPlace(place());
+        Speech.stop();                                // it can go on from that sentence
+    }
+
+    /** Turned: the lines are cut anew, the text stays where it was. */
+    @Override public void onConfigurationChanged(android.content.res.Configuration c) {
+        int keep = place();
+        super.onConfigurationChanged(c);
+        if (keep > 0) page.scroll.getViewTreeObserver().addOnGlobalLayoutListener(new android.view.ViewTreeObserver.OnGlobalLayoutListener() {
+            @Override public void onGlobalLayout() {
+                page.scroll.getViewTreeObserver().removeOnGlobalLayoutListener(this);
+                goTo(keep);
+            }
+        });
     }
 
     @Override public void onBackPressed() {
@@ -175,25 +200,44 @@ public final class ReaderActivity extends Activity {
             return;
         }
         if (item != null) {
-            keepPlace();
-            Speech.stop();                            // the page read aloud stops with it
-            item = null;
+            keepPlace(place());
             home();
             return;
         }
         super.onBackPressed();
     }
 
-    private void keepPlace() {
-        if (item != null && !pages.isEmpty())
-            lib.update(item, at, pages.size(), stats == null ? item.percent : stats.percent(), System.currentTimeMillis());
+    private void keepPlace(int place) {
+        // (while the next part is fetched the page is not there: its place was kept before)
+        if (item == null || pages.isEmpty() || page.content.findViewWithTag("busy") != null) return;
+        item.place = place;
+        lib.update(item, at, pages.size(), stats == null ? item.percent : stats.percent(), System.currentTimeMillis());
+    }
+
+    /** The first letter of the page's text on the screen, 0 at the top of the page. */
+    private int place() {
+        TextView t = pageView;
+        android.text.Layout l = t == null || item == null || pages.isEmpty() ? null : t.getLayout();
+        int y = page.scroll.getScrollY();
+        if (l == null || y <= t.getTop()) return 0;
+        return l.getLineStart(l.getLineForVertical(y - t.getTop() + ui.dp(4)));
+    }
+
+    /** Scrolls to a {@link #place}. */
+    private void goTo(int place) {
+        TextView t = pageView;
+        android.text.Layout l = t == null ? null : t.getLayout();
+        if (l != null && place > 0 && place <= t.length()) page.scroll.scrollTo(0, t.getTop() + l.getLineTop(l.getLineForOffset(place)));
     }
 
     // ------------------------------------------------------------------ the list of texts
 
     private void home() {
         gen++;
+        silence();                                    // the page read aloud stops with it
         item = null;
+        pageView = null;
+        menu.setVisibility(View.GONE);
         page.title.setText(R.string.reader);
         LinearLayout c = page.content;
         c.removeAllViews();
@@ -330,7 +374,7 @@ public final class ReaderActivity extends Activity {
         new AlertDialog.Builder(this, ui.dialogTheme())
                 .setTitle(R.string.reader_paste)
                 .setView(padded(e))
-                .setPositiveButton(R.string.reader_read, (d, w) -> take("", "", e.getText().toString()))
+                .setPositiveButton(R.string.reader_read, (d, w) -> given("", e.getText().toString()))
                 .setNegativeButton(android.R.string.cancel, null)
                 .show();
     }
@@ -342,30 +386,41 @@ public final class ReaderActivity extends Activity {
         new AlertDialog.Builder(this, ui.dialogTheme())
                 .setTitle(R.string.reader_link)
                 .setView(padded(e))
-                .setPositiveButton(R.string.reader_read, (d, w) -> fetch(e.getText().toString().trim()))
+                .setPositiveButton(R.string.reader_read, (d, w) -> fetch(e.getText().toString(), null))
                 .setNegativeButton(android.R.string.cancel, null)
                 .show();
     }
 
-    /** Shared from another app: a link is fetched, text is read as it is. */
+    /** Shared from another app: a link (alone, or with its page's title) is fetched, a file opened, text read as it is. */
     private void shared(Intent in) {
         CharSequence shared = in.getCharSequenceExtra(Intent.EXTRA_TEXT);    // styled text from some apps
-        String t = shared == null ? null : shared.toString();
+        String t = shared == null ? "" : shared.toString().trim();
         String subject = in.getStringExtra(Intent.EXTRA_SUBJECT);
-        if (t == null || t.trim().isEmpty()) {
-            home();
-            return;
-        }
-        String s = t.trim();
-        java.util.regex.Matcher m = java.util.regex.Pattern.compile("https?://\\S+").matcher(s);
-        // a link alone (or a title and a link, as browsers share): the page
-        if (m.find() && s.length() - m.group().length() < 160) {
-            home();
-            fetch(m.group());
-            return;
-        }
         home();
-        take(subject == null ? "" : subject, "", s);
+        Uri file = stream(in);
+        if (file != null && (t.isEmpty() || !"text/plain".equals(in.getType()))) readFile(file);
+        else if (!t.isEmpty()) given(subject == null ? "" : subject, t);
+    }
+
+    /** The file another app shares; not one of this app's own, nor a path (only the other app could say whose it is). */
+    static Uri stream(Intent in) {
+        Object o;
+        try {
+            android.os.Bundle x = in.getExtras();
+            o = x == null ? null : x.get(Intent.EXTRA_STREAM);
+        } catch (RuntimeException e) {
+            return null;                              // a class of the other app in it
+        }
+        if (!(o instanceof Uri) || !"content".equals(((Uri) o).getScheme())) return null;
+        String a = ((Uri) o).getAuthority();
+        return a == null || a.startsWith("io.github.samaliyan.trilingo") ? null : (Uri) o;
+    }
+
+    /** A text pasted or shared: only a link (or a title and a link, as browsers share) is that page. */
+    private void given(String title, String text) {
+        String link = Text.menuLink(text);
+        if (link != null) fetch(link, new Incoming(title, "", Reading.plain(text)));
+        else take(new Incoming(title, "", Reading.plain(text)).cut());
     }
 
     private void busy(int msg) {
@@ -374,38 +429,41 @@ public final class ReaderActivity extends Activity {
         TextView t = ui.text(16, ui.sub, Ui.REGULAR);
         t.setText(msg);
         t.setTag("busy");
+        t.setKeepScreenOn(true);                      // a PDF takes a minute
         t.setGravity(Gravity.CENTER);
         c.addView(t, Page.full(ui.dp(48), 0));
     }
 
-    private void fetch(String url) {
-        if (!url.matches("(?i)https?://\\S+")) url = "https://" + url.replaceFirst("^/+", "");
-        // the app makes no unencrypted connection: an http link is tried as https
-        if (url.regionMatches(true, 0, "http://", 0, 7)) url = "https://" + url.substring(7);
-        if (!url.matches("(?i)https?://[^\\s/]+\\.[^\\s]+")) {
+    /** The page behind a link; when it cannot be loaded and {@code beside} says something (a message with a link), that is read. */
+    private void fetch(String typed, Incoming beside) {
+        String u = Incoming.address(typed);
+        if (u == null) {
             Toast.makeText(this, R.string.reader_bad_link, Toast.LENGTH_SHORT).show();
             return;
         }
-        String host = Uri.parse(url).getHost();
-        if (host == null || localHost(host)) {
-            Toast.makeText(this, R.string.reader_bad_link, Toast.LENGTH_SHORT).show();
-            return;
-        }
-        final String u = url;
         final int g = ++gen;
         busy(R.string.reader_loading_page);
-        Net.run(() -> {
-            // the server's header may be the only place that names the page's charset (an older page in windows-1252)
-            Net.Body b = Net.page(u, 6 << 20, ReaderActivity::publicHost);
-            return Reading.fromHtml(Reading.decode(b.bytes, b.type));
-        }, (r, err) -> {
-            if (g != gen || isDestroyed()) return;
-            if (r == null || r[1].trim().isEmpty()) {
-                home();
-                Toast.makeText(this, err != null ? R.string.reader_page_failed : R.string.reader_no_text, Toast.LENGTH_LONG).show();
+        Net.run(() -> Incoming.link(this, u, () -> g == gen, (p, last, all) -> reading(g, p, last, all)), (r, err) -> {
+            if (g != gen || isDestroyed()) {
+                if (r != null) r.drop();
                 return;
             }
-            take(r[0], u, r[1]);
+            if (r != null) {
+                take(r);
+                return;
+            }
+            home();
+            Toast.makeText(this, Incoming.Unreadable.message(err, R.string.reader_page_failed), Toast.LENGTH_LONG).show();
+            if (beside != null && Reading.count(beside.text.replaceAll("https?://\\S+", " ")) >= 5) take(beside);
+        });
+    }
+
+    /** "Reading page 3 of 60…" while a PDF is read. */
+    private void reading(int g, int p, int last, int all) {
+        runOnUiThread(() -> {
+            View t = page.content.findViewWithTag("busy");
+            if (t instanceof TextView && g == gen)
+                ((TextView) t).setText(last < all ? getString(R.string.reader_reading_pdf_part, p, last, all) : getString(R.string.reader_reading_pdf_page, p, last));
         });
     }
 
@@ -458,41 +516,53 @@ public final class ReaderActivity extends Activity {
         readFile(data.getData());
     }
 
-    /** A file picked: read (in the background) and kept. */
+    /** A file picked or shared: read (in the background) and kept. */
     private void readFile(Uri uri) {
         String name = displayName(uri);
-        String type = getContentResolver().getType(uri);
-        String low = name.toLowerCase(java.util.Locale.ROOT);
-        boolean pdf = "application/pdf".equals(type) || low.endsWith(".pdf");
-        boolean epub = "application/epub+zip".equals(type) || low.endsWith(".epub");
-        boolean html = "text/html".equals(type) || low.endsWith(".html") || low.endsWith(".htm");
         final int g = ++gen;
-        busy(pdf ? R.string.reader_reading_pdf : R.string.reader_loading_file);
-        final String title = name.replaceFirst("\\.[A-Za-z0-9]{1,5}$", "");
-        Net.run(() -> {
-            if (pdf) return new String[]{title, pdfText(uri, g)};
-            try (InputStream in = getContentResolver().openInputStream(uri)) {
-                if (in == null) throw new IOException("cannot open");
-                if (epub) return Reading.fromEpub(in);
-                // a longer file is cut (its last letter may be cut in two: dropped)
-                byte[] b = Reading.readUpTo(in, html ? MAX_HTML : MAX_TEXT);
-                String text = Reading.decode(b);
-                if (b.length == (html ? MAX_HTML : MAX_TEXT)) {
-                    int e = text.length();
-                    while (e > 0 && text.charAt(e - 1) == '\uFFFD') e--;
-                    text = text.substring(0, e);
-                }
-                if (html) return Reading.fromHtml(text);
-                return new String[]{title, text};
-            }
-        }, (r, err) -> {
-            if (g != gen || isDestroyed()) return;
-            if (r == null || r[1] == null || r[1].trim().isEmpty()) {
-                home();
-                Toast.makeText(this, pdf ? R.string.reader_pdf_failed : R.string.reader_file_failed, Toast.LENGTH_LONG).show();
+        busy(name.toLowerCase(java.util.Locale.ROOT).endsWith(".pdf") ? R.string.reader_reading_pdf : R.string.reader_loading_file);
+        Net.run(() -> Incoming.file(this, uri, name, () -> g == gen, (p, last, all) -> reading(g, p, last, all)), (r, err) -> {
+            if (g != gen || isDestroyed()) {
+                if (r != null) r.drop();
                 return;
             }
-            take(r[0].isEmpty() ? title : r[0], name, r[1]);
+            if (r != null) {
+                take(r);
+                return;
+            }
+            home();
+            Toast.makeText(this, Incoming.Unreadable.message(err, R.string.reader_file_failed), Toast.LENGTH_LONG).show();
+        });
+    }
+
+    /** The next pages of a long PDF, or the next part of a long text: a text of its own, opened. */
+    private void readOn() {
+        final Library.Item from = item;
+        final File f = rest;
+        if (from == null || f == null) return;
+        keepPlace(place());
+        silence();
+        final int g = ++gen;
+        busy(from.pdfPages > 0 ? R.string.reader_reading_pdf : R.string.loading);
+        Net.run(() -> {
+            try {
+                return Incoming.next(this, from, f, () -> g == gen, (p, last, all) -> reading(g, p, last, all));
+            } catch (Incoming.Unreadable e) {
+                if (e.message == R.string.reader_pdf_end) lib.ended(from);
+                throw e;
+            }
+        }, (r, err) -> {
+            if (g != gen || isDestroyed()) {
+                if (r != null) r.drop();
+                return;
+            }
+            if (r != null) {
+                take(r);
+                return;
+            }
+            Toast.makeText(this, Incoming.Unreadable.message(err, R.string.reader_file_failed), Toast.LENGTH_LONG).show();
+            if (!from.more) rest = null;
+            show();
         });
     }
 
@@ -509,104 +579,43 @@ public final class ReaderActivity extends Activity {
         return p == null ? "" : p;
     }
 
-    /**
-     * A PDF's text: each page drawn as a picture and read with text recognition (on the phone; works for scanned
-     * pages too). Blocks become paragraphs; a word cut at a line's end (Ver-/kehr) is joined again.
-     */
-    private String pdfText(Uri uri, int g) throws IOException {
-        MlKitStart.ensure(this);
-        com.google.mlkit.vision.text.TextRecognizer rec = com.google.mlkit.vision.text.TextRecognition.getClient(
-                com.google.mlkit.vision.text.latin.TextRecognizerOptions.DEFAULT_OPTIONS);
-        StringBuilder out = new StringBuilder();
-        try (ParcelFileDescriptor fd = getContentResolver().openFileDescriptor(uri, "r");
-             android.graphics.pdf.PdfRenderer r = new android.graphics.pdf.PdfRenderer(fd)) {
-            int n = Math.min(r.getPageCount(), MAX_PDF_PAGES);
-            for (int p = 0; p < n && g == gen; p++) {
-                final int shown = p + 1, of = n;
-                runOnUiThread(() -> {
-                    View t = page.content.findViewWithTag("busy");
-                    if (t instanceof TextView && g == gen) ((TextView) t).setText(getString(R.string.reader_reading_pdf_page, shown, of));
-                });
-                Bitmap bmp;
-                try (android.graphics.pdf.PdfRenderer.Page pg = r.openPage(p)) {
-                    int w = 1600, h = Math.max(1, Math.round(w * (float) pg.getHeight() / Math.max(1, pg.getWidth())));
-                    if (h > 4000) {
-                        h = 4000;
-                        w = Math.max(1, Math.round(h * (float) pg.getWidth() / Math.max(1, pg.getHeight())));
-                    }
-                    bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
-                    bmp.eraseColor(Color.WHITE);
-                    pg.render(bmp, null, null, android.graphics.pdf.PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY);
-                }
-                com.google.mlkit.vision.text.Text text;
-                try {
-                    text = com.google.android.gms.tasks.Tasks.await(rec.process(com.google.mlkit.vision.common.InputImage.fromBitmap(bmp, 0)), 30, TimeUnit.SECONDS);
-                } catch (Exception e) {
-                    throw new IOException("text recognition failed", e);
-                } finally {
-                    bmp.recycle();
-                }
-                if (text == null) continue;
-                for (com.google.mlkit.vision.text.Text.TextBlock block : text.getTextBlocks()) {
-                    List<String> lines = new ArrayList<>();
-                    for (com.google.mlkit.vision.text.Text.Line ln : block.getLines()) lines.add(ln.getText());
-                    String para = Reading.joinLines(lines);
-                    if (Reading.count(para) < 3) continue;          // page numbers, headers
-                    if (out.length() > 0) out.append("\n\n");
-                    out.append(para);
-                }
-                if (out.length() > Reading.MAX_CHARS) break;
-            }
-        } catch (SecurityException | IllegalStateException e) {
-            throw new IOException(e);
-        } finally {
-            rec.close();
-        }
-        return out.toString();
-    }
-
     /** A text to read: its language found, kept in the library, opened. */
-    private void take(String title, String source, String text) {
-        String t = text == null ? "" : text.replace("\r\n", "\n").trim();
-        if (t.length() > Reading.MAX_CHARS) t = t.substring(0, Reading.MAX_CHARS);
-        if (Reading.count(t) < 5) {
-            home();
-            Toast.makeText(this, R.string.reader_too_short, Toast.LENGTH_SHORT).show();
-            return;
-        }
-        Words de = Lexicon.words(Lang.DE), en = Lexicon.words(Lang.EN);
-        Lang lang = Reading.language(t, w -> de != null && de.known(w), w -> en != null && en.known(w));
-        if (lang == null || lang == Lang.FA) {
-            home();
-            Toast.makeText(this, R.string.reader_language, Toast.LENGTH_LONG).show();
-            return;
-        }
-        final String whole = t;
+    private void take(Incoming in) {
         final int g = ++gen;
         busy(R.string.loading);
-        Net.run(() -> lib.wouldGo(title, source, lang, whole), (gone, err) -> {
-            if (g != gen || isDestroyed()) return;
-            if (gone == null) {
-                keep(title, source, lang, whole);
+        Net.run(() -> {
+            if (in.before == null && Reading.count(in.text) < 5) throw new Incoming.Unreadable(R.string.reader_too_short, null);
+            Words de = Lexicon.words(Lang.DE), en = Lexicon.words(Lang.EN);
+            if (in.lang == null) in.lang = Reading.language(in.text, w -> de != null && de.known(w), w -> en != null && en.known(w));
+            if (in.lang == null || in.lang == Lang.FA) throw new Incoming.Unreadable(R.string.reader_language, null);
+            return lib.wouldGo(in.title, in.source, in.lang, in.text);
+        }, (gone, err) -> {
+            if (g != gen || isDestroyed()) {
+                in.drop();
+                return;
+            }
+            if (err == null && gone == null) {
+                keep(in);
                 return;
             }
             home();
-            full = new Full(title, source, lang, whole, gone);
+            if (gone == null) {
+                in.drop();
+                Toast.makeText(this, Incoming.Unreadable.message(err, R.string.reader_file_failed), Toast.LENGTH_LONG).show();
+                return;
+            }
+            full = new Full(in, gone);
             askFull();
         });
     }
 
     /** A text that waits for the answer to "The reader is full". */
     private static final class Full {
-        final String title, source, body;
-        final Lang lang;
+        final Incoming in;
         final Library.Item gone;
 
-        Full(String title, String source, Lang lang, String body, Library.Item gone) {
-            this.title = title;
-            this.source = source;
-            this.lang = lang;
-            this.body = body;
+        Full(Incoming in, Library.Item gone) {
+            this.in = in;
             this.gone = gone;
         }
     }
@@ -624,14 +633,18 @@ public final class ReaderActivity extends Activity {
                 .setMessage(getString(R.string.reader_full, Library.MAX_TEXTS, f.gone.title, f.gone.page + 1, Math.max(f.gone.pages, f.gone.page + 1)))
                 .setPositiveButton(R.string.reader_full_go, (d, w) -> {
                     answeredFull();
-                    keep(f.title, f.source, f.lang, f.body);
+                    keep(f.in);
                 })
                 .setNeutralButton(R.string.backup_now, (d, w) -> {
                     answeredFull();
+                    f.in.drop();
                     startActivity(new Intent(this, SettingsActivity.class).putExtra(SettingsActivity.EXTRA_BACKUP, true));
                 })
-                .setNegativeButton(android.R.string.cancel, (d, w) -> answeredFull())
-                .setOnCancelListener(d -> answeredFull())
+                .setNegativeButton(android.R.string.cancel, (d, w) -> d.cancel())
+                .setOnCancelListener(d -> {
+                    answeredFull();
+                    f.in.drop();
+                })
                 .show();
     }
 
@@ -641,12 +654,13 @@ public final class ReaderActivity extends Activity {
     }
 
     /** Keeps a text in the library and opens it. */
-    private void keep(String title, String source, Lang lang, String body) {
+    private void keep(Incoming in) {
         final int g = ++gen;
         busy(R.string.loading);
-        Net.run(() -> lib.add(title, source, lang, body, System.currentTimeMillis()), (i, err) -> {
+        Net.run(() -> in.keep(lib), (i, err) -> {
             if (g != gen || isDestroyed()) return;
             if (i == null) {
+                in.drop();
                 home();
                 Toast.makeText(this, R.string.reader_no_space, Toast.LENGTH_LONG).show();
                 return;
@@ -659,10 +673,13 @@ public final class ReaderActivity extends Activity {
 
     private void open(Library.Item i, int startAt) {
         if (item != i) looked.clear();
+        silence();
+        pageView = null;
         item = i;
         // the old text's pages are not this one's (its place is not kept for this one while it loads)
         pages = new ArrayList<>();
         at = Math.max(0, startAt);
+        final int place = startAt == i.page ? i.place : 0;
         stats = null;
         final int g = ++gen;
         busy(R.string.loading);
@@ -674,14 +691,15 @@ public final class ReaderActivity extends Activity {
         Net.run(() -> {
             String text = lib.text(i);
             if (text == null) throw new java.io.IOException("cannot read");    // not removed: it may read next time
-            List<String> ps = Reading.pages(text);
+            List<String> ps = Reading.pages(text, i.lang, i.layout);
             Map<String, Reading.Status> st = new HashMap<>();
-            Reading.Stats s = Reading.stats(text, w -> {
-                Reading.Status x = judge(w, i.lang, saved, known, my);
+            ReaderWords rw = new ReaderWords(Lexicon.inText(), Lexicon.resolver(), i.lang, w -> Lexicon.level(w, i.lang));
+            Reading.Stats s = rw.stats(ps, w -> {
+                Reading.Status x = rw.judge(w, saved, known, my);
                 st.put(w, x);
                 return x;
             });
-            return new Object[]{ps, st, s};
+            return new Object[]{ps, st, s, lib.rest(i), rw};
         }, (r, err) -> {
             if (g != gen || isDestroyed()) return;
             if (r == null) {
@@ -702,8 +720,13 @@ public final class ReaderActivity extends Activity {
             status.clear();
             status.putAll(st);
             stats = (Reading.Stats) r[2];
+            rest = (File) r[3];
+            words = (ReaderWords) r[4];
             at = Math.max(0, Math.min(startAt, pages.size() - 1));
+            menu.setVisibility(View.VISIBLE);
             show();
+            // where it was left: when the lines are there
+            if (place > 0) pageView.post(() -> goTo(place));
         });
     }
 
@@ -729,28 +752,6 @@ public final class ReaderActivity extends Activity {
         return m;
     }
 
-    /**
-     * How well a word is known: marked known; saved (learned after three weeks of good reviews, else being
-     * learned), also under its dictionary form (gingen → gehen); a word of a level below the reader's (A1 for
-     * a B1 reader); a name (capital letter, no dictionary has it) is not counted. Else new.
-     */
-    private static Reading.Status judge(String w, Lang lang, Map<String, Double> saved, java.util.function.Predicate<String> known, String my) {
-        if (w.length() < 2) return Reading.Status.KNOWN;
-        String k = Reading.key(w);
-        if (known.test(k)) return Reading.Status.KNOWN;
-        Lookup l = WordSheet.find(w, lang, 0);
-        String base = l == null ? null : Reading.key(l.query.replaceFirst("^(der|die|das|to) ", ""));
-        Double iv = saved.get(k);
-        if (iv == null && base != null) iv = saved.get(base);
-        if (iv != null) return iv >= 21 ? Reading.Status.KNOWN : Reading.Status.LEARNING;
-        if (base != null && known.test(base)) return Reading.Status.KNOWN;
-        String level = Lexicon.level(l == null ? w : l.query, lang);
-        if (level != null && my != null && level.compareTo(my) < 0) return Reading.Status.KNOWN;
-        if (l == null && Character.isUpperCase(w.charAt(0)) && !Lexicon.resolver().isWord(lang, w)
-                && (lang != Lang.DE || Lexicon.resolver().lastPart(w) == null)) return Reading.Status.NAME;
-        return Reading.Status.NEW;
-    }
-
     private int learningColor() {
         return ui.dark ? 0xFF4A3B12 : 0xFFFCEFC0;
     }
@@ -769,7 +770,7 @@ public final class ReaderActivity extends Activity {
         WordSheet.words(this, ui, t, text, item.lang, (w, pos) -> tapped(w, text, pos));
         colour(t, text);
         pageView = t;
-        if (listening && reading != null) markReading(reading);
+        if (voice != SILENT && reading != null) markReading(reading, false);
         c.addView(t, Page.full());
 
         // the page's end: all new words known, and the next page
@@ -780,16 +781,8 @@ public final class ReaderActivity extends Activity {
             TextView all = ui.pill(getString(R.string.reader_all_known, fresh), false);
             all.setAllCaps(false);
             all.setOnClickListener(v -> {
-                lib.addKnown(item.lang, newOnPage(text));
-                java.util.Set<String> now = new java.util.HashSet<>();
-                for (String w : newOnPage(text)) now.add(Reading.key(w));
-                // the same word written otherwise on another page ("Haus", "haus") is known too
-                for (java.util.Map.Entry<String, Reading.Status> s : status.entrySet())
-                    if (s.getValue() == Reading.Status.NEW && now.contains(Reading.key(s.getKey()))) s.setValue(Reading.Status.KNOWN);
-                for (String w : newOnPage(text)) status.put(w, Reading.Status.KNOWN);
-                recount();
+                markAll(newOnPage(text));
                 Feel.tick(v);
-                show();
             });
             c.addView(all, Page.full(ui.dp(20), 0));
         }
@@ -805,6 +798,18 @@ public final class ReaderActivity extends Activity {
             if (at > 0) lp.leftMargin = ui.dp(10);
             row.addView(next, lp);
         }
+        Library.Item after = at == pages.size() - 1 && item.next != null ? lib.get(item.next) : null;
+        if (at == pages.size() - 1 && (after != null || rest != null)) {
+            TextView on = ui.pill(after != null || item.pdfPages == 0 ? getString(R.string.reader_next_part)
+                    : getString(R.string.reader_read_on, item.pdfTo + 1, Math.min(item.pdfPages, item.pdfTo + PdfText.STEP)), true);
+            on.setOnClickListener(Ui.once(v -> {
+                if (after == null) readOn();
+                else open(after, after.page);
+            }));
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 2);
+            if (at > 0) lp.leftMargin = ui.dp(10);
+            row.addView(on, lp);
+        }
         if (row.getChildCount() > 0) c.addView(row, Page.full(ui.dp(12), 0));
         checkHolder = new LinearLayout(this);
         c.addView(checkHolder, Page.full());
@@ -813,6 +818,37 @@ public final class ReaderActivity extends Activity {
         pg.setText(getString(R.string.reader_page_of, at + 1, pages.size()));
         pg.setGravity(Gravity.CENTER);
         c.addView(pg, Page.full(ui.dp(10), ui.dp(16)));
+    }
+
+    /** All new words of the page are known: marked, with Undo (one slip marked 60 words for good). */
+    private void markAll(List<String> words) {
+        final Library.Item it = item;
+        final Lang lang = it.lang;
+        List<String> fresh = lib.addKnown(lang, words);
+        Set<String> now = new HashSet<>();
+        for (String w : words) now.add(Reading.key(w));
+        // the same word written otherwise on another page ("Haus", "haus") is known too
+        List<String> changed = new ArrayList<>();
+        for (Map.Entry<String, Reading.Status> s : status.entrySet())
+            if (s.getValue() == Reading.Status.NEW && now.contains(Reading.key(s.getKey()))) {
+                s.setValue(Reading.Status.KNOWN);
+                changed.add(s.getKey());
+            }
+        redraw();
+        undo.show(getResources().getQuantityString(R.plurals.reader_marked, words.size(), words.size()), () -> {
+            lib.forget(lang, fresh);
+            if (item != it || pages.isEmpty()) return;
+            for (String w : changed) status.put(w, Reading.Status.NEW);
+            redraw();
+        });
+    }
+
+    /** The page drawn again after its words' states changed, where it was. */
+    private void redraw() {
+        recount();
+        int y = page.scroll.getScrollY();
+        show();
+        page.scroll.post(() -> page.scroll.scrollTo(0, y));
     }
 
     /** The words looked up so far: do they stick? "Check my words" at the page's end (meanings hidden until tapped). */
@@ -843,8 +879,8 @@ public final class ReaderActivity extends Activity {
 
     private void turn(int by) {
         at = Math.max(0, Math.min(pages.size() - 1, at + by));
-        keepPlace();
-        Speech.stop();
+        keepPlace(0);
+        silence();
         show();
         page.scroll.post(() -> page.scroll.scrollTo(0, 0));
     }
@@ -864,6 +900,13 @@ public final class ReaderActivity extends Activity {
                 + " · " + getResources().getQuantityString(R.plurals.reader_new_words, stats.newWords, stats.newWords));
         s.setLineSpacing(0, 1.15f);
         b.addView(s, Page.full(ui.dp(2), ui.dp(8)));
+        String part = part();
+        if (!part.isEmpty()) {
+            TextView n = ui.text(13, ui.sub, Ui.REGULAR);
+            n.setText(part);
+            n.setLineSpacing(0, 1.15f);
+            b.addView(n, Page.full(0, ui.dp(8)));
+        }
         // the bar: known, learning, new
         LinearLayout bar = new LinearLayout(this);
         bar.setBackground(ui.round(ui.line, 4));
@@ -878,15 +921,19 @@ public final class ReaderActivity extends Activity {
         legend.setGravity(Gravity.CENTER_VERTICAL);
         PracticeActivity.Flow keys = new PracticeActivity.Flow(this, ui.dp(6));   // wraps on a narrow screen
         keys.addView(chip(getString(R.string.reader_legend_known), 0, ui.good));
-        keys.addView(chip(getString(R.string.reader_legend_learning), learningColor(), learningBar));
-        keys.addView(chip(getString(R.string.reader_legend_new), ui.accentSoft, ui.accent));
+        keys.addView(told(chip(getString(R.string.reader_legend_learning), learningColor(), learningBar), Reading.Status.LEARNING));
+        keys.addView(told(chip(getString(R.string.reader_legend_new), ui.accentSoft, ui.accent), Reading.Status.NEW));
         legend.addView(keys, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         LinearLayout.LayoutParams lp = Page.full(ui.dp(10), 0);
         b.addView(legend, lp);
         // the whole page read aloud
-        LinearLayout listen = ui.actionPill(listening ? Icons.Kind.PAUSE : Icons.Kind.SPEAK, getString(listening ? R.string.stop : R.string.listen));
+        LinearLayout listen = ui.actionPill(Icons.Kind.SPEAK, getString(R.string.listen));
         listenPill = listen;
-        listen.setOnClickListener(v -> listen());
+        setListen();
+        listen.setOnClickListener(v -> {
+            if (voice == SILENT) play(0);
+            else silence();
+        });
         if (Speech.canSpeak(item.lang)) {
             LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             sp.leftMargin = ui.dp(6);
@@ -895,46 +942,101 @@ public final class ReaderActivity extends Activity {
         return b;
     }
 
-    /**
-     * Reads the page aloud, or stops it when it is being read. The page goes in pieces: the engine takes
-     * about 4000 characters at a time and a longer page was cut off.
-     */
-    private void listen() {
-        if (listening) {
-            Speech.stop();                            // onDone below turns the button back
-            return;
-        }
+    /** What the learner should know of a long text or PDF: which part it is, pages that could not be read. "" for a whole one. */
+    private String part() {
+        Library.Item i = item;
+        StringBuilder b = new StringBuilder();
+        if (i.pdfPages > 0 && (i.pdfFrom > 0 || i.pdfTo < i.pdfPages)) b.append(getString(R.string.reader_pdf_pages, i.pdfFrom + 1, i.pdfTo, i.pdfPages));
+        else if (i.part > 0) b.append(getString(R.string.reader_part, i.part));
+        if (i.more) b.append(' ').append(getString(rest != null || i.next != null && lib.get(i.next) != null ? R.string.reader_part_more : R.string.reader_part_gone));
+        if (i.pdfLost > 0) b.append(b.length() > 0 ? " " : "").append(getResources().getQuantityString(R.plurals.reader_pdf_lost, i.pdfLost, i.pdfLost));
+        return b.toString().trim();
+    }
+
+    /** The colours in words, for those who hear the screen: "new: Genehmigung, beantragen…" (the words of this page). */
+    private TextView told(TextView chip, Reading.Status st) {
+        List<String> words = wordsOf(pages.get(at), st);
+        if (words.isEmpty()) return chip;
+        String some = String.join(", ", words.subList(0, Math.min(40, words.size())));
+        chip.setContentDescription(chip.getText() + ": " + some + (words.size() > 40 ? "…" : ""));
+        return chip;
+    }
+
+    /** The open text's menu: its language, when it was found wrongly (a short or a mixed text). */
+    private void options() {
+        if (item == null) return;
+        Lang other = item.lang == Lang.DE ? Lang.EN : Lang.DE;
+        android.widget.PopupMenu m = new android.widget.PopupMenu(this, menu);
+        m.getMenu().add(getString(R.string.reader_other_language, other.label));
+        m.setOnMenuItemClickListener(x -> {
+            if (item == null || pages.isEmpty()) return true;
+            keepPlace(place());
+            lib.setLang(item, other);
+            looked.clear();
+            open(item, at);
+            return true;
+        });
+        m.show();
+    }
+
+    // ------------------------------------------------------------------ reading aloud
+
+    /** Reads the page aloud from a sentence, the one said marked. */
+    private void play(int from) {
         if (item == null || pages.isEmpty()) return;
-        final int run = ++listenRun;
-        listening = true;
-        setListen();
-        // sentence by sentence, the one said marked on the page
         String text = pages.get(at);
-        List<int[]> ranges = Reading.sentenceRanges(text, 1500, item.lang);
+        ranges = Reading.sentenceRanges(text, 1500, item.lang);
+        if (ranges.isEmpty()) return;
+        final int run = ++listenRun, first = Math.max(0, Math.min(from, ranges.size() - 1)), before = voice;
+        final List<int[]> said = ranges;
+        line = first;
         List<String> lines = new ArrayList<>();
-        for (int[] r : ranges) lines.add(text.substring(r[0], r[1]));
-        int onPage = at;
-        Speech.speakAll(this, lines, item.lang, 1f, new Speech.Progress() {
+        for (int[] r : said.subList(first, said.size())) lines.add(text.substring(r[0], r[1]));
+        voice = READS;
+        setListen();
+        boolean[] began = new boolean[1];
+        Speech.speakAll(this, lines, item.lang, slow ? Ui.SLOW_RATE : 1f, new Speech.Progress() {
             @Override public void onLine(int index) {
-                if (run != listenRun || onPage != at || index < 0 || index >= ranges.size()) return;
-                reading = ranges.get(index);
-                if (!isFinishing() && !isDestroyed()) markReading(reading);
+                if (run != listenRun || index < 0 || first + index >= said.size()) return;
+                began[0] = true;
+                line = first + index;
+                reading = said.get(line);
+                if (!isFinishing() && !isDestroyed()) markReading(reading, true);
             }
 
             @Override public void onDone(boolean finished) {
                 if (run != listenRun) return;
-                listening = false;
-                reading = null;
-                if (!isFinishing() && !isDestroyed()) {
-                    markReading(null);
-                    setListen();
-                }
+                // stopped by something else (a word said, a call, another app in front): it can go on; never begun: as before
+                voice = finished ? SILENT : began[0] ? PAUSED : before == READS ? PAUSED : before;
+                if (voice == SILENT) reading = null;
+                if (isFinishing() || isDestroyed()) return;
+                if (voice == SILENT) markReading(null, false);
+                setListen();
             }
         });
     }
 
-    /** Marks the sentence being read aloud on the page ({@code r} start and end; null: none), keeping it in view. */
-    private void markReading(int[] r) {
+    /** Stopped in the middle, to go on from the sentence that was being said. */
+    private void pause() {
+        listenRun++;
+        voice = PAUSED;
+        Speech.stop();
+        setListen();
+    }
+
+    /** No page is read aloud any more. */
+    private void silence() {
+        if (voice == SILENT) return;
+        listenRun++;
+        voice = SILENT;
+        reading = null;
+        Speech.stop();
+        markReading(null, false);
+        setListen();
+    }
+
+    /** Marks the sentence being read aloud on the page ({@code r} start and end; null: none), keeping it in view ({@code follow}). */
+    private void markReading(int[] r, boolean follow) {
         TextView t = pageView;
         if (t == null || !(t.getText() instanceof Spannable)) return;
         Spannable sp = (Spannable) t.getText();
@@ -942,7 +1044,7 @@ public final class ReaderActivity extends Activity {
         if (r == null || r[1] > sp.length()) return;
         if (readMark == null) readMark = new BackgroundColorSpan(ui.highlight);
         sp.setSpan(readMark, r[0], r[1], Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        t.post(() -> {
+        if (follow) t.post(() -> {
             android.text.Layout l = t.getLayout();
             if (l == null || r[1] > t.getText().length()) return;
             int top = t.getTop() + l.getLineTop(l.getLineForOffset(r[0]));
@@ -952,14 +1054,51 @@ public final class ReaderActivity extends Activity {
         });
     }
 
-    /** The Listen button shows Stop while the page is read. */
+    /** The Listen button and the bar under the page as the voice is; the screen stays on while it reads. */
     private void setListen() {
+        page.scroll.setKeepScreenOn(voice == READS);
         LinearLayout b = listenPill;
-        if (b == null || b.getChildCount() < 2) return;
-        ((android.widget.ImageView) b.getChildAt(0)).setImageDrawable(Icons.of(listening ? Icons.Kind.PAUSE : Icons.Kind.SPEAK, ui.accent));
-        String label = getString(listening ? R.string.stop : R.string.listen);
-        ((TextView) b.getChildAt(1)).setText(label);
-        b.setContentDescription(label);
+        if (b != null) label(b, voice == SILENT ? Icons.Kind.SPEAK : Icons.Kind.CLOSE, getString(voice == SILENT ? R.string.listen : R.string.stop), ui.accent);
+        if (voice == SILENT) {
+            if (playPill != null) page.clearFooter();
+            playPill = null;
+            return;
+        }
+        if (playPill == null) {
+            LinearLayout f = page.footer(), row = new LinearLayout(this);
+            f.removeAllViews();
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            playPill = ui.actionPill(Icons.Kind.PAUSE, getString(R.string.story_pause), true);
+            playPill.setOnClickListener(v -> {
+                if (voice == READS) pause();
+                else play(line);
+            });
+            row.addView(playPill);
+            TextView sl = ui.pill(getString(R.string.slow), slow);
+            sl.setContentDescription(getString(R.string.slow) + ", " + getString(slow ? R.string.on : R.string.off));
+            sl.setOnClickListener(v -> {
+                slow = !slow;
+                sl.setTextColor(slow ? ui.onAccent : ui.accent);
+                sl.setBackground(ui.ripple(ui.round(slow ? ui.accent : ui.accentSoft, 20), 20));
+                sl.setContentDescription(getString(R.string.slow) + ", " + getString(slow ? R.string.on : R.string.off));
+                if (voice == READS) play(line);       // the sentence again at the new speed
+            });
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            lp.leftMargin = ui.dp(10);
+            row.addView(sl, lp);
+            row.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1));
+            android.widget.ImageButton x = ui.iconButton(Icons.Kind.CLOSE, ui.sub, getString(R.string.reader_stop_reading));
+            x.setOnClickListener(v -> silence());
+            row.addView(x, new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
+            f.addView(row);
+        }
+        label(playPill, voice == READS ? Icons.Kind.PAUSE : Icons.Kind.PLAY, getString(voice == READS ? R.string.story_pause : R.string.reader_go_on), ui.onAccent);
+    }
+
+    private static void label(LinearLayout pill, Icons.Kind icon, String text, int color) {
+        ((android.widget.ImageView) pill.getChildAt(0)).setImageDrawable(Icons.of(icon, color));
+        ((TextView) pill.getChildAt(1)).setText(text);
+        pill.setContentDescription(text);
     }
 
     private void addBar(LinearLayout bar, int n, int of, int color) {
@@ -990,26 +1129,28 @@ public final class ReaderActivity extends Activity {
         if (!(cs instanceof Spannable)) return;
         Spannable sp = (Spannable) cs;
         for (BackgroundColorSpan old : sp.getSpans(0, sp.length(), BackgroundColorSpan.class)) sp.removeSpan(old);
-        java.util.regex.Matcher m = Reading.WORD.matcher(text);
-        while (m.find()) {
-            Reading.Status st = status.get(m.group());
-            if (st == Reading.Status.NEW) sp.setSpan(new BackgroundColorSpan(ui.accentSoft), m.start(), m.end(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-            else if (st == Reading.Status.LEARNING) sp.setSpan(new BackgroundColorSpan(learningColor()), m.start(), m.end(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        }
+        words.each(text, (w, a, b) -> {
+            Reading.Status st = status.get(w);
+            if (st == Reading.Status.NEW) sp.setSpan(new BackgroundColorSpan(ui.accentSoft), a, b, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            else if (st == Reading.Status.LEARNING) sp.setSpan(new BackgroundColorSpan(learningColor()), a, b, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        });
     }
 
     private List<String> newOnPage(String text) {
-        List<String> out = new ArrayList<>();
-        java.util.regex.Matcher m = Reading.WORD.matcher(text);
-        while (m.find()) if (status.get(m.group()) == Reading.Status.NEW && !out.contains(m.group())) out.add(m.group());
-        return out;
+        return wordsOf(text, Reading.Status.NEW);
+    }
+
+    private List<String> wordsOf(String text, Reading.Status st) {
+        Set<String> out = new java.util.LinkedHashSet<>();
+        words.each(text, (w, a, b) -> {
+            if (status.get(w) == st) out.add(w);
+        });
+        return new ArrayList<>(out);
     }
 
     /** The counts again from the words' states (after a word was saved or marked). */
     private void recount() {
-        StringBuilder all = new StringBuilder();
-        for (String p : pages) all.append(p).append("\n\n");
-        stats = Reading.stats(all.toString(), w -> {
+        stats = words.stats(pages, w -> {
             Reading.Status s = status.get(w);
             return s == null ? Reading.Status.NEW : s;
         });
@@ -1020,6 +1161,9 @@ public final class ReaderActivity extends Activity {
         Lang lang = item.lang;
         WordSheet.Extra x = new WordSheet.Extra();
         x.sentence = Reading.sentenceAt(text, pos, lang);
+        x.text = text;
+        x.at = pos;
+        if (Speech.canSpeak(lang)) x.playFrom = () -> play(Reading.sentenceIndex(Reading.sentenceRanges(text, 1500, lang), pos));
         x.askRecall = true;
         String sentence = x.sentence;
         Library.Item opened = item;
@@ -1035,18 +1179,20 @@ public final class ReaderActivity extends Activity {
             if (r != null && (r.state == WordSheet.Recall.HIDDEN || r.state == WordSheet.Recall.SHOWN))
                 r.state = knew ? WordSheet.Recall.KNEW : WordSheet.Recall.NOT_YET;
         };
-        Reading.Status st = status.get(word);
+        // as it is judged: written with its own apostrophe (don’t), or the whole verb of "kommt … an"
+        String key = words.at(text, pos);
+        Reading.Status st = status.get(key);
+        String judged = st == null || st == Reading.Status.NAME ? word : key;
         // "Not known yet" only undoes the learner's own mark (a word known by its level or reviews stays known)
-        Lookup dict = WordSheet.find(word, lang, 0);
-        boolean marked = lib.isKnown(lang, word) || dict != null && lib.isKnown(lang, dict.query.replaceFirst("^(der|die|das|to) ", ""));
+        Lookup dict = WordSheet.find(judged, lang, 0);
+        boolean marked = lib.isKnown(lang, judged) || dict != null && lib.isKnown(lang, dict.query.replaceFirst("^(der|die|das|to|sich) ", ""));
         x.known = st == Reading.Status.KNOWN && !marked ? null : (Boolean) (st == Reading.Status.KNOWN);
         Library.Item it = item;
         x.setKnown = k -> {
-            lib.setKnown(lang, word, k);
-            Lookup l = WordSheet.find(word, lang, 0);
-            if (l != null && !k) lib.setKnown(lang, l.query.replaceFirst("^(der|die|das|to) ", ""), false);
+            lib.setKnown(lang, judged, k);
+            if (dict != null && !k) lib.setKnown(lang, dict.query.replaceFirst("^(der|die|das|to|sich) ", ""), false);
         };
-        x.onChange = () -> refresh(it, word);
+        x.onChange = () -> refresh(it, judged);
         WordSheet.show(this, ui, word, lang, getString(R.string.reader), x);
     }
 
@@ -1057,24 +1203,11 @@ public final class ReaderActivity extends Activity {
         Map<String, Double> saved = savedWords(lang);
         java.util.function.Predicate<String> known = w -> lib.isKnown(lang, w);
         String my = store.myLevel(lang);
-        Lookup l = WordSheet.find(word, lang, 0);
-        String base = l == null ? null : Reading.key(l.query);
-        // the word as written anywhere in the text, and its other forms on this page (geht, ging for gehen)
+        // the word as written anywhere in the text, and the words of this page (geht, ging for gehen)
         Set<String> here = new HashSet<>();
-        java.util.regex.Matcher m = Reading.WORD.matcher(pages.get(at));
-        while (m.find()) here.add(m.group());
-        for (String w : new ArrayList<>(status.keySet())) {
-            boolean same = Reading.key(w).equals(Reading.key(word));
-            if (!same && (base == null || !here.contains(w))) continue;
-            if (!same) {
-                Lookup lw = WordSheet.find(w, lang, 0);
-                if (lw == null || !Reading.key(lw.query).equals(base)) continue;
-            }
-            status.put(w, judge(w, lang, saved, known, my));
-        }
-        recount();
-        int y = page.scroll.getScrollY();
-        show();
-        page.scroll.post(() -> page.scroll.scrollTo(0, y));
+        words.each(pages.get(at), (w, a, b) -> here.add(w));
+        for (String w : new ArrayList<>(status.keySet()))
+            if (here.contains(w) || Reading.key(w).equals(Reading.key(word))) status.put(w, words.judge(w, saved, known, my));
+        redraw();
     }
 }

@@ -49,6 +49,8 @@ public final class TextWordsActivity extends Activity {
     private List<TextWords.Item> found = new ArrayList<>();
     /** The text the words in {@link #found} were found in (their sentences are saved with them). */
     private String foundText = "";
+    /** The text was longer than {@link #MAX_TEXT}: only its beginning was looked at. */
+    private boolean foundCut;
     /** The newest analysis: an older one still running in the background is dropped when it ends. */
     private volatile int gen;               // read by the meanings thread too
     /** The ticked words before a rotation: put back once the words are found again (null: the default ticks). */
@@ -144,6 +146,8 @@ public final class TextWordsActivity extends Activity {
         }
         if (given != null && given.length() > MAX_TEXT) given = given.substring(0, MAX_TEXT);   // see MAX_TEXT
         if (given != null && saved == null) input.setText(given);
+        android.net.Uri file = (given == null || given.trim().isEmpty()) && Intent.ACTION_SEND.equals(getIntent().getAction())
+                ? ReaderActivity.stream(getIntent()) : null;
         if (saved != null) {
             restoreTicks = saved.getStringArrayList(K_TICKS);
             shownLevel = saved.getString(K_SHOWN_LEVEL);
@@ -152,7 +156,10 @@ public final class TextWordsActivity extends Activity {
         // posted: when the lists are already loaded the callback runs at once, and after a rotation the
         // typed text is put back into the box only after onCreate (onRestoreInstanceState)
         Lexicon.load(this, () -> input.post(() -> {
-            if (!isFinishing() && !isDestroyed() && !Text.clean(input.getText().toString()).isEmpty()) analyse(false);
+            if (isFinishing() || isDestroyed()) return;
+            if (!Text.clean(input.getText().toString()).isEmpty()) analyse(false);
+            else if (file != null) load(R.string.reader_loading_file, R.string.reader_file_failed, "",
+                    wanted -> Incoming.file(this, file, "", wanted, (p, last, all) -> { }));
         }));
     }
 
@@ -188,9 +195,50 @@ public final class TextWordsActivity extends Activity {
         input.clearFocus();
     }
 
+    private interface Source {
+        Incoming get(java.util.function.BooleanSupplier wanted) throws java.io.IOException;
+    }
+
+    /** The text of a page or file in place of what is in the box, and its words; when it cannot be loaded, those of {@code beside}. */
+    private void load(int busy, int failed, String beside, Source from) {
+        final int g = ++gen;
+        results.removeAllViews();
+        page.clearFooter();
+        message(getString(busy), null);
+        Net.run(() -> from.get(() -> g == gen), (r, err) -> {
+            if (g != gen || isFinishing() || isDestroyed()) {
+                if (r != null) r.drop();
+                return;
+            }
+            if (r == null) {
+                results.removeAllViews();
+                if (Reading.count(beside) >= 5) words(beside, false);
+                else message(getString(Incoming.Unreadable.message(err, failed)), null);
+                return;
+            }
+            r.drop();
+            input.setText(r.text.length() > MAX_TEXT ? r.text.substring(0, MAX_TEXT) : r.text);
+            words(input.getText().toString(), true);
+        });
+    }
+
     private void analyse(boolean user) {
         String raw = input.getText().toString();
-        final String text = raw.length() > MAX_TEXT ? raw.substring(0, MAX_TEXT) : raw;
+        // only a link (what browsers share): the words of that page, not of its address
+        String link = Text.menuLink(raw), url = link == null ? null : Incoming.address(link);
+        if (url == null) {
+            words(raw, user);
+            return;
+        }
+        if (user) hideKeyboard();
+        load(R.string.reader_loading_page, R.string.reader_page_failed, raw.replace(link, " "),
+                wanted -> Incoming.link(this, url, wanted, (p, last, all) -> { }));
+    }
+
+    private void words(String raw, boolean user) {
+        // hard line breaks joined, no soft hyphens: a word's place is one in this text
+        final String text = Reading.plain(raw.length() > MAX_TEXT ? raw.substring(0, MAX_TEXT) : raw);
+        final boolean cut = raw.length() >= MAX_TEXT;
         final int g = ++gen;
         results.removeAllViews();
         page.clearFooter();
@@ -232,6 +280,7 @@ public final class TextWordsActivity extends Activity {
                 for (TextWords.Item i : all) if (!nb.isSaved(l, i.word)) fresh.add(i);
                 found = fresh;
                 foundText = text;
+                foundCut = cut;
                 if (restoreTicks != null) {
                     for (TextWords.Item i : found) if (restoreTicks.contains(i.word)) chosen.add(i.word);
                 } else {
@@ -298,6 +347,12 @@ public final class TextWordsActivity extends Activity {
         }
         hs.addView(row);
         results.addView(hs, Page.full(0, ui.dp(10)));
+        if (foundCut) {
+            TextView part = ui.text(13, ui.sub, Ui.REGULAR);
+            part.setText(getString(R.string.text_words_cut, MAX_TEXT));
+            part.setLineSpacing(0, 1.2f);
+            results.addView(part, Page.full(0, ui.dp(8)));
+        }
 
         if (found.isEmpty()) {
             message(getString(R.string.text_words_none), getString(R.string.text_words_none_hint));
@@ -329,6 +384,7 @@ public final class TextWordsActivity extends Activity {
             save.setAlpha(chosen.isEmpty() ? 0.5f : 1f);
             all.setText(chosen.size() == found.size() ? R.string.select_none : R.string.select_all);
         };
+        final java.util.Set<Lang> langs = store.shownTranslations();
         for (TextWords.Item item : found.subList(0, Math.min(rows, found.size()))) {
             LinearLayout r = new LinearLayout(this);
             r.setGravity(Gravity.CENTER_VERTICAL);
@@ -368,7 +424,7 @@ public final class TextWordsActivity extends Activity {
             }
             texts.addView(top);
             // English and Persian on their own lines (mixed in one line, the directions get mixed up)
-            String meaning = meaningOf(item.word);
+            String meaning = Shown.meaning(meaningOf(item.word), lang, langs);
             boolean lookUp = meaning.isEmpty() && missing.size() < LOOK_UP && online();
             if (!meaning.isEmpty() || lookUp) {
                 TextView m = ui.text(14, ui.sub, Ui.REGULAR);
@@ -490,12 +546,13 @@ public final class TextWordsActivity extends Activity {
                         online.put(l.code + ":" + w, meaning);
                         TextView row = rows.get(w);
                         if (row != null) {
-                            row.setText(meaning);
+                            String said = Shown.meaning(meaning, l, store.shownTranslations());
+                            row.setText(said);
                             Ui.bidi(row);
                             // a screen reader reads the meaning found too
                             View r = (View) row.getParent().getParent();
                             if (r != null && r.getContentDescription() != null)
-                                r.setContentDescription(r.getContentDescription() + ". " + meaning);
+                                r.setContentDescription(r.getContentDescription() + ". " + said);
                         }
                     });
                     if (m == null) break;

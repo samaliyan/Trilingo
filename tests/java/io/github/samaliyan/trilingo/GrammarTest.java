@@ -257,6 +257,11 @@ public final class GrammarTest {
         eq("(\u2066sehe\u2069)", Grammar.isolateLatin("(sehe)"), "brackets stay outside");
         eq("\u2066fahren → du fährst\u2069", Grammar.isolateLatin("fahren → du fährst"), "arrow inside run");
         eq("فقط فارسی.", Grammar.isolateLatin("فقط فارسی."), "Persian only unchanged");
+        // a step's Persian title stands on a right-to-left line of its own, also one that starts with a German word
+        eq("Grammar:\n\u200Fگذشته‌ی نقلی (\u2066Perfekt\u2069): \u2066habe gemacht\u2069", Grammar.ownLine(
+                "Grammar: \u2068گذشته‌ی نقلی (Perfekt): habe gemacht\u2069", "گذشته‌ی نقلی (Perfekt): habe gemacht"), "a Persian title");
+        eq("Grammar quiz:\n\u200F\u2066weil\u2069 و \u2066dass\u2069", Grammar.ownLine("Grammar quiz: \u2068weil و dass\u2069", "weil و dass"), "starts in German");
+        eq("Grammar: \u2068Perfect\u2069", Grammar.ownLine("Grammar: \u2068Perfect\u2069", "Perfect"), "an English title as before");
         // a translation's generic verb lessons are not listed
         for (Grammar.Lesson x : g.forLookup(fern, Verbs.of(fern), nouns, de, en, 8))
             ok(x.lang == Lang.DE, "fernsehen: no English tense lessons from 'watch TV': " + x.id);

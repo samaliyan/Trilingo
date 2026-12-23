@@ -1,0 +1,18 @@
++ Array.prototype.map()
+? Baseline Widely available
+? This feature works across many devices.
++ The map() method creates a new array.
++ Try it
+? js
++ const a = [1, 4, 9];
++ const b = a.map((x) => x * 2);
++ console.log(b);
++ Parameters
++ callbackFn
++ A function to execute for each element.
++ element
++ The current element.
++ thisArg Optional
++ A value to use as this.
+- helpful
+- Portions

@@ -366,6 +366,16 @@ public final class NotebookActivity extends Activity {
             h.setLineSpacing(0, 1.25f);
             h.setPadding(ui.dp(16), ui.dp(8), ui.dp(16), 0);
             c.addView(h, Page.full());
+            if (all == 0) {
+                TextView go = ui.pill(getString(R.string.drill_none_open), true);
+                go.setOnClickListener(Ui.once(v -> {
+                    TabBar.open(this, TabBar.TRANSLATE);
+                    finish();
+                }));
+                LinearLayout.LayoutParams gp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(52));
+                gp.topMargin = ui.dp(24);
+                c.addView(go, gp);
+            }
             return;
         }
         if (!searching) {

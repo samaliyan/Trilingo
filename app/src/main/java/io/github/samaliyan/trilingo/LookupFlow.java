@@ -170,12 +170,12 @@ final class LookupFlow {
     }
 
     /** A compound's parts with their meanings (Daten (data) + Schutz (protection)), also of the compound offered; "" for none. */
-    static String partsOf(Resolver.Prepared prep) {
+    static String partsOf(Resolver.Prepared prep, java.util.Set<Lang> shown) {
         Compounds c = Lexicon.resolver().compounds;
         if (c == null) return "";
-        if (prep.split != null || prep.hint == null) return c.partsText(prep.split);
+        if (prep.split != null || prep.hint == null) return c.partsText(prep.split, shown);
         // (Fahradschloss: "Fahrradschloss = …", which is not the word typed)
-        String parts = c.partsText(c.split(prep.hint));
+        String parts = c.partsText(c.split(prep.hint), shown);
         return parts.isEmpty() ? "" : prep.hint + " = " + parts;
     }
 
@@ -397,7 +397,7 @@ final class LookupFlow {
             if (!exact && res == null && instant == null && prep.number < 0 && prep.split == null && builtIn(prep, true) == null) {
                 // the word the resolver already offers (strasse: Straße) before the closest of the list
                 if (umlautHint != null) nearOffline = Lexicon.dictionary(umlautHint, Lang.DE, true, System.currentTimeMillis());
-                boolean compound = nearOffline == null && umlautHint != null && !partsOf(prep).isEmpty();
+                boolean compound = nearOffline == null && umlautHint != null && !partsOf(prep, null).isEmpty();
                 if (nearOffline == null && !compound) {
                     nearOffline = Lexicon.resolver().offlineBase(query, f, System.currentTimeMillis());
                     nearIsBase = nearOffline != null;
@@ -463,8 +463,8 @@ final class LookupFlow {
                     String hint = context.getString(offlineNow ? R.string.error_offline_hint : R.string.error_service_hint);
                     // a compound: the parts the dictionary knows, not put together to a translation of their own
                     // (Datenschutz is no "date protection")
-                    String parts = partsOf(prep);
-                    String part = !parts.isEmpty() || f != null && f != Lang.DE ? null : WordSheet.lastPart(query);
+                    String parts = partsOf(prep, store.shownTranslations());
+                    String part = !parts.isEmpty() || f != null && f != Lang.DE ? null : WordSheet.lastPart(query, store.shownTranslations());
                     if (!parts.isEmpty()) hint = context.getString(R.string.parts_known, parts) + "\n\n" + hint;
                     // of which only the last part is known: said so, never shown as the word's meaning
                     else if (part != null) hint = context.getString(R.string.last_part_known, part) + "\n\n" + hint;

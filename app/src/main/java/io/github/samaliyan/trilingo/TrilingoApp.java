@@ -26,13 +26,17 @@ public final class TrilingoApp extends Application {
         // the last automatic backup from before the damage stays in the folder (the next ones hold emptied data)
         FileStore.onDamaged = name -> new Store(this).keepAutoBackupBeforeDamage();
         Store.preload(this);
+        Store.whenNotebookLoaded(this, () -> Net.MAIN.post(() -> Backfill.formerGerman(this)));
         // a sheet still open when its screen closes or is turned (made anew) is closed with it, not leaked
         registerActivityLifecycleCallbacks(new ActivityLifecycleCallbacks() {
             @Override public void onActivityDestroyed(android.app.Activity a) {
                 Sheet.closeAll(a);
+                Pages.destroyed(a);
             }
 
-            @Override public void onActivityCreated(android.app.Activity a, android.os.Bundle saved) { }
+            @Override public void onActivityCreated(android.app.Activity a, android.os.Bundle saved) {
+                Pages.created(a);
+            }
 
             /** Screens of the app in view: at 0 the app went to the background. */
             private int started;
@@ -40,14 +44,19 @@ public final class TrilingoApp extends Application {
 
             @Override public void onActivityStarted(android.app.Activity a) {
                 started++;
+                Pages.started(a);
             }
 
-            @Override public void onActivityResumed(android.app.Activity a) { }
+            @Override public void onActivityResumed(android.app.Activity a) {
+                Pages.resumed(a);
+            }
 
             @Override public void onActivityPaused(android.app.Activity a) { }
 
             @Override public void onActivityStopped(android.app.Activity a) {
                 started = Math.max(0, started - 1);
+                Pages.stopped(a);
+                if (started == 0) Pages.remember(TrilingoApp.this);     // at once: the app may be ended any time from now
                 // the app left: the widgets show what changed in it (a review, a lesson's words, a story's
                 // saved words …), whichever screen changed it; a moment later, so a screen opened meanwhile
                 // (a turn of the phone, the next screen) does not count as leaving
@@ -66,6 +75,7 @@ public final class TrilingoApp extends Application {
             @Override public void onActivitySaveInstanceState(android.app.Activity a, android.os.Bundle out) { }
         });
         AutoBackupWriter.checkSoon(this);                // in the background, a little after the start
+        PhotoProvider.tidy(this);                        // the same: a photo the scan screen could not delete
         // the daily reminder is set at every start: after data was restored from another phone or the app was
         // stopped by hand there is no alarm, and a changed clock moves it
         new Thread(() -> {

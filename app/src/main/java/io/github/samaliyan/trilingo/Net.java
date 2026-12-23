@@ -225,7 +225,8 @@ final class Net {
                 }
                 if (code / 100 != 2) throw new IOException("HTTP " + code);
                 byte[] b = read(c.getInputStream());
-                if (b.length == 0 || b.length > max) throw new IOException("size " + b.length);
+                if (b.length > max) throw new TooBig();
+                if (b.length == 0) throw new IOException("size 0");
                 return new Body(b, c.getContentType());
             } finally {
                 c.disconnect();
@@ -319,6 +320,15 @@ final class Net {
 
     static final int MAX_READ = 12 * 1024 * 1024;
 
+    /** More than the app loads from a link. */
+    static final class TooBig extends IOException {
+        private static final long serialVersionUID = 1;
+
+        TooBig() {
+            super("too big");
+        }
+    }
+
     private static byte[] read(InputStream in) throws IOException {
         try (InputStream i = in) {
             ByteArrayOutputStream out = new ByteArrayOutputStream();
@@ -327,7 +337,7 @@ final class Net {
             while ((n = i.read(buf)) > 0) {
                 out.write(buf, 0, n);
                 // a page or picture this big is not one the app can use (a huge original photo): stop
-                if (out.size() > MAX_READ) throw new IOException("too big");
+                if (out.size() > MAX_READ) throw new TooBig();
             }
             return out.toByteArray();
         }

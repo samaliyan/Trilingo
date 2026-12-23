@@ -1081,10 +1081,13 @@ final class Resolver {
         final String shown;
         /** The last one, an entry of the dictionary. */
         final String base;
+        /** Where it begins in the word. */
+        final int at;
 
-        LastPart(String shown, String base) {
+        LastPart(String shown, String base, int at) {
             this.shown = shown;
             this.base = base;
+            this.at = at;
         }
     }
 
@@ -1126,7 +1129,7 @@ final class Resolver {
             // the longest last part, but the s between the parts is not its first letter (Arbeitsamt: Amt, not Samt)
             boolean link = best != null && score >= bestScore && i == bestAt + 1 && low.charAt(bestAt) == 's' && tail.rank < bestRank;
             if (score <= bestScore && !link) continue;
-            best = new LastPart(h[0] + " + " + tail.word, tail.word);
+            best = new LastPart(h[0] + " + " + tail.word, tail.word, i);
             bestScore = score;
             bestRank = tail.rank;
             bestAt = i;

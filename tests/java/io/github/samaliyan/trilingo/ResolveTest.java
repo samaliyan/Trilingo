@@ -854,15 +854,16 @@ public final class ResolveTest {
         recent.add(lookup("I have a very long sentence here", Lang.EN, "Ich habe", "من"));
         recent.add(lookup("Baum", Lang.DE, "tree", "درخت"));
 
-        // the text menu and Share: a word to the small window, a link to the Reader, a long text to the app
-        eq(Text.MENU_SHORT, Text.menuKind("Wasser", 6), "a word");
-        eq(Text.MENU_SHORT, Text.menuKind("  ich habe Hunger ", 6), "a short phrase");
-        eq(Text.MENU_LONG, Text.menuKind("eins zwei drei vier fünf sechs sieben", 6), "seven words");
-        eq(Text.MENU_LONG, Text.menuKind("Hallo\nWelt", 6), "two lines");
-        eq(Text.MENU_LINK, Text.menuKind("https://example.org/a?b=c", 6), "a link alone");
-        eq(Text.MENU_LONG, Text.menuKind("see https://example.org now and then later today please", 6), "a link in a text");
-        eq(Text.MENU_SHORT, Text.menuKind(null, 6), "nothing (the caller checks for empty text)");
-        eq(Text.MENU_LINK, Text.menuKind("Ein Artikel über Berlin\nhttps://example.org/berlin", 6), "a title and its link");
+        // the text menu and Share: what one lookup takes to the small window (2.09; six words of one line before), a
+        // link to the Reader, a longer text to the app
+        eq(Text.MENU_SHORT, Text.menuKind("Wasser"), "a word");
+        eq(Text.MENU_SHORT, Text.menuKind("  ich habe Hunger "), "a short phrase");
+        eq(Text.MENU_SHORT, Text.menuKind("eins zwei drei vier fünf sechs sieben"), "seven words: a sentence");
+        eq(Text.MENU_SHORT, Text.menuKind("Hallo\nWelt"), "two lines");
+        eq(Text.MENU_LINK, Text.menuKind("https://example.org/a?b=c"), "a link alone");
+        eq(Text.MENU_SHORT, Text.menuKind("see https://example.org now and then later today please"), "a link in a text");
+        eq(Text.MENU_SHORT, Text.menuKind(null), "nothing (the caller checks for empty text)");
+        eq(Text.MENU_LINK, Text.menuKind("Ein Artikel über Berlin\nhttps://example.org/berlin"), "a title and its link");
         eq("https://example.org/berlin", Text.menuLink("Ein Artikel über Berlin\r\nhttps://example.org/berlin"), "the link of a title and link");
         eq("https://example.org/x", Text.menuLink("https://example.org/x  read this"), "a link, then a few words");
         eq("https://example.org/x", Text.menuLink("see https://example.org/x"), "a few words, then a link");
@@ -879,12 +880,12 @@ public final class ResolveTest {
         StringBuilder para = new StringBuilder();
         for (int i = 0; i < 20; i++) para.append("Wort ");
         eq(null, Text.menuLink(para + "https://example.org/x"), "a long text ending in a link is a text");
-        eq(Text.MENU_LONG, Text.menuKind(para + "https://example.org/x", 6), "a long text ending in a link: the app");
-        StringBuilder eighty = new StringBuilder();
-        while (eighty.length() < 80) eighty.append('a');
-        eq(Text.MENU_SHORT, Text.menuKind(eighty.toString(), 6), "80 letters: still short");
-        eq(Text.MENU_LONG, Text.menuKind(eighty + "a", 6), "81 letters: long");
-        eq(Text.MENU_LONG, Text.menuKind("Hallo\r\nWelt", 6), "two lines (Windows line ends)");
+        eq(Text.MENU_SHORT, Text.menuKind(para + "https://example.org/x"), "a text ending in a link: a text, not the page");
+        StringBuilder most = new StringBuilder();
+        while (most.length() < Text.MAX_LEN) most.append('a');
+        eq(Text.MENU_SHORT, Text.menuKind(most.toString()), "as much as one lookup takes: the small window");
+        eq(Text.MENU_LONG, Text.menuKind(most + "a"), "one letter more: the app, which offers the Reader");
+        eq(Text.MENU_SHORT, Text.menuKind("Hallo\r\nWelt"), "two lines (Windows line ends)");
         // the search widget's row: the app's word of the day, only on its day
         long today = Progress.day(now);
         String rec = WordCards.dayRecord(today, Lang.DE, "krankenwagen", "der Krankenwagen", "ambulance\nmore");
@@ -1594,15 +1595,13 @@ public final class ResolveTest {
 
     static void scanText() {
         List<ScanText.Item> w = new ArrayList<>();
-        w.add(new ScanText.Item("Notausgang", 10, 10, 200, 40, 0));
-        w.add(new ScanText.Item("Bitte", 10, 60, 80, 90, 1));
-        w.add(new ScanText.Item("freihalten", 90, 60, 220, 90, 1));
-        w.add(new ScanText.Item("Exit", 10, 200, 60, 230, 2));
-        eq("Notausgang\nBitte freihalten", ScanText.textIn(w, 0, 0, 300, 100), "an area: its lines in reading order");
-        eq("Bitte freihalten", ScanText.textIn(w, 300, 100, 0, 50), "dragged from bottom right to top left");
-        eq("", ScanText.textIn(w, 400, 400, 500, 500), "an empty area");
+        w.add(new ScanText.Item("Notausgang", 10, 10, 200, 40));
+        w.add(new ScanText.Item("Bitte", 10, 60, 80, 90));
+        w.add(new ScanText.Item("freihalten.", 90, 60, 220, 90));
+        w.add(new ScanText.Item("Exit", 10, 200, 60, 230));
         eq("freihalten", ScanText.at(w, 150, 75, 30).text, "a tap on a word");
         eq("Exit", ScanText.at(w, 70, 215, 40).text, "a tap next to a word");
+        eq("Notausgang", ScanText.at(w, 195, 45, 10).text, "a tap just under the end of a long word");
         eq(null, ScanText.at(w, 600, 600, 30), "a tap far from every word");
         ok(ScanText.aboveLevel("B2", "A2"), "B2 is above A2");
         ok(!ScanText.aboveLevel("A1", "A2"), "A1 is not");

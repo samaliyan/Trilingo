@@ -23,24 +23,32 @@ public final class WordWidget extends AppWidgetProvider {
     static final String ACTION_GOOD = "io.github.samaliyan.trilingo.CARD_GOOD";
     static final String ACTION_NEXT = "io.github.samaliyan.trilingo.CARD_NEXT";
     private static final String PREFS = "word_card", K_KEY = "key", K_SHOWN = "shown";
+    /** The article of the noun on the card ("der", "" for none) and the card it is of: known without the noun list. */
+    private static final String K_ARTICLE = "article", K_ARTICLE_OF = "articleOf";
+    /** A noun was drawn without knowing its article (a new process, the noun list not read yet). */
+    private static boolean articleMissing;
+
+    static boolean articleWanted() {
+        return articleMissing && !Lexicon.loaded();
+    }
     /** The card a button was drawn for (see {@link WidgetTaps}). */
     private static final String EXTRA_KEY = "io.github.samaliyan.trilingo.CARD_KEY";
 
     @Override public void onUpdate(Context c, AppWidgetManager m, int[] ids) {
         // the saved words are read in the background first (no file read on the main thread)
-        Store.afterLoad(goAsync(), c, () -> {
+        WidgetUpdate.run(goAsync(), c, () -> {
             for (int id : ids) update(c, m, id, false);
         });
     }
 
     @Override public void onAppWidgetOptionsChanged(Context c, AppWidgetManager m, int id, android.os.Bundle newOptions) {
         // resized: before Android 12 the card picks its compact form here
-        Store.afterLoad(goAsync(), c, () -> update(c, m, id, false));
+        WidgetUpdate.run(goAsync(), c, () -> update(c, m, id, false));
     }
 
     @Override public void onDeleted(Context c, int[] ids) {
         SharedPreferences.Editor e = prefs(c).edit();
-        for (int id : ids) e.remove(K_KEY + id).remove(K_SHOWN + id);
+        for (int id : ids) e.remove(K_KEY + id).remove(K_SHOWN + id).remove(K_ARTICLE + id).remove(K_ARTICLE_OF + id);
         e.apply();
     }
 
@@ -86,6 +94,7 @@ public final class WordWidget extends AppWidgetProvider {
     }
 
     static void updateAll(Context c) {
+        articleMissing = false;
         AppWidgetManager m = AppWidgetManager.getInstance(c);
         if (m == null) return;
         for (int id : ids(c)) update(c, m, id, false);
@@ -108,7 +117,7 @@ public final class WordWidget extends AppWidgetProvider {
     static java.util.List<Notebook.Card> queue(Context c, Notebook nb, long now) {
         Store store = new Store(c);
         String sc = ReviewActivity.savedScope(store, nb);
-        java.util.List<Lookup> all = store.reviewRecent() ? DueCount.recent(c) : null;
+        java.util.List<Lookup> all = store.recentInReview() ? DueCount.recent(c) : null;
         java.util.List<Notebook.Card> q = WordCards.queue(nb, ReviewActivity.scopeFolder(sc), ReviewActivity.scopeLang(sc),
                 ReviewActivity.recentFor(sc, all), now);
         // the chosen scope has none left: all words, as the Practice tab's number counts them
@@ -122,15 +131,17 @@ public final class WordWidget extends AppWidgetProvider {
             java.util.List<Lookup> recent = new Store(c).saveHistory() ? Store.history(c).items() : null;
             Notebook nb = Store.notebook(c);
             long now = System.currentTimeMillis();
-            WordCards.Pick pick = WordCards.pick(nb, recent, queue(c, nb, now), now, current, next);
+            WordCards.Pick pick = WordCards.pick(nb, recent, queue(c, nb, now), now, current, next, new Store(c).shownTranslations());
             String key = pick.card == null ? null : pick.card.key();
             boolean shown = key != null && key.equals(current) && p.getBoolean(K_SHOWN + id, false);
+            String article = article(p, id, pick.card);
             p.edit().putString(K_KEY + id, key).putBoolean(K_SHOWN + id, shown).apply();
             if (android.os.Build.VERSION.SDK_INT >= 31) {
                 // Android 12+: a smaller card for a low widget (the launcher picks, also while resizing)
                 java.util.Map<android.util.SizeF, RemoteViews> map = new android.util.ArrayMap<>();
-                map.put(new android.util.SizeF(150, 100), views(c, id, pick, shown, true));
-                map.put(new android.util.SizeF(150, COMPACT_BELOW_DP), views(c, id, pick, shown, false));
+                map.put(new android.util.SizeF(150, 100), views(c, id, pick, article, shown, LOW));
+                map.put(new android.util.SizeF(150, COMPACT_BELOW_DP), views(c, id, pick, article, shown, MIDDLE));
+                map.put(new android.util.SizeF(150, TALL_FROM_DP), views(c, id, pick, article, shown, TALL));
                 m.updateAppWidget(id, new RemoteViews(map));
                 return;
             }
@@ -140,27 +151,56 @@ public final class WordWidget extends AppWidgetProvider {
             android.os.Bundle o = m.getAppWidgetOptions(id);
             int portrait = o == null ? 0 : o.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 0);
             int landscape = o == null ? 0 : o.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 0);
-            m.updateAppWidget(id, new RemoteViews(views(c, id, pick, shown, landscape > 0 && landscape < COMPACT_BELOW_DP),
-                    views(c, id, pick, shown, portrait > 0 && portrait < COMPACT_BELOW_DP)));
+            m.updateAppWidget(id, new RemoteViews(views(c, id, pick, article, shown, form(landscape)),
+                    views(c, id, pick, article, shown, form(portrait))));
         } catch (RuntimeException e) {
             // A launcher that rejects an update must not crash the app; the next change will try again.
         }
     }
 
+    /**
+     * The article of the noun on card {@code id} (null: none, or not known yet). Kept with the card: the answer is
+     * often shown in a new process, without the noun list; a card never drawn with it is drawn again once it is read.
+     */
+    private static String article(SharedPreferences p, int id, Notebook.Card card) {
+        if (card == null || card.lang != Lang.DE) return null;
+        Nouns nouns = Lexicon.nouns();
+        String of = card.key() + " " + card.word, kept = of.equals(p.getString(K_ARTICLE_OF + id, "")) ? p.getString(K_ARTICLE + id, null) : null;
+        if (nouns != null) {
+            String a = ReviewModes.articleOf(card.word, nouns);
+            if (kept == null || !kept.equals(a == null ? "" : a))
+                p.edit().putString(K_ARTICLE_OF + id, of).putString(K_ARTICLE + id, a == null ? "" : a).apply();
+            return a;
+        }
+        if (kept == null) articleMissing = true;
+        return kept == null || kept.isEmpty() ? null : kept;
+    }
+
     /** Below this height (dp) the card has no title row and the answer takes the word's place when shown. */
     static final int COMPACT_BELOW_DP = 150;
+    /** From this height (dp) the title row stays when the answer is shown; below, the answer needs its room. */
+    static final int TALL_FROM_DP = 190;
+    private static final int LOW = 0, MIDDLE = 1, TALL = 2;
+
+    private static int form(int heightDp) {
+        return heightDp <= 0 || heightDp >= TALL_FROM_DP ? TALL : heightDp < COMPACT_BELOW_DP ? LOW : MIDDLE;
+    }
 
     /**
-     * The card's views; {@code compact}: a low widget (two rows on a dense grid): no title row, a smaller word,
-     * and once turned the answer in the word's place (there is no room for both).
+     * The card's views. Once turned, the word is one small line, so that the answer has the room; in a {@code LOW}
+     * widget (two rows on a dense grid) there is no title row, a smaller word, and once turned the answer in the
+     * word's place (there is no room for both).
      */
-    static RemoteViews views(Context c, int id, WordCards.Pick pick, boolean shown, boolean compact) {
+    private static RemoteViews views(Context c, int id, WordCards.Pick pick, String article, boolean shown, int form) {
         RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.widget_card);
-        boolean dark = dark(c);
+        boolean dark = dark(c), compact = form == LOW, small = shown && !compact && pick.card != null;
         // every view's every property set on each path: a launcher applies a new card onto the views it shows
         // (the same layout), so what one card set (compact, a click) would otherwise stay for the next
-        v.setViewVisibility(R.id.card_head, compact ? View.GONE : View.VISIBLE);
+        v.setViewVisibility(R.id.card_head, compact || small && form == MIDDLE ? View.GONE : View.VISIBLE);
         v.setTextViewTextSize(R.id.card_word, android.util.TypedValue.COMPLEX_UNIT_SP, compact ? 20 : 24);
+        v.setViewVisibility(R.id.card_word, small ? View.GONE : View.VISIBLE);
+        v.setViewVisibility(R.id.card_word_small, small ? View.VISIBLE : View.GONE);
+        for (int a : ARTICLES) v.setViewVisibility(a, View.GONE);
         if (pick.card == null) {
             // nothing saved, nothing looked up: what the card is for, and one button to find words (the whole
             // card opens the app too)
@@ -187,7 +227,6 @@ public final class WordWidget extends AppWidgetProvider {
         v.setTextViewText(R.id.card_title, pick.mode == WordCards.DUE ? c.getString(R.string.widget_card_due, pick.due)
                 : pick.mode == WordCards.PRACTICE ? c.getString(R.string.widget_card_practice) : c.getString(R.string.widget_card_recent));
         // a German noun with its article in its colour; a card reviewed a few times sometimes meaning first
-        String article = card.lang == Lang.DE ? ReviewModes.articleOf(card.word, Lexicon.nouns()) : null;
         CharSequence word = article == null ? card.word : withArticle(article, card.word, dark);
         String spoken = article == null ? card.word : article + " " + card.word;
         boolean reversed = pick.mode != WordCards.RECENT && WordCards.reversed(card);
@@ -195,13 +234,21 @@ public final class WordWidget extends AppWidgetProvider {
         v.setTextViewText(R.id.card_lang, reversed ? c.getString(R.string.widget_card_to, card.lang.label) : card.lang.label);
         String example = WordCards.shortExample(card.example, WordCards.EXAMPLE_MAX);
         String meaning = reversed ? WordQuiz.shown(card.back) : card.back;
-        v.setTextViewText(R.id.card_word, reversed ? meaning : word);
+        // (the article beside the word has a view of its own, whose colour follows the phone's dark mode at once)
+        CharSequence front = reversed ? meaning : card.word;
+        v.setTextViewText(R.id.card_word, front);
+        v.setTextViewText(R.id.card_word_small, front);
+        if (article != null && !reversed && !(compact && shown)) {
+            int a = "der".equals(article) ? R.id.card_der : "die".equals(article) ? R.id.card_die : R.id.card_das;
+            v.setViewVisibility(a, View.VISIBLE);
+            v.setTextViewTextSize(a, android.util.TypedValue.COMPLEX_UNIT_SP, small ? 17 : compact ? 20 : 24);
+        }
         CharSequence back = "";
         if (shown) {
             android.text.SpannableStringBuilder b = new android.text.SpannableStringBuilder();
             if (reversed) b.append(word);
             else b.append(card.back);
-            if (!example.isEmpty()) {
+            if (!example.isEmpty() && form == TALL) {
                 int at = b.length() + 1;
                 b.append('\n').append(example);
                 b.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.ITALIC), at, b.length(), 0);
@@ -218,6 +265,7 @@ public final class WordWidget extends AppWidgetProvider {
         if (compact && shown) v.setTextViewText(R.id.card_word, answer);
         v.setContentDescription(R.id.card_word, compact && shown ? (reversed ? spoken : answer.toString())
                 : (reversed ? meaning : spoken) + ", " + card.lang.label);
+        v.setContentDescription(R.id.card_word_small, (reversed ? meaning : spoken) + ", " + card.lang.label);
         String key = card.key();
         // the card itself turns over (as a paper card, AnkiDroid or Quizlet): tapping the big word no longer
         // opens it with its answer in a window; once turned, a tap on it opens the word
@@ -228,6 +276,7 @@ public final class WordWidget extends AppWidgetProvider {
         PendingIntent turn = action(c, ACTION_SHOW, id, key);
         v.setOnClickPendingIntent(android.R.id.background, shown ? openWord : turn);
         v.setOnClickPendingIntent(R.id.card_word, shown ? openWord : turn);
+        v.setOnClickPendingIntent(R.id.card_word_small, openWord);
         v.setOnClickPendingIntent(R.id.card_hint, turn);
         v.setOnClickPendingIntent(R.id.card_back, openWord);
         v.setOnClickPendingIntent(R.id.card_show, turn);
@@ -239,6 +288,8 @@ public final class WordWidget extends AppWidgetProvider {
         colors(c, v, dark);
         return v;
     }
+
+    private static final int[] ARTICLES = {R.id.card_der, R.id.card_die, R.id.card_das};
 
     private static void buttons(RemoteViews v, boolean show, boolean again, boolean good) {
         v.setViewVisibility(R.id.card_show, show ? View.VISIBLE : View.GONE);
@@ -285,6 +336,10 @@ public final class WordWidget extends AppWidgetProvider {
         v.setTextColor(R.id.card_title, accent);
         v.setTextColor(R.id.card_lang, sub);
         v.setTextColor(R.id.card_word, text);
+        v.setTextColor(R.id.card_word_small, text);
+        v.setTextColor(R.id.card_der, MainActivity.articleColor("der", dark));
+        v.setTextColor(R.id.card_die, MainActivity.articleColor("die", dark));
+        v.setTextColor(R.id.card_das, MainActivity.articleColor("das", dark));
         v.setTextColor(R.id.card_back, text);
         v.setTextColor(R.id.card_hint, sub);
         v.setTextColor(R.id.card_again, text);

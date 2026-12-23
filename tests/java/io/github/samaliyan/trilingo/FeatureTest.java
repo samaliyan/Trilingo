@@ -1574,7 +1574,7 @@ public class FeatureTest {
         String[] bigR = Reading.fromHtml(big.toString());
         ok((System.nanoTime() - t0) / 1_000_000 < 3000, "html: unclosed <p> and <nav> on a 2 MB page read fast");
         ok(bigR[1].startsWith("Menu one two three four five six\n\nDas ist der Satz Nummer 0 in diesem langen Text."), "html: an unclosed <nav> hides nothing, an unclosed <p> ends at the next");
-        eq("Erster Absatz hat genug Wörter hier drin.\nZweiter Absatz hat auch genug Wörter drin.",
+        eq("Erster Absatz hat genug Wörter hier drin.\n\nZweiter Absatz hat auch genug Wörter drin.",
                 Reading.fromHtml("<div>Erster Absatz hat genug Wörter hier drin.<!-- <p>no comment here at all please</p> --><div>Zweiter Absatz hat auch genug Wörter drin.</div></div>")[1],
                 "html: a page without paragraphs, comments left out");
         eq("Das ist der Haupttext der Seite mit genug Wörtern.", Reading.fromHtml("<main><p>Das ist der Haupttext der Seite mit genug Wörtern.</p></main>"

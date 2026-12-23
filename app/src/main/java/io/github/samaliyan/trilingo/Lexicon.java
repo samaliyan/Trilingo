@@ -221,6 +221,17 @@ final class Lexicon {
         return r;
     }
 
+    private static volatile WordInText inText;
+
+    /** The word meant at a place of a text ({@link WordInText}), by the lists loaded so far. */
+    static WordInText inText() {
+        WordInText w = inText;
+        if (w != null) return w;
+        w = new WordInText(resolver(), deLevels);
+        if (resolver != null) inText = w;               // kept once the lists are all there
+        return w;
+    }
+
     /** The language being learned changed (or is now known): a word both languages have is read in it. */
     static void setLearning(Lang l) {
         learning = l;

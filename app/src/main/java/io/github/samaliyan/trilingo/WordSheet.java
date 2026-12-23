@@ -35,64 +35,38 @@ final class WordSheet {
      * only the last part of a compound is known (Gesundheitsamt is no "Amt": see {@link Resolver#lastPart}).
      */
     static Lookup find(String word, Lang lang, long now) {
-        return find(word, lang, now, null);
-    }
-
-    /** The same with the word's sentence, where "Fragen Sie …" is fragen and "Ihre Fragen" is die Frage. */
-    private static Lookup find(String word, Lang lang, long now, String sentence) {
-        String noun = lang == Lang.DE && !Resolver.opensWithVerb(sentence, word) ? Lexicon.resolver().nounFirst(word) : null;
-        Lookup l = Lexicon.dictionary(noun != null ? noun : word, lang, true, now);
-        if (l != null) return l;
-        // the first word of a sentence: "Danach", "Mit"
-        String low = word.toLowerCase(Locale.ROOT);
-        if (!low.equals(word)) {
-            l = Lexicon.dictionary(low, lang, true, now);
-            if (l != null && lang == Lang.EN) return l;
-        }
-        Lookup cap = l;
-        for (String b : Lexicon.resolver().forms(word, lang)) {
-            l = Lexicon.dictionary(b, lang, true, now);
-            if (l != null) return l;
-        }
-        if (!low.equals(word)) for (String b : Lexicon.resolver().forms(low, lang)) {
-            l = Lexicon.dictionary(b, lang, true, now);
-            if (l != null) return l;
-        }
-        return cap;
-    }
-
-    /**
-     * The dictionary form of a word the built-in dictionary has no entry for, to look up online: the infinitive or
-     * the noun it is surely a form of (heruntergefallen → herunterfallen), else the word itself.
-     */
-    private static String unlisted(String word, Lang lang) {
-        if (lang != Lang.DE) return word;
-        List<String> f = Lexicon.resolver().forms(word, lang);
-        return f.isEmpty() ? word : f.get(0);
+        return Lexicon.inText().find(word, lang, now).entry;
     }
 
     /** "das Amt – office" for Gesundheitsamt, or null. */
-    static String lastPart(String word) {
+    static String lastPart(String word, java.util.Set<Lang> langs) {
         Resolver.LastPart p = Lexicon.resolver().lastPart(word);
-        Lookup l = p == null ? null : Lexicon.dictionary(p.base, Lang.DE, true, 0);
-        Nouns.Info n = p == null || Lexicon.nouns() == null ? null : Lexicon.nouns().exact(p.base);
+        return p == null ? null : part(Lexicon.dictionary(p.base, Lang.DE, true, 0), Lang.DE, langs);
+    }
+
+    /** A known part of a word with its meaning: "das Amt – office", "winken – wave"; null without one. */
+    private static String part(Lookup l, Lang lang, java.util.Set<Lang> langs) {
         if (l == null) return null;
-        String summary = Notebook.summary(l);
-        return (n == null ? "" : n.articles() + " ") + p.base + (summary.isEmpty() ? "" : " – " + summary.replace("\n", " · "));
+        Nouns.Info n = lang != Lang.DE || Lexicon.nouns() == null || !Character.isUpperCase(l.query.charAt(0)) ? null : Lexicon.nouns().exact(l.query);
+        String summary = Shown.meaning(Notebook.summary(l), lang, langs);
+        return (n == null ? "" : n.articles() + " ") + l.query + (summary.isEmpty() ? "" : " – " + summary.replace("\n", " · "));
     }
 
     /** What a story adds to a tapped word: its sentence's translation, the story's own key words, Play from here. */
     static final class Extra {
         /** The translation of the word's sentence (shown under the meaning), or null. */
         String translation;
-        /** The story's key words: the word in lower case (without an article) → its meaning. */
-        java.util.Map<String, String> glossary = java.util.Collections.emptyMap();
+        /** The story's key words, whose meaning comes before the dictionary's, or null. */
+        KeyWords glossary;
         /** Reads the story aloud from the word's sentence, or null. */
         Runnable playFrom;
         /** Told the word shown and its meaning when the sheet opens with a meaning (the words looked up). */
         java.util.function.BiConsumer<String, String> onLookup;
         /** The sentence the word was tapped in: kept with the word when it is saved (review "In a sentence"). */
         String sentence;
+        /** The text the word stands in and its place there: they say which word is meant ("kommt … an", ihre Angaben). */
+        String text;
+        int at = -1;
         /** The reader: whether the word is marked known, and how to change that (null: no such button). */
         Boolean known;
         java.util.function.Consumer<Boolean> setKnown;
@@ -134,23 +108,14 @@ final class WordSheet {
 
     static void show(Activity a, Ui ui, String word, Lang lang, String folder, Extra extra) {
         long now = System.currentTimeMillis();
-        Lookup l = find(word, lang, now, extra == null ? null : extra.sentence);
-        String base = l == null ? unlisted(word, lang) : l.query;
-        if (lang == Lang.DE && l != null) base = Lexicon.germanCase(base);
-        String meaning = extra != null && extra.meaning != null ? extra.meaning : l == null ? "" : Notebook.summary(l);
-        if (meaning.isEmpty() && extra != null) {
-            // not in the dictionary: the story's own key word (a name of a place, a word of the series)
-            String g = extra.glossary.get(Stories.glossaryKey(word));
-            if (g == null && l != null) g = extra.glossary.get(Stories.glossaryKey(l.query));
-            if (g == null) for (String b : Lexicon.resolver().forms(word, lang)) {
-                g = extra.glossary.get(Stories.glossaryKey(b));
-                if (g != null) break;
-            }
-            if (g != null) meaning = g;
-        }
-        String shown = base;
+        String text = extra == null ? null : extra.text != null ? extra.text : extra.sentence;
+        WordInText.Found f = Lexicon.inText().find(word, lang, text, extra == null || extra.text == null ? -1 : extra.at, now);
+        // the story's own key word first: written for this text ("zwei Bund Petersilie"), or in no dictionary (a place)
+        KeyWords.Said said = KeyWords.said(extra == null ? null : extra.glossary, text, extra == null || extra.text == null ? -1 : extra.at, word, f,
+                extra == null ? null : extra.meaning, Lexicon.resolver(), lang);
+        String shown = said.word, meaning = said.meaning;
         // "heiße → heißen": the word as tapped, then the form the sheet is about
-        String subtitle = base.equalsIgnoreCase(word) ? lang.label : a.getString(R.string.sheet_form, word, base, lang.label);
+        String subtitle = shown.equalsIgnoreCase(f.written) ? lang.label : a.getString(R.string.sheet_form, f.written, shown, lang.label);
         Sheet s = new Sheet(a, ui, shown, subtitle);
         Notebook nb = Store.notebook(a);
         Notebook.Card due = extra != null && extra.askRecall ? dueCard(nb, lang, shown, word, now) : null;
@@ -170,18 +135,23 @@ final class WordSheet {
         } else if (extra != null && extra.onLookup != null && !meaning.isEmpty()) extra.onLookup.accept(shown, meaning);
         s.body.addView(content, Page.full());
         TextView m = ui.text(17, meaning.isEmpty() ? ui.sub : ui.text, Ui.REGULAR);
-        boolean lookUp = meaning.isEmpty() && online(a);
-        m.setText(meaning.isEmpty() ? a.getString(lookUp ? R.string.word_looking_up : R.string.word_no_offline) : meaning);
+        boolean name = meaning.isEmpty() && f.name, lookUp = meaning.isEmpty() && !name && online(a);
+        // shown in the languages chosen in Settings; saved with all of them
+        java.util.Set<Lang> langs = new Store(a).shownTranslations();
+        m.setText(name ? a.getString(R.string.sheet_name)
+                : meaning.isEmpty() ? a.getString(lookUp ? R.string.word_looking_up : R.string.word_no_offline)
+                : Shown.meaning(meaning, lang, langs));
         m.setLineSpacing(0, 1.2f);
         Ui.bidi(m);
         m.setPadding(ui.dp(22), ui.dp(4), ui.dp(22), ui.dp(12));
         m.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         content.addView(m, Page.full());
-        // a compound of which the dictionary has the last part only: said as that, the word itself is looked up
-        String part = l == null && lang == Lang.DE ? lastPart(word) : null;
-        if (part != null) {
+        // a word of which the dictionary has a part only (Gesundheitsamt: das Amt): said as that, the word itself is
+        // looked up; and what the dictionary says besides the story's own meaning
+        String part = part(said.part, lang, langs), also = said.also(lang, langs);
+        if (part != null || !also.isEmpty()) {
             TextView c = ui.text(15, ui.sub, Ui.REGULAR);
-            c.setText(a.getString(R.string.sheet_contains, part));
+            c.setText(part != null ? a.getString(R.string.sheet_contains, part) : a.getString(R.string.sheet_also, also));
             c.setLineSpacing(0, 1.2f);
             Ui.bidi(c);
             c.setPadding(ui.dp(22), 0, ui.dp(22), ui.dp(12));
@@ -200,13 +170,13 @@ final class WordSheet {
                     return;
                 }
                 meant[0] = mm;
-                m.setText(mm);
+                m.setText(Shown.meaning(mm, lang, langs));
                 m.setTextColor(ui.text);
                 Ui.bidi(m);
                 if (due == null && extra != null && extra.onLookup != null) extra.onLookup.accept(shown, mm);
             });
         }
-        teach(a, ui, content, l, shown, lang);
+        teach(a, ui, content, said.entry, shown, lang);
         if (extra != null && extra.translation != null && !extra.translation.isEmpty())
             content.addView(sentenceBox(ui, a, extra.translation), sentenceParams(ui));
 
@@ -240,7 +210,7 @@ final class WordSheet {
             LinearLayout tr = ui.actionPill(Icons.Kind.GLOBE, a.getString(R.string.translate_sentence));
             String sentence = extra.sentence;
             tr.setOnClickListener(v -> {
-                Lang want = new Store(a).explainLang();
+                Lang want = Profile.translationLang(new Store(a), lang);
                 String cached = SENTENCES.get(want.code + "\n" + sentence);      // in the language asked for now
                 if (cached != null) {
                     showSentence(a, ui, content, actions, tr, extra, cached);
@@ -644,7 +614,12 @@ final class WordSheet {
      * (after the end of a line, below the last one) is not a word's: it goes to the view's own click.
      */
     static void words(Activity a, Ui ui, TextView t, String text, Lang lang, String folder) {
-        words(a, ui, t, text, lang, (w, at) -> show(a, ui, w, lang, folder));
+        words(a, ui, t, text, lang, (w, at) -> {
+            Extra x = new Extra();
+            x.text = text;
+            x.at = at;
+            show(a, ui, w, lang, folder, x);
+        });
     }
 
     /** A word tapped in a text, with where it starts in the text. */

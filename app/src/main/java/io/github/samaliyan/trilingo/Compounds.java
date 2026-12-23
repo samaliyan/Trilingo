@@ -408,15 +408,24 @@ final class Compounds {
         return null;
     }
 
+    /** What a part means, in one language: English, or Persian when only that is shown ({@link Shown}); "" for none. */
+    String meaning(String part, java.util.Set<Lang> chosen) {
+        String[] t = translate(part);
+        if (t == null) return "";
+        java.util.List<Lang> langs = Shown.of(Lang.DE, chosen);
+        if (langs.contains(Lang.EN) && !t[0].isEmpty()) return t[0];
+        return langs.contains(Lang.FA) && !t[1].isEmpty() ? t[1] : t[0];
+    }
+
     /** "Daten (data) + Schutz (protection)": the parts with what each means, as far as the dictionary has them; "" for none. */
-    String partsText(Split s) {
+    String partsText(Split s, java.util.Set<Lang> chosen) {
         if (s == null || dict == null) return "";
         StringBuilder b = new StringBuilder();
         for (Part p : s.parts) {
-            String[] t = translate(p.base);
+            String m = meaning(p.base, chosen);
             if (b.length() > 0) b.append(" + ");
             b.append(p.base);
-            if (t != null && !t[0].isEmpty() && !t[0].equalsIgnoreCase(p.base)) b.append(" (").append(t[0]).append(')');
+            if (!m.isEmpty() && !m.equalsIgnoreCase(p.base)) b.append(" (").append(m).append(')');
         }
         return b.toString();
     }

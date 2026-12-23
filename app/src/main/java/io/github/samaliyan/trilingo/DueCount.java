@@ -155,7 +155,7 @@ final class DueCount {
         running = true;
         again = false;
         Store store = new Store(app);
-        boolean withRecent = store.reviewRecent() && Lexicon.dict(Lang.DE) != null;
+        boolean withRecent = store.recentInReview() && Lexicon.dict(Lang.DE) != null;
         List<Lookup> history = withRecent ? new ArrayList<>(Store.history(app).items()) : null;
         Net.run(() -> {
             try {

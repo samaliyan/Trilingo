@@ -11,4 +11,8 @@
     <color name="widget_accent">#FF2563EB</color>
     <!-- text on the accent: white on the dark blue, dark on the light blue of dark mode (4.5:1 or more) -->
     <color name="widget_on_accent">#FFFFFFFF</color>
+    <!-- the articles, as in the app (MainActivity.articleColor) -->
+    <color name="article_der">#FF2563EB</color>
+    <color name="article_die">#FFCF2222</color>
+    <color name="article_das">#FF15803D</color>
 </resources>

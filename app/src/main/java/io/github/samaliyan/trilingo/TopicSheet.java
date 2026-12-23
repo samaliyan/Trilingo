@@ -55,8 +55,9 @@ final class TopicSheet {
             Ui.bidi(main);
             texts.addView(main);
             StringBuilder others = new StringBuilder();
+            java.util.List<Lang> langs = Shown.of(lang, new Store(a).shownTranslations());
             for (Lang o : Lang.values()) {
-                if (o == lang) continue;
+                if (!langs.contains(o)) continue;
                 if (others.length() > 0) others.append("  ·  ");
                 others.append(w.in(o));
             }

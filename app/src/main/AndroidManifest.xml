@@ -84,6 +84,13 @@
             </intent-filter>
         </activity>
 
+        <!-- 2.09: the widgets, the reminder and the small window open the app through this one: it sees which page is
+             open, so none of them is closed, shows the one asked for and closes itself. -->
+        <activity
+            android:name=".DoorActivity"
+            android:exported="false"
+            android:theme="@android:style/Theme.NoDisplay" />
+
         <activity
             android:name=".SettingsActivity"
             android:exported="false" />
@@ -126,6 +133,10 @@
                 <action android:name="android.intent.action.SEND" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:mimeType="text/plain" />
+                <!-- 2.09: a book, a PDF or a page saved as a file, shared from the files or a messenger -->
+                <data android:mimeType="text/html" />
+                <data android:mimeType="application/pdf" />
+                <data android:mimeType="application/epub+zip" />
             </intent-filter>
         </activity>
         <!-- The panel the bubble opens: its own small task, not in Recents. -->
@@ -135,6 +146,13 @@
             android:excludeFromRecents="true"
             android:launchMode="singleTask"
             android:taskAffinity="io.github.samaliyan.trilingo.bubble"
+            android:theme="@style/BubbleTheme" />
+        <!-- 2.09: the same for text selected in a field of another app, in that app's task: "Replace" -->
+        <activity
+            android:name=".ReplaceActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
             android:theme="@style/BubbleTheme" />
         <activity android:name=".ReviewActivity" android:exported="false"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden" />
@@ -185,7 +203,7 @@
         <!-- 1.88: My class (the course book's Lektionen); turning the phone keeps the page and a quiz running -->
         <activity android:name=".ClassActivity" android:exported="false" android:windowSoftInputMode="adjustResize|stateHidden"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden" />
-        <!-- Share a picture (e.g. a screenshot) → "Scan text": tap its words to translate them. -->
+        <!-- Share a picture (e.g. a screenshot), or several → "Scan text": tap its words to translate them. -->
         <activity
             android:name=".ScanActivity"
             android:exported="true"
@@ -193,6 +211,11 @@
             android:label="@string/scan_share_label">
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:mimeType="image/*" />
             </intent-filter>

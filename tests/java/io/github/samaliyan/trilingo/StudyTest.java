@@ -266,6 +266,22 @@ public final class StudyTest {
         ok((ew.contains("postpone") || ew.contains("postponed")) && ew.contains("ambiguous") && ew.contains("evidence"), "harder English words: " + ew);
         ok(!ew.contains("the") && !ew.contains("because") && !ew.contains("Peter") && !ew.contains("peter"), "easy words and names out: " + ew);
 
+        // names after Herr, Frau, Ms and Gen., an outcry, a verb with "zu" in it, a form only the word list has
+        ws = words(g.find("Schade! Herr Klein und Frau Sommer haben sich beschwert. Es ist nicht nötig, die Ordner einzulegen.", "A1", w -> false));
+        ok(!ws.contains("schaden") && !ws.contains("Schaden"), "Schade! is no damage: " + ws);
+        ok(!ws.contains("klein") && !ws.contains("Sommer") && !ws.contains("Klein"), "names after Herr and Frau: " + ws);
+        ok(words(g.find("Sie lebt in Bayern und fährt oft in die Niederlande.", "A1", w -> false)).isEmpty(), "countries and regions are names");
+        ok(ws.contains("einlegen") && !ws.contains("einzulegen"), "einzulegen → einlegen: " + ws);
+        ew = words(e.find("He declined. Gen. Miller and Ms Baker overheard the holders.", "A1", w -> false));
+        ok(!ew.contains("gen") && !ew.contains("miller") && !ew.contains("Ms") && !ew.contains("ms") && !ew.contains("baker"), "titles and names out: " + ew);
+        ok(ew.contains("overhear") && !ew.contains("overheard") && !ew.contains("holders"), "overheard → overhear: " + ew);
+
+        // soft hyphens and a dotted u of two signs: whole words, each at its place in the tidied text
+        String soft = "Die Ge\u00ADneh\u00ADmi\u00ADgung fehlt, sagt das Bu\u0308ro der Ver\u00ADwal\u00ADtung.", tidy = Reading.tidy(soft);
+        List<TextWords.Item> whole = g.find(soft, "A1", w -> false);
+        ok(words(whole).contains("Genehmigung") && words(whole).contains("Verwaltung"), "soft hyphens do not cut a word: " + words(whole));
+        for (TextWords.Item i : whole) if (i.word.equals("Verwaltung")) ok(tidy.startsWith("Verwaltung", i.at), "its place: " + i.at);
+
         // each spelling is looked up once (a cache): the same words as a fresh look-up, also when a word
         // comes both at the start of a sentence and in its middle; a long text is quick
         String mixed = "Verwaltung ist streng. Die Verwaltung hat Kowalski geschrieben. Kowalski antwortete. " + text;
@@ -550,11 +566,15 @@ public final class StudyTest {
         // a long scanned text goes out in parts, cut after sentences
         StringBuilder t = new StringBuilder();
         for (int i = 0; i < 60; i++) t.append("این یک جملهٔ نسبتاً بلند برای آزمایش است. ");
-        List<String> parts = ScanText.chunks(t.toString(), 900);
+        List<ScanFlow.Part> parts = ScanFlow.parts(t.toString(), 450, Lang.FA);
         ok(parts.size() > 1, "split");
-        for (String p : parts) ok(p.length() <= 900 && p.endsWith("."), "each part a whole sentence or more: " + p.length());
-        eq(t.toString().trim().replace(" ", ""), String.join("", parts).replace(" ", ""), "nothing lost");
-        eq(1, ScanText.chunks("short", 900).size(), "a short text: one part");
+        StringBuilder all = new StringBuilder();
+        for (ScanFlow.Part p : parts) {
+            ok(p.text.length() <= 450 && p.text.endsWith("."), "each part a whole sentence or more: " + p.text.length());
+            all.append(p.glue).append(p.text);
+        }
+        eq(t.toString().trim(), all.toString(), "nothing lost");
+        eq(1, ScanFlow.parts("short", 450, null).size(), "a short text: one part");
 
         // Translations shown: only English chosen
         List<Lookup.Result> rs = new ArrayList<>();

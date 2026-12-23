@@ -22,6 +22,22 @@ public final class PhotoProvider extends ContentProvider {
         return new File(dir, "scan.jpg");
     }
 
+    /**
+     * Deletes a photo left in the cache when the app was closed (swiped away) on the scan screen. Called when the app
+     * starts, and looks a moment later: Android may be opening that screen again, or bringing it the photo just taken.
+     */
+    static void tidy(android.content.Context c) {
+        android.content.Context app = c.getApplicationContext();
+        Net.MAIN.postDelayed(() -> Net.POOL.execute(() -> {
+            File f = file(app);
+            if (!f.exists()) return;
+            if (ScanText.photoLeft(f.lastModified(), System.currentTimeMillis(), ScanActivity.isOpen())) {
+                //noinspection ResultOfMethodCallIgnored
+                f.delete();
+            } else if (!ScanActivity.isOpen()) Net.MAIN.postDelayed(() -> tidy(app), ScanText.PHOTO_WAITS_MS);
+        }), 30_000);
+    }
+
     @Override public boolean onCreate() {
         return true;
     }

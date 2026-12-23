@@ -31,7 +31,7 @@ final class Store {
     /** The learning profile: the language being learned (German or English). */
     private static final String K_LEARNING = "learning";
 
-    private static final String K_HAPTICS = "haptics", K_ONBOARDED = "onboarded", K_BUBBLE = "bubble";
+    private static final String K_HAPTICS = "haptics", K_ONBOARDED = "onboarded", K_INTRO_PENDING = "introPending", K_GERMAN_SEEN = "germanSeen", K_BUBBLE = "bubble";
     private static final String K_SORT = "notebookSort", K_MY_LEVEL = "myLevel", K_START_LEVEL = "startLevel", K_DICTATION = "dictationLang";
     /** "My class" ({@link ClassActivity}): the Lektion opened last (0: none yet), and whether Home shows its card. */
     private static final String K_CLASS_LEKTION = "classLektion", K_CLASS_CARD = "classCard", K_CLASS_CAN = "classCan",
@@ -59,7 +59,7 @@ final class Store {
      */
     static final String K_DAILY_PREV = "dailyPrev", K_DAILY_SHOWN = "dailyShown", K_DAILY_OPEN = "dailyOpen";
     private static final String AUTO_FILE = "autobackup";
-    private static final java.util.Set<String> LOCAL = new java.util.HashSet<>(java.util.Arrays.asList(K_LAST_UPD, K_UPD_SKIPPED, K_UPD_LATER, K_UPD_LATER_AT, K_BUBBLE, K_HISTORY_CODE, K_STALE, "weekReported", "weekGoalPrev", "weekGoalSince", K_DAILY_PICTURE, K_DAILY_WORD,
+    private static final java.util.Set<String> LOCAL = new java.util.HashSet<>(java.util.Arrays.asList(K_LAST_UPD, K_INTRO_PENDING, K_GERMAN_SEEN, K_UPD_SKIPPED, K_UPD_LATER, K_UPD_LATER_AT, K_BUBBLE, K_HISTORY_CODE, K_STALE, "weekReported", "weekGoalPrev", "weekGoalSince", K_DAILY_PICTURE, K_DAILY_WORD,
             K_DAILY_PREV, K_DAILY_SHOWN, K_DAILY_OPEN, K_AUTO, K_AUTO_TREE, K_AUTO_LAST, K_AUTO_HASH, K_AUTO_FAILED, K_AUTO_TOLD, K_AUTO_CHECKED, K_AUTO_KEPT, K_AUTO_LAST_NAME));
 
     private static History history;
@@ -91,6 +91,7 @@ final class Store {
         }
         Thread t = new Thread(() -> {
             try {
+                settleWeekGoal(app);
                 history(app);
                 notebook(app);
             } catch (RuntimeException ignored) {
@@ -111,6 +112,15 @@ final class Store {
         }, "preload");
         t.setPriority(Thread.NORM_PRIORITY);
         t.start();
+    }
+
+    /** A new learner (no notebook yet) has no weekly goal until they set one: see {@link WeekGoal#beginsWithout}. */
+    private static void settleWeekGoal(Context app) {
+        SharedPreferences p = app.getSharedPreferences(FILE, Context.MODE_PRIVATE);
+        if (p.contains(WeekGoal.NONE)) return;
+        File f = new File(app.getFilesDir(), "notebook.json");
+        boolean kept = f.exists() || new File(f.getPath() + ".tmp").exists() || FileStore.damagedCopy(f) != null;
+        if (WeekGoal.beginsWithout(p.contains(WeekGoal.KEY), kept)) p.edit().putBoolean(WeekGoal.NONE, true).apply();
     }
 
     private static boolean preloadStarted;
@@ -353,6 +363,11 @@ final class Store {
         p.edit().putString(K_VOICE, l.code).apply();
     }
 
+    /** Review takes the words looked up as well: they are saved, and wanted there. */
+    boolean recentInReview() {
+        return saveHistory() && reviewRecent();
+    }
+
     /** Review also recently looked-up words (not only saved ones). */
     boolean reviewRecent() {
         return p.getBoolean(K_REVIEW_RECENT, true);
@@ -399,13 +414,31 @@ final class Store {
         p.edit().putBoolean(K_HAPTICS, b).apply();
     }
 
-    /** The introduction was shown (or the app was already in use before it existed). */
+    /** The introduction's questions were answered (or the app was already in use before it existed). */
     boolean onboarded() {
         return p.getBoolean(K_ONBOARDED, false);
     }
 
     void setOnboarded(boolean b) {
-        p.edit().putBoolean(K_ONBOARDED, b).apply();
+        p.edit().putBoolean(K_ONBOARDED, b).remove(K_INTRO_PENDING).apply();
+    }
+
+    /** A new learner who was not asked yet, or closed the introduction on its questions: asked at the next start. */
+    boolean introPending() {
+        return p.getBoolean(K_INTRO_PENDING, false);
+    }
+
+    void setIntroPending() {
+        p.edit().putBoolean(K_INTRO_PENDING, true).apply();
+    }
+
+    /** The cards' texts that were compared with the app's former German last ({@link FormerGerman#open}). */
+    int germanSeen() {
+        return p.getInt(K_GERMAN_SEEN, 0);
+    }
+
+    void setGermanSeen(int texts) {
+        p.edit().putInt(K_GERMAN_SEEN, texts).apply();
     }
 
     /** True before the app has saved any setting (a new install). */
@@ -414,6 +447,7 @@ final class Store {
         java.util.Set<String> k = new java.util.HashSet<>(p.getAll().keySet());
         k.remove(K_HISTORY_CODE);
         k.remove(K_STALE);
+        k.remove(WeekGoal.NONE);                                // written at the first start
         return k.isEmpty();
     }
 
@@ -563,8 +597,7 @@ final class Store {
 
     /** New words a week the learner wants to save (one of {@link WeekGoal#GOALS}; 0 = no goal). */
     int weekGoal() {
-        int g = p.getInt("weekGoal", 20);
-        return Backup.settingOk("weekGoal", g) ? g : 20;
+        return WeekGoal.inEffect(p.contains(WeekGoal.KEY) ? (Integer) p.getInt(WeekGoal.KEY, 0) : null, p.getBoolean(WeekGoal.NONE, false));
     }
 
     /**
@@ -788,6 +821,7 @@ final class Store {
         for (Lang l : Profile.LEARNABLE) Profile.level(app, l);
         java.util.Map<String, String> theirs = new java.util.TreeMap<>(in);
         theirs.keySet().removeAll(LOCAL);
+        WeekGoal.fromBackup(theirs);
         java.util.Map<String, SharedPreferences.Editor> files = new java.util.TreeMap<>();
         files.put(FILE, p.edit());
         for (java.util.Map.Entry<String, String> e : RestoreRules.changes(settings(), theirs, courseJson, Store::kind).entrySet()) {

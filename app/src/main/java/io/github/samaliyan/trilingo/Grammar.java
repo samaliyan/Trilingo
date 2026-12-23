@@ -527,6 +527,17 @@ final class Grammar {
         return b.toString();
     }
 
+    /**
+     * "Grammar: title" with a Persian title on a line of its own, right to left: in the middle of the English line it was
+     * broken apart where the line wrapped ("habe" at the end of one, "gemacht" on the next). Another title: as it is.
+     */
+    static String ownLine(String line, String title) {
+        int at = line.lastIndexOf(title);
+        if (at < 0 || !Text.hasPersian(title)) return line;
+        String label = line.substring(0, at).replace("\u2068", "").trim();
+        return label + "\n\u200F" + isolateLatin(title);             // the mark: also a title that starts with a German word
+    }
+
     private static boolean isLatinLetter(char c) {
         return Character.isLetter(c) && Character.UnicodeBlock.of(c) != Character.UnicodeBlock.ARABIC
                 && Character.UnicodeBlock.of(c) != Character.UnicodeBlock.ARABIC_PRESENTATION_FORMS_A

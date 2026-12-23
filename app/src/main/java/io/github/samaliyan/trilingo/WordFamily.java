@@ -55,15 +55,36 @@ final class WordFamily {
         final String fa;
         /** For a German word its first English meaning, else "". */
         final String en;
+        /** For an English word its first German meaning, else "". */
+        final String de;
         /** der / die / das of a German noun, else "". */
         final String article;
 
         Member(String word, String kind, String fa, String en, String article) {
+            this(word, kind, fa, en, "", article);
+        }
+
+        Member(String word, String kind, String fa, String en, String de, String article) {
             this.word = word;
             this.kind = kind;
             this.fa = fa;
             this.en = en;
+            this.de = de;
             this.article = article;
+        }
+
+        /**
+         * What it means in the languages shown ({@link Shown#of}): the Persian with a German word's English under it;
+         * without Persian the English, or an English word's German. The meanings it has when they are in none of them.
+         */
+        String[] said(java.util.Collection<Lang> langs) {
+            String f = langs.contains(Lang.FA) ? fa : "", other = langs.contains(Lang.EN) ? en : "";
+            if (!langs.contains(Lang.FA) && other.isEmpty() && langs.contains(Lang.DE)) other = de;
+            if (f.isEmpty() && other.isEmpty()) {
+                f = fa;
+                other = en;
+            }
+            return f.isEmpty() ? new String[]{other, ""} : new String[]{f, other};
         }
 
         boolean hasMeaning() {
@@ -506,8 +527,8 @@ final class WordFamily {
 
     private Member member(Lang lang, Dict.Entry e, String w, String kind) {
         String fa = first(e, Lang.FA, kind);
-        String other = lang == Lang.DE ? first(e, Lang.EN, kind) : "";
-        return new Member(w, kind, fa, other, lang == Lang.DE && kind.equals(NOUN) ? article(w) : "");
+        String other = lang == Lang.DE ? first(e, Lang.EN, kind) : "", german = lang == Lang.EN ? first(e, Lang.DE, kind) : "";
+        return new Member(w, kind, fa, other, german, lang == Lang.DE && kind.equals(NOUN) ? article(w) : "");
     }
 
     /** The first meaning of that kind in {@code target} (else the first meaning at all). */

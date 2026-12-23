@@ -506,6 +506,25 @@ final class Notebook {
         save();
     }
 
+    /**
+     * Gives the cards of {@code l} other translations: {@code of} gets the word or sentence with its meaning, and the
+     * example with its translation, and says the new one (null: it stays). All else on the card stays as it is: the
+     * word, the folder, its reviews. Saved when something changed; how many cards it was.
+     */
+    int retranslate(Lang l, java.util.function.BinaryOperator<String> of) {
+        int n = 0;
+        for (Card c : cards.values()) {
+            if (c.lang != l) continue;
+            String back = c.back.isEmpty() ? null : of.apply(c.word, c.back);
+            String tr = c.example.isEmpty() || c.exampleTr.isEmpty() ? null : of.apply(c.example, c.exampleTr);
+            if (back != null) c.back = back;
+            if (tr != null) c.exampleTr = tr;
+            if (back != null || tr != null) n++;
+        }
+        if (n > 0) save();
+        return n;
+    }
+
     /** A sentence with the word (from Tatoeba, or the text it was saved from) and its translation, kept. */
     void setExample(Card c, String sentence, String translation) {
         if (c == null || sentence == null || sentence.trim().isEmpty()) return;
@@ -1011,8 +1030,13 @@ final class Notebook {
 
     /** "table · میز" — the translations of a lookup in one line, for the back of a card. */
     static String summary(Lookup l) {
+        return summary(l.results);
+    }
+
+    /** As above, of some of a lookup's translations. */
+    static String summary(List<Lookup.Result> results) {
         StringBuilder b = new StringBuilder();
-        for (Lookup.Result r : l.results) {
+        for (Lookup.Result r : results) {
             if (r.text.isEmpty()) continue;
             if (b.length() > 0) b.append('\n');
             b.append(r.summary(2));

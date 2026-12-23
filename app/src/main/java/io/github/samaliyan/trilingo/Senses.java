@@ -160,6 +160,41 @@ final class Senses {
         return out.size() >= 2 ? out : Collections.emptyList();
     }
 
+    /**
+     * The chips of "Which meaning?" by what they say ({@link #label}), in the options' order. Two meanings that are the
+     * same word in the languages shown are one chip: the one chosen now, so that it is seen to be chosen, else the first.
+     */
+    static java.util.Map<String, Option> chips(Lookup l, List<Option> options, java.util.Set<Lang> langs,
+                                               java.util.function.Predicate<Option> chosen) {
+        java.util.Map<String, Option> out = new java.util.LinkedHashMap<>();
+        for (Option o : options) {
+            String label = label(l, o, langs);
+            if (label.isEmpty()) continue;
+            Option there = out.get(label);
+            if (there == null || !chosen.test(there) && chosen.test(o)) out.put(label, o);
+        }
+        return out;
+    }
+
+    /**
+     * What the chip of {@code o} says when only {@code langs} are shown ({@link Shown#langs}): its own word; in a hidden
+     * language (Haus as خانه, without Persian) the word of a shown one the dictionaries pair with it, or that
+     * translation's first word of the same kind; "" when there is none (the chip is left out).
+     */
+    static String label(Lookup l, Option o, java.util.Set<Lang> langs) {
+        if (o.lang == l.source || langs.contains(o.lang)) return o.label;
+        for (Lang t : langs) {
+            String known = o.known.get(t);
+            if (known != null && !known.isEmpty()) return known;
+        }
+        if (!o.kind.isEmpty()) for (Lang t : langs) {
+            Lookup.Result r = l.result(t);
+            String first = r == null ? "" : firstTerm(r.senses, o.kind);
+            if (!first.isEmpty() && first.length() <= 40) return first;
+        }
+        return "";
+    }
+
     private static void addKind(List<String> order, Lookup.Sense s) {
         if (s.terms.isEmpty() || s.pos == null || s.pos.isEmpty()) return;
         String k = s.pos.toLowerCase(Locale.ROOT);

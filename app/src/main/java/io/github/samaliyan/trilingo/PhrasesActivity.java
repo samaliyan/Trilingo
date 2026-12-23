@@ -101,9 +101,14 @@ public final class PhrasesActivity extends Activity {
         super.onBackPressed();
     }
 
-    /** Persian, or English for German learners and German for English learners. */
+    /** The language of the sentences' meanings. */
     private Lang explain() {
-        return store.explainLang() == Lang.FA ? Lang.FA : lang == Lang.DE ? Lang.EN : Lang.DE;
+        return Profile.translationLang(store, lang);
+    }
+
+    /** The situation's name: in Persian for who has the explanations in Persian. */
+    private String name(Phrases.Situation s) {
+        return store.explainLang() == Lang.FA ? s.nameFa : s.name;
     }
 
     // ------------------------------------------------------------------ the situations
@@ -177,7 +182,7 @@ public final class PhrasesActivity extends Activity {
             r.setPadding(ui.dp(16), ui.dp(12), ui.dp(16), ui.dp(12));
             r.setMinimumHeight(ui.dp(60));
             TextView t = ui.line(16, ui.text, Ui.MEDIUM);
-            t.setText(explain == Lang.FA ? s.nameFa : s.name);
+            t.setText(name(s));
             Ui.bidi(t);
             r.addView(t, Page.full());
             TextView n = ui.text(13, ui.sub, Ui.REGULAR);
@@ -207,7 +212,7 @@ public final class PhrasesActivity extends Activity {
         }
         situation = s;
         Lang explain = explain();
-        page.title.setText(explain == Lang.FA ? s.nameFa : s.name);
+        page.title.setText(name(s));
         LinearLayout c = page.content;
         c.removeAllViews();
         LinearLayout row = new LinearLayout(this);
@@ -287,7 +292,14 @@ public final class PhrasesActivity extends Activity {
         card.setPadding(ui.dp(14), ui.dp(8), ui.dp(4), ui.dp(4));
         boolean hidden = covered && !uncovered.contains(text);
         TextView t = ui.text(17, ui.text, Ui.MEDIUM);
-        WordSheet.words(this, ui, t, text, lang, s.name);
+        WordSheet.words(this, ui, t, text, lang, (w, at) -> {
+            WordSheet.Extra x = new WordSheet.Extra();
+            x.sentence = text;
+            x.translation = meaning;
+            x.text = text;
+            x.at = at;
+            WordSheet.show(this, ui, w, lang, s.name, x);
+        });
         t.setPadding(0, 0, ui.dp(10), 0);
         TextView m = ui.text(covered ? 17 : 15, covered ? ui.text : ui.sub, covered ? Ui.MEDIUM : Ui.REGULAR);
         m.setText(meaning);

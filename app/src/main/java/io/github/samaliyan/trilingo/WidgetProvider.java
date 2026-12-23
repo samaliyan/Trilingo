@@ -29,13 +29,13 @@ public final class WidgetProvider extends AppWidgetProvider {
 
     @Override public void onUpdate(Context c, AppWidgetManager m, int[] ids) {
         // the recent words are read in the background first (no file read on the main thread)
-        Store.afterLoad(goAsync(), c, () -> {
+        WidgetUpdate.run(goAsync(), c, () -> {
             for (int id : ids) update(c, m, id);
         });
     }
 
     @Override public void onAppWidgetOptionsChanged(Context c, AppWidgetManager m, int id, Bundle newOptions) {
-        Store.afterLoad(goAsync(), c, () -> update(c, m, id));
+        WidgetUpdate.run(goAsync(), c, () -> update(c, m, id));
     }
 
     /** Redraws every widget of the app: the search widgets and the Word cards (saved words changed too). */
@@ -46,13 +46,15 @@ public final class WidgetProvider extends AppWidgetProvider {
         int[] ids = m.getAppWidgetIds(new ComponentName(c, WidgetProvider.class));
         for (int id : ids) update(c, m, id);
         WordWidget.updateAll(c);
+        WidgetUpdate.later(c);
     }
 
     /** A row's height (dp): 40, a whole touch target in a list (the rows were 30 and invited mis-taps). */
     static final int ROW_DP = 40;
     /** At most this many rows: the word of the day and three recent words. */
     static final int MAX_ROWS = ROWS.length + 1;
-    private static final String DAY_PREFS = "widget_day", K_DAY = "day";
+    /** The word of the day as the widget shows it, and the choices (language, level, languages shown) it was made with. */
+    private static final String DAY_PREFS = "widget_day", K_DAY = "day", K_DAY_FOR = "for";
 
     /** How many rows fit: none in a one-row widget, up to four when it is taller. */
     static int rowsFor(int heightDp) {
@@ -67,11 +69,97 @@ public final class WidgetProvider extends AppWidgetProvider {
     static void keepDayWord(Context c, long day, Lang lang, String word, String shown, String meaning) {
         String rec = WordCards.dayRecord(day, lang, word, shown, meaning);
         android.content.SharedPreferences p = c.getSharedPreferences(DAY_PREFS, Context.MODE_PRIVATE);
-        if (rec.equals(p.getString(K_DAY, ""))) return;
-        p.edit().putString(K_DAY, rec).apply();
+        String made = choices(new Store(c));
+        if (rec.equals(p.getString(K_DAY, "")) && made.equals(p.getString(K_DAY_FOR, ""))) return;
+        p.edit().putString(K_DAY, rec).putString(K_DAY_FOR, made).apply();
         AppWidgetManager m = AppWidgetManager.getInstance(c);
         if (m == null) return;
         for (int id : m.getAppWidgetIds(new ComponentName(c, WidgetProvider.class))) update(c, m, id);
+    }
+
+    private static String choices(Store store) {
+        Lang learning = store.learning();
+        return learning.code + "|" + store.myLevel(learning) + "|" + store.shownTranslations();
+    }
+
+    /** {word, shown, meaning, language} of today's word kept; null: none for today, or the choices changed since. */
+    private static String[] keptDay(Context c, Store store) {
+        android.content.SharedPreferences p = c.getSharedPreferences(DAY_PREFS, Context.MODE_PRIVATE);
+        String made = p.getString(K_DAY_FOR, null);          // (none: kept by a version before 2.09)
+        if (made != null && !made.equals(choices(store))) return null;
+        return WordCards.dayRow(p.getString(K_DAY, ""), Progress.day(System.currentTimeMillis()));
+    }
+
+    /** The day and the choices the word was last worked out for: when there is none, it is not tried again and again. */
+    private static String tried = "";
+
+    /** A search widget has room for the word of the day and it is not there: to be worked out. */
+    static boolean dayWanted(Context c) {
+        AppWidgetManager m = AppWidgetManager.getInstance(c);
+        if (m == null) return false;
+        boolean room = false;
+        for (int id : m.getAppWidgetIds(new ComponentName(c, WidgetProvider.class))) {
+            Bundle o = m.getAppWidgetOptions(id);
+            int h = o == null ? 0 : o.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 0);
+            room |= h <= 0 || rowsFor(h) >= 2;
+        }
+        if (!room) return false;
+        Store store = new Store(c);
+        return keptDay(c, store) == null && !tried.equals(Progress.day(System.currentTimeMillis()) + "|" + choices(store));
+    }
+
+    /**
+     * Today's word, the one Translate's home page shows (worked out as there, and kept for it), put on the search
+     * widgets. Returns it as it is written ("Krankenwagen"), or null when there is none. The word lists are read before
+     * ({@link WidgetUpdate#warm}); on the main thread.
+     */
+    static String dayWord(Context c) {
+        Store store = new Store(c);
+        Lang learning = store.learning();
+        Notebook nb = Store.notebook(c);
+        long now = System.currentTimeMillis();
+        String[] today = WordOfDay.forToday(store.dailyWord(), Lexicon.levels(learning), Lexicon.dict(learning), learning,
+                store.myLevel(learning), now, x -> nb.isSaved(learning, x) || learning == Lang.DE && nb.isSaved(learning, Lexicon.germanCase(x)));
+        if (Lexicon.loaded()) tried = Progress.day(now) + "|" + choices(store);
+        if (today == null) return null;
+        if (today[1] != null) store.setDailyWord(today[1]);
+        String word = learning == Lang.DE ? Lexicon.germanCase(today[0]) : today[0];
+        Dict dict = Lexicon.dict(learning);
+        if (dict != null) {
+            Lookup l = dict.lookup(word, now);
+            Nouns nouns = Lexicon.nouns();
+            Nouns.Info noun = learning == Lang.DE && nouns != null && !word.contains(" ") && WordOfDay.kind(l).startsWith("noun")
+                    ? nouns.lookup(word) : null;
+            keepDayWord(c, Progress.day(now), learning, word, noun == null ? word : MainActivity.withArticle(noun, word, Ui.of(c)).toString(),
+                    l == null ? "" : meaning(l, store.shownTranslations()));
+        }
+        return word;
+    }
+
+    /** The bar alone in a widget lower than its 60 dp (a flat row of the home screen): without the margin above and below. */
+    private static RemoteViews flat(Context c) {
+        RemoteViews v = views(c, 0);
+        padding(c, v, 0);
+        return v;
+    }
+
+    private static void padding(Context c, RemoteViews v, int topDp) {
+        float d = c.getResources().getDisplayMetrics().density;
+        int side = Math.round(6 * d), top = Math.round(topDp * d);
+        v.setViewPadding(android.R.id.background, side, top, side, top);
+    }
+
+    private static RemoteViews forHeight(Context c, int dp) {
+        return dp > 0 && dp < 60 ? flat(c) : views(c, rowsFor(dp));
+    }
+
+    /**
+     * The language learned, the level or the languages shown changed: the word of the day kept is of the old one, so its row goes until the
+     * new word is worked out ({@link WidgetUpdate#later}); the Word card and the number due follow too.
+     */
+    static void profileChanged(Context c) {
+        c.getSharedPreferences(DAY_PREFS, Context.MODE_PRIVATE).edit().remove(K_DAY).apply();
+        updateAll(c);
     }
 
     private static void update(Context c, AppWidgetManager m, int id) {
@@ -79,17 +167,18 @@ public final class WidgetProvider extends AppWidgetProvider {
             if (Build.VERSION.SDK_INT >= 31) {
                 // Android 12+: one layout per size; the launcher picks the one that fits, also while resizing.
                 Map<SizeF, RemoteViews> map = new ArrayMap<>();
-                for (int rows = 0; rows <= MAX_ROWS; rows++) map.put(new SizeF(150, rows == 0 ? 40 : 64 + rows * ROW_DP), views(c, rows));
+                map.put(new SizeF(150, 40), flat(c));
+                for (int rows = 0; rows <= MAX_ROWS; rows++) map.put(new SizeF(150, rows == 0 ? 60 : 64 + rows * ROW_DP), views(c, rows));
                 m.updateAppWidget(id, new RemoteViews(map));
                 return;
             }
+            // before: the height upright is MAX_HEIGHT, sideways MIN_HEIGHT; one layout for each (see WordWidget)
             Bundle o = m.getAppWidgetOptions(id);
-            int h = 0;
-            if (o != null) {
-                h = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 0);
-                if (h <= 0) h = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 0);
-            }
-            m.updateAppWidget(id, views(c, rowsFor(h)));
+            int upright = o == null ? 0 : o.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 0);
+            int sideways = o == null ? 0 : o.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 0);
+            if (upright <= 0) upright = sideways;
+            if (sideways <= 0) sideways = upright;
+            m.updateAppWidget(id, new RemoteViews(forHeight(c, sideways), forHeight(c, upright)));
         } catch (RuntimeException e) {
             // A launcher that rejects an update must not crash the app; the next change will try again.
         }
@@ -97,6 +186,7 @@ public final class WidgetProvider extends AppWidgetProvider {
 
     static RemoteViews views(Context c, int rows) {
         RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.widget);
+        padding(c, v, 6);
         // the search bar: type a word in a small window right here, without leaving the home screen
         // (or, as chosen in Settings, the app itself with a clean field and the keyboard)
         Store store = new Store(c);
@@ -106,21 +196,16 @@ public final class WidgetProvider extends AppWidgetProvider {
         } else {
             v.setOnClickPendingIntent(R.id.bar, quickType(c, 13));
         }
-        Intent voice = MainActivity.internal(c).setAction(MainActivity.ACTION_VOICE)
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
-        v.setOnClickPendingIntent(R.id.btn_voice, PendingIntent.getActivity(c, 10, voice, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
+        // (all of them through DoorActivity: a test, a lesson or a text open in the app stays open under the page)
+        v.setOnClickPendingIntent(R.id.btn_voice, page(c, WayIn.SPEAK, 10));
         // review the saved words (the translate window of the search bar already has Paste)
-        Intent review = new Intent(c, ReviewActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
-        v.setOnClickPendingIntent(R.id.btn_review, PendingIntent.getActivity(c, 11, review, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
-        Intent scan = new Intent(c, ScanActivity.class).putExtra(ScanActivity.EXTRA_CAMERA, true)
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
-        v.setOnClickPendingIntent(R.id.btn_scan, PendingIntent.getActivity(c, 12, scan, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
+        v.setOnClickPendingIntent(R.id.btn_review, page(c, WayIn.REVIEW, 11));
+        v.setOnClickPendingIntent(R.id.btn_scan, page(c, WayIn.SCAN, 12));
         List<Lookup> items = store.saveHistory() ? Store.history(c).items() : java.util.Collections.emptyList();
         java.util.Set<Lang> langs = store.shownTranslations();
         // the app's word of the day (the same as on Translate's home page) on top, when there is room for it
         // and a recent word: {word, shown, meaning, language} as the app chose it today
-        String[] day = rows >= 2 ? WordCards.dayRow(c.getSharedPreferences(DAY_PREFS, Context.MODE_PRIVATE).getString(K_DAY, ""),
-                Progress.day(System.currentTimeMillis())) : null;
+        String[] day = rows >= 2 ? keptDay(c, store) : null;
         if (day != null) {
             Lang dl = Lang.of(day[3]);
             v.setViewVisibility(R.id.row0, View.VISIBLE);
@@ -162,6 +247,10 @@ public final class WidgetProvider extends AppWidgetProvider {
         v.setViewVisibility(R.id.divider, shown > 0 || day != null ? View.VISIBLE : View.GONE);
         colors(c, v);
         return v;
+    }
+
+    private static PendingIntent page(Context c, int asked, int requestCode) {
+        return PendingIntent.getActivity(c, requestCode, DoorActivity.intent(c, asked), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
     /** The small window with an empty field and the keyboard, to type a word. */
@@ -236,11 +325,8 @@ public final class WidgetProvider extends AppWidgetProvider {
 
     /** As above, with an intent address of its own when {@code address} is not null (see {@link #quick}). */
     static PendingIntent open(Context c, String text, Lang lang, int requestCode, String address) {
-        Intent it = MainActivity.internal(c).setAction(MainActivity.ACTION_OPEN)
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        Intent it = DoorActivity.word(c, text, lang);
         if (address != null) it.setData(android.net.Uri.parse(address));
-        if (text != null) it.putExtra(MainActivity.EXTRA_TEXT, text);
-        if (text != null && lang != null) it.putExtra(MainActivity.EXTRA_LANG, lang.code);
         return PendingIntent.getActivity(c, requestCode, it, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 }

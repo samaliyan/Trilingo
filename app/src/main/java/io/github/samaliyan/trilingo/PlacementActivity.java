@@ -31,6 +31,8 @@ import java.util.Set;
 public final class PlacementActivity extends Activity {
     /** The language to test ("de" or "en"); missing: the Grammar reference's language. */
     static final String EXTRA_LANG = "lang";
+    /** Opened from the introduction: the result leads back to its questions, not into a lesson. */
+    static final String EXTRA_INTRO = "intro";
 
     private Ui ui;
     private Page page;
@@ -181,9 +183,10 @@ public final class PlacementActivity extends Activity {
         GrammarViews.explain(fa, getString(R.string.gx_placement_note_fa));
         fa.setLineSpacing(0, 1.4f);
         c.addView(fa, Page.full(ui.dp(8), 0));
-        // which language
+        // which language (from the introduction: the one chosen there, whose level is asked)
         LinearLayout langs = new LinearLayout(this);
-        for (Lang l : new Lang[]{Lang.DE, Lang.EN}) {
+        boolean asked = getIntent().getBooleanExtra(EXTRA_INTRO, false);
+        for (Lang l : asked ? new Lang[0] : new Lang[]{Lang.DE, Lang.EN}) {
             boolean on = l == lang;
             String name = getString(l == Lang.DE ? R.string.grammar_german : R.string.grammar_english);
             TextView chip = ui.line(15, on ? ui.onAccent : ui.text, Ui.MEDIUM);
@@ -403,7 +406,8 @@ public final class PlacementActivity extends Activity {
             c.addView(mark, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(50)));
         }
         // one main button at a time: first the level is chosen, then the lesson to start at is offered
-        if (start != null && (levelSet || levelKept)) {
+        boolean fromIntro = getIntent().getBooleanExtra(EXTRA_INTRO, false);
+        if (start != null && !fromIntro && (levelSet || levelKept)) {
             final Grammar.Lesson first = start;
             TextView go = ui.pill(getString(R.string.gx_placement_start_at, first.title(explain)), true);
             go.setMaxLines(2);
@@ -417,8 +421,16 @@ public final class PlacementActivity extends Activity {
             go.setMinHeight(ui.dp(50));
             c.addView(go, lp);
         }
+        // opened from the introduction: back to its questions, not into a lesson on top of it
+        if (fromIntro && (levelSet || levelKept)) {
+            TextView go = ui.pill(getString(R.string.learn_continue), true);
+            go.setOnClickListener(Ui.once(v -> finish()));
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(50));
+            lp.topMargin = ui.dp(10);
+            c.addView(go, lp);
+        }
         // the lessons of the questions answered wrong: to brush up (they are not marked as known)
-        List<Grammar.Lesson> brush = Placement.brushUp(all, missed);
+        List<Grammar.Lesson> brush = fromIntro ? new ArrayList<>() : Placement.brushUp(all, missed);
         if (!brush.isEmpty()) {
             c.addView(GrammarViews.header(this, ui, getString(R.string.gx_placement_brush_up)), Page.full(ui.dp(12), 0));
             TextView why = ui.text(14, ui.sub, Ui.REGULAR);

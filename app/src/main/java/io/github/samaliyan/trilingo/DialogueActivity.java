@@ -428,19 +428,22 @@ public final class DialogueActivity extends Activity {
         // never wider than most of the screen: the side shows who speaks
         int max = (int) (getResources().getDisplayMetrics().widthPixels * 0.68f);
         TextView text = ui.text(16, ui.text, Ui.REGULAR);
-        if (hidden) text.setText(t.fa);
+        Lang own = Profile.translationLang(store, lang);
+        if (hidden) text.setText(t.in(own));
         else {
             // each word a tap to its meaning (with the line and its translation); beside the words: the line's meaning
-            String line = t.in(lang), tr = store.explainLang() == Lang.FA || lang == Lang.EN ? t.fa : t.en;
+            String line = t.in(lang), tr = t.in(own);
             WordSheet.words(this, ui, text, line, lang, (w, at) -> {
                 WordSheet.Extra x = new WordSheet.Extra();
                 x.sentence = line;
+                x.text = line;
+                x.at = at;
                 x.translation = tr;
                 WordSheet.show(this, ui, w, lang, getString(R.string.dialogue_title), x);
             });
         }
         text.setMaxWidth(max);
-        GrammarViews.direction(text, hidden ? Lang.FA : lang);
+        GrammarViews.direction(text, hidden ? own : lang);
         b.addView(text, Page.full(ui.dp(2), 0));
         LinearLayout meaning = new LinearLayout(this);
         meaning.setOrientation(LinearLayout.VERTICAL);
@@ -660,7 +663,7 @@ public final class DialogueActivity extends Activity {
         it.putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, tag);
         it.putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 5);
         Dialogues.Turn t = dialogue.turns.get(at);
-        it.putExtra(RecognizerIntent.EXTRA_PROMPT, hideMine ? t.fa : t.in(lang));
+        it.putExtra(RecognizerIntent.EXTRA_PROMPT, t.in(hideMine ? Profile.translationLang(store, lang) : lang));
         try {
             startActivityForResult(it, SPEECH);
             listeningForSpeech = true;
@@ -840,18 +843,18 @@ public final class DialogueActivity extends Activity {
     }
 
     /**
-     * "Save these lines": the lines to say again go to the notebook as cards (the line in front, its Persian
-     * meaning on the back), to be reviewed like the saved phrases.
+     * "Save these lines": the lines to say again go to the notebook as cards (the line in front, its
+     * translation on the back), to be reviewed like the saved phrases.
      */
     private View saveLines(List<Integer> weak) {
         Notebook nb = Store.notebook(this);
         List<String> lines = new ArrayList<>();
-        java.util.Map<String, String> fa = new java.util.HashMap<>();
+        java.util.Map<String, String> meanings = new java.util.HashMap<>();
         for (int i : weak) {
             Dialogues.Turn t = dialogue.turns.get(i);
             String line = t.in(lang);
             if (!lines.contains(line)) lines.add(line);
-            fa.put(line, t.fa);
+            meanings.put(line, t.in(Profile.translationLang(store, lang)));
         }
         boolean all = true;
         for (String l : lines) all &= nb.isSaved(lang, l);
@@ -860,7 +863,7 @@ public final class DialogueActivity extends Activity {
         b.setEnabled(!all);
         b.setOnClickListener(v -> {
             String folder = getString(R.string.dialogue_title);
-            int n = nb.saveAll(lang, lines, fa::get, folder, System.currentTimeMillis());
+            int n = nb.saveAll(lang, lines, meanings::get, folder, System.currentTimeMillis());
             android.widget.Toast.makeText(this, getResources().getQuantityString(R.plurals.dialogue_lines_saved_n, n, n, folder),
                     android.widget.Toast.LENGTH_SHORT).show();
             int y = page.scroll.getScrollY();

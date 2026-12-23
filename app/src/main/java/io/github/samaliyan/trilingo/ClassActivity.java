@@ -1281,7 +1281,7 @@ public final class ClassActivity extends Activity {
                 before.newWords > 0 ? Ui.once(v -> learnNow(k)) : v -> showPart(WORDS)), Page.full(0, ui.dp(4)));
         Grammar.Lesson first = g == null || before.lesson == null ? null : g.get(before.lesson);
         if (first != null) {
-            bb.addView(stepRow(getString(R.string.class_before_grammar, first.title(explain)), before.lessonsDone,
+            bb.addView(stepRow(Grammar.ownLine(getString(R.string.class_before_grammar, first.title(explain)), first.title(explain)), before.lessonsDone,
                     v -> GrammarViews.open(this, first)), Page.full(0, ui.dp(4)));
         }
         c.addView(bb, Page.full(0, ui.dp(10)));
@@ -1312,7 +1312,7 @@ public final class ClassActivity extends Activity {
         }
         Grammar.Lesson quizLesson = g == null || after.quizLesson == null ? null : g.get(after.quizLesson);
         if (quizLesson != null) {
-            ab.addView(stepRow(getString(R.string.class_after_quiz, quizLesson.title(explain)), gp.mastered(quizLesson.id),
+            ab.addView(stepRow(Grammar.ownLine(getString(R.string.class_after_quiz, quizLesson.title(explain)), quizLesson.title(explain)), gp.mastered(quizLesson.id),
                     v -> startActivity(new Intent(this, PracticeActivity.class)
                             .putExtra(PracticeActivity.EXTRA_MODE, PracticeActivity.MODE_PRACTICE)
                             .putExtra(PracticeActivity.EXTRA_LESSON, quizLesson.id))), Page.full(0, ui.dp(4)));
@@ -1764,7 +1764,7 @@ public final class ClassActivity extends Activity {
         tp.leftMargin = ui.dp(12);
         r.addView(t, tp);
         showStep(r, done);
-        r.setContentDescription(text + ", " + getString(done ? R.string.learn_step_done : R.string.learn_step_todo));
+        r.setContentDescription(text.replace('\n', ' ') + ", " + getString(done ? R.string.learn_step_done : R.string.learn_step_todo));
         r.setClickable(true);
         r.setFocusable(true);
         r.setOnClickListener(Ui.once(click));
@@ -2123,9 +2123,9 @@ public final class ClassActivity extends Activity {
         row.setOnClickListener(Ui.once(v -> {
             WordSheet.Extra x = new WordSheet.Extra();
             x.onChange = () -> markAll(key);         // saved from the sheet: the star fills, on every row of the word
-            // a word the dictionary lacks (Gleis, Lebenslauf, okay): the plan's meaning, and Save, in the sheet
-            Map<String, String> gloss = new HashMap<>();
-            for (String f : ClassPlan.forms(w)) gloss.put(Stories.glossaryKey(f), ClassPlan.back(w));
+            // the plan's meaning first (also of a word the dictionary lacks: Gleis, okay), and saved with the word
+            KeyWords gloss = new KeyWords(java.util.Collections.emptyList());
+            for (String f : ClassPlan.forms(w)) gloss.add(f, new Stories.Keyword(w.de, w.fa, w.en));
             x.glossary = gloss;
             if (w.shared) {
                 makeRoom(w);                    // the sheet then shows whether this word, not the other, is saved

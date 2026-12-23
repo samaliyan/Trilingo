@@ -11,6 +11,6 @@ import android.content.Intent;
 public final class WordCardReceiver extends BroadcastReceiver {
     @Override public void onReceive(Context c, Intent it) {
         // the saved words are read in the background, the answer saved in the background (see Store.afterLoad)
-        Store.afterLoad(goAsync(), c, () -> WordWidget.onCardAction(c, it));
+        WidgetUpdate.run(goAsync(), c, () -> WordWidget.onCardAction(c, it));
     }
 }

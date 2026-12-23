@@ -38,6 +38,7 @@ final class TabBar extends LinearLayout implements DueCount.Listener {
         this.a = a;
         this.ui = ui;
         this.selected = selected;
+        setId(R.id.tab_bar);
         setOrientation(VERTICAL);
         setBackgroundColor(ui.navBg);
         // the phone's own navigation bar under it in the same tint: one band at the bottom
@@ -171,6 +172,20 @@ final class TabBar extends LinearLayout implements DueCount.Listener {
     /** Shows a tab: its screen comes to the front as it was left (or opens the first time), without animation. */
     @SuppressWarnings("deprecation")
     static void open(Activity from, int tab) {
+        // Translate opened for a text another app shared is alone in a task of its own: the other tabs are opened in
+        // the app's task, where they may be open already (two Learn pages would ask the same words twice)
+        if (tab != TRANSLATE && guest(from)) {
+            from.startActivity(DoorActivity.intent(from, tab == LEARN ? WayIn.LEARN : tab == PRACTICE ? WayIn.PRACTICE : WayIn.ME));
+            return;
+        }
+        // from a page the door put above a test, or one opened there ("Open Translate" in Review or Saved words): above
+        // the test too, Back leads to it; as a tab its Back would close the app with the test in it
+        if (Pages.overAnother(from.getTaskId())) {
+            Intent it = new Intent(from, screen(tab)).putExtra(EXTRA_TAB, false);
+            if (tab != TRANSLATE || Pages.translatePage(from, from.getTaskId())) it.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT);
+            from.startActivity(it);
+            return;
+        }
         Intent it = new Intent(from, screen(tab)).putExtra(EXTRA_TAB, true)
                 .addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT);
         from.startActivity(it);
@@ -184,12 +199,51 @@ final class TabBar extends LinearLayout implements DueCount.Listener {
      */
     static boolean openedAsTab(Activity a) {
         Intent it = a.getIntent();
-        if (a.isTaskRoot()) return true;
-        return it != null && (it.getBooleanExtra(EXTRA_TAB, false) || (it.getFlags() & Intent.FLAG_ACTIVITY_NEW_TASK) != 0);
+        return WayIn.tab(a.isTaskRoot(), said(it), it != null && (it.getFlags() & Intent.FLAG_ACTIVITY_NEW_TASK) != 0);
     }
 
-    /** True for an intent from the tab bar (a screen brought to the front becomes a tab). */
-    static boolean fromTabBar(Intent it) {
-        return it != null && it.getBooleanExtra(EXTRA_TAB, false);
+    /**
+     * The same for a page made anew (dark mode, text size, the app ended by Android), from what it was last ({@code
+     * saved} has it under {@link #EXTRA_TAB}): it gets the intent it was first opened with, not the one that brought
+     * it above a test since.
+     */
+    static boolean openedAsTab(Activity a, android.os.Bundle saved) {
+        boolean tab = saved != null && saved.containsKey(EXTRA_TAB) ? WayIn.tabAgain(saved.getBoolean(EXTRA_TAB), a.isTaskRoot()) : openedAsTab(a);
+        if (a.getIntent() != null && tab != said(a.getIntent()) > 0) a.getIntent().putExtra(EXTRA_TAB, tab);
+        return tab;
+    }
+
+    /** Whether the page, a tab or not until now, is one after {@code now} brought it to the front ({@link WayIn#tabNow}). */
+    static boolean tabNow(Activity a, boolean was, Intent now, boolean byNewTask) {
+        int said = said(now);
+        // (kept in its own intent, which it gets again when it is made anew)
+        if (said != 0 && a.getIntent() != null) a.getIntent().putExtra(EXTRA_TAB, said > 0);
+        return WayIn.tabNow(was, a.isTaskRoot(), icon(now), said, byNewTask && now != null && (now.getFlags() & Intent.FLAG_ACTIVITY_NEW_TASK) != 0);
+    }
+
+    /** What the app itself says of the page in an intent: 1 a tab, -1 a page above another one, 0 nothing. */
+    private static int said(Intent it) {
+        return it == null || !it.hasExtra(EXTRA_TAB) ? 0 : it.getBooleanExtra(EXTRA_TAB, false) ? 1 : -1;
+    }
+
+    /** The intent of the app's icon. */
+    static boolean icon(Intent it) {
+        return it != null && Intent.ACTION_MAIN.equals(it.getAction()) && it.hasCategory(Intent.CATEGORY_LAUNCHER);
+    }
+
+    /** The page was opened for a text another app shared ({@link TextMenuActivity}): a task (and a card in the recent apps) of its own. */
+    private static boolean guest(Activity a) {
+        return a.getIntent() != null && WayIn.guest(a.getIntent().getFlags());
+    }
+
+    /** True when the tab bar of the page is to be seen: a tab with nothing begun on it. */
+    static boolean inView(Activity a) {
+        View bar = a.findViewById(R.id.tab_bar);
+        return bar != null && bar.getVisibility() == VISIBLE;
+    }
+
+    /** True for an intent that puts the page above another one ({@link DoorActivity}): no tab bar, Back goes there. */
+    static boolean overAnother(Intent it) {
+        return said(it) < 0;
     }
 }

@@ -112,7 +112,7 @@ public final class ShadowingActivity extends Activity {
         store = new Store(this);
         Lang asked = Lang.of(getIntent().getStringExtra(EXTRA_LANG));
         lang = asked == Lang.DE || asked == Lang.EN ? asked : store.learning();
-        explain = store.explainLang() == Lang.FA ? Lang.FA : lang == Lang.DE ? Lang.EN : Lang.DE;
+        explain = Profile.translationLang(store, lang);
         page = new Page(this, ui, getString(R.string.shadow_title));
         seed = saved == null ? System.nanoTime() : saved.getLong("seed");
         hideText = getPreferences(MODE_PRIVATE).getBoolean("hide", false);
@@ -652,7 +652,7 @@ public final class ShadowingActivity extends Activity {
         String m0 = l.meaning(explain);
         if (canListen() && m0 != null && !m0.isEmpty()) {
             TextView from = ui.pill(getString(fromMeaning ? R.string.shadow_from_off
-                    : store.explainLang() == Lang.FA ? R.string.shadow_from_fa : R.string.shadow_from_meaning), fromMeaning);
+                    : explain == Lang.FA ? R.string.shadow_from_fa : R.string.shadow_from_meaning), fromMeaning);
             from.setMinHeight(ui.dp(48));
             from.setOnClickListener(v -> {
                 fromMeaning = !fromMeaning;

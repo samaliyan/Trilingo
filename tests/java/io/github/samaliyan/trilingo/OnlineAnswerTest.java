@@ -318,9 +318,12 @@ public class OnlineAnswerTest {
         }
         // the parts are named, not put together to a translation
         Compounds.Split s = r.compounds.split("Datenschutz", true);
-        String parts = r.compounds.partsText(s);
+        String parts = r.compounds.partsText(s, null);
         ok(parts.contains("Daten (") && parts.contains(" + Schutz ("), "parts: " + parts);
-        eq("", r.compounds.partsText(null), "no parts");
+        eq(parts, r.compounds.partsText(s, java.util.EnumSet.of(Lang.EN, Lang.DE)), "without Persian: the same, they are English");
+        parts = r.compounds.partsText(s, java.util.EnumSet.of(Lang.FA));
+        ok(Text.hasPersian(parts) && !parts.contains("data"), "with Persian only, the parts are in Persian: " + parts);
+        eq("", r.compounds.partsText(null, null), "no parts");
     }
 
     static void umlauts() {

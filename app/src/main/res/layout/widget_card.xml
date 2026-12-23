@@ -38,17 +38,55 @@
             android:textSize="12sp" />
     </LinearLayout>
 
-    <!-- The word, or a note when there is nothing to show. Tap: the answer (once shown: open the word). -->
-    <TextView
-        android:id="@+id/card_word"
+    <!-- The word with its article (one of the three), or a note when there is nothing to show. Tap: the answer (once
+         shown: open the word). card_word_small: the word once the answer is shown, one line, so there is room for it. -->
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="6dp"
-        android:ellipsize="end"
-        android:fontFamily="sans-serif-medium"
-        android:maxLines="2"
-        android:textColor="@color/widget_text"
-        android:textSize="24sp" />
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/card_der"
+            style="@style/WidgetArticle"
+            android:text="@string/article_der"
+            android:textColor="@color/article_der" />
+
+        <TextView
+            android:id="@+id/card_die"
+            style="@style/WidgetArticle"
+            android:text="@string/article_die"
+            android:textColor="@color/article_die" />
+
+        <TextView
+            android:id="@+id/card_das"
+            style="@style/WidgetArticle"
+            android:text="@string/article_das"
+            android:textColor="@color/article_das" />
+
+        <TextView
+            android:id="@+id/card_word"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:fontFamily="sans-serif-medium"
+            android:maxLines="2"
+            android:textColor="@color/widget_text"
+            android:textSize="24sp" />
+
+        <TextView
+            android:id="@+id/card_word_small"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:fontFamily="sans-serif-medium"
+            android:maxLines="1"
+            android:textColor="@color/widget_text"
+            android:textSize="17sp"
+            android:visibility="gone" />
+    </LinearLayout>
 
     <!-- The answer, in the word's colour (it was grey, dimmer than the question) -->
     <TextView

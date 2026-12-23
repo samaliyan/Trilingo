@@ -124,7 +124,7 @@ public final class LearnActivity extends Activity {
         scaleAtStart = store.textScale();
         drillOnly = getIntent().getIntExtra(EXTRA_DRILL, NO_DRILL);
         classLektion = Math.max(0, getIntent().getIntExtra(EXTRA_CLASS, 0));
-        tabRoot = !openedForOne() && TabBar.openedAsTab(this);
+        tabRoot = !openedForOne() && TabBar.openedAsTab(this, saved);
         tabBar = new TabBar(this, ui, TabBar.LEARN);
         page.root.addView(tabBar);
         chrome();
@@ -167,9 +167,11 @@ public final class LearnActivity extends Activity {
 
     @Override protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
-        // brought to the front by the tab bar: from now on this screen is the Learn tab
-        if (!openedForOne() && TabBar.fromTabBar(intent) && !tabRoot) {
-            tabRoot = true;
+        // brought to the front by the tab bar: from now on this screen is the Learn tab; above a page that was open
+        // (the reminder, over a test) it is not: Back goes back to that page
+        boolean tab = TabBar.tabNow(this, tabRoot, intent, false) && !openedForOne();
+        if (tab != tabRoot) {
+            tabRoot = tab;
             chrome();
         }
     }
@@ -177,6 +179,11 @@ public final class LearnActivity extends Activity {
     /** Opened for one drill or one Lektion's words, not for the plan: the screen closes when it ends. */
     private boolean openedForOne() {
         return drillOnly != NO_DRILL || classLektion > 0;
+    }
+
+    /** Opened for one drill or one Lektion, and that is over: nothing on it is worth coming back to. */
+    boolean oneIsDone() {
+        return openedForOne() && lesson == null && pendingLesson == null;
     }
 
     /** The tab bar (the plan of the Learn tab, not during a lesson) and the Back button of the top bar. */
@@ -188,6 +195,7 @@ public final class LearnActivity extends Activity {
 
     @Override protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
+        out.putBoolean(TabBar.EXTRA_TAB, tabRoot);
         if (lesson != null) out.putBundle("lesson", saveLesson());
         else if (onSummary && summaryState != null) out.putBundle("summary", summaryState);
         else {
@@ -363,7 +371,8 @@ public final class LearnActivity extends Activity {
         if (openedForOne()) return;
         // back from another app: the plan is drawn again, but the summary of a lesson just done stays
         // (not while a saved lesson is still to be restored: the plan would flash up before it)
-        if (lesson == null && !onSummary && pendingLesson == null && pendingSummary == null && Lexicon.dict(Lang.DE) != null) home();
+        if (lesson == null && (!onSummary || !ofThePlan(summaryState)) && pendingLesson == null && pendingSummary == null
+                && Lexicon.dict(Lang.DE) != null) home();
     }
 
     /** A lesson, or a summary, from the saved state waits for the dictionaries to be restored (see onCreate). */
@@ -579,7 +588,7 @@ public final class LearnActivity extends Activity {
                     text = getString(R.string.learn_step_words, s.done ? t.newToday : day.fresh.size(), cur + 1);
                     break;
                 case LearnPath.LESSON:
-                    text = getString(R.string.learn_step_grammar, stepLesson.title(store.explainLang()));
+                    text = Grammar.ownLine(getString(R.string.learn_step_grammar, stepLesson.title(store.explainLang())), stepLesson.title(store.explainLang()));
                     break;
                 case LearnPath.READ:
                     text = read == null ? getString(R.string.stories) : getString(R.string.learn_step_read, (String) read[2], (Integer) read[3]);
@@ -817,7 +826,7 @@ public final class LearnActivity extends Activity {
         LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
         tp.leftMargin = ui.dp(12);
         r.addView(t, tp);
-        r.setContentDescription(text + ", " + getString(done ? R.string.learn_step_done : R.string.learn_step_todo));
+        r.setContentDescription(text.replace('\n', ' ') + ", " + getString(done ? R.string.learn_step_done : R.string.learn_step_todo));
         r.setClickable(true);
         r.setFocusable(true);
         r.setOnClickListener(Ui.once(click));
@@ -1277,7 +1286,7 @@ public final class LearnActivity extends Activity {
                 prompt.setTextLocale(w.lang == Lang.DE ? Locale.GERMAN : Locale.ENGLISH);
                 prompt.setContentDescription(getString(R.string.learn_gap_desc, gapped.replace("___", "…")));
                 ui.textSize(prompt, 22);
-                String m = e.line == null ? "" : e.line.meaning(explain);
+                String m = e.line == null ? "" : e.line.meaning(Lang.translation(explain, w.lang));
                 if (m.isEmpty() && e.line != null) m = e.line.other.isEmpty() ? e.line.fa : e.line.other;
                 // a verb: which one, its form is asked
                 hint.setText(e.kind == Course.GAP_WRITE && w.verb ? m + "\n(" + w.word + ")" : m);
@@ -2006,6 +2015,7 @@ public final class LearnActivity extends Activity {
         st.putBoolean("easy", easy);
         st.putParcelableArrayList("newWords", wordBundles(newWords));
         st.putParcelableArrayList("troubles", wordBundles(troubles));
+        st.putString("of", lang().code + level());
         summaryState = st;
         summary(easy);
         WidgetProvider.updateAll(this);
@@ -2014,9 +2024,16 @@ public final class LearnActivity extends Activity {
     /** The summary of the lesson just done ({@link #finish}), as kept over a recreation; null: none on the screen. */
     private Bundle summaryState;
 
-    /** Draws a kept summary again ({@link #finish}); false when it cannot be read. */
+    /** Whether a summary is of the language and the level learned now: after a change in Me the plan of the new one is shown. */
+    private boolean ofThePlan(Bundle summary) {
+        String of = summary == null ? null : summary.getString("of");
+        return openedForOne() || of == null || of.equals(lang().code + level());
+    }
+
+    /** Draws a kept summary again ({@link #finish}); false when it cannot be read, or Learn has another plan now. */
     @SuppressWarnings("deprecation")
     private boolean restoreSummary(Bundle b) {
+        if (!ofThePlan(b)) return false;
         try {
             right = b.getInt("right");
             answeredCount = b.getInt("answeredCount");

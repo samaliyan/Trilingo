@@ -65,7 +65,8 @@ final class DayExample {
 
     /**
      * Fills {@code box} with the sentence (the first of {@code forms} in it in bold) and its meaning in
-     * {@code explain} (Persian, else the third language's when it has no Persian). {@code centered}: as on the
+     * {@code explain} (English explained in English: Persian, {@link Lang#translation}; else the third language's when
+     * it has no Persian). {@code centered}: as on the
      * back of a review card (centred, both in the secondary colour, a little more space between lines);
      * else as on a lesson's word. Gives the meaning shown ("" for none).
      */
@@ -87,6 +88,7 @@ final class DayExample {
         s.setTextLocale(learning == Lang.DE ? Locale.GERMAN : Locale.ENGLISH);
         if (centered) center(s);
         box.addView(s);
+        explain = Lang.translation(explain, learning);
         String meaning = e.meaning(explain);
         Lang shown = explain == Lang.FA || e.other.isEmpty() ? Lang.FA : learning == Lang.DE ? Lang.EN : Lang.DE;
         if (meaning.isEmpty() && !e.other.isEmpty()) {             // no Persian: the third language's

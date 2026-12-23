@@ -139,10 +139,17 @@ public final class GrammarActivity extends Activity {
         }
         root.addView(tabs);
 
+        // the levels stay above the list, the one it stands at marked (in a low window they are its first row)
+        levelBar = new FrameLayout(this);
+        levelBar.setPadding(ui.dp(16), ui.dp(4), ui.dp(16), ui.dp(4));
+        root.addView(levelBar, Page.full());
+
         scroll = new ScrollView(this);
+        scroll.setOnScrollChangeListener((v, x, y, ox, oy) -> markLevel());
         list = new LinearLayout(this);
         list.setOrientation(LinearLayout.VERTICAL);
         list.setPadding(ui.dp(16), ui.dp(4), ui.dp(16), ui.dp(24));
+        list.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> list.post(this::markLevel));
         scroll.addView(list);
         root.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
         setContentView(root);
@@ -178,6 +185,10 @@ public final class GrammarActivity extends Activity {
     private void render() {
         if (list == null) return;
         list.removeAllViews();
+        levelBar.removeAllViews();
+        levelBar.setVisibility(View.GONE);
+        levelChips.clear();
+        levelHeaders.clear();
         String q = Text.clean(search.getText().toString());
         clear.setVisibility(q.isEmpty() ? View.GONE : View.VISIBLE);
         Lang explain = store.explainLang();
@@ -224,8 +235,12 @@ public final class GrammarActivity extends Activity {
         List<Grammar.Lesson> all = g.of(store.grammarLang());
         // the lesson to go on with is outlined on the path; the plan for today (and the streak) is in Learn
         String current = p.continueId(all);
-        LinearLayout levels = levelChips(all, current);
-        list.addView(levels, Page.full(ui.dp(8), 0));
+        LinearLayout levels = levelChips();
+        boolean fixed = getResources().getConfiguration().screenHeightDp >= 480;
+        if (fixed) {
+            levelBar.addView(levels, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            levelBar.setVisibility(View.VISIBLE);
+        } else list.addView(levels, Page.full(ui.dp(8), 0));
         View sug = suggestionCard(g, p, explain, now);
         if (sug != null) list.addView(sug, Page.full(ui.dp(10), 0));
         List<Grammar.Lesson> both = new ArrayList<>(g.of(Lang.DE));
@@ -254,32 +269,57 @@ public final class GrammarActivity extends Activity {
             for (Grammar.Lesson l : ls) if (p.done(l.id)) done++;
             View header = levelHeader(part, done, ls, p);
             list.addView(header);
-            View chip = levels.findViewWithTag(part[0]);
-            if (chip != null) chip.setOnClickListener(v -> {
+            TextView chip = levels.findViewWithTag(part[0]);
+            if (fixed) {
+                levelChips.add(chip);
+                levelHeaders.add(header);
+            }
+            chip.setOnClickListener(v -> {
                 hideKeyboard();
                 scroll.smoothScrollTo(0, header.getTop());
                 header.sendAccessibilityEvent(android.view.accessibility.AccessibilityEvent.TYPE_VIEW_FOCUSED);
             });
             for (int i = 0; i < ls.size(); i++) list.addView(pathRow(ls.get(i), i, ls.size(), p, current, explain, now));
         }
+        markedLevel = -1;                               // marked once the list is laid out
     }
 
-    /** A1 · A2 · B1 · B2 / C1: a tap goes to that level's lessons (B1 was about eighty rows down). The level of the next lesson is filled. */
-    private LinearLayout levelChips(List<Grammar.Lesson> all, String current) {
+    /** The chips above the list, the header each goes to, and the one marked. */
+    private FrameLayout levelBar;
+    private final List<TextView> levelChips = new ArrayList<>();
+    private final List<View> levelHeaders = new ArrayList<>();
+    private int markedLevel = -1;
+
+    /** Marks the level the list stands at: the last one whose header has reached the top (the first one before that). */
+    private void markLevel() {
+        if (levelChips.isEmpty()) return;
+        int at = 0;
+        for (int i = 1; i < levelHeaders.size(); i++) if (levelHeaders.get(i).getTop() > 0
+                && levelHeaders.get(i).getTop() <= scroll.getScrollY() + ui.dp(48)) at = i;
+        if (at == markedLevel) return;
+        markedLevel = at;
+        for (int i = 0; i < levelChips.size(); i++) {
+            boolean on = i == at;
+            TextView t = levelChips.get(i);
+            t.setTextColor(on ? ui.accent : ui.text);
+            t.setBackground(ui.ripple(on ? ui.outline(ui.accentSoft, ui.accent, 14) : ui.outline(ui.surface, ui.line, 14), 14));
+            t.setSelected(on);
+        }
+    }
+
+    /** A1 · A2 · B1 · B2 / C1: a tap goes to that level's lessons (B1 was about eighty rows down). */
+    private LinearLayout levelChips() {
         LinearLayout row = new LinearLayout(this);
-        String now = "";
-        for (Grammar.Lesson l : all) if (l.id.equals(current)) now = l.level;
         for (int i = 0; i < PARTS.length; i++) {
-            boolean on = Arrays.asList(PARTS[i]).contains(now);
             String name = String.join(" / ", PARTS[i]);
-            TextView t = ui.text(14, on ? ui.accent : ui.text, Ui.MEDIUM);
+            TextView t = ui.text(14, ui.text, Ui.MEDIUM);
             t.setText(name);
             t.setTag(PARTS[i][0]);
             t.setContentDescription(getString(R.string.level_jump_desc, name));
             t.setGravity(Gravity.CENTER);
             t.setMinHeight(ui.dp(48));
             t.setPadding(ui.dp(4), 0, ui.dp(4), 0);
-            t.setBackground(ui.ripple(on ? ui.outline(ui.accentSoft, ui.accent, 14) : ui.outline(ui.surface, ui.line, 14), 14));
+            t.setBackground(ui.ripple(ui.outline(ui.surface, ui.line, 14), 14));
             t.setClickable(true);
             t.setFocusable(true);
             LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, i == PARTS.length - 1 ? 1.4f : 1);

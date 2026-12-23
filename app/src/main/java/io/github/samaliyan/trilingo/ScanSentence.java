@@ -14,11 +14,6 @@ final class ScanSentence {
     private ScanSentence() {
     }
 
-    /** Hyphens a word broken at a line's end may end with (soft hyphen and "¬" too). */
-    private static final String HYPHENS = "-\u2010\u00AD¬";
-    /** Short words after "Ein-" that keep it a word of its own ("Ein- und Ausgang"). */
-    private static final java.util.Set<String> KEEP_HYPHEN = new java.util.HashSet<>(java.util.Arrays.asList(
-            "und", "oder", "bis", "sowie", "als", "and", "or", "to", "nor"));
     /** The longest sentence kept, in characters (a longer one is likely two run together). */
     static final int MAX = 200;
 
@@ -39,40 +34,33 @@ final class ScanSentence {
      * ("E-Mail-" "Adresse"); each block on a line of its own. {@code blocks.get(i)}: line i's block.
      */
     static Flow flow(List<String> lines, List<Integer> blocks) {
+        return flow(lines, blocks, null, null);
+    }
+
+    /** The same; {@code known}: the words of the text's language (for "well-" "known", see {@link ScanFlow#divided}). */
+    static Flow flow(List<String> lines, List<Integer> blocks, Lang lang, java.util.function.Predicate<String> known) {
         StringBuilder b = new StringBuilder();
         int n = lines == null ? 0 : lines.size();
         int[] starts = new int[n];
         Integer block = null;
+        String before = "";
         for (int i = 0; i < n; i++) {
             String ln = lines.get(i) == null ? "" : lines.get(i).trim();
             Integer bl = blocks != null && i < blocks.size() ? blocks.get(i) : null;
             if (b.length() > 0) {
                 boolean same = bl != null && bl.equals(block);
+                String h = !same || ln.isEmpty() ? null : ScanFlow.hyphen(before, ln, lang, known);
                 if (!same) b.append('\n');
-                else if (broken(b) && !ln.isEmpty()) {
-                    char c = ln.charAt(0);
-                    if (Character.isLowerCase(c) && !KEEP_HYPHEN.contains(firstWord(ln))) b.setLength(b.length() - 1);
-                    else if (!Character.isUpperCase(c)) b.append(' ');
-                    // before a capital: the hyphen stays, without a space ("E-Mail-Adresse")
-                } else b.append(' ');
+                else if (h == null) b.append(' ');
+                else if (h.equals("-")) b.setLength(b.length() - 1);
+                else b.append(h);
             }
             starts[i] = b.length();
             b.append(ln);
+            before = ln;
             block = bl;
         }
         return new Flow(b.toString(), starts);
-    }
-
-    /** Whether the text so far ends with a letter and a hyphen (a word broken at the line's end). */
-    private static boolean broken(StringBuilder b) {
-        int n = b.length();
-        return n >= 2 && HYPHENS.indexOf(b.charAt(n - 1)) >= 0 && Character.isLetter(b.charAt(n - 2));
-    }
-
-    private static String firstWord(String s) {
-        int i = 0;
-        while (i < s.length() && Character.isLetter(s.charAt(i))) i++;
-        return s.substring(0, i).toLowerCase(java.util.Locale.ROOT);
     }
 
     /**
@@ -82,10 +70,19 @@ final class ScanSentence {
      * sentence), null for German.
      */
     static String sentence(List<String> lines, List<Integer> blocks, int line, String word, int nth, Lang lang) {
-        if (lines == null || line < 0 || line >= lines.size() || word == null || word.trim().isEmpty()) return "";
-        Flow f = flow(lines, blocks);
+        return sentence(lines, blocks, line, word, nth, lang, word, null);
+    }
+
+    /**
+     * The same for a word divided at the line's end: {@code part} is the half on that line ("Bear"), {@code word}
+     * the whole word, which the sentence must have ("Bearbeitung"). {@code known}: see {@link #flow}.
+     */
+    static String sentence(List<String> lines, List<Integer> blocks, int line, String part, int nth, Lang lang, String word,
+                           java.util.function.Predicate<String> known) {
+        if (lines == null || line < 0 || line >= lines.size() || part == null || part.trim().isEmpty()) return "";
+        Flow f = flow(lines, blocks, lang, known);
         String ln = lines.get(line) == null ? "" : lines.get(line).trim();
-        String want = word.trim();
+        String want = part.trim();
         int at = -1, k = 0;
         // the line's words as the photo's words are: between spaces, so "Haus" is not found in "Haus-Tür"
         Matcher m = SPACED.matcher(ln);
@@ -107,7 +104,7 @@ final class ScanSentence {
         if (at < 0) return "";
         String s = Reading.sentenceAt(f.text, f.starts[line] + at, lang);
         s = clean(s);
-        return s.isEmpty() || !whole(want).matcher(s).find() ? "" : s;
+        return s.isEmpty() || !whole(word.trim()).matcher(s).find() ? "" : s;
     }
 
     /** A recognised line's words: what stands between spaces. */

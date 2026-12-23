@@ -22,6 +22,14 @@ final class Profile {
     static final int NOTIFICATIONS = 7;
 
     /**
+     * The language stories, phrases, conversations, examples and tasks in {@code l} are translated into for this learner
+     * ({@link Lang#translation}): the one rule every screen asks.
+     */
+    static Lang translationLang(Store store, Lang l) {
+        return Lang.translation(store.explainLang(), l);
+    }
+
+    /**
      * The learner's level in {@code l}: one level for Learn's path (its words and its grammar), Find my level and
      * Words from a text ({@link Store#myLevel}). Learn's track follows it. The first time (after the update that
      * joined the two), a plan already started keeps the level it shows, and that becomes the learner's level.
@@ -47,10 +55,20 @@ final class Profile {
     static void setLevel(Context c, Lang l, String level) {
         Store store = new Store(c);
         Course course = Store.course(c);
+        boolean other = !level.equals(store.myLevel(l));
         course.setLevel(l, level);
         store.setMyLevel(l, level);
         store.setLevelJoined(l);
         course.save();
+        if (other) WidgetProvider.profileChanged(c);
+    }
+
+    /** Sets the language being learned (Me, the introduction): what Learn teaches, and the word of the day on the widget. */
+    static void setLearning(Context c, Lang l) {
+        Store store = new Store(c);
+        boolean other = l != store.learning();
+        store.setLearning(l);
+        if (other) WidgetProvider.profileChanged(c);
     }
 
     /** "German" / "English" chooser for the language being learned. */
@@ -65,7 +83,7 @@ final class Profile {
         new AlertDialog.Builder(a, ui.dialogTheme()).setTitle(R.string.profile_learning)
                 .setSingleChoiceItems(names, cur, (d, i) -> {
                     d.dismiss();
-                    store.setLearning(LEARNABLE[i]);
+                    setLearning(a, LEARNABLE[i]);
                     done.run();
                 }).show();
     }
@@ -124,10 +142,11 @@ final class Profile {
                 }).show();
     }
 
-    /** "Off. Tap to choose a time." / "Every day at 20:00 …" */
+    /** "Off. Tap to choose a time." / "Every day at 20:00 …" / that it cannot appear, as notifications are off */
     static String reminderText(Context c) {
         int rem = new Store(c).reminder();
-        return rem < 0 ? c.getString(R.string.learn_reminder_off) : c.getString(R.string.learn_reminder_at, rem / 60, rem % 60);
+        return rem < 0 ? c.getString(R.string.learn_reminder_off)
+                : c.getString(Reminder.canShow(c) ? R.string.learn_reminder_at : R.string.learn_reminder_blocked, rem / 60, rem % 60);
     }
 
     /**
@@ -137,8 +156,17 @@ final class Profile {
     static void reminder(Activity a, Ui ui, Runnable done) {
         Store store = new Store(a);
         int rem = store.reminder();
-        String[] items = {a.getString(R.string.learn_reminder_pick), a.getString(R.string.learn_reminder_turn_off)};
-        new AlertDialog.Builder(a, ui.dialogTheme()).setTitle(R.string.learn_reminder).setItems(rem < 0 ? new String[]{items[0]} : items, (d, w) -> {
+        final boolean blocked = rem >= 0 && !Reminder.canShow(a);
+        java.util.List<String> items = new java.util.ArrayList<>();
+        if (blocked) items.add(a.getString(R.string.learn_reminder_allow));
+        items.add(a.getString(R.string.learn_reminder_pick));
+        if (rem >= 0) items.add(a.getString(R.string.learn_reminder_turn_off));
+        new AlertDialog.Builder(a, ui.dialogTheme()).setTitle(R.string.learn_reminder).setItems(items.toArray(new String[0]), (d, at) -> {
+            int w = blocked ? at - 1 : at;
+            if (w < 0) {
+                Reminder.openSettings(a);           // back from there the row is drawn anew
+                return;
+            }
             if (w == 1) {
                 store.setReminder(-1);
                 Reminder.schedule(a);
@@ -146,9 +174,9 @@ final class Profile {
                 return;
             }
             int start = rem < 0 ? 20 * 60 : rem;
-            new TimePickerDialog(a, (tp, h, m) -> {
+            new TimePickerDialog(a, ui.dialogTheme(), (tp, h, m) -> {
                 store.setReminder(h * 60 + m);
-                Reminder.schedule(a);
+                Reminder.chosen(a);
                 if (android.os.Build.VERSION.SDK_INT >= 33
                         && a.checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED)
                     a.requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS}, NOTIFICATIONS);

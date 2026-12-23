@@ -487,7 +487,7 @@ public final class StoriesActivity extends Activity {
 
     /** Persian, or the other language (English for German stories, German for English ones). */
     private Lang explain() {
-        return store.explainLang() == Lang.FA ? Lang.FA : lang == Lang.DE ? Lang.EN : Lang.DE;
+        return Profile.translationLang(store, lang);
     }
 
     private void clearActions() {
@@ -724,7 +724,7 @@ public final class StoriesActivity extends Activity {
             t.setLineSpacing(0, 1.4f);
             String all = text.toString();
             WordSheet.words(this, ui, t, all, lang, (w, at) -> {
-                for (int[] r : ranges) if (at >= r[1] && at < r[2]) tapped(w, r[0]);
+                for (int[] r : ranges) if (at >= r[1] && at < r[2]) tapped(w, r[0], at - r[1]);
             });
             for (int[] r : ranges) {
                 lineView.put(r[0], t);
@@ -762,7 +762,7 @@ public final class StoriesActivity extends Activity {
             TextView t = ui.text(size, ui.text, Ui.REGULAR);
             t.setLineSpacing(0, 1.3f);
             int at = i;
-            WordSheet.words(this, ui, t, l.text, lang, (w, x) -> tapped(w, at));
+            WordSheet.words(this, ui, t, l.text, lang, (w, x) -> tapped(w, at, x));
             lineView.put(i, t);
             lineRange.put(i, new int[]{0, l.text.length()});
             row.addView(t, Page.full());
@@ -777,17 +777,17 @@ public final class StoriesActivity extends Activity {
         }
     }
 
-    /** A word tapped in sentence {@code line}: its meaning, with its sentence's translation and Play from here. */
-    private void tapped(String word, int line) {
+    /** A word tapped in sentence {@code line} at {@code place}: its meaning, with its sentence's translation and Play from here. */
+    private void tapped(String word, int line, int place) {
         pos = line;
         updateBar();
         WordSheet.Extra x = new WordSheet.Extra();
         Lang explain = explain();
         x.translation = story.lines.get(line).meaning(explain);
         x.sentence = story.lines.get(line).text;
-        Map<String, String> g = new HashMap<>();
-        for (Stories.Keyword k : story.keywords) g.put(Stories.glossaryKey(k.word), k.meaning(explain));
-        x.glossary = g;
+        x.text = x.sentence;
+        x.at = place;
+        x.glossary = new KeyWords(story.keywords);
         x.playFrom = () -> play(line);
         x.onLookup = (w, m) -> {
             if (!looked.containsKey(w)) {
