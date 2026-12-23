@@ -58,6 +58,13 @@ shot() {      # shot NAME [wait] → screenshot, UI dump and overlap check
   log "shot $1"
 }
 nfind() { dump; python3 find_node.py "$OUT/.ui.xml" "$1" "${2:-}"; }
+# heard LABEL [REGEX] → true when a screen reader finds it (the plain dump also lists what is hidden from one)
+heard() {
+  timeout 30 adb shell uiautomator dump --compressed /sdcard/ui.xml > /dev/null 2>&1
+  timeout 15 adb exec-out cat /sdcard/ui.xml > "$OUT/.heard.xml"
+  [ -s "$OUT/.heard.xml" ] || emulator_gone
+  [ -n "$(python3 find_node.py "$OUT/.heard.xml" "$1" "${2:-}")" ]
+}
 tap() {
   local p; p=$(nfind "$1" "${2:-}")
   if [ -z "$p" ]; then fail "cannot find '$1'"; return 1; fi
@@ -1912,9 +1919,11 @@ wait_for "the dictionary's word" "^From German" 20
 sleep 12
 expect "still there without an answer of the service" "^From German"
 # 2.10: typed on, and nothing known of the new text yet: the old answer is dimmed and left out for a screen reader
+heard "the answer" "^From German" && log "ok: a screen reader finds the answer" || fail "a screen reader does not find the answer"
 type_text "%sschmeckt%sheute"
 sleep 1
-expect_not "the old answer does not stand for the new text" "^From German"
+heard "the old answer" "^From German" && fail "the old answer stands for the new text" || log "ok: the old answer is left out for a screen reader"
+shot 06e_old_answer
 open_app
 type_text "hous"
 wait_for "what the app knows without the service" "^(The translation service (did not answer|asks for a short break)\\..*|No internet.*|Showing results for|Closest word.*)$" 40
@@ -1936,7 +1945,8 @@ shot 08_copied 0.3
 T=$'شیر\nنان\nتخم مرغ'
 adb shell "am start -a android.intent.action.PROCESS_TEXT -t text/plain --es android.intent.extra.PROCESS_TEXT '$T' -n $PKG/.MainActivity" > /dev/null
 sleep 2
-wait_for "a list with its lines" "(?i)^milk\\n[^\\n]+\\n[^\\n]*eggs?$" 25
+# (the service says milk or lion for شیر: the lines are what is looked at here)
+wait_for "a list with its lines" "(?i)^[^\\n]+\\n[^\\n]*bread\\n[^\\n]*eggs?$" 25
 expect "read as Persian" "^From Persian$"
 shot 08a_list 0.5
 T="سلام خانم وبر،"

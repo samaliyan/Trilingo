@@ -941,15 +941,25 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             SENTENCE_INPUT = InputType.TYPE_CLASS_TEXT;
     private static final java.util.regex.Pattern FIRST_SPACE = java.util.regex.Pattern.compile("\\S\\s");
 
+    /** Longer than the pause between two letters: a keyboard started again while someone types loses letters. */
+    private static final long KEYBOARD_PAUSE = 800;
+    private boolean keyboardOutdated;
+    private final Runnable restartKeyboard = () -> {
+        keyboardOutdated = false;
+        InputMethodManager im = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
+        if (im != null && input.hasFocus()) im.restartInput(input);
+    };
+
     private void updateInputType() {
         int type = FIRST_SPACE.matcher(input.getText()).find() ? SENTENCE_INPUT : WORD_INPUT;
-        if (type == input.getInputType()) return;
-        input.setRawInputType(type);                 // (setInputType would make the field one line again)
-        // told once the letter being typed has arrived
-        input.post(() -> {
-            InputMethodManager im = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
-            if (im != null && input.hasFocus()) im.restartInput(input);
-        });
+        if (type != input.getInputType()) {
+            input.setRawInputType(type);             // (setInputType would make the field one line again)
+            keyboardOutdated = true;
+        }
+        if (!keyboardOutdated) return;
+        // told once the typing pauses: every letter typed meanwhile puts it off
+        input.removeCallbacks(restartKeyboard);
+        input.postDelayed(restartKeyboard, KEYBOARD_PAUSE);
     }
 
     private void updateFieldButtons() {
