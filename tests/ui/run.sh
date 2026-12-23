@@ -2201,7 +2201,7 @@ expect "Haus" "Haus"
 clear_field
 type_text "window"; sleep 3
 # (an emulator that stayed online on a slow line needs longer)
-for i in $(seq 1 12); do [ -n "$(nfind "From the built-in dictionary")" ] || [ -n "$(nfind "PERSIAN")" ] && break; sleep 1; done
+for i in $(seq 1 12); do [ -n "$(nfind "From the built-in dictionary")" ] || [ -n "$(nfind "a translation" "^(GERMAN|PERSIAN)$")" ] && break; sleep 1; done
 if [ -n "$(nfind "From the built-in dictionary")" ]; then
   shot 12b_offline_dictionary 1
   expect "Fenster" "Fenster"
@@ -2220,7 +2220,7 @@ if [ -n "$(nfind "From the built-in dictionary")" ]; then
   clear_field
   type_text "get up"
   wait_for "phrasal verb, offline" "aufstehen" 10
-elif [ -n "$(nfind "PERSIAN")" ]; then
+elif [ -n "$(nfind "a translation" "^(GERMAN|PERSIAN)$")" ]; then    # (the Persian may be under the keyboard)
   log "offline dictionary: this emulator stayed online (answered by the service)"
 else
   fail "no answer for a common word offline"
