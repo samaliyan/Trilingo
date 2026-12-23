@@ -139,6 +139,24 @@ type_text() {
 net_off() { adb shell cmd connectivity airplane-mode enable 2>/dev/null || { adb shell settings put global airplane_mode_on 1; adb shell am broadcast -a android.intent.action.AIRPLANE_MODE --ez state true; }; adb shell svc wifi disable; adb shell svc data disable; sleep 4; }
 net_on() { adb shell cmd connectivity airplane-mode disable 2>/dev/null || { adb shell settings put global airplane_mode_on 0; adb shell am broadcast -a android.intent.action.AIRPLANE_MODE --ez state false; }; adb shell svc wifi enable; adb shell svc data enable; sleep 8; }
 # connected, but no server answers (a sign-in page, a blocked service): every request goes to a proxy that is not there
+# turn 1 → sideways, turn 0 → upright; waits until the screen has turned and fails when it does not (Android 14 leaves the
+# two settings alone: there the window manager is told)
+turn() {
+  local i wh
+  adb shell settings put system accelerometer_rotation 0; adb shell settings put system user_rotation "$1"
+  [ "$API" -ge 31 ] && adb shell wm user-rotation lock "$1" > /dev/null 2>&1
+  for i in 1 2 3 4 5 6 7 8; do
+    sleep 1; dump
+    # (how far the page reaches: an open panel's window need not start at 0,0)
+    wh=$(python3 -c 'import re,sys; b=[tuple(map(int,m)) for m in re.findall(r"\]\[(\d+),(\d+)\]", open(sys.argv[1]).read())]; print(*(max(c) for c in zip(*b)) if b else "")' "$OUT/.ui.xml")
+    set -- "$1" $wh
+    [ "$1" = 1 ] && [ "${2:-0}" -gt "${3:-0}" ] && { sleep 1; return 0; }
+    [ "$1" = 0 ] && [ "${2:-0}" -lt "${3:-0}" ] && { sleep 1; return 0; }
+  done
+  fail "the screen did not turn ($1: $wh)"
+  adb shell dumpsys window displays | grep -i "rotation" | head -12 | sed 's/^/[turn] /' >> "$OUT/report.txt"
+  return 1
+}
 net_dead() { adb shell settings put global http_proxy 127.0.0.1:9; sleep 2; }
 net_alive() { adb shell settings put global http_proxy :0; sleep 2; }
 clear_field() { tap "Clear" > /dev/null || true; }
@@ -2305,8 +2323,8 @@ if scroll_to "Translate without internet" "^Translate without internet$" quiet; 
       for i in $(seq 1 20); do [ -n "$(nfind "stays" "$STAYS")" ] && break; sleep 2; done
       net_on
       if [ -n "$(nfind "stays" "$STAYS")" ]; then
-        adb shell settings put system accelerometer_rotation 0; adb shell settings put system user_rotation 1; sleep 8
-        adb shell settings put system user_rotation 0; sleep 6
+        turn 1; sleep 5
+        turn 0; sleep 4
         scroll_to "the text stays on the phone after a turn" "$STAYS" && log "ok: the text stays on the phone after a turn"
         shot 26c3_stays_on_phone 0.5
         # 2.10: nor when the app was ended and the same text is shared to it, written another way
@@ -2510,9 +2528,7 @@ open_app
 type_text "house"; sleep 2
 shot 24_large_text 1.5
 adb shell settings put system font_scale 1.0
-adb shell settings put system accelerometer_rotation 0
-adb shell settings put system user_rotation 1
-sleep 2
+turn 1
 shot 25_landscape 2
 # 1.24: the word group row ("At home · see all") pushes the cards under the keyboard sideways
 # (Back closes the keyboard; the portrait-sized swipes of scroll_to would leave the app sideways)
@@ -2530,7 +2546,7 @@ shot 25b_landscape_two_columns 1
 ROOT=$(grep -o 'bounds="\[0,0\]\[[0-9]*,[0-9]*\]"' "$OUT/25b_landscape_two_columns.xml" | head -1 | sed 's/.*\]\[\([0-9]*\),\([0-9]*\)\]"/\1 \2/')
 set -- $ROOT
 if [ "${1:-0}" -le "${2:-0}" ]; then
-  log "this emulator did not turn the screen sideways — two columns not checked here"
+  log "not sideways — two columns not checked here"
 elif scroll_to "picture" "^Picture: house.*" quiet; then
   P=$(nfind "picture" "^Picture: house.*")
   W=$(adb shell wm size | sed -n 's/.*: *\([0-9]*\)x\([0-9]*\).*/\2/p' | tail -1)     # sideways: the long side is the width
@@ -2539,16 +2555,15 @@ elif scroll_to "picture" "^Picture: house.*" quiet; then
 else
   log "no picture for house this time (picture service) — two columns not checked"
 fi
-adb shell settings put system user_rotation 0
-sleep 1
+turn 0
 # 2.10: turning the phone keeps the word and the panel that is open on it
 open_app; type_text "house"; wait_result 20
 if keyboard_up 1; then back; sleep 1; fi
 scroll_to "Examples" "^Examples$"; tap "Examples" "^Examples$"; sleep 2
-adb shell settings put system user_rotation 1; sleep 3
+turn 1; sleep 1
 expect "the panel, sideways" "^Close$"
 shot 25c_turned_with_panel 1
-adb shell settings put system user_rotation 0; sleep 3
+turn 0; sleep 1
 expect "the panel, upright again" "^Close$"
 back; sleep 1
 expect_not "the panel is closed" "^Close$"
