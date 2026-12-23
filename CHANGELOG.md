@@ -2,7 +2,36 @@
 
 ## 2.10 — 2026-12-24
 
-(in work)
+**Every day**
+- **To do today**: a card on the first page says what comes next (words to review, today's lesson, the next Lektion of My class) and one button starts it. You can switch it off in Settings under Display.
+- **A1 exam practice**: four sets in the form of an A1 exam with our own texts: listening, reading, a form, a message and speaking. Practise one part with an explanation after each answer, or take a whole set and see your points at the end. It is in Practice and in My class.
+- **About 8,000 new words and expressions in the built-in dictionary**, half German and half English, from A2 up: health, offices, home, work, travel, reflexive verbs and set phrases. They work without internet too. The levels from A2 up have more words now, so your percentage there may be lower than before.
+
+**Right words**
+- **Small, frequent words are explained by the app itself**: been, my, any, alle, auf and over 300 more start with what they usually mean, not with a rare use.
+- **hause, schönen, gleichen** show the meanings of Haus, schön and gleich. **auf** is "on" first, خانه is das Haus first.
+- **The small window writes der, die, das**, and no longer shows odd meanings under the right one.
+
+**Nothing gets lost**
+- **Words from a text** and **Explain a letter** keep your last text, and Clear can be undone. Both stay on this phone and are not part of the backup.
+- **Back in a round** asks only when you have answered something, and says whether your answers are kept.
+- **Undo** in My mistakes is at the bottom, where you see it, and on the Translate page it stays when you turn the phone.
+- **Turning the phone** keeps your place in lessons, stories, Practice and Me.
+
+**Easier to read**
+- **Large text**: words, titles, buttons and tables wrap instead of being cut off.
+- **Reader**: new words have a line under them and words you are learning have dots, so you can tell them apart in every style.
+- **Conversations**: words that were not understood are underlined, not only coloured.
+- **Sideways**: with the keyboard open the answer stands right under the field. On tablets, pages are no wider than is comfortable to read.
+
+**Found faster**
+- **The Reader** is on the first page and at the top of its group in Practice.
+- **Saved words**: a Select button; a search keeps what you have selected. Long lists open faster.
+- **Learn**: tap "earlier steps" to see them.
+- **Review**: "Undo" for the last card stands under the next one.
+
+**With a screen reader**
+- German, English and Persian are read with the voice of their language, screens say their names, results are announced, and tables are read row by row.
 
 ## 2.09 — 2026-12-23
 

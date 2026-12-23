@@ -546,6 +546,15 @@ final class Store {
         learned(p.edit().putString("dialogueBest", d.write()));
     }
 
+    /** The best result of each part of the exam practice ({@link ExamResults}). */
+    ExamResults examResults() {
+        return ExamResults.read(p.getString("examResults", ""));
+    }
+
+    void setExamResults(ExamResults r) {
+        learned(p.edit().putString("examResults", r.write()));
+    }
+
     /**
      * The word of the day's picture found today (see {@link WordOfDay#pictureRecord}). Not in the app's own
      * backup file: it is only for today.
@@ -848,7 +857,7 @@ final class Store {
                 return 'l';
             case K_VOICE: case K_EXPLAIN: case K_GRAMMAR_LANG: case K_DICTATION: case K_SHOWN: case K_LEARNING:
             case RestoreRules.PLURAL_MISSED:
-            case "storyProgress": case "dialogueBest": case "soundStats": case "reviewScope": case K_AUTO_TREE: case K_AUTO_HASH: case K_AUTO_KEPT: case K_AUTO_LAST_NAME:
+            case "storyProgress": case "dialogueBest": case "examResults": case "soundStats": case "reviewScope": case K_AUTO_TREE: case K_AUTO_HASH: case K_AUTO_KEPT: case K_AUTO_LAST_NAME:
                 return 's';
             case "readLessons": case "storiesRead": case K_CLASS_CAN: case K_CLASS_NOTES:
                 return 'S';

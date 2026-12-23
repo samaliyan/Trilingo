@@ -30,9 +30,11 @@ and choosing "English to Persian" or "German to English" every time.
 - **The small window** — a word selected in any app ("Trilingo" in the text menu or Share), the bubble, the widget and the Quick Settings tile (*Translate*: copy a word, pull down, tap) open a small translate window over the app you are in, with the language to read it as, Save, and Listen.
 - **From any app** — select a word and choose *Trilingo* in the text menu, share text to it, or use the Quick Settings tile.
 - **Works offline** — optional offline translation of whole sentences (Google ML Kit, about 60 MB, downloaded only
-  when you ask), a built-in dictionary of about 14,000 common English and German words (and Persian through them), and every looked-up word is saved (can be turned off).
+  when you ask), a built-in dictionary of about 25,000 English and German words (and Persian through them), and every looked-up word is saved (can be turned off).
 - **Quick-translate bubble** — an optional button over other apps: copy text, tap it, read the translation.
 - **Learning** — saved words with folders, search and sort; review with spaced repetition; listen & write; words from a text at your level; grammar practice; backup and restore, also automatic into a folder you choose.
+- **To do today** — a card on the first page with what comes next: words to review, today's lesson, the next Lektion of My class.
+- **A1 exam practice** — four sets in the form of an A1 exam with our own texts: listening, reading, a form, a message, speaking; one part with explanations, or a whole set.
 - **My class** — the study plan of a course book (*Starten wir! A1*, 12 Lektionen): each Lektion in parts (Overview, Words, Grammar, Read & talk, Writing), what to do before and after class, *Learn 8 new words* of the Lektion at a time (each introduced, then practised; met, they go into the Lektion's folder of your saved words), and a short quiz over its words.
 - **Listen and copy** — speaker button when the phone's text-to-speech has the language; one-tap copy.
 - **Two services** — Google Translate (default, with dictionary meanings) and MyMemory as backup; if one does not answer, the other is used.

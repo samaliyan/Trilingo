@@ -176,7 +176,9 @@ public final class PracticeHubActivity extends Activity implements DueCount.List
         grammar.add(tile(Icons.Kind.FOLDER, getString(R.string.hub_reference), getString(R.string.tile_reference_note),
                 v -> open(GrammarActivity.class)));
         group(c, R.string.hub_grammar, grammar);
-        // (the exam practice's row goes here: add(c, row(…)))
+
+        // the exam practice (German only)
+        if (lang == Lang.DE) add(c, row(Icons.Kind.CHECK, getString(R.string.exam_title), getString(R.string.exam_entry_note), v -> open(ExamActivity.class)));
     }
 
     /**

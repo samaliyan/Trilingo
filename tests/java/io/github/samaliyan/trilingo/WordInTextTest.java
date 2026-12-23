@@ -591,6 +591,8 @@ public class WordInTextTest {
                 Notebook.Card c = SavedCard.find(nb, in, lists, Lang.DE, w, w, meaning.get(w));
                 if (own != null) own.saved = true;
                 if (c == null) continue;
+                // befinden and Befinden are one card here, with the meaning of the last of them: sich befinden is that one
+                if (w.startsWith("sich ") && c.word.equalsIgnoreCase(w.substring(5)) && words.contains(w.substring(5))) continue;
                 String other = c.word.replaceFirst("^(?:der|die|das) ", "");
                 if (Character.isUpperCase(other.charAt(0)) != Character.isUpperCase(w.charAt(0)) && wrong++ < 5) which.append(' ').append(w).append('/').append(c.word);
             }

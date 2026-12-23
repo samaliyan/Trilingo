@@ -83,6 +83,7 @@ final class RestoreRules {
             case "storyProgress": return StoryProgress.read(mine).merge(StoryProgress.read(theirs)).write();
             // the best scores of conversations: the better of each kept
             case "dialogueBest": return DialogueBest.read(mine).merge(DialogueBest.read(theirs)).write();
+            case "examResults": return ExamResults.read(mine).merge(ExamResults.read(theirs)).write();
             // the scores of the sound pairs: for each group, the record with more answers kept
             case "soundStats": return SoundPairs.Stats.read(mine).merge(SoundPairs.Stats.read(theirs)).write();
             // the nouns missed on this phone first, and not more than the drill keeps

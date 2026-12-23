@@ -28,6 +28,9 @@ final class Resolver {
         small = new SmallNouns(this);
     }
 
+    /** The app's own explanations of small words, or null. */
+    volatile SmallWords explained;
+
     /** Which word a German word typed in small letters is (wand: die Wand). */
     final SmallNouns small;
 
@@ -452,7 +455,7 @@ final class Resolver {
     }
 
     /** German nouns the rules above would take for the English word of the same letters, which means something else. */
-    private static final java.util.Set<String> OWN_GERMAN = set("Mode Taste These Slip Tick Tube Ass Dung Gram Lid Billion Interpret "
+    private static final java.util.Set<String> OWN_GERMAN = set("Mode Taste These Slip Tick Tube Ass Dung Gram Lid Billion Interpret Lack "
             + "Moderation Abort");
 
     private static int rank(Words words, String w) {

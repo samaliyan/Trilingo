@@ -218,7 +218,7 @@ public final class OfflineAnswerTest {
                 {"Steige", "steigen"}, {"Beginne", "beginnen"}, {"Halte", "halten"}, {"Putze", "putzen"}, {"Teile", "Teil"}, {"Briefe", "Brief"},
                 {"Hause", "Haus"}, {"Tage", "Tag"}, {"Tische", "Tisch"}, {"Briefe", "Brief"}, {"Spiele", "Spiel"},
                 {"Worten", "Wort"}, {"Werken", "Werk"}, {"Bossen", "Boss"}, {"Kerlen", "Kerl"}, {"Romanen", "Roman"}, {"Seilen", "Seil"}, {"Keksen", "Keks"},
-                {"Standen", "stehen"}, {"Verstanden", "verstehen"}, {"Seinen", "sein"}, {"Klatschen", null}, {"Hecken", null}, {"ausdrucken", null}};
+                {"Standen", "stehen"}, {"Verstanden", "verstehen"}, {"Seinen", "sein"}, {"Klatschen", null}, {"Hecken", "Hecke"}, {"ausdrucken", null}};
         for (String[] x : first) eq(x[1], word(r.offlineBase(x[0], Lang.DE, 0)), "offline base of " + x[0]);
         String[][] own = {{"hers", "her"}, {"ours", "our"}, {"theirs", "their"}, {"yours", "your"}, {"its", "it"}, {"older", "old"}, {"quieter", "quiet"}, {"bigger", "big"}};
         for (String[] x : own) {
@@ -242,7 +242,7 @@ public final class OfflineAnswerTest {
 
     /** Forms of several words, and English phrasal verbs. */
     private static void phrases() {
-        String[][] cases = {{"sich umziehen", "umziehen"}, {"ich ziehe mich um", "umziehen"}, {"rufe an", "anrufen"}, {"habe gekauft", "kaufen"},
+        String[][] cases = {{"sich umziehen", "umziehen"}, {"ich ziehe mich um", "sich umziehen"}, {"rufe an", "anrufen"}, {"habe gekauft", "kaufen"},
                 {"ich freue mich", "sich freuen"}, {"freut", "sich freuen"}, {"die Häuser", "Haus"}, {"am schönsten", "schön"}, {"got up", "get up"}, {"looking for", "look for"},
                 {"he goes", "go"}, {"du bist", "sein"}, {"ich hätte", "haben"}, {"er würde", "werden"}, {"ich trank", "trinken"}, {"he fell", "fall"},
                 {"he wounded", "wound"}, {"the houses", "house"}, {"می روم", "رفتن"}, {"رفته بودم", "رفتن"}, {"خواهم رفت", "رفتن"}, {"خانه ها", "خانه"},

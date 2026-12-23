@@ -103,6 +103,7 @@ final class Lexicon {
                     Resolver r = new Resolver(en, de, nouns, enDict, deDict);
                     r.learning = learning;
                     r.phrasal = phrasal;
+                    r.explained = read(() -> SmallWords.read(am.open("small_words.txt")));
                     resolver = r;
                     Notebook.shown = (l, w) -> r.bare(w, l);
                     Notebook.lists = r;

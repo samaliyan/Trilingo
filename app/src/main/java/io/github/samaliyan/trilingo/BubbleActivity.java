@@ -224,6 +224,7 @@ public class BubbleActivity extends Activity {
         card.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
 
         TextView open = ui.pill(getString(R.string.open_in_app), false);
+        open.setMinHeight(ui.dp(48));
         open.setOnClickListener(v -> {
             String t = Text.clean(input.getText().toString()), link = Text.menuLink(all()), words = link == null ? all() : Text.withoutLinks(all());
             // read as chosen here (a language sent with a word: only for that word)
@@ -231,7 +232,7 @@ public class BubbleActivity extends Activity {
             startActivity(link != null && !Text.hasLetter(words) ? DoorActivity.read(this, link) : DoorActivity.word(this, words, l));
             finish();
         });
-        LinearLayout.LayoutParams op = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(46));
+        LinearLayout.LayoutParams op = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         op.topMargin = ui.dp(12);
         op.rightMargin = ui.dp(10);
         card.addView(open, op);
@@ -776,7 +777,7 @@ public class BubbleActivity extends Activity {
             fb.append(article);
             fb.setSpan(new android.text.style.ForegroundColorSpan(MainActivity.articleColor(article, ui.dark)), at, fb.length(), 0);
             fb.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD), at, fb.length(), 0);
-            fb.append(' ').append(word);
+            fb.append(' ').append(Ui.in(l.source, word));
         }
         from.setText(fb);
         Ui.bidi(from);
@@ -795,6 +796,7 @@ public class BubbleActivity extends Activity {
         results.addView(fromRow, fp);
         View also = head == null && link == null && l.source == Lang.DE ? other(l) : null;
         if (also != null) results.addView(also, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        Lookup own = Text.clean(l.query).contains(" ") && l.query.length() > 40 ? null : Lexicon.dictionary(l.query, l.source, true, 0);
         // only the languages chosen in Settings (Translations shown)
         for (Lookup.Result r : l.shownIn(store.shownTranslations())) {
             LinearLayout row = new LinearLayout(this);
@@ -807,17 +809,25 @@ public class BubbleActivity extends Activity {
             texts.addView(tag);
             final String text = MainActivity.shownText(l, r);
             TextView main = ui.text(text.length() > 60 ? 16 : 20, ui.text, Ui.REGULAR);
-            main.setText(text);
+            // a German noun with its article in its colour, as on the Translate page (Copy and Replace: the word alone, as it
+            // goes into a sentence, where the article may be another)
+            Nouns.Info noun = r.lang == Lang.DE ? ShownNoun.of(l, text, Lexicon.nouns()) : null;
+            main.setText(Ui.in(r.lang, noun == null ? text : MainActivity.withArticle(noun, Text.clean(text), ui)));
+            Ui.heading(main);
             main.setTextIsSelectable(true);
             Ui.bidi(main);
             texts.addView(main);
             View instead = link == null ? replace(r) : null;         // (the link would be gone from the text)
-            java.util.List<String> more = new java.util.ArrayList<>();
-            for (Lookup.Sense s : r.senses)
-                for (String t : s.terms) if (more.size() < 3 && !t.equalsIgnoreCase(r.text) && !more.contains(t)) more.add(t);
+            java.util.List<String> more = MoreWords.of(r, own);
             if (!more.isEmpty()) {
                 TextView m = ui.text(14, ui.sub, Ui.REGULAR);
-                m.setText(String.join(r.lang == Lang.FA ? "\u060C " : ", ", more));
+                android.text.SpannableStringBuilder mb = new android.text.SpannableStringBuilder();
+                for (String t : more) {
+                    if (mb.length() > 0) mb.append(r.lang == Lang.FA ? "\u060C " : ", ");
+                    Nouns.Info n = r.lang == Lang.DE ? ShownNoun.of(l, t, Lexicon.nouns()) : null;
+                    mb.append(n == null ? t : MainActivity.withArticle(n, Text.clean(t), ui));
+                }
+                m.setText(Ui.in(r.lang, mb));
                 Ui.bidi(m);
                 texts.addView(m);
             }
@@ -826,7 +836,8 @@ public class BubbleActivity extends Activity {
             // a speaker once the voice has answered, for each language it has (Persian too, when installed)
             if (voiceAnswered && Speech.has(r.lang)) {
                 ImageButton say = ui.iconButton(Icons.Kind.SPEAK, ui.sub, getString(R.string.speak_lang, r.lang.label));
-                say.setOnClickListener(v -> Speech.speak(this, r.text, r.lang));
+                String said = noun == null ? r.text : spoken(noun, Text.clean(text));
+                say.setOnClickListener(v -> Speech.speak(this, said, r.lang));
                 say.setPadding(ui.dp(14), ui.dp(14), ui.dp(14), ui.dp(14));   // 48dp, its icon as large as before
                 row.addView(say, new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
             }
@@ -851,6 +862,12 @@ public class BubbleActivity extends Activity {
         }
         if (cut && readable(all)) results.addView(reader(R.string.text_cut_reader, all), offeredAt());
         if (link != null) results.addView(reader(R.string.bubble_link_read, link), offeredAt());
+    }
+
+    /** "das Haus", "die Häuser": as it is shown (with two articles, the first). */
+    private static String spoken(Nouns.Info n, String word) {
+        String article = n.plural(word) ? "die" : n.articles().split(" / ")[0].trim();
+        return article.isEmpty() ? word : article + " " + n.afterArticle(word);
     }
 
     /** Under a translation: a button that uses it; none here (see {@link ReplaceActivity}). */

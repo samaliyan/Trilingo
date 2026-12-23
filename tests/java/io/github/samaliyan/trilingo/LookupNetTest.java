@@ -211,7 +211,7 @@ public final class LookupNetTest {
         word(Lang.DE, "Häusern", "noun", "houses", "", "خانه ها");
         word(Lang.DE, "Der Bus kommt heute nicht.", "", "The bus is not coming today.", "", "اتوبوس امروز نمی آید.");
         word(Lang.EN, "The bus is late again.", "", "", "Der Bus hat wieder Verspätung.", "اتوبوس دوباره دیر کرده است.");
-        word(Lang.DE, "Mechatroniker", "", "mechatronics engineer", "", "مکاترونیک");
+        word(Lang.DE, "Geomatiker", "", "geomatics engineer", "", "ژئوماتیک");
         // (a word no list has, which the service does not know either: given back, and its sound in Persian letters)
         word(Lang.DE, "blorfik", "", "blorfik", "", "بلورفیک");
         word(Lang.DE, "anzeihen", "", "anzeihen", "", "آنزیهن");
@@ -237,7 +237,7 @@ public final class LookupNetTest {
 
     static final String[] GOOGLE = {"answers", "late (5 s)", "never", "429", "500", "sign-in page", "empty", "half (429)", "half (hangs)"};
     static final String[] MEMORY = {"answers", "refuses", "late (6 s)"};
-    static final String[] WORDS = {"Haus", "خانه", "Gift", "anzeihen", "Häusern", "blorfik", "Mechatroniker", "Der Bus kommt heute nicht."};
+    static final String[] WORDS = {"Haus", "خانه", "Gift", "anzeihen", "Häusern", "blorfik", "Geomatiker", "Der Bus kommt heute nicht."};
 
     static Server google(String mode) {
         return (q, from, to, nth) -> {
@@ -495,8 +495,8 @@ public final class LookupNetTest {
             if (phone && (!g.equals("empty") || word.contains(" "))) ok(w.firstAt <= 2000, what + ": something after two seconds: " + w.steps);
             else if (m.equals("answers")) ok(w.firstAt <= 3600, what + ": something after four seconds: " + w.steps);
         }
-        if (word.equals("Mechatroniker") && (full || m.equals("answers"))) ok(w.last.startsWith("only a guess"), what + ": " + w.last);
-        if (word.equals("Mechatroniker") && service == Services.GOOGLE && !full && !g.startsWith("half") && m.equals("refuses"))
+        if (word.equals("Geomatiker") && (full || m.equals("answers"))) ok(w.last.startsWith("only a guess"), what + ": " + w.last);
+        if (word.equals("Geomatiker") && service == Services.GOOGLE && !full && !g.startsWith("half") && m.equals("refuses"))
             eq(g.equals("429") ? "wants a pause" : "no answer", w.last, what + ": the phone's echo says nothing about the word");
         if (word.equals("anzeihen") && (full || m.equals("answers"))) ok(w.last.contains("for anziehen"), what + ": " + w.last);
         for (Lookup l : w.saved) ok(l.results.size() == 2, what + ": half an answer is not kept");
@@ -711,7 +711,7 @@ public final class LookupNetTest {
         word(Lang.DE, "bräsig", "", "stodgy", "", "کسل");
         word(Lang.DE, "Wembley", "", "Wembley", "", "ومبلی");
         word(Lang.DE, "kumm", "", "kumm", "", "کوم");
-        String[][] all = {{"bräsig", "only a guess"}, {"Mechatroniker", "only a guess"}, {"kumm", "not a word"}, {"blorfik", "not a word"}};
+        String[][] all = {{"bräsig", "only a guess"}, {"Geomatiker", "only a guess"}, {"kumm", "not a word"}, {"blorfik", "not a word"}};
         for (String[] a : all) {
             Watch w = look(a[0], google("429"), memory("answers"), false);
             ok(w.last.startsWith(a[1]), a[0] + " from the backup: " + w.steps);
@@ -721,7 +721,7 @@ public final class LookupNetTest {
         // Google explains every word it knows: without that a small word is not translated, a name is shown as a guess
         w = look("bräsig", google("answers"), memory("answers"), false);
         ok(w.last.startsWith("not a word"), "Google without an explanation: " + w.steps);
-        w = look("Mechatroniker", google("answers"), memory("answers"), false);
+        w = look("Geomatiker", google("answers"), memory("answers"), false);
         ok(w.last.startsWith("only a guess"), "typed with a capital, nothing near: " + w.steps);
     }
 

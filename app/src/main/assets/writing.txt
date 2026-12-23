@@ -101,7 +101,7 @@
 = Mina
 
 # de-a1-class-ankunft | de | A1 | message | 10 | 25 | Pick me up at the station | بیا ایستگاه دنبالم
-> Sie besuchen am Freitag Ihren Freund Tobias in Leipzig. Sie sind schon im Zug, aber der Zug hat Verspätung. Schreiben Sie Tobias eine Nachricht.
+> Sie besuchen heute Ihren Freund Tobias in Leipzig. Sie sind schon im Zug, aber der Zug hat Verspätung. Schreiben Sie Tobias eine Nachricht.
 - Wann kommen Sie jetzt an?	حالا کی می‌رسید؟	(ankommen|komme|ankomme|Zug|da|später|erst) + (@time|Minuten|Stunde|Stunden) + (@me|ankommen|Zug)|@me + @time + (bei dir|da|ankommen|dort|Bahnhof|kommen|sein|Leipzig)|(Minuten|Stunde|Stunden) + (später|zu spät|Verspätung)|@time + ankommen
 - Bitten Sie Tobias, Sie abzuholen.	از توبیاس بخواهید دنبالتان بیاید.	abholen|(holst|hol|holen) + (mich|ab)|(kommst|komm|kommen) + Bahnhof + @you|@you + (Bahnhof|holen|kommen|mitnehmen|Auto) + (@ask|bitte)
 - Wo warten Sie?	کجا منتظر می‌مانید؟	@me + (warten|stehen|bin|treffen|sitzen) + (Gleis|Ausgang|Eingang|Café|Bahnhof|vor|Halle|Taxi|Haltestelle|Kiosk|am|im|dort|hier|beim|Bahnsteig)|@me + (Bäckerei|Bank|Kiosk|Halle|Haupteingang|Parkplatz|Wartesaal|McDonald's|draußen|drinnen|oben|unten) + (warten|bin|stehe|sitzen|setzen|treffen)

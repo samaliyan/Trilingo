@@ -57,7 +57,11 @@ final class TodayCard extends LinearLayout implements DueCount.Listener {
     /** What is known now is shown at once; the rest follows. */
     void show() {
         if (last != null && lastFor.equals(key())) draw(last);
-        else if (Store.notebookLoaded()) draw(new TodaySteps(begun()));
+        else if (Store.notebookLoaded()) {
+            TodaySteps t = new TodaySteps(begun());
+            // (nobody who has a learning plan is invited to begin: the card waits until the plan is read)
+            if (t.line != TodaySteps.Line.INVITE || !new java.io.File(a.getFilesDir(), "course.json").exists()) draw(t);
+        }
         else if (!Store.history(a).items().isEmpty() || classLektion() > 0) {
             // (the saved words are being read: the page is drawn again with them)
             TodaySteps.Known k = new TodaySteps.Known();
@@ -221,6 +225,15 @@ final class TodayCard extends LinearLayout implements DueCount.Listener {
                 Course.WordState s = course.state(Lang.DE, f);
                 k.lektionToday |= s != null && s.introduced > 0 && Progress.day(s.introduced) == Progress.day(now) && ClassPlan.fits(w, s.word);
             }
+        }
+        // what was learned today stays ticked when another Lektion is looked at later in the day
+        android.content.SharedPreferences p = a.getSharedPreferences("today", Activity.MODE_PRIVATE);
+        long day = Progress.day(now);
+        if (k.lektionToday) {
+            if (p.getLong("day", 0) != day || p.getInt("lektion", 0) != k.lektion) p.edit().putLong("day", day).putInt("lektion", k.lektion).apply();
+        } else if (p.getLong("day", 0) == day && ClassBook.byNumber(book, p.getInt("lektion", 0)) != null) {
+            k.lektion = p.getInt("lektion", 0);
+            k.lektionToday = true;
         }
         k.lektion = TodaySteps.lektion(book, k.lektion, k.lektionToday, w -> ClassActivity.status(course, nb, w), gp::done,
                 w -> ClassPlan.taken(course, w));

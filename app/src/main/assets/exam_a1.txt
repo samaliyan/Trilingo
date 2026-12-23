@@ -1,0 +1,1399 @@
+// Own practice texts in the form of a German A1 exam (listening, reading, writing, speaking). Not an official test: every
+// text, question and explanation is the app's own; the people, shops and streets are made up. Format: see Exam.java.
+//   ## 1                          a set (1, 2, 3 …)
+//   == H1                         a part: H1 H2 H3 listening, L1 L2 L3 reading, W1 the form, W2 the message, S1 S2 S3 speaking
+//   * title                       an item (in German); S2, S3: * topic | word
+//   : speaker | sentence(s)       said by the voice (H)
+//   | text                        a line of a text to read (L, W1)
+//   a line / line                 the two offers of L2, lines separated by /; b the same
+//   ? question                    H1 H3: a question; H2 L1 L3: a statement; L2: the learner's situation
+//   - wrong / + right             the three answers in the order they are shown (H1, H3)
+//   = richtig | falsch | a | b    the answer of the other questions
+//   fa … / en …                   why, in Persian and English
+//   g label | value               W1: a field that is filled in already
+//   f label | answers (;) | Persian | English     W1: a field to fill in
+//   task id                       W2: the task of writing.txt
+//   k word                        S1: a word to talk about (several)
+//   m German | Persian | English  S: a model sentence (S2: the question, the answer; S3: the request, the reaction)
+
+## 1
+
+== H1
+* Im Geschäft
+: Kundin | Entschuldigung, was kostet die Tasche hier?
+: Verkäufer | Die rote? Die kostet vierzig Euro.
+: Kundin | Das ist zu teuer. Und die blaue?
+: Verkäufer | Die blaue kostet nur fünfundzwanzig Euro.
+: Kundin | Gut, die nehme ich.
+? Wie viel bezahlt die Frau?
++ 25 Euro
+- 40 Euro
+- 65 Euro
+fa کیف قرمز چهل یورو است و برای او گران است. کیف آبی را برمی‌دارد: «nur fünfundzwanzig Euro».
+en The red bag costs 40 euros, which is too much for her. She takes the blue one: “nur fünfundzwanzig Euro”.
+
+* Am Telefon
+: Mann | Hallo Nina, gehen wir am Samstag ins Kino?
+: Nina | Ins Kino? Das Wetter ist so schön. Ich möchte lieber schwimmen gehen.
+: Mann | Gute Idee! Treffen wir uns vor dem Schwimmbad?
+: Nina | Nein, besser an der Haltestelle. Dann fahren wir zusammen mit dem Bus.
+: Mann | Gut, bis Samstag!
+? Wo treffen sich die zwei?
+- Vor dem Kino
++ An der Haltestelle
+- Vor dem Schwimmbad
+fa مرد جلوی استخر را پیشنهاد می‌کند، اما نینا می‌گوید: «Nein, besser an der Haltestelle». مرد هم قبول می‌کند.
+en The man suggests the swimming pool, but Nina says “Nein, besser an der Haltestelle”, and he agrees.
+
+* Anruf beim Arzt
+: Frau | Praxis Doktor Brandt, guten Tag.
+: Herr Aydin | Guten Tag, Aydin ist mein Name. Ich brauche einen Termin. Geht es heute?
+: Frau | Heute leider nicht. Morgen um neun?
+: Herr Aydin | Da arbeite ich. Geht es auch am Nachmittag?
+: Frau | Ja, morgen um halb vier.
+: Herr Aydin | Das passt gut. Danke!
+? Wann ist der Termin?
+- Heute um 15.30 Uhr
+- Morgen um 9 Uhr
++ Morgen um 15.30 Uhr
+fa امروز وقت ندارند و فردا ساعت نه آقای آیدین سر کار است. قرار می‌شود فردا «um halb vier»، یعنی سه و نیم، نه چهار و نیم.
+en Today is not possible, and at nine tomorrow Mr Aydin is working. They agree on “morgen um halb vier”: half past three, not half past four.
+
+* Im Büro
+: Mann | Entschuldigung, wo finde ich Frau Keller?
+: Kollegin | Ihr Büro ist im dritten Stock, Zimmer zwölf.
+: Mann | Im dritten Stock. Danke!
+: Kollegin | Moment, Frau Keller macht gerade Pause. Sie ist unten in der Kantine.
+: Mann | Ah, in der Kantine. Vielen Dank!
+? Wo ist Frau Keller jetzt?
++ In der Kantine
+- In ihrem Zimmer
+- Im dritten Stock
+fa دفتر خانم کلر در طبقه‌ی سوم است، ولی او الان آنجا نیست. وقت استراحت اوست: «Sie ist unten in der Kantine».
+en Her office is on the third floor, but she is not there now. She is having a break: “Sie ist unten in der Kantine”.
+
+* Die Party
+: Frau | Jan, du kommst doch morgen zu meiner Party?
+: Jan | Ja, gern! Was soll ich mitbringen? Einen Salat?
+: Frau | Salat habe ich schon. Kannst du einen Kuchen backen?
+: Jan | Backen kann ich nicht, aber ich kaufe einen.
+: Frau | Super!
+? Was bringt Jan mit?
+- Einen Salat
+- Etwas zu trinken
++ Einen Kuchen
+fa سالاد هست. یان کیک پختن بلد نیست، ولی یکی می‌خرد: «ich kaufe einen». منظور از einen همان Kuchen است.
+en There is a salad already. Jan cannot bake, but he will buy a cake: “ich kaufe einen”; einen stands for Kuchen.
+
+* Die Reise
+: Frau | Fährst du morgen mit dem Auto nach Köln?
+: Mann | Nein, mein Auto ist kaputt.
+: Frau | Dann nimm doch den Bus.
+: Mann | Morgen ist Sonntag, da fährt kein Bus. Ich nehme den Zug.
+: Frau | Gut, dann gute Reise!
+? Wie kommt der Mann nach Köln?
+- Mit dem Bus
++ Mit dem Zug
+- Mit dem Auto
+fa ماشینش خراب است و یکشنبه‌ها اتوبوس نیست. برای همین می‌گوید: «Ich nehme den Zug».
+en His car has broken down and there is no bus on Sundays, so he says: “Ich nehme den Zug”.
+
+== H2
+* Im Supermarkt
+: Ansage | Liebe Kundinnen und Kunden, heute sind unsere Äpfel im Angebot: Ein Kilo kostet nur einen Euro neunzig. Sie finden die Äpfel am Eingang, neben dem Brot.
+? Die Äpfel sind heute billig.
+= richtig
+fa عبارت «im Angebot» یعنی جنس حراج است، و «nur» هم نشان می‌دهد که قیمت پایین است.
+en “Im Angebot” means on special offer, and “nur” shows that the price is low.
+
+* Am Bahnhof
+: Ansage | Achtung an Gleis sieben! Der Zug nach Hannover, Abfahrt zehn Uhr zwanzig, kommt heute zwanzig Minuten später.
+? Der Zug nach Hannover fährt heute um 10.20 Uhr ab.
+= falsch
+fa ساعت ده و بیست دقیقه زمان عادی حرکت است. امروز قطار بیست دقیقه دیرتر می‌آید: «zwanzig Minuten später».
+en 10.20 is the normal time. Today the train comes “zwanzig Minuten später”, twenty minutes later.
+
+* Im Reisebus
+: Ansage | Liebe Fahrgäste, wir machen jetzt eine Pause von dreißig Minuten. Sie können hier etwas essen und auf die Toilette gehen. Um elf Uhr fahren wir weiter. Bitte seien Sie pünktlich!
+? Die Fahrgäste haben eine halbe Stunde Pause.
+= richtig
+fa عبارت «dreißig Minuten» یعنی سی دقیقه و این همان «eine halbe Stunde» (نیم ساعت) است.
+en “Dreißig Minuten” is thirty minutes, the same as “eine halbe Stunde”.
+
+* Im Museum
+: Ansage | Liebe Gäste, unser Museum schließt in fünfzehn Minuten. Bitte holen Sie jetzt Ihre Jacken und Taschen. Morgen sind wir ab neun Uhr wieder für Sie da.
+? Morgen ist das Museum geschlossen.
+= falsch
+fa موزه امروز تا یک ربع دیگر می‌بندد، اما فردا باز است: «Morgen sind wir ab neun Uhr wieder für Sie da».
+en The museum closes in fifteen minutes today, but it is open tomorrow: “Morgen sind wir ab neun Uhr wieder für Sie da”.
+
+== H3
+* Nachricht von Lena
+: Lena | Hallo Karim, hier ist Lena. Ich bin noch im Büro und komme ein bisschen später. Der Film beginnt um acht. Kauf bitte schon die Karten! Wir treffen uns um Viertel vor acht am Eingang. Bis dann!
+? Was soll Karim machen?
++ Die Karten kaufen
+- Lena im Büro abholen
+- Zu Hause auf Lena warten
+fa لنا از کریم خواهش می‌کند: «Kauf bitte schon die Karten!». قرارشان هم جلوی ورودی است، نه در دفتر یا خانه.
+en Lena asks him: “Kauf bitte schon die Karten!” They meet at the entrance, not at the office or at home.
+
+* Nachricht vom Autohaus
+: Mann | Guten Tag, Frau Sommer, hier ist das Autohaus Berger. Ihr Auto ist fertig. Sie können es heute bis achtzehn Uhr abholen. Oder kommen Sie morgen, am Samstag. Da haben wir aber nur bis dreizehn Uhr geöffnet. Auf Wiederhören!
+? Bis wann kann Frau Sommer am Samstag kommen?
+- Bis 12 Uhr
++ Bis 13 Uhr
+- Bis 18 Uhr
+fa ساعت هجده مال امروز است. درباره‌ی شنبه می‌گوید: «nur bis dreizehn Uhr»، یعنی فقط تا یک بعدازظهر.
+en Six o’clock is for today. About Saturday he says “nur bis dreizehn Uhr”: only until one in the afternoon.
+
+* Nachricht von Paul
+: Paul | Hallo Mama, hier ist Paul. Ich bin jetzt in Hamburg. Mein Handy ist kaputt, ich telefoniere vom Hotel aus. Das Hotel ist sehr gut, und mein Zimmer ist groß und ruhig. Morgen besuche ich Onkel Peter. Bis bald!
+? Was ist Pauls Problem?
+- Das Hotel ist schlecht.
+- Das Zimmer ist laut.
++ Das Handy ist kaputt.
+fa هتل خوب و اتاق بزرگ و آرام است. تنها مشکل این است: «Mein Handy ist kaputt». برای همین از تلفن هتل زنگ می‌زند.
+en The hotel is good and the room is big and quiet. The one problem is “Mein Handy ist kaputt”, so he phones from the hotel.
+
+* Nachricht vom Zahnarzt
+: Frau | Guten Tag, Herr Novak, hier ist die Zahnarztpraxis Doktor Lang. Ihr Termin am Montag geht leider nicht, Doktor Lang ist krank. Am Mittwoch haben wir geschlossen. Können Sie am Donnerstag um zehn Uhr kommen? Bitte rufen Sie uns an.
+? Wann soll Herr Novak kommen?
+- Am Montag
+- Am Mittwoch
++ Am Donnerstag
+fa دوشنبه دکتر مریض است و چهارشنبه مطب بسته است. منشی می‌پرسد: «Können Sie am Donnerstag um zehn Uhr kommen?».
+en On Monday the dentist is ill, and on Wednesday the practice is closed. She asks: “Können Sie am Donnerstag um zehn Uhr kommen?”
+
+* Nachricht von Ben
+: Ben | Hallo Sofia, hier ist Ben. Am Sonntag wollten wir wandern, aber es regnet das ganze Wochenende. Und das Museum ist im Moment geschlossen. Komm doch zu mir! Wir kochen zusammen etwas Leckeres. Ruf mich bitte an!
+? Was möchte Ben am Sonntag machen?
+- In den Bergen wandern
++ Zu Hause kochen
+- Ins Museum gehen
+fa پیاده‌روی به‌خاطر باران نمی‌شود و موزه هم بسته است. بن سوفیا را به خانه‌اش دعوت می‌کند: «Wir kochen zusammen».
+en Hiking is off because of the rain, and the museum is closed. Ben invites Sofia to his place: “Wir kochen zusammen”.
+
+== L1
+* E-Mail an Eva
+| Liebe Eva,
+| wie geht es dir? Ich habe eine neue Wohnung! Sie ist im zweiten Stock und hat drei Zimmer und einen Balkon. Die Küche ist klein, aber sehr hell.
+| Am Samstag ist der Umzug. Hast du Zeit? Ich brauche Hilfe mit den Möbeln. Mein Bruder kommt auch, er hat ein großes Auto. Danach essen wir alle zusammen Pizza.
+| Liebe Grüße
+| Daria
+? Die neue Wohnung hat einen Balkon.
+= richtig
+fa داریا درباره‌ی آپارتمان تازه‌اش می‌نویسد: «Sie … hat drei Zimmer und einen Balkon».
+en Daria writes about her new flat: “Sie … hat drei Zimmer und einen Balkon”.
+? Die Küche ist groß und hell.
+= falsch
+fa آشپزخانه روشن است، ولی بزرگ نیست: «Die Küche ist klein, aber sehr hell».
+en The kitchen is bright, but it is not big: “Die Küche ist klein, aber sehr hell”.
+? Eva soll am Samstag helfen.
+= richtig
+fa شنبه روز اسباب‌کشی است. داریا از اوا می‌پرسد «Hast du Zeit?» و می‌نویسد «Ich brauche Hilfe».
+en Saturday is moving day. Daria asks Eva “Hast du Zeit?” and writes “Ich brauche Hilfe”.
+
+* E-Mail an die Sprachschule
+| Sehr geehrter Herr Moser,
+| seit zwei Monaten lerne ich Deutsch in Ihrem Kurs. Nächste Woche kann ich leider nicht kommen, denn meine Eltern besuchen mich. Sie waren noch nie in Deutschland, und ich möchte ihnen die Stadt zeigen.
+| Können Sie mir bitte die Hausaufgaben per E-Mail schicken?
+| Vielen Dank und freundliche Grüße
+| Amir Rahimi
+? Amir fährt nächste Woche zu seinen Eltern.
+= falsch
+fa برعکس است: پدر و مادرش پیش او می‌آیند، «meine Eltern besuchen mich».
+en It is the other way round: his parents come to see him, “meine Eltern besuchen mich”.
+? Amir möchte zu Hause Aufgaben für den Kurs machen.
+= richtig
+fa امیر تکلیف‌ها را می‌خواهد: «Können Sie mir bitte die Hausaufgaben per E-Mail schicken?».
+en Amir asks for the homework: “Können Sie mir bitte die Hausaufgaben per E-Mail schicken?”
+
+== L2
+* Essen am Abend
+? Es ist Sonntag, 19 Uhr. Sie möchten warm essen.
+a Café Blume / Frühstück, Kaffee und Kuchen / Jeden Tag von 8 bis 17 Uhr
+b Restaurant Roma / Pizza, Nudeln und Suppen / Dienstag bis Sonntag von 17 bis 23 Uhr
+= b
+fa کافه ساعت پنج عصر می‌بندد و غذای گرم ندارد. رستوران یکشنبه‌ها تا ساعت یازده شب باز است و غذای گرم دارد.
+en The café closes at five and has no hot meals. The restaurant is open on Sundays until eleven at night and serves hot food.
+
+* Eine Wohnung
+? Sie wohnen allein und suchen eine Wohnung. Sie können 500 Euro im Monat bezahlen.
+a Kleine Wohnung, ein Zimmer / 35 Quadratmeter, mit Küche und Bad / 480 Euro im Monat
+b Schöne Wohnung für Familien / vier Zimmer, Balkon und Garten / 1100 Euro im Monat
+= a
+fa آپارتمان a یک‌اتاقه است و ماهی چهارصد و هشتاد یورو، یعنی کمتر از پانصد یورو. آپارتمان b بزرگ و خیلی گران‌تر است.
+en Flat a has one room and costs 480 euros a month, less than 500. Flat b is big and much more expensive.
+
+* Deutsch lernen
+? Sie arbeiten bis 17 Uhr. Danach möchten Sie Deutsch lernen.
+a Sprachschule am Park / Deutsch A1, jeden Vormittag / Montag bis Freitag, 9 bis 12 Uhr
+b Deutsch nach der Arbeit / Kurse für Anfänger / Dienstag und Donnerstag, 18.30 bis 20 Uhr
+= b
+fa کلاس a صبح‌هاست و آن موقع سر کار هستید. کلاس b بعد از کار، از ساعت شش و نیم عصر شروع می‌شود.
+en Course a is in the morning, when you are at work. Course b starts at 6.30 in the evening, after work.
+
+* Das Fahrrad
+? Ihr Fahrrad ist kaputt. Sie brauchen es morgen wieder.
+a Radladen Wolf / Wir reparieren Ihr Rad in einem Tag / Bringen Sie es einfach zu uns
+b Mit dem Rad durch die Stadt / Wir vermieten neue Fahrräder / Ein Tag nur 12 Euro
+= a
+fa فروشگاه a دوچرخه را تعمیر می‌کند (reparieren). آگهی b فقط دوچرخه کرایه می‌دهد (vermieten).
+en Shop a repairs bicycles (reparieren). Offer b only rents them out (vermieten).
+
+* Nach München
+? Sie möchten mit dem Zug nach München fahren und nicht viel bezahlen.
+a Hotels in München / Zimmer im Zentrum ab 60 Euro / Frühstück ist inklusive
+b Mit der Bahn durch Deutschland / Fahrkarten ab 19 Euro / Kinder fahren kostenlos
+= b
+fa کلمه‌ی Bahn یعنی راه‌آهن، و آگهی b بلیت قطار ارزان دارد. آگهی a درباره‌ی هتل است، نه سفر.
+en Bahn is the railway, and offer b has cheap train tickets. Offer a is about hotels, not about the journey.
+
+== L3
+* An einer Arztpraxis
+| Heute ist die Praxis geschlossen.
+| Wir sind am Mittwoch von 8 bis 12 Uhr wieder für Sie da.
+? In dieser Praxis kann man heute zum Arzt gehen.
+= falsch
+fa روی در نوشته‌اند «Heute ist die Praxis geschlossen»، یعنی مطب امروز بسته است.
+en The sign says “Heute ist die Praxis geschlossen”: it is closed today.
+
+* Am Supermarkt
+| Tiere dürfen leider nicht in den Supermarkt.
+| Danke!
+? Ihr Hund muss vor der Tür warten.
+= richtig
+fa سگ هم یک Tier (حیوان) است و حیوان‌ها اجازه ندارند داخل بیایند: «dürfen … nicht».
+en A dog is a Tier, an animal, and animals are not allowed in: “dürfen … nicht”.
+
+* An der Haltestelle
+| Am Samstag und Sonntag fährt hier kein Bus.
+| Bitte gehen Sie zur Haltestelle am Bahnhof.
+? Am Wochenende fährt der Bus am Bahnhof ab.
+= richtig
+fa شنبه و یکشنبه همان Wochenende (آخر هفته) است. آن روزها باید به ایستگاه کنار راه‌آهن رفت.
+en Saturday and Sunday are the Wochenende, the weekend. On those days you go to the stop at the station.
+
+* In der Sprachschule
+| Raum 12 ist heute geschlossen.
+| Der Kurs von Frau Albers ist in Raum 14.
+? Der Kurs von Frau Albers ist heute in Raum 12.
+= falsch
+fa اتاق ۱۲ بسته است و کلاس امروز در اتاق ۱۴ است: «in Raum 14».
+en Room 12 is closed, and the course is in room 14 today: “in Raum 14”.
+
+* Im Restaurant
+| Bitte hier nicht rauchen.
+| Rauchen können Sie im Garten.
+? Man darf an allen Tischen im Restaurant rauchen.
+= falsch
+fa در رستوران سیگار کشیدن ممنوع است: «Bitte hier nicht rauchen». فقط در باغ اجازه دارید.
+en Smoking is not allowed inside: “Bitte hier nicht rauchen”. You may smoke only in the garden.
+
+== W1
+* Anmeldung zum Schwimmkurs
+| Ihr Freund Karim Haddad möchte schwimmen lernen. Er ist am 14. März 1998 in Aleppo geboren.
+| Karim wohnt in der Gartenstraße 8 in 50674 Köln. Er arbeitet als Koch in einem Restaurant.
+| Er möchte den Kurs bar bezahlen.
+g Vorname | Karim
+f Familienname | Haddad | نام خانوادگی است. Vorname نام کوچک است و Familienname نام خانوادگی. | The family name: Vorname is the first name, Familienname the family name.
+f Geburtsdatum | 14.3.1998;14. März 1998;14.3.98 | تاریخ تولد است: در آلمانی اول روز، بعد ماه و بعد سال را می‌نویسند. | The date of birth: in German first the day, then the month, then the year.
+f Geburtsort | Aleppo | محل تولد است: «in Aleppo geboren». کلن شهری است که حالا آنجا زندگی می‌کند. | The place of birth: “in Aleppo geboren”. Cologne is where he lives now.
+g Straße, Hausnummer | Gartenstraße 8
+g Postleitzahl, Ort | 50674 Köln
+f Beruf | Koch;Koch in einem Restaurant | شغل است: «Er arbeitet als Koch»، یعنی آشپز است. | The job: “Er arbeitet als Koch”.
+f Zahlung (bar / mit Karte) | bar;in bar | نقد می‌پردازد: «möchte den Kurs bar bezahlen». | He pays cash: “möchte den Kurs bar bezahlen”.
+
+== W2
+task de-a1-class-ankunft
+
+== S1
+* Sich vorstellen
+k Name
+k Alter
+k Land
+k Wohnort
+k Sprachen
+k Beruf
+k Hobby
+m Guten Tag! Ich heiße Mehran Karimi. | روز بخیر! اسم من مهران کریمی است. | Hello! My name is Mehran Karimi.
+m Ich bin 34 Jahre alt. | سی و چهار سال دارم. | I am 34 years old.
+m Ich komme aus dem Iran. | اهل ایران هستم. | I come from Iran.
+m Ich wohne in Berlin. | در برلین زندگی می‌کنم. | I live in Berlin.
+m Ich spreche Persisch und Englisch und lerne Deutsch. | فارسی و انگلیسی حرف می‌زنم و آلمانی یاد می‌گیرم. | I speak Persian and English and I am learning German.
+m Ich bin Elektriker von Beruf. | شغلم برق‌کار است. | I am an electrician by trade.
+m In meiner Freizeit spiele ich gern Fußball. | در وقت آزادم دوست دارم فوتبال بازی کنم. | In my free time I like playing football.
+
+* Buchstabieren und Nummer sagen
+k Familienname buchstabieren
+k Telefonnummer sagen
+m Mein Familienname ist Karimi: K, A, R, I, M, I. | نام خانوادگی من کریمی است. | My family name is Karimi: K, A, R, I, M, I.
+m Meine Telefonnummer ist null, drei, null, zwei, drei, eins, zwei, fünf, null, eins, vier. | شماره‌ی تلفنم صفر، سه، صفر، دو، سه، یک، دو، پنج، صفر، یک، چهار است. | My phone number is zero, three, zero, two, three, one, two, five, zero, one, four.
+
+== S2
+* Essen und Trinken | Frühstück
+m Was essen Sie zum Frühstück? | صبحانه چه می‌خورید؟ | What do you have for breakfast?
+m Ich esse Brot mit Käse und trinke Tee. | نان و پنیر می‌خورم و چای می‌نوشم. | I have bread and cheese and drink tea.
+* Essen und Trinken | Obst
+m Essen Sie gern Obst? | میوه دوست دارید؟ | Do you like fruit?
+m Ja, ich esse jeden Tag einen Apfel. | بله، هر روز یک سیب می‌خورم. | Yes, I eat an apple every day.
+* Essen und Trinken | Restaurant
+m Gehen Sie oft ins Restaurant? | زیاد به رستوران می‌روید؟ | Do you often go to a restaurant?
+m Nein, ich koche lieber zu Hause. | نه، ترجیح می‌دهم در خانه آشپزی کنم. | No, I prefer to cook at home.
+* Wohnen | Zimmer
+m Wie viele Zimmer hat Ihre Wohnung? | آپارتمان شما چند اتاق دارد؟ | How many rooms does your flat have?
+m Sie hat zwei Zimmer und eine Küche. | دو اتاق و یک آشپزخانه دارد. | It has two rooms and a kitchen.
+* Wohnen | Nachbarn
+m Wie sind Ihre Nachbarn? | همسایه‌هایتان چطورند؟ | What are your neighbours like?
+m Meine Nachbarn sind sehr nett. | همسایه‌هایم خیلی مهربان‌اند. | My neighbours are very nice.
+* Wohnen | Balkon
+m Haben Sie einen Balkon? | بالکن دارید؟ | Do you have a balcony?
+m Ja, ich habe einen Balkon mit vielen Blumen. | بله، یک بالکن پر از گل دارم. | Yes, I have a balcony with lots of flowers.
+
+== S3
+* Bitten und antworten | Wasser
+m Kann ich bitte ein Glas Wasser haben? | می‌شود لطفاً یک لیوان آب به من بدهید؟ | Can I have a glass of water, please?
+m Ja, natürlich. Hier, bitte. | بله، حتماً. بفرمایید. | Yes, of course. Here you are.
+* Bitten und antworten | Fenster
+m Es ist kalt. Können Sie bitte das Fenster schließen? | هوا سرد است. می‌شود لطفاً پنجره را ببندید؟ | It is cold. Could you please close the window?
+m Ja, gern. Das mache ich. | بله، با کمال میل. الان می‌بندم. | Yes, of course. I’ll do that.
+* Bitten und antworten | Wörterbuch
+m Haben Sie vielleicht ein Wörterbuch für mich? | می‌شود یک فرهنگ لغت به من بدهید؟ | Do you have a dictionary for me, perhaps?
+m Nein, tut mir leid. Ich habe auch kein Wörterbuch. | نه، متأسفم. من هم فرهنگ لغت ندارم. | No, I’m sorry. I don’t have a dictionary either.
+* Bitten und antworten | Uhr
+m Entschuldigung, wie spät ist es bitte? | ببخشید، ساعت چند است؟ | Excuse me, what time is it, please?
+m Es ist Viertel nach zehn. | ساعت ده و ربع است. | It is quarter past ten.
+
+## 2
+
+== H1
+* Im Deutschkurs
+: Elena | Hallo, ich bin Elena. Bist du neu im Kurs?
+: Tarek | Ja, ich heiße Tarek. Woher kommst du, Elena? Aus Spanien?
+: Elena | Nein, aus Griechenland. Und du?
+: Tarek | Ich komme aus Ägypten. Aber ich wohne schon zwei Jahre hier.
+: Elena | Ah! Dein Deutsch ist sehr gut.
+? Woher kommt Elena?
+- Aus Spanien
+- Aus Ägypten
++ Aus Griechenland
+fa طارق حدس می‌زند که النا اهل اسپانیا است، ولی النا جواب می‌دهد: «Nein, aus Griechenland». خود طارق اهل مصر است.
+en Tarek guesses Spain, but Elena answers “Nein, aus Griechenland”. Egypt is where Tarek comes from.
+
+* Im Café
+: Kellnerin | Guten Tag, was möchten Sie?
+: Gast | Ich nehme die Suppe und ein Wasser, bitte.
+: Kellnerin | Suppe haben wir heute leider nicht mehr. Möchten Sie einen Salat oder ein Käsebrot?
+: Gast | Dann nehme ich das Käsebrot.
+: Kellnerin | Gern. Und das Wasser kommt sofort.
+? Was isst der Gast?
++ Ein Käsebrot
+- Einen Salat
+- Eine Suppe
+fa سوپ تمام شده است. از بین سالاد و نان و پنیر، مشتری می‌گوید: «Dann nehme ich das Käsebrot».
+en There is no soup left. Offered a salad or a cheese sandwich, the guest says: “Dann nehme ich das Käsebrot”.
+
+* Der Sport
+: Frau | Spielst du am Freitag mit uns Fußball?
+: Mann | Am Freitag habe ich Deutschkurs. Spielt ihr auch am Sonntag?
+: Frau | Nein, aber am Samstag um drei Uhr.
+: Mann | Samstag ist gut. Da komme ich gern.
+? Wann spielt der Mann Fußball?
+- Am Freitag
++ Am Samstag
+- Am Sonntag
+fa جمعه کلاس آلمانی دارد و یکشنبه بازی نیست. مرد می‌گوید: «Samstag ist gut».
+en On Friday he has his German course, and on Sunday they do not play. He says: “Samstag ist gut”.
+
+* Das Foto
+: Frau | Ist das deine Schwester auf dem Foto?
+: Mann | Nein, das ist meine Frau. Und das Baby ist unsere Tochter.
+: Frau | Schön! Und der alte Mann?
+: Mann | Das ist mein Opa. Mein Bruder ist nicht auf dem Foto. Er hat das Foto gemacht.
+? Wer hat das Foto gemacht?
+- Der Opa
+- Die Schwester
++ Der Bruder
+fa مرد می‌گوید برادرش در عکس نیست، چون خودش عکس را گرفته است: «Er hat das Foto gemacht».
+en The man says his brother is not in the picture because he took it: “Er hat das Foto gemacht”.
+
+* Am Schalter
+: Mann | Guten Tag, eine Fahrkarte nach Bremen, bitte. Was kostet das?
+: Frau | Der schnelle Zug kostet achtunddreißig Euro. Er braucht eine Stunde.
+: Mann | Und der andere Zug?
+: Frau | Der kostet achtzehn Euro, aber er braucht zwei Stunden.
+: Mann | Ich habe viel Zeit. Ich nehme den billigen.
+? Was kostet die Fahrkarte?
+- 8 Euro
++ 18 Euro
+- 38 Euro
+fa مرد وقت زیاد دارد و قطار ارزان‌تر را می‌گیرد: «achtzehn Euro». قطار سریع سی و هشت یورو می‌شد.
+en He has plenty of time and takes the cheap train: “achtzehn Euro”. The fast train would be 38 euros.
+
+* Der Anruf
+: Chefin | Guten Morgen, Herr Popescu. Sind Sie wieder gesund?
+: Herr Popescu | Nein, leider nicht.
+: Chefin | Haben Sie noch Kopfschmerzen?
+: Herr Popescu | Nein, der Kopf und der Bauch tun nicht mehr weh. Aber mein Hals tut noch sehr weh.
+: Chefin | Dann bleiben Sie bitte zu Hause. Gute Besserung!
+? Was tut Herrn Popescu heute weh?
++ Der Hals
+- Der Kopf
+- Der Bauch
+fa سر و شکمش دیگر درد نمی‌کنند («nicht mehr»). فقط گلودرد دارد: «mein Hals tut noch sehr weh».
+en His head and stomach do not hurt any more (“nicht mehr”). Only his throat does: “mein Hals tut noch sehr weh”.
+
+== H2
+* Im Supermarkt
+: Ansage | Liebe Kundinnen und Kunden, es ist jetzt zehn vor acht. Unser Supermarkt schließt um acht Uhr. Bitte gehen Sie jetzt zur Kasse. Vielen Dank und einen schönen Abend!
+? Man kann noch eine Stunde einkaufen.
+= falsch
+fa ساعت ده دقیقه به هشت است و فروشگاه ساعت هشت می‌بندد. پس فقط ده دقیقه مانده است.
+en It is ten to eight and the shop closes at eight, so only ten minutes are left.
+
+* Am Flughafen
+: Ansage | Eine Information für alle Fluggäste nach Wien: Ihr Flugzeug steht heute nicht an Ausgang sechs. Bitte gehen Sie jetzt alle zu Ausgang neun. Vielen Dank!
+? Das Flugzeug nach Wien steht heute an Ausgang neun.
+= richtig
+fa هواپیما امروز کنار خروجی شش نیست. مسافران وین باید به خروجی نه بروند: «zu Ausgang neun».
+en The plane is not at gate six today. The passengers to Vienna have to go to gate nine: “zu Ausgang neun”.
+
+* Im Kaufhaus
+: Ansage | Achtung, bitte! Der kleine Leon sucht seine Mama. Er ist vier Jahre alt und hat eine grüne Jacke an. Er wartet an der Information im Erdgeschoss.
+? Ein Kind wartet auf seine Mutter.
+= richtig
+fa لئون چهار سال دارد، یعنی بچه است. دنبال مادرش می‌گردد و کنار میز اطلاعات منتظر است: «Er wartet an der Information».
+en Leon is four, so he is a child. He is looking for his mum and waiting: “Er wartet an der Information”.
+
+* Im Radio
+: Ansage | Und jetzt das Wetter für morgen: Am Vormittag regnet es im ganzen Land. Am Nachmittag kommt die Sonne, und es wird warm.
+? Morgen regnet es den ganzen Tag.
+= falsch
+fa باران فقط پیش از ظهر می‌آید: «Am Vormittag regnet es». بعدازظهر آفتابی است.
+en It rains only in the morning: “Am Vormittag regnet es”. In the afternoon the sun comes out.
+
+== H3
+* Nachricht von der Bibliothek
+: Mann | Guten Tag, Frau Costa, hier ist die Bibliothek. Ihr Buch ist jetzt da. Sie können es ab morgen abholen. Es kostet nichts, aber bringen Sie bitte Ihren Ausweis mit. Wir sind bis achtzehn Uhr da.
+? Was muss Frau Costa mitbringen?
+- Das Buch
++ Den Ausweis
+- Das Geld
+fa کتاب در کتابخانه است و پولی هم لازم نیست. فقط باید کارت شناسایی بیاورد: «bringen Sie bitte Ihren Ausweis mit».
+en The book is at the library, and it costs nothing. She has to bring her ID: “bringen Sie bitte Ihren Ausweis mit”.
+
+* Nachricht von Oma
+: Oma | Hallo Miriam, hier ist Oma. Ich komme heute um sechzehn Uhr mit dem Zug an. Ein Taxi ist so teuer. Kannst du mich bitte am Bahnhof abholen? Ich habe zwei Koffer, und die sind schwer. Danke, mein Schatz!
+? Was soll Miriam machen?
++ Zum Bahnhof kommen
+- Ein Taxi rufen
+- Einen Koffer kaufen
+fa تاکسی برای مادربزرگ گران است، برای همین می‌پرسد: «Kannst du mich bitte am Bahnhof abholen?».
+en A taxi is too expensive for Grandma, so she asks: “Kannst du mich bitte am Bahnhof abholen?”
+
+* Nachricht aus dem Büro
+: Sandra | Hallo Oliver, hier ist Sandra aus dem Büro. Der Termin mit dem Chef ist nicht heute. Er ist auch nicht morgen, da ist der Chef in Berlin. Wir treffen uns am Freitag um zehn Uhr. Bis dann!
+? Wann ist der Termin mit dem Chef?
+- Heute um 10 Uhr
+- Morgen um 10 Uhr
++ Freitag um 10 Uhr
+fa ساندرا امروز و فردا را رد می‌کند و می‌گوید: «Wir treffen uns am Freitag um zehn Uhr».
+en Sandra rules out today and tomorrow and says: “Wir treffen uns am Freitag um zehn Uhr”.
+
+* Nachricht vom Möbelhaus
+: Frau | Guten Tag, Herr Weber, hier ist das Möbelhaus Nord. Ihr neuer Tisch ist da. Wir bringen ihn am Montag zwischen acht und zwölf Uhr zu Ihnen. Die Stühle kommen leider später. Und der Schrank ist noch nicht fertig. Sind Sie am Montag zu Hause? Bitte rufen Sie uns an.
+? Was bekommt Herr Weber am Montag?
++ Den Tisch
+- Die Stühle
+- Den Schrank
+fa صندلی‌ها دیرتر می‌آیند و کمد هنوز آماده نیست. درباره‌ی میز می‌گوید: «Wir bringen ihn am Montag». منظور از ihn همان Tisch است.
+en The chairs come later and the wardrobe is not ready. About the table she says “Wir bringen ihn am Montag”; ihn is der Tisch.
+
+* Nachricht von Marco
+: Marco | Hallo Selin, hier ist Marco. Ich kann heute nicht zum Sport kommen. Nein, ich bin nicht krank, und ich muss auch nicht arbeiten. Meine Tochter hat heute Geburtstag, und wir feiern zu Hause. Nächste Woche komme ich wieder!
+? Warum kommt Marco nicht zum Sport?
+- Er ist heute krank.
++ Er feiert mit der Familie.
+- Er muss heute lange arbeiten.
+fa مارکو نه مریض است و نه کار دارد. تولد دخترش است: «wir feiern zu Hause».
+en Marco is not ill and does not have to work. It is his daughter’s birthday: “wir feiern zu Hause”.
+
+== L1
+* Einladung
+| Liebe Freunde,
+| ich werde dreißig! Das möchte ich mit euch feiern: am Samstag ab 18 Uhr im Stadtpark, am kleinen See. Wir grillen zusammen.
+| Fleisch und Getränke habe ich schon. Bitte bringt einen Salat oder Brot mit. Es regnet? Dann feiern wir bei mir zu Hause.
+| Könnt ihr kommen? Schreibt mir bitte bis Mittwoch.
+| Euer Luca
+? Luca feiert in einem Restaurant.
+= falsch
+fa جشن در پارک است: «im Stadtpark, am kleinen See». اگر باران بیاید، در خانه‌ی لوکا جشن می‌گیرند.
+en The party is in the park: “im Stadtpark, am kleinen See”. If it rains, they celebrate at Luca’s home.
+? Die Freunde sollen Getränke mitbringen.
+= falsch
+fa نوشیدنی و گوشت را لوکا خودش دارد. دوستانش باید سالاد یا نان بیاورند: «Bitte bringt einen Salat oder Brot mit».
+en Luca already has the meat and drinks. His friends should bring a salad or bread: “Bitte bringt einen Salat oder Brot mit”.
+? Luca wartet bis Mittwoch auf Antworten.
+= richtig
+fa لوکا می‌پرسد که می‌آیند یا نه، و می‌نویسد: «Schreibt mir bitte bis Mittwoch».
+en Luca asks whether they can come and writes: “Schreibt mir bitte bis Mittwoch”.
+
+* E-Mail an einen Kollegen
+| Hallo Herr Demir,
+| ab Montag habe ich zwei Wochen Urlaub. Meine Kollegin Frau Pohl macht dann meine Arbeit. Sie sitzt in Zimmer 24.
+| Die Schlüssel für das Auto liegen in meinem Büro auf dem Tisch. Bitte fahren Sie am Dienstag zur Post.
+| Am 15. Juli bin ich wieder da.
+| Viele Grüße
+| Ines Krüger
+? Frau Pohl arbeitet zwei Wochen für Frau Krüger.
+= richtig
+fa خانم کروگر دو هفته مرخصی است و می‌نویسد: «Meine Kollegin Frau Pohl macht dann meine Arbeit».
+en Ms Krüger is on holiday for two weeks and writes: “Meine Kollegin Frau Pohl macht dann meine Arbeit”.
+? Die Schlüssel sind bei Frau Pohl.
+= falsch
+fa کلیدها روی میز دفتر خانم کروگر هستند: «in meinem Büro auf dem Tisch».
+en The keys are in Ms Krüger’s own office: “in meinem Büro auf dem Tisch”.
+
+== L2
+* Beim Zahnarzt
+? Es ist Sonntagvormittag. Ihr Zahn tut sehr weh.
+a Zahnärztin Doktor Vogt / Auch am Wochenende für Sie da / Samstag und Sonntag, 10 bis 14 Uhr
+b Zahnarzt Doktor Kern / Mit Terminen am Abend / Montag bis Freitag, 8 bis 19 Uhr
+= a
+fa امروز یکشنبه است و فقط خانم دکتر فوگت آخر هفته هم کار می‌کند: «Auch am Wochenende für Sie da».
+en It is Sunday, and only Dr Vogt works at the weekend too: “Auch am Wochenende für Sie da”.
+
+* Schwimmen lernen
+? Ihre Tochter ist acht Jahre alt. Sie möchte schwimmen lernen.
+a Schwimmkurs im Stadtbad / Für Kinder von 6 bis 10 Jahren / Jeden Samstag um 10 Uhr
+b Fit im Wasser / Sport für Mütter und Väter / Jeden Mittwoch um 20 Uhr
+= a
+fa کلاس a برای بچه‌های شش تا ده ساله است و برای دختر هشت‌ساله مناسب است. کلاس b ورزش برای پدر و مادرهاست.
+en An eight-year-old fits course a, for children from six to ten. Course b is exercise for parents.
+
+* Ein Tisch für die Küche
+? Sie suchen einen Tisch und haben nur 50 Euro.
+a Möbel Krone / Neue Tische für Küche und Büro / Unser Angebot: ab 290 Euro
+b Alte Möbel, kleine Preise / Tische ab 15 Euro / Stühle ab 5 Euro
+= b
+fa با پنجاه یورو می‌شود میز آگهی b را خرید («ab 15 Euro»). میزهای a دست‌کم دویست و نود یورو قیمت دارند.
+en With 50 euros you can buy a table from b (“ab 15 Euro”). The tables in a cost at least 290 euros.
+
+* Am Samstagabend
+? Sie möchten am Samstag mit Freunden tanzen.
+a Club Sonne / Musik und Tanz / Freitag und Samstag ab 21 Uhr
+b Konzert im Theater / Klavier und Gitarre / Samstag um 19 Uhr
+= a
+fa در کلوب a می‌شود رقصید («Musik und Tanz»). آگهی b کنسرت است و آنجا فقط به موسیقی گوش می‌دهند.
+en You can dance at club a (“Musik und Tanz”). Offer b is a concert, where you listen.
+
+* Urlaub im August
+? Sie möchten im August Urlaub am Meer machen.
+a Ferien in den Bergen / Wandern und gut essen / Im August zehn Prozent billiger
+b Hotel am Strand / Alle Zimmer mit Balkon / Im August noch Zimmer frei
+= b
+fa کلمه‌ی Strand یعنی ساحل، پس هتل b کنار دریاست. آگهی a برای کوه است («in den Bergen»).
+en Strand is the beach, so hotel b is by the sea. Offer a is in the mountains (“in den Bergen”).
+
+== L3
+* An einer Bäckerei
+| Wir machen Urlaub vom 1. bis 14. August.
+| Ab 15. August sind wir wieder für Sie da.
+? Am 10. August kann man hier kein Brot kaufen.
+= richtig
+fa نانوایی از اول تا چهاردهم اوت تعطیل است و روز دهم هم جزو این روزهاست.
+en The bakery is on holiday from 1 to 14 August, and the 10th falls in that time.
+
+* In der Bibliothek
+| Hier bitte nicht telefonieren!
+| Telefonieren Sie bitte draußen.
+? In der Bibliothek darf man telefonieren.
+= falsch
+fa داخل کتابخانه نباید تلفن زد: «Hier bitte nicht telefonieren!». برای تلفن باید بیرون (draußen) رفت.
+en You must not phone inside: “Hier bitte nicht telefonieren!” For that you go outside (draußen).
+
+* In einem Haus
+| Der Aufzug ist kaputt.
+| Bitte nehmen Sie die Treppe.
+? Alle müssen heute zu Fuß nach oben gehen.
+= richtig
+fa آسانسور خراب است و باید از پله رفت. پله رفتن یعنی پیاده بالا رفتن: «zu Fuß nach oben».
+en The lift is out of order, so you take the stairs, and that means walking up: “zu Fuß nach oben”.
+
+* Am Museum
+| Karten für das Museum
+| Erwachsene: 9 Euro
+| Kinder bis 12 Jahre: kostenlos
+? Ein Kind von zehn Jahren bezahlt nichts.
+= richtig
+fa بچه‌ها تا دوازده سالگی رایگان وارد می‌شوند: «kostenlos». بچه‌ی ده‌ساله هم پولی نمی‌دهد.
+en Children up to twelve get in free: “kostenlos”. So a ten-year-old pays nothing.
+
+* Auf dem Parkplatz
+| Parkplatz nur für Gäste vom Hotel Adler
+? Alle dürfen hier parken.
+= falsch
+fa کلمه‌ی nur یعنی «فقط»: اینجا فقط مهمان‌های هتل اجازه‌ی پارک دارند.
+en Nur means “only”: only guests of the hotel may park here.
+
+== W1
+* Anmeldung zum Deutschkurs
+| Ihre Freundin Olena Kovalenko möchte einen Deutschkurs machen. Sie ist am 2. November 1995 geboren und kommt aus der Ukraine.
+| Olena wohnt in der Blumenstraße 17 in 04109 Leipzig. Ihre Muttersprache ist Ukrainisch, und sie spricht auch gut Englisch.
+| Am Abend arbeitet sie. Sie möchte am Vormittag lernen.
+g Familienname | Kovalenko
+f Vorname | Olena | نام کوچک اوست. نام خانوادگی (Kovalenko) از قبل نوشته شده است. | Her first name; the family name, Kovalenko, is there already.
+g Geburtsdatum | 2.11.1995
+f Straße, Hausnummer | Blumenstraße 17;Blumenstr. 17;Blumenstr 17 | در آلمانی اول نام خیابان و بعد شماره‌ی خانه را می‌نویسند. | In German the street comes first, then the house number.
+f Postleitzahl | 04109;04109 Leipzig | کد پستی آلمان پنج رقم دارد و پیش از نام شهر نوشته می‌شود. | A German postcode has five digits and comes before the name of the town.
+g Ort | Leipzig
+f Muttersprache | Ukrainisch | زبان مادری‌اش اوکراینی است. انگلیسی را هم بلد است، ولی زبان مادری‌اش نیست. | Her first language is Ukrainian. She speaks English too, but it is not her first language.
+f Kurs am (Vormittag / Abend) | Vormittag;am Vormittag | عصرها سر کار است، پس کلاس صبح را می‌خواهد: «am Vormittag». | She works in the evening, so she wants the morning course: “am Vormittag”.
+
+== W2
+task de-a1-class-wochenende
+
+== S1
+* Sich vorstellen
+k Name
+k Alter
+k Land
+k Wohnort
+k Sprachen
+k Beruf
+k Hobby
+m Hallo, mein Name ist Leila Jafari. | سلام، اسم من لیلا جعفری است. | Hello, my name is Leila Jafari.
+m Ich bin 27 Jahre alt. | بیست و هفت سال دارم. | I am 27 years old.
+m Ich komme aus Afghanistan, aus Herat. | اهل افغانستان هستم، از هرات. | I come from Afghanistan, from Herat.
+m Jetzt wohne ich in Hamburg. | حالا در هامبورگ زندگی می‌کنم. | Now I live in Hamburg.
+m Meine Muttersprache ist Persisch. Ich spreche auch ein bisschen Deutsch. | زبان مادری‌ام فارسی است. کمی هم آلمانی حرف می‌زنم. | My first language is Persian. I also speak a little German.
+m Ich arbeite als Verkäuferin in einer Bäckerei. | در یک نانوایی فروشنده هستم. | I work as a shop assistant in a bakery.
+m Mein Hobby ist Fotografieren. | سرگرمی‌ام عکاسی است. | My hobby is photography.
+
+* Buchstabieren und Nummer sagen
+k Familienname buchstabieren
+k Hausnummer sagen
+m Mein Familienname ist Jafari: J, A, F, A, R, I. | نام خانوادگی من جعفری است. | My family name is Jafari: J, A, F, A, R, I.
+m Meine Hausnummer ist siebenundfünfzig. | شماره‌ی پلاک خانه‌ام پنجاه و هفت است. | My house number is fifty-seven.
+
+== S2
+* Familie | Kinder
+m Haben Sie Kinder? | بچه دارید؟ | Do you have children?
+m Ja, ich habe einen Sohn. Er ist fünf Jahre alt. | بله، یک پسر دارم. پنج سال دارد. | Yes, I have a son. He is five years old.
+* Familie | Eltern
+m Wo wohnen Ihre Eltern? | پدر و مادرتان کجا زندگی می‌کنند؟ | Where do your parents live?
+m Meine Eltern wohnen im Iran. | پدر و مادرم در ایران زندگی می‌کنند. | My parents live in Iran.
+* Familie | Wochenende
+m Was macht Ihre Familie am Wochenende? | خانواده‌ی شما آخر هفته چه کار می‌کند؟ | What does your family do at the weekend?
+m Am Samstag kaufen wir ein, und am Sonntag gehen wir in den Park. | شنبه خرید می‌کنیم و یکشنبه به پارک می‌رویم. | On Saturday we go shopping, and on Sunday we go to the park.
+* Einkaufen | Supermarkt
+m Wann gehen Sie in den Supermarkt? | کی به سوپرمارکت می‌روید؟ | When do you go to the supermarket?
+m Ich gehe am Abend nach der Arbeit. | عصر، بعد از کار می‌روم. | I go in the evening after work.
+* Einkaufen | Kleidung
+m Kaufen Sie gern Kleidung? | خرید لباس را دوست دارید؟ | Do you like buying clothes?
+m Ja, aber neue Kleidung ist oft teuer. | بله، ولی لباس نو بیشتر وقت‌ها گران است. | Yes, but new clothes are often expensive.
+* Einkaufen | Brot
+m Wo kaufen Sie Ihr Brot? | نانتان را از کجا می‌خرید؟ | Where do you buy your bread?
+m Ich kaufe mein Brot in der Bäckerei neben der Schule. | نانم را از نانوایی کنار مدرسه می‌خرم. | I buy my bread at the bakery next to the school.
+
+== S3
+* Bitten und antworten | Stift
+m Kann ich bitte Ihren Stift haben? | می‌شود لطفاً خودکارتان را به من بدهید؟ | Can I have your pen, please?
+m Ja, gern. Hier ist mein Stift. | بله، بفرمایید. این هم خودکارم. | Yes, of course. Here is my pen.
+* Bitten und antworten | Rechnung
+m Ich möchte bezahlen. Bringen Sie bitte die Rechnung! | می‌خواهم حساب کنم. لطفاً صورت‌حساب را بیاورید! | I would like to pay. Please bring the bill.
+m Ja, sofort. | بله، همین الان. | Yes, right away.
+* Bitten und antworten | Salz
+m Geben Sie mir bitte das Salz! | لطفاً نمک را به من بدهید! | Please pass me the salt.
+m Hier, bitte. | بفرمایید. | Here you are.
+* Bitten und antworten | Musik
+m Die Musik ist sehr laut. Können Sie die Musik bitte leiser machen? | صدای موسیقی خیلی بلند است. می‌شود لطفاً کمش کنید؟ | The music is very loud. Could you please turn it down?
+m Oh, Entschuldigung! Natürlich. | وای، ببخشید! حتماً. | Oh, sorry! Of course.
+
+## 3
+
+== H1
+* Die Adresse
+: Frau | Wo wohnst du jetzt, Samuel?
+: Samuel | In der Bahnhofstraße.
+: Frau | Und welche Hausnummer? Vierzehn?
+: Samuel | Nein, vierzig. Vierzehn ist die Schule.
+: Frau | Und in welchem Stock wohnst du?
+: Samuel | Im vierten.
+? Welche Hausnummer hat Samuel?
++ 40
+- 14
+- 4
+fa عددهای vierzehn (چهارده) و vierzig (چهل) شبیه هم شنیده می‌شوند. ساموئل می‌گوید: «Nein, vierzig». طبقه‌ی چهارم هم طبقه‌ی اوست، نه پلاکش.
+en Vierzehn (14) and vierzig (40) sound alike. Samuel says “Nein, vierzig”. The fourth is his floor, not his house number.
+
+* Im Kaufhaus
+: Frau | Schau mal, die Hose ist schön!
+: Mann | Du hast schon viele Hosen. Du brauchst doch einen Mantel.
+: Frau | Die Mäntel sind mir zu teuer. Ah, hier sind Pullover! Der grüne ist toll.
+: Mann | Und was kostet er?
+: Frau | Nur zwanzig Euro. Den nehme ich.
+? Was kauft die Frau?
+- Eine Hose
+- Einen Mantel
++ Einen Pullover
+fa شلوار زیاد دارد و پالتوها گران‌اند. درباره‌ی پلیور سبز می‌گوید: «Den nehme ich». منظور از den همان Pullover است.
+en She has many trousers, and the coats are too expensive. About the green pullover she says “Den nehme ich”; den is der Pullover.
+
+* Der Urlaub
+: Mann | Wart ihr im Sommer wieder in Italien?
+: Frau | Nein, dieses Jahr waren wir in Dänemark, am Meer.
+: Mann | War es dort nicht kalt?
+: Frau | Nein, das Wetter war super. Und nächstes Jahr möchten wir nach Kroatien.
+? Wo war die Frau dieses Jahr?
+- In Italien
++ In Dänemark
+- In Kroatien
+fa ایتالیا مال سال‌های پیش است و کرواسی برنامه‌ی سال آینده. امسال: «dieses Jahr waren wir in Dänemark».
+en Italy was in earlier years, and Croatia is the plan for next year. This year: “dieses Jahr waren wir in Dänemark”.
+
+* Der Beruf
+: Frau | Was sind Sie von Beruf, Herr Mensah?
+: Herr Mensah | In Ghana war ich Lehrer. Hier in Deutschland fahre ich einen Bus.
+: Frau | Ist die Arbeit gut?
+: Herr Mensah | Ja, sehr gut. Und meine Frau arbeitet im Krankenhaus.
+? Was ist Herr Mensah jetzt von Beruf?
++ Busfahrer
+- Lehrer
+- Arzt
+fa معلمی مال گذشته است: «In Ghana war ich Lehrer». حالا راننده‌ی اتوبوس است. در بیمارستان همسرش کار می‌کند، نه خودش.
+en Teaching was in the past: “In Ghana war ich Lehrer”. Now he drives a bus. It is his wife who works at the hospital.
+
+* Ins Kino
+: Kind | Papa, wann gehen wir ins Kino?
+: Vater | Um halb neun. Jetzt ist es acht Uhr.
+: Kind | Und wann beginnt der Film?
+: Vater | Um neun. Aber wir müssen noch die Karten kaufen.
+? Wann beginnt der Film?
+- Um 8 Uhr
+- Um 8.30 Uhr
++ Um 9 Uhr
+fa الان ساعت هشت است و هشت و نیم (halb neun) راه می‌افتند. فیلم «um neun» شروع می‌شود، یعنی ساعت نه.
+en It is eight now, and they leave at 8.30 (halb neun). The film starts “um neun”, at nine.
+
+* Auf der Straße
+: Frau | Entschuldigung, ich habe hier ein Paket. Ist die Post im Bahnhof?
+: Mann | Nein, nicht mehr. Die Post ist jetzt im Supermarkt.
+: Frau | Und wo ist der Supermarkt?
+: Mann | Dort, neben der Apotheke.
+: Frau | Ah, danke schön!
+? Wohin geht die Frau jetzt?
+- Zum Bahnhof
+- In die Apotheke
++ In den Supermarkt
+fa زن دنبال پست می‌گردد و پست حالا در سوپرمارکت است: «Die Post ist jetzt im Supermarkt». داروخانه فقط کنار آن است.
+en She is looking for the post office, and that is in the supermarket now: “Die Post ist jetzt im Supermarkt”. The chemist’s is only next to it.
+
+== H2
+* Im Zug
+: Ansage | Liebe Fahrgäste, dieser Zug fährt heute nur bis Kassel. Sie möchten nach Frankfurt? Dann steigen Sie bitte in Kassel aus. Dort wartet ein Bus vor dem Bahnhof und bringt Sie nach Frankfurt.
+? Nach Frankfurt fährt man heute ab Kassel mit dem Bus.
+= richtig
+fa قطار امروز فقط تا کاسل می‌رود. آنجا یک اتوبوس مسافران را به فرانکفورت می‌برد: «Dort wartet ein Bus».
+en The train goes only as far as Kassel today. From there a bus takes people to Frankfurt: “Dort wartet ein Bus”.
+
+* Im Zoo
+: Ansage | Guten Tag, liebe Kinder, liebe Eltern! Um vierzehn Uhr bekommen unsere Elefanten ihr Essen. Möchtet ihr das sehen? Dann kommt bitte zum Elefantenhaus!
+? Die Elefanten bekommen am Nachmittag Essen.
+= richtig
+fa ساعت «vierzehn Uhr» همان دو بعدازظهر است و بعدازظهر به آلمانی می‌شود Nachmittag.
+en “Vierzehn Uhr” is two o’clock in the afternoon, and that is Nachmittag in German.
+
+* An der Kasse
+: Ansage | Liebe Kundinnen und Kunden, Kasse zwei schließt jetzt. Bitte gehen Sie zu Kasse vier. An Kasse vier können Sie nur mit Karte bezahlen. Vielen Dank!
+? An Kasse vier kann man bar bezahlen.
+= falsch
+fa در صندوق چهار فقط می‌شود با کارت پرداخت کرد: «nur mit Karte». پول نقد قبول نمی‌کنند.
+en At checkout four you can pay only by card: “nur mit Karte”. They do not take cash.
+
+* Im Radio
+: Ansage | Achtung, liebe Autofahrer! Heute ist im Zentrum ein großes Fest. Viele Straßen sind bis achtzehn Uhr geschlossen. Lassen Sie Ihr Auto zu Hause und nehmen Sie die U-Bahn!
+? Heute fährt man am besten mit dem Auto ins Zentrum.
+= falsch
+fa خیابان‌ها بسته‌اند. رادیو می‌گوید ماشین را در خانه بگذارید و با مترو بروید: «nehmen Sie die U-Bahn».
+en Many streets are closed. The radio says to leave the car at home and take the underground: “nehmen Sie die U-Bahn”.
+
+== H3
+* Nachricht vom Nachbarn
+: Herr Fuchs | Hallo Frau Nowak, hier ist Ihr Nachbar, Herr Fuchs. Ich habe ein Paket für Sie. Bis siebzehn Uhr bin ich zu Hause, dann gehe ich zur Arbeit. Und morgen bin ich den ganzen Tag nicht da. Kommen Sie bitte heute!
+? Wann kann Frau Nowak das Paket abholen?
+- Morgen um 17 Uhr
++ Heute bis 17 Uhr
+- Heute ab 17 Uhr
+fa کلمه‌ی bis یعنی «تا»: آقای فوکس تا ساعت هفده خانه است و بعد سر کار می‌رود. فردا هم خانه نیست.
+en Bis means “until”: Mr Fuchs is at home until five, then he goes to work. Tomorrow he is not there.
+
+* Nachricht von Petra
+: Petra | Hallo Yusuf, hier ist Petra. Danke für die Einladung! Ich komme am Samstag gern, und ich bringe einen Kuchen mit. Ich habe noch eine Frage: Darf mein Hund auch kommen? Er ist klein und sehr lieb. Ruf mich bitte an!
+? Was fragt Petra?
++ Darf ihr Hund mitkommen?
+- Wann beginnt die Party?
+- Was soll sie mitbringen?
+fa پترا روز مهمانی را می‌داند و کیک هم می‌آورد. سؤالش این است: «Darf mein Hund auch kommen?».
+en Petra knows the day and is bringing a cake. Her question is: “Darf mein Hund auch kommen?”
+
+* Nachricht von der Sprachschule
+: Frau | Guten Tag, Herr Kim, hier ist die Sprachschule. Ihr Deutschkurs beginnt am Montag um neun Uhr in Raum acht. Ihr altes Buch brauchen Sie nicht mehr. Bitte kaufen Sie vor dem Kurs das neue Buch. Vielen Dank!
+? Was soll Herr Kim machen?
+- Sofort in die Schule gehen
+- Das alte Buch mitbringen
++ Ein neues Buch kaufen
+fa کلاس دوشنبه شروع می‌شود و کتاب قدیمی لازم نیست. تا آن روز باید کتاب تازه را بخرد: «kaufen Sie … das neue Buch».
+en The course starts on Monday and he no longer needs the old book. Before that he has to buy the new one: “kaufen Sie … das neue Buch”.
+
+* Nachricht von Felix
+: Felix | Hallo Anna, hier ist Felix. Ich stehe vor dem Kino, aber du bist noch nicht da. Der Film beginnt in fünf Minuten, und ich gehe jetzt rein. Deine Karte bekommst du an der Kasse. Bis gleich!
+? Wo ist Annas Karte?
+- Bei Felix
++ An der Kasse
+- Bei Anna zu Hause
+fa فلیکس داخل می‌رود، ولی بلیت آنا را در گیشه گذاشته است: «Deine Karte bekommst du an der Kasse».
+en Felix is going in, but he has left Anna’s ticket at the box office: “Deine Karte bekommst du an der Kasse”.
+
+* Nachricht von der Firma Kaiser
+: Mann | Guten Tag, hier ist die Firma Kaiser. Ihre Waschmaschine ist kaputt? Ich kann am Dienstag um neun Uhr zu Ihnen kommen. Am Dienstagnachmittag habe ich leider keine Zeit, und am Mittwoch habe ich frei. Passt neun Uhr? Bitte rufen Sie mich an!
+? Wann kann der Mann kommen?
++ Dienstagvormittag
+- Dienstagnachmittag
+- Mittwochvormittag
+fa سه‌شنبه ساعت نه یعنی پیش از ظهر (Vormittag). سه‌شنبه بعدازظهر وقت ندارد و چهارشنبه هم کار نمی‌کند.
+en Tuesday at nine is in the morning (Vormittag). He has no time on Tuesday afternoon and does not work on Wednesday.
+
+== L1
+* Grüße aus Salzburg
+| Hallo Mark,
+| viele Grüße aus Salzburg! Seit Montag bin ich hier und wohne bei meiner Tante. Die Stadt ist sehr schön, aber auch teuer.
+| Gestern war ich im Museum. Heute wollte ich in die Berge fahren, aber es regnet. Jetzt sitze ich im Café und schreibe dir.
+| Am Sonntag fahre ich nach Hause. Hast du am Montag Zeit? Dann zeige ich dir meine Fotos.
+| Bis bald
+| Jana
+? Jana braucht in Salzburg kein Hotel.
+= richtig
+fa یانا پیش خاله‌اش می‌ماند: «ich … wohne bei meiner Tante». پس هتل لازم ندارد.
+en Jana is staying with her aunt: “ich … wohne bei meiner Tante”. So she needs no hotel.
+? Jana möchte Mark am Montag treffen.
+= richtig
+fa یانا می‌پرسد «Hast du am Montag Zeit?» و می‌خواهد عکس‌هایش را به مارک نشان بدهد.
+en Jana asks “Hast du am Montag Zeit?” and wants to show Mark her photos.
+? Heute ist das Wetter in Salzburg schön.
+= falsch
+fa امروز باران می‌بارد («es regnet») و یانا به‌جای کوه به کافه رفته است.
+en It is raining today (“es regnet”), so Jana is sitting in a café instead of going to the mountains.
+
+* Brief an die Nachbarn
+| Liebe Nachbarn,
+| am Samstag bekommen wir eine neue Küche. Von neun bis zwölf Uhr ist es leider sehr laut. Am Nachmittag ist alles fertig, und dann ist es wieder ruhig.
+| Am Sonntag um 15 Uhr laden wir Sie zu Kaffee und Kuchen im Garten ein. Sie müssen nichts mitbringen.
+| Viele Grüße
+| Ihre Familie Santos, 1. Stock
+? Am Samstagnachmittag ist es im Haus sehr laut.
+= falsch
+fa سروصدا فقط از نه تا دوازده است. بعدازظهر دوباره آرام می‌شود: «dann ist es wieder ruhig».
+en The noise lasts only from nine to twelve. In the afternoon it is quiet again: “dann ist es wieder ruhig”.
+? Familie Santos möchte am Sonntag mit den Nachbarn Kaffee trinken.
+= richtig
+fa خانواده‌ی سانتوس همسایه‌ها را برای یکشنبه دعوت می‌کند: «laden wir Sie zu Kaffee und Kuchen … ein».
+en The Santos family invites the neighbours for Sunday: “laden wir Sie zu Kaffee und Kuchen … ein”.
+
+== L2
+* Das alte Auto
+? Sie möchten Ihr altes Auto verkaufen.
+a Autos für das Wochenende / Mieten Sie ein kleines Auto / Ab 30 Euro am Tag
+b Wir kaufen Ihr Auto / Auch alt oder kaputt / Rufen Sie uns an
+= b
+fa شما می‌خواهید بفروشید، پس کسی را لازم دارید که می‌خرد: «Wir kaufen Ihr Auto». در آگهی a فقط می‌شود ماشین کرایه کرد (mieten).
+en You want to sell, so you need somebody who buys: “Wir kaufen Ihr Auto”. At a you can only rent a car (mieten).
+
+* Ein Platz im Kindergarten
+? Ihr Sohn ist drei Jahre alt. Sie suchen einen Kindergarten.
+a Schule am Fluss / Für Kinder ab sechs Jahren / Unterricht bis 13 Uhr
+b Haus für Kinder / Für Kinder von zwei bis sechs Jahren / Wir haben noch Plätze
+= b
+fa پسر سه‌ساله هنوز به مدرسه نمی‌رود. آگهی b برای بچه‌های دو تا شش ساله است و هنوز جا دارد.
+en A three-year-old does not go to school yet. Offer b is for children from two to six and still has places.
+
+* Blumen am Sonntag
+? Es ist Sonntag, 11 Uhr. Sie brauchen Blumen für Ihre Mutter.
+a Blumen im Bahnhof / Rosen und andere Blumen / Jeden Tag von 7 bis 21 Uhr
+b Blumenhaus Linde / Große und kleine Blumen / Montag bis Samstag, 9 bis 18 Uhr
+= a
+fa امروز یکشنبه است. فقط مغازه‌ی a هر روز باز است: «Jeden Tag». مغازه‌ی b یکشنبه‌ها تعطیل است.
+en It is Sunday. Only shop a is open every day: “Jeden Tag”. Shop b is closed on Sundays.
+
+* Arbeit am Wochenende
+? Von Montag bis Freitag sind Sie in der Schule. Sie suchen eine Arbeit.
+a Büro sucht Hilfe / Telefon und E-Mails / Montag bis Freitag, 8 bis 12 Uhr
+b Café sucht Kellner / Wir bezahlen gut / Samstag und Sonntag, 10 bis 18 Uhr
+= b
+fa از دوشنبه تا جمعه وقت ندارید، پس کار آخر هفته به شما می‌خورد: «Samstag und Sonntag».
+en You are busy from Monday to Friday, so the weekend job suits you: “Samstag und Sonntag”.
+
+* Kochen lernen
+? Sie möchten kochen lernen.
+a Zusammen kochen / Ein Kurs für Anfänger / Dienstag um 18 Uhr
+b Wir kochen für Sie / Pizza, Suppen und Salate / Wir bringen das Essen zu Ihnen
+= a
+fa آگهی a یک کلاس (Kurs) برای مبتدی‌هاست. در آگهی b دیگران برای شما غذا می‌پزند و می‌آورند.
+en Offer a is a course (Kurs) for beginners. In b other people cook for you and bring the food.
+
+== L3
+* An der Haustür
+| Bitte die Tür
+| ab 20 Uhr immer schließen!
+? Um 21 Uhr soll die Tür offen sein.
+= falsch
+fa از ساعت بیست به بعد در باید بسته باشد: «ab 20 Uhr». ساعت بیست‌ویک هم بعد از آن است.
+en From eight in the evening the door has to be closed: “ab 20 Uhr”, and nine o’clock is later than that.
+
+* Im Schwimmbad
+| Kinder bis 8 Jahre
+| dürfen nicht allein ins Wasser.
+? Ein Kind von sechs Jahren darf hier allein schwimmen.
+= falsch
+fa بچه‌ی شش‌ساله کوچک‌تر از هشت سال است و اجازه ندارد تنها به آب برود: «dürfen nicht allein ins Wasser».
+en A six-year-old is under eight and may not go into the water alone: “dürfen nicht allein ins Wasser”.
+
+* An einer Apotheke
+| Wir haben geschlossen.
+| Heute Nacht hat die Apotheke am Markt geöffnet.
+? Man kann heute Nacht in der Apotheke am Markt Tabletten kaufen.
+= richtig
+fa این داروخانه بسته است، ولی داروخانه‌ی کنار بازار امشب باز است: «Heute Nacht … geöffnet».
+en This chemist’s is closed, but the one at the market is open tonight: “Heute Nacht … geöffnet”.
+
+* An einem Restaurant
+| Dienstag bis Sonntag
+| von 12 bis 22 Uhr geöffnet
+? Am Montag kann man hier essen.
+= falsch
+fa رستوران از سه‌شنبه تا یکشنبه باز است. دوشنبه در این روزها نیست، پس تعطیل است.
+en The restaurant is open from Tuesday to Sunday. Monday is not one of those days, so it is closed.
+
+* An einer Tür in der Schule
+| Achtung, Prüfung!
+| Bitte leise sein.
+? Man soll hier nicht laut sprechen.
+= richtig
+fa پشت این در امتحان است (Prüfung) و باید ساکت بود. leise متضاد laut است.
+en There is an exam behind this door (Prüfung), so people should be quiet. Leise is the opposite of laut.
+
+== W1
+* Anmeldung im Sportverein
+| Ihre Kollegin Amina Diallo möchte in ihrer Freizeit Volleyball spielen. Sie ist am 23. Juni 1990 geboren. Sie wohnt in Berlin und arbeitet dort als Ärztin.
+| Aminas Telefonnummer ist 030 23125 016.
+| Am Montag und am Mittwoch arbeitet Amina bis 20 Uhr. Am Dienstag hat sie am Abend frei.
+g Name | Amina Diallo
+f Geburtsdatum | 23.6.1990;23. Juni 1990;23.6.90 | تاریخ تولد است: اول روز، بعد ماه و بعد سال. | The date of birth: first the day, then the month, then the year.
+g Wohnort | Berlin
+f Telefon | 030 23125 016;+49 30 23125016;0049 30 23125016 | شماره‌ی تلفن است. فاصله یا خط بین رقم‌ها مهم نیست. | The phone number; spaces or lines between the digits do not matter.
+f Beruf | Ärztin | شغل است: «arbeitet dort als Ärztin». برای زن می‌گوییم Ärztin و برای مرد Arzt. | The job: “arbeitet dort als Ärztin”. Ärztin is for a woman, Arzt for a man.
+f Sport | Volleyball;Volleyball spielen | ورزشی که می‌خواهد بازی کند: «möchte … Volleyball spielen». | The sport she wants to play: “möchte … Volleyball spielen”.
+f Tag (Montag / Dienstag / Mittwoch) | Dienstag;am Dienstag | دوشنبه و چهارشنبه تا ساعت هشت شب کار می‌کند. فقط سه‌شنبه عصر وقت دارد. | On Monday and Wednesday she works until eight. Only Tuesday evening is free.
+
+== W2
+task de-a1-class-cafe
+
+== S1
+* Sich vorstellen
+k Name
+k Alter
+k Land
+k Wohnort
+k Sprachen
+k Beruf
+k Hobby
+m Guten Tag, ich bin Navid Moradi. | روز بخیر، من نوید مرادی هستم. | Hello, I am Navid Moradi.
+m Ich bin 45 Jahre alt. | چهل و پنج سال دارم. | I am 45 years old.
+m Ich komme aus Schiras. Das ist im Süden vom Iran. | اهل شیراز هستم. شیراز در جنوب ایران است. | I come from Shiraz. That is in the south of Iran.
+m Ich wohne in einem Dorf bei Stuttgart. | در روستایی نزدیک اشتوتگارت زندگی می‌کنم. | I live in a village near Stuttgart.
+m Ich spreche Persisch, Türkisch und Deutsch. | فارسی، ترکی و آلمانی حرف می‌زنم. | I speak Persian, Turkish and German.
+m Ich bin Ingenieur, aber im Moment arbeite ich nicht. | مهندسم، ولی فعلاً کار نمی‌کنم. | I am an engineer, but I am not working at the moment.
+m Ich koche gern, und ich wandere viel. | آشپزی را دوست دارم و زیاد در طبیعت پیاده‌روی می‌کنم. | I like cooking, and I go hiking a lot.
+
+* Buchstabieren und Nummer sagen
+k Familienname buchstabieren
+k Postleitzahl sagen
+m Mein Familienname ist Moradi: M, O, R, A, D, I. | نام خانوادگی من مرادی است. | My family name is Moradi: M, O, R, A, D, I.
+m Meine Postleitzahl ist sieben, eins, eins, eins, sechs. | کد پستی من هفت، یک، یک، یک، شش است. | My postcode is seven, one, one, one, six.
+
+== S2
+* Freizeit | Musik
+m Welche Musik hören Sie gern? | چه موسیقی‌ای دوست دارید؟ | What music do you like?
+m Ich höre gern Popmusik. | موسیقی پاپ دوست دارم. | I like pop music.
+* Freizeit | Freunde
+m Wann treffen Sie Ihre Freunde? | کی دوستانتان را می‌بینید؟ | When do you meet your friends?
+m Ich treffe meine Freunde am Samstagabend. | دوستانم را شنبه شب می‌بینم. | I meet my friends on Saturday evening.
+* Freizeit | Sport
+m Machen Sie Sport? | ورزش می‌کنید؟ | Do you do any sport?
+m Ja, ich schwimme einmal in der Woche. | بله، هفته‌ای یک بار شنا می‌کنم. | Yes, I swim once a week.
+* Reisen | Zug
+m Fahren Sie gern mit dem Zug? | سفر با قطار را دوست دارید؟ | Do you like going by train?
+m Ja, das ist schnell und bequem. | بله، سریع و راحت است. | Yes, it is quick and comfortable.
+* Reisen | Hotel
+m Wie finden Sie Hotels? | نظرتان درباره‌ی هتل چیست؟ | What do you think of hotels?
+m Hotels sind mir zu teuer. Ich wohne bei Freunden. | هتل برایم گران است. پیش دوستانم می‌مانم. | Hotels are too expensive for me. I stay with friends.
+* Reisen | Sommer
+m Wohin fahren Sie im Sommer? | تابستان به کجا می‌روید؟ | Where are you going in the summer?
+m Im Sommer fahre ich nach Österreich. | تابستان به اتریش می‌روم. | In the summer I am going to Austria.
+
+== S3
+* Bitten und antworten | Buch
+m Kann ich bitte mal Ihr Buch sehen? Mein Buch ist zu Hause. | می‌شود لطفاً کتابتان را ببینم؟ کتاب من خانه است. | Can I have a look at your book, please? Mine is at home.
+m Ja, natürlich. Hier, bitte. | بله، حتماً. بفرمایید. | Yes, of course. Here you are.
+* Bitten und antworten | Taxi
+m Rufen Sie mir bitte ein Taxi! | لطفاً برایم یک تاکسی خبر کنید! | Please call me a taxi.
+m Gern. Wohin möchten Sie fahren? | با کمال میل. کجا می‌خواهید بروید؟ | Certainly. Where would you like to go?
+* Bitten und antworten | Zucker
+m Haben Sie vielleicht Zucker für meinen Kaffee? | برای قهوه‌ام شکر دارید؟ | Do you have any sugar for my coffee?
+m Ja, der Zucker steht auf dem Tisch. | بله، شکر روی میز است. | Yes, the sugar is on the table.
+* Bitten und antworten | Tür
+m Machen Sie bitte die Tür auf! | لطفاً در را باز کنید! | Please open the door.
+m Ja, gern. Einen Moment, bitte. | بله، حتماً. یک لحظه، لطفاً. | Yes, of course. One moment, please.
+
+## 4
+
+== H1
+* Im Hotel
+: Gast | Guten Abend, haben Sie noch ein Zimmer frei?
+: Frau | Ja. Für wie viele Personen?
+: Gast | Für zwei Erwachsene und zwei Kinder.
+: Frau | Und wie lange möchten Sie bleiben? Vier Nächte?
+: Gast | Nein, nur drei. Am Freitag fahren wir wieder nach Hause.
+? Wie lange bleibt die Familie im Hotel?
+- Zwei Nächte
++ Drei Nächte
+- Vier Nächte
+fa عدد دو درباره‌ی بزرگ‌ترها و بچه‌هاست. وقتی زن می‌پرسد «Vier Nächte?»، مرد جواب می‌دهد: «Nein, nur drei».
+en Two is the number of adults and of children. When she asks “Vier Nächte?”, he answers “Nein, nur drei”.
+
+* Zu Hause
+: Frau | Max, hast du schon eingekauft?
+: Max | Ja, heute Morgen. Und das Essen ist auch schon fertig.
+: Frau | Toll! Und die Wäsche?
+: Max | Noch nicht. Die Wäsche mache ich jetzt.
+? Was macht Max jetzt?
++ Die Wäsche waschen
+- Das Essen kochen
+- Im Laden einkaufen
+fa خرید و غذا تمام شده است («schon»). لباس‌ها هنوز مانده: «Die Wäsche mache ich jetzt».
+en The shopping and the food are done already (“schon”). The laundry is not: “Die Wäsche mache ich jetzt”.
+
+* An der Haltestelle
+: Frau | Entschuldigung, fährt dieser Bus zum Krankenhaus?
+: Fahrer | Nein, das ist die Linie zwölf. Sie müssen die Linie zwanzig nehmen.
+: Frau | Und wann kommt die?
+: Fahrer | In zehn Minuten.
+: Frau | Vielen Dank!
+? Welcher Bus fährt zum Krankenhaus?
+- Linie 10
+- Linie 12
++ Linie 20
+fa این اتوبوس خط دوازده است و به بیمارستان نمی‌رود. راننده می‌گوید: «Sie müssen die Linie zwanzig nehmen». عدد ده تعداد دقیقه‌هاست.
+en This bus is line 12 and does not go there. The driver says: “Sie müssen die Linie zwanzig nehmen”. Ten is the number of minutes.
+
+* Das Geschenk
+: Mann | Was schenken wir Papa zum Geburtstag? Ein Buch?
+: Frau | Nein, er liest nicht gern.
+: Mann | Und eine Uhr?
+: Frau | Er hat doch schon eine Uhr. Aber er hört gern Musik. Wir schenken ihm Konzertkarten!
+: Mann | Das ist eine super Idee!
+? Was schenken sie ihrem Vater?
+- Ein neues Buch
++ Konzertkarten
+- Eine schöne Uhr
+fa پدر کتاب خواندن دوست ندارد و ساعت هم دارد. مرد پیشنهاد بلیت کنسرت را قبول می‌کند: «Das ist eine super Idee!».
+en Their father does not like reading and already has a watch. The man agrees to the concert tickets: “Das ist eine super Idee!”
+
+* Beim Arzt
+: Ärztin | Nehmen Sie bitte diese Tabletten, Herr Lindner.
+: Herr Lindner | Wie oft?
+: Ärztin | Dreimal am Tag, immer nach dem Essen.
+: Herr Lindner | Und wie lange?
+: Ärztin | Fünf Tage. Und kommen Sie bitte in einer Woche wieder.
+? Wie oft muss Herr Lindner Tabletten nehmen?
++ Dreimal am Tag
+- Fünfmal am Tag
+- Einmal in der Woche
+fa سؤال «Wie oft?» یعنی چند بار: «Dreimal am Tag». عدد پنج می‌گوید چند روز، و یک هفته‌ی دیگر دوباره پیش دکتر می‌رود.
+en “Wie oft?” asks how many times: “Dreimal am Tag”. Five is the number of days, and in a week he comes back.
+
+* Der Ausflug
+: Frau | Heute scheint die Sonne so schön! Machen wir am Sonntag einen Ausflug?
+: Mann | Ja, gern. Aber am Sonntag schneit es.
+: Frau | Schnee? Nicht Regen?
+: Mann | Nein, für Regen ist es zu kalt. Nimm bitte eine warme Jacke mit!
+? Wie ist das Wetter am Sonntag?
++ Es schneit.
+- Es regnet.
+- Es ist sonnig.
+fa امروز آفتابی است، ولی سؤال درباره‌ی یکشنبه است: «am Sonntag schneit es». هوا برای باران زیادی سرد است.
+en Today is sunny, but the question is about Sunday: “am Sonntag schneit es”. It is too cold for rain.
+
+== H2
+* Im Hotel
+: Ansage | Liebe Gäste, Frühstück gibt es von sieben bis zehn Uhr im ersten Stock. Abendessen haben wir leider nicht. Aber neben dem Hotel ist ein gutes Restaurant.
+? Im Hotel gibt es auch Abendessen.
+= falsch
+fa هتل فقط صبحانه دارد: «Abendessen haben wir leider nicht». برای شام باید به رستوران کنار هتل رفت.
+en The hotel serves only breakfast: “Abendessen haben wir leider nicht”. For dinner there is a restaurant next door.
+
+* In der U-Bahn
+: Ansage | Nächste Haltestelle: Rathaus. Dieser Zug fährt heute nicht weiter. Bitte steigen Sie alle aus. Die nächste U-Bahn kommt in fünf Minuten.
+? Man kann im Zug sitzen bleiben.
+= falsch
+fa قطار از ایستگاه شهرداری جلوتر نمی‌رود و همه باید پیاده شوند: «Bitte steigen Sie alle aus».
+en The train goes no further than the town hall, and everybody has to get off: “Bitte steigen Sie alle aus”.
+
+* Im Kaufhaus
+: Ansage | Liebe Kundinnen und Kunden, vor dem Eingang steht ein rotes Auto, und das Licht ist noch an. Ist das Ihr Auto? Dann gehen Sie bitte schnell nach draußen!
+? Ein Kunde soll zu seinem Auto gehen.
+= richtig
+fa چراغ ماشین هنوز روشن است: «das Licht ist noch an». صاحب ماشین باید بیرون برود و آن را خاموش کند.
+en The light of the car is still on: “das Licht ist noch an”. The owner should go out and switch it off.
+
+* Im Flugzeug
+: Ansage | Guten Tag, meine Damen und Herren! Unser Flug nach Istanbul dauert heute drei Stunden. Wir haben leider kein warmes Essen, aber wir bringen Ihnen gleich Brötchen, Kaffee und Tee.
+? Die Fluggäste bekommen etwas zu essen und zu trinken.
+= richtig
+fa غذای گرم نیست، ولی چیزی برای خوردن و نوشیدن هست: «Brötchen, Kaffee und Tee».
+en There is no hot meal, but there is something to eat and to drink: “Brötchen, Kaffee und Tee”.
+
+== H3
+* Nachricht von Tim
+: Tim | Hallo Paula, hier ist Tim. Wir wollten heute um sechs ins Restaurant gehen, aber heute ist kein Tisch mehr frei. Ich habe jetzt einen Tisch für morgen um sieben Uhr. Passt das? Bis dann!
+? Für wann hat Tim jetzt einen Tisch?
+- Heute um 6 Uhr
+- Heute um 7 Uhr
++ Morgen um 7 Uhr
+fa برای امروز میز خالی نمانده است. تیم میزی گرفته است «für morgen um sieben».
+en There is no table left for today. Tim has booked one “für morgen um sieben”.
+
+* Nachricht vom Fundbüro
+: Mann | Guten Tag, Frau Ricci, hier ist das Fundbüro. Wir haben Ihre Tasche! Das Handy und die Schlüssel sind noch da. Aber Geld haben wir leider nicht gefunden. Sie können die Tasche heute bis sechzehn Uhr abholen.
+? Was ist nicht mehr in der Tasche?
+- Das Handy
++ Das Geld
+- Die Schlüssel
+fa موبایل و کلیدها هنوز در کیف‌اند («noch da»)، ولی پول نیست: «Geld haben wir leider nicht gefunden».
+en The phone and the keys are still there (“noch da”), but the money is gone: “Geld haben wir leider nicht gefunden”.
+
+* Nachricht von Klaus
+: Klaus | Hallo Dimitri, hier ist Klaus. Kannst du am Donnerstag für mich arbeiten? Ich habe da einen Termin in der Schule. Am Freitag bin ich wieder da, und am Samstag arbeite ich für dich. Ruf mich bitte heute Abend an. Danke!
+? Wann soll Dimitri für Klaus arbeiten?
++ Am Donnerstag
+- Am Freitag
+- Am Samstag
+fa کلاوس می‌پرسد: «Kannst du am Donnerstag für mich arbeiten?». شنبه برعکس است و او به جای دیمیتری کار می‌کند.
+en Klaus asks: “Kannst du am Donnerstag für mich arbeiten?” On Saturday it is the other way round: he works for Dimitri.
+
+* Nachricht aus dem Supermarkt
+: Mann | Hallo Schatz, ich bin im Supermarkt. Milch und Eier habe ich schon. Aber haben wir noch Butter? Schau bitte in den Kühlschrank und ruf mich an. Ich gehe gleich zur Kasse.
+? Was braucht die Familie vielleicht noch?
+- Milch
+- Eier
++ Butter
+fa شیر و تخم‌مرغ را برداشته است. فقط درباره‌ی کره مطمئن نیست: «haben wir noch Butter?».
+en He has the milk and eggs already. Butter is the one thing he is not sure about: “haben wir noch Butter?”
+
+* Nachricht von Frau Petrova
+: Frau Petrova | Guten Tag, hier ist Elena Petrova. Ich habe Ihre Anzeige gelesen und möchte die Wohnung gern sehen. Geht es am Sonntag? Am Samstag muss ich arbeiten. Ich wohne allein, ich habe keine Kinder und keine Tiere. Bitte rufen Sie mich an!
+? Was sucht Frau Petrova?
+- Eine neue Arbeit
++ Eine Wohnung
+- Einen kleinen Hund
+fa خانم پتروا آگهی را خوانده است و می‌خواهد آپارتمان را ببیند: «möchte die Wohnung gern sehen». شغل دارد و حیوانی هم ندارد.
+en Ms Petrova has read the advert and wants to see the flat: “möchte die Wohnung gern sehen”. She has a job, and she has no pets.
+
+== L1
+* Die neue Arbeit
+| Hallo Nadia,
+| danke für deine Nachricht! Ja, ich habe eine neue Arbeit. Ich bin jetzt Verkäufer in einem Schuhgeschäft. Ich arbeite von Dienstag bis Samstag, immer ab 10 Uhr. Da kann ich lange schlafen!
+| Meine Kollegen sind nett. Nur der Weg ist weit: Ich fahre eine Stunde mit der U-Bahn.
+| Und du? Hast du am Montag Zeit für einen Kaffee?
+| Liebe Grüße
+| Pavel
+? Pavel arbeitet auch am Montag.
+= falsch
+fa پاول از سه‌شنبه تا شنبه کار می‌کند: «von Dienstag bis Samstag». دوشنبه تعطیل است و می‌خواهد نادیا را ببیند.
+en Pavel works “von Dienstag bis Samstag”. On Monday he is free and would like to see Nadia.
+? Pavel mag seine Kollegen.
+= richtig
+fa پاول درباره‌ی همکارهایش می‌نویسد: «Meine Kollegen sind nett».
+en Pavel writes about the people he works with: “Meine Kollegen sind nett”.
+? Pavel wohnt neben dem Geschäft.
+= falsch
+fa راهش دور است: «der Weg ist weit». یک ساعت با مترو می‌رود.
+en He has a long way to work: “der Weg ist weit”. It takes him an hour on the underground.
+
+* Brief an die Eltern
+| Liebe Eltern,
+| am Donnerstag macht unsere Klasse einen Ausflug ins Schwimmbad. Wir treffen uns um 8 Uhr vor der Schule.
+| Bitte geben Sie Ihrem Kind ein Handtuch, etwas zu essen und drei Euro für die Karte mit. Um 13 Uhr sind wir wieder in der Schule.
+| Viele Grüße
+| Thomas Reuter
+? Der Ausflug dauert von 8 bis 13 Uhr.
+= richtig
+fa ساعت هشت جلوی مدرسه جمع می‌شوند و «um 13 Uhr» دوباره در مدرسه‌اند.
+en They meet at eight in front of the school and are back “um 13 Uhr”.
+? Die Kinder brauchen drei Euro.
+= richtig
+fa بلیت استخر سه یورو است و پدر و مادرها باید این پول را به بچه‌ها بدهند: «drei Euro für die Karte».
+en The ticket for the pool costs three euros, and the parents give their children the money: “drei Euro für die Karte”.
+
+== L2
+* Eine Katze
+? Sie möchten eine Katze haben.
+a Haus für Tiere / Viele Hunde und Katzen suchen eine Familie / Besuchen Sie uns am Sonntag
+b Tierärztin Doktor Holm / Ist Ihre Katze krank? / Rufen Sie uns an
+= a
+fa در a سگ‌ها و گربه‌ها دنبال خانواده می‌گردند، پس آنجا می‌شود گربه گرفت. b دامپزشک است و برای کسی است که گربه دارد.
+en At a, dogs and cats are looking for a family, so you can get a cat there. B is a vet, for people who have a cat already.
+
+* Nach Rom
+? Sie möchten von Berlin nach Rom fliegen.
+a Italienisch lernen in Berlin / Kurse für Anfänger / Am Abend und am Wochenende
+b Schnell nach Italien / Flüge ab 59 Euro / Jeden Tag ab Berlin
+= b
+fa کلمه‌ی Flüge یعنی پروازها، و رم در ایتالیاست. آگهی a کلاس زبان ایتالیایی است.
+en Flüge are flights, and Rome is in Italy. Offer a is a language course.
+
+* Der Computer
+? Ihr Computer ist kaputt. Sie brauchen ihn morgen wieder.
+a Hilfe für Ihren Computer / Wir reparieren schnell / Heute bringen, morgen abholen
+b Computerkurse im Zentrum / Kurse für Anfänger / Der nächste Kurs beginnt morgen
+= a
+fa مغازه‌ی a کامپیوتر را یک‌روزه تعمیر می‌کند: «Heute bringen, morgen abholen». آگهی b کلاس آموزشی است.
+en Shop a repairs it in a day: “Heute bringen, morgen abholen”. Offer b is a course.
+
+* Obst kaufen
+? Es ist Samstag, 9 Uhr. Sie möchten Obst kaufen.
+a Markt im Zentrum / Obst und Gemüse / Mittwoch und Samstag von 8 bis 13 Uhr
+b Obst und mehr / Äpfel, Birnen, Orangen / Montag bis Freitag von 9 bis 19 Uhr
+= a
+fa بازار شنبه‌ها از ساعت هشت باز است. مغازه‌ی b شنبه‌ها تعطیل است: «Montag bis Freitag».
+en The market is open on Saturdays from eight. Shop b is closed on Saturdays: “Montag bis Freitag”.
+
+* Ein Geschenk für das Baby
+? Ihre Freundin hat ein Baby. Sie suchen ein Geschenk.
+a Schöne Dinge für Oma und Opa / Bücher und Spiele / Geschenke ab 10 Euro
+b Für die ganz Kleinen / Kleidung und Spielzeug / Für Kinder von 0 bis 3 Jahren
+= b
+fa هدیه برای نوزاد است و مغازه‌ی b چیزهایی برای بچه‌های صفر تا سه ساله دارد. مغازه‌ی a برای مادربزرگ و پدربزرگ است.
+en The present is for a baby, and shop b has things for children from zero to three. Shop a is for grandparents.
+
+== L3
+* An der Kasse
+| Hier bitte nur mit Karte bezahlen.
+? Bargeld kann man hier nicht benutzen.
+= richtig
+fa کلمه‌ی nur یعنی «فقط»: اینجا فقط با کارت می‌شود پرداخت کرد. Bargeld یعنی پول نقد.
+en Nur means “only”: you can pay only by card here. Bargeld is cash.
+
+* An der Treppe
+| Bitte keine Fahrräder im Haus!
+| Der Platz für Fahrräder ist im Hof.
+? Die Fahrräder sollen im Haus stehen.
+= falsch
+fa برعکس است: داخل ساختمان نباید دوچرخه گذاشت: «keine Fahrräder im Haus». جایشان در حیاط (Hof) است.
+en It is the other way round: “keine Fahrräder im Haus”. They belong in the courtyard (Hof).
+
+* Beim Friseur
+| Heute ohne Termin!
+| Kommen Sie einfach rein.
+? Man braucht heute einen Termin.
+= falsch
+fa کلمه‌ی ohne یعنی «بدون»: امروز بدون نوبت هم می‌شود رفت.
+en Ohne means “without”: today you can come without an appointment.
+
+* An der Haltestelle
+| Fahrkarten gibt es im Zentrum am Automaten,
+| hier nur beim Busfahrer.
+? Hier kann man die Fahrkarte im Bus kaufen.
+= richtig
+fa در این ایستگاه دستگاه بلیت نیست و راننده بلیت می‌فروشد: «nur beim Busfahrer». پس بلیت را در اتوبوس می‌خرید.
+en There is no ticket machine at this stop; the driver sells the tickets: “nur beim Busfahrer”. So you buy yours on the bus.
+
+* Im Café
+| Frühstück bis 11 Uhr
+| Mittagessen ab 12 Uhr
+? Um 11.30 Uhr bekommt man noch Frühstück.
+= falsch
+fa کلمه‌ی bis یعنی «تا»: صبحانه فقط تا ساعت یازده است و یازده و نیم دیگر صبحانه نمی‌دهند.
+en Bis means “until”: breakfast ends at eleven, so at half past eleven it is over.
+
+== W1
+* Ein Zimmer im Hotel
+| Ihr Nachbar Jorge Pereira macht mit seiner Frau und seiner Tochter Urlaub in Hamburg. Er möchte ein Zimmer im Hotel reservieren.
+| Die Familie kommt am 3. Oktober an und bleibt zwei Nächte.
+| Sie kommen mit dem Auto und brauchen einen Parkplatz. Herr Pereira bezahlt mit Karte.
+g Name | Jorge Pereira
+f Wie viele Personen? | 3;drei;3 Personen;drei Personen | پدر، مادر و دختر: روی هم سه نفر. | Father, mother and daughter: three people.
+f Ankunft am | 3. Oktober;3.10.;am 3. Oktober;am 3.10. | روزی است که می‌رسند: «kommt am 3. Oktober an». ماه را با عدد هم می‌شود نوشت. | The day they arrive: “kommt am 3. Oktober an”. You can write the month as a number too.
+f Wie viele Nächte? | 2;zwei;2 Nächte;zwei Nächte | در متن آمده است: «bleibt zwei Nächte»، یعنی دو شب می‌مانند. | The text says “bleibt zwei Nächte”.
+f Parkplatz (ja / nein) | ja;einen Parkplatz | با ماشین می‌آیند و جای پارک می‌خواهند: «brauchen einen Parkplatz». | They come by car: “brauchen einen Parkplatz”.
+f Zahlung (bar / mit Karte) | mit Karte;Karte;Kreditkarte;mit Kreditkarte | آقای پریرا با کارت می‌پردازد: «bezahlt mit Karte». | Mr Pereira pays by card: “bezahlt mit Karte”.
+
+== W2
+task de-a1-class-vorstellen
+
+== S1
+* Sich vorstellen
+k Name
+k Alter
+k Land
+k Wohnort
+k Sprachen
+k Beruf
+k Hobby
+m Hallo! Ich heiße Parisa Ahmadi. | سلام! اسم من پریسا احمدی است. | Hello! My name is Parisa Ahmadi.
+m Ich bin 52 Jahre alt und verheiratet. | پنجاه و دو سال دارم و متأهلم. | I am 52 years old and married.
+m Ich komme aus dem Iran, aus Isfahan. | اهل ایران هستم، از اصفهان. | I come from Iran, from Isfahan.
+m Seit einem Jahr wohne ich in München. | یک سال است که در مونیخ زندگی می‌کنم. | I have been living in Munich for a year.
+m Ich spreche Persisch, Arabisch und ein bisschen Deutsch. | فارسی، عربی و کمی آلمانی حرف می‌زنم. | I speak Persian, Arabic and a little German.
+m Ich bin Lehrerin von Beruf. | شغلم معلمی است. | I am a teacher by profession.
+m Ich lese gern und gehe oft spazieren. | مطالعه را دوست دارم و زیاد پیاده‌روی می‌کنم. | I like reading and often go for a walk.
+
+* Buchstabieren und Nummer sagen
+k Vorname buchstabieren
+k Handynummer sagen
+m Mein Vorname ist Parisa: P, A, R, I, S, A. | نام کوچکم پریسا است. | My first name is Parisa: P, A, R, I, S, A.
+m Meine Handynummer ist null, eins, sieben, eins, drei, neun, zwei, null, null, vier, fünf. | شماره‌ی موبایلم صفر، یک، هفت، یک، سه، نه، دو، صفر، صفر، چهار، پنج است. | My mobile number is zero, one, seven, one, three, nine, two, zero, zero, four, five.
+
+== S2
+* Mein Tag | Morgen
+m Wann stehen Sie am Morgen auf? | صبح کی بیدار می‌شوید؟ | When do you get up in the morning?
+m Ich stehe um halb sieben auf. | ساعت شش و نیم بیدار می‌شوم. | I get up at half past six.
+* Mein Tag | Mittag
+m Wo essen Sie am Mittag? | ناهار کجا می‌خورید؟ | Where do you have lunch?
+m Am Mittag esse ich mit meinen Kollegen in der Kantine. | ناهار را با همکارانم در غذاخوری می‌خورم. | At midday I eat with my colleagues in the canteen.
+* Mein Tag | Abend
+m Was machen Sie am Abend? | شب‌ها چه کار می‌کنید؟ | What do you do in the evening?
+m Am Abend sehe ich gern einen Film. | شب‌ها دوست دارم فیلم ببینم. | In the evening I like to watch a film.
+* Gesundheit | Arzt
+m Gehen Sie oft zum Arzt? | زیاد دکتر می‌روید؟ | Do you often go to the doctor?
+m Nein, nur einmal im Jahr. | نه، فقط سالی یک بار. | No, only once a year.
+* Gesundheit | rauchen
+m Rauchen Sie? | سیگار می‌کشید؟ | Do you smoke?
+m Nein, ich rauche nicht. Das ist nicht gesund. | نه، سیگار نمی‌کشم. برای سلامتی خوب نیست. | No, I don’t smoke. It is not healthy.
+* Gesundheit | schlafen
+m Wie lange schlafen Sie? | چند ساعت می‌خوابید؟ | How long do you sleep?
+m Ich schlafe sieben oder acht Stunden. | هفت یا هشت ساعت می‌خوابم. | I sleep seven or eight hours.
+
+== S3
+* Bitten und antworten | Speisekarte
+m Bringen Sie mir bitte die Speisekarte! | لطفاً منو را برایم بیاورید! | Please bring me the menu.
+m Ja, gern. Möchten Sie schon etwas trinken? | بله، حتماً. نوشیدنی میل دارید؟ | Certainly. Would you like something to drink?
+* Bitten und antworten | Koffer
+m Mein Koffer ist so schwer. Können Sie mir bitte helfen? | چمدانم خیلی سنگین است. می‌شود لطفاً کمکم کنید؟ | My suitcase is so heavy. Could you help me, please?
+m Natürlich! Wohin möchten Sie? | حتماً! کجا می‌روید؟ | Of course! Where are you going?
+* Bitten und antworten | Foto
+m Können Sie bitte ein Foto von uns machen? | می‌شود لطفاً یک عکس از ما بگیرید؟ | Could you take a photo of us, please?
+m Ja, gern. Wo ist Ihr Handy? | بله، با کمال میل. موبایلتان کجاست؟ | Yes, of course. Where is your phone?
+* Bitten und antworten | Zigarette
+m Hier darf man nicht rauchen. Machen Sie bitte die Zigarette aus! | اینجا سیگار کشیدن ممنوع است. لطفاً سیگارتان را خاموش کنید! | You can’t smoke here. Please put out your cigarette.
+m Oh, tut mir leid. Ich mache sie sofort aus. | وای، ببخشید. همین الان خاموشش می‌کنم. | Oh, I’m sorry. I’ll put it out right away.

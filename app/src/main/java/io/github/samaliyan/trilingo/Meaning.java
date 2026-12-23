@@ -69,6 +69,10 @@ final class Meaning {
      * Wikipedia", "The words of this sentence"); "" for the word's own meaning. Kind: one of NOTE_*.
      */
     String note = "", noteWord = "";
+    /** The headings of an English page's translation tables with their words ({@link EnglishPage#glosses}). */
+    final Map<String, Set<String>> glosses = new LinkedHashMap<>();
+    /** So many of the first explanations are the app's own ({@link SmallWords}). */
+    int byApp;
     static final String NOTE_NUMBER = "number";
     // NOTE_ENGLISH and NOTE_TRANSLATION are not made by MeaningSource now (the meaning section stays in the
     // word's own language); the screen still knows how to show them.
@@ -89,6 +93,11 @@ final class Meaning {
         if (NOTE_WIKIPEDIA.equals(note)) return SOURCE_WIKIPEDIA;
         if (NOTE_NUMBER.equals(note)) return SOURCE_APP;
         return lang == Lang.EN || NOTE_ENGLISH.equals(note) ? SOURCE_EN : SOURCE_WIKTIONARY;
+    }
+
+    /** As {@link #sourceOf(String, Lang)} for this meaning: the app's when all its explanations are. */
+    String source() {
+        return byApp > 0 && byApp == senses.size() ? SOURCE_APP : sourceOf(note, lang);
     }
 
     /**
@@ -223,7 +232,8 @@ final class Meaning {
                     Map<String, Object> d = (Map<String, Object>) d0;
                     addAll(syn, d.get("synonyms"));
                     addAll(ant, d.get("antonyms"));
-                    String text = s(d, "definition").trim();
+                    // ("To move:", "A formation of minerals, specifically:" – the list that followed is not in the answer)
+                    String text = s(d, "definition").trim().replaceFirst("(,? (specifically|especially|usually|often|as|such as))?:$", ".");
                     if (text.isEmpty() || perPos.getOrDefault(pos, 0) >= 5) continue;
                     perPos.merge(pos, 1, Integer::sum);
                     m.senses.add(new Sense(pos, text, s(d, "example").trim()));
@@ -547,7 +557,7 @@ final class Meaning {
     }
 
     /** English usage labels worth showing (not fields of knowledge such as chess or astrology). */
-    private static final Set<String> EN_LABELS = new java.util.HashSet<>(java.util.Arrays.asList(
+    static final Set<String> EN_LABELS = new java.util.HashSet<>(java.util.Arrays.asList(
             "informal", "colloquial", "slang", "formal", "dated", "archaic", "obsolete", "rare", "vulgar", "offensive",
             "derogatory", "pejorative", "humorous", "literary", "poetic", "figurative", "figuratively", "British", "UK", "US",
             "Australia", "Canada", "Scotland", "Ireland", "regional", "dialectal", "euphemistic", "childish", "Internet slang",

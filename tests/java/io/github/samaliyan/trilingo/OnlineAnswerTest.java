@@ -106,7 +106,7 @@ public class OnlineAnswerTest {
             + "Berufsschule, Probezeit, Mindestlohn, Gehaltserhöhung, Betriebsrat, Elternzeit, Mutterschutz, "
             + "Rentenversicherung, Arbeitslosengeld, Jobcenter, Bundesagentur, Standesamt, Eheschließung, "
             + "Geburtsurkunde, Fahrschule, Zulassungsstelle, Verkehrszeichen, Autobahnausfahrt, Reifenwechsel, "
-            + "Winterreifen, Ausländerbehörde, Bürgergeld, Burgergeld, "
+            + "Winterreifen, Ausländerbehörde, Bürgergeld, "
             + "Kindergeld, Elterngeld, Wohngeldantrag, Wohnberechtigungsschein, "
             + "Mietschuldenfreiheitsbescheinigung, Selbstauskunft, Hausordnung, Treppenhausreinigung, Kehrwoche, "
             + "Sperrmüllabholung, Rauchmelder, Heizkostenabrechnung, Nachsendeauftrag, Briefwahlunterlagen, "
@@ -206,7 +206,7 @@ public class OnlineAnswerTest {
             "de|Du musst aufpassen|You have to pay attention|باید توجه کنید",
             "de|Möchten Sie bezahlen|Would you like to pay|آیا می خواهید پرداخت کنید",
             "de|Sie dürfen anfangen|You may begin|می توانید شروع کنید",
-            "de|Lass uns gehen|Let's go|بیا بریم",
+            "de|Lass uns anfangen|Let's start|بیا شروع کنیم",
             "de|Lass mich schlafen|Let me sleep|بگذار بخوابم",
             "de|Wir müssen gehen|We have to go|باید برویم",
             "de|Geh schlafen|Go to sleep|برو بخواب",
@@ -300,7 +300,7 @@ public class OnlineAnswerTest {
     static void compounds() {
         // written without the dots: the word list has the right spelling
         String[][] dots = {{"Grossbritannien", "Großbritannien"}, {"Osterreich", "Österreich"}, {"Oesterreich", "Österreich"}, {"Turkei", "Türkei"},
-                {"Tuerkei", "Türkei"}, {"Auslanderbehorde", "Ausländerbehörde"}, {"Auslaenderbehoerde", "Ausländerbehörde"}};
+                {"Tuerkei", "Türkei"}, {"Auslanderbehorde", "Ausländerbehörde"}, {"Auslaenderbehoerde", "Ausländerbehörde"}, {"Burgergeld", "Bürgergeld"}};
         for (String[] d : dots) eq(d[1], p(d[0]).text, d[0] + " is looked up as " + d[1]);
         for (String w : COMPOUNDS.split(", ")) {
             Resolver.Prepared p = p(w);
@@ -508,6 +508,24 @@ public class OnlineAnswerTest {
         home.add(new Lookup.Result(Lang.EN, "home", senses("verb:live,hang out")));
         home.add(new Lookup.Result(Lang.FA, "خانه", new ArrayList<>()));
         ok(Engine.polish.settled(new Lookup("hause", Lang.DE, home, Services.NAMES[0], 1)), "hause → home · خانه, not زندگی کردن");
+        // the groups below are the frequent word's, not those of the rare verb written alike; it is the dictionary form too
+        for (String[] x : new String[][]{
+                {"de", "hause", "hausen", "home", "verb:live,wreak havoc,hang out", "خانه", "", "Haus", "noun:house,home,building"},
+                {"de", "schönen", "", "beautiful", "verb:brighten,dress up,clarify", "زیبا", "", "schön", "adjective:beautiful,nice,lovely"},
+                {"de", "gleichen", "gleichen", "same", "verb:equal,resemble,be like,be similar to", "همان", "", "gleich", "adjective:same,equal"},
+                {"de", "wusste", "wissen", "knew", "verb:realize", "دانست", "", "wissen", "verb:know"},
+                {"en", "are", "are", "هستند", "verb:هستیم,هستید", "sind", "noun:Ar", "be", "verb:بودن,شدن"},
+                {"en", "please", "", "لطفاً", "adverb:خواهشمند است", "bitte", "verb:gefallen,erfreuen", "", "interjection:لطفاً"}}) {
+            Lang s = Lang.of(x[0]);
+            List<Lookup.Result> rs = new ArrayList<>();
+            rs.add(new Lookup.Result(s.targets()[0], x[3], senses(x[4])));
+            rs.add(new Lookup.Result(s.targets()[1], x[5], senses(x[6])));
+            Lookup l = Engine.polish.apply(new Lookup(x[1], s, rs, Services.NAMES[0], 1, "", x[2]));
+            Lookup.Sense g = l.results.get(0).senses.get(0);
+            eq(x[8], g.pos + ":" + String.join(",", g.terms), x[1] + ": the meanings of its word");
+            eq(x[7], l.baseForm, x[1] + ": its dictionary form");
+            ok(!l.results.get(1).senses.isEmpty() && !l.results.get(1).senses.get(0).terms.contains("Ar"), x[1] + ": in the other language too");
+        }
         ok(!Engine.polish.settled(plain("zischen", Lang.DE, "hiss", "هیس")), "zischen → هیس is asked about: a verb");
     }
 
@@ -545,11 +563,14 @@ public class OnlineAnswerTest {
             }
         };
         // the resolver sees the compound: German, the right word offered
-        for (String[] x : new String[][]{{"marketingassitentin", "Marketingassistentin"}, {"haustürschlüsel", "Haustürschlüssel"}, {"teamleterin", "Teamleiterin"},
-                {"kundenberatr", "Kundenberater"}, {"führerscheinprüfng", "Führerscheinprüfung"}}) {
+        for (String[] x : new String[][]{{"marketingassitentin", "Marketingassistentin"}, {"mitarbeiterschulng", "Mitarbeiterschulung"}, {"teamleterin", "Teamleiterin"},
+                {"projektberatr", "Projektberater"}, {"versicherungsberatr", "Versicherungsberater"}}) {
             Resolver.Prepared p = p(x[0]);
             eq("DE " + x[1] + " " + x[0], p.source + " " + p.hint + " " + p.text, x[0]);
         }
+        // a compound of the dictionary is put right like any other word
+        for (String[] x : new String[][]{{"haustürschlüsel", "Haustürschlüssel"}, {"kundenberatr", "Kundenberater"}, {"führerscheinprüfng", "Führerscheinprüfung"}})
+            eq(x[1], WordCheck.sure(x[0], WordCheck.near(x[0], null, "", lists), ""), x[0]);
         // else the service's own German says it
         for (String[] x : new String[][]{{"arbeitsvertag", "Arbeitsvertrag"}, {"projektmanagerinn", "die Projektmanagerin"}, {"wohnungssuhe", "die Wohnungssuche"},
                 {"softwareentwikler", "Softwareentwickler"}, {"fahrkartenautomt", "Fahrkartenautomat"}})

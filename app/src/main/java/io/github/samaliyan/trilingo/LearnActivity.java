@@ -659,7 +659,7 @@ public final class LearnActivity extends Activity {
             box.addView(why, Page.full(ui.dp(4), 0));
         }
         boolean begin = beginNow;
-        beginNow = false;
+        if (allDone || open < 0) beginNow = false;
         if (allDone) extras(box, day, due, cards.reviews.size(), !day.finished || levelDone(box, day, true));
         else if (open < 0) {
             // the level's words could not be worked out (too little memory just then): looked for again
@@ -676,8 +676,11 @@ public final class LearnActivity extends Activity {
                 else openStep(steps.get(open).kind, day, due, day.nextGrammar);
             };
             start.setOnClickListener(Ui.once(v -> next.run()));
+            // (the plan may be drawn once more before the page is on the screen: only the button that stays begins)
             if (begin) start.post(() -> {
-                if (!isFinishing() && lesson == null && start.isAttachedToWindow()) next.run();
+                if (!beginNow || isFinishing() || !start.isAttachedToWindow()) return;
+                beginNow = false;
+                if (lesson == null) next.run();
             });
             box.addView(tall(start, 50), Page.full(ui.dp(10), 0));
             if (day.finished) levelDone(box, day, false);

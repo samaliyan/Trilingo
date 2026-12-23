@@ -200,6 +200,9 @@
         <activity
             android:name=".SoundPairsActivity"
             android:exported="false" />
+        <!-- 2.10: practice in the form of an A1 exam; turning the phone keeps the page, the voice and what is typed -->
+        <activity android:name=".ExamActivity" android:exported="false" android:windowSoftInputMode="adjustResize|stateHidden"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden" />
         <!-- 1.88: My class (the course book's Lektionen); turning the phone keeps the page and a quiz running -->
         <activity android:name=".ClassActivity" android:exported="false" android:windowSoftInputMode="adjustResize|stateHidden"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden" />

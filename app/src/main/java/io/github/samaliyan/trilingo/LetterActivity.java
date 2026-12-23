@@ -103,6 +103,7 @@ public final class LetterActivity extends Activity {
             @Override public void onTextChanged(CharSequence t, int start, int before, int count) { }
             @Override public void afterTextChanged(android.text.Editable e) {
                 clear.setVisibility(e.length() == 0 ? View.GONE : View.VISIBLE);
+                if (e.length() > 0 && undoBar != null) undoBar.hide();      // written on: the letter cleared does not come back over it
             }
         });
         undoBar = new UndoBar(this, ui, page.root);

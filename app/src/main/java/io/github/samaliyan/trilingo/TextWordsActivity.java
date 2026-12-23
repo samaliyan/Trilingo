@@ -37,6 +37,8 @@ public final class TextWordsActivity extends Activity {
     /** Kept until it is cleared, on this phone only: the text, its ticks and the level (left out of Android's own backup too). */
     private static final String PREFS = "text_words", P_TEXT = "text", P_TICKS = "ticks", P_CHANGED = "ticksChanged", P_LEVEL = "level";
     private boolean keep = true;
+    /** Opened with a file whose text has not come: the text kept from last time is still the last one. */
+    private boolean waits;
     /**
      * The longest text looked at (a long article): another app may share megabytes, and a longer list of
      * words would be slow to find and to show.
@@ -128,6 +130,15 @@ public final class TextWordsActivity extends Activity {
         buttons.addView(find);
         c.addView(buttons, Page.full(ui.dp(10), ui.dp(6)));
         undoBar = new UndoBar(this, ui, page.root);
+        input.addTextChangedListener(new android.text.TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence t, int start, int count, int after) { }
+            @Override public void onTextChanged(CharSequence t, int start, int before, int count) { }
+            @Override public void afterTextChanged(android.text.Editable e) {
+                if (e.length() == 0 || undoable == null) return;
+                undoable = null;                      // written on: the text cleared does not come back over it
+                undoBar.hide();
+            }
+        });
 
         results = new LinearLayout(this);
         results.setOrientation(LinearLayout.VERTICAL);
@@ -143,6 +154,7 @@ public final class TextWordsActivity extends Activity {
         keep = saved == null ? !getIntent().getBooleanExtra(EXTRA_PRIVATE, false) : saved.getBoolean("keep", true);
         android.net.Uri file = (given == null || given.trim().isEmpty()) && Intent.ACTION_SEND.equals(getIntent().getAction())
                 ? ReaderActivity.stream(getIntent()) : null;
+        waits = saved == null ? file != null : saved.getBoolean("waits");
         if (saved != null) {
             restoreTicks = saved.getStringArrayList(K_TICKS);
             shownLevel = saved.getString(K_SHOWN_LEVEL);
@@ -179,12 +191,13 @@ public final class TextWordsActivity extends Activity {
         out.putString(K_SHOWN_LEVEL, shownLevel);
         out.putBoolean(K_TICKS_CHANGED, ticksChanged);
         out.putBoolean("keep", keep);
+        out.putBoolean("waits", waits);
     }
 
     @Override protected void onStop() {
         super.onStop();
-        if (!keep) return;
         String text = input.getText().toString();
+        if (!keep || waits && text.trim().isEmpty()) return;
         android.content.SharedPreferences.Editor e = getSharedPreferences(PREFS, MODE_PRIVATE).edit().clear();
         if (!text.trim().isEmpty()) {
             e.putString(P_TEXT, text.length() > MAX_TEXT ? text.substring(0, MAX_TEXT) : text)
@@ -225,6 +238,7 @@ public final class TextWordsActivity extends Activity {
         restoreTicks = null;
         ticksChanged = false;
         keep = true;
+        waits = false;
         results.removeAllViews();
         page.clearFooter();
         if (!was.text.trim().isEmpty()) offerUndo(was, 0);

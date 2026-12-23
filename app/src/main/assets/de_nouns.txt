@@ -191,6 +191,7 @@ Abfett	n:Abfette
 Abfindung	f:Abfindungen
 Abfließen	n:
 Abflug	m:Abflüge
+Abflughalle	f:Abflughallen
 Abflugzeit	f:Abflugzeiten
 Abfluss	m:Abflüsse
 Abflussgraben	m:Abflussgräben
@@ -211,6 +212,7 @@ Abgang	m:Abgänge
 Abgangszeugnis	n:Abgangszeugnisse
 Abgas	n:Abgase
 Abgasanlage	f:Abgasanlagen
+Abgase	p:
 Abgeber	m:Abgeber
 Abgeklärtheit	f:
 Abgeordnete	m:Abgeordneten;f:Abgeordneten
@@ -234,6 +236,7 @@ Abhandlung	f:Abhandlungen
 Abhang	m:Abhänge
 Abhebung	f:Abhebungen
 Abhilfe	f:Abhilfen
+Abholstation	f:Abholstationen
 Abholung	f:Abholungen
 Abholzen	n:
 Abholzung	f:Abholzungen
@@ -413,6 +416,7 @@ Abseite	f:Abseiten
 Abseits	n:Abseits
 Absence	f:Absencen
 Absender	m:Absender
+Absenderadresse	f:Absenderadressen
 Absenderin	f:Absenderinnen
 Absenz	f:Absenzen
 Absetzung	f:Absetzungen
@@ -486,6 +490,7 @@ Abtretung	f:Abtretungen
 Abtrieb	m:Abtriebe
 Abtrift	f:Abtriften
 Abtritt	m:Abtritte
+Abtropfgestell	n:Abtropfgestelle
 Abtrunk	m:
 Abtrünnige	m:Abtrünnigen;f:Abtrünnigen
 Abtrünniger	m:
@@ -524,6 +529,7 @@ Abweisung	f:Abweisungen
 Abwendung	f:Abwendungen
 Abwerbung	f:Abwerbungen
 Abwertung	f:Abwertungen
+Abwesender	m:
 Abwesenheit	f:Abwesenheiten
 Abwicklung	f:Abwicklungen
 Abwind	m:Abwinde
@@ -721,6 +727,7 @@ Adressat	m:Adressaten
 Adressbuch	n:Adressbücher
 Adresse	f:Adressen
 Adressenliste	f:Adressenlisten
+Adressänderung	f:Adressänderungen
 Adria	f:
 Adriaküste	f:Adriaküsten
 Adstrat	n:Adstrate
@@ -1131,7 +1138,8 @@ Allee	f:Alleen
 Allegorie	f:Allegorien
 Alleinerbe	m:Alleinerben
 Alleinerbin	f:Alleinerbinnen
-Alleinerziehende	f:
+Alleinerziehende	m:Alleinerziehenden;f:Alleinerziehenden
+Alleinerziehender	m:
 Alleinflug	m:Alleinflüge
 Alleingang	m:Alleingänge
 Alleinherrschaft	f:Alleinherrschaften
@@ -1153,6 +1161,7 @@ Allergietest	m:Allergietests
 Allergiker	m:Allergiker
 Allergikerin	f:Allergikerinnen
 Allergologe	m:Allergologen
+Allerheiligen	n:
 Allerheiligstes	n:
 Allerlei	n:Allerleis
 Allerseelen	n:
@@ -1287,6 +1296,7 @@ Altin	m:Altine
 Altist	m:Altisten
 Altistin	f:Altistinnen
 Altkleid	n:Altkleider
+Altkleider	p:
 Altkleidercontainer	m:Altkleidercontainer
 Altkleidersammlung	f:Altkleidersammlungen
 Altlast	f:Altlasten
@@ -1542,6 +1552,7 @@ Andacht	f:Andachten
 Andel	m:
 Anden	p:
 Andenken	n:Andenken
+Andenkenladen	m:Andenkenläden
 Anderkonto	n:Anderkonten
 Andersartigkeit	f:Andersartigkeiten
 Andersdenkender	m:
@@ -1597,6 +1608,7 @@ Anfälligkeit	f:Anfälligkeiten
 Anfänger	m:Anfänger
 Anfängerfehler	m:Anfängerfehler
 Anfängerin	f:Anfängerinnen
+Anfängerkurs	m:Anfängerkurse
 Anführer	m:Anführer
 Anführerin	f:Anführerinnen
 Anführungsstrich	m:Anführungsstriche
@@ -1761,6 +1773,7 @@ Anmache	f:Anmachen
 Anmachspruch	m:Anmachsprüche
 Anmarsch	m:
 Anmaßung	f:Anmaßungen
+Anmeldebestätigung	f:Anmeldebestätigungen
 Anmeldeformular	n:Anmeldeformulare
 Anmeldefrist	f:Anmeldefristen
 Anmeldeprozedur	f:Anmeldeprozeduren
@@ -1829,6 +1842,7 @@ Anschein	m:
 Anschiss	m:Anschisse
 Anschlag	m:Anschläge
 Anschluss	m:Anschlüsse
+Anschlussflug	m:Anschlussflüge
 Anschlusszug	m:Anschlusszüge
 Anschnallgurt	m:Anschnallgurte
 Anschnallpflicht	f:
@@ -1956,6 +1970,7 @@ Antizyklone	f:Antizyklonen
 Antlitz	n:Antlitze
 Antonym	n:Antonyme
 Antrag	m:Anträge
+Antragsformular	n:Antragsformulare
 Antragsteller	m:Antragsteller
 Antragstellung	f:Antragstellungen
 Antrieb	m:Antriebe
@@ -2107,6 +2122,7 @@ Apotheker	m:Apotheker
 Apothekerin	f:Apothekerinnen
 Apotheose	f:Apotheosen
 App	f:Apps
+App-Store	m:App-Stores
 Appaloosa	m:Appaloosas
 Apparat	m:Apparate
 Apparatschik	m:Apparatschiks
@@ -2200,6 +2216,7 @@ Arbeitsanzug	m:Arbeitsanzüge
 Arbeitsauftrag	m:Arbeitsaufträge
 Arbeitsaufwand	m:Arbeitsaufwände
 Arbeitsbedingung	f:Arbeitsbedingungen
+Arbeitsbedingungen	p:
 Arbeitsbelastung	f:Arbeitsbelastungen
 Arbeitsbereich	m:Arbeitsbereiche
 Arbeitsbericht	m:Arbeitsberichte
@@ -2209,9 +2226,11 @@ Arbeitsbesprechung	f:Arbeitsbesprechungen
 Arbeitsbiene	f:Arbeitsbienen
 Arbeitsblatt	n:Arbeitsblätter
 Arbeitsbogen	m:Arbeitsbogen
+Arbeitsbuch	n:Arbeitsbücher
 Arbeitsdienst	m:Arbeitsdienste
 Arbeitsdruck	m:Arbeitsdrücke
 Arbeitseinsatz	m:Arbeitseinsätze
+Arbeitserfahrung	f:Arbeitserfahrungen
 Arbeitserlaubnis	f:Arbeitserlaubnisse
 Arbeitsessen	n:Arbeitsessen
 Arbeitsfeld	n:Arbeitsfelder
@@ -2224,6 +2243,7 @@ Arbeitsgemeinschaft	f:Arbeitsgemeinschaften
 Arbeitsgericht	n:Arbeitsgerichte
 Arbeitsgerät	n:Arbeitsgeräte
 Arbeitsgruppe	f:Arbeitsgruppen
+Arbeitshandschuh	m:Arbeitshandschuhe
 Arbeitshaus	n:Arbeitshäuser
 Arbeitshose	f:Arbeitshosen
 Arbeitskampf	m:Arbeitskämpfe
@@ -2259,6 +2279,7 @@ Arbeitsmittel	n:Arbeitsmittel
 Arbeitsmoral	f:
 Arbeitsmöglichkeit	f:Arbeitsmöglichkeiten
 Arbeitsniederlegung	f:Arbeitsniederlegungen
+Arbeitsoverall	m:Arbeitsoveralls
 Arbeitspause	f:Arbeitspausen
 Arbeitspensum	n:Arbeitspensen
 Arbeitsplatte	f:Arbeitsplatten
@@ -2279,6 +2300,8 @@ Arbeitsstil	m:Arbeitsstile
 Arbeitsstunde	f:Arbeitsstunden
 Arbeitsstätte	f:Arbeitsstätten
 Arbeitssuche	f:
+Arbeitssuchende	m:Arbeitssuchenden;f:Arbeitssuchenden
+Arbeitssuchender	m:
 Arbeitstag	m:Arbeitstage
 Arbeitsteilung	f:Arbeitsteilungen
 Arbeitstier	n:Arbeitstiere
@@ -2286,11 +2309,14 @@ Arbeitstisch	m:Arbeitstische
 Arbeitstitel	m:Arbeitstitel
 Arbeitstreffen	n:Arbeitstreffen
 Arbeitsuche	f:Arbeitsuchen
+Arbeitsuchende	m:Arbeitsuchenden;f:Arbeitsuchenden
 Arbeitsunfall	m:Arbeitsunfälle
 Arbeitsunfähigkeit	f:Arbeitsunfähigkeiten
+Arbeitsunfähigkeitsbescheinigung	f:Arbeitsunfähigkeitsbescheinigungen
 Arbeitsverhältnis	n:Arbeitsverhältnisse
 Arbeitsvermittlung	f:Arbeitsvermittlungen
 Arbeitsvertrag	m:Arbeitsverträge
+Arbeitsweg	m:Arbeitswege
 Arbeitsweise	f:Arbeitsweisen
 Arbeitswelt	f:Arbeitswelten
 Arbeitswille	m:Arbeitswillen
@@ -2633,6 +2659,7 @@ Asylverfahren	n:Asylverfahren
 Asymptote	f:Asymptoten
 Aszendent	m:Aszendenten
 Aszese	f:
+At-Zeichen	n:At-Zeichen
 Atair	m:
 Ataman	m:Atamane
 Ataraxie	f:
@@ -2787,6 +2814,7 @@ Aufenthaltsbestimmungsrecht	n:
 Aufenthaltsdauer	f:Aufenthaltsdauern
 Aufenthaltserlaubnis	f:Aufenthaltserlaubnisse
 Aufenthaltsgenehmigung	f:Aufenthaltsgenehmigungen
+Aufenthaltsgestattung	f:Aufenthaltsgestattungen
 Aufenthaltsort	m:Aufenthaltsorte
 Aufenthaltsraum	m:Aufenthaltsräume
 Aufenthaltsrecht	n:Aufenthaltsrechte
@@ -2940,6 +2968,7 @@ Aufweis	m:Aufweise
 Aufwendung	f:Aufwendungen
 Aufwertung	f:Aufwertungen
 Aufwind	m:Aufwinde
+Aufwärmen	n:
 Aufwärmung	f:Aufwärmungen
 Aufwärmübung	f:Aufwärmübungen
 Aufwärtsbewegung	f:Aufwärtsbewegungen
@@ -2980,6 +3009,7 @@ Augenschein	m:
 Augenschmaus	m:Augenschmäuse
 Augenschmerz	m:Augenschmerzen
 Augenstern	m:Augensterne
+Augentropfen	p:
 Augentrost	m:
 Augenverletzung	f:Augenverletzungen
 Augenweide	f:Augenweiden
@@ -3035,6 +3065,7 @@ Ausbildungsbetrieb	m:Ausbildungsbetriebe
 Ausbildungsjahr	n:Ausbildungsjahre
 Ausbildungsplatz	m:Ausbildungsplätze
 Ausbildungsstelle	f:Ausbildungsstellen
+Ausbildungsvertrag	m:Ausbildungsverträge
 Ausbildungszeit	f:Ausbildungszeiten
 Ausblendung	f:Ausblendungen
 Ausblick	m:Ausblicke
@@ -3153,6 +3184,7 @@ Ausnahmezustand	m:Ausnahmezustände
 Ausnutzung	f:Ausnutzungen
 Ausprägung	f:Ausprägungen
 Auspuff	m:Auspuffe
+Auspuffrohr	n:Auspuffrohre
 Auspufftopf	m:Auspufftöpfe
 Ausrede	f:Ausreden
 Ausreise	f:Ausreisen
@@ -3223,6 +3255,7 @@ Ausstattung	f:Ausstattungen
 Aussteiger	m:Aussteiger
 Aussteller	m:Aussteller
 Ausstellung	f:Ausstellungen
+Ausstellungsdatum	n:Ausstellungsdaten
 Ausstellungseröffnung	f:Ausstellungseröffnungen
 Ausstellungshalle	f:Ausstellungshallen
 Ausstellungsraum	m:Ausstellungsräume
@@ -3258,6 +3291,7 @@ Austrocknung	f:Austrocknungen
 Ausverkauf	m:Ausverkäufe
 Auswahl	f:Auswahlen
 Auswahlkriterium	n:Auswahlkriterien
+Auswahlmöglichkeit	f:Auswahlmöglichkeiten
 Auswahlverfahren	n:Auswahlverfahren
 Auswanderer	m:Auswanderer
 Auswanderung	f:Auswanderungen
@@ -3430,10 +3464,12 @@ Autoverkäufer	m:Autoverkäufer
 Autoverleih	m:Autoverleihe
 Autovermieter	m:Autovermieter
 Autovermietung	f:Autovermietungen
+Autoversicherung	f:Autoversicherungen
 Autowaschanlage	f:Autowaschanlagen
 Autowerkstatt	f:Autowerkstätten
 Autowerkstätte	f:Autowerkstätten
 Autowrack	n:Autowracks
+Autowäsche	f:Autowäschen
 Autozubehör	n:
 Autozug	m:Autozüge
 Autunit	m:Autunite
@@ -3558,6 +3594,7 @@ Azol	n:Azole
 Azoren	p:
 Azteke	m:Azteken
 Aztekin	f:Aztekinnen
+Azubi	m:Azubis
 Azubine	f:Azubinen
 Azulejo	m:Azulejos
 Azulen	n:Azulene
@@ -3614,6 +3651,8 @@ Bach	m:Bäche
 Bachbett	n:Bachbetten
 Bache	f:Bachen
 Bachelor	m:Bachelors
+Bachelorabschluss	m:Bachelorabschlüsse
+Bachelorarbeit	f:Bachelorarbeiten
 Bachforelle	f:Bachforellen
 Bachstelze	f:Bachstelzen
 Bacile	n:Bacili;m:Bacile
@@ -3667,6 +3706,7 @@ Badekappe	f:Badekappen
 Badekur	f:Badekuren
 Badelatsche	f:Badelatschen
 Bademantel	m:Bademäntel
+Badematte	f:Badematten
 Bademeister	m:Bademeister
 Bademeisterin	f:Bademeisterinnen
 Bademütze	f:Bademützen
@@ -3690,6 +3730,7 @@ Badewanne	f:Badewannen
 Badewasser	n:Badewasser
 Badezeug	n:Badezeuge
 Badezimmer	n:Badezimmer
+Badezimmerschrank	m:Badezimmerschränke
 Badezimmerspiegel	m:Badezimmerspiegel
 Badezimmertür	f:Badezimmertüren
 Badezuber	m:Badezuber
@@ -3910,6 +3951,7 @@ Banja	f:Banjas
 Banjo	n:Banjos
 Banjospieler	m:Banjospieler
 Bank	f:Banken;f:Bänke
+Bankangestellte	m:Bankangestellten;f:Bankangestellten
 Bankangestellter	m:
 Bankautomat	m:Bankautomaten
 Bankbeamter	m:
@@ -3935,6 +3977,7 @@ Bankgewerbe	n:
 Bankhalter	m:Bankhalter
 Bankier	m:Bankiers
 Bankkarte	f:Bankkarten
+Bankkaufmann	m:Bankkaufleute
 Bankkonto	n:Bankkonten
 Bankkunde	m:Bankkunden
 Bankleitzahl	f:Bankleitzahlen
@@ -4043,6 +4086,7 @@ Basalt	m:Basalte
 Basar	m:Basare
 Base	f:Basen
 Baseball	m:Baseballs
+Baseballkappe	f:Baseballkappen
 Baseballmütze	f:Baseballmützen
 Baseballschläger	m:Baseballschläger
 Baseballspiel	n:Baseballspiele
@@ -4095,6 +4139,7 @@ Bastard	m:Bastarde
 Baste	f:Basten
 Bastei	f:Basteien
 Bastelei	f:Basteleien
+Bastelschere	f:Bastelscheren
 Bastille	f:Bastillen
 Bastion	f:Bastionen
 Bastler	m:Bastler
@@ -4723,6 +4768,7 @@ Beraterin	f:Beraterinnen
 Beraterstab	m:Beraterstäbe
 Beratung	f:Beratungen
 Beratungsdienst	m:Beratungsdienste
+Beratungsgespräch	n:Beratungsgespräche
 Beratungsstelle	f:Beratungsstellen
 Berber	m:Berber
 Berberaffe	m:Berberaffen
@@ -4772,6 +4818,7 @@ Berggeist	m:Berggeister
 Berggipfel	m:Berggipfel
 Berggorilla	m:Berggorillas
 Berghang	m:Berghänge
+Berghütte	f:Berghütten
 Bergkamm	m:Bergkämme
 Bergkette	f:Bergketten
 Bergkristall	m:Bergkristalle
@@ -4802,6 +4849,7 @@ Bergungsversuch	m:Bergungsversuche
 Bergvolk	n:Bergvölker
 Bergwacht	f:Bergwachten
 Bergwanderer	m:Bergwanderer
+Bergwanderung	f:Bergwanderungen
 Bergwelt	f:Bergwelten
 Bergwerk	n:Bergwerke
 Bergwiese	f:Bergwiesen
@@ -4958,6 +5006,7 @@ Besetzung	f:Besetzungen
 Besetzungscouch	f:Besetzungscouchs
 Besetzungsliste	f:Besetzungslisten
 Besichtigung	f:Besichtigungen
+Besichtigungstermin	m:Besichtigungstermine
 Besichtigungstour	f:Besichtigungstouren
 Besiedelung	f:Besiedelungen
 Besiedlung	f:Besiedlungen
@@ -5011,6 +5060,7 @@ Besteck	n:Bestecke
 Besteckschublade	f:Besteckschubladen
 Besteigung	f:Besteigungen
 Besteller	m:Besteller
+Bestellformular	n:Bestellformulare
 Bestellnummer	f:Bestellnummern
 Bestellschein	m:Bestellscheine
 Bestellung	f:Bestellungen
@@ -5106,6 +5156,7 @@ Betriebsfest	n:Betriebsfeste
 Betriebsgeheimnis	n:Betriebsgeheimnisse
 Betriebsingenieur	m:Betriebsingenieure
 Betriebsklima	n:
+Betriebskosten	p:
 Betriebsleiter	m:Betriebsleiter
 Betriebsleiterin	f:Betriebsleiterinnen
 Betriebsmittel	n:Betriebsmittel
@@ -5249,9 +5300,11 @@ Bewerb	m:Bewerbe
 Bewerber	m:Bewerber
 Bewerberin	f:Bewerberinnen
 Bewerbung	f:Bewerbungen
+Bewerbungsfoto	n:Bewerbungsfotos
 Bewerbungsgespräch	n:Bewerbungsgespräche
 Bewerbungsschreiben	n:Bewerbungsschreiben
 Bewerbungsunterlage	f:Bewerbungsunterlagen
+Bewerbungsunterlagen	p:
 Bewertung	f:Bewertungen
 Bewilligung	f:Bewilligungen
 Bewirtschaftung	f:Bewirtschaftungen
@@ -5455,8 +5508,10 @@ Bildqualität	f:Bildqualitäten
 Bildrand	m:Bildränder
 Bildrate	f:Bildraten
 Bildschirm	m:Bildschirme
+Bildschirmfoto	n:Bildschirmfotos
 Bildschirmschoner	m:Bildschirmschoner
 Bildschärfe	f:Bildschärfen
+Bildsprache	f:Bildsprachen
 Bildtelefon	n:Bildtelefone
 Bildtext	m:Bildtexte
 Bildung	f:Bildungen
@@ -5567,6 +5622,8 @@ Biograph	m:Biographen
 Biographie	f:Biographien
 Biokraftstoff	m:Biokraftstoffe
 Bioladen	m:Bioläden
+Biolandwirtschaft	f:
+Biolebensmittel	n:Biolebensmittel
 Biolehrer	m:Biolehrer
 Biolith	m:Biolithen
 Biologe	m:Biologen
@@ -6012,6 +6069,7 @@ Blütezeit	f:Blütezeiten
 Boa	f:Boas
 Boandlkramer	m:Boandlkramer
 Boarding	n:Boardings
+Boardingpass	m:Boardingpässe
 Boaschlange	f:Boaschlangen
 Bob	m:Bobs
 Bobbahn	f:Bobbahnen
@@ -6370,11 +6428,13 @@ Brat	n:
 Bratapfel	m:Bratäpfel
 Braten	m:Braten
 Bratenduft	m:Bratendüfte
+Bratensoße	f:Bratensoßen
 Bratenspieß	m:Bratenspieße
 Bratfisch	m:Bratfische
 Brathuhn	n:Brathühner
 Brathähnchen	n:Brathähnchen
 Bratkartoffel	f:Bratkartoffeln
+Bratkartoffeln	p:
 Bratpfanne	f:Bratpfannen
 Bratsche	f:Bratschen
 Bratschist	m:Bratschisten
@@ -6432,6 +6492,7 @@ Bregen	m:Bregen
 Bregenzer	m:Bregenzer
 Brei	m:Breie
 Breisgau	m:
+Breitband	n:Breitbänder
 Breitbandantibiotikum	n:Breitbandantibiotika
 Breitbandfilter	n:Breitbandfilter
 Breitbandnetz	n:Breitbandnetze
@@ -6671,6 +6732,7 @@ Brustkrebs	m:Brustkrebse
 Brustpanzer	m:Brustpanzer
 Brustplatte	f:Brustplatten
 Brustschild	m:Brustschilde
+Brustschmerzen	p:
 Brustschwimmen	n:
 Brustseite	f:Brustseiten
 Brusttasche	f:Brusttaschen
@@ -6689,6 +6751,7 @@ Brutkasten	m:Brutkästen
 Brutplatz	m:Brutplätze
 Brutstätte	f:Brutstätten
 Bruttoeinkommen	n:Bruttoeinkommen
+Bruttogehalt	n:Bruttogehälter
 Bruttoinlandsprodukt	n:Bruttoinlandsprodukte
 Bruttopreis	m:Bruttopreise
 Bruttoregistertonne	f:Bruttoregistertonnen
@@ -6898,6 +6961,7 @@ Bundesstaat	m:Bundesstaaten
 Bundessteuer	f:Bundessteuern
 Bundesstraße	f:Bundesstraßen
 Bundestag	m:Bundestage
+Bundestagswahl	f:Bundestagswahlen
 Bundestrainer	m:Bundestrainer
 Bundesverdienstkreuz	n:Bundesverdienstkreuze
 Bundesvorsitzende	f:
@@ -7182,7 +7246,9 @@ Bürger	m:Bürger
 Bürgeramt	n:Bürgerämter
 Bürgerarmee	f:Bürgerarmeen
 Bürgerbeschwerde	f:Bürgerbeschwerden
+Bürgerbüro	n:Bürgerbüros
 Bürgerentscheid	m:Bürgerentscheide
+Bürgergeld	n:
 Bürgerhaus	n:Bürgerhäuser
 Bürgerin	f:Bürgerinnen
 Bürgerinitiative	f:Bürgerinitiativen
@@ -7210,6 +7276,7 @@ Bürogebäude	n:Bürogebäude
 Bürogemeinschaft	f:Bürogemeinschaften
 Bürohaus	n:Bürohäuser
 Bürohengst	m:Bürohengste
+Bürokauffrau	f:Bürokauffrauen
 Büroklammer	f:Büroklammern
 Bürokraft	f:Bürokräfte
 Bürokram	m:
@@ -7248,6 +7315,7 @@ Büßen	n:
 Büßer	m:Büßer
 Büßerin	f:Büßerinnen
 CD	f:CDs
+CO2-Fußabdruck	m:CO2-Fußabdrücke
 Cab	n:Cabs
 Caballero	m:Caballeros
 Caban	m:Cabans
@@ -7338,6 +7406,7 @@ Carsharing	n:
 Cartoon	m:Cartoons
 Cartoonist	m:Cartoonisten
 Casanova	m:Casanovas
+Cashewkern	m:Cashewkerne
 Cashewnuss	f:Cashewnüsse
 Cashflow	m:Cashflows
 Casino	n:Casinos
@@ -7458,6 +7527,7 @@ Chatbot	m:Chatbots
 Chateau	n:Chateaus
 Chateaubriand	n:Chateaubriands
 Chatpartner	m:Chatpartner
+Chatraum	m:Chaträume
 Chatroom	m:Chatrooms
 Chatte	m:Chatten
 Chatten	n:
@@ -7472,10 +7542,12 @@ Chauvinist	m:Chauvinisten
 Chawer	m:Chawern
 Check	m:Checks
 Check-in	m:Check-ins
+Check-in-Schalter	m:Check-in-Schalter
 Check-out	m:Check-outs
 Checker	m:Checker
 Checkliste	f:Checklisten
 Checkpoint	m:Checkpoints
+Cheddar	m:Cheddars
 Cheder	m:Chadarim
 Chedi	m:Chedis
 Cheerleader	m:Cheerleader
@@ -7563,6 +7635,7 @@ Chip	m:Chips
 Chipkarte	f:Chipkarten
 Chippewa	n:
 Chippie	m:Chippies
+Chips	p:
 Chiropraktik	f:
 Chiropraktiker	m:Chiropraktiker
 Chiropraktikerin	f:Chiropraktikerinnen
@@ -7744,6 +7817,7 @@ Colaflasche	f:Colaflaschen
 Colchicin	n:
 Collage	f:Collagen
 College	n:Colleges
+Collegeblock	m:Collegeblöcke
 Collie	m:Collies
 Coltan	n:
 Comanche	m:Comanche
@@ -7823,8 +7897,10 @@ Cordanzug	m:Cordanzüge
 Cordhose	f:Cordhosen
 Cordjacke	f:Cordjacken
 Cornerback	m:Cornerbacks
+Cornflakes	p:
 Cornichon	n:Cornichons
 Corolle	f:Corollen
+Corona	n:
 Corporal	m:Corporäle
 Corps	n:Corps
 Corpus	n:Corpora
@@ -8075,6 +8151,7 @@ Dampfschiff	n:Dampfschiffe
 Dampfschifffahrt	f:Dampfschifffahrten
 Dampfschifffahrtsgesellschaft	f:Dampfschifffahrtsgesellschaften
 Dampfwalze	f:Dampfwalzen
+Dampfzug	m:Dampfzüge
 Damwild	n:
 Dan	m:Dan
 Danaide	f:Danaiden
@@ -8143,13 +8220,16 @@ Datenpanne	f:Datenpannen
 Datensammlung	f:Datensammlungen
 Datensatz	m:Datensätze
 Datenschutz	m:
+Datenschutzerklärung	f:Datenschutzerklärungen
 Datenschutzrichtlinie	f:Datenschutzrichtlinien
 Datensicherung	f:Datensicherungen
 Datenspeicherung	f:Datenspeicherungen
+Datentarif	m:Datentarife
 Datentransfer	m:Datentransfers
 Datenträger	m:Datenträger
 Datenverarbeitung	f:Datenverarbeitungen
 Datenverlust	m:Datenverluste
+Datenvolumen	n:Datenvolumen
 Datenübertragung	f:Datenübertragungen
 Datierung	f:Datierungen
 Dativ	m:Dative
@@ -8428,6 +8508,7 @@ Desinformationskampagne	f:Desinformationskampagnen
 Desintegration	f:Desintegrationen
 Desinteresse	n:
 Desktop	m:Desktops
+Desktop-Computer	m:Desktop-Computer
 Desktophintergrund	m:Desktophintergründe
 Desman	m:Desmane
 Desorganisation	f:Desorganisationen
@@ -8439,6 +8520,7 @@ Despotie	f:Despotien
 Despotismus	m:
 Dessert	n:Desserts
 Dessertgabel	f:Dessertgabeln
+Dessertlöffel	m:Dessertlöffel
 Dessertteller	m:Dessertteller
 Dessertwein	m:Dessertweine
 Dessin	n:Dessins
@@ -8472,6 +8554,7 @@ Deutschkurs	m:Deutschkurse
 Deutschlandlied	n:
 Deutschlehrer	m:Deutschlehrer
 Deutschlehrerin	f:Deutschlehrerinnen
+Deutschprüfung	f:Deutschprüfungen
 Deutschschweizer	m:Deutschschweizer
 Deutschstunde	f:Deutschstunden
 Deutschunterricht	m:
@@ -8583,6 +8666,7 @@ Dienstagmittag	m:Dienstagmittage
 Dienstagmorgen	m:Dienstagmorgen
 Dienstagnachmittag	m:Dienstagnachmittage
 Dienstagnacht	f:Dienstagnächte
+Dienstalter	n:Dienstalter
 Dienstantritt	m:Dienstantritte
 Dienstausweis	m:Dienstausweise
 Dienstauto	n:Dienstautos
@@ -8611,6 +8695,7 @@ Dienstmädchen	n:Dienstmädchen
 Dienstmütze	f:Dienstmützen
 Dienstordnung	f:Dienstordnungen
 Dienstpflicht	f:Dienstpflichten
+Dienstplan	m:Dienstpläne
 Dienstrang	m:Dienstränge
 Dienstraum	m:Diensträume
 Dienstreise	f:Dienstreisen
@@ -8713,6 +8798,7 @@ Diplomatin	f:Diplomatinnen
 Diplomingenieur	m:Diplomingenieure
 Diplont	m:Diplonten
 Dipol	m:Dipole
+Direktflug	m:Direktflüge
 Direktheit	f:Direktheiten
 Direktion	f:Direktionen
 Direktiv	m:Direktive
@@ -8730,7 +8816,7 @@ Dirigentenstab	m:Dirigentenstäbe
 Dirigentin	f:Dirigentinnen
 Dirk	f:Dirken
 Dirn	f:Dirnen
-Dirndl	n:Dirndln
+Dirndl	n:Dirndl
 Dirne	f:Dirnen
 Dis	n:Dis
 Disagio	n:Disagien
@@ -9007,6 +9093,7 @@ Dorfbewohnerin	f:Dorfbewohnerinnen
 Dorfdepp	m:Dorfdeppen
 Dorfeingang	m:Dorfeingänge
 Dorfende	n:Dorfenden
+Dorffest	n:Dorffeste
 Dorfgemeinschaft	f:Dorfgemeinschaften
 Dorfgeschichte	f:Dorfgeschichten
 Dorfhelferin	f:Dorfhelferinnen
@@ -9516,6 +9603,7 @@ Durchsichtigkeit	f:
 Durchsuchung	f:Durchsuchungen
 Durchsuchungsbeschluss	m:Durchsuchungsbeschlüsse
 Durchtriebenheit	f:Durchtriebenheiten
+Durchwahl	f:Durchwahlen
 Durchzug	m:Durchzüge
 Durine	f:Durinen
 Durit	m:Durite
@@ -9639,8 +9727,14 @@ Düsseldorfer	m:Düsseldorfer
 Düsterheit	f:Düsterheiten
 Düsterkeit	f:Düsterkeiten
 Düsternis	f:Düsternisse
+E-Bike	n:E-Bikes
+E-Book	n:E-Books
+E-Gitarre	f:E-Gitarren
 E-Mail	f:E-Mails
 E-Mail-Adresse	f:E-Mail-Adressen
+E-Scooter	m:E-Scooter
+EC-Karte	f:EC-Karten
+EKG	n:EKGs
 Eagle	n:Eagles
 Earl	m:Earls
 Ebbe	f:Ebben
@@ -9661,7 +9755,7 @@ Echtheitsprüfung	f:Echtheitsprüfungen
 Echtheitszertifikat	n:Echtheitszertifikate
 Echtzeit	f:
 Eck	n:Ecke
-Eckball	n:Eckbälle
+Eckball	m:Eckbälle
 Eckbank	f:Eckbänke
 Eckbüro	n:Eckbüros
 Eckchen	n:Eckchen
@@ -9849,6 +9943,7 @@ Eifersuchtsszene	f:Eifersuchtsszenen
 Eiform	f:Eiformen
 Eigelb	n:Eigelbe
 Eigen	n:
+Eigenanteil	m:Eigenanteile
 Eigenart	f:Eigenarten
 Eigenbedarf	m:
 Eigenbrötler	m:Eigenbrötler
@@ -10036,6 +10131,7 @@ Einkommensteuererklärung	f:Einkommensteuererklärungen
 Einkorn	n:
 Einkunft	f:Einkünfte
 Einladung	f:Einladungen
+Einladungskarte	f:Einladungskarten
 Einladungsschreiben	n:Einladungsschreiben
 Einladungsturnier	n:Einladungsturniere
 Einlage	f:Einlagen
@@ -10124,6 +10220,7 @@ Einstiegsdroge	f:Einstiegsdrogen
 Einstiegsgebot	n:Einstiegsgebote
 Einstiegsgehalt	n:Einstiegsgehälter
 Einstiegsloch	n:Einstiegslöcher
+Einstufungstest	m:Einstufungstests
 Einsturz	m:Einstürze
 Einsturzgefahr	f:Einsturzgefahren
 Eintagsfliege	f:Eintagsfliegen
@@ -10154,6 +10251,7 @@ Einwanderung	f:Einwanderungen
 Einwanderungsbehörde	f:Einwanderungsbehörden
 Einwechslung	f:Einwechslungen
 Einweckglas	n:Einweckgläser
+Einwegbecher	m:Einwegbecher
 Einweghandschuh	m:Einweghandschuhe
 Einweihung	f:Einweihungen
 Einweihungsparty	f:Einweihungspartys
@@ -10175,6 +10273,7 @@ Einzelaktion	f:Einzelaktionen
 Einzelausstellung	f:Einzelausstellungen
 Einzelbett	n:Einzelbetten
 Einzelfahrkarte	f:Einzelfahrkarten
+Einzelfahrschein	m:Einzelfahrscheine
 Einzelfall	m:Einzelfälle
 Einzelgespräch	n:Einzelgespräche
 Einzelgrab	n:Einzelgräber
@@ -10209,6 +10308,8 @@ Einzelzimmer	n:Einzelzimmer
 Einzigartigkeit	f:Einzigartigkeiten
 Einzimmerwohnung	f:Einzimmerwohnungen
 Einzug	m:Einzüge
+Einzugsermächtigung	f:Einzugsermächtigungen
+Einzäunung	f:Einzäunungen
 Einäscherung	f:Einäscherungen
 Einäugige	m:Einäugigen;f:Einäugigen
 Einäugiger	m:
@@ -10356,6 +10457,7 @@ Eitelkeit	f:Eitelkeiten
 Eiter	m:
 Eiweiß	n:Eiweiße
 Eiweißgehalt	m:Eiweißgehalte
+Eiweißpulver	n:Eiweißpulver
 Eizelle	f:Eizellen
 Eiß	m:Eiße
 Ejakulat	n:Ejakulate
@@ -10501,6 +10603,8 @@ Elsässer	m:Elsässer
 Elsässerin	f:Elsässerinnen
 Eltern	p:
 Elternabend	m:Elternabende
+Elternbeirat	m:Elternbeiräte
+Elterngeld	n:
 Elterngespräch	n:Elterngespräche
 Elternhaus	n:Elternhäuser
 Elternliebe	f:
@@ -10552,6 +10656,7 @@ Empathie	f:Empathien
 Empfang	m:Empfänge
 Empfangsbestätigung	f:Empfangsbestätigungen
 Empfangsbüro	n:Empfangsbüros
+Empfangsdame	f:Empfangsdamen
 Empfangshalle	f:Empfangshallen
 Empfangskomitee	n:Empfangskomitees
 Empfangsraum	m:Empfangsräume
@@ -10648,6 +10753,7 @@ Energieministerium	n:Energieministerien
 Energiepolitik	f:
 Energiepreis	m:Energiepreise
 Energiequelle	f:Energiequellen
+Energiesparen	n:
 Energiesparlampe	f:Energiesparlampen
 Energiespeicher	m:Energiespeicher
 Energieträger	m:Energieträger
@@ -10802,6 +10908,7 @@ Entscheider	m:Entscheider
 Entscheiderin	f:Entscheiderinnen
 Entscheidung	f:Entscheidungen
 Entscheidungsfindung	f:Entscheidungsfindungen
+Entscheidungsfreiheit	f:Entscheidungsfreiheiten
 Entscheidungsschlacht	f:Entscheidungsschlachten
 Entscheidungsträger	m:Entscheidungsträger
 Entschlackung	f:Entschlackungen
@@ -11138,6 +11245,7 @@ Erinnerungsstück	n:Erinnerungsstücke
 Erinnerungsvermögen	n:
 Eris	f:
 Eristik	f:
+Eritreer	m:Eritreer
 Erkenntlichkeit	f:Erkenntlichkeiten
 Erkenntnis	f:Erkenntnisse
 Erkenntnisgewinn	m:Erkenntnisgewinne
@@ -11219,6 +11327,7 @@ Ernährerin	f:Ernährerinnen
 Ernährung	f:
 Ernährungsberater	m:Ernährungsberater
 Ernährungsberaterin	f:Ernährungsberaterinnen
+Ernährungsberatung	f:Ernährungsberatungen
 Ernährungsgewohnheit	f:Ernährungsgewohnheiten
 Ernährungslage	f:Ernährungslagen
 Ernährungsstörung	f:Ernährungsstörungen
@@ -11257,11 +11366,12 @@ Ersatz	m:
 Ersatzbeleuchtung	f:Ersatzbeleuchtungen
 Ersatzkamera	f:Ersatzkameras
 Ersatzpferd	n:Ersatzpferde
+Ersatzrad	n:Ersatzräder
 Ersatzreifen	m:Ersatzreifen
 Ersatzschlüssel	m:Ersatzschlüssel
 Ersatzspieler	m:Ersatzspieler
 Ersatzspielerin	f:Ersatzspielerinnen
-Ersatzteil	m:Ersatzteile
+Ersatzteil	n:Ersatzteile
 Ersatzvater	m:Ersatzväter
 Erschaffung	f:Erschaffungen
 Erscheinen	n:
@@ -11307,6 +11417,7 @@ Erstlingswerk	n:Erstlingswerke
 Erstplatzierte	f:
 Erstschlag	m:Erstschläge
 Erstsemester	n:Erstsemester
+Erstsprache	f:Erstsprachen
 Ersttagsstempel	m:Ersttagsstempel
 Ersttäter	m:Ersttäter
 Erstversorgung	f:Erstversorgungen
@@ -11468,6 +11579,7 @@ Eta	n:Etas
 Etablierung	f:Etablierungen
 Etablissement	n:Etablissements
 Etage	f:Etagen
+Etagenbett	n:Etagenbetten
 Etagenwohnung	f:Etagenwohnungen
 Etagere	f:Etageren
 Etalon	m:Etalons
@@ -11565,6 +11677,10 @@ Ewenke	m:Ewenken
 Ewenkin	f:Ewenkinnen
 Ewigkeit	f:Ewigkeiten
 Ex	m:Ex
+Ex-Frau	f:Ex-Frauen
+Ex-Freund	m:Ex-Freunde
+Ex-Freundin	f:Ex-Freundinnen
+Ex-Mann	m:Ex-Männer
 Ex-Partner	m:
 Exabyte	n:Exabyte
 Exaktheit	f:
@@ -11646,6 +11762,7 @@ Expeditionsteilnehmer	m:Expeditionsteilnehmer
 Experiment	n:Experimente
 Experimentalphysik	f:
 Experimentator	m:Experimentatoren
+Experimentieren	n:
 Experimentierstadium	n:Experimentierstadien
 Experte	m:Experten
 Expertengutachten	n:Expertengutachten
@@ -11738,6 +11855,7 @@ Facette	f:Facetten
 Facettenauge	n:Facettenaugen
 Fach	n:Fächer
 Fachabitur	n:Fachabiture
+Fachangestellte	m:Fachangestellten;f:Fachangestellten
 Fachanwalt	m:Fachanwälte
 Facharbeiter	m:Facharbeiter
 Fachartikel	m:Fachartikel
@@ -11757,9 +11875,11 @@ Fachidiot	m:Fachidioten
 Fachjargon	m:Fachjargons
 Fachkenntnis	f:Fachkenntnisse
 Fachkraft	f:Fachkräfte
+Fachkräftemangel	m:
 Fachlehrer	m:Fachlehrer
+Fachleute	p:
 Fachliteratur	f:Fachliteraturen
-Fachmann	m:Fachmänner
+Fachmann	m:Fachleute
 Fachoberschule	f:Fachoberschulen
 Fachpersonal	n:
 Fachpresse	f:
@@ -11821,6 +11941,8 @@ Fahrgestell	n:Fahrgestelle
 Fahrgestellnummer	f:Fahrgestellnummern
 Fahrkarte	f:Fahrkarten
 Fahrkartenautomat	m:Fahrkartenautomaten
+Fahrkartenkontrolle	f:Fahrkartenkontrollen
+Fahrkartenkontrolleur	m:Fahrkartenkontrolleure
 Fahrkartenschalter	m:Fahrkartenschalter
 Fahrlehrer	m:Fahrlehrer
 Fahrlehrerin	f:Fahrlehrerinnen
@@ -11853,11 +11975,13 @@ Fahrradsattel	m:Fahrradsättel
 Fahrradschlauch	m:Fahrradschläuche
 Fahrradschloss	n:Fahrradschlösser
 Fahrradspeiche	f:Fahrradspeichen
+Fahrradspur	f:Fahrradspuren
 Fahrradständer	m:Fahrradständer
 Fahrradträger	m:Fahrradträger
 Fahrradweg	m:Fahrradwege
 Fahrrinne	f:Fahrrinnen
 Fahrschein	m:Fahrscheine
+Fahrscheinautomat	m:Fahrscheinautomaten
 Fahrscheinkontrolle	f:Fahrscheinkontrollen
 Fahrschulauto	n:Fahrschulautos
 Fahrschule	f:Fahrschulen
@@ -11890,8 +12014,10 @@ Fahrzeugbrand	m:Fahrzeugbrände
 Fahrzeugführer	m:Fahrzeugführer
 Fahrzeugkolonne	f:Fahrzeugkolonnen
 Fahrzeugpapier	n:Fahrzeugpapiere
+Fahrzeugpapiere	p:
 Fahrzeugpark	m:Fahrzeugparks
 Fahrzeugproduktion	f:Fahrzeugproduktionen
+Fahrzeugschein	m:Fahrzeugscheine
 Faible	n:Faibles
 Fairness	f:
 Fairplay	n:
@@ -12085,6 +12211,7 @@ Farbnuance	f:Farbnuancen
 Farbpalette	f:Farbpaletten
 Farbpigment	n:Farbpigmente
 Farbqualität	f:Farbqualitäten
+Farbroller	m:Farbroller
 Farbstift	m:Farbstifte
 Farbstoff	m:Farbstoffe
 Farbtemperatur	f:Farbtemperaturen
@@ -12150,6 +12277,7 @@ Fauna	f:Faunen
 Faust	f:Fäuste
 Faustfeuerwaffe	f:Faustfeuerwaffen
 Faustfick	m:Faustficks
+Fausthandschuh	m:Fausthandschuhe
 Fausthieb	m:Fausthiebe
 Faustkampf	m:Faustkämpfe
 Faustpfand	n:Faustpfänder
@@ -12200,6 +12328,7 @@ Federkiel	m:Federkiele
 Federkissen	n:Federkissen
 Federkleid	n:Federkleider
 Federlesen	n:
+Federmäppchen	n:Federmäppchen
 Federschmuck	m:Federschmucke
 Federstrich	m:Federstriche
 Federtasche	f:Federtaschen
@@ -12236,6 +12365,7 @@ Fehlersuche	f:Fehlersuchen
 Fehlfarbe	f:Fehlfarben
 Fehlgeburt	f:Fehlgeburten
 Fehlgriff	m:Fehlgriffe
+Fehlinformation	f:Fehlinformationen
 Fehlinterpretation	f:Fehlinterpretationen
 Fehlinvestition	f:Fehlinvestitionen
 Fehlkauf	m:Fehlkäufe
@@ -12253,6 +12383,7 @@ Fehlstunde	f:Fehlstunden
 Fehltritt	m:Fehltritte
 Fehlurteil	n:Fehlurteile
 Fehlverhalten	n:
+Fehlzeit	f:Fehlzeiten
 Fehlzündung	f:Fehlzündungen
 Feier	f:Feiern
 Feierabend	m:Feierabende
@@ -12600,6 +12731,7 @@ Feuchtgebiet	n:Feuchtgebiete
 Feuchtigkeit	f:Feuchtigkeiten
 Feuchtigkeitscreme	f:Feuchtigkeitscremes
 Feuchtigkeitsgehalt	m:Feuchtigkeitsgehalte
+Feuchttuch	n:Feuchttücher
 Feudel	m:Feudel
 Feuer	n:Feuer
 Feueralarm	m:Feueralarme
@@ -12753,6 +12885,7 @@ Filmproduktion	f:Filmproduktionen
 Filmproduzent	m:Filmproduzenten
 Filmproduzentin	f:Filmproduzentinnen
 Filmprojektor	m:Filmprojektoren
+Filmregisseur	m:Filmregisseure
 Filmriss	m:Filmrisse
 Filmrolle	f:Filmrollen
 Filmsammlung	f:Filmsammlungen
@@ -13053,6 +13186,7 @@ Flechte	f:Flechten
 Flechtwerk	n:Flechtwerke
 Fleck	m:Flecke
 Flecken	m:Flecken
+Fleckenentferner	m:Fleckenentferner
 Fleckenwasser	n:Fleckenwasser
 Fleckfieber	n:
 Fleckvieh	n:
@@ -13066,6 +13200,7 @@ Fleischberg	m:Fleischberge
 Fleischbeschau	f:Fleischbeschauen
 Fleischbeschauer	m:Fleischbeschauer
 Fleischbrühe	f:Fleischbrühen
+Fleischbällchen	n:Fleischbällchen
 Fleischer	m:Fleischer
 Fleischerei	f:Fleischereien
 Fleischerin	f:Fleischerinnen
@@ -13258,6 +13393,8 @@ Fluglotse	m:Fluglotsen
 Fluglärm	m:
 Flugmeile	f:Flugmeilen
 Flugminute	f:Flugminuten
+Flugmodus	m:Flugmodi
+Flugnummer	f:Flugnummern
 Flugpassagier	m:Flugpassagiere
 Flugpionier	m:Flugpioniere
 Flugplatz	m:Flugplätze
@@ -13508,6 +13645,7 @@ Forschungsreisende	f:
 Forschungsschiff	n:Forschungsschiffe
 Forschungsstand	m:Forschungsstände
 Forschungsstation	f:Forschungsstationen
+Forschungsstipendium	n:Forschungsstipendien
 Forschungstätigkeit	f:Forschungstätigkeiten
 Forschungsvorhaben	n:Forschungsvorhaben
 Forschungszentrum	n:Forschungszentren
@@ -13529,10 +13667,12 @@ Fortbildung	f:Fortbildungen
 Fortdauer	f:
 Fortentwicklung	f:Fortentwicklungen
 Fortgang	m:Fortgänge
+Fortgeschrittene	m:Fortgeschrittenen;f:Fortgeschrittenen
 Fortgeschrittener	m:
 Fortpflanzung	f:
 Fortpflanzungsorgan	n:Fortpflanzungsorgane
 Fortsatz	m:Fortsätze
+Fortschreiten	n:
 Fortschritt	m:Fortschritte
 Fortsetzung	f:Fortsetzungen
 Fortsetzungsroman	m:Fortsetzungsromane
@@ -13777,6 +13917,7 @@ Freisemester	n:Freisemester
 Freisetzung	f:Freisetzungen
 Freisprechanlage	f:Freisprechanlagen
 Freisprecheinrichtung	f:Freisprecheinrichtungen
+Freisprechfunktion	f:Freisprechfunktionen
 Freispruch	m:Freisprüche
 Freistaat	m:Freistaaten
 Freistadt	f:Freistädte
@@ -13801,12 +13942,14 @@ Freiwache	f:Freiwachen
 Freiwild	n:
 Freiwillige	m:Freiwilligen;f:Freiwilligen
 Freiwilligenarmee	f:Freiwilligenarmeen
+Freiwilligendienst	m:Freiwilligendienste
 Freiwilligenheer	n:Freiwilligenheere
 Freiwilliger	m:
 Freiwurf	m:Freiwürfe
 Freiwurflinie	f:Freiwurflinien
 Freizeichen	n:Freizeichen
 Freizeit	f:
+Freizeitaktivität	f:Freizeitaktivitäten
 Freizeitbeschäftigung	f:Freizeitbeschäftigungen
 Freizeiteinrichtung	f:Freizeiteinrichtungen
 Freizeitgestaltung	f:Freizeitgestaltungen
@@ -13935,6 +14078,7 @@ Frischluft	f:
 Frischluftzufuhr	f:Frischluftzufuhren
 Frischmilch	f:
 Frischobst	n:
+Frischvermählte	p:
 Frischware	f:Frischwaren
 Frischwasser	n:
 Frise	f:Frisen
@@ -14066,6 +14210,7 @@ Frühlingstag	m:Frühlingstage
 Frühlingswetter	n:
 Frühlingswind	m:Frühlingswinde
 Frühlingszeit	f:Frühlingszeiten
+Frühlingszwiebel	f:Frühlingszwiebeln
 Frühmensch	m:Frühmenschen
 Frühmesse	f:Frühmessen
 Frühpension	f:Frühpensionen
@@ -14141,6 +14286,7 @@ Fungizid	n:Fungizide
 Funk	m:
 Funkamateur	m:Funkamateure
 Funke	m:Funken
+Funkeln	n:
 Funken	m:Funken
 Funkenflug	m:Funkenflüge
 Funkenmariechen	n:Funkenmariechen
@@ -14161,6 +14307,7 @@ Funktechnik	f:Funktechniken
 Funktelegramm	n:Funktelegramme
 Funktion	f:Funktionen
 Funktionalität	f:Funktionalitäten
+Funktionsstörung	f:Funktionsstörungen
 Funktionsträger	m:Funktionsträger
 Funktionsweise	f:Funktionsweisen
 Funktionär	m:Funktionäre
@@ -14404,6 +14551,7 @@ Führungsposition	f:Führungspositionen
 Führungsqualität	f:Führungsqualitäten
 Führungsriege	f:Führungsriegen
 Führungsstil	m:Führungsstile
+Führungszeugnis	n:Führungszeugnisse
 Fülle	f:Füllen
 Füllen	n:Füllen
 Füller	m:Füller
@@ -14592,6 +14740,7 @@ Garagentor	n:Garagentore
 Garagenverkauf	m:Garagenverkäufe
 Garant	m:Garanten
 Garantie	f:Garantien
+Garantieschein	m:Garantiescheine
 Garaus	m:Garaus
 Garbe	f:Garben
 Gardasee	m:
@@ -14695,6 +14844,7 @@ Gastarbeiter	m:Gastarbeiter
 Gastarbeiterkind	n:Gastarbeiterkinder
 Gastauftritt	m:Gastauftritte
 Gastdozent	m:Gastdozenten
+Gastfamilie	f:Gastfamilien
 Gastfreund	m:Gastfreunde
 Gastfreundlichkeit	f:Gastfreundlichkeiten
 Gastfreundschaft	f:Gastfreundschaften
@@ -14874,6 +15024,7 @@ Gebüsch	n:Gebüsche
 Geck	m:Gecken
 Gecko	m:Geckonen
 Gedanke	m:Gedanken
+Gedankenaustausch	m:
 Gedankenblitz	m:Gedankenblitze
 Gedankenexperiment	n:Gedankenexperimente
 Gedankenfreiheit	f:
@@ -15504,6 +15655,7 @@ Generalvikar	m:Generalvikare
 Generalvollmacht	f:Generalvollmachten
 Generat	n:Generate
 Generation	f:Generationen
+Generationenkonflikt	m:Generationenkonflikte
 Generator	m:Generatoren
 Generierung	f:Generierungen
 Generikum	n:Generika
@@ -15608,6 +15760,8 @@ Gepränge	n:
 Gepäck	n:
 Gepäckablage	f:Gepäckablagen
 Gepäckanhänger	m:Gepäckanhänger
+Gepäckaufbewahrung	f:Gepäckaufbewahrungen
+Gepäckausgabe	f:Gepäckausgaben
 Gepäckband	n:Gepäckbänder
 Gepäckfach	n:Gepäckfächer
 Gepäckkontrolle	f:Gepäckkontrollen
@@ -15749,6 +15903,8 @@ Geschehen	n:Geschehen
 Geschehnis	n:Geschehnisse
 Geschenk	n:Geschenke
 Geschenkbox	f:Geschenkboxen
+Geschenkgutschein	m:Geschenkgutscheine
+Geschenkkarte	f:Geschenkkarten
 Geschenkpapier	n:Geschenkpapiere
 Geschichtchen	n:Geschichtchen
 Geschichte	f:Geschichten
@@ -15771,6 +15927,7 @@ Geschimpfe	n:
 Geschirr	n:Geschirre
 Geschirrreiniger	m:Geschirrreiniger
 Geschirrschrank	m:Geschirrschränke
+Geschirrspülen	n:
 Geschirrspüler	m:Geschirrspüler
 Geschirrspülmaschine	f:Geschirrspülmaschinen
 Geschirrtuch	n:Geschirrtücher
@@ -15796,6 +15953,7 @@ Geschmacksinn	m:Geschmacksinne
 Geschmacksknospe	f:Geschmacksknospen
 Geschmacksnerv	m:Geschmacksnerven
 Geschmacksrichtung	f:Geschmacksrichtungen
+Geschmackssache	f:
 Geschmackssinn	m:Geschmackssinne
 Geschmacksstoff	m:Geschmacksstoffe
 Geschmacksverstärker	m:Geschmacksverstärker
@@ -15836,6 +15994,7 @@ Geschädigter	m:
 Geschäft	n:Geschäfte
 Geschäftemacher	m:Geschäftemacher
 Geschäftigkeit	f:Geschäftigkeiten
+Geschäftsbedingung	f:Geschäftsbedingungen
 Geschäftsbereich	m:Geschäftsbereiche
 Geschäftsentwicklung	f:Geschäftsentwicklungen
 Geschäftsfrau	f:Geschäftsfrauen
@@ -15869,6 +16028,7 @@ Geschäftsverbindung	f:Geschäftsverbindungen
 Geschäftsviertel	n:Geschäftsviertel
 Geschäftswagen	m:Geschäftswagen
 Geschäftswelt	f:Geschäftswelten
+Geschäftszeit	f:Geschäftszeiten
 Geschäftszimmer	n:Geschäftszimmer
 Geschäftszweig	m:Geschäftszweige
 Geschöpf	n:Geschöpfe
@@ -15999,6 +16159,7 @@ Gesundheitsbehörde	f:Gesundheitsbehörden
 Gesundheitsdienst	m:Gesundheitsdienste
 Gesundheitsexperte	m:Gesundheitsexperten
 Gesundheitsgefahr	f:Gesundheitsgefahren
+Gesundheitskarte	f:Gesundheitskarten
 Gesundheitskrise	f:Gesundheitskrisen
 Gesundheitsminister	m:Gesundheitsminister
 Gesundheitsministerin	f:Gesundheitsministerinnen
@@ -16167,6 +16328,7 @@ Gewäsch	n:
 Gewässer	n:Gewässer
 Gewässerschutz	m:
 Gewöhnung	f:Gewöhnungen
+Gewöhnungssache	f:
 Gewölbe	n:Gewölbe
 Gewölk	n:Gewölke
 Gewölle	n:Gewölle
@@ -16412,6 +16574,7 @@ Gleitgel	n:Gleitgele
 Gleithörnchen	n:Gleithörnchen
 Gleitschirm	m:Gleitschirme
 Gleitschirmfliegen	n:
+Gleitzeit	f:Gleitzeiten
 Gleiße	f:Gleißen
 Gletscher	m:Gletscher
 Gletschermühle	f:Gletschermühlen
@@ -16424,6 +16587,7 @@ Glidin	n:
 Glied	n:Glieder
 Gliederfüßer	m:Gliederfüßer
 Gliederschmerz	m:Gliederschmerzen
+Gliederschmerzen	p:
 Gliederung	f:Gliederungen
 Gliedmaße	f:Gliedmaßen
 Glima	f:
@@ -16481,7 +16645,7 @@ Glyptothek	f:Glyptotheken
 Gläschen	n:Gläschen
 Glätte	f:
 Glätteisen	n:Glätteisen
-Gläubige	f:
+Gläubige	m:Gläubigen;f:Gläubigen
 Gläubiger	m:Gläubiger
 Glöckchen	n:Glöckchen
 Glöckner	m:Glöckner
@@ -16727,6 +16891,7 @@ Gral	m:
 Gram	m:
 Gramm	n:Gramm
 Grammatik	f:Grammatiken
+Grammatikfehler	m:Grammatikfehler
 Grammatikregel	f:Grammatikregeln
 Grammel	f:Grammeln
 Grammofon	n:Grammofone
@@ -16877,6 +17042,7 @@ Griff	m:Griffe
 Griffel	m:Griffel
 Griffon	m:Griffons
 Grill	m:Grills
+Grillabend	m:Grillabende
 Grille	f:Grillen
 Grillen	n:
 Grillfleisch	n:
@@ -17000,6 +17166,7 @@ Großraumbüro	n:Großraumbüros
 Großraumwagen	m:Großraumwagen
 Großrechner	m:Großrechner
 Großreinemachen	n:
+Großschreibung	f:
 Großsegel	n:Großsegel
 Großspurigkeit	f:Großspurigkeiten
 Großstadt	f:Großstädte
@@ -17054,6 +17221,7 @@ Grundidee	f:Grundideen
 Grundierung	f:Grundierungen
 Grundkapital	n:
 Grundkenntnis	f:Grundkenntnisse
+Grundkenntnisse	p:
 Grundlage	f:Grundlagen
 Grundlagenforschung	f:Grundlagenforschungen
 Grundlinie	f:Grundlinien
@@ -17092,17 +17260,21 @@ Grundton	m:Grundtöne
 Grundversorgung	f:Grundversorgungen
 Grundvoraussetzung	f:Grundvoraussetzungen
 Grundwasser	n:Grundwasser
+Grundwissen	n:
 Grundzug	m:Grundzüge
 Grundzustand	m:Grundzustände
 Grunge	m:
 Grunzlaut	m:Grunzlaute
 Grupp	m:Grupps
 Gruppe	f:Gruppen
+Gruppenarbeit	f:Gruppenarbeiten
 Gruppenausstellung	f:Gruppenausstellungen
 Gruppenbild	n:Gruppenbilder
+Gruppenchat	m:Gruppenchats
 Gruppendynamik	f:
 Gruppenfoto	n:Gruppenfotos
 Gruppengespräch	n:Gruppengespräche
+Gruppenkarte	f:Gruppenkarten
 Gruppenleiter	m:Gruppenleiter
 Gruppenleiterin	f:Gruppenleiterinnen
 Gruppenmitglied	n:Gruppenmitglieder
@@ -17410,15 +17582,18 @@ Güterzug	m:Güterzüge
 Gütesiegel	n:Gütesiegel
 Gütezeichen	n:Gütezeichen
 Gütigkeit	f:Gütigkeiten
+HNO-Arzt	m:HNO-Ärzte
 Haamit	f:Haamiten
 Haar	n:Haare
 Haaransatz	m:Haaransätze
 Haarausfall	m:Haarausfälle
+Haarband	n:Haarbänder
 Haarbürste	f:Haarbürsten
 Haarbüschel	n:Haarbüschel
 Haaresbreite	f:Haaresbreiten
 Haarfarbe	f:Haarfarben
 Haarfärbemittel	n:Haarfärbemittel
+Haargel	n:Haargele
 Haargummi	m:Haargummis
 Haarknoten	m:Haarknoten
 Haarkranz	m:Haarkränze
@@ -17432,7 +17607,8 @@ Haarriss	m:Haarrisse
 Haarschnitt	m:Haarschnitte
 Haarschopf	m:Haarschöpfe
 Haarspalterei	f:Haarspaltereien
-Haarspray	m:Haarsprays
+Haarspange	f:Haarspangen
+Haarspray	n:Haarsprays;m:Haarsprays
 Haarsträhne	f:Haarsträhnen
 Haartracht	f:Haartrachten
 Haartrockner	m:Haartrockner
@@ -17511,6 +17687,7 @@ Haferflocken	p:
 Hafergrütze	f:Hafergrützen
 Haferkleie	f:Haferkleien
 Haferl	n:Haferl
+Hafermilch	f:
 Hafermotor	m:Hafermotoren
 Haferschleim	m:Haferschleime
 Haff	n:Haffs
@@ -17663,6 +17840,7 @@ Halsschmerz	m:Halsschmerzen
 Halsschmerzen	p:
 Halsschmuck	m:Halsschmucke
 Halsstarrigkeit	f:
+Halstablette	f:Halstabletten
 Halstuch	n:Halstücher
 Halsung	f:Halsungen
 Halsweh	n:
@@ -17804,6 +17982,7 @@ Handlungsweise	f:Handlungsweisen
 Handmodel	n:Handmodels
 Handout	n:Handouts
 Handrücken	m:Handrücken
+Handrührgerät	n:Handrührgeräte
 Hands	n:Hands
 Handschaltung	f:Handschaltungen
 Handschelle	f:Handschellen
@@ -17838,11 +18017,13 @@ Handwäsche	f:Handwäschen
 Handy	n:Handys
 Handy-Akku	m:
 Handy-Nummer	f:
+Handyhülle	f:Handyhüllen
 Handykamera	f:Handykameras
 Handymast	m:Handymasten
 Handynummer	f:Handynummern
 Handyortung	f:Handyortungen
 Handyot	m:Handyoten
+Handyvertrag	m:Handyverträge
 Handyvideo	n:Handyvideos
 Handzeichen	n:Handzeichen
 Hanf	m:
@@ -18073,6 +18254,7 @@ Hauptunterschied	m:Hauptunterschiede
 Hauptverdiener	m:Hauptverdiener
 Hauptverdächtiger	m:
 Hauptverkehrsstraße	f:Hauptverkehrsstraßen
+Hauptverkehrszeit	f:Hauptverkehrszeiten
 Hauptversammlung	f:Hauptversammlungen
 Hauptwerk	n:Hauptwerke
 Hauptwohnsitz	m:Hauptwohnsitze
@@ -18089,10 +18271,12 @@ Hausaltar	m:Hausaltäre
 Hausangestellte	m:Hausangestellten;f:Hausangestellten
 Hausangestellter	m:
 Hausanschluss	m:Hausanschlüsse
+Hausapotheke	f:Hausapotheken
 Hausarbeit	f:Hausarbeiten
 Hausarrest	m:Hausarreste
 Hausarzt	m:Hausärzte
 Hausaufgabe	f:Hausaufgaben
+Hausaufgabenbetreuung	f:Hausaufgabenbetreuungen
 Hausbar	f:Hausbars
 Hausbau	m:Hausbauten
 Hausberg	m:Hausberge
@@ -18132,6 +18316,7 @@ Haushaltsausgabe	f:Haushaltsausgaben
 Haushaltsausschuss	m:Haushaltsausschüsse
 Haushaltsbuch	n:Haushaltsbücher
 Haushaltsdefizit	n:Haushaltsdefizite
+Haushaltsführung	f:Haushaltsführungen
 Haushaltsgegenstand	m:Haushaltsgegenstände
 Haushaltsgeld	n:Haushaltsgelder
 Haushaltsgerät	n:Haushaltsgeräte
@@ -18156,6 +18341,7 @@ Hauskreis	m:Hauskreise
 Hauskäufer	m:Hauskäufer
 Hauslehrer	m:Hauslehrer
 Hauslehrerin	f:Hauslehrerinnen
+Hauslieferung	f:Hauslieferungen
 Hausmacht	f:Hausmächte
 Hausmann	m:Hausmänner
 Hausmannskost	f:
@@ -18215,6 +18401,7 @@ Hautkontakt	m:Hautkontakte
 Hautkrankheit	f:Hautkrankheiten
 Hautkrebs	m:Hautkrebse
 Hautoberfläche	f:Hautoberflächen
+Hautreizung	f:Hautreizungen
 Hautschicht	f:Hautschichten
 Hautstelle	f:Hautstellen
 Hautton	m:Hauttöne
@@ -18389,9 +18576,11 @@ Heimspiel	n:Heimspiele
 Heimstatt	f:
 Heimstätte	f:Heimstätten
 Heimsuchung	f:Heimsuchungen
+Heimtrainer	m:Heimtrainer
 Heimtücke	f:Heimtücken
 Heimweg	m:Heimwege
 Heimweh	n:
+Heimwerken	n:
 Heimwerker	m:Heimwerker
 Heinze	f:Heinzen
 Heinzelmännchen	n:Heinzelmännchen
@@ -18409,6 +18598,7 @@ Heiratsvermittler	m:Heiratsvermittler
 Heiratsvermittlerin	f:Heiratsvermittlerinnen
 Heiratsvermittlung	f:Heiratsvermittlungen
 Heiratsvertrag	m:Heiratsverträge
+Heiserkeit	f:Heiserkeiten
 Heister	m:Heister
 Heiterkeit	f:Heiterkeiten
 Heizanlage	f:Heizanlagen
@@ -18416,6 +18606,8 @@ Heizdecke	f:Heizdecken
 Heizen	n:
 Heizer	m:Heizer
 Heizkissen	n:Heizkissen
+Heizkosten	p:
+Heizkostenabrechnung	f:Heizkostenabrechnungen
 Heizkörper	m:Heizkörper
 Heizlüfter	m:Heizlüfter
 Heizofen	m:Heizöfen
@@ -18533,6 +18725,7 @@ Herbizid	n:Herbizide
 Herbst	m:Herbste
 Herbstabend	m:Herbstabende
 Herbstanfang	m:Herbstanfänge
+Herbstferien	p:
 Herbstlaub	n:
 Herbstluft	f:Herbstlüfte
 Herbstmorgen	m:Herbstmorgen
@@ -18600,6 +18793,7 @@ Herrenbesuch	m:Herrenbesuche
 Herrenboutique	f:Herrenboutiquen
 Herrenclub	m:Herrenclubs
 Herrenduft	m:Herrendüfte
+Herrenfriseur	m:Herrenfriseure
 Herrengedeck	n:Herrengedecke
 Herrenhaus	n:Herrenhäuser
 Herrenhemd	n:Herrenhemden
@@ -18694,6 +18888,7 @@ Herzrhythmus	m:Herzrhythmen
 Herzrhythmusstörung	f:Herzrhythmusstörungen
 Herzschlag	m:Herzschläge
 Herzschmerz	m:Herzschmerzen
+Herzschmerzen	p:
 Herzschrittmacher	m:Herzschrittmacher
 Herzstillstand	m:Herzstillstände
 Herzstück	n:Herzstücke
@@ -18903,6 +19098,7 @@ Hintergrund	m:Hintergründe
 Hintergrundgeräusch	n:Hintergrundgeräusche
 Hintergrundinformation	f:Hintergrundinformationen
 Hintergrundstrahlung	f:
+Hintergrundwissen	n:
 Hinterhalt	m:Hinterhalte
 Hinterhand	f:
 Hinterhaus	n:Hinterhäuser
@@ -19029,6 +19225,7 @@ Hochbahn	f:Hochbahnen
 Hochbau	m:Hochbauten
 Hochbegabung	f:Hochbegabungen
 Hochburg	f:Hochburgen
+Hochdeutsch	n:
 Hochdruck	m:Hochdrücke
 Hochdruckgebiet	n:Hochdruckgebiete
 Hochdruckreiniger	m:Hochdruckreiniger
@@ -19093,6 +19290,7 @@ Hochstapler	m:Hochstapler
 Hochstaplerin	f:Hochstaplerinnen
 Hochstimmung	f:
 Hochstraße	f:Hochstraßen
+Hochstuhl	m:Hochstühle
 Hochverrat	m:Hochverrate
 Hochwald	m:Hochwälder
 Hochwasser	n:Hochwasser
@@ -19152,6 +19350,7 @@ Hofhund	m:Hofhunde
 Hofkapelle	f:Hofkapellen
 Hofkapellmeister	m:Hofkapellmeister
 Hofknicks	m:Hofknickse
+Hofladen	m:Hofläden
 Hofmaler	m:Hofmaler
 Hofmeister	m:Hofmeister
 Hofnarr	m:Hofnarren
@@ -19639,7 +19838,7 @@ Husse	f:Hussen
 Hussit	m:Hussiten
 Husten	m:
 Hustenanfall	m:Hustenanfälle
-Hustenbonbon	m:Hustenbonbons
+Hustenbonbon	n:Hustenbonbons;m:Hustenbonbons
 Hustenmittel	n:Hustenmittel
 Hustenreiz	m:Hustenreize
 Hustensaft	m:Hustensäfte
@@ -19900,6 +20099,7 @@ Hügelgrab	n:Hügelgräber
 Hügelkette	f:Hügelketten
 Hügelland	n:Hügelländer
 Hügellandschaft	f:Hügellandschaften
+Hügelspitze	f:Hügelspitzen
 Hügelzug	m:Hügelzüge
 Hühnchen	n:Hühnchen
 Hühnchenbrust	f:
@@ -19955,6 +20155,7 @@ Hüttenkäse	m:Hüttenkäse
 Hüttenschuh	m:Hüttenschuhe
 Hüttentour	f:Hüttentouren
 Hüttenwirt	m:Hüttenwirte
+IBAN	f:IBANs
 ICE	m:ICEs
 IT-Ingenieur	m:IT-Ingenieure
 IT-Ingenieurin	f:IT-Ingenieurinnen
@@ -20233,6 +20434,7 @@ Infizierter	m:
 Infizierung	f:Infizierungen
 Inflation	f:Inflationen
 Inflationsrate	f:Inflationsraten
+Influencer	m:Influencer
 Influenza	f:
 Info	f:Infos
 Infomercial	n:Infomercials
@@ -20246,6 +20448,7 @@ Information	f:Informationen
 Informationsbeschaffung	f:Informationsbeschaffungen
 Informationsbroschüre	f:Informationsbroschüren
 Informationspolitik	f:Informationspolitiken
+Informationsquelle	f:Informationsquellen
 Informationssperre	f:Informationssperren
 Informationsstand	m:Informationsstände
 Informationssystem	n:Informationssysteme
@@ -20449,6 +20652,7 @@ Intension	f:Intensionen
 Intensität	f:Intensitäten
 Intensivierung	f:Intensivierungen
 Intensivmedizin	f:
+Intensivpflege	f:
 Intensivstation	f:Intensivstationen
 Intensivtäter	m:Intensivtäter
 Intention	f:Intentionen
@@ -20483,6 +20687,7 @@ Internationalismus	m:Internationalismen
 Internatsschüler	m:Internatsschüler
 Internatsschülerin	f:Internatsschülerinnen
 Internet	n:
+Internetanschluss	m:Internetanschlüsse
 Internetfirma	f:Internetfirmen
 Internetforum	n:Internetforen
 Internethandel	m:
@@ -20492,6 +20697,7 @@ Internetportal	n:Internetportale
 Internetprovider	m:Internetprovider
 Internetradio	n:Internetradios
 Internetseite	f:Internetseiten
+Internetverbindung	f:Internetverbindungen
 Internetzugang	m:Internetzugänge
 Internierung	f:Internierungen
 Internierungslager	n:Internierungslager
@@ -20650,7 +20856,7 @@ Isomer	n:Isomere
 Isopropanol	n:
 Isotop	n:Isotope
 Isotopenanalyse	f:Isotopenanalysen
-Israeli	m:Israeli
+Israeli	m:Israelis
 Israelin	f:Israelinnen
 Israelit	m:Israeliten
 Ist	n:
@@ -20767,6 +20973,7 @@ Jahresring	m:Jahresringe
 Jahrestag	m:Jahrestage
 Jahrestagung	f:Jahrestagungen
 Jahresumsatz	m:Jahresumsätze
+Jahresurlaub	m:Jahresurlaube
 Jahresverdienst	m:Jahresverdienste
 Jahresvertrag	m:Jahresverträge
 Jahreswechsel	m:Jahreswechsel
@@ -20990,11 +21197,13 @@ Jugendarbeitslosigkeit	f:
 Jugendarrest	m:Jugendarreste
 Jugendbuch	n:Jugendbücher
 Jugendchor	m:Jugendchöre
+Jugendclub	m:Jugendclubs
 Jugenderinnerung	f:Jugenderinnerungen
 Jugendfilm	m:Jugendfilme
 Jugendfreund	m:Jugendfreunde
 Jugendfreundin	f:Jugendfreundinnen
 Jugendgefängnis	n:Jugendgefängnisse
+Jugendgericht	n:Jugendgerichte
 Jugendhaft	f:
 Jugendhaftanstalt	f:Jugendhaftanstalten
 Jugendherberge	f:Jugendherbergen
@@ -21180,6 +21389,7 @@ Kabelrolle	f:Kabelrollen
 Kabelsalat	m:Kabelsalate
 Kabelschacht	m:Kabelschächte
 Kabine	f:Kabinen
+Kabinenpersonal	n:
 Kabinett	n:Kabinette
 Kabinettsausschuss	m:Kabinettsausschüsse
 Kabinettsbeschluss	m:Kabinettsbeschlüsse
@@ -21284,7 +21494,7 @@ Kaisertum	n:Kaisertümer
 Kaiserwetter	n:
 Kaiserzeit	f:Kaiserzeiten
 Kaizen	n:
-Kajak	n:Kajaks
+Kajak	m:Kajaks;n:Kajaks
 Kajakfahrer	m:Kajakfahrer
 Kajal	m:
 Kajalstift	m:Kajalstifte
@@ -21368,6 +21578,7 @@ Kaltakquise	f:Kaltakquisen
 Kaltblüter	m:Kaltblüter
 Kaltblütigkeit	f:
 Kaltfront	f:Kaltfronten
+Kaltmiete	f:Kaltmieten
 Kaltwasser	n:
 Kaltwasserhahn	m:Kaltwasserhähne
 Kalumet	n:Kalumets
@@ -21575,7 +21786,7 @@ Kapaun	m:Kapaune
 Kapazität	f:Kapazitäten
 Kapelle	f:Kapellen
 Kapellmeister	m:Kapellmeister
-Kaper	f:Kapern;m:Kaper
+Kaper	f:Kapern
 Kaperbrief	m:Kaperbriefe
 Kaperer	m:Kaperer
 Kaperfahrt	f:Kaperfahrten
@@ -21693,6 +21904,7 @@ Karoass	n:Karoasse
 Karobe	f:Karoben
 Karobube	m:Karobuben
 Karodame	f:Karodamen
+Karomuster	n:Karomuster
 Karoshi	m:
 Karosse	f:Karossen
 Karosserie	f:Karosserien
@@ -22089,6 +22301,7 @@ Kerlchen	n:Kerlchen
 Kermes	m:Kermes
 Kern	m:Kerne
 Kernaufgabe	f:Kernaufgaben
+Kernaussage	f:Kernaussagen
 Kernbeißer	m:Kernbeißer
 Kernel	m:Kernels
 Kernenergie	f:Kernenergien
@@ -22171,8 +22384,10 @@ Keyboard	n:Keyboards
 Keyboarder	m:Keyboarder
 Keyfob	m:Keyfobs
 Kfz-Kennzeichen	n:
+Kfz-Versicherung	f:Kfz-Versicherungen
 Kha	f:Kha
 Khagan	m:Khagane
+Khaki	n:
 Khakihose	f:Khakihosen
 Khan	m:Khane
 Khanat	n:Khanate
@@ -22243,6 +22458,7 @@ Kilo	n:Kilo
 Kilobyte	n:Kilobyte
 Kilogramm	n:Kilogramme
 Kilometer	m:Kilometer
+Kilometerstand	m:Kilometerstände
 Kilometerzähler	m:Kilometerzähler
 Kilonewton	n:Kilonewton
 Kiloohm	n:Kiloohm
@@ -22488,6 +22704,7 @@ Kiste	f:Kisten
 Kistin	f:Kistinnen
 Kit	n:Kits
 Kita	f:Kitas
+Kitaplatz	m:Kitaplätze
 Kitesurfer	m:Kitesurfer
 Kithara	f:Kitharen
 Kitsch	m:
@@ -22628,6 +22845,7 @@ Klavierunterricht	m:
 Klaviervirtuosin	f:Klaviervirtuosinnen
 Klebe	f:Kleben
 Klebeband	n:Klebebänder
+Klebepistole	f:Klebepistolen
 Kleber	m:Kleber
 Klebestift	m:Klebestifte
 Klebestreifen	m:Klebestreifen
@@ -22704,6 +22922,7 @@ Kleinschreibung	f:Kleinschreibungen
 Kleinstaat	m:Kleinstaaten
 Kleinstaaterei	f:
 Kleinstadt	f:Kleinstädte
+Kleinunternehmen	n:Kleinunternehmen
 Kleinunternehmer	m:Kleinunternehmer
 Kleinunternehmerin	f:Kleinunternehmerinnen
 Kleinvieh	n:
@@ -22726,6 +22945,7 @@ Klette	f:Kletten
 Kletterei	f:Klettereien
 Kletterer	m:Kletterer
 Klettergerüst	n:Klettergerüste
+Kletterhalle	f:Kletterhallen
 Kletterhilfe	f:Kletterhilfen
 Kletterin	f:Kletterinnen
 Klettern	n:
@@ -22962,6 +23182,7 @@ Know-how	n:
 Knubbel	m:Knubbel
 Knuddelbär	m:Knuddelbären
 Knuff	m:Knüffe
+Knurren	n:
 Knurrhahn	m:Knurrhähne
 Knust	m:Knuste
 Knute	f:Knuten
@@ -23054,7 +23275,7 @@ Kohlekraftwerk	n:Kohlekraftwerke
 Kohlelager	n:Kohlelager
 Kohlemine	f:Kohleminen
 Kohlenbecken	n:Kohlenbecken
-Kohlendioxid	n:
+Kohlendioxid	n:Kohlendioxide
 Kohleneimer	m:Kohleneimer
 Kohlengrube	f:Kohlengruben
 Kohlenhydrat	n:Kohlenhydrate
@@ -23481,6 +23702,7 @@ Kontonummer	f:Kontonummern
 Kontor	n:Kontore
 Kontorist	m:Kontoristen
 Kontostand	m:Kontostände
+Kontoüberziehung	f:Kontoüberziehungen
 Kontra	n:Kontras
 Kontrabass	m:Kontrabässe
 Kontrahent	m:Kontrahenten
@@ -23739,6 +23961,7 @@ Kostenreduzierung	f:Kostenreduzierungen
 Kostensenkung	f:Kostensenkungen
 Kostenstelle	f:Kostenstellen
 Kostenträger	m:Kostenträger
+Kostenvoranschlag	m:Kostenvoranschläge
 Kostgänger	m:Kostgänger
 Kostprobe	f:Kostproben
 Kostverächter	m:Kostverächter
@@ -23829,6 +24052,7 @@ Krankengymnastin	f:Krankengymnastinnen
 Krankenhaus	n:Krankenhäuser
 Krankenhausakte	f:Krankenhausakten
 Krankenhausarchiv	n:Krankenhausarchive
+Krankenhausaufenthalt	m:Krankenhausaufenthalte
 Krankenhausbett	n:Krankenhausbetten
 Krankenhausbibliothek	f:Krankenhausbibliotheken
 Krankenhausgeruch	m:Krankenhausgerüche
@@ -24140,6 +24364,7 @@ Kriminalamt	n:Kriminalämter
 Kriminalbeamter	m:
 Kriminaler	m:
 Kriminalfall	m:Kriminalfälle
+Kriminalfilm	m:Kriminalfilme
 Kriminalist	m:Kriminalisten
 Kriminalistik	f:
 Kriminalistin	f:Kriminalistinnen
@@ -24295,6 +24520,7 @@ Kubikzentimeter	m:Kubikzentimeter
 Kubismus	m:
 Kubus	m:Kuben
 Kuchen	m:Kuchen
+Kuchenblech	n:Kuchenbleche
 Kuchenbäcker	m:Kuchenbäcker
 Kuchenform	f:Kuchenformen
 Kuchengabel	f:Kuchengabeln
@@ -24382,7 +24608,7 @@ Kulturpflanze	f:Kulturpflanzen
 Kulturpolitik	f:Kulturpolitiken
 Kulturprojekt	n:Kulturprojekte
 Kulturrevolution	f:Kulturrevolutionen
-Kulturschock	m:Kulturschocke
+Kulturschock	m:Kulturschocks
 Kulturveranstaltung	f:Kulturveranstaltungen
 Kulturvolk	n:Kulturvölker
 Kulturwissenschaft	f:Kulturwissenschaften
@@ -24402,9 +24628,11 @@ Kumpel	m:Kumpel
 Kumpf	m:Kumpfe
 Kumquat	f:Kumquats
 Kunde	m:Kunden
+Kundenberater	m:Kundenberater
 Kundenberatung	f:Kundenberatungen
 Kundendienst	m:Kundendienste
 Kundenkarte	f:Kundenkarten
+Kundennummer	f:Kundennummern
 Kundenparkplatz	m:Kundenparkplätze
 Kundenservice	m:Kundenservices
 Kundentoilette	f:Kundentoiletten
@@ -24423,6 +24651,7 @@ Kunkel	f:Kunkeln
 Kunst	f:Künste
 Kunstaktion	f:Kunstaktionen
 Kunstauktion	f:Kunstauktionen
+Kunstausstellung	f:Kunstausstellungen
 Kunstblut	n:
 Kunstbuch	n:Kunstbücher
 Kunstdruck	m:Kunstdrucke
@@ -24542,9 +24771,11 @@ Kurpark	m:Kurparks
 Kurpfuscher	m:Kurpfuscher
 Kurs	m:Kurse
 Kursabweichung	f:Kursabweichungen
+Kursangebot	n:Kursangebote
 Kursbeginn	m:Kursbeginne
 Kursbuch	n:Kursbücher
 Kurschatten	m:Kurschatten
+Kursgebühr	f:Kursgebühren
 Kursivschrift	f:Kursivschriften
 Kurskorrektur	f:Kurskorrekturen
 Kursleiter	m:Kursleiter
@@ -24557,6 +24788,7 @@ Kurswagen	m:Kurswagen
 Kurswechsel	m:Kurswechsel
 Kursänderung	f:Kursänderungen
 Kurtage	f:Kurtagen
+Kurtaxe	f:Kurtaxen
 Kurtine	f:Kurtinen
 Kurtisane	f:Kurtisanen
 Kurve	f:Kurven
@@ -24672,6 +24904,7 @@ Käselaib	m:Käselaibe
 Käseomelett	n:Käseomelette
 Käser	m:Käser
 Käserei	f:Käsereien
+Käsereibe	f:Käsereiben
 Käsesauce	f:Käsesaucen
 Käsesorte	f:Käsesorten
 Käsesoße	f:Käsesoßen
@@ -24752,6 +24985,7 @@ Körperkontakt	m:Körperkontakte
 Körperkraft	f:Körperkräfte
 Körperkultur	f:Körperkulturen
 Körperlichkeit	f:Körperlichkeiten
+Körperlotion	f:Körperlotionen
 Körpermasse	f:Körpermassen
 Körpermaß	n:Körpermaße
 Körperpflege	f:
@@ -24794,7 +25028,9 @@ Küchenhilfe	f:Küchenhilfen
 Küchenjunge	m:Küchenjungen
 Küchenkraut	n:Küchenkräuter
 Küchenlampe	f:Küchenlampen
+Küchenmaschine	f:Küchenmaschinen
 Küchenmesser	n:Küchenmesser
+Küchenpapier	n:
 Küchenpersonal	n:
 Küchenrolle	f:Küchenrollen
 Küchenschabe	f:Küchenschaben
@@ -24826,6 +25062,7 @@ Kühlmittel	n:Kühlmittel
 Kühlraum	m:Kühlräume
 Kühlregal	n:Kühlregale
 Kühlschrank	m:Kühlschränke
+Kühlschrankmagnet	m:Kühlschrankmagnete
 Kühlschranktür	f:Kühlschranktüren
 Kühltasche	f:Kühltaschen
 Kühltechnik	f:Kühltechniken
@@ -24844,6 +25081,7 @@ Kümmerling	m:Kümmerlinge
 Kümmernis	f:Kümmernisse
 Kündigung	f:Kündigungen
 Kündigungsfrist	f:Kündigungsfristen
+Kündigungsgrund	m:Kündigungsgründe
 Kündigungsschreiben	n:Kündigungsschreiben
 Kündigungsschutz	m:
 Künette	f:Künetten
@@ -24882,6 +25120,7 @@ Küstenstrich	m:Küstenstriche
 Küstenwache	f:Küstenwachen
 Küster	m:Küster
 Küsterin	f:Küsterinnen
+LED-Lampe	f:LED-Lampen
 Laabla	n:Laabla
 Lab	n:Labe
 Laban	m:Labane
@@ -25170,6 +25409,7 @@ Landungsbrücke	f:Landungsbrücken
 Landungsplatz	m:Landungsplätze
 Landungsschiff	n:Landungsschiffe
 Landurlaub	m:Landurlaube
+Landvermesser	m:Landvermesser
 Landvermessung	f:Landvermessungen
 Landvogt	m:Landvögte
 Landweg	m:Landwege
@@ -25188,6 +25428,7 @@ Langeweile	f:
 Langfinger	m:Langfinger
 Langhaardackel	m:Langhaardackel
 Langhaus	n:Langhäuser
+Langlauf	m:Langläufe
 Langlebigkeit	f:Langlebigkeiten
 Langmut	f:
 Langohr	n:Langohren
@@ -25354,6 +25595,7 @@ Lausitz	f:
 Laut	m:Laute
 Lauterkeit	f:
 Lautheit	f:
+Lautlosmodus	m:Lautlosmodi
 Lautmalerei	f:Lautmalereien
 Lautschrift	f:Lautschriften
 Lautsprache	f:Lautsprachen
@@ -25407,6 +25649,7 @@ Lebensart	f:Lebensarten
 Lebensaufgabe	f:Lebensaufgaben
 Lebensbaum	m:Lebensbäume
 Lebensbedingung	f:Lebensbedingungen
+Lebensbedingungen	p:
 Lebensbeichte	f:Lebensbeichten
 Lebensbereich	m:Lebensbereiche
 Lebensbeschreibung	f:Lebensbeschreibungen
@@ -25434,6 +25677,7 @@ Lebensgewohnheit	f:Lebensgewohnheiten
 Lebensglück	n:
 Lebensgrundlage	f:Lebensgrundlagen
 Lebenshaltung	f:Lebenshaltungen
+Lebenshaltungskosten	p:
 Lebenshunger	m:
 Lebenshälfte	f:Lebenshälften
 Lebensinhalt	m:Lebensinhalte
@@ -25585,6 +25829,7 @@ Legasthenikerin	f:Legasthenikerinnen
 Legat	m:Legaten;n:Legate
 Legehenne	f:Legehennen
 Legende	f:Legenden
+Leggings	p:
 Legierung	f:Legierungen
 Legion	f:Legionen
 Legionelle	f:Legionellen
@@ -25752,6 +25997,7 @@ Leiharbeiter	m:Leiharbeiter
 Leihbibliothek	f:Leihbibliotheken
 Leihbücherei	f:Leihbüchereien
 Leihe	f:Leihen
+Leihfrist	f:Leihfristen
 Leihhaus	n:Leihhäuser
 Leihmutter	f:Leihmütter
 Leihwagen	m:Leihwagen
@@ -25777,6 +26023,7 @@ Leisten	m:Leisten
 Leistenbruch	m:Leistenbrüche
 Leistengegend	f:Leistengegenden
 Leistung	f:Leistungen
+Leistungsdruck	m:
 Leistungsfähigkeit	f:
 Leistungsgesellschaft	f:Leistungsgesellschaften
 Leistungskurs	m:Leistungskurse
@@ -25856,14 +26103,19 @@ Lernen	n:
 Lernende	m:Lernenden;f:Lernenden
 Lernender	m:
 Lerner	m:Lerner
+Lernerfolg	m:Lernerfolge
+Lernfortschritt	m:Lernfortschritte
 Lernführerschein	m:Lernführerscheine
 Lernkurve	f:Lernkurven
+Lernmethode	f:Lernmethoden
 Lernphase	f:Lernphasen
 Lernprogramm	n:Lernprogramme
 Lernprozess	m:Lernprozesse
 Lernspiel	n:Lernspiele
 Lernspielzeug	n:Lernspielzeuge
+Lernstoff	m:Lernstoffe
 Lernzeit	f:Lernzeiten
+Lernziel	n:Lernziele
 Lesart	f:Lesarten
 Lesbe	f:Lesben
 Lesbenpaar	n:Lesbenpaare
@@ -26011,7 +26263,7 @@ Lichtverschmutzung	f:Lichtverschmutzungen
 Lid	n:Lider
 Lidfalte	f:Lidfalten
 Lidocain	n:
-Lidschatten	m:
+Lidschatten	m:Lidschatten
 Lidschlag	m:Lidschläge
 Lidstrich	m:Lidstriche
 Liebchen	n:Liebchen
@@ -26164,6 +26416,7 @@ Liedermacherin	f:Liedermacherinnen
 Liedertext	m:Liedertexte
 Liedgut	n:
 Liedtext	m:Liedtexte
+Lieferadresse	f:Lieferadressen
 Lieferant	m:Lieferanten
 Lieferanteneingang	m:Lieferanteneingänge
 Lieferantin	f:Lieferantinnen
@@ -26277,8 +26530,10 @@ Lipid	n:Lipide
 Lipom	n:Lipome
 Liposuktion	f:Liposuktionen
 Lippe	f:Lippen
+Lippenbalsam	m:Lippenbalsame
 Lippenbekenntnis	n:Lippenbekenntnisse
 Lippenleser	m:Lippenleser
+Lippenpflegestift	m:Lippenpflegestifte
 Lippenstift	m:Lippenstifte
 Lippenstiftfarbe	f:Lippenstiftfarben
 Lippfisch	m:Lippfische
@@ -26347,7 +26602,7 @@ Lizenzentzug	m:Lizenzentzüge
 Lizenzgebühr	f:Lizenzgebühren
 Lizenzvertrag	m:Lizenzverträge
 Lkw	m:Lkw
-Lkw-Fahrer	m:
+Lkw-Fahrer	m:Lkw-Fahrer
 Lkw-Fahrerin	f:
 Lkw-Reifen	m:
 Lob	n:Lobe
@@ -26401,6 +26656,7 @@ Logger	m:Logger
 Loggia	f:Loggien
 Logical	n:Logicals
 Logik	f:Logiken
+Login	m:Logins;n:Logins
 Logion	n:Logien
 Logis	n:Logis
 Logistik	f:Logistiken
@@ -26739,6 +26995,7 @@ Lände	f:Länden
 Länderei	f:Ländereien
 Ländergrenze	f:Ländergrenzen
 Länderspiel	n:Länderspiele
+Ländervorwahl	f:Ländervorwahlen
 Ländle	n:
 Länge	f:Längen
 Längengrad	m:Längengrade
@@ -26782,6 +27039,7 @@ Lösegeld	n:Lösegelder
 Löss	m:Lösse
 Lösung	f:Lösungen
 Lösungsmittel	n:Lösungsmittel
+Lösungsschlüssel	m:Lösungsschlüssel
 Lösungsvorschlag	m:Lösungsvorschläge
 Lösungswort	n:Lösungswörter
 Lötkolben	m:Lötkolben
@@ -26805,6 +27063,7 @@ Lücke	f:Lücken
 Lückenbüßer	m:Lückenbüßer
 Lückenbüßerin	f:Lückenbüßerinnen
 Lückenfüller	m:Lückenfüller
+Lückentext	m:Lückentexte
 Lüftchen	n:Lüftchen
 Lüfter	m:Lüfter
 Lüftung	f:Lüftungen
@@ -26838,6 +27097,7 @@ Lüsternheit	f:
 Lüstling	m:Lüstlinge
 Lütte	m:Lütten;f:Lütten
 Lütter	m:
+MRT	n:MRTs
 Maar	n:Maare
 Maasai	m:Maasai
 Maat	m:Maate
@@ -26918,6 +27178,7 @@ Magd	f:Mägde
 Magdeburger	m:Magdeburger
 Magellanstraße	f:
 Magen	m:Mägen
+Magen-Darm-Grippe	f:Magen-Darm-Grippen
 Magenbitter	m:Magenbitter
 Magenblutung	f:Magenblutungen
 Magenbrot	n:
@@ -26936,6 +27197,7 @@ Magensaft	m:Magensäfte
 Magenschleimhaut	f:Magenschleimhäute
 Magenschleimhautentzündung	f:Magenschleimhautentzündungen
 Magenschmerz	m:Magenschmerzen
+Magenschmerzen	p:
 Magensonde	f:Magensonden
 Magensäure	f:Magensäuren
 Magenta	n:
@@ -27457,6 +27719,7 @@ Mastaba	f:Mastabas
 Mastbetrieb	m:Mastbetriebe
 Mastdarm	m:Mastdärme
 Master	m:Master
+Masterabschluss	m:Masterabschlüsse
 Masterarbeit	f:Masterarbeiten
 Masterplan	m:Masterpläne
 Masters	n:Masters
@@ -27604,6 +27867,7 @@ Mechaniker	m:Mechaniker
 Mechanikerin	f:Mechanikerinnen
 Mechanisierung	f:Mechanisierungen
 Mechanismus	m:Mechanismen
+Mechatroniker	m:Mechatroniker
 Meckerei	f:Meckereien
 Medaille	f:Medaillen
 Medaillenspiegel	m:Medaillenspiegel
@@ -27718,12 +27982,14 @@ Mehr	n:
 Mehraufwand	m:Mehraufwände
 Mehrdeutigkeit	f:Mehrdeutigkeiten
 Mehrer	m:Mehrer
+Mehrfachsteckdose	f:Mehrfachsteckdosen
 Mehrfamilienhaus	n:Mehrfamilienhäuser
 Mehrheit	f:Mehrheiten
 Mehrheitsaktionär	m:Mehrheitsaktionäre
 Mehrheitsaktionärin	f:Mehrheitsaktionärinnen
 Mehrheitsentscheidung	f:Mehrheitsentscheidungen
 Mehrung	f:Mehrungen
+Mehrwegflasche	f:Mehrwegflaschen
 Mehrwert	m:
 Mehrwertsteuer	f:
 Mehrzahl	f:Mehrzahlen
@@ -27775,6 +28041,7 @@ Melanozyt	m:Melanozyten
 Melasse	f:Melassen
 Melatonin	n:
 Melde	f:Melden
+Meldeamt	n:Meldeämter
 Meldebescheinigung	f:Meldebescheinigungen
 Meldegänger	m:Meldegänger
 Meldepflicht	f:Meldepflichten
@@ -27862,6 +28129,7 @@ Menschenname	m:Menschennamen
 Menschenopfer	n:Menschenopfer
 Menschenrasse	f:Menschenrassen
 Menschenrecht	n:Menschenrechte
+Menschenrechte	p:
 Menschenrechtler	m:Menschenrechtler
 Menschenrechtlerin	f:Menschenrechtlerinnen
 Menschenrechtsaktivist	m:Menschenrechtsaktivisten
@@ -28357,6 +28625,7 @@ Ministerpräsident	m:Ministerpräsidenten
 Ministerpräsidentin	f:Ministerpräsidentinnen
 Ministerrat	m:Ministerräte
 Ministrant	m:Ministranten
+Minivan	m:Minivans
 Minna	f:Minnas
 Minne	f:
 Minnesänger	m:Minnesänger
@@ -28512,6 +28781,7 @@ Mitleidenschaft	f:
 Mitläufer	m:Mitläufer
 Mitläuferin	f:Mitläuferinnen
 Mitmensch	m:Mitmenschen
+Mitmenschen	p:
 Mitnahme	f:
 Mitochondrium	n:Mitochondrien
 Mitose	f:Mitosen
@@ -28534,6 +28804,7 @@ Mittag	m:Mittage
 Mittagessen	n:Mittagessen
 Mittagshitze	f:
 Mittagsmahl	n:Mittagsmähler
+Mittagsmenü	n:Mittagsmenüs
 Mittagspause	f:Mittagspausen
 Mittagsruhe	f:
 Mittagsschlaf	m:
@@ -28541,7 +28812,7 @@ Mittagsschläfchen	n:Mittagsschläfchen
 Mittagssonne	f:
 Mittagsstunde	f:Mittagsstunden
 Mittagstisch	m:Mittagstische
-Mittagszeit	f:
+Mittagszeit	f:Mittagszeiten
 Mittagszug	m:Mittagszüge
 Mittdreißiger	m:Mittdreißiger
 Mitte	f:Mitten
@@ -29273,6 +29544,7 @@ Mutterpass	m:Mutterpässe
 Mutterschaf	n:Mutterschafe
 Mutterschaft	f:Mutterschaften
 Mutterschaftsurlaub	m:
+Mutterschutz	m:
 Muttersprache	f:Muttersprachen
 Muttersprachler	m:Muttersprachler
 Muttersöhnchen	n:Muttersöhnchen
@@ -29584,6 +29856,7 @@ Nachbarinsel	f:Nachbarinseln
 Nachbarland	n:Nachbarländer
 Nachbarort	m:Nachbarorte
 Nachbarschaft	f:Nachbarschaften
+Nachbarschaftshilfe	f:
 Nachbarschaftsstreit	m:Nachbarschaftsstreite
 Nachbarshund	m:Nachbarshunde
 Nachbarsjunge	m:Nachbarsjungen
@@ -29669,6 +29942,7 @@ Nachschublager	n:Nachschublager
 Nachschuss	m:Nachschüsse
 Nachsehen	n:
 Nachsendeantrag	m:Nachsendeanträge
+Nachsendeauftrag	m:Nachsendeaufträge
 Nachsicht	f:
 Nachsitzen	n:
 Nachspann	m:Nachspanne
@@ -29790,6 +30064,7 @@ Nagellack	m:Nagellacke
 Nagellackentferner	m:Nagellackentferner
 Nagelprobe	f:Nagelproben
 Nagelschere	f:Nagelscheren
+Nagelstudio	n:Nagelstudios
 Nager	m:Nager
 Nagetier	n:Nagetiere
 Naherholungsgebiet	n:Naherholungsgebiete
@@ -29918,7 +30193,8 @@ Nasenschleim	m:Nasenschleime
 Nasenschleimhaut	f:Nasenschleimhäute
 Nasensekret	n:Nasensekrete
 Nasenspitze	f:Nasenspitzen
-Nasenspray	m:Nasensprays
+Nasenspray	n:Nasensprays;m:Nasensprays
+Nasentropfen	p:
 Nasenwurzel	f:Nasenwurzeln
 Naseweis	m:Naseweise
 Nashi	f:Nashis
@@ -29994,6 +30270,7 @@ Naturgesetz	n:Naturgesetze
 Naturgewalt	f:Naturgewalten
 Naturkatastrophe	f:Naturkatastrophen
 Naturkind	n:Naturkinder
+Naturkost	f:
 Naturkunde	f:
 Naturkundemuseum	n:Naturkundemuseen
 Naturkundeunterricht	m:Naturkundeunterrichte
@@ -30067,6 +30344,7 @@ Nebenbeschäftigung	f:Nebenbeschäftigungen
 Nebenbuhler	m:Nebenbuhler
 Nebenbuhlerin	f:Nebenbuhlerinnen
 Nebeneinkunft	f:Nebeneinkünfte
+Nebenfach	n:Nebenfächer
 Nebenfluss	m:Nebenflüsse
 Nebenfrau	f:Nebenfrauen
 Nebengebäude	n:Nebengebäude
@@ -30076,6 +30354,7 @@ Nebenhaus	n:Nebenhäuser
 Nebenhoden	m:Nebenhoden
 Nebenjob	m:Nebenjobs
 Nebenkosten	p:
+Nebenkostenabrechnung	f:Nebenkostenabrechnungen
 Nebenkriegsschauplatz	m:Nebenkriegsschauplätze
 Nebenmann	m:Nebenmänner
 Nebenniere	f:Nebennieren
@@ -30207,6 +30486,7 @@ Netsch	f:Netsch
 Netsuke	n:Netsuke
 Nettigkeit	f:Nettigkeiten
 Nettoeinkommen	n:Nettoeinkommen
+Nettogehalt	n:Nettogehälter
 Nettolohn	m:Nettolöhne
 Nettowert	m:Nettowerte
 Networking	n:
@@ -30261,7 +30541,7 @@ Neukundin	f:Neukundinnen
 Neuland	n:
 Neuling	m:Neulinge
 Neume	f:Neumen
-Neumond	m:
+Neumond	m:Neumonde
 Neun	f:Neunen
 Neunauge	n:Neunaugen
 Neuneck	n:Neunecke
@@ -30380,6 +30660,7 @@ Niederkunft	f:Niederkünfte
 Niederlage	f:Niederlagen
 Niederlande	p:
 Niederlassung	f:Niederlassungen
+Niederlassungserlaubnis	f:Niederlassungserlaubnisse
 Niederlausitz	f:
 Niederländer	m:Niederländer
 Niederländerin	f:Niederländerinnen
@@ -30496,7 +30777,7 @@ Nomade	m:Nomaden
 Nomadenleben	n:
 Nomadenvolk	n:Nomadenvölker
 Nomadin	f:Nomadinnen
-Nomen	n:Nomina
+Nomen	n:Nomen
 Nomenklatur	f:Nomenklaturen
 Nominalwert	m:Nominalwerte
 Nominativ	m:Nominative
@@ -31056,9 +31337,11 @@ Ohrenkneifer	m:Ohrenkneifer
 Ohrensausen	n:
 Ohrenschmalz	n:
 Ohrenschmaus	m:Ohrenschmäuse
+Ohrenschmerzen	p:
 Ohrenschützer	m:Ohrenschützer
 Ohrensessel	m:Ohrensessel
 Ohrenstöpsel	m:Ohrenstöpsel
+Ohrentropfen	p:
 Ohrenzeuge	m:Ohrenzeugen
 Ohreule	f:Ohreulen
 Ohrfeige	f:Ohrfeigen
@@ -31087,6 +31370,7 @@ Okkultistin	f:Okkultistinnen
 Okkupation	f:Okkupationen
 Okolyt	m:Okolyten
 Okonomiyaki	n:Okonomiyaki
+Okra	f:Okras
 Oktaeder	n:Oktaeder
 Oktagon	n:Oktagone
 Oktanzahl	f:Oktanzahlen
@@ -31168,6 +31452,8 @@ Online-Shop	m:Online-Shops
 Online-Umfrage	f:
 Onlinebanking	n:
 Onlinedating	n:
+Onlinehandel	m:
+Onlinekurs	m:Onlinekurse
 Onlineshop	m:Onlineshops
 Onlineshopping	n:
 Onlinespiel	n:Onlinespiele
@@ -31327,6 +31613,7 @@ Organik	f:
 Organisation	f:Organisationen
 Organisationsprinzip	n:Organisationsprinzipien
 Organisationsstruktur	f:Organisationsstrukturen
+Organisationstalent	n:Organisationstalente
 Organisator	m:Organisatoren
 Organisatorin	f:Organisatorinnen
 Organisierung	f:Organisierungen
@@ -31355,12 +31642,14 @@ Orientale	m:Orientalen
 Orientalin	f:Orientalinnen
 Orientalistik	f:
 Orientierung	f:Orientierungen
+Orientierungskurs	m:Orientierungskurse
 Orientierungslauf	m:Orientierungsläufe
 Orientierungspunkt	m:Orientierungspunkte
 Oriflamme	f:Oriflammen
 Origami	n:
 Original	n:Originale
 Originalausgabe	f:Originalausgaben
+Originalfassung	f:Originalfassungen
 Originalität	f:Originalitäten
 Originalmanuskript	n:Originalmanuskripte
 Originalrezept	n:Originalrezepte
@@ -31444,6 +31733,7 @@ Osteopenie	f:Osteopenien
 Osteoporose	f:Osteoporosen
 Osterei	n:Ostereier
 Osterfeier	f:Osterfeiern
+Osterferien	p:
 Osterfest	n:Osterfeste
 Osterglocke	f:Osterglocken
 Osterhase	m:Osterhasen
@@ -31567,9 +31857,10 @@ Ozelot	m:Ozelote
 Ozon	m:
 Ozonid	n:Ozonide
 Ozonloch	n:Ozonlöcher
-Ozonschicht	f:
+Ozonschicht	f:Ozonschichten
 Ozäna	f:Ozänen
 PIN	f:PINs
+PIN-Code	m:PIN-Codes
 Pa	m:Pas
 Paar	n:Paare
 Paarbildung	f:Paarbildungen
@@ -31590,6 +31881,7 @@ Packerl	n:Packerl
 Packesel	m:Packesel
 Packpapier	n:Packpapiere
 Packpferd	n:Packpferde
+Packstation	f:Packstationen
 Packtier	n:Packtiere
 Packung	f:Packungen
 Packungsbeilage	f:Packungsbeilagen
@@ -31612,9 +31904,11 @@ Paket	n:Pakete
 Paketband	n:Paketbänder
 Paketboot	n:Paketboote
 Paketbote	m:Paketboten
+Paketdienst	m:Paketdienste
 Paketpost	f:
 Paketschnur	f:Paketschnüre
 Paketzusteller	m:Paketzusteller
+Paketzustellung	f:Paketzustellungen
 Pakistaner	m:Pakistaner
 Pakistanerin	f:Pakistanerinnen
 Pakistani	m:Pakistani
@@ -31735,6 +32029,7 @@ Panzerkolonne	f:Panzerkolonnen
 Panzerschlacht	f:Panzerschlachten
 Panzerschrank	m:Panzerschränke
 Panzersperre	f:Panzersperren
+Panzertape	n:Panzertapes
 Panzerverband	m:Panzerverbände
 Panzerwagen	m:Panzerwagen
 Paolo	m:Paoli
@@ -31758,6 +32053,7 @@ Papierfabrik	f:Papierfabriken
 Papierfetzen	m:Papierfetzen
 Papierflieger	m:Papierflieger
 Papiergeld	n:
+Papierhandtuch	n:Papierhandtücher
 Papierherstellung	f:Papierherstellungen
 Papierindustrie	f:Papierindustrien
 Papierkleid	n:Papierkleider
@@ -31772,6 +32068,7 @@ Papiersorte	f:Papiersorten
 Papierstreifen	m:Papierstreifen
 Papiertaschentuch	n:Papiertaschentücher
 Papiertiger	m:Papiertiger
+Papiertonne	f:Papiertonnen
 Papiertuch	n:Papiertücher
 Papiertüte	f:Papiertüten
 Papierverschwendung	f:Papierverschwendungen
@@ -31792,6 +32089,7 @@ Pappenheimer	m:Pappenheimer
 Papperlapapp	n:
 Pappfigur	f:Pappfiguren
 Pappkamerad	m:Pappkameraden
+Pappkarton	m:Pappkartons
 Pappkiste	f:Pappkisten
 Pappmaschee	n:Pappmaschees
 Pappnase	f:Pappnasen
@@ -31800,6 +32098,7 @@ Pappteller	m:Pappteller
 Pappus	m:Pappus
 Pappwand	f:Pappwände
 Paprika	f:Paprika
+Paprikapulver	n:Paprikapulver
 Paprikaschote	f:Paprikaschoten
 Paps	m:Papse
 Papst	m:Päpste
@@ -31894,6 +32193,7 @@ Parklücke	f:Parklücken
 Parkplatz	m:Parkplätze
 Parkplatzsuche	f:
 Parkschein	m:Parkscheine
+Parkscheinautomat	m:Parkscheinautomaten
 Parksünder	m:Parksünder
 Parkuhr	f:Parkuhren
 Parkverbot	n:Parkverbote
@@ -31977,6 +32277,7 @@ Partygast	m:Partygäste
 Partykeller	m:Partykeller
 Partyluder	n:Partyluder
 Partylöwe	m:Partylöwen
+Partyservice	m:Partyservices
 Partyspiel	n:Partyspiele
 Parusie	f:Parusien
 Parvenu	m:Parvenus
@@ -32301,6 +32602,7 @@ Personalakte	f:Personalakten
 Personalangabe	f:Personalangaben
 Personalangelegenheit	f:Personalangelegenheiten
 Personalausweis	m:Personalausweise
+Personalbeschaffung	f:
 Personalbestand	m:Personalbestände
 Personalchef	m:Personalchefs
 Personalchefin	f:Personalchefinnen
@@ -32313,6 +32615,7 @@ Personalität	f:Personalitäten
 Personalmanagement	n:
 Personalmangel	m:Personalmängel
 Personalpronomen	n:Personalpronomen
+Personalvermittler	m:Personalvermittler
 Personalvermittlung	f:Personalvermittlungen
 Personalwesen	n:
 Personenbeschreibung	f:Personenbeschreibungen
@@ -32399,6 +32702,7 @@ Pfaffe	m:Pfaffen
 Pfahl	m:Pfähle
 Pfalz	f:Pfalzen
 Pfand	n:Pfänder
+Pfandautomat	m:Pfandautomaten
 Pfandbrief	m:Pfandbriefe
 Pfandflasche	f:Pfandflaschen
 Pfandhaus	n:Pfandhäuser
@@ -32551,7 +32855,9 @@ Pflaumensaft	m:Pflaumensäfte
 Pflaumenwein	m:Pflaumenweine
 Pflege	f:
 Pflegeanstalt	f:Pflegeanstalten
+Pflegedienst	m:Pflegedienste
 Pflegeeinrichtung	f:Pflegeeinrichtungen
+Pflegeeltern	p:
 Pflegefall	m:Pflegefälle
 Pflegefamilie	f:Pflegefamilien
 Pflegegeld	n:Pflegegelder
@@ -32566,6 +32872,7 @@ Pflegeschwester	f:Pflegeschwestern
 Pflegesohn	m:Pflegesöhne
 Pflegetochter	f:Pflegetöchter
 Pflegevater	m:Pflegeväter
+Pflegeversicherung	f:Pflegeversicherungen
 Pflegling	m:Pfleglinge
 Pflicht	f:Pflichten
 Pflichtaufgabe	f:Pflichtaufgaben
@@ -32741,6 +33048,7 @@ Pickelhering	m:Pickelheringe
 Pickerl	n:Pickerl
 Pickert	m:Pickert
 Picknick	n:Picknicke
+Picknickdecke	f:Picknickdecken
 Picknickkorb	m:Picknickkörbe
 Picknickplatz	m:Picknickplätze
 Pickup	m:Pickups
@@ -32765,7 +33073,7 @@ Pigment	n:Pigmente
 Pigmentierung	f:Pigmentierungen
 Pignole	f:Pignolen
 Pigtail	n:Pigtails
-Pik	m:Piks
+Pik	n:Pik
 Pik-Sieben	f:
 Pikador	m:Pikadores
 Pikanterie	f:Pikanterien
@@ -32887,6 +33195,7 @@ Pistolenschuss	m:Pistolenschüsse
 Pistolenschütze	m:Pistolenschützen
 Pistolentasche	f:Pistolentaschen
 Pita	n:Pitas
+Pitabrot	n:Pitabrote
 Pitbull	m:Pitbulls
 Piva	f:Piven
 Pivot	m:Pivots
@@ -33262,6 +33571,7 @@ Polka	f:Polkas
 Polkappe	f:Polkappen
 Polle	f:Pollen
 Pollen	m:Pollen
+Pollenallergie	f:Pollenallergien
 Poller	m:Poller
 Pollex	m:Pollices
 Polo	n:
@@ -33484,6 +33794,7 @@ Pottwal	m:Pottwale
 Poufer	n:Poufer
 Poularde	f:Poularden
 Power	f:
+Powerbank	f:Powerbanks
 Powidl	m:Powidl
 Pracht	f:
 Prachtbau	m:Prachtbauten
@@ -33520,6 +33831,7 @@ Prediger	m:Prediger
 Predigerin	f:Predigerinnen
 Predigt	f:Predigten
 Preis	m:Preise
+Preis-Leistungs-Verhältnis	n:Preis-Leistungs-Verhältnisse
 Preisabsprache	f:Preisabsprachen
 Preisangebot	n:Preisangebote
 Preisanstieg	m:Preisanstiege
@@ -33795,6 +34107,7 @@ Projektmanager	m:Projektmanager
 Projektor	m:Projektoren
 Projektpartner	m:Projektpartner
 Projektpartnerin	f:Projektpartnerinnen
+Projektwoche	f:Projektwochen
 Prokaryot	m:Prokaryoten
 Proklamation	f:Proklamationen
 Prokonsul	m:Prokonsuln
@@ -33939,6 +34252,7 @@ Prozentzeichen	n:Prozentzeichen
 Prozess	m:Prozesse
 Prozessbevollmächtigter	m:
 Prozession	f:Prozessionen
+Prozesskostenhilfe	f:
 Prozessor	m:Prozessoren
 Prozesstag	m:Prozesstage
 Prozessverlauf	m:Prozessverläufe
@@ -34025,7 +34339,9 @@ Prüfungsangst	f:Prüfungsängste
 Prüfungsausschuss	m:Prüfungsausschüsse
 Prüfungsergebnis	n:Prüfungsergebnisse
 Prüfungsfrage	f:Prüfungsfragen
+Prüfungsgebühr	f:Prüfungsgebühren
 Prüfungskommission	f:Prüfungskommissionen
+Prüfungsordnung	f:Prüfungsordnungen
 Prüfungstermin	m:Prüfungstermine
 Prüfverfahren	n:Prüfverfahren
 Prüfziffer	f:Prüfziffern
@@ -34097,7 +34413,7 @@ Pudeldame	f:Pudeldamen
 Pudelmütze	f:Pudelmützen
 Puder	m:Puder
 Puderdose	f:Puderdosen
-Puderzucker	m:
+Puderzucker	m:Puderzucker
 Puff	m:Puffe;n:Puffs
 Puffen	f:Puffen
 Puffer	m:Puffer
@@ -34194,6 +34510,7 @@ Pustel	f:Pusteln
 Puszta	f:Puszten
 Put	n:Puts
 Pute	f:Puten
+Putenfleisch	n:
 Putenschnitzel	n:Putenschnitzel
 Putsch	m:Putsche
 Putschist	m:Putschisten
@@ -34211,6 +34528,7 @@ Putzfrau	f:Putzfrauen
 Putzhilfe	f:Putzhilfen
 Putzkolonne	f:Putzkolonnen
 Putzkraft	f:Putzkräfte
+Putzlappen	m:Putzlappen
 Putzmann	m:Putzmänner
 Putzmittel	n:Putzmittel
 Putzutensil	n:Putzutensilien
@@ -34274,6 +34592,7 @@ Püree	n:Pürees
 Pütt	m:Pütts
 Pütz	f:Pützen
 Pütze	f:Pützen
+QR-Code	m:QR-Codes
 Qanat	m:Qanate
 Qat	n:
 Qi	n:
@@ -34680,11 +34999,13 @@ Raser	m:Raser
 Raserei	f:Rasereien
 Raserin	f:Raserinnen
 Rasierapparat	m:Rasierapparate
+Rasiercreme	f:Rasiercremes
 Rasierer	m:Rasierer
 Rasiergel	n:Rasiergele
 Rasierklinge	f:Rasierklingen
 Rasiermesser	n:Rasiermesser
 Rasierpinsel	m:Rasierpinsel
+Rasierschaum	m:Rasierschäume
 Rasierspiegel	m:Rasierspiegel
 Rasierwasser	n:Rasierwasser
 Raspel	f:Raspeln;m:Raspel
@@ -34915,6 +35236,7 @@ Realitätssinn	m:
 Realitätsverlust	m:Realitätsverluste
 Realo	m:Realos
 Realpolitik	f:Realpolitiken
+Realschulabschluss	m:Realschulabschlüsse
 Realschule	f:Realschulen
 Realschüler	m:Realschüler
 Reanimation	f:Reanimationen
@@ -34959,6 +35281,7 @@ Rechercheurin	f:Rechercheurinnen
 Rechner	m:Rechner
 Rechnung	f:Rechnungen
 Rechnungshof	m:Rechnungshöfe
+Rechnungsnummer	f:Rechnungsnummern
 Rechnungsprüfung	f:Rechnungsprüfungen
 Rechnungswesen	n:
 Recht	n:Rechte
@@ -34981,6 +35304,7 @@ Rechtsausleger	m:Rechtsausleger
 Rechtsaußen	m:Rechtsaußen
 Rechtsberater	m:Rechtsberater
 Rechtsberaterin	f:Rechtsberaterinnen
+Rechtsberatung	f:Rechtsberatungen
 Rechtsbeugung	f:Rechtsbeugungen
 Rechtsbewusstsein	n:
 Rechtsbruch	m:Rechtsbrüche
@@ -35013,6 +35337,7 @@ Rechtsprechung	f:Rechtsprechungen
 Rechtsradikale	m:Rechtsradikalen;f:Rechtsradikalen
 Rechtsradikaler	m:
 Rechtsschutz	m:
+Rechtsschutzversicherung	f:Rechtsschutzversicherungen
 Rechtssicherheit	f:Rechtssicherheiten
 Rechtssprache	f:Rechtssprachen
 Rechtssprechung	f:Rechtssprechungen
@@ -35118,6 +35443,7 @@ Regelbruch	m:Regelbrüche
 Regelbuch	n:Regelbücher
 Regelfall	m:Regelfälle
 Regelmäßigkeit	f:Regelmäßigkeiten
+Regelschmerzen	p:
 Regelung	f:Regelungen
 Regelverstoß	m:Regelverstöße
 Regelwerk	n:Regelwerke
@@ -35144,6 +35470,7 @@ Regensburger	m:Regensburger
 Regenschauer	m:Regenschauer
 Regenschirm	m:Regenschirme
 Regensensor	m:Regensensoren
+Regensturm	m:Regenstürme
 Regent	m:Regenten
 Regentag	m:Regentage
 Regentin	f:Regentinnen
@@ -35208,9 +35535,11 @@ Regionalfernsehen	n:
 Regionalgeschichte	f:
 Regionalleiter	m:Regionalleiter
 Regionalliga	f:Regionalligen
+Regionalzug	m:Regionalzüge
 Regisseur	m:Regisseure
 Regisseurin	f:Regisseurinnen
 Register	n:Register
+Registerkarte	f:Registerkarten
 Registratur	f:Registraturen
 Registrierkasse	f:Registrierkassen
 Registrierung	f:Registrierungen
@@ -35339,6 +35668,7 @@ Reiseapotheke	f:Reiseapotheken
 Reisebegleiter	m:Reisebegleiter
 Reisebegleiterin	f:Reisebegleiterinnen
 Reisebekanntschaft	f:Reisebekanntschaften
+Reiseberater	m:Reiseberater
 Reisebericht	m:Reiseberichte
 Reisebroschüre	f:Reisebroschüren
 Reisebuch	n:Reisebücher
@@ -35383,11 +35713,13 @@ Reisetasche	f:Reisetaschen
 Reiseutensil	n:Reiseutensilien
 Reiseveranstalter	m:Reiseveranstalter
 Reiseverlauf	m:Reiseverläufe
+Reiseversicherung	f:Reiseversicherungen
 Reisevorbereitung	f:Reisevorbereitungen
 Reisewagen	m:Reisewagen
 Reisewarnung	f:Reisewarnungen
 Reiseweg	m:Reisewege
 Reisezeit	f:Reisezeiten
+Reisezentrum	n:Reisezentren
 Reiseziel	n:Reiseziele
 Reisfeld	n:Reisfelder
 Reisgericht	n:Reisgerichte
@@ -35728,6 +36060,7 @@ Rezensent	m:Rezensenten
 Rezension	f:Rezensionen
 Rezept	n:Rezepte
 Rezeptblock	m:Rezeptblöcke
+Rezeptbuch	n:Rezeptbücher
 Rezeption	f:Rezeptionen
 Rezeptionist	m:Rezeptionisten
 Rezeptionistin	f:Rezeptionistinnen
@@ -35845,6 +36178,7 @@ Rimming	n:
 Rind	n:Rinder
 Rinde	f:Rinden
 Rinderblut	n:
+Rinderbraten	m:Rinderbraten
 Rindergulasch	n:Rindergulasche
 Rinderhack	n:
 Rinderhackfleisch	n:
@@ -36019,6 +36353,7 @@ Rolle	f:Rollen
 Rollenklischee	n:Rollenklischees
 Rollenspiel	n:Rollenspiele
 Rollentausch	m:Rollentausche
+Rollenverteilung	f:Rollenverteilungen
 Roller	m:Roller
 Rollfeld	n:Rollfelder
 Rollgabelschlüssel	m:Rollgabelschlüssel
@@ -36026,7 +36361,7 @@ Rolli	m:Rollis
 Rollkoffer	m:Rollkoffer
 Rollkommando	n:Rollkommandos
 Rollkragenpullover	m:Rollkragenpullover
-Rollladen	m:Rollladen
+Rollladen	m:Rollläden
 Rollmops	m:Rollmöpse
 Rollo	n:Rollos
 Rollout	m:Rollouts
@@ -36041,6 +36376,7 @@ Rolltreppe	f:Rolltreppen
 Rollwagen	m:Rollwagen
 Rom	n:
 Roman	m:Romane
+Romanautor	m:Romanautoren
 Romancier	m:Romanciers
 Romanes	n:
 Romanfigur	f:Romanfiguren
@@ -36175,6 +36511,7 @@ Ruch	m:
 Ruck	m:Rucke
 Ruckedigu	n:Ruckedigus
 Rucksack	m:Rucksäcke
+Rucola	m:
 Rudel	n:Rudel
 Ruder	n:Ruder
 Ruderbank	f:Ruderbänke
@@ -36244,6 +36581,7 @@ Runde	f:Runden
 Rundfahrt	f:Rundfahrten
 Rundflug	m:Rundflüge
 Rundfunk	m:
+Rundfunkbeitrag	m:Rundfunkbeiträge
 Rundfunkempfänger	m:Rundfunkempfänger
 Rundfunkgebühr	f:Rundfunkgebühren
 Rundfunkgerät	n:Rundfunkgeräte
@@ -36479,6 +36817,7 @@ Rüstungsindustrie	f:Rüstungsindustrien
 Rüstungskonzern	m:Rüstungskonzerne
 Rüstzeug	n:Rüstzeuge
 S-Bahn	f:S-Bahnen
+SIM-Karte	f:SIM-Karten
 SMS	f:SMS
 Saal	m:Säle
 Saalbau	m:Saalbauten
@@ -36589,7 +36928,7 @@ Sakristei	f:Sakristeien
 Salafist	m:Salafisten
 Salam	m:
 Salamander	m:Salamander
-Salami	f:Salami
+Salami	f:Salamis
 Salamipizza	f:Salamipizzas
 Salat	m:Salate
 Salatbar	f:Salatbars
@@ -36644,6 +36983,7 @@ Salzgehalt	m:Salzgehalte
 Salzgurke	f:Salzgurken
 Salzhering	m:Salzheringe
 Salzkartoffel	f:Salzkartoffeln
+Salzkartoffeln	p:
 Salzkorn	n:Salzkörner
 Salzkruste	f:Salzkrusten
 Salzlake	f:Salzlaken
@@ -36972,6 +37312,7 @@ Schadensbegrenzung	f:Schadensbegrenzungen
 Schadensbild	n:Schadensbilder
 Schadensersatz	m:
 Schadensersatzklage	f:Schadensersatzklagen
+Schadensmeldung	f:Schadensmeldungen
 Schadensregulierung	f:Schadensregulierungen
 Schadprogramm	n:Schadprogramme
 Schadsoftware	f:
@@ -37281,6 +37622,7 @@ Schichtbetrieb	m:Schichtbetriebe
 Schichtdienst	m:Schichtdienste
 Schichtleiter	m:Schichtleiter
 Schichtleiterin	f:Schichtleiterinnen
+Schichtplan	m:Schichtpläne
 Schichtwechsel	m:Schichtwechsel
 Schick	m:
 Schickeria	f:
@@ -37664,6 +38006,7 @@ Schlitten	m:Schlitten
 Schlittenfahrt	f:Schlittenfahrten
 Schlittenhund	m:Schlittenhunde
 Schlittschuh	m:Schlittschuhe
+Schlittschuhlaufen	n:
 Schlittschuhläufer	m:Schlittschuhläufer
 Schlittschuhläuferin	f:Schlittschuhläuferinnen
 Schlitz	m:Schlitze
@@ -37751,6 +38094,7 @@ Schlüsselbein	n:Schlüsselbeine
 Schlüsselbeinbruch	m:Schlüsselbeinbrüche
 Schlüsselbrett	n:Schlüsselbretter
 Schlüsselbund	m:Schlüsselbünde
+Schlüsseldienst	m:Schlüsseldienste
 Schlüsselerlebnis	n:Schlüsselerlebnisse
 Schlüsselfigur	f:Schlüsselfiguren
 Schlüsselfrage	f:Schlüsselfragen
@@ -37965,6 +38309,8 @@ Schneid	m:
 Schneidbrenner	m:Schneidbrenner
 Schneide	f:Schneiden
 Schneidebrett	n:Schneidebretter
+Schneidemaschine	f:Schneidemaschinen
+Schneidemesser	n:Schneidemesser
 Schneider	m:Schneider
 Schneiderei	f:Schneidereien
 Schneiderin	f:Schneiderinnen
@@ -38000,6 +38346,7 @@ Schnippel	m:Schnippel
 Schnipsel	m:Schnipsel
 Schnitt	m:Schnitte
 Schnittblume	f:Schnittblumen
+Schnittbrot	n:Schnittbrote
 Schnittchen	n:Schnittchen
 Schnitter	m:Schnitter
 Schnittfläche	f:Schnittflächen
@@ -38016,6 +38363,7 @@ Schnitzer	m:Schnitzer
 Schnitzerei	f:Schnitzereien
 Schnodder	m:
 Schnorchel	m:Schnorchel
+Schnorcheln	n:
 Schnorrer	m:Schnorrer
 Schnorrerin	f:Schnorrerinnen
 Schnuckel	m:Schnuckel
@@ -38035,6 +38383,7 @@ Schnurlostelefon	n:Schnurlostelefone
 Schnurrbart	m:Schnurrbärte
 Schnurrbärtchen	n:Schnurrbärtchen
 Schnurre	f:Schnurren
+Schnurren	n:
 Schnute	f:Schnuten
 Schnäppchen	n:Schnäppchen
 Schnäppchenjäger	m:Schnäppchenjäger
@@ -38080,6 +38429,7 @@ Scholle	f:Schollen
 Schonbezug	m:Schonbezüge
 Schoner	m:Schoner
 Schonfrist	f:Schonfristen
+Schongarer	m:Schongarer
 Schonkost	f:
 Schonung	f:Schonungen
 Schonzeit	f:Schonzeiten
@@ -38228,6 +38578,7 @@ Schrubber	m:Schrubber
 Schrulle	f:Schrullen
 Schrumpfkopf	m:Schrumpfköpfe
 Schrund	m:Schründe
+Schrägheckauto	n:Schrägheckautos
 Schräglage	f:Schräglagen
 Schrägstrich	m:Schrägstriche
 Schränkchen	n:Schränkchen
@@ -38254,6 +38605,7 @@ Schuhanzieher	m:Schuhanzieher
 Schuhband	n:Schuhbänder
 Schuhbürste	f:Schuhbürsten
 Schuhchen	n:Schuhchen
+Schuhcreme	f:Schuhcremes
 Schuhfabrik	f:Schuhfabriken
 Schuhgeschäft	n:Schuhgeschäfte
 Schuhgröße	f:Schuhgrößen
@@ -38327,6 +38679,8 @@ Schuldverschreibung	f:Schuldverschreibungen
 Schuldzuweisung	f:Schuldzuweisungen
 Schule	f:Schulen
 Schulfach	n:Schulfächer
+Schulferien	p:
+Schulfest	n:Schulfeste
 Schulfreund	m:Schulfreunde
 Schulfreundin	f:Schulfreundinnen
 Schulgarten	m:Schulgärten
@@ -38393,6 +38747,7 @@ Schulterhalfter	n:Schulterhalfter
 Schulterhöhe	f:Schulterhöhen
 Schulterklappe	f:Schulterklappen
 Schulterschluss	m:Schulterschlüsse
+Schultertuch	n:Schultertücher
 Schulterverletzung	f:Schulterverletzungen
 Schulterzucken	n:
 Schultheiß	m:Schultheißen
@@ -38503,6 +38858,7 @@ Schwabe	m:Schwaben
 Schwabo	m:Schwabos
 Schwachkopf	m:Schwachköpfe
 Schwachmat	m:Schwachmaten
+Schwachpunkt	m:Schwachpunkte
 Schwachsinn	m:
 Schwachsinniger	m:
 Schwachstelle	f:Schwachstellen
@@ -38566,6 +38922,7 @@ Schwarzmarktware	f:Schwarzmarktwaren
 Schwarzpulver	n:
 Schwarzseher	m:Schwarzseher
 Schwarzseherin	f:Schwarzseherinnen
+Schwarztee	m:Schwarztees
 Schwarzton	m:Schwarztöne
 Schwarzwald	m:
 Schwarzwaldmädel	n:Schwarzwaldmädel
@@ -38822,6 +39179,7 @@ Schäflein	n:Schäflein
 Schäkel	m:Schäkel
 Schäker	m:Schäker
 Schälchen	n:Schälchen
+Schälerbse	f:Schälerbsen
 Schänder	m:Schänder
 Schändung	f:Schändungen
 Schänke	f:Schänken
@@ -38934,6 +39292,7 @@ Sechszimmerwohnung	f:Sechszimmerwohnungen
 Sechzehn	f:
 Sechzehnender	m:Sechzehnender
 Sechzigerjahre	p:
+Secondhandladen	m:Secondhandläden
 Sedativum	n:Sedativa
 Sediment	n:Sedimente
 Sedimentgestein	n:Sedimentgesteine
@@ -39205,6 +39564,7 @@ Selbstaufopferung	f:Selbstaufopferungen
 Selbstauskunft	f:Selbstauskünfte
 Selbstauslöser	m:Selbstauslöser
 Selbstbedienung	f:
+Selbstbedienungskasse	f:Selbstbedienungskassen
 Selbstbedienungsladen	m:Selbstbedienungsläden
 Selbstbedienungsrestaurant	n:Selbstbedienungsrestaurants
 Selbstbefriedigung	f:
@@ -39225,6 +39585,7 @@ Selbstbräuner	m:Selbstbräuner
 Selbstdarsteller	m:Selbstdarsteller
 Selbstdarstellung	f:Selbstdarstellungen
 Selbstdisziplin	f:
+Selbsteinschätzung	f:Selbsteinschätzungen
 Selbstentzündung	f:Selbstentzündungen
 Selbsterfahrung	f:Selbsterfahrungen
 Selbsterhaltungstrieb	m:Selbsterhaltungstriebe
@@ -39319,6 +39680,7 @@ Semester	n:Semester
 Semesteranfang	m:Semesteranfänge
 Semesterbeginn	m:Semesterbeginne
 Semesterende	n:Semesterenden
+Semesterferien	p:
 Semesterschluss	n:
 Semicha	f:Semichot
 Semifinale	n:Semifinale
@@ -39447,6 +39809,7 @@ Serum	n:Seren
 Server	m:Server
 Serverfarm	f:Serverfarmen
 Service	m:Services
+Servicegebühr	f:Servicegebühren
 Servicekraft	f:Servicekräfte
 Serviceleistung	f:Serviceleistungen
 Servicepersonal	n:
@@ -39862,6 +40225,7 @@ Sitznachbar	m:Sitznachbarn
 Sitznachbarin	f:Sitznachbarinnen
 Sitzpinkler	m:Sitzpinkler
 Sitzplatz	m:Sitzplätze
+Sitzplatzreservierung	f:Sitzplatzreservierungen
 Sitzpolster	n:Sitzpolster
 Sitzreihe	f:Sitzreihen
 Sitzstange	f:Sitzstangen
@@ -39926,6 +40290,7 @@ Skiläuferin	f:Skiläuferinnen
 Skin	m:Skins
 Skinhead	m:Skinheads
 Skipass	m:Skipässe
+Skipiste	f:Skipisten
 Skipper	m:Skipper
 Skischuh	m:Skischuhe
 Skisport	m:Skisporte
@@ -40079,6 +40444,7 @@ Sojaöl	n:Sojaöle
 Sol	n:Sole;m:Sols
 Solaranlage	f:Solaranlagen
 Solarauto	n:Solarautos
+Solarenergie	f:
 Solarfarm	f:Solarfarmen
 Solarium	n:Solarien
 Solarkraftwerk	n:Solarkraftwerke
@@ -40232,6 +40598,7 @@ Sonne	f:Sonnen
 Sonnenaktivität	f:Sonnenaktivitäten
 Sonnenaufgang	m:Sonnenaufgänge
 Sonnenbad	n:Sonnenbäder
+Sonnenbaden	n:
 Sonnenball	m:Sonnenbälle
 Sonnenbank	f:Sonnenbänke
 Sonnenblende	f:Sonnenblenden
@@ -40379,13 +40746,14 @@ Sozialdarwinismus	m:
 Sozialdemokrat	m:Sozialdemokraten
 Sozialdemokratie	f:Sozialdemokratien
 Sozialdemokratin	f:Sozialdemokratinnen
-Sozialhilfe	f:
+Sozialhilfe	f:Sozialhilfen
 Sozialhilfeempfänger	m:Sozialhilfeempfänger
 Sozialisation	f:
 Sozialismus	m:Sozialismen
 Sozialist	m:Sozialisten
 Sozialistin	f:Sozialistinnen
 Sozialkontakt	m:Sozialkontakte
+Sozialkunde	f:
 Sozialpolitik	f:
 Sozialpsychologie	f:
 Sozialpädagoge	m:Sozialpädagogen
@@ -40393,6 +40761,7 @@ Sozialpädagogin	f:Sozialpädagoginnen
 Sozialstaat	m:Sozialstaaten
 Sozialstruktur	f:Sozialstrukturen
 Sozialversicherung	f:Sozialversicherungen
+Sozialversicherungsnummer	f:Sozialversicherungsnummern
 Sozialwesen	n:Sozialwesen
 Sozialwissenschaft	f:Sozialwissenschaften
 Sozialwohnung	f:Sozialwohnungen
@@ -40424,7 +40793,7 @@ Spalte	f:Spalten
 Spalter	m:Spalter
 Spaltprodukt	n:Spaltprodukte
 Spaltung	f:Spaltungen
-Spam	n:Spams
+Spam	n:Spams;m:Spams
 Spamfilter	m:Spamfilter
 Spamordner	m:Spamordner
 Span	m:Späne
@@ -40439,6 +40808,7 @@ Spanischlehrer	m:Spanischlehrer
 Spanischlehrerin	f:Spanischlehrerinnen
 Spanking	n:
 Spann	m:Spanne
+Spannbettlaken	n:Spannbettlaken
 Spanne	f:Spannen
 Spanner	m:Spanner
 Spannerin	f:Spannerinnen
@@ -40708,6 +41078,7 @@ Spielregel	f:Spielregeln
 Spielrunde	f:Spielrunden
 Spielsaal	m:Spielsäle
 Spielsache	f:Spielsachen
+Spielsachen	p:
 Spielsaison	f:
 Spielsalon	m:Spielsalons
 Spielschuld	f:Spielschulden
@@ -40745,7 +41116,9 @@ Spielwelt	f:Spielwelten
 Spielwiese	f:Spielwiesen
 Spielzeit	f:Spielzeiten
 Spielzeug	n:Spielzeuge
+Spielzeugauto	n:Spielzeugautos
 Spielzeughersteller	m:Spielzeughersteller
+Spielzeugladen	m:Spielzeugläden
 Spielzeugmuseum	n:Spielzeugmuseen
 Spielzimmer	n:Spielzimmer
 Spielzug	m:Spielzüge
@@ -40855,6 +41228,7 @@ Splittergruppe	f:Splittergruppen
 Spoiler	m:Spoiler
 Sponsor	m:Sponsoren
 Sponsorin	f:Sponsorinnen
+Sponsoring	n:Sponsorings
 Spontaneität	f:Spontaneitäten
 Spontanität	f:Spontanitäten
 Spontankauf	m:Spontankäufe
@@ -40873,9 +41247,12 @@ Sportflugzeug	n:Sportflugzeuge
 Sportfreund	m:Sportfreunde
 Sportgelände	n:Sportgelände
 Sportgerät	n:Sportgeräte
+Sportgeschäft	n:Sportgeschäfte
 Sporthalle	f:Sporthallen
 Sporthemd	n:Sporthemden
+Sporthose	f:Sporthosen
 Sportjournalist	m:Sportjournalisten
+Sportkleidung	f:
 Sportkommentator	m:Sportkommentatoren
 Sportlehrer	m:Sportlehrer
 Sportlehrerin	f:Sportlehrerinnen
@@ -40938,6 +41315,7 @@ Sprachgebrauch	m:Sprachgebräuche
 Sprachgefühl	n:Sprachgefühle
 Sprachgenie	n:Sprachgenies
 Sprachkenntnis	f:Sprachkenntnisse
+Sprachkenntnisse	p:
 Sprachkultur	f:Sprachkulturen
 Sprachkurs	m:Sprachkurse
 Sprachlabor	n:Sprachlabors
@@ -40946,13 +41324,16 @@ Sprachlehrer	m:Sprachlehrer
 Sprachlehrerin	f:Sprachlehrerinnen
 Sprachlosigkeit	f:
 Sprachnachricht	f:Sprachnachrichten
+Sprachniveau	n:Sprachniveaus
 Sprachproblem	n:Sprachprobleme
 Sprachregion	f:Sprachregionen
+Sprachreise	f:Sprachreisen
 Sprachrhythmus	m:Sprachrhythmen
 Sprachrohr	n:Sprachrohre
 Sprachschatz	m:Sprachschätze
 Sprachschule	f:Sprachschulen
 Sprachschwierigkeit	f:Sprachschwierigkeiten
+Sprachschüler	m:Sprachschüler
 Sprachspiel	n:Sprachspiele
 Sprachstil	m:Sprachstile
 Sprachstudium	n:Sprachstudien
@@ -40967,6 +41348,7 @@ Sprachvermögen	n:
 Sprachwissenschaft	f:Sprachwissenschaften
 Sprachwissenschaftler	m:Sprachwissenschaftler
 Sprachzentrum	n:Sprachzentren
+Sprachzertifikat	n:Sprachzertifikate
 Spray	m:Sprays
 Spraydose	f:Spraydosen
 Sprayer	m:Sprayer
@@ -41093,6 +41475,7 @@ Spätsommer	m:Spätsommer
 Spätwerk	n:Spätwerke
 Spätwinter	m:Spätwinter
 Spätzin	f:Spätzinnen
+Spätzle	p:
 Spätzünder	m:Spätzünder
 Späßchen	n:Späßchen
 Spöttelei	f:Spötteleien
@@ -41101,6 +41484,7 @@ Spülbecken	n:Spülbecken
 Spüle	f:Spülen
 Spülgang	m:Spülgänge
 Spülkasten	m:Spülkästen
+Spüllappen	m:Spüllappen
 Spülmaschine	f:Spülmaschinen
 Spülmittel	n:Spülmittel
 Spülstein	m:Spülsteine
@@ -41445,6 +41829,7 @@ Starter	m:Starter
 Starterin	f:Starterinnen
 Starterklappe	f:Starterklappen
 Starterlaubnis	f:Starterlaubnisse
+Starthilfekabel	n:Starthilfekabel
 Startkapital	n:Startkapitale
 Startlinie	f:Startlinien
 Startnummer	f:Startnummern
@@ -41526,6 +41911,7 @@ Stechschritt	m:Stechschritte
 Stechuhr	f:Stechuhren
 Steckbrief	m:Steckbriefe
 Steckdose	f:Steckdosen
+Steckdosenleiste	f:Steckdosenleisten
 Stecken	m:Stecken
 Steckenpferd	n:Steckenpferde
 Stecker	m:Stecker
@@ -41627,10 +42013,12 @@ Stellenabbau	m:
 Stellenangebot	n:Stellenangebote
 Stellenanzeige	f:Stellenanzeigen
 Stellenausschreibung	f:Stellenausschreibungen
+Stellenbeschreibung	f:Stellenbeschreibungen
 Stellensuche	f:
 Stellenwert	m:Stellenwerte
 Steller	m:Steller
 Stellmacher	m:Stellmacher
+Stellplatz	m:Stellplätze
 Stellung	f:Stellungen
 Stellungnahme	f:Stellungnahmen
 Stellvertreter	m:Stellvertreter
@@ -41753,6 +42141,7 @@ Steuerrad	n:Steuerräder
 Steuerrecht	n:Steuerrechte
 Steuerreform	f:Steuerreformen
 Steuerruder	n:Steuerruder
+Steuerrückerstattung	f:Steuerrückerstattungen
 Steuersatz	m:Steuersätze
 Steuerschlupfloch	n:Steuerschlupflöcher
 Steuersenkung	f:Steuersenkungen
@@ -41919,6 +42308,7 @@ Stoffballen	m:Stoffballen
 Stoffbeutel	m:Stoffbeutel
 Stoffel	m:Stoffel
 Stofffetzen	m:Stofffetzen
+Stoffhose	f:Stoffhosen
 Stoffmenge	f:Stoffmengen
 Stoffrest	m:Stoffreste
 Stoffserviette	f:Stoffservietten
@@ -42071,6 +42461,7 @@ Strazza	f:Strazzen
 Strazze	f:Strazzen
 Straße	f:Straßen
 Straßenabschnitt	m:Straßenabschnitte
+Straßenarbeiten	p:
 Straßenarbeiter	m:Straßenarbeiter
 Straßenbahn	f:Straßenbahnen
 Straßenbahndepot	n:Straßenbahndepots
@@ -42174,6 +42565,7 @@ Streik	m:Streiks
 Streikaufruf	m:Streikaufrufe
 Streikbrecher	m:Streikbrecher
 Streikbrecherin	f:Streikbrecherinnen
+Streikende	m:Streikenden;f:Streikenden
 Streikführer	m:Streikführer
 Streit	m:Streite
 Streitaxt	f:Streitäxte
@@ -42271,12 +42663,14 @@ Strolch	m:Strolche
 Strom	m:Ströme
 Stromableser	m:Stromableser
 Stromabnehmer	m:Stromabnehmer
+Stromanbieter	m:Stromanbieter
 Stromanschluss	m:Stromanschlüsse
 Stromausfall	m:Stromausfälle
 Strombedarf	m:Strombedarfe
 Stromer	m:Stromer
 Stromerzeugung	f:
 Stromgenerator	m:Stromgeneratoren
+Stromkabel	n:Stromkabel
 Stromkonzern	m:Stromkonzerne
 Stromkreis	m:Stromkreise
 Stromleitung	f:Stromleitungen
@@ -42353,6 +42747,7 @@ Studie	f:Studien
 Studienabschluss	m:Studienabschlüsse
 Studienanfänger	m:Studienanfänger
 Studienanfängerin	f:Studienanfängerinnen
+Studienberatung	f:Studienberatungen
 Studienbuch	n:Studienbücher
 Studienfach	n:Studienfächer
 Studienfreund	m:Studienfreunde
@@ -42460,6 +42855,7 @@ Stärke	f:Stärken
 Stärkere	f:
 Stärkerer	m:
 Stärkung	f:Stärkungen
+Stärkungsmittel	n:Stärkungsmittel
 Stätte	f:Stätten
 Stäubchen	n:Stäubchen
 Stöckchen	n:Stöckchen
@@ -42536,6 +42932,7 @@ Suchende	m:Suchenden;f:Suchenden
 Suchender	m:
 Sucher	m:Sucher
 Suchfunktion	f:Suchfunktionen
+Suchleiste	f:Suchleisten
 Suchmaschine	f:Suchmaschinen
 Suchmeldung	f:Suchmeldungen
 Suchspiel	n:Suchspiele
@@ -42699,6 +43096,7 @@ Symptom	n:Symptome
 Symptomatik	f:
 Synagoge	f:Synagogen
 Synapse	f:Synapsen
+Synchronisation	f:Synchronisationen
 Synchronizität	f:Synchronizitäten
 Synchronschwimmen	n:
 Synchronsprecher	m:Synchronsprecher
@@ -42992,6 +43390,7 @@ Tagesrhythmus	m:Tagesrhythmen
 Tagessatz	m:Tagessätze
 Tagesschau	f:
 Tagesstätte	f:Tagesstätten
+Tagessuppe	f:Tagessuppen
 Tagestemperatur	f:Tagestemperaturen
 Tagesthema	n:Tagesthemen
 Tagestour	f:Tagestouren
@@ -43075,6 +43474,7 @@ Tanach	m:
 Tanager	m:Tanager
 Tand	m:
 Tandem	n:Tandems
+Tandempartner	m:Tandempartner
 Tandler	m:Tandler
 Tang	m:Tange
 Tanga	m:Tangas
@@ -43116,6 +43516,7 @@ Tanse	f:Tansen
 Tantal	n:
 Tantchen	n:Tantchen
 Tante	f:Tanten
+Tante-Emma-Laden	m:Tante-Emma-Läden
 Tantieme	f:Tantiemen
 Tanz	m:Tänze
 Tanzabend	m:Tanzabende
@@ -43329,6 +43730,7 @@ Teak	n:
 Teakbaum	m:Teakbäume
 Teakholz	n:Teakhölzer
 Team	n:Teams
+Teamarbeit	f:Teamarbeiten
 Teamfähigkeit	f:Teamfähigkeiten
 Teamgeist	m:
 Teamkollege	m:Teamkollegen
@@ -43416,6 +43818,7 @@ Teilhaber	m:Teilhaber
 Teilhaberin	f:Teilhaberinnen
 Teilmenge	f:Teilmengen
 Teilnahme	f:
+Teilnahmebescheinigung	f:Teilnahmebescheinigungen
 Teilnahmegebühr	f:Teilnahmegebühren
 Teilnahmslosigkeit	f:
 Teilnehmer	m:Teilnehmer
@@ -43427,6 +43830,7 @@ Teilstück	n:Teilstücke
 Teilung	f:Teilungen
 Teilzeit	f:
 Teilzeitarbeit	f:Teilzeitarbeiten
+Teilzeitjob	m:Teilzeitjobs
 Teilzeitstelle	f:Teilzeitstellen
 Tein	n:
 Teint	m:Teints
@@ -43579,6 +43983,7 @@ Terminkalender	m:Terminkalender
 Terminologie	f:Terminologien
 Terminplan	m:Terminpläne
 Terminus	m:Termini
+Terminvereinbarung	f:Terminvereinbarungen
 Terminverschiebung	f:Terminverschiebungen
 Termite	f:Termiten
 Termitenhügel	m:Termitenhügel
@@ -43784,6 +44189,7 @@ Thermodynamik	f:
 Thermometer	n:Thermometer
 Thermosflasche	f:Thermosflaschen
 Thermoskanne	f:Thermoskannen
+Thermostat	m:Thermostate
 Thesaurus	m:Thesauri
 These	f:Thesen
 Thessalonicher	m:Thessalonicher
@@ -43991,6 +44397,7 @@ Tischri	m:
 Tischrücken	n:
 Tischschublade	f:Tischschubladen
 Tischseite	f:Tischseiten
+Tischset	n:Tischsets
 Tischsäge	f:Tischsägen
 Tischtennis	n:
 Tischtennisball	m:Tischtennisbälle
@@ -44175,6 +44582,7 @@ Topas	m:Topase
 Topf	m:Töpfe
 Topfdeckel	m:Topfdeckel
 Topfen	m:
+Topfhandschuh	m:Topfhandschuhe
 Topflappen	m:Topflappen
 Topfpflanze	f:Topfpflanzen
 Topfschnitt	m:Topfschnitte
@@ -44451,6 +44859,7 @@ Transportflugzeug	n:Transportflugzeuge
 Transportkiste	f:Transportkisten
 Transportmittel	n:Transportmittel
 Transportschiff	n:Transportschiffe
+Transportunternehmen	n:Transportunternehmen
 Transportweg	m:Transportwege
 Transportzeit	f:Transportzeiten
 Transposition	f:Transpositionen
@@ -44498,6 +44907,7 @@ Trauerkloß	m:Trauerklöße
 Trauermarsch	m:Trauermärsche
 Trauermonat	m:Trauermonate
 Trauermusik	f:
+Trauernder	m:
 Trauerrede	f:Trauerreden
 Trauerredner	m:Trauerredner
 Trauerschleier	m:Trauerschleier
@@ -44622,6 +45032,7 @@ Treuhand	f:
 Treuhandfonds	m:Treuhandfonds
 Treuhandkonto	n:Treuhandkonten
 Treuhandschaft	f:Treuhandschaften
+Treuhänder	m:Treuhänder
 Treulosigkeit	f:Treulosigkeiten
 Triade	f:Triaden
 Triage	f:Triagen
@@ -44682,6 +45093,7 @@ Trinken	n:
 Trinker	m:Trinker
 Trinkerei	f:Trinkereien
 Trinkerin	f:Trinkerinnen
+Trinkflasche	f:Trinkflaschen
 Trinkgelage	n:Trinkgelage
 Trinkgeld	n:Trinkgelder
 Trinkglas	n:Trinkgläser
@@ -44710,6 +45122,7 @@ Tritonus	m:
 Tritt	m:Tritte
 Trittbrett	n:Trittbretter
 Trittbrettfahrer	m:Trittbrettfahrer
+Trittleiter	f:Trittleitern
 Trittstein	m:Trittsteine
 Triumph	m:Triumphe
 Triumphbogen	m:Triumphbogen
@@ -44933,6 +45346,7 @@ Tunwort	n:Tunwörter
 Tupamaro	m:Tupamaros
 Tupel	n:Tupel
 Tupf	m:Tupfe
+Tupfen	m:Tupfen
 Tupfer	m:Tupfer
 Tupilak	m:Tupilak
 Tupperparty	f:Tupperpartys
@@ -45019,6 +45433,7 @@ Tyrann	m:Tyrannen
 Tyrannei	f:Tyranneien
 Tyrannin	f:Tyranninnen
 Tyrosin	n:
+TÜV	m:
 Täfelung	f:Täfelungen
 Tändelei	f:Tändeleien
 Tänzchen	n:Tänzchen
@@ -45097,6 +45512,7 @@ Türkis	m:Türkise
 Türklingel	f:Türklingeln
 Türklinke	f:Türklinken
 Türklopfer	m:Türklopfer
+Türknauf	m:Türknäufe
 Türmchen	n:Türmchen
 Türmer	m:Türmer
 Türnitz	f:
@@ -45121,6 +45537,7 @@ Tüte	f:Tüten
 Tütensuppe	f:Tütensuppen
 Tütlein	n:Tütlein
 U-Bahn	f:U-Bahnen
+U-Bahn-Station	f:U-Bahn-Stationen
 USA	p:
 USB-Stick	m:USB-Sticks
 Ube	f:
@@ -45201,6 +45618,7 @@ Umfrageergebnis	n:Umfrageergebnisse
 Umfragewert	m:Umfragewerte
 Umgang	m:
 Umgangsform	f:Umgangsformen
+Umgangsformen	p:
 Umgangssprache	f:Umgangssprachen
 Umgangston	m:Umgangstöne
 Umgebung	f:Umgebungen
@@ -45240,6 +45658,7 @@ Umschlag	m:Umschläge
 Umschlagplatz	m:Umschlagplätze
 Umschließen	n:
 Umschreibung	f:Umschreibungen
+Umschulung	f:Umschulungen
 Umschweif	m:Umschweife
 Umschwung	m:Umschwünge
 Umsetzung	f:Umsetzungen
@@ -45292,8 +45711,11 @@ Umweltwissenschaft	f:Umweltwissenschaften
 Umweltzerstörung	f:Umweltzerstörungen
 Umwälzung	f:Umwälzungen
 Umzug	m:Umzüge
+Umzugsfirma	f:Umzugsfirmen
+Umzugshelfer	m:Umzugshelfer
 Umzugskarton	m:Umzugskartons
 Umzugstermin	m:Umzugstermine
+Umzugswagen	m:Umzugswagen
 Umzäunung	f:Umzäunungen
 Unabhängiger	m:
 Unabhängigkeit	f:Unabhängigkeiten
@@ -45467,6 +45889,7 @@ Unix	n:Unices
 Unka	m:Unkas
 Unke	f:Unken
 Unkenntlichkeit	f:
+Unkenntnis	f:
 Unkenruf	m:Unkenrufe
 Unkeuschheit	f:
 Unklarheit	f:Unklarheiten
@@ -45590,6 +46013,7 @@ Unterling	m:Unterlinge
 Unterlippe	f:Unterlippen
 Untermensch	m:Untermenschen
 Untermenü	n:Untermenüs
+Untermiete	f:Untermieten
 Untermieter	m:Untermieter
 Untermieterin	f:Untermieterinnen
 Unternehmen	n:Unternehmen
@@ -45623,6 +46047,7 @@ Unterschlagung	f:Unterschlagungen
 Unterschlupf	m:Unterschlüpfe
 Unterschrank	m:Unterschränke
 Unterschrift	f:Unterschriften
+Unterschriftensammlung	f:Unterschriftensammlungen
 Unterseeboot	n:Unterseeboote
 Unterseite	f:Unterseiten
 Untersekunda	f:Untersekunden
@@ -45747,6 +46172,7 @@ Urfehde	f:Urfehden
 Urform	f:Urformen
 Urgenz	f:Urgenzen
 Urgestein	n:Urgesteine
+Urgroßeltern	p:
 Urgroßmutter	f:Urgroßmütter
 Urgroßnichte	f:Urgroßnichten
 Urgroßonkel	m:Urgroßonkel
@@ -45765,6 +46191,7 @@ Urinal	n:Urinale
 Urinalstein	m:Urinalsteine
 Urinella	f:Urinellas
 Uringeruch	m:Uringerüche
+Urinprobe	f:Urinproben
 Urinstinkt	m:Urinstinkte
 Urknall	m:
 Urknalltheorie	f:
@@ -45993,6 +46420,7 @@ Veranlassung	f:Veranlassungen
 Veranstalter	m:Veranstalter
 Veranstalterin	f:Veranstalterinnen
 Veranstaltung	f:Veranstaltungen
+Veranstaltungsort	m:Veranstaltungsorte
 Verantwortliche	m:Verantwortlichen;f:Verantwortlichen
 Verantwortlicher	m:
 Verantwortlichkeit	f:Verantwortlichkeiten
@@ -46365,6 +46793,7 @@ Verlustliste	f:Verlustlisten
 Verlängerter	m:
 Verlängerung	f:Verlängerungen
 Verlängerungsantrag	m:Verlängerungsanträge
+Verlängerungskabel	n:Verlängerungskabel
 Verlöbnis	n:Verlöbnisse
 Vermarktung	f:Vermarktungen
 Vermarktungsrecht	n:Vermarktungsrechte
@@ -46421,6 +46850,7 @@ Verordnung	f:Verordnungen
 Verpachtung	f:Verpachtungen
 Verpackung	f:Verpackungen
 Verpackungsmaterial	n:Verpackungsmaterialien
+Verpackungsmüll	m:
 Verpflegung	f:Verpflegungen
 Verpflichtung	f:Verpflichtungen
 Verputz	m:Verputze
@@ -46456,6 +46886,7 @@ Versammlungsverbot	n:Versammlungsverbote
 Versand	m:
 Versandhandel	m:
 Versandhaus	n:Versandhäuser
+Versandkosten	p:
 Versatz	m:Versätze
 Versatzstück	n:Versatzstücke
 Verschandelung	f:Verschandelungen
@@ -46485,6 +46916,7 @@ Verschwendungssucht	f:
 Verschwiegenheit	f:
 Verschwinden	n:
 Verschwindenlassen	n:
+Verschwommenheit	f:Verschwommenheiten
 Verschwörer	m:Verschwörer
 Verschwörerin	f:Verschwörerinnen
 Verschwörung	f:Verschwörungen
@@ -46502,12 +46934,16 @@ Versetzungsgesuch	n:Versetzungsgesuche
 Versform	f:Versformen
 Versfuß	m:Versfüße
 Versicherte	f:
+Versichertenkarte	f:Versichertenkarten
 Versicherung	f:Versicherungen
+Versicherungsbeitrag	m:Versicherungsbeiträge
 Versicherungsbetrug	m:Versicherungsbetrüge
 Versicherungsbetrüger	m:Versicherungsbetrüger
 Versicherungsbüro	n:Versicherungsbüros
+Versicherungsfall	m:Versicherungsfälle
 Versicherungsmathematik	f:
 Versicherungsnehmer	m:Versicherungsnehmer
+Versicherungsnummer	f:Versicherungsnummern
 Versicherungspolice	f:Versicherungspolicen
 Versicherungsschein	m:Versicherungsscheine
 Versicherungsschutz	m:Versicherungsschutze
@@ -46630,6 +47066,7 @@ Vertreibung	f:Vertreibungen
 Vertreter	m:Vertreter
 Vertreterin	f:Vertreterinnen
 Vertretung	f:Vertretungen
+Vertretungslehrer	m:Vertretungslehrer
 Vertrieb	m:Vertriebe
 Vertriebene	m:Vertriebenen;f:Vertriebenen
 Vertriebener	m:
@@ -46755,6 +47192,7 @@ Vicomte	m:Vicomtes
 Vicomtesse	f:Vicomtessen
 Video	n:Videos
 Videoabend	m:Videoabende
+Videoanruf	m:Videoanrufe
 Videoaufnahme	f:Videoaufnahmen
 Videoband	n:Videobänder
 Videobeweis	m:Videobeweise
@@ -46978,6 +47416,7 @@ Vogtland	n:
 Vogue	f:
 Vokabel	f:Vokabeln
 Vokabelheft	n:Vokabelhefte
+Vokabeltest	m:Vokabeltests
 Vokabular	n:Vokabulare
 Vokal	m:Vokale
 Vokativ	m:Vokative
@@ -47429,6 +47868,8 @@ Völva	f:Völvur
 Vöner	m:Vöner
 WC	n:WCs
 WG	f:WGs
+WLAN	n:WLANs
+WLAN-Passwort	n:WLAN-Passwörter
 Waage	f:Waagen
 Waagschale	f:Waagschalen
 Waal	m:Waale
@@ -47822,10 +48263,13 @@ Warmblüter	m:Warmblüter
 Warmduscher	m:Warmduscher
 Warmfront	f:Warmfronten
 Warmherzigkeit	f:
+Warmmiete	f:Warmmieten
 Warmup	n:Warmups
 Warmwasser	n:
+Warmwasserbereiter	m:Warmwasserbereiter
 Warmwasserboiler	m:Warmwasserboiler
 Warmzeit	f:Warmzeiten
+Warnblinkanlage	f:Warnblinkanlagen
 Warnblinker	m:Warnblinker
 Warndreieck	n:Warndreiecke
 Warner	m:Warner
@@ -48048,6 +48492,7 @@ Watt	n:Watt
 Watte	f:Watten
 Wattebausch	m:Wattebausche
 Wattenmeer	n:Wattenmeere
+Wattepad	n:Wattepads
 Wattestäbchen	n:Wattestäbchen
 Wau	m:Waue
 Wauwau	m:Wauwaus
@@ -48080,6 +48525,7 @@ Wechselbalg	m:Wechselbälger
 Wechselbeziehung	f:Wechselbeziehungen
 Wechselfall	m:Wechselfälle
 Wechselgeld	n:Wechselgelder
+Wechseljahre	p:
 Wechselkurs	m:Wechselkurse
 Wechselrichter	m:Wechselrichter
 Wechselschritt	m:Wechselschritte
@@ -48108,6 +48554,7 @@ Weekend	n:Weekends
 Weft	n:Wefte
 Weg	m:Wege
 Wegbereiter	m:Wegbereiter
+Wegbeschreibung	f:Wegbeschreibungen
 Wegbiegung	f:Wegbiegungen
 Wegbier	n:Wegbiere
 Wegchen	n:Wegchen
@@ -48200,6 +48647,7 @@ Weihnachtseinkauf	m:Weihnachtseinkäufe
 Weihnachtsessen	n:Weihnachtsessen
 Weihnachtsfeier	f:Weihnachtsfeiern
 Weihnachtsfeiertag	m:Weihnachtsfeiertage
+Weihnachtsferien	p:
 Weihnachtsfest	n:Weihnachtsfeste
 Weihnachtsgans	f:Weihnachtsgänse
 Weihnachtsgeld	n:Weihnachtsgelder
@@ -48896,6 +49344,7 @@ Windmaschine	f:Windmaschinen
 Windmühle	f:Windmühlen
 Windpark	m:Windparks
 Windpocke	f:Windpocken
+Windpocken	p:
 Windrad	n:Windräder
 Windrichtung	f:Windrichtungen
 Windrose	f:Windrosen
@@ -48905,6 +49354,7 @@ Windschutzscheibe	f:Windschutzscheiben
 Windstille	f:
 Windstoß	m:Windstöße
 Windstärke	f:Windstärken
+Windsurfen	n:
 Windsurfing	n:
 Windturbine	f:Windturbinen
 Windung	f:Windungen
@@ -48923,6 +49373,7 @@ Winter	m:Winter
 Winterabend	m:Winterabende
 Winteranfang	m:Winteranfänge
 Wintereinbruch	m:Wintereinbrüche
+Winterferien	p:
 Wintergarten	m:Wintergärten
 Winterhilfe	f:Winterhilfen
 Winterjacke	f:Winterjacken
@@ -49052,6 +49503,7 @@ Wissenschaftstheorie	f:
 Wissensdrang	m:
 Wissensdurst	m:
 Wissensgebiet	n:Wissensgebiete
+Wissenslücke	f:Wissenslücken
 Wissensstand	m:Wissensstände
 Wissensvermittlung	f:Wissensvermittlungen
 Wissenswertes	n:
@@ -49090,6 +49542,7 @@ Wocheneinkauf	m:Wocheneinkäufe
 Wochenendausflug	m:Wochenendausflüge
 Wochenende	n:Wochenenden
 Wochenendhaus	n:Wochenendhäuser
+Wochenkarte	f:Wochenkarten
 Wochenlohn	m:Wochenlöhne
 Wochenmarkt	m:Wochenmärkte
 Wochenmitte	f:Wochenmitten
@@ -49099,6 +49552,7 @@ Wochenschau	f:Wochenschauen
 Wochenstube	f:Wochenstuben
 Wochenstunde	f:Wochenstunden
 Wochentag	m:Wochentage
+Wochenzeitung	f:Wochenzeitungen
 Wodka	m:Wodkas
 Wodkaflasche	f:Wodkaflaschen
 Wodkaglas	n:Wodkagläser
@@ -49156,19 +49610,23 @@ Wohnsitz	m:Wohnsitze
 Wohnstraße	f:Wohnstraßen
 Wohnstube	f:Wohnstuben
 Wohnung	f:Wohnungen
+Wohnungsamt	n:Wohnungsämter
 Wohnungsantrag	m:Wohnungsanträge
+Wohnungsanzeige	f:Wohnungsanzeigen
 Wohnungsbau	m:
 Wohnungsbesichtigung	f:Wohnungsbesichtigungen
 Wohnungsbesitzer	m:Wohnungsbesitzer
 Wohnungsbrand	m:Wohnungsbrände
 Wohnungsdurchsuchung	f:Wohnungsdurchsuchungen
 Wohnungseinrichtung	f:Wohnungseinrichtungen
+Wohnungsgeberbestätigung	f:Wohnungsgeberbestätigungen
 Wohnungsinhaber	m:Wohnungsinhaber
 Wohnungsmarkt	m:Wohnungsmärkte
 Wohnungsnot	f:Wohnungsnöte
 Wohnungsschlüssel	m:Wohnungsschlüssel
 Wohnungssuche	f:Wohnungssuchen
 Wohnungstür	f:Wohnungstüren
+Wohnungsübergabe	f:Wohnungsübergaben
 Wohnverhältnis	n:Wohnverhältnisse
 Wohnviertel	n:Wohnviertel
 Wohnwagen	m:Wohnwagen
@@ -49374,6 +49832,7 @@ Wurstzipfel	m:Wurstzipfel
 Wurt	f:Wurten
 Wurz	f:Wurzen
 Wurzel	f:Wurzeln
+Wurzelbehandlung	f:Wurzelbehandlungen
 Wurzelgemüse	n:Wurzelgemüse
 Wurzelsepp	m:
 Wurzelstock	m:Wurzelstöcke
@@ -49448,6 +49907,7 @@ Wörtchen	n:Wörtchen
 Wörterbuch	n:Wörterbücher
 Wühler	m:Wühler
 Wühlmaus	f:Wühlmäuse
+Wühltisch	m:Wühltische
 Wümmet	m:
 Wünschelrute	f:Wünschelruten
 Wünschelrutengänger	m:Wünschelrutengänger
@@ -49557,6 +50017,7 @@ Yogakurs	m:Yogakurse
 Yogalates	n:
 Yogalehrer	m:Yogalehrer
 Yogalehrerin	f:Yogalehrerinnen
+Yogamatte	f:Yogamatten
 Yogastudio	n:Yogastudios
 Yogaübung	f:Yogaübungen
 Yogi	m:Yogis
@@ -49635,6 +50096,7 @@ Zahnarzt	m:Zahnärzte
 Zahnarztpraxis	f:Zahnarztpraxen
 Zahnarztrechnung	f:Zahnarztrechnungen
 Zahnarztstuhl	m:Zahnarztstühle
+Zahnbehandlung	f:Zahnbehandlungen
 Zahnbein	n:
 Zahnbelag	m:Zahnbeläge
 Zahnbohrer	m:Zahnbohrer
@@ -49643,6 +50105,7 @@ Zahncreme	f:Zahncremes
 Zahnersatz	m:
 Zahnfee	f:Zahnfeen
 Zahnfleisch	n:
+Zahnfleischbluten	n:
 Zahnfleischentzündung	f:Zahnfleischentzündungen
 Zahnfüllung	f:Zahnfüllungen
 Zahngold	n:
@@ -49846,11 +50309,13 @@ Zeitangabe	f:Zeitangaben
 Zeitarbeit	f:
 Zeitarbeiter	m:Zeitarbeiter
 Zeitarbeiterin	f:Zeitarbeiterinnen
+Zeitaufwand	m:
 Zeitausgleich	m:Zeitausgleiche
 Zeitbombe	f:Zeitbomben
 Zeitdilatation	f:Zeitdilatationen
 Zeitdruck	m:
 Zeiteinheit	f:Zeiteinheiten
+Zeiteinteilung	f:Zeiteinteilungen
 Zeitenfolge	f:Zeitenfolgen
 Zeitenwende	f:Zeitenwenden
 Zeitfahren	n:Zeitfahren
@@ -49890,6 +50355,7 @@ Zeitstempel	m:Zeitstempel
 Zeitumstellung	f:Zeitumstellungen
 Zeitung	f:Zeitungen
 Zeitungsannonce	f:Zeitungsannoncen
+Zeitungsanzeige	f:Zeitungsanzeigen
 Zeitungsartikel	m:Zeitungsartikel
 Zeitungsausschnitt	m:Zeitungsausschnitte
 Zeitungsbericht	m:Zeitungsberichte
@@ -49911,6 +50377,7 @@ Zeitungsschreiber	m:Zeitungsschreiber
 Zeitungsstand	m:Zeitungsstände
 Zeitungsständer	m:Zeitungsständer
 Zeitungsverkäufer	m:Zeitungsverkäufer
+Zeitunterschied	m:Zeitunterschiede
 Zeitvergeudung	f:Zeitvergeudungen
 Zeitverlauf	m:Zeitverläufe
 Zeitverlust	m:Zeitverluste
@@ -50043,6 +50510,7 @@ Zeughaus	n:Zeughäuser
 Zeugin	f:Zeuginnen
 Zeugnis	n:Zeugnisse
 Zeugnisausgabe	f:Zeugnisausgaben
+Zeugniskopie	f:Zeugniskopien
 Zeugnisverweigerungsrecht	n:Zeugnisverweigerungsrechte
 Zeugs	n:
 Zeugung	f:Zeugungen
@@ -50189,6 +50657,7 @@ Zimmernummer	f:Zimmernummern
 Zimmerpflanze	f:Zimmerpflanzen
 Zimmerrechnung	f:Zimmerrechnungen
 Zimmerschlüssel	m:Zimmerschlüssel
+Zimmerservice	m:
 Zimmertemperatur	f:Zimmertemperaturen
 Zimmertür	f:Zimmertüren
 Zimmerwirtin	f:Zimmerwirtinnen
@@ -50381,10 +50850,12 @@ Zucker	m:
 Zuckerbrot	n:Zuckerbrote
 Zuckerbäcker	m:Zuckerbäcker
 Zuckerdose	f:Zuckerdosen
+Zuckererbse	f:Zuckererbsen
 Zuckerfabrik	f:Zuckerfabriken
 Zuckerfest	n:Zuckerfeste
 Zuckerguss	m:Zuckergüsse
 Zuckerhut	m:Zuckerhüte
+Zuckerkrankheit	f:Zuckerkrankheiten
 Zuckerl	n:Zuckerl
 Zuckerlösung	f:Zuckerlösungen
 Zuckerrohr	n:Zuckerrohre
@@ -50424,6 +50895,7 @@ Zug	m:Züge
 Zugabe	f:Zugaben
 Zugabteil	n:Zugabteile
 Zugang	m:Zugänge
+Zugangsdaten	p:
 Zugangskontrolle	f:Zugangskontrollen
 Zugangsweg	m:Zugangswege
 Zugbegleiter	m:Zugbegleiter
@@ -50658,6 +51130,7 @@ Zweitgerät	n:Zweitgeräte
 Zweitklässler	m:Zweitklässler
 Zweitklässlerin	f:Zweitklässlerinnen
 Zweitonner	m:Zweitonner
+Zweitplatzierter	m:
 Zweitschlüssel	m:Zweitschlüssel
 Zweitschrift	f:Zweitschriften
 Zweitsprache	f:Zweitsprachen
@@ -50728,6 +51201,8 @@ Zwischenlager	n:Zwischenlager
 Zwischenlandung	f:Zwischenlandungen
 Zwischenlösung	f:Zwischenlösungen
 Zwischenmahlzeit	f:Zwischenmahlzeiten
+Zwischenmiete	f:Zwischenmieten
+Zwischenprüfung	f:Zwischenprüfungen
 Zwischenraum	m:Zwischenräume
 Zwischenruf	m:Zwischenrufe
 Zwischenrufer	m:Zwischenrufer
@@ -51053,6 +51528,7 @@ Züricher	m:Züricher
 Überfuhr	f:Überfuhren
 Überführung	f:Überführungen
 Übergabe	f:Übergaben
+Übergabeprotokoll	n:Übergabeprotokolle
 Übergang	m:Übergänge
 Übergangsregierung	f:Übergangsregierungen
 Übergangszeit	f:Übergangszeiten
@@ -51067,6 +51543,7 @@ Züricher	m:Züricher
 Überhitzung	f:Überhitzungen
 Überholmanöver	n:Überholmanöver
 Überholspur	f:Überholspuren
+Überholung	f:Überholungen
 Überholverbot	n:Überholverbote
 Überich	n:Überichs
 Überkompensation	f:Überkompensationen
@@ -51120,6 +51597,7 @@ Züricher	m:Züricher
 Überraschungsgast	m:Überraschungsgäste
 Überraschungskandidatin	f:Überraschungskandidatinnen
 Überraschungsmoment	n:Überraschungsmomente
+Überraschungsparty	f:Überraschungspartys
 Überraschungsschlag	m:Überraschungsschläge
 Überredung	f:Überredungen
 Überredungskraft	f:Überredungskräfte
@@ -51184,6 +51662,7 @@ Züricher	m:Züricher
 Überzug	m:Überzüge
 Übung	f:Übungen
 Übungsflug	m:Übungsflüge
+Übungsheft	n:Übungshefte
 Übungsleiter	m:Übungsleiter
 Übungsstunde	f:Übungsstunden
 Üppigkeit	f:Üppigkeiten

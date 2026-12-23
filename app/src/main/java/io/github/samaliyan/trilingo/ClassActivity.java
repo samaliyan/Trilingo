@@ -614,6 +614,9 @@ public final class ClassActivity extends Activity {
         }
         c.addView(allBox(), Page.full(0, ui.dp(14)));
         for (ClassBook.Lektion k : book) c.addView(lektionRow(k, cont != null && k.number == cont.number), Page.full(0, ui.dp(8)));
+        // what the A1 book leads to
+        if (store.learning() == Lang.DE) c.addView(itemRow(Icons.Kind.CHECK, getString(R.string.exam_title), getString(R.string.exam_entry_note), false,
+                v -> startActivity(new Intent(this, ExamActivity.class))), Page.full(ui.dp(6), ui.dp(8)));
         footer(c);
         showFound();
     }

@@ -1643,6 +1643,42 @@ expect "shown: not quite" "^Not quite\.$"
 expect "plural shown" "^die .+$"
 expect "next noun" "^Next$"
 stop_round
+# 2.10: practice in the form of an A1 exam: an answer is explained at once, Back asks, exam mode answers at the end
+open_app; back; tab Practice
+scroll_to "A1 exam practice" "^A1 exam practice.*"
+tap "A1 exam practice" "^A1 exam practice.*"
+wait_for "the sets" "^Set 1$" 10
+shot 03z18_exam_sets 0.5
+tap "Reading of set 1" "^Set 1\. Reading \(Lesen\)\. .*"
+wait_for "a letter to read" "^Die neue Wohnung hat einen Balkon\.$" 10
+shot 03z18_exam_reading 0.5
+tap "right" "^richtig$"
+sleep 1
+scroll_to "why it is right" "^Daria writes about her new flat.*|^داریا درباره.*"
+shot 03z18_exam_reading_answered 0.5
+stop_round
+wait_for "the sets again" "^Set 1$" 10
+tap "Listening of set 1" "^Set 1\. Listening \(Hören\)\. .*"
+wait_for "a conversation" "^Wie viel bezahlt die Frau\?$" 10
+shot 03z18_exam_listening 0.5
+expect "the text comes after the answer" "^(You can read the text after you have answered\.|Read the text instead|Install the voice data.*)$"
+back
+scroll_to "Writing of set 1" "^Set 1\. Writing \(Schreiben\)\. .*"
+tap "Writing of set 1" "^Set 1\. Writing \(Schreiben\)\. .*"
+wait_for "the form" "^Check the form$" 10 || scroll_to "the form" "^Check the form$"
+shot 03z18_exam_form 0.5
+back
+scroll_to "Speaking of set 1" "^Set 1\. Speaking \(Sprechen\)\. .*"
+tap "Speaking of set 1" "^Set 1\. Speaking \(Sprechen\)\. .*"
+scroll_to "a model answer" "^Show a model answer$"
+tap "a model answer" "^Show a model answer$"
+sleep 1; shot 03z18_exam_speaking 0.5
+back; [ -n "$(nfind "stop" "^Stop this round\? .*")" ] && tap "Stop" "(?i)^stop$"
+scroll_to "exam mode" "^Set 1\. Exam mode: the whole set\. .*"
+tap "exam mode" "^Set 1\. Exam mode: the whole set\. .*"
+wait_for "exam mode begins with listening" "^Wie viel bezahlt die Frau\?$" 10
+shot 03z18_exam_mode 0.5
+back
 fi  # part drills
 
 if part learn; then
@@ -2316,7 +2352,7 @@ D=$(adb shell wm density | sed -n 's/.*: *\([0-9]*\).*/\1/p' | tail -1)
 BX=$(( W - (35 * D / 160) )); BY=$(( H / 3 + (27 * D / 160) ))
 adb shell input tap $BX $BY
 wait_for "bubble panel" "^Open in Trilingo$" 10
-wait_for "translation in the panel" "^Wasser$" 20
+wait_for "translation in the panel" "^(das )?Wasser$" 20
 shot 26c_bubble_panel 1
 tap "Close"
 sleep 1
@@ -3215,6 +3251,11 @@ expect "Translate from the empty page" "^Type a word$"
 expect "to do today" "^To do today$"
 expect "a newcomer is invited" "^Learn your first German words$"
 shot 29_today_new 0.5
+# the button of To do today opens Learn; it begins nothing for a newcomer
+tap "Start on To do today" "^Start$"
+wait_for "Learn opened by it" "^Today's lesson$" 20
+back
+expect "Back leads to Translate" "^To do today$"
 scroll_to "the word of the day" "^Word of the day · A1$"
 expect "its meaning is to be guessed" "^Guess first, then tap to see the meaning$"
 shot 29_day_card 1
@@ -3254,11 +3295,9 @@ shot 29_day_card_online 3
 seed_lookup house; open_app; keyboard_up 1 && back
 wait_for "the word of the day on one line" "^Word of the day.*" 10
 shot 29_day_line 1
-# 2.10: the button of To do today opens Learn; it begins nothing for a newcomer
-tap "Start on To do today" "^Start$"
-wait_for "Learn opened by it" "^Today's lesson$" 20
-back
-expect "Back leads to Translate" "^To do today$"
+# 2.10: the word saved above is the next thing to do; the lesson stands as a step
+wait_for "a word to review on To do today" "^1 word to review$" 10
+expect "the lesson as a step" "^Lesson$"
 # 2.07: at A1 the units of Learn go by theme
 open_app; back; tab Learn
 wait_for "today's lesson" "^Today's lesson$" 20

@@ -1348,6 +1348,8 @@ final class LearnerCheck {
             }
             if (aux < 0 || aux > 2 || !last.text.equals(last.low) || !w.verb(last.low) || MODAL_INF.contains(last.low)) return out;
             // Ja, ich habe einen: the pronoun, not the verb einen; Er hat gut lachen
+            // … für morgen um sieben: the number, hardly ever the verb
+            if (last.low.equals("sieben")) return out;
             if (articleWord(last.low) || last.low.matches("lachen|reden") && before.low.matches("gut|leicht")) return out;
             if (ERSATZ.contains(last.low) && (lemma(before.low, w) != null
                     || last.low.equals("lassen") && before.text.equals(before.low) && infinitive(before.low, w))) return out;

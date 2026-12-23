@@ -166,7 +166,7 @@ public final class SaveAsTest {
         int asked = 0, guesses = 0;
         // plane is هواپیما and رنده, but Flugzeug is not رنده: such answers were read one by one
         Set<String> right = new LinkedHashSet<>(Files.readAllLines(Paths.get("tests/fixtures/persian_guesses.tsv"), StandardCharsets.UTF_8));
-        Set<String> both = new TreeSet<>();
+        Set<String> both = new TreeSet<>(), left = new LinkedHashSet<>(right);
         for (String w : words) {
             Lookup l = w.isEmpty() ? null : res.offline(res.prepare(w, Lang.FA, null), false, 0);
             if (l == null || l.source != Lang.FA || !SaveAs.can(l)) continue;
@@ -182,6 +182,7 @@ public final class SaveAsTest {
                 if (Dict.SERVICE.equals(l.service) && SaveAs.place(mine, persian) == SaveAs.NONE && SaveAs.place(its, persian) > 0) {
                     guesses++;
                     String line = learned.code + "\t" + w + "\t" + r.text + "\t" + o.text;
+                    left.remove(line);
                     if (!right.contains(line)) eq("", line, "a new answer by the other language: read it, then tests/fixtures/persian_guesses.tsv");
                 }
                 String word = SaveAs.shown(l, r, x -> (learned == Lang.DE ? d : e).lookup(x, 0));
@@ -196,10 +197,12 @@ public final class SaveAsTest {
             }
         }
         eq(true, asked > 30_000, "words asked: " + asked);
-        eq(right.size() - 2, guesses, "each line of persian_guesses.tsv is still one: take out the others");
+        left.removeIf(x -> x.startsWith("#") || x.isEmpty());
+        eq("[]", left.toString(), "each line of persian_guesses.tsv is still one: take out the others");
         // people of either sex, and words whose two articles mean the same; a new one belongs in ShownNoun when they do not
-        eq("[Angehörige, Angeklagte, Angestellte, Arme, Betrunkene, Blog, Cola, Diner, Freiwillige, Fremde, Gefangene, Geschworene, Gummi, Joghurt, "
-                + "Ketchup, Liebende, Puff, Reiche, Sol, Tote, Unbekannte, Verdächtige, Vertraute, Verwandte, Vorsitzende, Weiße, Überlebende]",
+        eq("[Alleinerziehende, Angeklagte, Angestellte, Arbeitsuchende, Arme, Betrunkene, Blog, Cola, Diner, Fortgeschrittene, Freiwillige, Fremde, "
+                + "Gefangene, Geschworene, Gläubige, Gummi, Haarspray, Hustenbonbon, Joghurt, Kajak, Ketchup, Liebende, Login, Nasenspray, Prominente, Puff, Reiche, "
+                + "Sol, Spam, Streikende, Tote, Unbekannte, Verdächtige, Vertraute, Verwandte, Vorsitzende, Weiße, Überlebende]",
                 both, "saved without an article");
     }
 

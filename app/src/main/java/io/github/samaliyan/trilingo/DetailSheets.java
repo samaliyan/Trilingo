@@ -68,11 +68,11 @@ final class DetailSheets {
             lang.setLetterSpacing(0.08f);
             lang.setGravity(Gravity.CENTER);
             TextView word = ui.line(16, ui.text, Ui.MEDIUM);
-            word.setText(words.get(i));
+            word.setText(Ui.in(langs.get(i), words.get(i)));
             word.setGravity(Gravity.CENTER);
             tab.addView(lang);
             tab.addView(word);
-            tab.setContentDescription(act.getString(R.string.conjugation_tab, langs.get(i).label, words.get(i)));
+            tab.setContentDescription(marked(act.getString(R.string.conjugation_tab, langs.get(i).label, words.get(i)), words.get(i), langs.get(i)));
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
             if (i > 0) lp.leftMargin = ui.dp(8);
             final int index = i;
@@ -372,7 +372,7 @@ final class DetailSheets {
             row.setGravity(Gravity.TOP);
             TextView s = ui.text(17, ui.text, Ui.REGULAR);
             List<int[]> spans = forms == null ? null : Usage.find(e.text, forms);
-            s.setText(spans != null && !spans.isEmpty() ? highlight(e.text, spans, true) : highlight(e.text, words));
+            s.setText(Ui.in(src, spans != null && !spans.isEmpty() ? highlight(e.text, spans, true) : highlight(e.text, words)));
             s.setLineSpacing(0, 1.2f);
             s.setTextIsSelectable(true);
             Ui.bidi(s);
@@ -401,7 +401,7 @@ final class DetailSheets {
                 card.addView(tag, tp);
                 TextView tv = ui.text(15, ui.sub, Ui.REGULAR);
                 List<String> mk = marks == null ? null : marks.get(l);
-                tv.setText(mk == null || mk.isEmpty() ? t : highlight(t, mk));
+                tv.setText(Ui.in(l, mk == null || mk.isEmpty() ? t : highlight(t, mk)));
                 tv.setLineSpacing(0, 1.2f);
                 tv.setTextIsSelectable(true);
                 Ui.bidi(tv);
@@ -425,7 +425,7 @@ final class DetailSheets {
                 for (View h : hidden) h.setVisibility(View.VISIBLE);
                 v.setVisibility(View.GONE);
             });
-            LinearLayout.LayoutParams mp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(48));
+            LinearLayout.LayoutParams mp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             mp.gravity = Gravity.CENTER_HORIZONTAL;
             mp.bottomMargin = ui.dp(12);
             sheet.body.addView(more, mp);
@@ -526,7 +526,7 @@ final class DetailSheets {
             row.setMinimumHeight(ui.dp(60));
             row.setBackground(ui.ripple(null, 0));
             TextView verb = ui.line(17, ui.text, Ui.MEDIUM);
-            verb.setText(e.verb);
+            verb.setText(Ui.in(lang, e.verb));
             row.addView(ui.withSpeaker(verb, e.verb, lang));
             TextView meaning = ui.text(14, ui.sub, Ui.REGULAR);
             meaning.setText(e.meaning);
@@ -547,7 +547,7 @@ final class DetailSheets {
             });
             card.addView(row);
             rows.add(new TextView[]{meaning, fa});
-            describe(rows.get(rows.size() - 1));
+            describe(rows.get(rows.size() - 1), lang);
         }
         sheet.body.addView(card);
 
@@ -572,7 +572,7 @@ final class DetailSheets {
                     // no answer: the meaning known without one, rather than none
                     act.runOnUiThread(() -> {
                         if (views[0].getText().length() > 0) views[0].setVisibility(View.VISIBLE);
-                        describe(views);
+                        describe(views, lang);
                     });
                     return;
                 }
@@ -615,13 +615,13 @@ final class DetailSheets {
         }
         // the answer has none of the languages shown: the meaning known without it, rather than none
         if (views[1].getVisibility() != View.VISIBLE && views[0].getText().length() > 0) views[0].setVisibility(View.VISIBLE);
-        describe(views);
+        describe(views, lang);
     }
 
     /** A screen reader reads the verb of the row with the meanings it shows. */
-    private static void describe(TextView[] views) {
+    private static void describe(TextView[] views, Lang lang) {
         View row = (View) views[0].getParent();
-        StringBuilder b = new StringBuilder((String) row.getTag());
+        android.text.SpannableStringBuilder b = new android.text.SpannableStringBuilder(Ui.in(lang, (String) row.getTag()));
         for (TextView t : views) if (t.getVisibility() == View.VISIBLE && t.getText().length() > 0) b.append(". ").append(t.getText());
         row.setContentDescription(b);
     }
@@ -667,12 +667,12 @@ final class DetailSheets {
                 lang.setText(c.lang.label.toUpperCase(Locale.ROOT));
                 lang.setLetterSpacing(0.08f);
                 TextView verb = ui.line(16, ui.text, Ui.MEDIUM);
-                verb.setText(c.verb);
+                verb.setText(Ui.in(c.lang, c.verb));
                 lang.setGravity(Gravity.CENTER);
                 verb.setGravity(Gravity.CENTER);
                 tab.addView(lang);
                 tab.addView(verb);
-                tab.setContentDescription(act.getString(R.string.conjugation_tab, c.lang.label, c.verb));
+                tab.setContentDescription(marked(act.getString(R.string.conjugation_tab, c.lang.label, c.verb), c.verb, c.lang));
                 LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
                 if (i > 0) lp.leftMargin = ui.dp(8);
                 tabs.addView(tab, lp);
@@ -778,7 +778,8 @@ final class DetailSheets {
 
         if (single) {
             TextView v = ui.line(18, ui.text, Ui.MEDIUM);
-            v.setText(c.verb);
+            v.setText(Ui.in(c.lang, c.verb));
+            Ui.heading(v);
             Ui.bidi(v);
             LinearLayout.LayoutParams vp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             vp.leftMargin = ui.dp(6);
@@ -803,12 +804,14 @@ final class DetailSheets {
             v.setText(i.value);
             v.setGravity(Gravity.END);
             row.addView(v);
+            together(row, i.label + ": " + i.value, l, v);
             facts.addView(row);
         }
         LinearLayout.LayoutParams fp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         fp.bottomMargin = ui.dp(12);
         sheet.body.addView(facts, fp);
 
+        int column = personColumn(c);
         for (Conjugation.Tense t : c.tenses) {
             LinearLayout card = new LinearLayout(act);
             card.setOrientation(LinearLayout.VERTICAL);
@@ -819,10 +822,11 @@ final class DetailSheets {
             head.setGravity(Gravity.CENTER_VERTICAL);
             TextView name = ui.line(15, ui.accent, Ui.MEDIUM);
             name.setText(t.name);
+            Ui.heading(name);
             head.addView(name, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
             if (!t.nativeName.equals(t.name)) {
                 TextView nat = ui.line(13, ui.sub, Ui.REGULAR);
-                nat.setText(t.nativeName);
+                nat.setText(Ui.in(c.lang, t.nativeName));
                 head.addView(nat);
             }
             if (Speech.canSpeak(c.lang)) {
@@ -842,11 +846,14 @@ final class DetailSheets {
                 LinearLayout row = new LinearLayout(act);
                 row.setGravity(Gravity.CENTER_VERTICAL);
                 row.setMinimumHeight(ui.dp(32));
-                TextView person = ui.line(14, ui.sub, Ui.REGULAR);
-                person.setText(t.persons[i]);
+                // (a long one, "er/sie/es" in large text, breaks after a slash)
+                TextView person = ui.text(14, ui.sub, Ui.REGULAR);
+                person.setText(t.persons[i].replace("/", "/\u200B"));
                 TextView form = ui.text(16, ui.text, Ui.MEDIUM);
-                form.setText(t.forms[i]);
+                form.setText(Ui.in(c.lang, t.forms[i]));
                 form.setTextIsSelectable(true);
+                // read as one row: "er, sie, es: geht"
+                together(row, Ui.in(c.lang, t.persons[i].replace("/", ", ") + (t.persons[i].isEmpty() ? "" : ": ") + t.forms[i]), person, form);
                 // a speaker for "ich habe": at the row's end, which for Persian is its left side
                 ImageButton say = Speech.canSpeak(c.lang) ? ui.speakButton(t.spoken(i), c.lang) : null;
                 if (say != null && rtl) row.addView(say, rowSpeakParams());
@@ -857,9 +864,9 @@ final class DetailSheets {
                     fp2.rightMargin = ui.dp(16);
                     row.addView(form, fp2);
                     rightAligned(person);
-                    row.addView(person, new LinearLayout.LayoutParams(ui.dp(52), ViewGroup.LayoutParams.WRAP_CONTENT));
+                    row.addView(person, new LinearLayout.LayoutParams(column, ViewGroup.LayoutParams.WRAP_CONTENT));
                 } else {
-                    row.addView(person, new LinearLayout.LayoutParams(ui.dp(c.lang == Lang.DE ? 84 : 76), ViewGroup.LayoutParams.WRAP_CONTENT));
+                    row.addView(person, new LinearLayout.LayoutParams(column, ViewGroup.LayoutParams.WRAP_CONTENT));
                     row.addView(form, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
                 }
                 if (say != null && !rtl) row.addView(say, rowSpeakParams());
@@ -870,7 +877,7 @@ final class DetailSheets {
                 TextView ex = ui.pill(act.getString(R.string.tense_examples), false);
                 ex.setContentDescription(act.getString(R.string.tense_examples_desc, t.name, c.verb));
                 ex.setOnClickListener(v -> showTenseExamples(c, t));
-                LinearLayout.LayoutParams ep = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(48));
+                LinearLayout.LayoutParams ep = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
                 ep.topMargin = ui.dp(8);
                 ep.gravity = rtl ? Gravity.START : Gravity.END;
                 card.addView(ex, ep);
@@ -879,6 +886,33 @@ final class DetailSheets {
             cp.bottomMargin = ui.dp(12);
             sheet.body.addView(card, cp);
         }
+    }
+
+    /**
+     * The width of the column with the persons: the longest one fits ("er/sie/es" in large text too), at least as wide as
+     * before, at most a third of the screen (then it breaks).
+     */
+    private int personColumn(Conjugation c) {
+        android.graphics.Paint paint = ui.text(14, ui.sub, Ui.REGULAR).getPaint();
+        float w = 0;
+        for (Conjugation.Tense t : c.tenses) for (String p : t.persons) w = Math.max(w, paint.measureText(p));
+        int least = ui.dp(c.lang == Lang.FA ? 52 : c.lang == Lang.DE ? 84 : 76);
+        int most = Math.max(least, act.getResources().getDisplayMetrics().widthPixels / 3);
+        return Math.min(most, Math.max(least, (int) Math.ceil(w) + ui.dp(c.lang == Lang.FA ? 2 : 10)));
+    }
+
+    /** A screen reader reads {@code row} at once as {@code said}, not each of its texts alone (a speaker in it stays). */
+    private static void together(LinearLayout row, CharSequence said, View... texts) {
+        row.setContentDescription(said);
+        if (android.os.Build.VERSION.SDK_INT >= 28) row.setScreenReaderFocusable(true);
+        for (View t : texts) t.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+    }
+
+    /** {@code all} with {@code part} in it said in its language. */
+    static CharSequence marked(String all, String part, Lang lang) {
+        int at = part.isEmpty() ? -1 : all.lastIndexOf(part);
+        if (at < 0) return all;
+        return new android.text.SpannableStringBuilder(all.substring(0, at)).append(Ui.in(lang, part)).append(all.substring(at + part.length()));
     }
 
     /**

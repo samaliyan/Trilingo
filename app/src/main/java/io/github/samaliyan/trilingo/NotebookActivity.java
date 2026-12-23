@@ -549,7 +549,7 @@ public final class NotebookActivity extends Activity {
 
     /** All that a word's row shows, but whether it is selected. */
     private String shows(Notebook.Card w, long now) {
-        return w.word + '\n' + w.back + '\n' + details(w) + '\n' + Notebook.hard(w) + '\n' + status(w, now);
+        return named(w).toString() + '\n' + Speech.canSpeak(w.lang) + '\n' + w.back + '\n' + details(w) + '\n' + Notebook.hard(w) + '\n' + status(w, now);
     }
 
     /** "German · B1 · Class": the folder only where words of several folders stand together. */

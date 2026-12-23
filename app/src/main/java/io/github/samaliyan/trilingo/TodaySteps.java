@@ -108,16 +108,18 @@ final class TodaySteps {
     }
 
     /**
-     * The Lektion to go on with: the one opened last, or the one after it when nothing new is left in that ("Before
-     * class": every word met, every grammar lesson done), unless something of it was learned today.
-     * 0 when nothing is left of the last one. {@code book} null: not read.
+     * The Lektion to go on with: the one opened last, or the first one after it with something new left ("Before
+     * class": a word not met, a grammar lesson not done), unless something of it was learned today.
+     * 0 when nothing is left up to the last one. {@code book} null: not read.
      */
     static int lektion(List<ClassBook.Lektion> book, int last, boolean today, ToIntFunction<ClassBook.Word> status,
                        Predicate<String> lessonDone, Predicate<ClassBook.Word> taken) {
         ClassBook.Lektion k = book == null || today ? null : ClassBook.byNumber(book, last);
         if (k == null) return last;
-        ClassPlan.Before b = ClassPlan.before(k, status, lessonDone, taken);
-        if (b.newWords > 0 || !b.lessonsDone) return last;
-        return ClassBook.byNumber(book, last + 1) == null ? 0 : last + 1;
+        for (int n = last; k != null; k = ClassBook.byNumber(book, ++n)) {
+            ClassPlan.Before b = ClassPlan.before(k, status, lessonDone, taken);
+            if (b.newWords > 0 || !b.lessonsDone) return n;
+        }
+        return 0;
     }
 }

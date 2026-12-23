@@ -1,0 +1,458 @@
+# The small and very frequent words, explained by the app itself in the word's own language (see SmallWords).
+# An online dictionary starts many of them with a rare use (any: "at all"; alle: "leer") or has no entry (my, be, das).
+# language|word|word kind|explanation|example|translations this meaning is meant for (English for a German word, German
+# for an English one; empty: always). language|=|forms|word: forms explained as the word. The first meaning is the ordinary one.
+#
+# ---------------------------------------------------------------------------------------------------- German: articles
+de|der|Article|bestimmter Artikel für männliche Nomen: etwas, das man schon kennt; auch „die“ im Dativ und im Genitiv|Der Tisch ist neu. Ich helfe der Frau.|
+de|der|Pronoun|verbindet einen Nebensatz mit einem männlichen Nomen|Das ist der Mann, der hier wohnt.|who,which,that
+de|die|Article|bestimmter Artikel für weibliche Nomen und für alle Nomen im Plural|Die Lampe ist an, die Fenster sind zu.|
+de|die|Pronoun|verbindet einen Nebensatz mit einem weiblichen Nomen oder einem Nomen im Plural|Die Frau, die dort steht, ist meine Lehrerin.|who,which,that
+de|das|Article|bestimmter Artikel für sächliche Nomen: etwas, das man schon kennt|Das Kind schläft.|
+de|das|Pronoun|zeigt auf eine Person oder Sache oder auf etwas, was man gerade gesagt hat|Das ist mein Bruder. Das weiß ich.|that,this
+de|den|Article|„der“ im Akkusativ; auch „die“ (Plural) im Dativ|Ich sehe den Hund. Ich helfe den Kindern.|
+de|dem|Article|„der“ und „das“ im Dativ|Ich gebe dem Kind einen Apfel.|
+de|des|Article|„der“ und „das“ im Genitiv: sagt, zu wem oder wozu etwas gehört|das Auto des Lehrers|
+de|ein|Article|unbestimmter Artikel für männliche und sächliche Nomen: eine Person oder Sache, die man noch nicht kennt|Da steht ein Mann.|
+de|ein|Numeral|die Zahl 1 vor einem Nomen|Ich habe nur ein Kind, nicht zwei.|one
+de|eine|Article|unbestimmter Artikel für weibliche Nomen|Ich suche eine Wohnung.|
+de|eine|Numeral|die Zahl 1 vor einem weiblichen Nomen|Ich nehme eine Tomate, nicht zwei.|one
+de|einen|Article|„ein“ im Akkusativ, vor männlichen Nomen|Ich habe einen Hund.|
+de|einem|Article|„ein“ im Dativ|Sie wohnt in einem Dorf.|
+de|einer|Article|„eine“ im Dativ und im Genitiv|Er arbeitet in einer Schule.|
+de|einer|Pronoun|eine Person, von der man nicht sagt, wer sie ist|Einer von uns muss gehen.|one,someone
+de|eines|Article|„ein“ im Genitiv|der Anfang eines Films|
+de|kein|Article|nicht ein: verneint ein Nomen|Ich habe kein Geld.|
+de|=|keine,keinen,keinem,keines|kein
+de|keiner|Pronoun|keine Person, niemand|Keiner war zu Hause.|
+# ---------------------------------------------------------------------------------------------------- German: pronouns
+de|ich|Pronoun|die Person, die spricht oder schreibt|Ich heiße Sara.|
+de|mich|Pronoun|„ich“ im Akkusativ|Hörst du mich?|
+de|mir|Pronoun|„ich“ im Dativ|Kannst du mir helfen?|
+de|du|Pronoun|die Person, mit der man spricht: ein Freund, ein Kind, jemand aus der Familie|Kommst du mit?|
+de|dich|Pronoun|„du“ im Akkusativ|Ich rufe dich an.|
+de|dir|Pronoun|„du“ im Dativ|Wie geht es dir?|
+de|er|Pronoun|ein Mann, ein Junge oder eine Sache mit „der“, von der man schon spricht|Das ist Ali. Er kommt aus dem Iran.|
+de|ihn|Pronoun|„er“ im Akkusativ|Ich kenne ihn gut.|
+de|ihm|Pronoun|„er“ und „es“ im Dativ|Ich gebe ihm das Buch.|
+de|sie|Pronoun|eine Frau, ein Mädchen oder eine Sache mit „die“, von der man schon spricht|Das ist Lena. Sie ist Ärztin.|
+de|sie|Pronoun|mehrere Personen oder Sachen, von denen man schon spricht|Meine Eltern sind da. Sie bleiben eine Woche.|they,them
+de|es|Pronoun|eine Sache oder ein Kind mit „das“, von dem man schon spricht; auch ohne eigene Bedeutung|Das Buch ist gut, aber es ist teuer. Es regnet.|
+de|wir|Pronoun|die Person, die spricht, und eine oder mehrere andere|Wir gehen heute ins Kino.|
+de|uns|Pronoun|„wir“ im Akkusativ und im Dativ|Besuch uns doch mal!|
+de|ihr|Pronoun|mehrere Personen, mit denen man spricht und zu denen man „du“ sagt|Kommt ihr morgen?|you
+de|ihr|Pronoun|gehört zu einer Frau oder zu mehreren Personen|Das ist Anna und das ist ihr Mann.|her,their
+de|ihr|Pronoun|„sie“ (eine Frau) im Dativ|Ich helfe ihr.|her,to her
+de|ihre|Pronoun|gehört zu einer Frau oder zu mehreren Personen|Anna sucht ihre Brille.|
+de|ihren|Pronoun|„ihr“ (von ihr, von ihnen) im Akkusativ oder im Dativ Plural|Sie ruft ihren Bruder an.|
+de|ihrem|Pronoun|„ihr“ (von ihr, von ihnen) im Dativ|Sie spielt mit ihrem Hund.|
+de|ihrer|Pronoun|„ihre“ (von ihr, von ihnen) im Dativ und im Genitiv|Sie wohnt bei ihrer Schwester.|
+de|ihres|Pronoun|„ihr“ (von ihr, von ihnen) im Genitiv|das Auto ihres Vaters|
+de|euch|Pronoun|„ihr“ im Akkusativ und im Dativ|Ich sehe euch morgen.|
+de|ihnen|Pronoun|„sie“ (mehrere Personen) im Dativ|Die Kinder haben Hunger. Ich gebe ihnen Brot.|
+de|Sie|Pronoun|höfliche Anrede für eine oder mehrere Personen, zu denen man nicht „du“ sagt|Wie heißen Sie?|
+de|Sie|Pronoun|am Satzanfang auch „sie“: eine Frau oder mehrere Personen, von denen man schon spricht|Das ist Lena. Sie ist Ärztin.|she,they
+de|Ihnen|Pronoun|„Sie“ (höfliche Anrede) im Dativ|Wie geht es Ihnen?|
+de|Ihr|Pronoun|gehört zu einer Person, zu der man „Sie“ sagt|Ist das Ihr Koffer?|
+de|Ihr|Pronoun|am Satzanfang auch „ihr“: gehört zu einer Frau oder zu mehreren Personen|Ihr Mann heißt Paul.|her,their
+de|Ihre|Pronoun|gehört zu einer Person, zu der man „Sie“ sagt|Wie ist Ihre Adresse?|
+de|Ihre|Pronoun|am Satzanfang auch „ihre“: gehört zu einer Frau oder zu mehreren Personen|Ihre Brille ist weg.|her,their
+de|=|Ihren,Ihrem,Ihrer,Ihres|Ihr
+de|sich|Pronoun|zeigt zurück auf die Person oder Sache, von der man spricht|Er wäscht sich.|
+de|mein|Pronoun|gehört zu mir|Das ist mein Fahrrad.|
+de|=|meine,meinem,meiner,meines|mein
+de|meinen|Pronoun|„mein“ im Akkusativ oder im Dativ Plural|Ich suche meinen Schlüssel.|my,mine
+de|meinen|Verb|eine Meinung haben; etwas Bestimmtes sagen wollen|Was meinst du damit?|mean,think,believe
+de|dein|Pronoun|gehört zu dir|Ist das dein Schlüssel?|
+de|=|deine,deinen,deinem,deiner,deines|dein
+de|sein|Verb|da sein, eine Eigenschaft oder einen Beruf haben|Ich bin müde. Das ist ein Buch.|
+de|sein|Verb|hilft bei manchen Verben, die Vergangenheit zu bilden|Wir sind nach Berlin gefahren.|
+de|=|ist,sind,bin,bist,seid,sei,war,warst,waren,wart,wäre,wären,gewesen|sein
+de|sein|Pronoun|gehört zu einem Mann, einem Jungen oder einer Sache mit „der“ oder „das“|Das ist Paul und das ist sein Hund.|his,its
+de|seine|Pronoun|gehört zu einem Mann, einem Jungen oder einer Sache mit „der“ oder „das“|Paul sucht seine Jacke.|
+de|seinen|Pronoun|„sein“ (von ihm) im Akkusativ oder im Dativ Plural|Er liebt seinen Hund.|
+de|seinem|Pronoun|„sein“ (von ihm) im Dativ|Er fährt mit seinem Auto.|
+de|seiner|Pronoun|„seine“ (von ihm) im Dativ und im Genitiv|Er wohnt bei seiner Tante.|
+de|seines|Pronoun|„sein“ (von ihm) im Genitiv|das Haus seines Freundes|
+de|unser|Pronoun|gehört zu uns|Unser Zug fährt um acht.|
+de|=|unsere,unseren,unserem,unserer,unseres|unser
+de|euer|Pronoun|gehört zu euch|Ist das euer Ball?|
+de|=|eure,euren,eurem,eurer,eures|euer
+de|dieser|Pronoun|zeigt auf etwas, das nah ist oder über das man gerade spricht|Dieser Zug ist schnell.|
+de|=|diese,diesen,diesem,dieses,dies|dieser
+de|man|Pronoun|die Leute allgemein, jeder|Hier darf man nicht rauchen.|
+de|wer|Pronoun|fragt nach einer Person|Wer ist da?|
+de|wen|Pronoun|„wer“ im Akkusativ: fragt nach einer Person|Wen suchst du?|
+de|wem|Pronoun|„wer“ im Dativ: fragt nach einer Person|Wem gehört die Tasche?|
+de|was|Pronoun|fragt nach einer Sache|Was machst du?|
+de|welche|Pronoun|fragt nach einer Person oder Sache aus einer Gruppe|Welche Farbe magst du?|
+de|=|welcher,welches,welchen,welchem|welche
+de|jemand|Pronoun|eine Person, die man nicht kennt oder nicht nennt|Jemand hat angerufen.|
+de|niemand|Pronoun|keine Person|Niemand hat es gesehen.|
+de|etwas|Pronoun|eine Sache, die man nicht genau nennt|Möchtest du etwas trinken?|something
+de|etwas|Pronoun|ein wenig, nicht viel|Ich brauche etwas Zeit.|a little,some
+de|nichts|Pronoun|keine Sache|Ich habe nichts gehört.|
+de|alles|Pronoun|das Ganze, jede Sache|Alles ist fertig.|
+de|alle|Pronoun|jede Person oder jede Sache einer Gruppe, ohne Ausnahme|Alle sind da. Ich kenne alle Nachbarn.|
+de|jeder|Pronoun|alle einzeln, ohne Ausnahme|Jeder Schüler hat ein Buch.|
+de|=|jede,jedes,jeden,jedem|jeder
+de|viele|Pronoun|eine große Zahl von Personen oder Sachen|Viele Leute warten.|
+de|genug|Adverb|so viel, wie man braucht|Wir haben genug Zeit.|
+de|beide|Pronoun|zwei Personen oder Sachen zusammen, die eine und die andere|Beide Kinder schlafen.|
+de|einige|Pronoun|ein paar, nicht viele|Einige Gäste sind schon da.|
+de|paar|Pronoun|(ein paar) einige, nicht viele|Ich komme in ein paar Minuten.|
+de|selbst|Pronoun|die Person persönlich, ohne Hilfe von anderen|Das habe ich selbst gemacht.|
+de|selbst|Particle|sogar|Selbst mein Vater hat gelacht.|even
+# ---------------------------------------------------------------------------------------------------- German: prepositions
+de|auf|Preposition|oben an einer Sache, mit Kontakt (wo? + Dativ, wohin? + Akkusativ)|Das Buch liegt auf dem Tisch.|
+de|auf|Adverb|offen, nicht zu|Die Tür ist auf.|open
+de|an|Preposition|direkt neben einer Sache oder mit Kontakt an der Seite (wo? + Dativ, wohin? + Akkusativ)|Das Bild hängt an der Wand.|
+de|an|Preposition|sagt, wer etwas bekommt, zum Beispiel einen Brief (+ Akkusativ)|Ich schreibe einen Brief an meine Mutter.|to
+de|an|Adverb|eingeschaltet, nicht aus|Das Licht ist an.|on
+de|am|Preposition|an dem: für einen Ort oder für einen Tag|Wir treffen uns am Bahnhof. Am Montag habe ich frei.|
+de|in|Preposition|im Inneren von etwas (wo? + Dativ, wohin? + Akkusativ)|Die Milch ist in der Flasche.|
+de|im|Preposition|in dem|Sie ist im Büro. Im Sommer ist es warm.|
+de|ins|Preposition|in das: sagt, wohin|Wir gehen ins Kino.|
+de|zu|Preposition|sagt, zu welcher Person oder an welches Ziel man geht (+ Dativ)|Ich gehe zu meiner Freundin.|
+de|zu|Particle|mehr, als gut ist|Der Kaffee ist zu heiß.|too
+de|zu|Adverb|geschlossen|Die Tür ist zu.|closed
+de|zu|Particle|steht vor einem Verb im Infinitiv|Ich habe keine Zeit zu lesen.|
+de|zum|Preposition|zu dem|Ich muss zum Arzt.|
+de|zur|Preposition|zu der|Sie geht zur Arbeit.|
+de|bei|Preposition|in der Nähe von etwas oder an dem Ort, wo eine Person ist (+ Dativ)|Ich wohne bei meinen Eltern.|
+de|beim|Preposition|bei dem: an einem Ort oder während einer Tätigkeit|Er ist beim Arzt. Beim Essen spricht er nicht.|
+de|mit|Preposition|sagt, wer dabei ist oder was man für etwas benutzt (+ Dativ)|Kommst du mit mir? Ich fahre mit dem Bus.|
+de|von|Preposition|sagt, wo etwas anfängt, woher es kommt oder zu wem es gehört (+ Dativ)|Der Brief ist von meinem Bruder.|
+de|vom|Preposition|von dem|Er kommt gerade vom Sport.|
+de|aus|Preposition|von innen nach außen; sagt auch, woher man kommt und woraus etwas gemacht ist (+ Dativ)|Er geht aus dem Haus. Ich komme aus dem Iran.|
+de|aus|Adverb|nicht eingeschaltet; zu Ende|Das Radio ist aus.|out,off,over
+de|nach|Preposition|später als etwas (+ Dativ)|Nach dem Essen gehen wir spazieren.|after
+de|nach|Preposition|in Richtung einer Stadt oder eines Landes|Der Zug fährt nach Köln.|to
+de|vor|Preposition|früher als etwas (+ Dativ)|Vor dem Essen wasche ich mir die Hände.|before
+de|vor|Preposition|sagt, wie viel Zeit seit etwas vergangen ist (+ Dativ)|Vor einem Jahr war ich noch im Iran.|ago
+de|vor|Preposition|an der Seite, die man zuerst sieht (wo? + Dativ, wohin? + Akkusativ)|Das Auto steht vor dem Haus.|in front of,before
+de|für|Preposition|sagt, wer etwas bekommt oder wozu etwas gut ist (+ Akkusativ)|Das Geschenk ist für dich.|
+de|um|Preposition|sagt die genaue Uhrzeit (+ Akkusativ)|Der Kurs beginnt um neun Uhr.|at
+de|um|Preposition|in einem Kreis, auf allen Seiten von etwas (+ Akkusativ)|Wir sitzen um den Tisch.|around
+de|über|Preposition|höher als etwas, ohne Kontakt (wo? + Dativ, wohin? + Akkusativ)|Die Lampe hängt über dem Tisch.|above,over
+de|über|Preposition|sagt, welches Thema man meint (+ Akkusativ)|Wir sprechen über den Film.|about
+de|unter|Preposition|tiefer als etwas (wo? + Dativ, wohin? + Akkusativ)|Die Katze liegt unter dem Bett.|
+de|durch|Preposition|auf der einen Seite hinein und auf der anderen wieder hinaus (+ Akkusativ)|Wir gehen durch den Park.|
+de|ohne|Preposition|nicht mit (+ Akkusativ)|Ich trinke Tee ohne Zucker.|
+de|gegen|Preposition|nicht für eine Person oder Sache; auch: so, dass man etwas hart berührt (+ Akkusativ)|Ich bin gegen diese Idee. Er ist gegen die Wand gelaufen.|
+de|bis|Preposition|sagt, wann oder wo etwas endet|Ich arbeite bis fünf Uhr.|
+de|seit|Preposition|ab einem Zeitpunkt in der Vergangenheit und jetzt immer noch (+ Dativ)|Ich lerne seit einem Jahr Deutsch.|
+de|wegen|Preposition|sagt den Grund für etwas (+ Genitiv)|Wegen des Regens bleiben wir zu Hause.|
+de|ab|Preposition|von einem Zeitpunkt oder Ort an (+ Dativ)|Ab Montag habe ich Urlaub.|
+de|hinter|Preposition|auf der Rückseite von etwas (wo? + Dativ, wohin? + Akkusativ)|Der Garten ist hinter dem Haus.|
+de|neben|Preposition|direkt an der Seite von etwas (wo? + Dativ, wohin? + Akkusativ)|Setz dich neben mich!|
+de|zwischen|Preposition|in der Mitte von zwei Sachen oder Zeiten (wo? + Dativ, wohin? + Akkusativ)|Ich komme zwischen acht und neun.|
+# ---------------------------------------------------------------------------------------------------- German: conjunctions
+de|und|Conjunction|verbindet Wörter oder Sätze: das eine und auch das andere|Brot und Käse|
+de|oder|Conjunction|nennt eine andere Möglichkeit|Möchtest du Tee oder Kaffee?|
+de|aber|Conjunction|zeigt einen Gegensatz: doch|Das Auto ist schön, aber teuer.|
+de|dass|Conjunction|beginnt einen Nebensatz nach Verben wie wissen, denken, sagen|Ich weiß, dass du recht hast.|
+de|weil|Conjunction|nennt den Grund; das Verb steht am Ende|Ich bleibe zu Hause, weil ich krank bin.|
+de|denn|Conjunction|nennt den Grund; danach kommt ein Hauptsatz|Er isst nichts, denn er hat keinen Hunger.|
+de|denn|Particle|macht eine Frage freundlicher oder zeigt Interesse|Was machst du denn da?|then
+de|wenn|Conjunction|nennt eine Bedingung: nur in diesem Fall|Wenn es regnet, nehmen wir den Bus.|
+de|wenn|Conjunction|zu der Zeit, in der etwas passiert: jedes Mal oder in der Zukunft|Wenn ich nach Hause komme, koche ich.|when,whenever
+de|als|Conjunction|zu der Zeit in der Vergangenheit, einmal|Als ich klein war, wohnten wir in Schiras.|when
+de|als|Conjunction|vergleicht zwei verschiedene Sachen|Sie ist größer als ich.|than
+de|als|Conjunction|in der Rolle oder im Beruf von|Er arbeitet als Koch.|as
+de|ob|Conjunction|beginnt eine indirekte Frage, auf die man mit Ja oder Nein antwortet|Ich weiß nicht, ob er kommt.|
+de|wie|Adverb|fragt nach der Art und Weise|Wie geht das?|how
+de|wie|Conjunction|vergleicht zwei Sachen, die gleich sind|Er ist so groß wie sein Vater.|like,as
+de|sondern|Conjunction|nach einer Verneinung: das eine ist falsch, das andere ist richtig|Das ist kein Tee, sondern Kaffee.|
+de|damit|Conjunction|nennt das Ziel oder den Zweck; das Verb steht am Ende|Ich spreche langsam, damit du mich verstehst.|so that
+de|damit|Adverb|mit dieser Sache|Hier ist ein Stift. Du kannst damit schreiben.|with it,with that
+de|bevor|Conjunction|früher als etwas anderes|Wasch dir die Hände, bevor du isst.|
+# ---------------------------------------------------------------------------------------------------- German: adverbs, particles
+de|nicht|Particle|macht aus einem Satz das Gegenteil|Ich komme nicht.|
+de|ja|Particle|die Antwort, wenn etwas stimmt oder man einverstanden ist|Kommst du? – Ja, gern.|
+de|nein|Particle|die Antwort, wenn etwas nicht stimmt oder man nicht will|Hast du Hunger? – Nein.|
+de|doch|Particle|die positive Antwort auf eine Frage mit „nicht“ oder „kein“|Hast du kein Geld? – Doch!|
+de|doch|Conjunction|zeigt einen Gegensatz: aber|Es war spät, doch er kam noch.|but,yet
+de|doch|Particle|macht eine Bitte oder einen Vorschlag freundlicher|Komm doch mit!|
+de|auch|Adverb|das Gleiche gilt für eine weitere Person oder Sache|Ich bin müde. – Ich auch.|
+de|nur|Particle|nicht mehr als das, nichts anderes|Ich habe nur fünf Euro.|
+de|noch|Adverb|die Situation ist weiter so, sie ist nicht zu Ende|Er schläft noch.|
+de|schon|Adverb|früher, als man denkt; das ist bereits passiert|Bist du schon fertig?|
+de|so|Adverb|auf diese Art, in diesem Maß|Mach das so! Das ist so schön.|
+de|da|Adverb|an diesem Ort, hier oder dort|Da ist dein Schlüssel.|
+de|da|Conjunction|nennt einen Grund, den man oft schon kennt|Da es regnet, bleiben wir hier.|because,since,as
+de|dann|Adverb|danach, als Nächstes|Erst essen wir, dann gehen wir.|
+de|mal|Adverb|irgendwann, einmal; macht eine Bitte freundlicher|Komm mal her!|
+de|eben|Adverb|vor ganz kurzer Zeit oder genau jetzt|Er ist eben gegangen.|
+de|gerade|Adverb|genau jetzt oder vor ganz kurzer Zeit|Ich koche gerade.|just,right now,just now
+de|gerade|Adjective|ohne Kurve, nicht krumm|eine gerade Linie|straight
+de|wohl|Adverb|wahrscheinlich, vermutlich|Er ist wohl krank.|
+de|gar|Particle|(gar nicht, gar kein) macht eine Verneinung stärker: überhaupt|Das ist gar nicht teuer.|
+de|sehr|Adverb|in hohem Maß; macht ein Wort stärker|Das ist sehr gut.|
+de|ganz|Adverb|vollständig; auch: ziemlich|Ich bin ganz sicher.|quite,totally,very,completely
+de|ganz|Adjective|vollständig, von Anfang bis Ende|Ich habe den ganzen Tag gearbeitet.|whole,entire
+de|mehr|Pronoun|eine größere Menge oder Zahl|Ich brauche mehr Zeit.|
+de|warum|Adverb|fragt nach dem Grund|Warum lachst du?|
+de|wieso|Adverb|fragt nach dem Grund: warum|Wieso kommst du so spät?|
+de|wo|Adverb|fragt nach einem Ort|Wo wohnst du?|
+de|weiter|Adverb|vorwärts; ohne aufzuhören|Wir gehen weiter.|
+de|raus|Adverb|von innen nach draußen (kurz für heraus, hinaus)|Ich muss raus an die Luft.|
+de|bitte|Particle|macht eine Frage oder einen Wunsch höflich|Einen Kaffee, bitte.|
+de|bitte|Particle|die Antwort auf „danke“|Danke! – Bitte!|you're welcome
+de|danke|Particle|das sagt man, wenn man etwas bekommen hat oder jemand geholfen hat|Danke für deine Hilfe!|
+de|leid|Adjective|(es tut mir leid) das sagt man, wenn man etwas bedauert|Es tut mir leid, dass ich zu spät bin.|
+de|hin|Adverb|von hier weg zu einem anderen Ort|Wo gehst du hin?|
+de|her|Adverb|von einem anderen Ort zu mir|Komm her!|
+de|los|Adverb|das ruft man, wenn es anfangen oder schnell gehen soll|Los, wir müssen gehen!|
+de|haben|Verb|etwas gehört mir oder ist bei mir; auch für Familie und Freunde|Ich habe ein Auto. Ich habe zwei Kinder.|
+de|haben|Verb|hilft bei den meisten Verben, die Vergangenheit zu bilden|Ich habe gut geschlafen.|
+de|=|hat,habe,hast,habt,hab,hatte,hattest,hatten,hätte,hätten,gehabt|haben
+de|werden|Verb|sich verändern, in einen neuen Zustand kommen|Es wird kalt.|
+de|werden|Verb|hilft, über die Zukunft zu sprechen|Ich werde dich anrufen.|will,shall
+de|werden|Verb|bildet das Passiv: sagt, was mit einer Person oder Sache gemacht wird|Das Haus wird gebaut.|be,is,are,was,were
+de|=|werde,wirst,wird,werdet,wurde,wurden,geworden,worden|werden
+de|würde|Verb|macht einen Wunsch höflich oder sagt, was nur vorgestellt ist|Ich würde gern mitkommen.|
+de|=|würden,würdest|würde
+de|möchte|Verb|gern haben oder tun wollen (höflicher als „will“)|Ich möchte einen Tee.|
+de|=|möchten,möchtest|möchte
+de|passieren|Verb|geschehen, oft ohne dass man es will|Was ist passiert?|happen,happened,happens,occur
+de|=|passiert,passierte|passieren
+de|machen|Verb|etwas tun oder herstellen|Was machst du? Ich mache einen Kuchen.|
+de|=|mache,machst,macht,mach,machte,machten,gemacht|machen
+de|glauben|Verb|denken, dass etwas stimmt, ohne es genau zu wissen|Ich glaube, er kommt später.|
+de|=|glaube,glaubst,glaubt,glaubte,geglaubt|glauben
+de|mögen|Verb|etwas oder jemanden gut finden, gern haben|Ich mag Musik.|
+de|=|mag,magst,mochte,mochten,gemocht|mögen
+de|sollen|Verb|eine andere Person möchte, dass man etwas tut|Du sollst deine Mutter anrufen.|
+de|=|soll,sollst,sollt|sollen
+de|sollte|Verb|sagt, dass etwas gut oder richtig wäre|Du solltest mehr schlafen.|
+de|=|sollten,solltest|sollte
+de|leben|Verb|auf der Welt sein, nicht tot sein; auch: irgendwo wohnen|Meine Großeltern leben noch. Wir leben in Köln.|
+de|genau|Adverb|ohne Fehler, exakt; auch als Antwort: das stimmt|Es ist genau acht Uhr. – Genau!|
+de|sicher|Adjective|ohne Zweifel|Bist du sicher, dass er kommt?|sure,certain,certainly,surely
+de|sicher|Adjective|vor Gefahr geschützt|Hier sind wir sicher.|safe,secure
+de|einfach|Adjective|nicht schwer|Die Aufgabe ist einfach.|simple,easy
+de|einfach|Adverb|ohne langes Überlegen; auch: wirklich|Komm einfach mit!|simply,just
+de|recht|Adjective|(recht haben) etwas sagen, das stimmt|Du hast recht.|right
+de|gelegen|Adjective|an einem bestimmten Ort|ein schön gelegenes Haus|located,situated
+de|Zeit|Noun|was man in Minuten, Stunden und Jahren misst|Ich habe heute keine Zeit.|
+de|Land|Noun|ein Staat, zum Beispiel Deutschland oder der Iran|Aus welchem Land kommst du?|country,countries
+de|Land|Noun|das Gebiet außerhalb der Stadt|Wir wohnen auf dem Land.|countryside
+# ==================================================================================================== English: be, have, do
+en|be|Verb|to exist, or to have a certain quality, job or place|I want to be a doctor.|
+en|be|Verb|a helping verb for actions that are going on now, and for the passive|She will be waiting. It must be done.|
+en|am|Verb|the form of "be" used with "I" in the present|I am tired.|
+en|is|Verb|the form of "be" used with he, she, it and one person or thing in the present|She is my sister.|
+en|are|Verb|the form of "be" used with you, we, they and several people or things in the present|You are late. The shops are closed.|
+en|was|Verb|the past form of "be" used with I, he, she and it|It was cold yesterday.|
+en|were|Verb|the past form of "be" used with you, we and they|We were at home.|
+en|been|Verb|the past participle of "be", used after have, has or had|I have been ill. Have you ever been to Berlin?|
+en|being|Verb|the -ing form of "be"|He is being very kind.|
+en|have|Verb|something belongs to you or is with you; also for family and friends|I have a car. I have two sisters.|
+en|have|Verb|a helping verb for things that happened before now|I have finished my work.|
+en|has|Verb|the form of "have" used with he, she and it|She has a new car.|
+en|had|Verb|the past form of "have"|We had a small house.|
+en|do|Verb|to carry out an action or a job|What are you doing? I do my homework.|
+en|do|Verb|a helping verb for questions and for sentences with "not"|Do you like tea? I do not know.|
+en|does|Verb|the form of "do" used with he, she and it|Does he live here?|
+en|did|Verb|the past form of "do"|What did you say?|
+en|doing|Verb|the -ing form of "do"|What are you doing?|
+# ---------------------------------------------------------------------------------------------------- English: modal verbs
+en|will|Verb|a helping verb for the future|I will call you tomorrow.|
+en|would|Verb|a helping verb for things that are imagined, and for polite wishes|I would like some water. I would go if I could.|
+en|can|Verb|to be able to do something, or to be allowed to do it|I can swim. Can I come in?|können
+en|can|Noun|a metal container for food or drink|a can of beans|Dose,Büchse
+en|could|Verb|the past form of "can"; also used for polite questions|I could not sleep. Could you help me?|
+en|should|Verb|used to say that something is a good idea or the right thing|You should see a doctor.|
+en|must|Verb|used to say that something is necessary|I must go now.|
+en|may|Verb|used to say that something is possible or allowed|It may rain. May I sit here?|
+en|might|Verb|used to say that something is possible, but not certain|I might be late.|
+en|shall|Verb|used to make an offer or a suggestion; an older word for "will"|Shall we go?|
+en|gonna|Verb|"going to" in relaxed speech: used for the future|I'm gonna be late.|
+en|wanna|Verb|"want to" in relaxed speech|I wanna go home.|
+en|gotta|Verb|"have got to" in relaxed speech: must|I gotta go.|
+# ---------------------------------------------------------------------------------------------------- English: articles, determiners
+en|the|Article|used before a person or thing that is already known, or when there is only one|The door is open. Look at the sun.|
+en|a|Article|used before one person or thing that is not yet known|I saw a dog.|
+en|an|Article|"a" before a vowel sound|an apple, an hour|
+en|my|Determiner|belonging to me|This is my book.|
+en|your|Determiner|belonging to you|Is this your bag?|
+en|his|Determiner|belonging to him|That is his car.|
+en|her|Determiner|belonging to a woman or girl|Her name is Anna.|ihr,ihre
+en|her|Pronoun|a woman or girl, after a verb or a preposition|I know her. Give it to her.|sie,ihr
+en|its|Determiner|belonging to a thing or an animal|The dog hurt its leg.|
+en|our|Determiner|belonging to us|Our house is small.|
+en|their|Determiner|belonging to them|They love their children.|
+en|this|Determiner|the person or thing that is near you, or that you are talking about now|This chair is broken.|
+en|that|Determiner|the person or thing that is further away, or that was already named|Who is that man?|
+en|that|Conjunction|begins the second part of a sentence, after words such as say, know or think|I know that you are busy.|dass
+en|these|Determiner|the people or things that are near you: plural of "this"|These shoes are new.|
+en|those|Determiner|the people or things that are further away: plural of "that"|Who are those people?|
+en|all|Determiner|every one, or the whole amount|All my friends came. We worked all day.|
+en|any|Determiner|one or some, no matter which; used mostly in questions and with "not"|Do you have any questions? I don't have any money.|
+en|some|Determiner|a number or an amount that is not said exactly|I need some milk. Some people like it.|
+en|no|Particle|the answer when something is not true or when you do not want it|Are you hungry? – No.|
+en|no|Determiner|not any|There is no milk.|kein,keine
+en|every|Determiner|all the people or things of a group, one by one|Every child got a present.|
+en|each|Determiner|every one of two or more, seen separately|Each room has a window.|
+en|both|Determiner|the one and also the other|Both my parents work.|
+en|many|Determiner|a large number of|She has many friends.|
+en|much|Determiner|a large amount of; used mostly in questions and with "not"|We don't have much time.|
+en|more|Determiner|a larger number or amount|I need more time.|
+en|most|Determiner|nearly all, or the largest number or amount|Most people like music.|
+en|enough|Determiner|as much or as many as you need|We have enough time.|
+en|such|Determiner|of this or that kind; also makes a word stronger|I don't like such films. It is such a big dog!|
+en|other|Adjective|not this one, but a different one or the rest|the other side of the street|
+en|another|Determiner|one more, or a different one|Would you like another cup?|
+en|which|Determiner|asks about one or more things out of a group|Which colour do you like?|
+en|one|Number|the number 1; a single person or thing|I have one brother.|
+en|two|Number|the number 2|two eyes|
+# ---------------------------------------------------------------------------------------------------- English: pronouns
+en|I|Pronoun|the person who is speaking or writing|I am from Iran.|
+en|me|Pronoun|the person who is speaking, after a verb or a preposition|Can you help me?|
+en|you|Pronoun|the person or people someone is talking to|Do you speak English?|
+en|he|Pronoun|a man or boy who was already named|This is Ali. He is a doctor.|
+en|him|Pronoun|a man or boy who was already named, after a verb or a preposition|I called him.|
+en|she|Pronoun|a woman or girl who was already named|This is Sara. She lives here.|
+en|it|Pronoun|a thing or an animal that was already named; also for the weather and the time|I like this book. It is good. It is raining.|
+en|we|Pronoun|the person who is speaking and one or more others|We live in Berlin.|
+en|us|Pronoun|"we" after a verb or a preposition|Come with us.|
+en|they|Pronoun|the people or things that were already named|My parents are here. They came by train.|
+en|them|Pronoun|the people or things that were already named, after a verb or a preposition|I like them.|
+en|mine|Pronoun|the one or the ones belonging to me|This bag is mine.|meins,meiner,meine
+en|yours|Pronoun|the one or the ones belonging to you|Is this pen yours?|
+en|who|Pronoun|asks about a person|Who is that?|
+en|what|Pronoun|asks about a thing|What is this?|
+en|whose|Pronoun|asks who something belongs to|Whose coat is this?|
+en|something|Pronoun|a thing that is not named exactly|I want to tell you something.|
+en|someone|Pronoun|a person who is not named or not known|Someone is at the door.|
+en|anything|Pronoun|one thing, no matter which; used mostly in questions and with "not"|Did you see anything?|
+en|nothing|Pronoun|not a single thing|There is nothing in the box.|
+en|everything|Pronoun|all the things|Everything is ready.|
+en|myself|Pronoun|used when the person speaking does something to or for himself or herself|I hurt myself.|
+en|yourself|Pronoun|used when the person you are talking to does something to or for himself or herself|Did you hurt yourself?|
+# ---------------------------------------------------------------------------------------------------- English: prepositions
+en|in|Preposition|inside something, or during a time|The keys are in my bag. I was born in May.|
+en|on|Preposition|touching the top or the side of something; also for days|The book is on the table. See you on Monday.|
+en|at|Preposition|says the exact place or time|I am at the station. The film starts at eight.|
+en|to|Preposition|in the direction of a place or a person|We go to school.|
+en|to|Particle|stands before the basic form of a verb|I want to sleep.|
+en|for|Preposition|says who gets something, what it is meant to do, or how long it lasts|This letter is for you. I waited for an hour.|
+en|from|Preposition|says where something starts or where someone comes from|I come from Iran.|
+en|of|Preposition|says what something belongs to, is a part of or contains|the end of the street, a cup of tea|
+en|with|Preposition|together; also: using something|Come with me. I write with a pen.|
+en|without|Preposition|not having something or someone|I drink tea without sugar.|
+en|by|Preposition|says who or what does something, or how you do it|a book by a young writer; I go by bus.|von,durch,mit
+en|by|Preposition|near, at the side of|the house by the river|bei,neben
+en|about|Preposition|says what a talk, a book or a thought deals with|a film about animals|über,von
+en|about|Adverb|not exactly, a little more or less|It costs about ten euros.|ungefähr,etwa,um,zirka,circa
+en|over|Preposition|higher than something, or from one side of it to the other|The lamp hangs over the table.|
+en|under|Preposition|lower than something, below it|The cat is under the bed.|
+en|into|Preposition|to the inside of something|She went into the room.|
+en|through|Preposition|in at one side and out at the other|We walked through the park.|
+en|after|Preposition|later than something|After lunch we went home.|
+en|before|Preposition|earlier than something|Wash your hands before lunch.|
+en|like|Preposition|in the same way as, similar to|He looks like his father.|wie,als,ähnlich
+en|like|Verb|to find someone or something nice|I like music.|mögen,gern haben,gefallen
+en|until|Preposition|up to a certain time|I work until five.|
+en|since|Preposition|from a time in the past until now|I have lived here since 2020.|seit
+en|since|Conjunction|because|Since it is raining, we will stay at home.|da,weil
+en|up|Adverb|to a higher place|Look up! The lift goes up.|
+en|down|Adverb|to a lower place|Sit down. The sun goes down.|
+en|out|Adverb|away from the inside of a place|He went out into the garden.|
+en|off|Adverb|away from a place; also: not switched on|He drove off. The light is off.|
+# ---------------------------------------------------------------------------------------------------- English: conjunctions
+en|and|Conjunction|joins words or sentences: the one and also the other|bread and butter|
+en|or|Conjunction|joins two or more possibilities|Tea or coffee?|
+en|but|Conjunction|shows a contrast|It is small but nice.|
+en|if|Conjunction|says on what condition something happens|If it rains, we will stay at home.|
+en|because|Conjunction|gives the reason|I am tired because I slept badly.|
+en|as|Preposition|in the job or the role of|She works as a teacher.|als
+en|as|Conjunction|used to compare things that are equal, or to say "in the way that"|He is as tall as his brother.|wie
+en|than|Conjunction|used to compare things that are different|She is older than me.|
+en|when|Adverb|asks about the time|When does the train leave?|wann
+en|when|Conjunction|at the time that something happens|Call me when you arrive.|wenn,als,sobald
+en|while|Conjunction|during the time that something happens|He cooks while I clean.|
+# ---------------------------------------------------------------------------------------------------- English: adverbs, answers
+en|not|Adverb|makes a sentence negative|I do not know.|
+en|yes|Particle|the answer when something is true or when you agree|Are you coming? – Yes.|
+en|yeah|Interjection|"yes" in relaxed speech|Yeah, that's right.|
+en|so|Adverb|to such a high degree; in this way|I am so tired.|
+en|so|Conjunction|and for this reason|It was late, so we went home.|also,sodass
+en|too|Adverb|also|I like it too.|auch
+en|too|Adverb|more than is good or needed|This coffee is too hot.|zu
+en|also|Adverb|says that the same is true for one more person or thing|She sings and also plays the piano.|
+en|even|Adverb|says that something is surprising|Even a child can do it.|sogar,selbst
+en|even|Adverb|makes a comparison stronger|This one is even better.|noch
+en|still|Adverb|up to now, not finished|He is still asleep.|noch,immer noch
+en|still|Adverb|in spite of what was just said|It was raining, but we still went out.|trotzdem,dennoch
+en|still|Adjective|not moving; quiet|Please keep still.|still,ruhig
+en|just|Adverb|only, nothing more|I am just looking.|nur,einfach
+en|just|Adverb|a very short time ago|He has just left.|gerade
+en|only|Adverb|not more than that, no one or nothing else|I have only five euros.|
+en|very|Adverb|to a high degree|It is very cold.|
+en|never|Adverb|at no time|I never drink coffee.|
+en|now|Adverb|at this moment|What are you doing now?|
+en|then|Adverb|after that; at that time|First we eat, then we go.|
+en|there|Adverb|in or to that place; "there is", "there are": something exists|The shop is over there. There is a letter for you.|
+en|here|Adverb|in or to this place|I live here.|
+en|where|Adverb|asks about a place|Where do you live?|
+en|why|Adverb|asks about the reason|Why are you laughing?|
+en|how|Adverb|asks in what way something is done or what something is like|How does it work? How are you?|
+en|right|Adjective|true or good, not wrong|That is the right answer.|richtig,korrekt,in Ordnung,recht
+en|right|Adjective|on the side where most people hold a pen|my right hand|rechts,rechte,rechter
+en|left|Adverb|on or to the side of the body where the heart is|Turn left at the corner.|links
+en|well|Adverb|in a good way|She sings well.|gut
+en|back|Adverb|to the place where someone or something was before|I'll be back soon.|zurück
+en|please|Interjection|makes a question or a wish polite|Can I have some water, please?|bitte
+en|sorry|Interjection|what you say when you did something wrong or did not hear something|Sorry, I am late.|
+# ---------------------------------------------------------------------------------------------------- English: very frequent words
+en|look|Verb|to turn your eyes to something in order to see it|Look at this picture!|schauen,sehen,ansehen,gucken
+en|look|Verb|to seem|You look tired.|aussehen
+en|look|Noun|the act of looking; also: how someone or something appears|Have a look at this.|Blick,Aussehen
+en|tell|Verb|to say something to someone, to give information|Tell me your name.|
+en|say|Verb|to speak words|What did you say?|
+en|mean|Verb|to have as a meaning; to want to say|What does this word mean?|bedeuten,meinen
+en|mean|Adjective|not kind|Don't be so mean to him!|gemein,böse
+en|see|Verb|to notice something with your eyes|I see a bird in the tree.|
+en|get|Verb|to receive something, or to go and bring it|I got a letter today.|bekommen,erhalten,kriegen,holen,bekam
+en|get|Verb|to become|It is getting dark.|werden
+en|go|Verb|to move from one place to another|We go to school by bus.|
+en|going|Verb|the -ing form of "go"; "going to" also shows the future|Where are you going? It is going to rain.|gehen,geht
+en|need|Verb|used when it is necessary for you to have or to do something|I need your help.|
+en|want|Verb|to wish to have or to do something|I want an apple.|
+en|let|Verb|to allow something|Let me help you.|
+en|leave|Verb|to go away from a place or a person|The train leaves at six.|verlassen,gehen,abfahren
+en|leave|Verb|to let something stay where it is|Leave your bag here.|lassen,zurücklassen
+en|good|Adjective|of a kind that you like, want or need; not bad|a good film, a good friend|gut
+en|fine|Adjective|good, or well enough|How are you? – I'm fine.|gut,in Ordnung
+en|fast|Adjective|moving or happening quickly|a fast car|schnell
+en|fast|Adverb|quickly, at high speed|Don't drive so fast!|schnell
+en|sure|Adjective|having no doubt|Are you sure?|sicher
+en|time|Noun|what we measure in minutes, hours and years|I have no time today.|Zeit,Uhrzeit
+en|time|Noun|one of the occasions when something happens|I called you three times.|Mal
+en|way|Noun|the road or path to a place|Can you tell me the way to the station?|Weg
+en|way|Noun|how something is done|There is an easy way to do it.|Art,Weise,Art und Weise,Möglichkeit
+en|set|Verb|to put something in a certain place or position|She set the cup on the table.|setzen,stellen,einstellen,legen
+en|set|Noun|a group of things that belong together|a set of keys|Set,Satz,Reihe,Menge
+en|spring|Noun|the time of year between winter and summer|In spring the trees turn green.|Frühling,Frühjahr
+en|lie|Noun|something a person says although he or she knows it is not true|He told me a lie.|Lüge
+en|lie|Verb|to say something you know is not true|Don't lie to me!|lügen
+en|lie|Verb|to be flat on something, not standing or sitting|The dog is lying on the floor.|liegen
+en|tear|Noun|a drop of water that comes from the eye when someone cries|There were tears in her eyes.|Träne
+en|tear|Verb|to pull something into pieces, or to make a hole in it|Don't tear the paper!|reißen,zerreißen
+en|lead|Verb|to go in front and show the way; to be in charge|She leads a small team.|führen,leiten,anführen
+en|lead|Noun|a soft, heavy, grey metal|a pipe made of lead|Blei
+en|date|Noun|the day, month and year|What is the date today?|Datum
+en|date|Noun|a meeting with someone you like, or a time that was agreed on|We have a date on Friday.|Verabredung,Termin,Date
+en|date|Noun|a sweet brown fruit of a palm tree|tea and dates|Dattel
+en|fair|Adjective|treating everyone in the same way; right|That's not fair!|fair,gerecht
+en|bear|Verb|to accept something hard or painful|I can't bear the noise.|ertragen,aushalten
+en|bear|Noun|a large, heavy wild animal with thick fur|There are bears in this forest.|Bär
+en|light|Noun|what comes from the sun or a lamp and lets us see|There is not enough light here.|Licht,Lampe
+en|light|Adjective|not heavy|a light bag|leicht
+en|light|Adjective|not dark|light blue|hell
+en|like|Noun|a sign on the internet that you find something good|The photo got a hundred likes.|Like
+en|look after|Verb|to take care of someone or something|She looks after her little brother.|
+en|turn on|Verb|to make a machine or a light start working|Please turn on the light.|einschalten,anmachen,anschalten
+en|get up|Verb|to rise from bed, or from a chair|I get up at seven.|aufstehen

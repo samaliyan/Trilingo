@@ -25,7 +25,7 @@ final class SameLetters {
             // the page of the one names the other ("Also a noun: der Stand", see SmallNouns), and each can be saved: words
             // with an entry each, then verb and adjective forms beside a noun
             + "auftreten bankrott beben benehmen defekt durcheinander fett fetzen gehorsam haken halt ideal "
-            + "knoten kosten leid leiden nutzen original pleite posten recht rücken safe scheiße scheu schmerzen "
+            + "knoten kosten leid leiden nutzen original perfekt pleite posten recht rücken safe scheiße scheu schmerzen "
             + "schrecken schreiben schuld schulden schweigen single stolz streifen tropfen ungeheuer verlangen versagen "
             + "versprechen vertrauen vorgehen vorkommen wert wiedersehen wild wohl würde übel überleben "
             + "arme bekannte betrunkene buche deutsche dicke einheimische enge ferne fliege freiwillige fremde frische "

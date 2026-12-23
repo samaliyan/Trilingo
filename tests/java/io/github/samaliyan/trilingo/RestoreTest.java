@@ -66,7 +66,7 @@ public final class RestoreTest {
             }
         }
         // what a backup must bring back: a key that is not in Store.kind would be skipped without a word
-        for (String k : new String[]{"storyProgress", "dialogueBest", "soundStats", "storiesRead", "classCan", "classNotes", "classLektion",
+        for (String k : new String[]{"storyProgress", "dialogueBest", "examResults", "soundStats", "storiesRead", "classCan", "classNotes", "classLektion",
                 "pluralMissed", "autoBackupMode", "weekGoal", "reminder", "learning", "grammarLang", "saveHistory", "onboarded", "readLessons"})
             ok(KINDS.containsKey(k), "restored: " + k);
     }
@@ -92,6 +92,9 @@ public final class RestoreTest {
                 "the theme chosen here stays, the rest is taken");
         eq(theirs, changes(map(), theirs), "a new phone takes all");
         eq(map(), changes(map("reminder", "i:-1"), map("reminder", "i:1200")), "a reminder turned off here stays off");
+
+        eq(map("examResults", "s:1/H=12/15;2/X=20/35"), changes(map("examResults", "s:1/H=12/15"), map("examResults", "s:1/H=9/15;2/X=20/35")),
+                "the exam practice: the better result of each part");
 
         // the privacy switch: a backup never turns the saving of looked-up words on
         eq(map(), changes(map("saveHistory", "b:false"), map("saveHistory", "b:true")), "saving stays off");

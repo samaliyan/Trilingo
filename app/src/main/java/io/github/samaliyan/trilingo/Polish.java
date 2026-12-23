@@ -125,15 +125,63 @@ final class Polish {
             }
         }
         Lookup done = changed ? new Lookup(l.query, l.source, out, l.service, l.time, l.suggestion, l.baseForm, l.sense) : l;
-        return pair(sameKind(done), given);
+        return ofTheWord(pair(sameKind(done), given));
+    }
+
+    /**
+     * The groups below the main word are of another, rarer word written alike, and do not have the main word at all
+     * (hause → "home", listed as hausen: live, wreak havoc; schönen → "beautiful", as schönen: brighten; are → "sind",
+     * as the area Ar; please → "bitte", as the verb gefallen): the groups of the entry it is a form of or stands
+     * for (Haus, schön, be, please), which has the main word. That is its dictionary form too.
+     */
+    private Lookup ofTheWord(Lookup l) {
+        String q = Text.clean(l.query);
+        Lookup.Result o = other(l);
+        if (l.source == Lang.FA || o == null || q.contains(" ") || !Character.isLowerCase(q.charAt(0))) return l;
+        List<Dict.Entry> of = new ArrayList<>(java.util.Arrays.asList(entry(l), verbOf(l), declined(l), dative(l)));
+        Dict.Entry word = null;
+        for (Dict.Entry e : of) if (word == null && e != null && hasForm(e.targets.get(o.lang), o)) word = e;
+        if (word == null) return l;
+        boolean stray = !o.senses.isEmpty() && !hasForm(o.senses, o), verb = word == of.get(1);
+        List<Lookup.Result> rs = new ArrayList<>();
+        boolean changed = false;
+        for (Lookup.Result r : l.results) {
+            List<Lookup.Sense> own = word.targets.get(r.lang);
+            boolean take = own != null && (r.senses.isEmpty() ? stray : hasForm(own, r) && !hasForm(r.senses, r));
+            changed |= take;
+            // the group of the main word first; of a verb's form only the verb (said: sagen, not Mitspracherecht)
+            List<Lookup.Sense> groups = new ArrayList<>();
+            if (take) for (Lookup.Sense s : own)
+                if (!verb || MeaningSource.coarse(s.pos).equals("verb")) groups.add(groups.size() > 0 && !hasForm(groups, r) && hasForm(java.util.Collections.singletonList(s), r) ? 0 : groups.size(), s);
+            rs.add(take && !groups.isEmpty() ? new Lookup.Result(r.lang, r.text, groups) : r);
+        }
+        if (!changed) return l;
+        String base = !stray ? l.baseForm : word.word.equals(q) ? "" : word.word;
+        return new Lookup(l.query, l.source, rs, l.service, l.time, l.suggestion, base, l.sense);
+    }
+
+    /** Whether the groups have the main word, or the verb it is a form of (sagte: sagen; گفت: گفتن). */
+    static boolean hasForm(List<Lookup.Sense> list, Lookup.Result r) {
+        if (list == null) return false;
+        if (has(list, r.text)) return true;
+        String x = r.lang == Lang.FA ? persianInfinitive(r.text) : lemma(r);
+        return x != null && has(list, x);
+    }
+
+    /** The entry of the noun a word in small letters is the old dative of (hause: Haus, as in nach Hause), or null. */
+    private Dict.Entry dative(Lookup l) {
+        String q = Text.clean(l.query);
+        return l.source != Lang.DE || deDict == null || !q.matches("[a-zäöüß]{3,}e") ? null : deDict.exact(Compounds.capital(q.substring(0, q.length() - 1)));
     }
 
     // ------------------------------------------------------------------ one sense in both languages
 
     /**
      * A word (or phrase) with its own dictionary entry is shown as a pair of one sense of that entry, never as a
-     * fragment the service made of it (the → را; run → laufen · اجرا کردن; danke → "thanks to" · با تشکر از). The
-     * service's words stay when both are the entry's and go together (auf → on · در). When only one is, or they are
+     * fragment the service made of it (the → را; run → laufen · اجرا کردن; danke → "thanks to" · با تشکر از). A
+     * preposition, conjunction, article or particle is shown as the entry has it first (auf → on · روی, not on · در;
+     * about → über · درباره‌ی, not um · حدود): its uses are many, and the service names any of them. Of another word the
+     * service's words stay when both are the entry's and go together (sofa → couch · کاناپه). When only one is, or they are
      * of two senses (Schloss → lock · قلعه), its partner in the entry is shown with it (laufen · دویدن), of two the
      * sense the entry has first (castle · قلعه); when none is, the entry's first pair (gleich → even · حتی: same ·
      * یکسان). The service's words stay below.
@@ -159,7 +207,8 @@ final class Polish {
         String said = fa.text, inf = persianInfinitive(raw.text);
         if (inf == null) inf = infinitive(raw.text);
         if (inf != null && !hasTerm(fs, said) && hasTerm(fs, inf)) said = inf;
-        String[] w = null, mine = null, theirs = null;
+        String[] w = form || !leads(l, e, os, fs, said) ? null : new String[]{os.get(0).terms.get(0),
+                MeaningSource.coarse(os.get(0).pos).equals(MeaningSource.coarse(fs.get(0).pos)) ? fs.get(0).terms.get(0) : firstPartner(o.lang, os, fs)}, mine = null, theirs = null;
         int my = Integer.MAX_VALUE, their = my;
         boolean astray = false;
         for (int g = 0; g < os.size() && w == null; g++) {
@@ -196,17 +245,49 @@ final class Polish {
             if (matches(o, raw)) return with(l, fa, first(fa, raw));
         }
         if (w == null) w = mine != null && my <= their ? mine : theirs;
-        if (w == null) {
-            String t = partner(o.lang, os.get(0), 0, os, fs);
-            w = new String[]{os.get(0).terms.get(0), t != null ? t : fs.get(0).terms.get(0)};
-        }
+        if (w == null) w = new String[]{os.get(0).terms.get(0), firstPartner(o.lang, os, fs)};
         l = with(l, o, leading(o, w[0], os));
         return with(l, fa, leading(fa, w[1], fs));
     }
 
+    /** The Persian word of the entry's first meaning. */
+    private String firstPartner(Lang lang, List<Lookup.Sense> os, List<Lookup.Sense> fs) {
+        String t = partner(lang, os.get(0), 0, os, fs);
+        return t != null ? t : fs.get(0).terms.get(0);
+    }
+
+    /** The kinds of small words whose first meaning in the dictionary is the ordinary one, whatever the service names. */
+    private static final java.util.Set<String> SMALL_KINDS = new java.util.HashSet<>(java.util.Arrays.asList(
+            "preposition", "conjunction", "article", "particle"));
+    /** So many of the first words of a word list were read one by one: the dictionary's first pair is the ordinary meaning. */
+    private static final int READ = 300;
+
+    /**
+     * The entry decides alone: of a preposition, conjunction …; of a pronoun or determiner whose two words are not each
+     * other's partner though both are the entry's (that → das · که); of one of the first words of the word list, whose
+     * English or German word the entry lacks (sicher → secure · امن: sure · مطمئن).
+     */
+    private boolean leads(Lookup l, Dict.Entry e, List<Lookup.Sense> os, List<Lookup.Sense> fs, String fa) {
+        String k = (l.source == Lang.DE ? deDict : enDict).firstKind(e);
+        if (SMALL_KINDS.contains(k)) return true;
+        Lookup.Result o = other(l);
+        if (Dict.FUNCTION.contains(k)) {
+            if (!has(os, o.text) || !has(fs, fa)) return false;
+            for (Lookup.Sense s : os) if (place(s, o.text) >= 0) {
+                String t = partner(o.lang, s, place(s, o.text), os, fs);
+                return t == null || !sameWord(t, fa);
+            }
+            return false;
+        }
+        Words words = l.source == Lang.DE ? de : en;
+        int rank = words == null || !e.word.equals(Text.clean(l.query)) ? -1 : words.rank(e.word);
+        return rank >= 0 && rank < READ && !has(os, o.text);
+    }
+
     /**
      * The same for a Persian word, whose entry is made of the English and German words that have it: گفتن → tell, say ·
-     * sagen, not "to say" · "zu sagen"; خانه → home · heim: Zuhause. Words of which neither is there stay.
+     * sagen, not "to say" · "zu sagen"; خانه → home · heim: Haus. Of nouns it is the most common one they are made
+     * of that leads (Haus, then Zuhause). Words of which neither is there stay.
      */
     private Lookup pairOfPersian(Lookup l) {
         String q = Text.clean(l.query);
@@ -225,6 +306,10 @@ final class Polish {
         }
         if (a == null) a = pairedWith(b, Lang.DE, ds, es);
         else if (b == null) b = pairedWith(a, Lang.EN, es, ds);
+        // (a word of its own, not the other meaning the service chose: شیر → lion · Löwe stays)
+        String de1 = b == null ? null : commoner(b, Lang.DE, ds, den.senses), en1 = a == null ? null : commoner(a, Lang.EN, es, dde.senses);
+        if (de1 != null) b = de1;
+        if (en1 != null) a = en1;
         if (a != null) l = with(l, en, leading(en, a, den.senses));
         return b == null ? l : with(l, de, leading(de, b, dde.senses));
     }
@@ -241,6 +326,36 @@ final class Polish {
         String w = Text.clean(word).replaceFirst("^(um )?zu ", "");
         for (Lookup.Sense s : list) if (place(s, w) >= 0) return s.terms.get(place(s, w));
         return null;
+    }
+
+    /**
+     * The entry's first noun when it means the same as the service's noun and is much more common (Zuhause: Haus, both
+     * "home"), or null.
+     */
+    private String commoner(String word, Lang lang, List<Lookup.Sense> mine, List<Lookup.Sense> others) {
+        Lookup.Sense s = mine.get(0);
+        Words words = lang == Lang.DE ? de : en;
+        if (words == null || place(s, word) < 1 || !MeaningSource.coarse(s.pos).equals("noun")) return null;
+        String top = s.terms.get(0);
+        int a = words.rank(top), b = words.rank(word);
+        if (a < 0 || b >= 0 && b < 4 * (a + 1) || NOT_ORDINARY.contains(top)) return null;
+        Dict d = lang == Lang.DE ? deDict : enDict;
+        // (the list counts "du hast" for die Hast and "ich muss" for das Muss)
+        if (lang == Lang.DE) for (String v : GermanVerbs.lemmas(top)) if (verb(d.exact(v))) return null;
+        Dict.Entry x = d.exact(top), y = d.exact(word);
+        if (x == null || y == null) return null;
+        List<Lookup.Sense> xs = x.targets.get(lang == Lang.DE ? Lang.EN : Lang.DE), ys = y.targets.get(lang == Lang.DE ? Lang.EN : Lang.DE);
+        if (xs != null && ys != null) for (Lookup.Sense o : ys) for (String t : o.terms) if (listedText(xs, t) && has(others, t)) return top;
+        return null;
+    }
+
+    /** Common nouns that are not the ordinary word for what they mean: said among friends, or only of one use. */
+    private static final java.util.Set<String> NOT_ORDINARY = new java.util.HashSet<>(java.util.Arrays.asList(
+            "Drink", "Uni", "Güte", "Nachbarschaft", "Porter", "Akzent"));
+
+    private static boolean verb(Dict.Entry e) {
+        if (e != null) for (List<Lookup.Sense> t : e.targets.values()) for (Lookup.Sense s : t) if (MeaningSource.coarse(s.pos).equals("verb")) return true;
+        return false;
     }
 
     /** The word of the other language's list that translates {@code word}: by its own entry, else the first of its kind. */

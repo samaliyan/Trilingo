@@ -719,10 +719,11 @@ public class LiveAuditTest {
         l = eng.translate("Schluckauf", Lang.DE, Services.GOOGLE, 1);
         eq("سکسکه", l.result(Lang.FA).text, "Schluckauf → سکسکه, not سکسکه می کند (he hiccups)");
         eq("noun", kinds(l.result(Lang.FA)).get(0), "Schluckauf: a noun");
-        // the answer a verb too: unchanged
+        // the answer a verb too: unchanged (a word the dictionary does not have)
+        f.answers.put("sl=de&tl=en", g("teeth chattering", dj("Zähneklappern", "noun", "teeth chattering")));
         f.answers.put("sl=en&tl=fa", ge("سکسکه کردن", null));
-        l = eng.translate("Schluckauf", Lang.DE, Services.GOOGLE, 1);
-        eq("سکسکه می‌کند", l.result(Lang.FA).text, "Schluckauf: no noun found, unchanged");
+        l = eng.translate("Zähneklappern", Lang.DE, Services.GOOGLE, 1);
+        eq("سکسکه می‌کند", l.result(Lang.FA).text, "Zähneklappern: no noun found, unchanged");
         // a word answered with the meaning of its umlaut twin (drucken → "press", drücken's): the dictionary's
         l = de("drucken", g("press", dj("drucken", "verb", "print")),
                 g("را فشار دادن", dj("drucken", "verb", "را فشار دادن|پرینت گرفتن|چاپ کردن")));

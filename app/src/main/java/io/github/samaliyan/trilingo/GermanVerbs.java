@@ -87,7 +87,7 @@ final class GermanVerbs {
      */
     private static final String[] MORE = {
             "gebären|||gebar|geboren|h", "gedeihen|||gedieh|gediehen|s", "genesen|||genas|genesen|s",
-            "hauen|||haute|gehauen|h", "updaten|||updatete|upgedatet|h",
+            "hauen|||haute|gehauen|h", "salzen|||salzte|gesalzen|h", "melken|||melkte|gemolken|h", "updaten|||updatete|upgedatet|h",
             "misslingen|||misslang|misslungen|s", "weichen|||wich|gewichen|s",
             // strong verbs the rules made weak (schwingte, geschwingt). erschrecken is the intransitive verb, the
             // common use (ich erschrak, bin erschrocken); "jemanden erschrecken" is weak (erschreckte, hat erschreckt)
@@ -124,6 +124,7 @@ final class GermanVerbs {
         PRESENT.put("müssen", new String[]{"muss", "musst", "muss", "müssen", "müsst", "müssen"});
         PRESENT.put("sollen", new String[]{"soll", "sollst", "soll", "sollen", "sollt", "sollen"});
         PRESENT.put("wollen", new String[]{"will", "willst", "will", "wollen", "wollt", "wollen"});
+        PRESENT.put("knien", new String[]{"knie", "kniest", "kniet", "knien", "kniet", "knien"});
         PRESENT.put("mögen", new String[]{"mag", "magst", "mag", "mögen", "mögt", "mögen"});
         IMPERATIVE_DU.put("sein", "sei");
         IMPERATIVE_DU.put("haben", "hab");
@@ -196,8 +197,13 @@ final class GermanVerbs {
      */
     private static final Map<String, String> WORD_PREFIX = new HashMap<>();
     static {
-        WORD_PREFIX.put("wehtun", "weh");
-        WORD_PREFIX.put("krankschreiben", "krank");
+        for (String row : ("weh:tun krank:schreiben,melden rein:lassen raus:lassen,gehen rum:hängen runter:laden dran:nehmen,kommen"
+                + " da:stehen,bleiben sicher:gehen kaputt:machen tot:schlagen gut:heißen,gehen,schreiben"
+                + " frei:haben,machen,halten,nehmen,sprechen groß:schreiben klein:schreiben,schneiden still:stehen acht:geben"
+                + " bekannt:geben,machen schlafen:gehen offen:bleiben,lassen nahe:legen schwarz:fahren halt:machen leer:räumen,laufen"
+                + " liegen:lassen entlang:gehen,laufen,fahren sitzen:bleiben fehl:schlagen schief:gehen gern:haben kehrt:machen"
+                + " sauber:machen wohl:fühlen weg:tun").split(" "))
+            for (String base : row.substring(row.indexOf(':') + 1).split(",")) WORD_PREFIX.put(row.substring(0, row.indexOf(':')) + base, row.substring(0, row.indexOf(':')));
     }
 
     /** True if this verb keeps its prefix from {@link #BOTH} (übertreffen, durchsuchen; not umziehen, untergehen). */
@@ -253,7 +259,7 @@ final class GermanVerbs {
             "missraten", "entfallen", "entlaufen", "entweichen", "entgleisen", "versinken", "erfrieren",
             "verwelken", "erröten", "erblinden", "verstummen", "erstarren", "marschieren", "kentern", "abhauen", "auferstehen", "verbleiben", "heimkehren", "wiederkehren",
             "einkehren", "entschwinden", "entgleiten", "entspringen", "entsteigen", "entfliegen", "entwachsen",
-            "enteilen", "entschweben", "entwischen"));
+            "enteilen", "entschweben", "entwischen", "schlüpfen", "verheilen", "umkippen", "verzweifeln", "durchbrennen", "zusammentreffen", "fehlschlagen"));
 
     // ------------------------------------------------------------------ analysis
 
@@ -408,6 +414,7 @@ final class GermanVerbs {
     private static String stem(String inf) {
         if (inf.equals("tun")) return "tu";
         if (inf.equals("sein")) return "sei";
+        if (inf.equals("knien")) return "knie";
         if (inf.endsWith("eln") || inf.endsWith("ern")) return inf.substring(0, inf.length() - 1);
         return inf.substring(0, inf.length() - 2);
     }
@@ -550,7 +557,7 @@ final class GermanVerbs {
         boolean sein = !p.reflexive && (SEIN.contains(p.full) || SEIN.contains(verb) || core.sein);
         String aux = sein ? "sein" : "haben";
         String inf = twoWords ? p.sep + " " + p.base : p.full;
-        String sepWord = p.sep.equals("wiedergut") ? "wieder gut" : p.sep;   // ich mache es wieder gut
+        String sepWord = p.sep.matches("wieder(gut|her)") ? "wieder " + p.sep.substring(6) : p.sep;   // ich mache es wieder gut
         String[] presF = new String[6], pstF = new String[6], perf = new String[6], fut = new String[6];
         String[] auxP = PRESENT.get(aux);
         String[] werden = PRESENT.get("werden");

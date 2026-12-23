@@ -285,7 +285,12 @@ final class MeaningSource {
         if (w == null) {
             m = new Meaning(l.source, Text.clean(l.query));
         } else {
-            m = own(l.source, w, net, german, enWords, err);
+            String verb = verbForm(l, r, w);
+            m = own(l.source, verb == null ? w : verb, net, german, enWords, err);
+            if (verb != null && !m.isEmpty()) {
+                m.note = Meaning.NOTE_BASE;
+                m.noteWord = verb;
+            }
             if (m.isEmpty() && r != null && l.source != Lang.FA) {
                 // a German noun typed in lower case, an English word with a capital
                 String alt = l.source == Lang.DE ? r.germanCase(w) : w.toLowerCase(Locale.ROOT);
@@ -367,13 +372,20 @@ final class MeaningSource {
         // the translation's kind first, in German too (sondern: the conjunction "but", before the rare verb trennen)
         // and in Persian (آبی translated "blue": the adjective before the noun آبو)
         mainKindFirst(m, l);
+        // none chosen: the explanation of the meaning the translations shown are of first
+        if (l.sense.isEmpty()) {
+            // (the word's picture is looked for with its explanations in the dictionary's order)
+            if (!m.isEmpty()) m.pictureSenses = new ArrayList<>(m.senses);
+            if (l.source == Lang.EN) EnglishPage.byTranslation(m, l);
+            else if (l.source == Lang.DE) ofTranslation(m, l);
+        }
         // a sentence or phrase: the meanings of its words, in its own language. Not for a single word: its own
         // entry was asked for above (up to four more requests for the same word, shown as "word: …" under
         // "The words of this text", would say nothing new)
         if (m.isEmpty() && r != null && severalWords(l)) words(m, l, net, german, enWords, r, err);
         // never the meaning of a translation: the meaning section is only in the word's own language
         if (!l.sense.isEmpty()) {
-            // the word's picture is looked for with its explanations in the dictionary's order
+            // (its picture as above)
             m.pictureSenses = new ArrayList<>(m.senses);
             if (l.source == Lang.EN) forSense(m, l.sense, phrasalVerb(l), net, german, enWords);
             else if (l.source == Lang.DE) first(m, x -> !java.util.Collections.disjoint(x.english, senseWords(l)));
@@ -383,7 +395,63 @@ final class MeaningSource {
             }
             mainKindFirst(m, l);
         }
-        return m;
+        // a small word, a very frequent one: the app's own explanations first
+        return r == null || r.explained == null ? m : r.explained.lead(m, l, r.nouns, r.enDict, r.deDict);
+    }
+
+    /** Labels of a German explanation that is not of the ordinary use. */
+    private static final java.util.Set<String> SPECIAL = new java.util.HashSet<>(java.util.Arrays.asList("old-fashioned", "dated",
+            "derogatory", "Austrian", "Swiss", "southern German", "northern German", "regional", "rare", "vulgar", "youth slang",
+            "military slang", "slang", "poetic", "technical", "children's language"));
+
+    /**
+     * A German word's explanations: of the kind that comes first, those of the translation shown before the others
+     * (Steuer · tax: "Abgabe an den Staat", not the wheel of a ship), and those of a region or an old use last (alle:
+     * "leer").
+     */
+    static void ofTranslation(Meaning m, Lookup l) {
+        if (m.senses.size() < 2) return;
+        String kind = coarse(m.senses.get(0).pos);
+        List<Meaning.Sense> plain = new ArrayList<>(), special = new ArrayList<>(), rest = new ArrayList<>();
+        for (Meaning.Sense x : m.senses) {
+            boolean s = false;
+            for (String t : x.label.split(", ")) s |= SPECIAL.contains(t);
+            (!coarse(x.pos).equals(kind) ? rest : s ? special : plain).add(x);
+        }
+        // (all of the first kind are special: the other kinds first)
+        List<Meaning.Sense> out = new ArrayList<>(plain);
+        if (plain.isEmpty()) out.addAll(rest);
+        out.addAll(special);
+        if (!plain.isEmpty()) out.addAll(rest);
+        m.senses.clear();
+        m.senses.addAll(out);
+        java.util.Set<String> shown = senseWords(l);
+        // the first of that kind that has the translation; as they are when the first one has it, or says none
+        Meaning.Sense first = m.senses.get(0);
+        if (first.english.isEmpty() || !java.util.Collections.disjoint(first.english, shown)) return;
+        for (Meaning.Sense x : m.senses) if (coarse(x.pos).equals(coarse(first.pos)) && !java.util.Collections.disjoint(x.english, shown)) {
+            m.senses.remove(x);
+            m.senses.add(0, x);
+            return;
+        }
+    }
+
+    /**
+     * The verb an English form is explained as when it is translated as that verb's form (saw · sah: see, not the tool; been
+     * · gewesen: be, not the insect), else null.
+     */
+    static String verbForm(Lookup l, Resolver r, String w) {
+        if (l.source != Lang.EN || r == null || r.enDict == null || w.contains(" ")) return null;
+        String low = w.toLowerCase(Locale.ROOT), base = EnglishVerbs.knownLemma(low);
+        Dict.Entry e = base == null || base.equals(low) ? null : r.enDict.exact(base);
+        Lookup.Result de = l.result(Lang.DE);
+        if (e == null || de == null) return null;
+        // (thought · Gedanke, left · links: words of their own)
+        Dict.Entry own = r.enDict.exact(low);
+        if (own != null && Polish.has(own.targets.getOrDefault(Lang.DE, new ArrayList<>()), de.text)) return null;
+        for (Lookup.Sense s : e.targets.getOrDefault(Lang.DE, new ArrayList<>()))
+            if (coarse(s.pos).equals("verb") && Polish.hasForm(java.util.Collections.singletonList(s), de)) return base;
+        return null;
     }
 
     /** The explanations that are of the chosen meaning first, the others after them in their order. */
@@ -526,7 +594,10 @@ final class MeaningSource {
                     own.family.addAll(common(fam, enWords, 10));
                     own.collocations.addAll(Meaning.englishCollocations(wt));
                     own.origin = Meaning.englishOrigin(wt);
+                    if (own.isEmpty()) own.senses.addAll(EnglishPage.explanations(wt));
                     Meaning.label(own, Meaning.englishLabels(wt));
+                    EnglishPage.ordinaryFirst(own, EnglishPage.specialMeanings(wt));
+                    own.glosses.putAll(EnglishPage.glosses(wt));
                     Meaning.englishAudio(own, wt);
                 } catch (IOException e) {
                     // the family is extra; the meanings are enough
@@ -553,7 +624,12 @@ final class MeaningSource {
             other.imageCaption = first.imageCaption;
             other.imageSource = first.imageSource;
         }
-        if (!Text.clean(first.word).equalsIgnoreCase(Text.clean(other.word))) return other;
+        if (Text.clean(first.word).equalsIgnoreCase(Text.clean(other.word))) sound(other, first);
+        return other;
+    }
+
+    /** The sound and the pronunciation of {@code first} where {@code other}, the same word, has none. */
+    static void sound(Meaning other, Meaning first) {
         if (other.audio.isEmpty()) other.audio.addAll(first.audio);
         if (other.ipa.isEmpty()) other.ipa = first.ipa;
         if (other.audioUk.isEmpty() && other.audioUs.isEmpty()) {
@@ -564,7 +640,6 @@ final class MeaningSource {
             other.ipaUk = first.ipaUk;
             other.ipaUs = first.ipaUs;
         }
-        return other;
     }
 
     /** The first sentences of the Wikipedia article in the word's language (and its picture). */

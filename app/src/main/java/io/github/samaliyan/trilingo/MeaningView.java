@@ -603,10 +603,12 @@ final class MeaningView {
         TextView head = ui.line(13, ui.accent, Ui.MEDIUM);
         head.setText(act.getString(R.string.meaning_in, l.source.label).toUpperCase(java.util.Locale.ROOT));
         head.setLetterSpacing(0.06f);
+        Ui.heading(head);
         card.addView(head);
 
         TextView word = ui.text(m.word.length() > 30 ? 17 : 22, ui.text, Ui.MEDIUM);
-        word.setText(m.word);
+        // (a Persian word explained by its English one)
+        word.setText(Ui.in(l.source == Lang.FA && !Text.hasPersian(m.word) ? Lang.EN : l.source, m.word));
         GrammarViews.direction(word, l.source);
         LinearLayout.LayoutParams wp = full();
         wp.topMargin = ui.dp(6);
@@ -615,7 +617,7 @@ final class MeaningView {
         String note = note(m);
         if (!note.isEmpty()) {
             TextView n = ui.text(13, ui.sub, Ui.REGULAR);
-            n.setText(note);
+            n.setText(DetailSheets.marked(note, m.noteWord, Meaning.NOTE_ENGLISH.equals(m.note) ? Lang.EN : l.source));
             n.setLineSpacing(0, 1.2f);
             Ui.bidi(n);
             LinearLayout.LayoutParams np = full();
@@ -655,11 +657,12 @@ final class MeaningView {
         if (!m.origin.isEmpty()) {
             TextView h = ui.line(13, ui.accent, Ui.MEDIUM);
             h.setText(R.string.word_origin);
+            Ui.heading(h);
             LinearLayout.LayoutParams hp = full();
             hp.topMargin = ui.dp(14);
             card.addView(h, hp);
             TextView o = ui.text(14, ui.sub, Ui.REGULAR);
-            o.setText(m.origin);
+            o.setText(Ui.in(l.source, m.origin));
             o.setLineSpacing(0, 1.25f);
             GrammarViews.direction(o, l.source == Lang.FA ? Lang.FA : Lang.EN);
             LinearLayout.LayoutParams op = full();
@@ -669,12 +672,13 @@ final class MeaningView {
 
         TextView src = ui.text(11, ui.sub, Ui.REGULAR);
         // where the explanations really come from (the words of a text too: each from the online dictionaries)
-        switch (Meaning.sourceOf(m.note, l.source)) {
+        switch (m.source()) {
             case Meaning.SOURCE_WIKIPEDIA: src.setText(R.string.meaning_source_wikipedia); break;
             case Meaning.SOURCE_APP: src.setText(R.string.meaning_source_app); break;
             case Meaning.SOURCE_EN: src.setText(R.string.meaning_source_en); break;
             default: src.setText(R.string.meaning_source_wiktionary);
         }
+        if (m.byApp > 0 && !Meaning.SOURCE_APP.equals(m.source())) src.append("\n" + act.getString(R.string.meaning_source_first));
         LinearLayout.LayoutParams sp = full();
         sp.topMargin = ui.dp(12);
         card.addView(src, sp);
@@ -705,6 +709,7 @@ final class MeaningView {
             if (!plain) {
                 TextView pos = ui.line(13, ui.accent, Ui.MEDIUM);
                 pos.setText(g.getKey());
+                Ui.heading(pos);
                 GrammarViews.direction(pos, Lang.EN);
                 LinearLayout.LayoutParams pp = full();
                 pp.topMargin = ui.dp(14);
@@ -720,7 +725,7 @@ final class MeaningView {
                 TextView t = ui.text(16, ui.text, Ui.REGULAR);
                 // the number stays "1." in right-to-left Persian text too
                 String num = lang == Lang.FA ? (char) 0x2066 + (n + ".") + (char) 0x2069 + " " : n + ". ";
-                if (s.label.isEmpty()) t.setText(num + (lang == Lang.FA ? Grammar.isolateLatin(s.text) : s.text));
+                if (s.label.isEmpty()) t.setText(Ui.in(lang, num + (lang == Lang.FA ? Grammar.isolateLatin(s.text) : s.text)));
                 else {
                     // the usage label before the meaning, small and in the accent colour: [colloquial]
                     SpannableStringBuilder b = new SpannableStringBuilder(num);
@@ -729,7 +734,7 @@ final class MeaningView {
                     b.setSpan(new android.text.style.ForegroundColorSpan(ui.accent), st, b.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
                     b.setSpan(new android.text.style.RelativeSizeSpan(0.8f), st, b.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
                     b.setSpan(new android.text.style.StyleSpan(Typeface.ITALIC), st, b.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-                    b.append("  ").append(lang == Lang.FA ? Grammar.isolateLatin(s.text) : s.text);
+                    b.append("  ").append(Ui.in(lang, lang == Lang.FA ? Grammar.isolateLatin(s.text) : s.text));
                     t.setText(b);
                 }
                 GrammarViews.direction(t, lang);
@@ -740,7 +745,8 @@ final class MeaningView {
                 if (!s.example.isEmpty()) {
                     TextView ex = ui.text(14, ui.sub, Ui.REGULAR);
                     ex.setTypeface(Typeface.create(Ui.REGULAR, Typeface.ITALIC));
-                    GrammarViews.show(ex, s.example, lang);
+                    GrammarViews.direction(ex, lang);
+                    ex.setText(Ui.in(lang, lang == Lang.FA ? Grammar.isolateLatin(s.example) : s.example));
                     ex.setLineSpacing(0, 1.2f);
                     ex.setPadding(lang == Lang.FA ? 0 : ui.dp(14), ui.dp(2), lang == Lang.FA ? ui.dp(14) : 0, 0);
                     box.addView(say(ex, s.example, lang), full());
@@ -845,6 +851,7 @@ final class MeaningView {
     private void related(LinearLayout card, java.util.Map<String, List<String>> byKind, Lang lang) {
         TextView h = ui.line(13, ui.accent, Ui.MEDIUM);
         h.setText(R.string.related_words);
+        Ui.heading(h);
         LinearLayout.LayoutParams hp = full();
         hp.topMargin = ui.dp(14);
         card.addView(h, hp);
@@ -867,7 +874,7 @@ final class MeaningView {
                 c.setMinHeight(ui.dp(48));                      // the smallest reliable touch target
                 c.setPadding(ui.dp(14), 0, ui.dp(14), 0);
                 c.setBackground(ui.ripple(ui.outline(ui.surface, ui.line, 20), 20));
-                c.setContentDescription(act.getString(R.string.suggestion_desc, w));
+                c.setContentDescription(DetailSheets.marked(act.getString(R.string.suggestion_desc, w), w, lang));
                 c.setOnClickListener(v -> host.openWord(w, lang));
                 LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
                 lp.rightMargin = ui.dp(8);
@@ -885,6 +892,7 @@ final class MeaningView {
         if (words.isEmpty()) return;
         TextView h = ui.line(13, ui.accent, Ui.MEDIUM);
         h.setText(label);
+        Ui.heading(h);
         LinearLayout.LayoutParams hp = full();
         hp.topMargin = ui.dp(14);
         card.addView(h, hp);
@@ -899,7 +907,7 @@ final class MeaningView {
             c.setTextDirection(lang == Lang.FA ? View.TEXT_DIRECTION_RTL : View.TEXT_DIRECTION_LTR);
             // a shortened list of combinations: its first phrase, not the whole list
             String open = Meaning.lookupOf(w);
-            c.setContentDescription(act.getString(R.string.suggestion_desc, open));
+            c.setContentDescription(DetailSheets.marked(act.getString(R.string.suggestion_desc, open), open, lang));
             c.setOnClickListener(v -> host.openWord(open, lang));
             row.addView(c);
         }

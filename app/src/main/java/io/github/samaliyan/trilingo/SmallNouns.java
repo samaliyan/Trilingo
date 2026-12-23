@@ -35,7 +35,7 @@ final class SmallNouns {
      */
     private static final Set<String> NOUN = set("rede folge schloss verdienst stahl schütze zwang riss strich biss floh trieb schwamm "
             + "ritt maß pfiff bissen wende rast bremse hupe sperre verbot träne funke scheide matte taube ebene erwachsene erwachsener "
-            + "verwandte verletzte note rippe maler halter grille "
+            + "verwandte verletzte note rippe maler halter grille falte speise krähe jugendliche prominente fortgeschrittene alleinerziehende "
             // plurals: everyday ones beside a verb about as common, or beside the adjective they are made of
             + "beweise berge grüße küsse scheine sprachen wiesen verhöre verwandten platten ebenen erwachsenen verletzten feigen lichter "
             + "tauben schalen matten vereine uniformen stiere "

@@ -48,6 +48,7 @@ public class CheckFixTest {
                 // VERB_LAST: articles and nouns are no verbs, the Konjunktiv is a verb last, no comma, während/bis
                 "Wenn wir einen Hund hätten, wären wir glücklich.",
                 "Ich wäre froh, wenn sie einen Platz finden würden.",
+                "Ich habe jetzt einen Tisch für morgen um sieben.",
                 "Ob sie einen Arzt bräuchten, fragte er.",
                 "Damit wir einen Platz bekämen, kamen wir früh.",
                 "Sie fragten Shahla, ob sie einen Krankenwagen brauche, aber sie konnte allein stehen.",

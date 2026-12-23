@@ -59,6 +59,8 @@ public final class DictDataTest {
         inStep();
         meanings();
         everyday();
+        severalWords();
+        everydayPersian();
         persian();
         pronouns();
         noInfinitives();
@@ -160,6 +162,11 @@ public final class DictDataTest {
 
     /** Word | first German or English translation | first Persian one: the same, most common meaning. */
     static final String FIRST = "de bist|are|هستی;de möchte|would like|خواستن;de mochte|liked|دوست داشت;de gesehen|seen|دیده‌شده;de trank|drank|نوشید;de hätte|would have|می‌داشت;"
+            // compounds and set phrases that the word parts answered wrongly (Schichtplan: "layer plan"), written by hand in 2.10
+            + "de Schichtplan|shift schedule|برنامه‌ی شیفت‌ها;de Wohnungsamt|housing office|اداره‌ی مسکن;de Kinderarzt|paediatrician|پزشک کودکان;"
+            + "de Kaltmiete|basic rent|اجاره‌ی خالص;de Neuseeland|New Zealand|نیوزیلند;de Führungszeugnis|criminal record certificate|گواهی عدم سوءپیشینه;"
+            + "de Mülltrennung|waste separation|تفکیک زباله;de sich umziehen|get changed|لباس عوض کردن;de Bescheid sagen|let someone know|خبر دادن به کسی;"
+            + "de Viel Glück|good luck|موفق باشی;de abmachen|agree on|قرار گذاشتن;de barrierefrei|accessible|مناسب برای افراد کم‌توان;"
             + "de wäre|would be|می‌بود;de worden|been|شده در جمله‌ی مجهول;de um|at|در ساعت;de schon|already|قبلاً;de ihnen|them|به آن‌ها;de Ihnen|you|به شما;de ihm|him|به او;"
             + "de dauern|last|طول کشیدن;de Technik|technology|فناوری;de pleite|broke|بی‌پول;de Bahn|train|قطار;de anmachen|switch on|روشن کردن;de Koks|cocaine|کوکائین;"
             + "en mark|Zeichen|علامت;en paint|malen|نقاشی کردن;en vessel|Schiff|کشتی;en fuse|Sicherung|فیوز;en pitcher|Krug|پارچ;en starter|Vorspeise|پیش‌غذا;"
@@ -271,6 +278,36 @@ public final class DictDataTest {
                 eq(c[r.lang == Lang.EN ? 1 : 2], r.senses.get(0).terms.get(0), c[0] + " in " + r.lang.code);
             }
             eq(2, l == null ? 0 : l.results.size(), c[0] + ": both languages");
+        }
+    }
+
+    /** Everyday English words of two and three words are found as they stand, with a German and a Persian translation. */
+    static void severalWords() throws IOException {
+        Dict en = Dict.read(Lang.EN, new FileInputStream(ASSETS + "dict_en.txt"));
+        String[][] cases = {
+                {"alarm clock", "Wecker"}, {"washing machine", "Waschmaschine"}, {"frying pan", "Bratpfanne"},
+                {"blood pressure", "Blutdruck"}, {"health insurance", "Krankenversicherung"}, {"phone number", "Telefonnummer"},
+                {"residence permit", "Aufenthaltserlaubnis"}, {"speed limit", "Geschwindigkeitsbegrenzung"},
+                {"boarding pass", "Bordkarte"}, {"as soon as", "sobald"}, {"even though", "obwohl"}, {"on purpose", "absichtlich"},
+                {"make a decision", "eine Entscheidung treffen"}, {"take a shower", "duschen"}, {"get used to", "sich gewöhnen an"},
+                {"never mind", "macht nichts"}, {"day after tomorrow", "übermorgen"}};
+        for (String[] c : cases) {
+            eq(c[1], first("en", c[0], "de"), c[0] + " in German");
+            ok(en.find(c[0]) != null, "the app finds: " + c[0]);
+        }
+        // the app looks up at most three words offline: a longer headword answers only a Persian word (as these three do)
+        Set<String> longer = new HashSet<>(Arrays.asList("thank you very much", "nice to meet you", "come to an understanding"));
+        for (String w : DICT.get("en").keySet()) ok(w.split(" ").length <= 3 || longer.contains(w), "at most three words: " + w);
+    }
+
+    /** Rare English words have not become the first answer for an everyday Persian word. */
+    static void everydayPersian() throws IOException {
+        Dict en = Dict.read(Lang.EN, new FileInputStream(ASSETS + "dict_en.txt")), de = Dict.read(Lang.DE, new FileInputStream(ASSETS + "dict_de.txt"));
+        String[][] cases = {{"خانه", "home"}, {"غذا", "food"}, {"خوراک", "food"}, {"تعمیر", "repair"}, {"انبار کردن", "store"},
+                {"دولتی", "state"}, {"شاد کردن", "cheer up"}, {"اعتصاب کردن", "strike"}, {"البته", "of course"}, {"مثلاً", "for example"}};
+        for (String[] c : cases) {
+            Lookup l = Dict.persian(c[0], en, de, 0);
+            eq(c[1], l == null ? null : l.results.get(0).senses.get(0).terms.get(0), c[0] + " in English");
         }
     }
 

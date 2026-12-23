@@ -4,7 +4,7 @@
 de|mir|mir|me|pronoun:me,to me,myself|من||me|به من
 de|ihr|ihr|her|pronoun:her,their,you,to her,you-all|او||her|به او
 de|sich|sich|itself|pronoun:yourself,itself,themselves,oneself,himself,herself,self,to himself|خود||oneself|خود
-de|aus|aus|out of|preposition:from,of,out of;adjective:off;adverb:off,out,over,out of play|خارج از||out of|بیرون از
+de|aus|aus|out of|preposition:from,of,out of;adjective:off;adverb:off,out,over,out of play|خارج از||from|از
 de|mein|mein|my|pronoun:my|من||my|مال من
 de|werden|werden|become|verb:will,become,get,grow,turn,turn into,be going to be,go|تبدیل شود||become|شدن
 en|will|will|خواهد شد|noun:اراده,خواست,وصیت,میل,قصد,وصیتنامه,نیت,خواهش;verb:خواستن,اراده کردن|Wille|verb:werden,wollen,verfügen,bestimmen,vermachen,vererben,testieren,erzwingen;noun:Wille,Testament,Wunsch|فعل کمکی آینده|werden
@@ -41,7 +41,7 @@ de|Note|Note|note|noun:note,mark,grade,tone,bank note|توجه داشته باش
 de|Laster|Laster|Vice|noun:vice,truck,lorry,vise,wagon,waggon|معاون||lorry|کامیون
 de|Kind|Kind|child|noun:child,kid,baby,infant,offspring,youngster,sprog,sproglet|کودک||child|بچه
 en|you|you|شما|pronoun:شما,تو,ترا,شماها,شمارا,تورا|Du|pronoun:Sie,du,man,ihr,dich,dir,euch,ihnen|تو|du
-en|the|the|را||Die|article:die,der,den,das;pronoun:diejenige,derjenige,dasjenige|حرف تعریف معین|die
+en|the|the|را||Die|article:die,der,den,das;pronoun:diejenige,derjenige,dasjenige|حرف تعریف معین|der
 en|it|it|آن را|pronoun:آن,او,ان,ان چیز,ان جانور|Es|pronoun:es,sie,er,ihn,das,ihm|آن|es
 en|me|me|من|pronoun:به من,مرا,خودم,بمن|Mich|pronoun:mich,mir,ich|مرا|mich
 en|my|my|من|pronoun:مال من,خودمانی,ای وای,متعلق بمن,مربوط بمن|Mein|pronoun:meine,mein|مال من|mein
@@ -50,7 +50,7 @@ en|they|they|آنها|pronoun:آنها,ایشان,انها,خودشان,انان
 en|get||دریافت کنید|verb:رسیدن,زدن,بدست اوردن,فراهم کردن,کسب کردن,تهیه کردن,فهمیدن,حاصل کردن;noun:زایش,تولد|erhalten|verb:erhalten,bekommen,lassen,kommen,holen,werden,bringen,erreichen|گرفتن|bekommen
 en|if|if|اگر|conjunction:اگر,چنانچه,چه,ایا,کاش,هر گاه,خواه,هر وقت;noun:شرط,تصور|Wenn|noun:Wenn;conjunction:wenn,ob,falls,insoweit,für den Fall, dass|اگر|wenn
 en|right|right|درست است|adjective:راست,درست,صحیح,بجا,درست کار,قائم,ذیحق,واقعی;noun:حق;adverb:در سمت راست;verb:درست کردن,درست شدن,اصلاح کردن,دفع ستم کردن از,قائم نگاداشتن|Rechts|adverb:rechts,direkt,richtig,gleich,gerade,genau,sehr;noun:Recht,Rechte,Anspruch,Berechtigung,Anrecht,Reservat;adjective:richtig,recht,geeignet|درست|richtig
-en|about|about|در مورد|preposition:در,در باره,در حدود,راجع به,پیرامون,در باب,در شرف,با;adverb:تقریبا,پیرامون,نزدیک,گرداگرد,بهر سو,بالاتر|um|preposition:über,um,von,an,um ... herum;adverb:etwa,ungefähr,rund,zirka,herum,umher,so|حدود|um
+en|about|about|در مورد|preposition:در,در باره,در حدود,راجع به,پیرامون,در باب,در شرف,با;adverb:تقریبا,پیرامون,نزدیک,گرداگرد,بهر سو,بالاتر|um|preposition:über,um,von,an,um ... herum;adverb:etwa,ungefähr,rund,zirka,herum,umher,so|درباره‌ی|über
 en|well|well|خوب|adjective:خوب,خوش,بسیار خوب,سالم,راحت,تندرست,تمام و کمال,بدون اشکال;adverb:خوب,بخوبی,خوش,تماما;noun:چاه,خیر,چشمه,ابده,دوات,رو آمدن آب و مایع;verb:ببالا فوران کردن,در سطح آمدن و جاری شدن|Also|adverb:gut,wohl,nun,schön,also;noun:Brunnen,Bohrloch,Quelle,Schacht,Zisterne,Ölquelle,Born,Treppenhaus;verb:quellen|خوب|gut
 en|yeah|Yeah|بله||Ja|interjection:Ja!|بله|ja
 en|think|think|فکر کن|verb:اندیشیدن,فکر کردن,گمان کردن,فکر چیزی را کردن,خیال کردن,خیال داشتن,عقیده داشتن;noun:فکر کن|denken|verb:denken,glauben,meinen,nachdenken,überlegen,finden,vermuten,schätzen|فکر کردن|denken
@@ -60,7 +60,7 @@ en|would|would|خواهد شد|noun:تمایل;verb:ایکاش|würde|auxiliary 
 en|them|them|آنها|pronoun:ایشان را,بایشان,بانها|ihnen|pronoun:sie,ihnen|به آن‌ها|ihnen
 en|had|have|داشت|verb:داشتن,دارا بودن,گذاشتن,رسیدن به,دانستن,کردن,مالک بودن,وادار کردن|hatte|verb:haben,besitzen,sein,machen,bekommen,nehmen,erleben,kriegen|داشت|hatte
 en|our|our|ما|pronoun:ما,مان,برای ما,مال ما,مال خودمان,متعلق بما,موجود درما,متکی یا مربوط بما|unser|pronoun:unsere,unser|مال ما|unser
-en|some|some|برخی|pronoun:برخی,برخی از,بعضی,بعض,چندتا,کسی,شخص یا چیز معینی;adverb:تعدادی,چندین,اندکی,قدری,چندتا,چندی,تقریبا,تاحدی;adjective:کمی از|manche|adjective:einige,etwas,ein paar,manche,irgendein,ein bisschen,ziemlich,vielleicht ein;pronoun:einige,etwas,manche,irgendein,was,welche,irgendwelcher;adverb:etwas,etwa,ungefähr,ein bisschen,viel,zirka|بعضی|manche
+en|some|some|برخی|pronoun:برخی,برخی از,بعضی,بعض,چندتا,کسی,شخص یا چیز معینی;adverb:تعدادی,چندین,اندکی,قدری,چندتا,چندی,تقریبا,تاحدی;adjective:کمی از|manche|adjective:einige,etwas,ein paar,manche,irgendein,ein bisschen,ziemlich,vielleicht ein;pronoun:einige,etwas,manche,irgendein,was,welche,irgendwelcher;adverb:etwas,etwa,ungefähr,ein bisschen,viel,zirka|بعضی|einige
 en|could|could|توانست|verb:میتوانست|könnte|auxiliary verb:könnte|توانست|könnte
 en|has|have|دارد|verb:داشتن,دارا بودن,گذاشتن,رسیدن به,دانستن,کردن,مالک بودن,وادار کردن|hat|verb:haben,besitzen,sein,machen,bekommen,nehmen,erleben,kriegen|دارد|hat
 en|people|people|مردم|noun:مردم,خلق,مردمان,قوم,ملت,جمعیت,طایفه;verb:اباد کردن,پرجمعیت کردن|Menschen|noun:Menschen,Personen,Leute,Volk,Bevölkerung;verb:besiedeln|مردم|Leute
@@ -86,7 +86,7 @@ en|to wear|wear|پوشیدن|verb:پوشیدن,پوشاندن,ملبس شدن,د
 en|running|running|در حال اجرا|adjective:جاری,دونده,مداوم,مناسب برای مسابقه دو,پویا;noun:دویدن,دو|läuft|noun:Laufen,Rennen,Betrieb,Lauf,Durchführung,Leitung,Führung,Verwaltung;adjective:laufend,fließend,fortlaufend,im Gange|دویدن|Laufen
 en|ran|run|دوید|verb:دویدن,راندن,اداره کردن,پیمودن,دایر بودن,پخش شدن,جاری شدن,دوام یافتن|rannte|verb:laufen,verlaufen,starten,führen,ablaufen,fahren,rennen,durchführen|دوید|rannte
 en|gone|go|رفته|verb:رفتن,راه رفتن,شدن,گشتن,رهسپار شدن,روانه ساختن,کار کردن,رواج داشتن|gegangen|adjective:weg,vorbei,fort,dahin,futsch|رفته|gegangen
-fa|خانه|خانه|home|noun:house,home,cell,building,room,shack,lodge,domicile|heim||home|Zuhause
+fa|خانه|خانه|home|noun:house,home,cell,building,room,shack,lodge,domicile|heim||home|Haus
 fa|رفتن|رفتن|to go|verb:go,out,leave,come,betake,gang,sweep;noun:going|gehen||go|gehen
 fa|همان|همان|the same|adjective:same,identical,very,selfsame,idem,identic;noun:thingummy|das gleiche||same|derselbe
 fa|کار||work|noun:work,job,labor,task,function,thing,office,act|arbeiten||work|Arbeit
@@ -107,14 +107,14 @@ fa|برابر||equal to|adjective:equal,equivalent,double,tantamount,parallel,sq
 fa|تند||sharp|adjective:spicy,steep,fast,sharp,harsh,pungent,rapid,rattling;noun:wrench|scharf||spicy|scharf
 # right as the service gives it: stays
 de|mit|mit|with|preposition:with,by,at,in,including,starring|با||with|با
-de|auf|auf|on|preposition:on,to,in,at,onto,upon,towards,toward;adverb:up|در||on|در
+de|auf|auf|on|preposition:on,to,in,at,onto,upon,towards,toward;adverb:up|در||on|روی
 de|noch|noch|still|adverb:yet,still,more,else;conjunction:nor|هنوز||still|هنوز
 de|gut|gut|good|adverb:well,fine,nicely,efficiently,safely;adjective:good,fine,nice,solid,beneficial,sharp,capable,keen|خوب||good|خوب
 de|schon|schon|already|adverb:already,yet,really,anyway,all right|در حال حاضر||already|قبلاً
 de|jetzt|jetzt|now|adverb:now,presently,nowadays|اکنون||now|اکنون
 de|doch|doch|but|adverb:but,nevertheless,though,after all,anyway,all the same;conjunction:but,yet,however,but still,except;particle:yes|اما||but|ولی
 de|bitte|bitten|please|noun:request,petition,plea,appeal,suit;verb:ask,beg|لطفا||please|لطفاً
-de|über|über|above|preposition:by,about,over,via,above,across,for,beyond;adverb:upward of|بالا||above|بالای
+de|über|über|above|preposition:by,about,over,via,above,across,for,beyond;adverb:upward of|بالا||about|درباره‌ی
 de|gibt|geben|gives|verb:give,pass,hand,put,send,lend,serve,deal|می دهد||gives|می‌دهد
 de|hatte|haben|had|verb:have,have got,possess,hold,keep,own,come up with,meet with|داشت||had|داشت
 de|sagte|sagen|said|verb:say,tell,speak,mean,utter|گفت||said|گفت

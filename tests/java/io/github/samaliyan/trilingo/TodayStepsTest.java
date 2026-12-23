@@ -113,8 +113,9 @@ public final class TodayStepsTest {
         eq(1, TodaySteps.lektion(null, 1, false, w -> ClassPlan.KNOWN, x -> true, w -> false), "the book is not read yet");
         eq(1, TodaySteps.lektion(book, 1, false, w -> ClassPlan.NEW, x -> true, w -> false), "a new word left");
         eq(1, TodaySteps.lektion(book, 1, false, w -> ClassPlan.LEARNING, x -> false, w -> false), "a grammar lesson left");
-        eq(2, TodaySteps.lektion(book, 1, false, w -> ClassPlan.LEARNING, x -> true, w -> false), "nothing new left: the next one");
         eq(1, TodaySteps.lektion(book, 1, true, w -> ClassPlan.LEARNING, x -> true, w -> false), "finished today: that one is ticked");
+        eq(2, TodaySteps.lektion(book, 1, false, w -> w.de.contains("Haus") ? ClassPlan.NEW : ClassPlan.LEARNING, x -> true, w -> false), "the next with a new word");
+        eq(0, TodaySteps.lektion(book, 1, false, w -> ClassPlan.LEARNING, x -> true, w -> false), "nothing left of any: not a finished one");
         eq(0, TodaySteps.lektion(book, 2, false, w -> ClassPlan.LEARNING, x -> true, w -> false), "nothing left of the last one");
         eq(2, TodaySteps.lektion(book, 2, true, w -> ClassPlan.LEARNING, x -> true, w -> false), "the last one, finished today");
         eq(9, TodaySteps.lektion(book, 9, false, w -> ClassPlan.LEARNING, x -> true, w -> false), "one the book does not have");

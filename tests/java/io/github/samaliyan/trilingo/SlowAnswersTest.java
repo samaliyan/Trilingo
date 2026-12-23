@@ -39,7 +39,7 @@ public final class SlowAnswersTest {
 
     // ------------------------------------------------------------------ the wrong meaning is put right
 
-    /** Google alone says حالت for Ader (state); asked for "die Ader" it says رگ. {@code again}: what that question brings. */
+    /** Google alone says حالت for Pulsader (state); asked for "die Pulsader" it says رگ. {@code again}: what that question brings. */
     static LookupNetTest.Server ader(long ms, LookupNetTest.Reply again) {
         return (q, from, to, nth) -> q.startsWith("die ") && again != null ? again : google(ms, to == Lang.EN ? "vein" : q.startsWith("die ") ? "رگ" : "حالت");
     }
@@ -48,27 +48,27 @@ public final class SlowAnswersTest {
     static void cards() {
         for (long ms : new long[]{300, 800, 1600, 2500, 4500}) {
             Engine.How how = patient();
-            Lookup l = translate(new LookupNetTest.Sim(ader(ms, null), REFUSES), "Ader", how);
-            eq("رگ false", fa(l) + " " + how.open, "Ader, Google needs " + ms);
+            Lookup l = translate(new LookupNetTest.Sim(ader(ms, null), REFUSES), "Pulsader", how);
+            eq("رگ false", fa(l) + " " + how.open, "Pulsader, Google needs " + ms);
         }
         LookupNetTest.Reply[] fails = {new LookupNetTest.Reply(LookupNetTest.NEVER, ""), new LookupNetTest.Reply(100, new IOException("http 429")), new LookupNetTest.Reply(100, "<html>")};
         for (LookupNetTest.Reply r : fails) {
             Engine.How how = patient();
-            Lookup l = translate(new LookupNetTest.Sim(ader(300, r), REFUSES), "Ader", how);
+            Lookup l = translate(new LookupNetTest.Sim(ader(300, r), REFUSES), "Pulsader", how);
             eq("حالت true", fa(l) + " " + how.open, "the correction does not come: " + r.error);
         }
         // the correction has nothing to say: that is an answer
         Engine.How how = patient();
-        translate(new LookupNetTest.Sim(ader(300, new LookupNetTest.Reply(100, "{\"sentences\":[],\"src\":\"de\"}")), REFUSES), "Ader", how);
+        translate(new LookupNetTest.Sim(ader(300, new LookupNetTest.Reply(100, "{\"sentences\":[],\"src\":\"de\"}")), REFUSES), "Pulsader", how);
         eq(false, how.open, "nothing found is settled");
         // Google's answer is waited for as long as it may come
         for (long ms : new long[]{4000, 5500, 7900}) {
             LookupNetTest.Sim sim = new LookupNetTest.Sim((q, from, to, nth) -> LookupNetTest.googles(ms, q, from, to), LookupNetTest.memory("answers"));
-            Lookup l = translate(sim, "Mechatroniker", patient());
+            Lookup l = translate(sim, "Geomatiker", patient());
             eq("Google Translate 0", l.service + " " + sim.memoryAsked, "a card, Google needs " + ms);
         }
         for (LookupNetTest.Server g : new LookupNetTest.Server[]{REFUSES, SILENT})
-            eq("MyMemory", translate(new LookupNetTest.Sim(g, LookupNetTest.memory("answers")), "Mechatroniker", patient()).service, "Google has no answer: the other one's");
+            eq("MyMemory", translate(new LookupNetTest.Sim(g, LookupNetTest.memory("answers")), "Geomatiker", patient()).service, "Google has no answer: the other one's");
     }
 
     static Engine.How patient() {
@@ -95,32 +95,32 @@ public final class SlowAnswersTest {
         for (long ms : new long[]{300, 1600, 2000, 2500, 3500, 5000}) {
             LookupNetTest.Sim sim = new LookupNetTest.Sim(ader(ms, null), REFUSES);
             LookupNetTest.Watch w = new LookupNetTest.Watch(sim, -1);
-            ask(new LookupNetTest.Desk(sim), w, LookupNetTest.engine(sim, false), "Ader");
-            eq("رگ رگ []", fa(w.shown) + " " + fa(w.saved.get(w.saved.size() - 1)) + " " + w.open, "Ader on the page, Google needs " + ms + ": " + w.steps);
+            ask(new LookupNetTest.Desk(sim), w, LookupNetTest.engine(sim, false), "Pulsader");
+            eq("رگ رگ []", fa(w.shown) + " " + fa(w.saved.get(w.saved.size() - 1)) + " " + w.open, "Pulsader on the page, Google needs " + ms + ": " + w.steps);
         }
         LookupNetTest.Reply[] later = {new LookupNetTest.Reply(LookupNetTest.NEVER, "")};
         LookupNetTest.Sim sim = new LookupNetTest.Sim((q, from, to, nth) -> ader(300, later[0]).reply(q, from, to, nth), REFUSES);
         LookupNetTest.Desk desk = new LookupNetTest.Desk(sim);
         LookupNetTest.Watch w = new LookupNetTest.Watch(sim, -1);
-        ask(desk, w, LookupNetTest.engine(sim, false), "Ader");
-        eq("حالت [ader]", fa(w.shown) + " " + w.open, "the correction does not come: not for good");
+        ask(desk, w, LookupNetTest.engine(sim, false), "Pulsader");
+        eq("حالت [pulsader]", fa(w.shown) + " " + w.open, "the correction does not come: not for good");
         desk.history.add(w.saved.get(w.saved.size() - 1));
         desk.stale = w.open;
         later[0] = null;
         LookupNetTest.Watch next = new LookupNetTest.Watch(sim, -1);
         next.open = w.open;
-        ask(desk, next, LookupNetTest.engine(sim, false), "Ader");
+        ask(desk, next, LookupNetTest.engine(sim, false), "Pulsader");
         eq("رگ []", fa(next.shown) + " " + next.open, "looked up again it is put right: " + next.steps);
         int asked = sim.asked.size();
         desk.history.add(next.saved.get(next.saved.size() - 1));
-        ask(desk, new LookupNetTest.Watch(sim, -1), LookupNetTest.engine(sim, false), "Ader");
+        ask(desk, new LookupNetTest.Watch(sim, -1), LookupNetTest.engine(sim, false), "Pulsader");
         eq(asked, sim.asked.size(), "and then it is kept: nothing is asked");
         // typed on while the correction is on its way
         later[0] = null;
         sim = new LookupNetTest.Sim(ader(1500, null), REFUSES);
         w = new LookupNetTest.Watch(sim, 2200);
-        ask(new LookupNetTest.Desk(sim), w, LookupNetTest.engine(sim, false), "Ader");
-        ok(w.saved.isEmpty() || w.open.contains("ader"), "typed on: what was kept meanwhile is not the last word " + w.steps);
+        ask(new LookupNetTest.Desk(sim), w, LookupNetTest.engine(sim, false), "Pulsader");
+        ok(w.saved.isEmpty() || w.open.contains("pulsader"), "typed on: what was kept meanwhile is not the last word " + w.steps);
     }
 
     static void ask(LookupNetTest.Desk desk, LookupNetTest.Watch w, Engine e, String typed) {
@@ -133,11 +133,11 @@ public final class SlowAnswersTest {
         java.io.File f = new java.io.File(System.getProperty("java.io.tmpdir"), "slow-answers-" + System.nanoTime() + ".json");
         f.deleteOnExit();
         Notebook nb = new Notebook(f);
-        Lookup wrong = by("Google Translate", "Ader", "vein", "حالت"), right = by("Google Translate", "Ader", "vein", "رگ");
-        nb.save(Lang.DE, "Ader", Notebook.summary(wrong), "Arzt", 1);
+        Lookup wrong = by("Google Translate", "Pulsader", "vein", "حالت"), right = by("Google Translate", "Pulsader", "vein", "رگ");
+        nb.save(Lang.DE, "Pulsader", Notebook.summary(wrong), "Arzt", 1);
         ok(!Answers.follow(nb, by("Google Translate", "Adler", "eagle", "عقاب"), right), "another word was on the page");
         ok(Answers.follow(nb, wrong, right), "the card follows");
-        eq(Notebook.summary(right) + " Arzt", nb.get(Lang.DE, "Ader").back + " " + nb.get(Lang.DE, "Ader").folder, "the right meaning, in its folder");
+        eq(Notebook.summary(right) + " Arzt", nb.get(Lang.DE, "Pulsader").back + " " + nb.get(Lang.DE, "Pulsader").folder, "the right meaning, in its folder");
         nb.save(Lang.DE, "Husten", "mein Wort", "", 1);
         ok(!Answers.follow(nb, by("Google Translate", "Husten", "cough", "سرفه کردن"), by("Google Translate", "Husten", "cough", "سرفه")), "written by the learner");
         eq("mein Wort", nb.get(Lang.DE, "Husten").back, "it stays");
