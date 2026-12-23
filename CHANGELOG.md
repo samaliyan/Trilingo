@@ -24,7 +24,7 @@
 - **Turning the phone keeps everything**: the word, your place on the page and what was open.
 - **Pictures no longer push the text away.** They name their author and licence, and you can turn them off under Display.
 - **One sound at a time**: a second tap stops a long text, and the app tells you when the phone has no voice for a language.
-- **The keyboard helps with sentences**: it suggests words from the second word on.
+- **The keyboard helps with sentences**: it can suggest words once you write more than one.
 - **Right words for more than 500 Persian terms**: لثه is das Zahnfleisch (it was Kaugummi), بند کفش der Schnürsenkel (it was Spitze), خودنویس der Füller, شترمرغ ostrich (it was bouquet).
 - **Nearly 700 more words in the built-in dictionary**: Filiale, Kopftuch, montags, immer noch, sich verhalten, Erste Hilfe, part-time, teaspoon and more.
 
