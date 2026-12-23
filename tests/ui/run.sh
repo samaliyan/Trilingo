@@ -138,15 +138,14 @@ type_text() {
 # no internet, and back
 net_off() { adb shell cmd connectivity airplane-mode enable 2>/dev/null || { adb shell settings put global airplane_mode_on 1; adb shell am broadcast -a android.intent.action.AIRPLANE_MODE --ez state true; }; adb shell svc wifi disable; adb shell svc data disable; sleep 4; }
 net_on() { adb shell cmd connectivity airplane-mode disable 2>/dev/null || { adb shell settings put global airplane_mode_on 0; adb shell am broadcast -a android.intent.action.AIRPLANE_MODE --ez state false; }; adb shell svc wifi enable; adb shell svc data enable; sleep 8; }
-# connected, but no server answers (a sign-in page, a blocked service): every request goes to a proxy that is not there
-# turn 1 → sideways, turn 0 → upright; waits until the screen has turned and fails when it does not (Android 14 leaves the
-# two settings alone: there the window manager is told)
+# turn 1 → sideways, turn 0 → upright; waits until the screen has turned and fails when it does not. Said again every three
+# seconds: reading the screen while a turn is still to come puts the old direction back (Android 14)
 turn() {
   local i wh
-  adb shell settings put system accelerometer_rotation 0; adb shell settings put system user_rotation "$1"
-  [ "$API" -ge 31 ] && adb shell wm user-rotation lock "$1" > /dev/null 2>&1
-  for i in 1 2 3 4 5 6 7 8; do
-    sleep 1; dump
+  for i in 1 2 3 4 5; do
+    adb shell settings put system accelerometer_rotation 0; adb shell settings put system user_rotation "$1"
+    [ "$API" -ge 31 ] && adb shell wm user-rotation lock "$1" > /dev/null 2>&1
+    sleep 3; dump
     # (how far the page reaches: an open panel's window need not start at 0,0)
     wh=$(python3 -c 'import re,sys; b=[tuple(map(int,m)) for m in re.findall(r"\]\[(\d+),(\d+)\]", open(sys.argv[1]).read())]; print(*(max(c) for c in zip(*b)) if b else "")' "$OUT/.ui.xml")
     set -- "$1" $wh
@@ -157,8 +156,19 @@ turn() {
   adb shell dumpsys window displays | grep -i "rotation" | head -12 | sed 's/^/[turn] /' >> "$OUT/report.txt"
   return 1
 }
-net_dead() { adb shell settings put global http_proxy 127.0.0.1:9; sleep 2; }
-net_alive() { adb shell settings put global http_proxy :0; sleep 2; }
+# connected, but no server answers (a blocked service, a very bad network): what the phone sends to a web server is thrown
+# away. (A proxy that is not there does not do it: Android then connects without one.)
+DEAD=""
+net_dead() {
+  local t p
+  for t in iptables ip6tables; do for p in tcp udp; do adb shell "su 0 $t -I OUTPUT -p $p --dport 443 -j DROP" > /dev/null 2>&1; done; done
+  if adb shell "su 0 iptables -S OUTPUT" 2>/dev/null | grep -q "dport 443 -j DROP"; then DEAD=1; else fail "the servers could not be made silent"; fi
+}
+net_alive() {
+  local t p
+  for t in iptables ip6tables; do for p in tcp udp; do adb shell "su 0 $t -D OUTPUT -p $p --dport 443 -j DROP" > /dev/null 2>&1; done; done
+  DEAD=""; sleep 2
+}
 clear_field() { tap "Clear" > /dev/null || true; }
 # pass_intro → past the introduction with its questions as they are (German, A1, Persian): Next on the questions (more
 # than once where they do not fit on one screen), then Skip. Builds before 2.09 have Skip on their first page; without an
@@ -1937,11 +1947,20 @@ wait_for "the dictionary's word" "^From German" 20
 sleep 12
 expect "still there without an answer of the service" "^From German"
 # 2.10: typed on, and nothing known of the new text yet: the old answer is dimmed and left out for a screen reader
-heard "the answer" "^From German" && log "ok: a screen reader finds the answer" || fail "a screen reader does not find the answer"
+OLD="(?i)^bread$"
+heard "the answer" "$OLD" && log "ok: a screen reader finds the answer" || fail "a screen reader does not find the answer"
 type_text "%sschmeckt%sheute"
 sleep 1
-heard "the old answer" "^From German" && fail "the old answer stands for the new text" || log "ok: the old answer is left out for a screen reader"
-shot 06e_old_answer
+heard "the old answer" "$OLD" && fail "the old answer stands for the new text" || log "ok: the old answer is left out for a screen reader"
+shot 06e_old_answer 0
+# 2.09: and it ends: said that no service answered, with Try again, not a wait without end
+wait_for "said that no service answers" "^(The translation service did not answer\\.|No internet.*)$" 45
+expect "Try again" "^Try again$"
+shot 06e_no_answer 0.5
+net_alive
+tap "Try again" "^Try again$"
+wait_for "the answer once the service is back" "(?i).*(bread|today).*" 30
+net_dead
 open_app
 type_text "hous"
 wait_for "what the app knows without the service" "^(The translation service (did not answer|asks for a short break)\\..*|No internet.*|Showing results for|Closest word.*)$" 40
