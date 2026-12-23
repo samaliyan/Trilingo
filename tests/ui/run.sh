@@ -1092,8 +1092,8 @@ back
 sleep 3
 scroll_to "English meaning" "(?i)^1\. .*different.*"
 shot 03y_english_meaning 1
-# (the picture above the meaning may have moved them off the screen)
-scroll_top; scroll_to "Listen to a recording in English"
+# (one recording, or a British and an American one: as the dictionary's service has it that day)
+scroll_top; scroll_to "a recording to listen to" "^Listen( to a recording in English|: (British|American) pronunciation)$"
 scroll_to "Record yourself saying the word"; tap "Record yourself saying the word"
 sleep 1
 tap_any "While using the app" "WHILE USING THE APP" "Only this time" "ONLY THIS TIME" "Allow" "ALLOW" || true
