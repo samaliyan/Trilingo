@@ -604,7 +604,7 @@ final class Dict {
         List<Lookup.Result> rs = new ArrayList<>();
         rs.add(new Lookup.Result(Lang.EN, enS.get(0).terms.get(0), enS));
         rs.add(new Lookup.Result(Lang.DE, deS.get(0).terms.get(0), deS));
-        return new Lookup(Text.clean(query), Lang.FA, rs, SERVICE, now);
+        return Homographs.usual(new Lookup(Text.clean(query), Lang.FA, rs, SERVICE, now));
     }
 
     private static final List<String> KINDS = java.util.Arrays.asList("noun", "verb", "adjective", "adverb", "pronoun", "determiner");

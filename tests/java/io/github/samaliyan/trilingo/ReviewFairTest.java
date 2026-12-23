@@ -35,6 +35,7 @@ public class ReviewFairTest {
     static Dict de, en;
 
     public static void main(String[] args) throws IOException {
+        Homographs.set(Homographs.read(new java.io.FileInputStream("app/src/main/assets/meanings.txt")));
         try (FileInputStream in = new FileInputStream(A + "dict_de.txt")) {
             de = Dict.read(Lang.DE, in);
         }

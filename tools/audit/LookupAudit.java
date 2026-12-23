@@ -82,6 +82,7 @@ final class LookupAudit {
         d.phrasal = Phrasal.read(open(assets, "phrasal_en.txt"));
         d.nouns = Nouns.read(open(assets, "de_nouns.txt"));
         Topics.set(Topics.read(open(assets, "topics.txt")));
+        Homographs.set(Homographs.read(open(assets, "meanings.txt")));
         d.enDict = Dict.read(Lang.EN, open(assets, "dict_en.txt"));
         d.deDict = Dict.read(Lang.DE, open(assets, "dict_de.txt"));
         d.resolver = new Resolver(d.en, d.de, d.nouns, d.enDict, d.deDict);

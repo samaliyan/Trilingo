@@ -33,6 +33,29 @@ final class Senses {
         /** The meaning in English other than the word itself (watch as ساعت: clock), or "". */
         String english = "";
 
+        /** Of a list written for the app (Homographs, a word group): the word is of this meaning's kind whatever the service listed. */
+        boolean listed;
+
+        /** Other words an answer may name a listed meaning with (photo: picture · Bild). */
+        final java.util.Map<Lang, List<String>> also = new java.util.EnumMap<>(Lang.class);
+
+        /** Whether {@code word} names this meaning. */
+        boolean names(Lang l, String word) {
+            if (Homographs.same(word, known.get(l))) return true;
+            for (String a : also.getOrDefault(l, java.util.Collections.emptyList())) if (Homographs.same(word, a)) return true;
+            return false;
+        }
+
+        /** A meaning with its word in two languages, of a list of the app; the choices are in {@code lang}. */
+        static Option listed(Lang lang, String word, Lang other, String said, String kind) {
+            Option o = new Option(word, lang, false, kind);
+            o.known.put(lang, word);
+            o.known.put(other, said);
+            o.english = lang == Lang.EN ? word : other == Lang.EN ? said : "";
+            o.listed = true;
+            return o;
+        }
+
         Option(String label, Lang lang) {
             this(label, lang, false);
         }
@@ -104,6 +127,8 @@ final class Senses {
         List<Option> out = new ArrayList<>();
         String q = Text.clean(l.query);
         if (q.isEmpty() || q.split(" ").length > 3 || l.results.isEmpty()) return out;
+        List<Option> own0 = Homographs.of(l);
+        if (own0.size() >= 2) return own0;
         if (l.source == Lang.EN && phrasalMeanings != null && !phrasalMeanings.isEmpty()) {
             for (String m : phrasalMeanings.split(";")) add(out, new Option(Text.clean(m), Lang.EN, true));
         }
@@ -432,9 +457,125 @@ final class Senses {
                     senses.add(at, new Lookup.Sense(s.pos, rest));
                 } else if (!rest.isEmpty()) senses.add(new Lookup.Sense(s.pos, rest));
             }
+            if (o.listed && !o.kind.isEmpty() && (senses.isEmpty() || !o.kind.equalsIgnoreCase(senses.get(0).pos)
+                    || !containsIgnoreCase(senses.get(0).terms, main))) {
+                List<String> only = new ArrayList<>();
+                only.add(main);
+                senses.add(0, new Lookup.Sense(o.kind, only));
+            }
             rs.add(new Lookup.Result(r.lang, main, senses));
         }
         return new Lookup(l.query, l.source, rs, l.service, l.time, l.suggestion, l.baseForm, sense);
+    }
+
+    /**
+     * Whether {@code o} is the meaning on screen: chosen for the word, or its word is the translation shown. Of two
+     * meanings with one word in English (evening) or in German (Boden) the other word decides.
+     */
+    static boolean shown(Lookup l, Option o) {
+        Lookup.Result r = l.result(o.lang);
+        if (!o.listed) return !l.sense.isEmpty() && o.label.equalsIgnoreCase(l.sense) || r != null && Text.clean(r.text).equalsIgnoreCase(o.label);
+        List<Option> all = Homographs.of(l);
+        if (!all.contains(o)) all = java.util.Collections.singletonList(o);
+        return o == shownOf(all, l);
+    }
+
+    /** The one of the listed meanings {@code all} the answer is, or null when it is none, or may be two. */
+    private static Option shownOf(List<Option> all, Lookup l) {
+        for (int pass = 0; pass < 2; pass++) for (Option x : all) {
+            boolean yes = true;
+            for (Lookup.Result r : l.results)
+                if (r.lang != l.source) yes &= pass == 0 ? Homographs.same(r.text, x.known.get(r.lang)) : x.names(r.lang, r.text);
+            if (yes) return x;
+        }
+        // one of the two words is a meaning's: not when the other one is another's
+        Option one = null;
+        for (Option x : all) for (Lookup.Result r : l.results) if (r.lang != l.source && x != one && x.names(r.lang, r.text)) {
+            if (one != null) return null;
+            one = x;
+        }
+        return one;
+    }
+
+    /** The meanings offered for a lookup with the built-in dictionaries; {@code own}: the one of the word's language, or null. */
+    static List<Option> offered(Lookup l, String phrasal, Dict own, Dict en, Dict de, Words germanWords) {
+        // the word kinds the built-in dictionary knows (noun, verb …); without an entry, no choice by kind
+        java.util.Set<String> kinds = new java.util.HashSet<>();
+        Dict.Entry e = own == null ? null : own.own(l.query, germanWords);
+        if (e != null) {
+            // the kinds of the language the choices are in (Persian; English for a Persian word)
+            List<Lookup.Sense> ss = e.targets.get(l.source == Lang.FA ? Lang.EN : Lang.FA);
+            if (ss != null) for (Lookup.Sense x : ss) if (x.pos != null) kinds.add(x.pos.toLowerCase(java.util.Locale.ROOT));
+        }
+        // a Persian word has no entry of its own: every kind, but only meanings the dictionaries confirm
+        return of(l, phrasal, l.source == Lang.FA ? null : kinds, e == null ? null : e.targets, lex(en, de));
+    }
+
+    /**
+     * {@code l} as the meaning the word was opened with, among its meanings {@code options}, or as {@code sure} (or null)
+     * when those do not have it; as it is when it says that already, or nothing fits.
+     */
+    static Lookup asMeant(Lookup l, List<Option> options, String meaning, Option sure) {
+        if (l == null || meaning == null || meaning.isEmpty() || l.results.isEmpty() || says(l, meaning)) return l;
+        Option o = meant(l, options, meaning);
+        if (o == null) o = sure;
+        if (o == null || o.listed && shown(l, o)) return l;
+        java.util.Map<Lang, String> by = words(l, o, meaning);
+        return complete(l, by) ? choose(l, o, by, sense(l, o, by)) : l;
+    }
+
+    /**
+     * The meaning a word was opened with, among {@code options}: a saved card's, a list's ({@code meaning}: "door\nTür",
+     * "bench, bank\nنیمکت"). Null when the lookup {@code l} shows it already, or when it is none of them.
+     */
+    static Option meant(Lookup l, List<Option> options, String meaning) {
+        List<String> terms = meanings(meaning);
+        if (terms.isEmpty() || says(l, meaning)) return null;
+        for (String t : terms) {
+            for (Option o : options) if (bareNoun(o.label).equalsIgnoreCase(t)) return o;
+            for (Option o : options) for (String k : o.known.values()) if (bareNoun(k).equalsIgnoreCase(t)) return o;
+        }
+        return null;
+    }
+
+    /** Whether a translation of {@code l} is one of the words of {@code meaning}. */
+    static boolean says(Lookup l, String meaning) {
+        List<String> terms = meanings(meaning);
+        for (Lookup.Result r : l.results) if (r.lang != l.source && containsIgnoreCase(terms, bareNoun(r.text))) return true;
+        return false;
+    }
+
+    /** What {@link #choose} takes for the languages of the meaning {@code o}: what is known, else the card's own words. */
+    static java.util.Map<Lang, String> words(Lookup l, Option o, String meaning) {
+        java.util.Map<Lang, String> by = new java.util.EnumMap<>(Lang.class);
+        for (String line : meaning.split("\n")) {
+            String first = Text.clean(line.split("[,;\u060C\u00B7]")[0]);
+            if (first.isEmpty()) continue;
+            Lang of = Text.hasPersian(first) ? Lang.FA : l.source == Lang.EN ? Lang.DE : l.source == Lang.DE ? Lang.EN : null;
+            if (of != null && of != l.source) by.putIfAbsent(of, bareNoun(first));
+        }
+        by.putAll(o.known);
+        by.put(o.lang, o.label);
+        return by;
+    }
+
+    /** Whether {@code by} has a word for each translation of {@code l}. */
+    static boolean complete(Lookup l, java.util.Map<Lang, String> by) {
+        for (Lookup.Result r : l.results) if (r.lang != l.source && (by.get(r.lang) == null || by.get(r.lang).isEmpty())) return false;
+        return true;
+    }
+
+    private static List<String> meanings(String meaning) {
+        List<String> out = new ArrayList<>();
+        if (meaning != null) for (String t : meaning.split("[\n,;\u060C\u00B7]")) {
+            String c = bareNoun(t);
+            if (!c.isEmpty()) out.add(c);
+        }
+        return out;
+    }
+
+    private static String bareNoun(String t) {
+        return Text.clean(t).replaceFirst("^(der|die|das|the|a|an) (?=.)", "");
     }
 
     /** Whether a definition belongs to the chosen meaning: it has one of the meaning's words (wear → "to wear"). */

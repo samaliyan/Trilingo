@@ -12,6 +12,12 @@
 - **hause, schönen, gleichen** show the meanings of Haus, schön and gleich. **auf** is "on" first, خانه is das Haus first.
 - **The small window writes der, die, das**, and no longer shows odd meanings under the right one.
 
+**The meaning you look for**
+- **Words with several meanings**: در gives "in", and right under it you can choose **door · die Tür**. The whole page follows: translation, article, picture, explanation and examples. This works for 245 common words more (شانه, گل, شیر, Band, Boden, star …), and in the small window too.
+- **A word opens with the meaning you tapped**: from "see all", saved words, Review, Words from a text, the word of the day, the word family and the parts of a long word.
+- **ساعت, عکس, همسر**: the English and the German translation are of the same meaning.
+- **The picture keeps its place** above the explanation, however late it comes, and the text under it does not jump. When there is none, its place closes. A picture or sentence that comes late in Review stays where it is when you turn the phone.
+
 **Nothing gets lost**
 - **Words from a text** and **Explain a letter** keep your last text, and Clear can be undone. Both stay on this phone and are not part of the backup.
 - **Back in a round** asks only when you have answered something, and says whether your answers are kept.

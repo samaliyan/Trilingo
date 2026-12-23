@@ -229,7 +229,11 @@ public class BubbleActivity extends Activity {
             String t = Text.clean(input.getText().toString()), link = Text.menuLink(all()), words = link == null ? all() : Text.withoutLinks(all());
             // read as chosen here (a language sent with a word: only for that word)
             Lang l = forced != null && (forcedFor == null || forcedFor.equals(t)) ? forced : null;
-            startActivity(link != null && !Text.hasLetter(words) ? DoorActivity.read(this, link) : DoorActivity.word(this, words, l));
+            Intent go = link != null && !Text.hasLetter(words) ? DoorActivity.read(this, link) : DoorActivity.word(this, words, l);
+            // the meaning chosen here is the one the page opens with (also when nothing is kept in Recent)
+            if (link == null && shown != null && !shown.sense.isEmpty() && t.equals(shownFor))
+                go.putExtra(MainActivity.EXTRA_LANG, shown.source.code).putExtra(MainActivity.EXTRA_MEANING, Notebook.summary(shown));
+            startActivity(go);
             finish();
         });
         LinearLayout.LayoutParams op = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -853,6 +857,13 @@ public class BubbleActivity extends Activity {
             rp.topMargin = ui.dp(10);
             results.addView(row, rp);
         }
+        // the other meanings of the word (در: in · door), as on the Translate page: those known without asking a service
+        View senses = head == null && link == null ? SenseChips.row(this, ui, l, store.shownTranslations(), true, (o, chip) -> choose(l, o, chip)) : null;
+        if (senses != null) {
+            LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            sp.topMargin = ui.dp(12);
+            results.addView(senses, sp);
+        }
         if (!offers.isEmpty()) {
             TextView label = ui.text(13, ui.sub, Ui.REGULAR);
             label.setText(R.string.did_you_mean);
@@ -862,6 +873,21 @@ public class BubbleActivity extends Activity {
         }
         if (cut && readable(all)) results.addView(reader(R.string.text_cut_reader, all), offeredAt());
         if (link != null) results.addView(reader(R.string.bubble_link_read, link), offeredAt());
+    }
+
+    /** Another meaning of the word on screen: shown, kept in Recent and on its saved card, as on the Translate page. */
+    private void choose(Lookup l, Senses.Option o, View chip) {
+        if (shown != l) return;
+        Feel.tick(chip);
+        generation++;                                   // an answer still on its way does not take its place
+        busy.setVisibility(View.INVISIBLE);
+        handler.removeCallbacks(keepIdle);
+        java.util.Map<Lang, String> by = SenseChips.words(o);
+        Lookup chosen = Senses.choose(l, o, by, Senses.sense(l, o, by));
+        if (Store.notebook(this).choose(l.source, l.query, Notebook.summary(l), Notebook.summary(chosen)))
+            Toast.makeText(this, R.string.saved_meaning_changed, Toast.LENGTH_SHORT).show();
+        keep(chosen);
+        show(chosen, null);
     }
 
     /** "das Haus", "die Häuser": as it is shown (with two articles, the first). */

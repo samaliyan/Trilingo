@@ -1,0 +1,249 @@
+# Words with several quite different meanings, for "Which meaning?" (Homographs.java): the language, the word, then each meaning,
+# the most usual one first. A Persian word: English=German:kind; a German or English one: English or German=Persian:kind.
+# After a slash: other words an answer may name the same meaning with. German and English words are here only when the
+# dictionaries (Senses.of) do not find their meanings.
+fa	در	in/inside/at=in/in/innen/bei:preposition	door/gate=Tür/Tor:noun
+fa	شیر	milk=Milch:noun	lion=Löwe:noun	tap/faucet=Wasserhahn/Hahn:noun
+fa	سیر	garlic=Knoblauch:noun	full/satiated/fed up=satt/gesättigt:adjective
+fa	باز	open/opened=offen/geöffnet/auf:adjective	again=wieder/nochmal/nochmals:adverb	falcon/hawk=Falke/Habicht:noun
+fa	تا	until/to/till/up to=bis/zu:preposition	so that/so/in order to=damit/sodass:conjunction
+fa	کرم	worm=Wurm:noun	cream=Creme/Sahne:noun
+fa	مهر	stamp/seal=Stempel/Siegel:noun	affection/love/kindness=Zuneigung/Liebe:noun
+fa	گل	flower/blossom/rose=Blume/Blüte:noun	goal=Tor/Treffer:noun	mud=Schlamm:noun
+fa	بار	load/cargo/burden=Last/Ladung/Fracht:noun	time/times=Mal/Male:noun	bar=Bar:noun
+fa	روی	on/upon/over=auf/über/an:preposition	zinc=Zink:noun
+fa	پا	foot=Fuß:noun	leg/legs=Bein/Beine:noun
+fa	شانه	shoulder=Schulter:noun	comb=Kamm:noun
+fa	ساعت	clock/watch/o'clock=Uhr/Armbanduhr:noun	hour=Stunde:noun
+fa	ماه	month=Monat:noun	moon=Mond:noun
+fa	خط	line=Linie/Strich/Leitung:noun	handwriting/script/writing=Handschrift/Schrift:noun
+fa	زبان	language=Sprache:noun	tongue=Zunge:noun
+fa	چنگال	fork=Gabel:noun	claw=Kralle:noun
+fa	تخت	bed=Bett:noun	flat=flach/platt:adjective	throne=Thron:noun
+fa	پر	full/filled=voll/gefüllt:adjective	feather=Feder:noun
+fa	برق	electricity/power=Strom/Elektrizität/Stromversorgung:noun	lightning=Blitz:noun	shine/gloss=Glanz:noun
+fa	تیر	arrow=Pfeil:noun	shot/bullet=Schuss/Kugel:noun
+fa	کره	butter=Butter:noun	sphere/globe/ball=Kugel/Globus/Sphäre:noun	Korea=Korea:proper noun
+fa	کابل	cable=Kabel:noun	Kabul=Kabul:proper noun
+fa	چینی	Chinese=chinesisch:adjective	porcelain/china=Porzellan:noun
+fa	خودکار	pen=Kugelschreiber:noun	automatic=automatisch/automatisiert:adjective
+fa	دوره	course/round=Kurs/Lehrgang:noun	period/era/term=Zeitraum/Periode:noun
+fa	صدا	voice=Stimme:noun	sound/noise=Geräusch/Ton/Klang/Laut:noun
+fa	عکس	photo/picture/photograph/image=Foto/Bild/Aufnahme/Fotografie:noun	opposite/reverse=Gegenteil/umgekehrt:noun
+fa	فصل	season=Jahreszeit:noun	chapter=Kapitel:noun
+fa	کلاس	class=Klasse:noun	course=Kurs:noun
+fa	مهره	bead=Perle:noun	nut=Mutter:noun	vertebra=Wirbel:noun
+fa	هوا	weather=Wetter:noun	air=Luft:noun
+fa	وقت	time=Zeit:noun	appointment=Termin/Verabredung:noun
+fa	جا	place=Ort/Platz/Stelle:noun	space/room=Platz/Raum:noun
+fa	حساب	account=Konto:noun	bill/calculation/arithmetic=Rechnung/Berechnung:noun
+fa	دانه	seed=Samen:noun	grain=Korn:noun
+fa	راست	right=rechts/rechte/richtig:adverb	true/truth=wahr/Wahrheit:adjective
+fa	سبک	light=leicht:adjective	style=Stil:noun
+fa	سخت	hard/tough=hart/schwer:adjective	difficult=schwierig/schwer:adjective
+fa	گرم	warm=warm:adjective	gram=Gramm:noun
+fa	عمل	action/act/practice=Handlung/Aktion/Tat:noun	operation/surgery=Operation:noun
+fa	قرار	date/appointment=Verabredung/Termin:noun	agreement/arrangement=Vereinbarung/Abmachung:noun
+fa	کشتی	ship/boat=Schiff/Boot:noun	wrestling=Ringen:noun
+fa	نقشه	map=Karte:noun	plan=Plan:noun
+fa	واحد	unit=Einheit:noun	apartment/flat=Wohnung:noun
+fa	بلند	high=hoch:adjective	tall=groß:adjective	long=lang:adjective	loud=laut:adjective
+fa	پشت	behind=hinter:preposition	back=Rücken:noun
+fa	پیش	ago/before=vor/vorher:preposition	with=bei:preposition
+fa	کنار	next to/beside/by/alongside=neben/bei:preposition	edge/side=Rand/Seite:noun
+fa	میان	between/among=zwischen/unter:preposition	middle/center/centre=Mitte/Zentrum:noun
+fa	همراه	with/along/together/along with=mit/zusammen:preposition	companion=Begleiter/Begleitung:noun
+fa	توپ	ball=Ball:noun	cannon=Kanone/Geschütz:noun
+fa	تازه	fresh=frisch:adjective	new=neu:adjective	just/recently=gerade/soeben:adverb
+fa	جمع	plural=Plural:noun	sum/total/gathering=Summe/Gesamt:noun
+fa	حرف	letter=Buchstabe:noun	word/speech/talk=Wort/Gerede:noun
+fa	خواب	sleep/asleep=Schlaf/schlafend/schlafen:noun	dream=Traum:noun
+fa	خواندن	read/reading=lesen/Lesen:verb	study=lernen:verb	sing/singing=singen/Singen:verb
+fa	رسیدن	arrive/arrival/come=ankommen/eintreffen:verb	reach/get to=erreichen:verb
+fa	پختن	cook=kochen:verb	bake=backen:verb
+fa	بستن	close/shut=schließen/zumachen:verb	tie/fasten=binden:verb
+fa	کشیدن	pull=ziehen:verb	draw=zeichnen:verb	smoke=rauchen:verb
+fa	گذاشتن	put/place/lay=legen/stellen/setzen:verb	let/allow=lassen/erlauben:verb
+fa	گرفتن	take=nehmen:verb	get/receive=bekommen/erhalten/kriegen:verb	catch=fangen:verb
+fa	زدن	hit/beat/strike=schlagen/hauen:verb	play=spielen:verb
+fa	خوردن	eat/eating=essen/Essen:verb	drink=trinken:verb
+fa	پوشیدن	put on/dress=anziehen/sich anziehen:verb	wear=tragen:verb
+fa	بردن	take/carry/bring=bringen/tragen/mitnehmen:verb	win=gewinnen:verb
+fa	شناختن	know=kennen:verb	recognize=erkennen:verb
+fa	فهمیدن	understand=verstehen:verb	find out=herausfinden:verb
+fa	نگه داشتن	keep=behalten:verb	hold=halten:verb	stop=anhalten:verb
+fa	درآوردن	take off=ausziehen:verb	take out=herausnehmen:verb
+fa	ایستادن	stand=stehen:verb	stop=anhalten:verb
+fa	کندن	dig=graben:verb	pick=pflücken:verb	tear off=abreißen:verb
+fa	آرام	calm=ruhig/still:adjective	quiet/silent=leise:adjective	slow/slowly=langsam:adjective
+fa	شکر	sugar=Zucker:noun	thanks=Dank:noun
+fa	ظرف	container/vessel/bowl=Behälter/Gefäß:noun	dishes/dish=Geschirr/Schüssel:noun
+fa	گاز	gas=Gas:noun	bite=Biss:noun
+fa	مدرک	document=Dokument/Unterlage:noun	proof/evidence=Beweis/Nachweis:noun	degree/certificate=Abschluss/Zeugnis:noun
+fa	نقش	role=Rolle:noun	pattern/design=Muster:noun
+fa	دم	tail=Schwanz:noun	breath=Atem:noun
+fa	روشن	bright/light=hell:adjective	on/lit=an/eingeschaltet:adverb	clear=klar:adjective
+fa	ماشین	car=Auto:noun	machine=Maschine:noun
+fa	دفتر	notebook=Heft/Notizbuch:noun	office/bureau=Büro:noun
+fa	شرکت	company/firm=Firma/Unternehmen:noun	participation=Teilnahme:noun
+fa	کلید	key=Schlüssel:noun	switch=Schalter:noun
+fa	پیراهن	shirt=Hemd:noun	dress=Kleid:noun
+fa	پسر	boy/lad/guy=Junge:noun	son=Sohn:noun
+fa	دختر	girl=Mädchen:noun	daughter=Tochter:noun
+fa	زن	woman=Frau:noun	wife=Ehefrau:noun
+fa	خانه	house=Haus:noun	home=Zuhause/Heim:noun	apartment=Wohnung:noun
+fa	ناراحت	sad/upset=traurig/verärgert:adjective	uncomfortable=unbequem:adjective
+fa	راحت	comfortable/comfy=bequem/gemütlich/komfortabel:adjective	easy/easily=einfach/leicht:adjective
+fa	تند	fast/quick/quickly=schnell/rasch:adjective	spicy/hot/sharp=scharf:adjective
+fa	او	he=er:pronoun	she=sie:pronoun
+fa	تو	you=du:pronoun	inside/in=drinnen/drin/in:adverb
+fa	به	to/at=zu/an/auf:preposition	quince=Quitte:noun
+fa	از	from/of/out of=von/aus:preposition	than=als:conjunction
+fa	کی	when=wann:adverb	who=wer:pronoun
+fa	چرا	why=warum/wieso:adverb	yes=doch:particle
+fa	من	I=ich:pronoun	my=mein/meine:determiner	me=mich:pronoun
+fa	ما	we=wir:pronoun	our=unser/unsere:determiner	us=uns:pronoun
+fa	آن	that/those=das/jenes/jener:pronoun	it=es:pronoun
+fa	همه	everyone/all/everybody=alle:pronoun	everything/all=alles:pronoun
+fa	هیچ	nothing/none/any=nichts:pronoun	no/any=kein/keine:determiner
+fa	تنها	alone/lonely=allein/einsam:adjective	only/just/sole=nur:adverb
+fa	استاد	professor=Professor:noun	master=Meister:noun
+fa	پلیس	police=Polizei:noun	police officer=Polizist:noun
+fa	گذشته	past=Vergangenheit:noun	last/previous=letzte/letzter/vergangen:adjective
+fa	آینده	future=Zukunft:noun	next/upcoming/coming=nächste/nächster/kommend:adjective
+fa	آخر	end=Ende:noun	last/final=letzte/letzter/letztes:adjective
+fa	اول	first=erste/erster/erstes:adjective	at first/first=zuerst:adverb
+fa	پست	post=Post:noun	mean/low=gemein/niedrig:adjective
+fa	لباس	clothes/clothing/dress=Kleidung/Kleider:noun	dress=Kleid:noun
+fa	شکار	hunting/hunt=Jagd:noun	prey=Beute:noun
+fa	بیمار	sick/ill=krank:adjective	patient=Patient:noun
+fa	بسته	package/pack/packet=Paket/Packung/Päckchen:noun	closed/shut=geschlossen/zu:adjective
+fa	صندوق	box/chest/trunk=Kiste/Truhe/Kasten:noun	cash desk/fund/cashier=Kasse/Kassierer/Fonds:noun
+fa	تاریخ	date=Datum:noun	history=Geschichte:noun
+fa	جنس	gender/sex=Geschlecht:noun	goods/material/product=Ware/Material:noun
+fa	نقد	criticism=Kritik:noun	cash=bar:adjective
+fa	لگن	tub/basin/bedpan=Wanne/Waschbecken:noun	pelvis/hip=Becken/Hüfte:noun
+fa	کلفت	thick=dick:adjective	maid=Dienstmädchen:noun
+fa	بعد	then/after/afterwards/next/later=dann/danach/nach/nachher/später:adverb	dimension=Dimension:noun
+fa	مثل	like/as/such as/similar to=wie/als:conjunction	proverb=Sprichwort:noun
+fa	درجه	degree=Grad:noun	rank=Rang:noun
+fa	گونه	cheek=Wange:noun	species/kind/type=Art/Spezies:noun
+fa	پروانه	butterfly=Schmetterling:noun	licence/license/permit=Lizenz:noun
+fa	عصر	evening/afternoon=Abend/Nachmittag:noun	era/age=Zeitalter/Ära/Alter:noun
+fa	شب	night=Nacht:noun	evening=Abend:noun
+fa	داماد	groom=Bräutigam:noun	son-in-law=Schwiegersohn:noun
+fa	عروس	bride=Braut:noun	daughter-in-law=Schwiegertochter:noun
+fa	ابر	cloud=Wolke:noun	sponge=Schwamm:noun
+fa	پاکت	envelope=Umschlag/Briefumschlag:noun	bag=Tüte:noun	packet/pack=Packung/Päckchen:noun
+fa	امتیاز	point/score/points=Punkt/Punkte/Punktzahl:noun	privilege=Privileg:noun
+fa	سحر	dawn=Morgengrauen/Morgendämmerung:noun	magic/witchcraft/sorcery=Magie/Zauber/Zauberei:noun
+fa	حقوق	salary/wage/wages/pay=Gehalt/Lohn:noun	law/rights=Jura/Rechte/Recht:noun
+fa	رد	rejection/denial/refusal=Ablehnung/Zurückweisung:noun	trace/track=Spur/Fährte:noun
+fa	فرمان	steering wheel=Lenkrad/Steuer:noun	order/command/decree=Befehl/Kommando/Gebot:noun
+fa	اشتباه	mistake/error=Fehler:noun	wrong/incorrect=falsch/verkehrt:adjective
+fa	سلام	hello=hallo:interjection	greeting=Gruß:noun
+fa	دستور	order/command/instruction=Befehl/Anweisung/Anleitung:noun	recipe=Rezept:noun
+fa	صفحه	page=Seite:noun	screen/display=Bildschirm/Display:noun
+fa	لاک	nail polish/varnish/lacquer/polish=Nagellack/Lack:noun	shell=Panzer:noun
+fa	پرده	curtain=Vorhang:noun	screen=Leinwand:noun
+fa	مبل	sofa/couch/furniture=Sofa/Couch/Möbel:noun	armchair=Sessel:noun
+fa	باند	bandage=Verband:noun	gang=Bande:noun
+fa	شور	salty=salzig:adjective	enthusiasm=Begeisterung:noun
+fa	روان	fluent/smooth=fließend/flüssig:adjective	soul/psyche/mind=Seele/Psyche:noun
+fa	تن	body=Körper:noun	ton=Tonne:noun
+fa	گرد	round/circular=rund/kreisförmig:adjective	dust/powder=Staub/Pulver:noun
+fa	خواهرزاده	niece=Nichte:noun	nephew=Neffe:noun
+fa	برادرزاده	niece=Nichte:noun	nephew=Neffe:noun
+fa	نوه	grandson=Enkel:noun	granddaughter=Enkelin:noun
+fa	همسر	wife/spouse=Ehefrau/Gattin/Ehepartner/Frau:noun	husband/spouse=Ehemann/Gatte/Mann:noun
+fa	شیشه	glass=Glas:noun	bottle=Flasche:noun
+fa	لیوان	glass=Glas:noun	mug=Becher:noun
+fa	گوشی	phone/cellphone/smartphone/mobile phone=Handy/Telefon/Smartphone:noun	receiver/headphones/handset=Hörer/Kopfhörer:noun
+fa	نوک	tip=Spitze:noun	beak=Schnabel:noun
+fa	هدف	goal/aim/target=Ziel/Zielscheibe:noun	purpose=Zweck:noun
+fa	پوست	skin=Haut:noun	peel=Schale:noun
+fa	پیچ	screw=Schraube:noun	bend/turn/curve=Kurve/Biegung:noun
+fa	تابلو	sign=Schild:noun	painting/picture/panel/board=Gemälde/Bild/Tafel:noun
+fa	تخم	egg=Ei:noun	seed=Samen:noun
+fa	چوب	wood=Holz:noun	stick=Stock:noun
+fa	حمام	bathroom=Badezimmer/Bad:noun	bath/shower=Bad:noun
+fa	زنگ	bell/ring=Klingel/Glocke:noun	rust=Rost:noun
+fa	زمین	ground=Boden:noun	earth=Erde:noun	land/field/property=Land/Grundstück:noun
+fa	قسمت	part/section/portion=Teil/Abschnitt:noun	episode=Folge:noun
+fa	کف	floor/ground=Boden/Fußboden:noun	foam=Schaum:noun
+fa	دسته	handle=Griff:noun	group/category/bunch=Gruppe/Bündel/Kategorie:noun
+fa	دنده	rib=Rippe:noun	gear=Gang:noun
+fa	رشته	subject/field/major/discipline=Fach/Studiengang/Fachrichtung:noun	thread/string=Faden/Strang:noun
+fa	مسکن	painkiller/sedative=Schmerzmittel/Beruhigungsmittel:noun	accommodation=Unterkunft:noun
+fa	جدول	table=Tabelle:noun	crossword=Kreuzworträtsel:noun
+fa	دوربین	camera=Kamera:noun	binoculars=Fernglas:noun
+fa	رژیم	diet=Diät:noun	regime=Regime:noun
+fa	فرم	form=Formular:noun	shape=Form/Gestalt:noun
+fa	اصل	original=Original:noun	principle=Prinzip:noun
+fa	اثر	effect/impact/influence=Wirkung/Einfluss/Auswirkung:noun	work/artwork=Werk/Kunstwerk:noun
+fa	برنامه	program/programme/app/show=Programm/Sendung/App:noun	schedule/plan/timetable=Zeitplan/Plan/Stundenplan:noun
+fa	چسب	glue/adhesive=Kleber/Klebstoff:noun	plaster/tape/sticky tape=Pflaster/Klebeband:noun
+fa	حاضر	ready=bereit/fertig:adjective	present=anwesend:adjective
+fa	دور	far/distant=weit/entfernt/weit weg:adjective	around/round=um:preposition
+fa	دیگر	other/another=andere/anderer/anderes:adjective	more/else=mehr/noch:adverb
+fa	زود	early/quickly=früh/früher:adjective	soon=bald:adverb
+fa	کنترل	control=Kontrolle/Steuerung:noun	remote control=Fernbedienung:noun
+fa	کارت	card=Karte:noun	ID card=Ausweis:noun
+fa	مرکب	ink=Tinte:noun	compound=zusammengesetzt:adjective
+fa	سوار	rider/horseman=Reiter:noun	on board/aboard/riding=an Bord:adverb
+fa	قرص	pill/tablet=Tablette:noun	firm=fest:adjective
+fa	کمر	waist=Taille:noun	back=Rücken:noun
+de	Band	band/group=گروه موسیقی/گروه/باند:noun	tape/ribbon=نوار/روبان:noun	volume=جلد:noun
+de	Nagel	nail/fingernail=ناخن:noun	nail=میخ:noun
+de	Pony	pony=اسب کوچک/پونی/اسبچه:noun	fringe/bangs=چتری مو/چتری:noun
+de	Stock	floor/storey/story=طبقه‌ی ساختمان/طبقه:noun	stick/cane=چوب‌دستی/عصا/چوب:noun
+de	Ball	ball=توپ:noun	ball/dance=مجلس رقص:noun
+de	Kater	tomcat/cat/male cat=گربه‌ی نر/گربه/گربه نر:noun	hangover=خماری:noun
+de	Kreuz	cross=صلیب:noun	lower back/back=کمر:noun
+de	Raum	room=اتاق:noun	space/area=فضا/جا:noun
+de	Ring	ring=انگشتر/حلقه انگشتر:noun	ring/circle=حلقه/دایره:noun
+de	Schale	bowl/dish=کاسه:noun	peel/shell/skin=پوست میوه/پوست/پوسته:noun
+de	Netz	net=تور:noun	network=شبکه:noun
+de	Boden	floor/ground=کف/زمین:noun	soil/earth=خاک:noun
+de	Erde	earth/world=زمین/کره زمین:noun	soil/dirt=خاک:noun
+de	Ausdruck	expression/term=عبارت/اصطلاح/بیان:noun	printout/print=نسخه‌ی چاپی/چاپ:noun
+de	Abschluss	degree/diploma=مدرک پایان تحصیل/مدرک:noun	conclusion/completion/end=پایان/اتمام:noun
+de	Anzeige	advertisement/ad/advert=آگهی/تبلیغ:noun	display=نمایشگر/نمایش:noun	report to the police/complaint=شکایت:noun
+de	Kurs	course/class=دوره/کلاس:noun	exchange rate/rate=نرخ/نرخ ارز:noun
+de	Praxis	doctor's surgery/doctor's office/surgery=مطب:noun	practice=تجربه‌ی عملی/عمل/تمرین:noun
+de	anziehen	put on/wear=پوشیدن:verb	dress/get dressed=لباس پوشیدن:verb	attract=جذب کردن:verb
+de	ausgehen	go out=بیرون رفتن:verb	run out=تمام شدن:verb	assume=فرض کردن:verb
+de	umziehen	move house/move/relocate=اسباب‌کشی کردن/نقل مکان کردن/جابجا شدن:verb	change clothes/change=لباس عوض کردن:verb
+de	aufgeben	give up=تسلیم شدن/دست کشیدن/رها کردن:verb	post/send=پست کردن:verb
+de	aufheben	pick up/lift=برداشتن/بلند کردن:verb	keep=نگه داشتن:verb	abolish/cancel=لغو کردن:verb
+de	ausmachen	turn off/switch off=خاموش کردن:verb	agree on=قرار گذاشتن:verb	matter=اهمیت داشتن:verb
+de	abnehmen	lose weight=لاغر شدن/وزن کم کردن:verb	decrease=کم شدن/کاهش یافتن:verb	take off/remove=برداشتن:verb
+de	aufnehmen	record=ضبط کردن:verb	take in/accept=پذیرفتن:verb
+de	scharf	spicy/hot=تند:adjective	sharp=تیز:adjective
+de	Star	star=ستاره‌ی مشهور/ستاره:noun	starling=پرنده‌ی سار/سار:noun
+de	Kohle	coal/charcoal=زغال‌سنگ/زغال/ذغال سنگ:noun	money=پول به زبان عامیانه/پول:noun
+de	Verkehr	traffic=ترافیک:noun	transport=رفت‌وآمد/حمل و نقل:noun
+de	Stoff	fabric/cloth/material=پارچه:noun	substance/matter=ماده:noun
+de	lassen	let/allow=اجازه دادن/گذاشتن:verb	leave=جا گذاشتن/ترک کردن/رها کردن:verb
+de	Wirbel	whirl/vortex/swirl=گرداب:noun	vertebra=مهره‌ی کمر/مهره:noun
+de	satt	full=سیر از غذا/سیر:adjective	fed up=خسته از چیزی:adjective
+en	card	Karte=کارت:noun	Spielkarte=ورق:noun
+en	class	Klasse/Schulklasse=کلاس:noun	Unterricht=درس:noun
+en	cap	Mütze/Kappe=کلاه لبه‌دار/کلاه:noun	Deckel=درپوش/سرپوش:noun
+en	chest	Brust/Brustkorb=سینه/قفسه‌ی سینه:noun	Truhe/Kiste=صندوق/صندوقچه:noun
+en	club	Klub/Verein/Club=باشگاه/کلوپ/کلوب:noun	Schläger=چماق/چوب:noun
+en	deck	Deck=عرشه:noun	Kartenspiel=دست ورق:noun
+en	glass	Glas=لیوان:noun	Glas=شیشه:noun
+en	head	Kopf=سر/کله:noun	Chef/Leiter=رئیس:noun
+en	hard	schwer/schwierig=سخت/دشوار:adjective	hart=سفت:adjective
+en	lot	Menge/viel=مقدار زیاد/خیلی:noun	Grundstück=قطعه زمین:noun
+en	miss	vermissen=دلتنگ شدن/دلتنگ کسی بودن:verb	verpassen=از دست دادن:verb
+en	mole	Muttermal=خال:noun	Maulwurf=موش کور:noun
+en	organ	Organ=عضو بدن/اندام/عضو:noun	Orgel=ارگ:noun
+en	run	laufen/rennen=دویدن:verb	leiten=اداره کردن:verb
+en	sale	Verkauf=فروش:noun	Ausverkauf=حراج:noun
+en	space	Platz/Raum=جا/فضا:noun	Weltraum/Weltall=فضا:noun
+en	speaker	Lautsprecher=بلندگو:noun	Redner/Sprecher=سخنران/گوینده:noun
+en	star	Stern=ستاره:noun	Star=آدم مشهور/ستاره:noun
+en	bright	hell/strahlend=روشن/درخشان:adjective	klug=باهوش:adjective
+en	course	Kurs=دوره‌ی آموزشی/دوره:noun	Lauf/Kurs=مسیر:noun

@@ -296,7 +296,7 @@ final class WordSheet {
         open.setOnClickListener(v -> {
             s.dismiss();
             a.startActivity(MainActivity.internal(a).putExtra(MainActivity.EXTRA_TEXT, shown)
-                    .putExtra(MainActivity.EXTRA_LANG, lang.code));
+                    .putExtra(MainActivity.EXTRA_LANG, lang.code).putExtra(MainActivity.EXTRA_MEANING, meant[0]));
             // (no CLEAR_TOP: a Translate screen under the reader would close it; Back comes back to it)
         });
         actions.addView(open, gap(ui));

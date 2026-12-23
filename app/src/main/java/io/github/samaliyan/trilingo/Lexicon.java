@@ -92,6 +92,8 @@ final class Lexicon {
                 if (ff != null) FalseFriends.set(ff);
                 Topics topics = read(() -> Topics.read(am.open("topics.txt")));
                 if (topics != null) Topics.set(topics);
+                Homographs two = read(() -> Homographs.read(am.open("meanings.txt")));
+                if (two != null) Homographs.set(two);
                 enLevels = read(() -> Levels.read(am.open("levels_en.txt")));
                 deLevels = read(() -> Levels.read(am.open("levels_de.txt")));
                 // no offline dictionary: answers come from the translation service only. The Persian index is
@@ -193,6 +195,23 @@ final class Lexicon {
 
     static Nouns nouns() {
         return nouns;
+    }
+
+    /** The meanings "Which meaning?" offers for a lookup; empty when it has one only. */
+    static List<Senses.Option> senses(Lookup l) {
+        if (Resolver.NUMBER.equals(l.service)) return java.util.Collections.emptyList();
+        Phrasal ph = phrasal;
+        String several = ph == null || l.source != Lang.EN ? null : ph.meaning(Text.clean(l.query).toLowerCase(java.util.Locale.ROOT));
+        return Senses.offered(l, several, dict(l.source), dict(Lang.EN), dict(Lang.DE), words(Lang.DE));
+    }
+
+    /**
+     * {@code l} with the meaning the word was opened with ({@code meaning}: a saved card's, a word group's), when the
+     * translation is of another one; as it is when it already is that one, or none of the word's meanings. {@code sure} (or null): the meaning itself, of a list
+     * of the app, when the word's meanings do not have it.
+     */
+    static Lookup asMeant(Lookup l, String meaning, Senses.Option sure) {
+        return Senses.asMeant(l, senses(l), meaning, sure);
     }
 
     static Phrasal phrasal() {

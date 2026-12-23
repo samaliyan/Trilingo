@@ -16,7 +16,7 @@ import android.view.animation.OvershootInterpolator;
 final class Feel {
     private Feel() { }
 
-    private static boolean animations() {
+    static boolean animations() {
         return ValueAnimator.areAnimatorsEnabled();
     }
 

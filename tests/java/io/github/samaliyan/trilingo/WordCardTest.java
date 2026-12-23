@@ -41,6 +41,7 @@ public class WordCardTest {
     }
 
     public static void main(String[] args) throws Exception {
+        Homographs.set(Homographs.read(new java.io.FileInputStream("app/src/main/assets/meanings.txt")));
         Words en = Words.read(Lang.EN, in("words_en.txt")), de = Words.read(Lang.DE, in("words_de.txt"));
         r = new Resolver(en, de, Nouns.read(in("de_nouns.txt")), Dict.read(Lang.EN, in("dict_en.txt")), Dict.read(Lang.DE, in("dict_de.txt")));
         r.explained = SmallWords.read(in("small_words.txt"));

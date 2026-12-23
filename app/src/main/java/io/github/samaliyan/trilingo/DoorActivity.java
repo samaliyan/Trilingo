@@ -122,7 +122,8 @@ public final class DoorActivity extends Activity {
         else if (asked == WayIn.TYPE) it.setAction(MainActivity.ACTION_OPEN);
         else if (asked == WayIn.WORD) {
             it.setAction(MainActivity.ACTION_OPEN).putExtra(MainActivity.EXTRA_TEXT, in.getStringExtra(MainActivity.EXTRA_TEXT));
-            if (in.hasExtra(MainActivity.EXTRA_LANG)) it.putExtra(MainActivity.EXTRA_LANG, in.getStringExtra(MainActivity.EXTRA_LANG));
+            for (String x : new String[]{MainActivity.EXTRA_LANG, MainActivity.EXTRA_MEANING})
+                if (in.hasExtra(x)) it.putExtra(x, in.getStringExtra(x));
         }
         return it;
     }

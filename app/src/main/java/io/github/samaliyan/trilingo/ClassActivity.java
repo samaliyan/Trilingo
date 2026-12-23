@@ -1729,7 +1729,11 @@ public final class ClassActivity extends Activity {
             String name = t.name.get(Lang.DE);
             String other = t.name.get(explain == Lang.FA ? Lang.FA : Lang.EN);
             groups.add(itemRow(Icons.Kind.LIST, name, other + "  ·  " + getString(R.string.topic_count, t.words.size()), false,
-                    v -> TopicSheet.show(this, ui, topic, null, Lang.DE, (w, l) -> WordSheet.show(this, ui, w, l, folder))));
+                    v -> TopicSheet.show(this, ui, topic, null, Lang.DE, (w, l) -> {
+                        WordSheet.Extra x = new WordSheet.Extra();
+                        x.meaning = w.meaning(l);
+                        WordSheet.show(this, ui, w.bare(l), l, folder, x);
+                    })));
         }
         if (!groups.isEmpty()) {
             c.addView(section(getString(R.string.class_groups)));

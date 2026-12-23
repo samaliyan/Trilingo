@@ -537,7 +537,7 @@ public final class TextWordsActivity extends Activity {
             });
             final Lang wordLang = lang;
             View.OnClickListener open = Ui.once(v -> startActivity(MainActivity.internal(this).putExtra(MainActivity.EXTRA_TEXT, item.word)
-                    .putExtra(MainActivity.EXTRA_LANG, wordLang.code)));         // Back comes back to the list
+                    .putExtra(MainActivity.EXTRA_LANG, wordLang.code).putExtra(MainActivity.EXTRA_MEANING, meaning)));         // Back comes back to the list
             android.widget.ImageButton arrow = ui.iconButton(Icons.Kind.CHEVRON, ui.sub, Said.with(this, R.string.text_words_open, lang, item.word));
             arrow.setOnClickListener(open);
             r.addView(arrow, new LinearLayout.LayoutParams(ui.dp(44), ui.dp(48)));

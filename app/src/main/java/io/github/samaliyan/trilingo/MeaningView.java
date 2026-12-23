@@ -126,7 +126,7 @@ final class MeaningView {
             loadPicture(l, k, cached);
             return;
         }
-        pictureBox.removeAllViews();
+        firstPicture(l, k, pictureBox);
         meaningBox.removeAllViews();
         meaningBox.addView(loadingRow());
         if (loadingText.contains(k)) return;
@@ -149,6 +149,7 @@ final class MeaningView {
             // failure with Retry, not "No dictionary entry"
             if (MeaningSource.failedToLoad(m)) {
                 mb.removeAllViews();
+                closeFrame(pb);
                 mb.addView(note(act.getString(R.string.meaning_failed), true, () -> fill(l, pb, mb)));
                 return;
             }
@@ -160,10 +161,12 @@ final class MeaningView {
     /** The picture of the meaning {@code text} (shown now): from the cache, or looked for. */
     private void loadPicture(Lookup l, String k, Meaning text) {
         // turned off in Settings: only what the app draws itself (a number, a day, a colour), nothing is asked
-        if (!new Store(act).wordPictures()) {
+        if (!new Store(act).wordPictures() || drawn(l)) {
             showPicture(l, k, new Meaning(l.source, text.word), shownPicture);
             return;
         }
+        // (now that its explanations are known: a word of a kind that has no picture)
+        if (MeaningSource.unpicturable(text, l)) closeFrame(shownPicture);
         Meaning cached = PICTURES.get(k);
         // a Pixabay picture's address expires after a day: an old one is looked for again
         if (cached != null && cached.expired(System.currentTimeMillis())) {
@@ -187,9 +190,11 @@ final class MeaningView {
             // kept first, also when the screen is gone by now (turned: not looked for again)
             keepPicture(k, text, p);
             if (act.isFinishing() || act.isDestroyed()) return;
-            if (p == null || !k.equals(shownKey)) return;
-            showPicture(l, k, p, shownPicture);
-            if (p.incomplete && p.image.isEmpty()) retryPicture(l, k, text);
+            if (!k.equals(shownKey)) return;
+            // no answer: its place stays free while it is asked for once more
+            if (p != null && p.incomplete && p.image.isEmpty() && retryPicture(l, k, text)) return;
+            if (p == null) closeFrame(shownPicture);
+            else showPicture(l, k, p, shownPicture);
         });
     }
 
@@ -205,10 +210,11 @@ final class MeaningView {
 
     /**
      * A picture search did not answer: a few seconds later only the picture is looked for once more in the
-     * background, and shown if there is one now (the explanation on screen stays as it is).
+     * background, and shown if there is one now (the explanation on screen stays as it is). False when it was
+     * asked for again before.
      */
-    private void retryPicture(Lookup l, String k, Meaning text) {
-        if (!retried.add(k)) return;
+    private boolean retryPicture(Lookup l, String k, Meaning text) {
+        if (!retried.add(k)) return false;
         Net.MAIN.postDelayed(() -> {
             if (!k.equals(shownKey) || act.isDestroyed() || loadingPicture.contains(k)) return;
             loadingPicture.add(k);
@@ -216,12 +222,13 @@ final class MeaningView {
                     () -> MeaningSource.loadPicture(text, l, Net::get, Lexicon.resolver(), MeaningSource.PICTURE_TIME,
                             () -> k.equals(shownKey)), (p, err) -> {
                 loadingPicture.remove(k);
-                if (p == null || p.image.isEmpty()) return;
-                keepPicture(k, text, p);
+                if (p != null && !p.image.isEmpty()) keepPicture(k, text, p);
                 if (!k.equals(shownKey) || act.isFinishing() || act.isDestroyed()) return;
-                showPicture(l, k, p, shownPicture);
+                if (p == null || p.image.isEmpty()) closeFrame(shownPicture);
+                else showPicture(l, k, p, shownPicture);
             });
         }, 4000);
+        return true;
     }
 
     private final java.util.Set<String> loadingText = new java.util.HashSet<>(), loadingPicture = new java.util.HashSet<>();
@@ -229,51 +236,122 @@ final class MeaningView {
     private volatile String shownKey = "";
     private LinearLayout shownPicture, shownMeaning;
 
-    /** The meaning's text; the picture box stays empty until the picture search has answered. */
+    /** The meaning's text; the picture has its place above it from the start ({@link #firstPicture}). */
     private void showText(Lookup l, Meaning m, LinearLayout pictureBox, LinearLayout meaningBox) {
-        pictureBox.removeAllViews();
+        if (pictureBox.getChildCount() == 0) firstPicture(l, key(l), pictureBox);
         meaningBox.removeAllViews();
         meaningBox.addView(meaningCard(l, m));
-        textAt = android.os.SystemClock.uptimeMillis();
         host.meaningShown(l, m);
     }
 
-    /** When the meaning on screen was shown, and how long after it a picture still counts as arriving with it. */
-    private long textAt;
-    private static final long WITH_TEXT = 1500;
+    // ------------------------------------------------------------------ the picture's place
+
+    /** The app draws this one itself: a number, a day, a month, a colour. */
+    private static boolean drawn(Lookup l) {
+        Topics topics = Topics.get();
+        return Resolver.NUMBER.equals(l.service) || topics != null && topics.drawn(l) != null;
+    }
 
     /**
-     * Shows a picture that arrived ({@code card} in {@code box}, above the meaning) without pushing away what is
-     * being read: above the part on screen, the page moves with it; in the upper part of the screen, a while after
-     * the text, it goes below the meaning instead.
+     * What stands in the picture's place before it is looked for: the picture itself when it is known, else a frame of
+     * its size when there may be one. So the picture is always above the meaning, whenever it arrives, and the text
+     * below it does not move under the reader's eyes.
      */
-    private void reveal(View card, LinearLayout box) {
-        ScrollView page = null;
-        for (android.view.ViewParent p = box.getParent(); p instanceof View && page == null; p = p.getParent())
-            if (p instanceof ScrollView) page = (ScrollView) p;
-        ViewGroup column = box.getParent() instanceof ViewGroup ? (ViewGroup) box.getParent() : null;
-        if (page == null || column == null || !box.isLaidOut() || android.os.SystemClock.uptimeMillis() - textAt < WITH_TEXT) {
-            card.setVisibility(View.VISIBLE);
+    private void firstPicture(Lookup l, String k, LinearLayout box) {
+        box.removeAllViews();
+        if (!new Store(act).wordPictures() || drawn(l)) {
+            showPicture(l, k, new Meaning(l.source, l.query), box);
             return;
         }
+        Meaning known = PICTURES.get(k);
+        if (known != null && !known.expired(System.currentTimeMillis())) {
+            if (!known.image.isEmpty()) frame(box);
+            return;
+        }
+        if (MeaningSource.word(l) != null && LookupFlow.online(act) && !MeaningSource.unpicturable(new Meaning(l.source, l.query), l)) frame(box);
+    }
+
+    /** The height of a picture's card, with or without a picture: 170dp for it, and the line that says who it is by. */
+    private int cardHeight() {
+        float dp = act.getResources().getDisplayMetrics().density, sp = act.getResources().getDisplayMetrics().scaledDensity;
+        // (larger text: the caption takes no more of the picture)
+        return Math.round(190 * dp + 16 * sp + Math.max(0, sp - dp) * 36);
+    }
+
+    private LinearLayout.LayoutParams cardPlace() {
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, cardHeight());
+        lp.bottomMargin = ui.dp(12);
+        return lp;
+    }
+
+    /** Marks the empty frame of a picture on its way. */
+    private static final String FRAME = "picture frame";
+
+    private void frame(LinearLayout box) {
+        if (box.findViewWithTag(FRAME) != null) return;
+        box.removeAllViews();
+        View f = new View(act);
+        f.setTag(FRAME);
+        f.setBackground(ui.round(ui.surface, 18));
+        f.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        box.addView(f, cardPlace());
+    }
+
+    /** No picture was found: its place closes (above the part being read, without moving that). */
+    private void closeFrame(LinearLayout box) {
+        View f = box == null ? null : box.findViewWithTag(FRAME);
+        if (f == null) return;
+        f.setTag(null);
+        if (above(box) || !box.isShown() || !Feel.animations()) {
+            keepReading(box);
+            box.removeView(f);
+            return;
+        }
+        android.animation.ValueAnimator a = android.animation.ValueAnimator.ofFloat(1, 0);
+        ViewGroup.MarginLayoutParams lp = (ViewGroup.MarginLayoutParams) f.getLayoutParams();
+        int h = lp.height, m = lp.bottomMargin;
+        a.addUpdateListener(x -> {
+            float at = (float) x.getAnimatedValue();
+            f.setAlpha(at);
+            lp.height = Math.round(h * at);
+            lp.bottomMargin = Math.round(m * at);
+            f.setLayoutParams(lp);
+        });
+        a.addListener(new android.animation.AnimatorListenerAdapter() {
+            @Override public void onAnimationEnd(android.animation.Animator x) {
+                box.removeView(f);
+            }
+        });
+        a.setDuration(200).start();
+    }
+
+    private static ScrollView page(View box) {
+        for (android.view.ViewParent p = box.getParent(); p instanceof View; p = p.getParent())
+            if (p instanceof ScrollView) return (ScrollView) p;
+        return null;
+    }
+
+    /** Whether the page is scrolled past the top of {@code box}. */
+    private static boolean above(View box) {
+        ScrollView page = page(box);
+        if (page == null || !box.isLaidOut()) return false;
         android.graphics.Rect at = new android.graphics.Rect();
         page.offsetDescendantRectToMyCoords(box, at);
-        int y = at.top - page.getScrollY(), before = box.getHeight();
-        if (y < 0) {
-            ScrollView s = page;
-            box.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
-                @Override public void onLayoutChange(View v, int l, int t, int r, int b, int ol, int ot, int or, int ob) {
-                    int more = b - t - before;
-                    if (more <= 0) return;
-                    v.removeOnLayoutChangeListener(this);
-                    s.scrollBy(0, more);                      // (before it is drawn: the text does not move at all)
-                }
-            });
-        } else if (y < page.getHeight() * 2 / 3 && box == shownPicture && shownMeaning != null && shownMeaning.getParent() == column) {
-            column.removeView(box);
-            column.addView(box, column.indexOfChild(shownMeaning) + 1);
-        }
-        card.setVisibility(View.VISIBLE);
+        return at.top < page.getScrollY();
+    }
+
+    /** {@code box} is about to change its height: above the part on screen, the page moves with it (the text stays). */
+    private static void keepReading(LinearLayout box) {
+        ScrollView page = page(box);
+        if (page == null || !above(box)) return;
+        int before = box.getHeight();
+        box.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
+            @Override public void onLayoutChange(View v, int l, int t, int r, int b, int ol, int ot, int or, int ob) {
+                v.removeOnLayoutChangeListener(this);
+                int more = b - t - before;
+                if (more != 0) page.scrollBy(0, more);          // (before it is drawn: the text does not move at all)
+            }
+        });
     }
 
     /**
@@ -281,9 +359,16 @@ final class MeaningView {
      * drawing of a number, day …
      */
     private void showPicture(Lookup l, String k, Meaning p, LinearLayout pictureBox) {
+        if (!p.image.isEmpty()) {
+            picture(k, p, pictureBox);
+            return;
+        }
+        if (!drawn(l)) {
+            closeFrame(pictureBox);
+            return;
+        }
         pictureBox.removeAllViews();
-        if (!p.image.isEmpty()) picture(k, p, pictureBox);
-        else if (Resolver.NUMBER.equals(l.service)) numberPicture(l, pictureBox);
+        if (Resolver.NUMBER.equals(l.service)) numberPicture(l, pictureBox);
         else {
             Topics topics = Topics.get();
             Topics.Hit h = topics == null ? null : topics.drawn(l);
@@ -305,11 +390,14 @@ final class MeaningView {
         img.setBackground(ui.round(0xFFFFFFFF, 12));
         img.setClipToOutline(true);
         img.setContentDescription(act.getString(R.string.picture_of, m.word));
-        card.addView(img, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(170)));
+        // (the card has one height, the frame's: a caption takes its lines from the picture)
+        card.addView(img, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
         if (!m.imageCaption.isEmpty()) {
             TextView cap = ui.text(13, ui.sub, Ui.REGULAR);
             cap.setText(m.imageCaption);
             cap.setGravity(Gravity.CENTER);
+            cap.setMaxLines(2);
+            cap.setEllipsize(android.text.TextUtils.TruncateAt.END);
             cap.setPadding(0, ui.dp(6), 0, 0);
             card.addView(cap);
         }
@@ -317,14 +405,10 @@ final class MeaningView {
         credit.setGravity(Gravity.CENTER);
         credit.setPadding(0, ui.dp(2), 0, 0);
         card.addView(credit);
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        lp.bottomMargin = ui.dp(12);
-        card.setVisibility(View.GONE);
-        box.addView(card, lp);
         Bitmap cached = Net.cachedBitmap(url);
         if (cached != null) {
             img.setImageBitmap(cached);
-            reveal(card, box);
+            putPicture(card, box);
             showCredit(credit, m.image, m.imageSource);
         } else {
             Net.run(() -> Net.bitmap(url, 700), (b, err) -> {
@@ -332,15 +416,23 @@ final class MeaningView {
                     // no picture: nothing is shown, and the choice is forgotten, so the next look searches again
                     // (else a picture that did not download stayed missing for up to 20 hours)
                     if (PICTURES.get(k) == m) PICTURES.remove(k);
+                    if (!act.isDestroyed()) closeFrame(box);
                     return;
                 }
                 if (act.isFinishing() || act.isDestroyed()) return;
                 img.setImageBitmap(b);
-                reveal(card, box);
+                putPicture(card, box);
                 showCredit(credit, m.image, m.imageSource);
             });
         }
         img.setOnClickListener(v -> zoom(url, m.image, m.imageSource));
+    }
+
+    /** The picture's card in its place: in the frame's stead, or (none was kept free) without moving what is read below. */
+    private void putPicture(View card, LinearLayout box) {
+        if (box.findViewWithTag(FRAME) == null) keepReading(box);
+        box.removeAllViews();
+        box.addView(card, cardPlace());
     }
 
     /** Author and licence of Commons pictures seen in this run, by address. Main thread only. */

@@ -17,7 +17,7 @@ final class TopicSheet {
     private TopicSheet() { }
 
     static void show(Activity a, Ui ui, Topics.Topic t, Topics.Word current, Lang lang,
-                     java.util.function.BiConsumer<String, Lang> open) {
+                     java.util.function.BiConsumer<Topics.Word, Lang> open) {
         String title = t.name.get(Lang.EN);
         String sub = lang == Lang.EN ? null : t.name.get(lang);
         Sheet sheet = new Sheet(a, ui, title, sub);
@@ -71,7 +71,7 @@ final class TopicSheet {
             if (Speech.canSpeak(lang)) row.addView(ui.speakButton(Topics.spoken(Topics.forms(w.in(lang))[0]), lang), ui.speakParams());
             row.setOnClickListener(v -> {
                 sheet.dismiss();
-                open.accept(w.bare(lang), lang);
+                open.accept(w, lang);
             });
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                     ViewGroup.LayoutParams.WRAP_CONTENT);

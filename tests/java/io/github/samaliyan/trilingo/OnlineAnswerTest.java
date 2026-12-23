@@ -222,6 +222,7 @@ public class OnlineAnswerTest {
             "de|Steh auf|Stand up|بلند شو"};
 
     public static void main(String[] args) throws Exception {
+        Homographs.set(Homographs.read(new java.io.FileInputStream("app/src/main/assets/meanings.txt")));
         en = Words.read(Lang.EN, new FileInputStream(A + "words_en.txt"));
         de = Words.read(Lang.DE, new FileInputStream(A + "words_de.txt"));
         Nouns nouns = Nouns.read(new FileInputStream(A + "de_nouns.txt"));

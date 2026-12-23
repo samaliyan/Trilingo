@@ -848,6 +848,7 @@ public final class LookupNetTest {
     // ------------------------------------------------------------------ main
 
     public static void main(String[] args) throws Exception {
+        Homographs.set(Homographs.read(new java.io.FileInputStream("app/src/main/assets/meanings.txt")));
         load();
         thirdHangs();
         repairs();

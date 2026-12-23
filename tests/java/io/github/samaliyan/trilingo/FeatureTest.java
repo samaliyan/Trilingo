@@ -34,6 +34,7 @@ public class FeatureTest {
     static final String A = "app/src/main/assets/";
 
     public static void main(String[] args) throws IOException {
+        Homographs.set(Homographs.read(new java.io.FileInputStream("app/src/main/assets/meanings.txt")));
         stories();
         drills();
         phrases();

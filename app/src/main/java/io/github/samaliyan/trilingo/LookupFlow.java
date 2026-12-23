@@ -85,6 +85,31 @@ final class LookupFlow {
     /** Key of the typed text the shown result answers (differs from shown.query after a spelling correction). */
     private String shownFor = "";
 
+    /**
+     * The word tapped in a list that says what it means there (a word group, a saved card): it opens with that meaning,
+     * whichever is the usual one. {@code sure}: the meaning itself, of a list of the app; or null.
+     */
+    private String meantWord, meant;
+    private Lang meantLang;
+    private Senses.Option sure;
+
+    void meant(String word, Lang lang, String meaning, Senses.Option sure) {
+        meantWord = SameLetters.key(lang, word);
+        meantLang = lang;
+        meant = meaning;
+        this.sure = sure;
+    }
+
+    /** Another meaning was chosen, or something typed: the word opens as any other. */
+    void meantNot() {
+        meant = null;
+    }
+
+    private Lookup asMeant(Lookup l) {
+        return l == null || meant == null || l.source != meantLang || !SameLetters.key(l.source, l.query).equals(meantWord) ? l
+                : Lexicon.asMeant(l, meant, sure);
+    }
+
     private Lookup pendingSave;
     private final Runnable saveTask = () -> save(false);
     private final Runnable typeTask = () -> lookup(false);
@@ -174,6 +199,7 @@ final class LookupFlow {
             lookupOwn(l.source);
             return;
         }
+        meantNot();
         lastQuery = Text.clean(l.query);
         generation++;
         host.showLookup(l, true, false, false);
@@ -366,8 +392,9 @@ final class LookupFlow {
         }
 
         @Override public void show(Lookup l, boolean detected, boolean corrected, boolean update) {
-            if (update) replaced(context, host.shown(), l);
-            host.showLookup(l, detected, corrected, update);
+            Lookup as = asMeant(l);
+            if (update && as == l) replaced(context, host.shown(), l);
+            host.showLookup(as, detected, corrected, update);
             shownFor = SameLetters.key(Lang.DE, typed);
         }
 
@@ -539,7 +566,7 @@ final class LookupFlow {
     private void scheduleSave(Lookup l, boolean now) {
         handler.removeCallbacks(saveTask);
         // A word that is probably misspelled ("Did you mean …") is not kept in the history.
-        pendingSave = l.hasSuggestion() ? null : l;
+        pendingSave = l.hasSuggestion() ? null : asMeant(l);
         if (pendingSave == null) return;
         if (now) saveNow();
         else handler.postDelayed(saveTask, SAVE_DELAY);

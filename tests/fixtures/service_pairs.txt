@@ -86,7 +86,7 @@ en|to wear|wear|پوشیدن|verb:پوشیدن,پوشاندن,ملبس شدن,د
 en|running|running|در حال اجرا|adjective:جاری,دونده,مداوم,مناسب برای مسابقه دو,پویا;noun:دویدن,دو|läuft|noun:Laufen,Rennen,Betrieb,Lauf,Durchführung,Leitung,Führung,Verwaltung;adjective:laufend,fließend,fortlaufend,im Gange|دویدن|Laufen
 en|ran|run|دوید|verb:دویدن,راندن,اداره کردن,پیمودن,دایر بودن,پخش شدن,جاری شدن,دوام یافتن|rannte|verb:laufen,verlaufen,starten,führen,ablaufen,fahren,rennen,durchführen|دوید|rannte
 en|gone|go|رفته|verb:رفتن,راه رفتن,شدن,گشتن,رهسپار شدن,روانه ساختن,کار کردن,رواج داشتن|gegangen|adjective:weg,vorbei,fort,dahin,futsch|رفته|gegangen
-fa|خانه|خانه|home|noun:house,home,cell,building,room,shack,lodge,domicile|heim||home|Haus
+fa|خانه|خانه|home|noun:house,home,cell,building,room,shack,lodge,domicile|heim||house|Haus
 fa|رفتن|رفتن|to go|verb:go,out,leave,come,betake,gang,sweep;noun:going|gehen||go|gehen
 fa|همان|همان|the same|adjective:same,identical,very,selfsame,idem,identic;noun:thingummy|das gleiche||same|derselbe
 fa|کار||work|noun:work,job,labor,task,function,thing,office,act|arbeiten||work|Arbeit

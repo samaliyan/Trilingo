@@ -125,7 +125,7 @@ final class Polish {
             }
         }
         Lookup done = changed ? new Lookup(l.query, l.source, out, l.service, l.time, l.suggestion, l.baseForm, l.sense) : l;
-        return ofTheWord(pair(sameKind(done), given));
+        return Homographs.agree(ofTheWord(pair(sameKind(done), given)));
     }
 
     /**

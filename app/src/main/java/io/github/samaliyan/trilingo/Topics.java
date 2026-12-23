@@ -38,6 +38,19 @@ final class Topics {
             return text.get(l);
         }
 
+        /** What the word means in the other two languages, a line for each, as a saved card has it. */
+        String meaning(Lang l) {
+            StringBuilder b = new StringBuilder();
+            for (Lang o : Lang.values()) if (o != l) for (String f : forms(in(o))) b.append(core(f)).append('\n');
+            return b.toString().trim();
+        }
+
+        /** The same as a meaning to show the word with. */
+        Senses.Option sense(Lang l) {
+            Lang to = l == Lang.FA ? Lang.EN : Lang.FA, other = l == Lang.DE ? Lang.EN : Lang.DE;
+            return Senses.Option.listed(to, bare(to), other, bare(other), "");
+        }
+
         /**
          * The word to look up: a German noun without its article, a reflexive verb without sich (sich anziehen:
          * anziehen), without a note in brackets («سردرد (جمع)»: سردرد); of two ("عمو / دایی") the first.

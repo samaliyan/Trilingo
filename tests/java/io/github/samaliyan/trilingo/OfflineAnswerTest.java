@@ -13,6 +13,7 @@ public final class OfflineAnswerTest {
     private static Resolver r;
 
     public static void main(String[] a) throws IOException {
+        Homographs.set(Homographs.read(new java.io.FileInputStream("app/src/main/assets/meanings.txt")));
         en = Words.read(Lang.EN, new FileInputStream(A + "words_en.txt"));
         de = Words.read(Lang.DE, new FileInputStream(A + "words_de.txt"));
         fa = Words.read(Lang.FA, new FileInputStream(A + "words_fa.txt"));

@@ -70,6 +70,7 @@ public final class SaveAsTest {
     private static Nouns nouns;
 
     public static void main(String[] args) throws Exception {
+        Homographs.set(Homographs.read(new java.io.FileInputStream("app/src/main/assets/meanings.txt")));
         nouns = Nouns.read(new FileInputStream(ASSETS + "de_nouns.txt"));
         persian();
         otherMeaning();

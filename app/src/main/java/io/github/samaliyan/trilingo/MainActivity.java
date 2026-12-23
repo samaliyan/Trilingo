@@ -53,6 +53,8 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
     static final String EXTRA_TEXT = "io.github.samaliyan.trilingo.TEXT";
     /** With {@link #EXTRA_TEXT}: the language of the text ("de"), looked up as that language. */
     static final String EXTRA_LANG = "io.github.samaliyan.trilingo.LANG";
+    /** With {@link #EXTRA_TEXT} and {@link #EXTRA_LANG}: what the word means where it was tapped ("bench\nنیمکت"). */
+    static final String EXTRA_MEANING = "io.github.samaliyan.trilingo.MEANING";
 
     private static final int RECENT_SHOWN = 100;
 
@@ -668,6 +670,9 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             fromOutside = !fromApp(it);
             setText(text);
             brought = true;
+            String meaning = l != null && it.hasExtra(EXTRA_MEANING) ? it.getStringExtra(EXTRA_MEANING) : null;
+            if (meaning != null) flow.meant(Text.clean(text), l, meaning, null);
+            else flow.meantNot();
             flow.lookupOwn(l);
             hideKeyboard();
         } else if (it != null && ACTION_VOICE.equals(it.getAction()) && fromApp(it)) {
@@ -1119,6 +1124,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
 
     private void onTextChanged() {
         if (!settingText) {
+            flow.meantNot();
             fromOutside = false;
             brought = false;
             returnTo = 0;
@@ -1234,6 +1240,11 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
 
         // 2. One line about the word: its language, its kind (when it has one), its level; save and speak
         List<String> kinds = wordKinds(l);
+        // (a Persian word whose meanings are offered under the answer: only the kind of the one shown)
+        if (kinds.size() > 1 && l.source == Lang.FA && Homographs.of(l).size() > 1) {
+            String kind = Senses.shownKind(l);
+            kinds = kind.isEmpty() ? new java.util.ArrayList<>() : java.util.Collections.singletonList(kind);
+        }
         content.addView(headerRow(l, detected, kinds.size() == 1 ? kinds.get(0) : null));
         View kindChips = kindRow(l, kinds);
         if (kindChips != null) content.addView(kindChips);
@@ -1762,7 +1773,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             boolean firstOfKind = true;
             for (WordFamily.Member m : e.getValue()) {
                 String[] said = m.said(langs);
-                rows.addView(familyRow(f.lang, firstOfKind ? m.kind : "", m.kind, m.article, m.word, said[0], said[1], () -> openWord(m.word, f.lang)));
+                rows.addView(familyRow(f.lang, firstOfKind ? m.kind : "", m.kind, m.article, m.word, said[0], said[1], () -> openWord(m.word, f.lang, (f.lang == Lang.DE ? m.en : m.de) + "\n" + m.fa)));
                 firstOfKind = false;
             }
         }
@@ -2366,6 +2377,11 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
 
     /** Translates a word chosen in a panel, as {@code lang} (null: automatic) — "Hand" of a German group is German. */
     private void openWord(String word, Lang lang) {
+        openWord(word, lang, false);
+    }
+
+    private void openWord(String word, Lang lang, boolean meant) {
+        if (!meant) flow.meantNot();
         if (lang != null) forceOnce(lang);
         else {
             forced = null;
@@ -2375,6 +2391,19 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         setInput(word);
         flow.lookupOwn(lang);
         hideKeyboard();
+    }
+
+    /** Translates a word of a group ("The house": door · die Tür · در) with the meaning it has there. */
+    private void openWord(Topics.Word w, Lang lang) {
+        flow.meant(w.bare(lang), lang, w.meaning(lang), w.sense(lang));
+        openWord(w.bare(lang), lang, true);
+    }
+
+    /** Translates a word shown with its meaning (the word of the day, a part of a compound): as that. */
+    private void openWord(String word, Lang lang, String meaning) {
+        boolean said = meaning != null && !meaning.trim().isEmpty();
+        if (said) flow.meant(word, lang, meaning, null);
+        openWord(word, lang, said);
     }
 
     /**
@@ -2768,7 +2797,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
 
         card.setContentDescription(said);
         Ui.heading(card);
-        card.setOnClickListener(v -> openWord(word, learning));
+        card.setOnClickListener(v -> openWord(word, learning, l == null ? null : Notebook.summary(l)));
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.bottomMargin = on.dp(12);
         lp.topMargin = on.dp(4);
@@ -3044,7 +3073,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         boolean[] open = {false};
         t.setOnClickListener(v -> {
             if (open[0]) {
-                openWord(word, learning);
+                openWord(word, learning, Notebook.summary(l));
                 return;
             }
             open[0] = true;
@@ -3405,7 +3434,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
                 chip.addView(m);
             }
             chip.setContentDescription(voiced(getString(R.string.word_part_desc, p.base, meaning), Lang.DE, p.base));
-            chip.setOnClickListener(v -> openWord(p.base, Lang.DE));
+            chip.setOnClickListener(v -> openWord(p.base, Lang.DE, meaning));
             row.addView(chip);
         }
         hs.addView(row);
@@ -3424,66 +3453,13 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
      * the word opens with it next time and is saved with it.
      */
     private View senseRow(Lookup l) {
-        if (Resolver.NUMBER.equals(l.service)) return null;
-        Phrasal ph = Lexicon.phrasal();
-        String phrasal = ph == null || l.source != Lang.EN ? null : ph.meaning(Text.clean(l.query).toLowerCase(Locale.ROOT));
-        // the word kinds the built-in dictionary knows (noun, verb …); without an entry, no choice by kind
-        java.util.Set<String> kinds = new java.util.HashSet<>();
-        Dict d = Lexicon.dict(l.source);
-        Dict.Entry de = d == null ? null : d.own(l.query, Lexicon.words(Lang.DE));
-        if (de != null) {
-            // the kinds of the language the choices are in (Persian; English for a Persian word)
-            List<Lookup.Sense> ss = de.targets.get(l.source == Lang.FA ? Lang.EN : Lang.FA);
-            if (ss != null) for (Lookup.Sense x : ss) if (x.pos != null) kinds.add(x.pos.toLowerCase(Locale.ROOT));
-        }
-        // a Persian word has no entry of its own: every kind, but only meanings the dictionaries confirm
-        List<Senses.Option> options = Senses.of(l, phrasal, l.source == Lang.FA ? null : kinds,
-                de == null ? null : de.targets, Senses.lex(Lexicon.dict(Lang.EN), Lexicon.dict(Lang.DE)));
-        // in a language that is shown (Settings, Translations shown): Haus without Persian is house · building
-        java.util.Set<Lang> langs = Shown.langs(l, store.shownTranslations());
-        // the chosen one: the meaning kept for this word, else the first
-        // shown as chosen only when the translation on screen is that meaning (a phrasal verb's English
-        // meanings are not chosen until tapped: "put on" first shows قرار دادن, which is none of them)
-        java.util.function.Predicate<Senses.Option> chosen = o -> !l.sense.isEmpty() && o.label.equalsIgnoreCase(l.sense) || isChosen(l, o);
-        java.util.Map<String, Senses.Option> chips = Senses.chips(l, options, langs, chosen);
-        if (chips.size() < 2) return null;
-        LinearLayout box = column();
-        box.setPadding(0, 0, 0, ui.dp(12));
-        TextView h = ui.line(12, ui.sub, Ui.MEDIUM);
-        h.setText(R.string.which_meaning);
-        box.addView(h);
-        HorizontalScrollView hs = new HorizontalScrollView(this);
-        hs.setHorizontalScrollBarEnabled(false);
-        LinearLayout row = new LinearLayout(this);
-        for (java.util.Map.Entry<String, Senses.Option> chip : chips.entrySet()) {
-            String label = chip.getKey();
-            Senses.Option o = chip.getValue();
-            boolean on = chosen.test(o);
-            TextView c = ui.line(15, on ? ui.onAccent : ui.text, Ui.MEDIUM);
-            c.setText(label);
-            c.setGravity(Gravity.CENTER);
-            c.setMinHeight(ui.dp(48));                 // drawn 44dp
-            c.setPadding(ui.dp(16), 0, ui.dp(16), 0);
-            c.setBackground(ui.touchInset(on ? ui.ripple(ui.round(ui.accent, 22), 22) : ui.ripple(ui.outline(ui.bg, ui.line, 22), 22), 2));
-            c.setContentDescription(getString(on ? R.string.meaning_chosen_desc : R.string.meaning_choose_desc, label));
-            c.setSelected(on);
-            if (!on) c.setOnClickListener(v -> chooseSense(l, o, c));
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            lp.rightMargin = ui.dp(8);
-            row.addView(c, lp);
-        }
-        hs.addView(row);
-        box.addView(hs, Page.full(ui.dp(6), 0));
+        View box = SenseChips.row(this, ui, l, store.shownTranslations(), false, (o, chip) -> chooseSense(l, o, chip));
+        if (box != null) box.setPadding(0, 0, 0, ui.dp(12));
         return box;
     }
 
-    /** A Persian (or English) chip is the chosen meaning when its word is the translation shown now. */
-    private static boolean isChosen(Lookup l, Senses.Option o) {
-        Lookup.Result r = l.result(o.lang);
-        return r != null && Text.clean(r.text).equalsIgnoreCase(o.label);
-    }
-
     private void chooseSense(Lookup l, Senses.Option o, View chip) {
+        flow.meantNot();
         // the dictionaries have the meaning's word in both languages (Bank as نیمکت: bench): shown without the service
         if (!o.known.isEmpty()) {
             Feel.tick(chip);

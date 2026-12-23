@@ -43,6 +43,7 @@ public final class StarTest {
     private static final List<Lookup> lookups = new ArrayList<>();
 
     public static void main(String[] args) throws Exception {
+        Homographs.set(Homographs.read(new java.io.FileInputStream("app/src/main/assets/meanings.txt")));
         nouns = Nouns.read(new FileInputStream(A + "de_nouns.txt"));
         en = Dict.read(Lang.EN, new FileInputStream(A + "dict_en.txt"));
         de = Dict.read(Lang.DE, new FileInputStream(A + "dict_de.txt"));

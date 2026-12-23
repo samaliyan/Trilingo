@@ -901,7 +901,7 @@ public final class NotebookActivity extends Activity {
             s.dismiss();
             // (no CLEAR_TOP: a Translate screen under this one would close the saved words; Back comes back here)
             startActivity(MainActivity.internal(this).putExtra(MainActivity.EXTRA_TEXT, w.word)
-                    .putExtra(MainActivity.EXTRA_LANG, w.lang.code));
+                    .putExtra(MainActivity.EXTRA_LANG, w.lang.code).putExtra(MainActivity.EXTRA_MEANING, w.back));
         }));
         actions.addView(open, sheetGap());
         s.body.addView(actions, Page.full(ui.dp(16), 0));

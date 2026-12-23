@@ -595,6 +595,20 @@ adb shell "am start -a android.intent.action.PROCESS_TEXT -t text/plain --es and
 wait_for "still saved" "^Remove from saved words$" 20
 tap "Remove from saved words" "^Remove from saved words$"; sleep 1
 expect "the word removed" "^Removed from saved words$"
+# 2.10: a Persian word with two meanings (در: in, door): the other one is a tap away and changes the whole page
+adb shell "am start -a android.intent.action.PROCESS_TEXT -t text/plain --es android.intent.extra.PROCESS_TEXT 'در' -n $PKG/.MainActivity" > /dev/null
+wait_for "From Persian" "^From Persian" 20
+wait_for "in is the meaning shown" "^in · in, the meaning shown$" 15; shot 03g4_meanings_in 1
+tap "door" "^Show the meaning door · die Tür$"
+wait_for "die Tür" "^(die )?Tür$" 15
+expect "door is the meaning shown" "^door · die Tür, the meaning shown$"; shot 03g5_meanings_door 1
+# … and is remembered; from the word group ("The house · see all") the word opens with the meaning it has there
+tap "in" "^Show the meaning in · in$"
+wait_for "in again" "^in · in, the meaning shown$" 15
+scroll_to "the word group" "^.* · see all [0-9]+$"; tap "the word group" "^.* · see all [0-9]+$"; sleep 1
+scroll_down_to "door in the group" ".*die Tür.*"; shot 03g6_group_door 0.5
+tap "door in the group" ".*die Tür.*"
+wait_for "opened as door" "^door · die Tür, the meaning shown$" 20; shot 03g7_opened_as_door 1
 adb shell "am start -a android.intent.action.PROCESS_TEXT -t text/plain --es android.intent.extra.PROCESS_TEXT 'رفتن' -n $PKG/.MainActivity" > /dev/null
 wait_for "its answer" "^gehen$" 20
 wait_for "From Persian" "^From Persian" 20
@@ -1033,9 +1047,19 @@ wait_for "meaning header" "^MEANING IN GERMAN$" 25
 sleep 3
 scroll_to "German meaning" ".*Möbelstück.*"
 scroll_top
-# 2.10: a picture that comes late stands below the meaning (it does not push the text away)
+# 2.10: a picture has its place above the meaning from the start, however late it comes
 sleep 6; scroll_to "picture" "^Picture: Tisch.*"
 shot 03v_meaning_first 1
+# 2.10: … and is still there after another page (it went below the meaning when it came late, and stood above it on the way back)
+picture_above() {
+  local p m; scroll_top; scroll_to "picture" "^Picture: Tisch.*"; adb shell input swipe 540 1100 540 800 400; sleep 0.6
+  p=$(nfind "picture" "^Picture: Tisch.*"); m=$(nfind "meaning header" "^MEANING IN GERMAN$")
+  if [ -n "$p" ] && [ -n "$m" ] && [ "${p#* }" -lt "${m#* }" ]; then log "ok: the picture is above the meaning ($1)"; else fail "the picture is not above the meaning ($1: $p / $m)"; fi
+}
+picture_above "first"
+tab Learn; sleep 2; tab Translate; sleep 2
+picture_above "after another page"; shot 03v1_picture_place 1
+scroll_top; scroll_to "picture" "^Picture: Tisch.*"
 # 2.10: enlarged, with who it is by; Back closes it
 tap "the picture" "^Picture: Tisch.*"; sleep 2
 expect "who the picture is by" "^(Picture|Photo|Drawing): .*"
@@ -2066,6 +2090,12 @@ tap "the language chip again" "^English ▾$"
 sleep 1.5
 expect "German chosen" "^German ▾$"
 shot 08c_small_window_german 0.5
+back; sleep 1
+# 2.10: the other meanings of a word here too (شانه: shoulder, comb)
+adb shell "am start -a android.intent.action.PROCESS_TEXT -t text/plain --es android.intent.extra.PROCESS_TEXT 'شانه' -n $PKG/.TextMenuActivity" > /dev/null
+wait_for "shoulder in the small window" "^shoulder · die Schulter, the meaning shown$" 20
+tap "comb" "^Show the meaning comb · der Kamm$"
+wait_for "der Kamm" "^(der )?Kamm$" 10; shot 08c2_window_comb 0.5
 back; sleep 1
 # 2.09: a whole sentence stays in the small window too (more than six words, or two lines, opened the app), and a
 # word broken at the line's end is one word again
