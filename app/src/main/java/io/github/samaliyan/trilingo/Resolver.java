@@ -157,12 +157,17 @@ final class Resolver {
         // meant rather than the small word (wand: die Wand, not the past of winden; see SmallNouns)
         if ((forced == null || forced == Lang.DE) && p.split == null && !Text.persian(p.text)) {
             // ("tag" is English too: for someone not learning German the service says which it is)
-            String c = p.source == Lang.DE || Words.guessLatin(en, de, p.text) == Lang.DE && (learning == Lang.DE || en == null || !en.known(p.text))
-                    ? small.noun(p.text) : null;
-            if (c == null && !p.corrected) c = smallNoun(p.text);
+            boolean german = p.source == Lang.DE || Words.guessLatin(en, de, p.text) == Lang.DE && (learning == Lang.DE || en == null || !en.known(p.text));
+            String c = german ? small.noun(p.text) : null;
+            if (c == null && !p.corrected && !small.staysSmall(p.text)) c = smallNoun(p.text);
+            if (c == null && german) c = small.name(p.text);
             if (c != null) {
                 p.text = c;
                 p.source = Lang.DE;
+            } else if (p.source == null && !p.corrected && en != null && en.known(p.text)) {
+                // a name both languages write alike (iran: Iran); which of the two it is stays open
+                String name = small.name(p.text);
+                if (name != null && name.equals(en.canonical(p.text))) p.text = name;
             }
         }
         // a German noun typed with its capital, which English writes small (Band; Fuss, the German Fuß with ss):
@@ -186,6 +191,7 @@ final class Resolver {
         if (forced == null && p.source == null && Words.guessLatin(en, de, p.text) == null) {
             p.source = forLearner(p.text);
             String c = p.source == Lang.DE ? small.noun(p.text) : null;
+            if (c == null && p.source == Lang.DE) c = small.name(p.text);
             if (c != null) p.text = c;
         }
         return p;

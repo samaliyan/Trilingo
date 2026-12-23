@@ -461,9 +461,10 @@ final class LookupAudit {
         this.d = d;
         this.web = web;
         engine = new Engine(web);
-        // the rate limit and a pause after a block take longer than a phone's 15 s per lookup
+        // the rate limit and a pause after a block take longer than a phone's 12 s per lookup; the pause is kept here
         engine.total = 240_000;
         engine.backupMin = 60_000;
+        engine.rests = false;
     }
 
     /** One line of the word list: "word" (automatic) or "de:word" / "en:word" / "fa:word" (language chosen). */
@@ -479,126 +480,131 @@ final class LookupAudit {
         return r;
     }
 
-    /** The translation part: what LookupFlow.lookup puts on screen (a fresh install: no history, no prefetch). */
+    /** The app's word lists; a fresh install: no history, nothing fetched ahead. */
+    private final class Home implements LookupRun.Home {
+        private final History none = new History(new java.io.File(System.getProperty("java.io.tmpdir"), "trilingo-no-history.json"));
+
+        @Override public WordCheck.Lists lists() {
+            return d.lists;
+        }
+
+        @Override public void awaitLists() {
+            // read before the first word
+        }
+
+        @Override public History history() {
+            return none;
+        }
+
+        @Override public Lookup fetched(String query, Lang forced) {
+            return null;
+        }
+
+        @Override public boolean stale(String query) {
+            return false;
+        }
+
+        @Override public boolean online() {
+            return true;
+        }
+
+        @Override public boolean noInternet(Engine.Failure x) {
+            return Engine.Failure.noInternet(x, true, true);
+        }
+
+        @Override public long time() {
+            return System.currentTimeMillis();
+        }
+    }
+
+    /** The screen of one lookup, written down in its record: what is shown last counts. */
+    private static final class Shown implements LookupRun.Screen {
+        private final Record rec;
+
+        Shown(Record rec) {
+            this.rec = rec;
+        }
+
+        @Override public boolean wanted() {
+            return true;
+        }
+
+        @Override public void post(Runnable r) {
+            r.run();
+        }
+
+        @Override public void busy(boolean on) {
+        }
+
+        @Override public void show(Lookup l, boolean detected, boolean corrected, boolean update) {
+            rec.shown = l;
+        }
+
+        @Override public void guess(Lookup l, List<String> words, boolean detected, boolean update) {
+            rec.shown = l;
+        }
+
+        @Override public void near(Lookup l, boolean detected, int why, boolean base) {
+            rec.shown = l;
+        }
+
+        @Override public void unknown(String word, List<String> words) {
+            rec.shown = null;                   // the "not a word" card: nothing translated
+            rec.unknown = words;
+        }
+
+        @Override public void failed(Engine.Failure x, Resolver.Prepared prep) {
+        }
+
+        @Override public void noWords(boolean digits) {
+            rec.errors.add("no letters");
+        }
+
+        @Override public void save(Lookup l) {
+        }
+
+        @Override public void fresh(String query) {
+        }
+    }
+
+    private final Home home = new Home();
+
+    /** The translation part: what {@link LookupRun} puts on the app's screen. */
     Record translate(String line) {
         long t0 = System.currentTimeMillis();
         Record rec = parseLine(line);
         Lang f = rec.forced;
-        Resolver res = d.resolver;
-        String q = Text.clean(rec.typed);
         try {
-            Resolver.Prepared prep = res.prepare(q, f, null);
-            rec.prep = prep;
-            if (!Text.hasLetter(prep.text)) {
-                rec.errors.add("no letters");
+            LookupRun run = new LookupRun(home, new Shown(rec), engine, Services.GOOGLE, rec.typed, f);
+            boolean asks = run.begin();
+            rec.prep = run.prep;
+            if (!rec.errors.isEmpty()) return rec;
+            rec.query = run.query;
+            rec.instant = run.instant;
+            if (!asks) {
+                rec.source = rec.shown.source;
+                rec.sourceBy = "resolver (" + rec.shown.service + ")";
                 return rec;
             }
-            String query = prep.text;
-            rec.query = query;
-            long now0 = System.currentTimeMillis();
-            Lookup offline = res.offline(prep, false, now0);
-            rec.instant = offline;
-            boolean refresh = offline == null || Dict.SERVICE.equals(offline.service) || Compounds.SERVICE.equals(offline.service);
-            if (!refresh) {
-                rec.shown = offline;
-                rec.source = offline.source;
-                rec.sourceBy = "resolver (" + offline.service + ")";
-                return rec;
-            }
-            Lang source = f != null ? f : prep.source != null ? prep.source : res.guess(query);
-            rec.sourceBy = f != null ? "forced" : prep.source != null ? "resolver" : source != null ? "word lists" : "service";
-            String umlautHint = prep.hint;
-            Lookup r = null;
-            Engine.Failure fail = null;
-            boolean corrected = false;
-            try {
-                r = engine.translate(query, source, Services.GOOGLE, System.currentTimeMillis());
-                r = firstMeaning(r);
-                final String serviceFix = r.suggestion;
-                rec.defined = r.defined();
-                // a slip of a German word the service took for English and read through (arbeitsvertag)
-                String meant = f == null ? WordCheck.germanSlip(r, query, d.lists) : null;
-                boolean unknown = prep.split == null && WordCheck.notAWord(r, prep, d.lists);
-                if (unknown) {
-                    String word = WordCheck.asTyped(query, prep);
-                    List<Spelling.Candidate> offered = WordCheck.near(word, f, serviceFix, d.lists);
-                    if (umlautHint != null) offered.add(0, new Spelling.Candidate(umlautHint, 0));
-                    String sure = meant != null ? meant : WordCheck.sure(word, offered, serviceFix);
-                    rec.unknown = new ArrayList<>();
-                    for (Spelling.Candidate c : offered) rec.unknown.add(c.word);
-                    if (sure != null) try {
-                        r = engine.translate(sure, f != null ? f : meant != null ? Lang.DE : res.guess(sure), Services.GOOGLE, System.currentTimeMillis());
-                        corrected = true;
-                        rec.unknown = null;
-                    } catch (Engine.Failure ignored) {
-                        // the word is offered instead
-                    }
-                }
-                Spelling.Candidate fix = unknown || prep.split != null || query.contains(" ") ? null : likelyFix(query, f);
-                if (fix != null && fix.cost >= 0.85) fix = null;
-                boolean madeWord = (f == null || f == Lang.DE) && prefixVerb(query);
-                if (madeWord) fix = null;
-                if (meant != null && !unknown && !madeWord) fix = new Spelling.Candidate(meant, 0);
-                if (!unknown && !r.hasSuggestion() && echoes(r) && !madeWord) {
-                    String near = f == null && !query.contains(" ") ? closestAny(query) : closest(query, r.source);
-                    if (near == null && r.source == Lang.DE && prep.split != null) near = prep.split.word;
-                    if (near != null) r = r.withSuggestion(near);
-                }
-                if (!r.hasSuggestion() && !echoes(r) && fix != null) r = r.withSuggestion(fix.word);
-                if (!corrected) r = Answers.offered(r, umlautHint, res::offered);
-                if (!unknown && !r.hasSuggestion() && fix == null && !madeWord && prep.split == null && !query.contains(" ")) {
-                    String far = longFix(query, f);
-                    if (far != null) r = r.withSuggestion(far);
-                }
-                Lang fixLang = fix == null ? null : meant != null ? Lang.DE : res.guess(fix.word);
-                boolean sureFix = fix != null && r.hasSuggestion() && fix.word.equalsIgnoreCase(r.suggestion)
-                        && (untranslated(r) || fix.word.equalsIgnoreCase(serviceFix)
-                        || f == null && fixLang != null && fixLang != r.source);
-                if (!unknown && r.hasSuggestion() && (echoes(r) || sureFix) && WordCheck.mayReplace(query, r.suggestion, serviceFix)) {
-                    try {
-                        r = engine.translate(r.suggestion, f != null ? f : sureFix ? fixLang : res.guess(r.suggestion), Services.GOOGLE, System.currentTimeMillis());
-                        corrected = true;
-                    } catch (Engine.Failure ignored) {
-                        // keep the first answer with its "Did you mean"
-                    }
-                }
-            } catch (Engine.Failure e) {
-                fail = e;
-            } catch (RuntimeException e) {
-                r = null;
-                fail = new Engine.Failure(false, e);
-            }
+            run.ask();
+            Lang source = run.source;
+            rec.sourceBy = f != null ? "forced" : run.prep.source != null ? "resolver" : source != null ? "word lists" : "service";
+            Lookup r = run.answer;
             rec.service = r;
-            rec.correctedWord = corrected;
-            if (r != null && Services.NAMES[Services.MYMEMORY].equals(r.service)) rec.googleErrors = web.googleErrors(query);
+            rec.defined = run.defined;
+            rec.correctedWord = run.corrected;
+            rec.instantReplaced = run.instant != null && rec.shown != run.instant;
+            if (r != null && Services.NAMES[Services.MYMEMORY].equals(r.service)) rec.googleErrors = web.googleErrors(run.query);
+            Engine.Failure fail = run.failure;
             if (fail != null) {
                 Throwable c = fail.getCause();
                 rec.failure = fail.getMessage() + (c != null ? " (" + c + ")" : "");
                 for (Throwable s : fail.getSuppressed()) rec.failure += "; backup: " + s;
                 rec.errors.add("translation failed: " + rec.failure);
             }
-            Lookup near = null;
-            if (r == null && offline == null && prep.number < 0 && res.offline(prep, true, 0) == null) {
-                List<Spelling.Candidate> c = spellings(query, f, 1);
-                if (!c.isEmpty()) near = Dict.choose(c.get(0).word, f, true, System.currentTimeMillis(), d.enDict, d.deDict, d.en, d.de);
-            }
-            // the screen (runOnUiThread part of LookupFlow.lookup)
-            if (rec.unknown != null) {
-                rec.shown = null;               // the "not a word" card: nothing translated
-            } else if (offline != null) {
-                boolean keep = r == null || echoes(r) || r.hasSuggestion() || corrected
-                        || Services.NAMES[Services.MYMEMORY].equals(r.service);
-                rec.shown = keep ? offline : r;
-                rec.instantReplaced = !keep;
-            } else {
-                Lookup shownNow = r;
-                if (shownNow == null) shownNow = res.offline(prep, true, System.currentTimeMillis());
-                if (shownNow == null && near != null) shownNow = near;
-                rec.shown = shownNow;
-            }
             if (rec.shown != null) {
                 rec.source = rec.shown.source;
-                if (source == null && f == null && prep.source == null) rec.sourceBy = "service";
+                if (source == null && f == null && run.prep.source == null) rec.sourceBy = "service";
             }
         } catch (RuntimeException e) {
             rec.errors.add("crash: " + e);
@@ -868,106 +874,6 @@ final class LookupAudit {
             }
         }
         return "";
-    }
-
-    // ------------------------------------------------------------------ MainActivity's and Lexicon's helpers
-    // (copied from the Android classes, which this pure-Java harness cannot compile)
-
-    /** LookupFlow.firstMeaning: an English phrasal verb opens with its first listed meaning. */
-    private Lookup firstMeaning(Lookup res) {
-        return res == null || d.phrasal == null ? res : d.phrasal.ownWords(res);
-    }
-
-    static boolean echoes(Lookup l) {
-        for (Lookup.Result r : l.results) if (!Text.key(r.text).equals(Text.key(l.query))) return false;
-        return true;
-    }
-
-    static boolean untranslated(Lookup l) {
-        for (Lookup.Result r : l.results)
-            if (r.lang != Lang.FA && Text.key(r.text).equals(Text.key(l.query))) return true;
-        return false;
-    }
-
-    private Spelling.Candidate likelyFix(String query, Lang f) {
-        if (f == null) return bestAny(query);
-        if (f == Lang.EN && Character.isUpperCase(query.charAt(0))) return null;
-        List<Spelling.Candidate> all = spellings(query, f, 1);
-        return all.isEmpty() ? null : all.get(0);
-    }
-
-    private String closest(String typed, Lang lang) {
-        String t = Text.clean(typed);
-        if (t.isEmpty() || (lang == Lang.EN && Character.isUpperCase(t.charAt(0)) && !t.contains(" "))) return null;
-        return Spelling.phrase(d.words(lang), t);
-    }
-
-    private boolean prefixVerb(String typed) {
-        Words w = d.de;
-        String t = Text.clean(typed).toLowerCase(Locale.ROOT);
-        if (w == null || t.contains(" ") || !t.endsWith("n") || w.known(t)) return false;
-        for (String p : Phrasal.PREFIXES) {
-            if (!t.startsWith(p)) continue;
-            String base = t.substring(p.length());
-            if (base.length() >= 4 && (base.endsWith("en") || base.endsWith("ern") || base.endsWith("eln")) && w.known(base))
-                return true;
-        }
-        return false;
-    }
-
-    private String longFix(String typed, Lang lang) {
-        String t = Text.clean(typed);
-        if (t.length() < 9 || t.contains(" ") || Text.hasPersian(t)) return null;
-        Spelling.Candidate best = null;
-        for (Lang l : lang == null ? new Lang[]{Lang.DE, Lang.EN} : new Lang[]{lang}) {
-            Words w = d.words(l);
-            if (w == null || Spelling.known(w, t)) return null;
-            List<Spelling.Candidate> cs = Spelling.candidates(w, t, 2);
-            if (!cs.isEmpty() && cs.get(0).cost < 0.85 && (best == null || cs.get(0).cost < best.cost)) best = cs.get(0);
-        }
-        return best == null ? null : best.word;
-    }
-
-    private String closestAny(String typed) {
-        Spelling.Candidate c = bestAny(typed);
-        return c == null ? null : c.word;
-    }
-
-    private Spelling.Candidate bestAny(String typed) {
-        String t = Text.clean(typed);
-        if (t.isEmpty() || t.contains(" ")) return null;
-        if (Character.isUpperCase(t.charAt(0)) && !Text.hasPersian(t)) {
-            List<Spelling.Candidate> c = Spelling.candidates(d.de, t, 1);
-            return c.isEmpty() || Spelling.known(d.en, t) ? null : c.get(0);
-        }
-        List<Spelling.Candidate> c = spellings(t, null, 1);
-        return c.isEmpty() ? null : c.get(0);
-    }
-
-    private List<Spelling.Candidate> spellings(String typed, Lang lang, int max) {
-        String t = Text.clean(typed);
-        List<Spelling.Candidate> out = new ArrayList<>();
-        if (t.isEmpty() || t.contains(" ")) return out;
-        List<Lang> langs = new ArrayList<>();
-        if (lang != null) langs.add(lang);
-        else if (Text.hasPersian(t)) langs.add(Lang.FA);
-        else {
-            langs.add(Lang.EN);
-            langs.add(Lang.DE);
-        }
-        for (Lang l : langs) {
-            Words w = d.words(l);
-            if (w != null && Spelling.known(w, t)) return new ArrayList<>();
-        }
-        for (Lang l : langs) out.addAll(Spelling.candidates(d.words(l), t, max));
-        out.sort((a, b) -> Double.compare(a.cost, b.cost));
-        List<Spelling.Candidate> best = new ArrayList<>();
-        for (Spelling.Candidate c : out) {
-            boolean dup = false;
-            for (Spelling.Candidate b : best) dup |= b.word.equalsIgnoreCase(c.word);
-            if (!dup && best.size() < max) best.add(c);
-        }
-        return best;
     }
 
     // ================================================================== JSON line

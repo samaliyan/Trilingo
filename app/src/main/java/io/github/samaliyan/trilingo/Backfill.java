@@ -119,10 +119,13 @@ final class Backfill {
                 for (; i < todo.size(); i++) {
                     Notebook.Card c = todo.get(i);
                     Lookup l;
+                    Engine.How how = new Engine.How();
+                    how.patient = true;
                     try {
-                        l = engine.translate(c.word, c.lang, service, System.currentTimeMillis());
+                        l = engine.translate(c.word, c.lang, service, System.currentTimeMillis(), how);
                         failures = 0;
                     } catch (Engine.Failure e) {
+                        if (e.stays) continue;          // a sentence translated on the phone: not sent by itself
                         // no internet, or the services refuse (too many requests): the next start tries again
                         if (e.offline || ++failures >= 3) break;
                         // a word the services have nothing for stays tried; one that failed for now does not
@@ -131,8 +134,8 @@ final class Backfill {
                     } catch (RuntimeException e) {
                         continue;       // an answer that could not be handled: this word stays as it is
                     }
-                    if (LookupFlow.noMeaning(l)) continue;
-                    found.add(new String[]{c.lang.code, c.word, Notebook.summary(l)});
+                    if (how.open) retry.add(c.key());     // it may be a wrong meaning still, and would stay on the card
+                    else if (!LookupFlow.noMeaning(l)) found.add(new String[]{c.lang.code, c.word, Notebook.summary(l)});
                     // a few at a time: each save writes out the whole notebook on the main thread
                     if (found.size() >= BATCH) {
                         post(main, nb, found);

@@ -90,6 +90,8 @@ final class Net {
         android.content.Context app = TrilingoApp.context();
         if (app != null) new Store(app).forgetStale();
         OnPhone.forget();
+        LongText.forget();
+        Engine.forget();
         POOL.execute(() -> {
             if (app != null) Voice.clearSounds(app.getCacheDir());
             synchronized (Net.class) {

@@ -37,7 +37,11 @@ Before you start, make a backup on the phone with the **previous** release: Sett
 - [ ] Look up a Persian word (خانه) and tap its star: "Saved: das Haus". It is under German in Saved words; a second tap
       on the star takes it out again. Star and share a translated sentence.
 - [ ] Star بانک, then look up نیمکت: its star is off, and a tap says "Meaning added to: die Bank". The one card has both
-      meanings, its folder and its reviews; the star of نیمکت takes off only that meaning, with Undo.
+      meanings, its folder and its reviews. A tap on the star of نیمکت now asks "Remove die Bank?": this meaning, the whole
+      word, or Cancel; each with Undo. The same in Recent (swipe) and in the bubble, where a second tap brings it back.
+- [ ] Write a line of your own on a saved word's card, then tap its star: it asks before the word goes. A card with nothing
+      but the meaning looked up goes at once, as before.
+- [ ] Star fragen, then look up Fragen (with its capital): its star is off, and starring it makes a second card.
 - [ ] Choose another meaning under "Which meaning?" for a saved word, also in airplane mode: the saved card has it too,
       and Review keeps the card's place. A meaning you wrote yourself stays.
 - [ ] Recent: scroll far down, open a word, go Back: the list is where it was. Search in it; "Show more" goes on past

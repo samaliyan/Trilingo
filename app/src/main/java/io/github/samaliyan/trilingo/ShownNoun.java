@@ -2,7 +2,9 @@ package io.github.samaliyan.trilingo;
 
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * The article a German translation has on the Translate page, and so on the card its star saves. The noun list knows the
@@ -77,9 +79,12 @@ final class ShownNoun {
     /** "See|دریاچه" → "m" */
     private static final Map<String, String> BY_MEANING = new HashMap<>();
 
+    private static final Set<String> SEVERAL = new HashSet<>();
+
     static {
         for (String row : MEANT) {
             String[] parts = row.split("\\|");
+            SEVERAL.add(parts[0]);
             for (int i = 1; i < parts.length; i++)
                 for (String w : parts[i].substring(2).split(",")) BY_MEANING.put(parts[0] + "|" + key(w), parts[i].substring(0, 1));
         }
@@ -98,6 +103,17 @@ final class ShownNoun {
             if (g != null) return g;
         }
         return null;
+    }
+
+    /**
+     * Whether the noun, written without an article, may be more than one word or entry: der See and die See, das Tragen and
+     * die Tragen, der Dicke and die Dicke, der or das Blog.
+     */
+    static boolean several(String noun, Nouns nouns) {
+        if (SEVERAL.contains(noun)) return true;
+        if (nouns == null || noun.isEmpty() || !Character.isUpperCase(noun.charAt(0))) return false;
+        Nouns.Info n = nouns.lookup(noun), man = nouns.exact(noun + "r");
+        return n != null && !n.plural(noun) && n.articles().contains("/") || man != null && man.weak.equals(noun);
     }
 
     /** The typed German word is a country here (Polen: Poland), not its people (die Polen): it has no article. */

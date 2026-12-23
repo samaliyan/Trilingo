@@ -80,10 +80,11 @@ final class WordQuiz {
         List<String> seen = new ArrayList<>();
         for (Item it : pool) {
             if (out.size() >= n) break;
-            if (it.lang == Lang.FA || seen.contains(Notebook.Card.key(it.lang, it.word))) continue;
+            String key = it.lang.code + "|" + SameLetters.key(it.lang, it.word);
+            if (it.lang == Lang.FA || seen.contains(key)) continue;
             Question q = question(kind, it);
             if (q == null) continue;
-            seen.add(Notebook.Card.key(it.lang, it.word));
+            seen.add(key);
             out.add(q);
         }
         return out;

@@ -33,10 +33,34 @@ final class WordCheck {
     static final int OFFERED = 4;
 
     /**
-     * True when {@code first}, the service's first answer for one typed German or English word, is only a guess:
-     * no dictionary entry in it, and nothing built in knows the word.
+     * True when {@code first}, the service's first answer for one typed German or English word, is no meaning to show or
+     * to keep: nothing knows the word ({@link #unlisted}). MyMemory and the phone give one word without kinds or
+     * explanations for every word, right ones too (googeln, Mechatroniker): of theirs, only an answer that repeats the
+     * word or its sound (isch → Ish) says that they do not know it either.
      */
     static boolean notAWord(Lookup first, Resolver.Prepared prep, Lists lists) {
+        if (!unlisted(first, prep, lists)) return false;
+        String q = asTyped(first.query, prep);
+        return Services.NAMES[Services.GOOGLE].equals(first.service) || rudeAnswer(first, q)
+                || onlySound(first, q, lists.words(Lang.EN), lists.words(Lang.DE));
+    }
+
+    /**
+     * Outside the Translate page (a card's meaning looked up later, a word tapped in a text or a photo): no meaning to
+     * keep, for the text is given back, or it is what a service made of a word nothing knows (kumm: "come on"). Such a
+     * guess is shown only with a note that says so, and never saved.
+     */
+    static boolean noMeaning(Lookup l, Lists lists) {
+        return Answers.echoes(l) || unlisted(l, null, lists);
+    }
+
+    /** A guess that is worth to be shown with that note; one that says the word again, or its sound, is not. */
+    static boolean showsGuess(Lookup l, Lists lists) {
+        return !Answers.echoes(l) && unlisted(l, null, lists) && !notAWord(l, null, lists);
+    }
+
+    /** No dictionary entry comes with {@code first}, and nothing built in knows the one typed German or English word. */
+    static boolean unlisted(Lookup first, Resolver.Prepared prep, Lists lists) {
         if (first == null || lists == null || first.source == null || first.source == Lang.FA) return false;
         if (prep != null && (prep.split != null || prep.corrected || prep.number >= 0 || prep.decimal != null)) return false;
         String q = asTyped(first.query, prep);

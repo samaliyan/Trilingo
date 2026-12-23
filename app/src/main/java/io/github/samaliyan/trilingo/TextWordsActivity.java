@@ -521,8 +521,9 @@ public final class TextWordsActivity extends Activity {
                 for (String w : words) {
                     if (g != gen) return;
                     String m = "";
+                    Engine.How how = new Engine.How();
                     try {
-                        Lookup found = engine.translate(w, l, service, System.currentTimeMillis());
+                        Lookup found = engine.translate(w, l, service, System.currentTimeMillis(), how);
                         if (!LookupFlow.noMeaning(found)) m = Notebook.summary(found);
                         failures = 0;
                     } catch (Engine.Failure e) {
@@ -543,7 +544,8 @@ public final class TextWordsActivity extends Activity {
                             }
                             return;
                         }
-                        online.put(l.code + ":" + w, meaning);
+                        // (one that may be wrong still is shown, but a card gets its meaning later)
+                        if (!how.open) online.put(l.code + ":" + w, meaning);
                         TextView row = rows.get(w);
                         if (row != null) {
                             String said = Shown.meaning(meaning, l, store.shownTranslations());

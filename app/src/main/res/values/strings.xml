@@ -77,7 +77,13 @@
     <string name="last_part_known">The built-in dictionary has only a part of the word: %1$s.</string>
     <string name="error_service">The translation service did not answer.</string>
     <string name="error_service_hint">Try again in a moment. If it keeps happening, choose the other service in Settings.</string>
+    <!-- the service refuses because it was asked too often (http 429) -->
+    <string name="error_pause">The translation service asks for a short break.</string>
+    <string name="error_pause_hint">It got too many requests from your network. Try again in a few minutes, or choose the other service in Settings.</string>
     <string name="retry">Try again</string>
+    <!-- only one of the two translations is there; %1$s is the other language -->
+    <string name="half_waiting">The %1$s translation is on its way…</string>
+    <string name="half_missing">The %1$s translation did not come. Tap here to try again.</string>
     <string name="recent">Recent</string>
     <string name="recent_search">Search recent words</string>
     <string name="recent_search_close">Close the search</string>
@@ -236,7 +242,7 @@
     <string name="rm_note_plural">Plural is always die: %1$s</string>
     <string name="section_offline">Without internet</string>
     <string name="offline_translation">Translate without internet</string>
-    <string name="offline_hint">Used only when Google and MyMemory cannot be reached. Plainer than the online translation: one translation, no meanings.</string>
+    <string name="offline_hint">Used when Google and MyMemory do not answer, and shown first when they are slow. Plainer than the online translation: one translation, no meanings.</string>
     <string name="offline_not_yet">Not on this phone · German and Persian, about %1$d MB</string>
     <string name="offline_ready">On this phone · about %1$d MB · tap to delete</string>
     <string name="offline_downloading">Downloading… · tap to stop</string>
@@ -271,8 +277,14 @@
     <string name="offline_wifi">Download on Wi-Fi only</string>
     <string name="offline_wifi_hint">The models are about 60 MB.</string>
     <string name="offline_tip">Tip: download offline translation in Settings to translate without internet.</string>
+    <string name="stays_on_phone">This text stays on your phone: it was translated offline before.</string>
+    <string name="stays_on_phone_hint">Offline translation is not ready now, so there is no translation to show. The text is sent only if you ask for it.</string>
+    <string name="translate_online">Translate it online</string>
     <string name="via_on_device_stays">Translated on the phone (offline). Tap here to translate it online.</string>
-    <string name="via_on_device">Translated on the phone (offline). The online translation replaces it when you are back online.</string>
+    <string name="via_backup_again">Translated by %1$s, because Google did not answer. Tap here to ask Google again.</string>
+    <!-- said by a screen reader when the last part of a long text is translated -->
+    <string name="text_translated">The text is translated.</string>
+    <string name="via_on_device">Translated on the phone (offline). Look it up again later for the online translation.</string>
     <string name="section_learning">Learning</string>
     <string name="learning_in_me">Language, level and reminder</string>
     <string name="learning_in_me_hint">In Me: what you are learning, your level, the language of the explanations and the daily reminder</string>
@@ -321,7 +333,7 @@
     <string name="privacy_hint">What is sent over the internet, to whom and when</string>
     <string name="privacy_intro">Your saved words, history, progress and reader texts are kept on this phone. There is no account, no advertising and no analytics. To translate and to look things up, the app sends these over the internet:</string>
     <string name="privacy_translate">Text you translate → Google or MyMemory</string>
-    <string name="privacy_translate_text">What you type, say, scan, share, select in another app or open with the bubble goes to Google Translate. It goes to MyMemory if you choose that service, or when Google does not answer. While you type, a short pause is enough, and the first suggestion is looked up too. Words and sentences you tap in a text are sent in the same way.\n\nSaved words without a meaning, such as an imported list, are looked up there by the app itself.</string>
+    <string name="privacy_translate_text">What you type, say, scan, share, select in another app or open with the bubble goes to Google Translate. It goes to MyMemory if you choose that service, or when Google has not answered after a few seconds or asks for a break. A long text is sent whole, part by part. While you type, a short pause is enough, and the first suggestion is looked up too. Words and sentences you tap in a text are sent in the same way.\n\nSaved words without a meaning, such as an imported list, are looked up there by the app itself.</string>
     <string name="privacy_word">The word → dictionaries and picture sites</string>
     <string name="privacy_word_text">For meanings, examples, recordings and pictures, the word you look up or review goes to Wiktionary, Wikipedia, Wikimedia Commons, the Free Dictionary API, Tatoeba, ARASAAC, Pixabay and Unsplash. Once a day the word of the day is sent for its picture. You can turn off all pictures under Display.</string>
     <string name="privacy_check">A sentence you check → LanguageTool</string>
@@ -692,6 +704,10 @@
     <string name="word_saved_as_to">Saved to “%1$s”: %2$s</string>
     <string name="meaning_added">Meaning added to: %1$s</string>
     <string name="meaning_unsaved">Meaning removed. %1$s stays saved.</string>
+    <string name="star_off_title">Remove %1$s?</string>
+    <string name="star_off_more">This card has other meanings or text of yours too.</string>
+    <string name="star_off_meaning">Only this meaning: %1$s</string>
+    <string name="star_off_word">The whole word</string>
     <string name="saved_meaning_changed">The saved word has this meaning now</string>
     <string name="word_unsaved">Removed from saved words</string>
     <string name="bubble_unsaved">Removed from saved words. Tap the star again to put it back.</string>
@@ -1182,6 +1198,7 @@
     <string name="scan_translating_part">Translating… part %1$d of %2$d</string>
     <string name="scan_translated_so_far">%1$d of %2$d characters are translated.</string>
     <string name="scan_next_part">Translate the next part</string>
+    <string name="scan_part_missing">Where you see %1$s, a part is not translated yet.</string>
     <string name="widget_voice">Speak a word</string>
     <string name="widget_daily_desc">Word of the day: %1$s, %2$s</string>
     <string name="widget_review">Review saved words</string>

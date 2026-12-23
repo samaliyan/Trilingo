@@ -187,7 +187,7 @@ public final class SameLettersTest {
         Notebook.Card one = nb.get(Lang.DE, "das Leben");
         eq("das Leben", one.word, "under the article");
         eq(5, one.reps, "with the progress of the card reviewed more");
-        eq("life", one.back, "the meaning of the card under the article");
+        eq("life\nlife (dictionary)", one.back, "the meaning of the card under the article first, and the other's not lost");
         eq("Lektion 3", one.folder, "its folder");
         eq("Das Leben ist schön.", one.example, "an example from the other");
         eq(now, one.added, "saved on the earlier day");

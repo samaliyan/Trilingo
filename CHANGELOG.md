@@ -2,20 +2,31 @@
 
 ## 2.09 — 2026-12-23
 
+**Faster, also with a weak connection**
+- **Faster answers**: a translation no longer waits for something you do not need, and improvements come after it.
+- **When Google is slow**, your phone's own translation (if it is downloaded) comes after about two seconds and the second service after about three; Google's takes their place when it arrives.
+- **Half an answer is shown** instead of thrown away, and the app says what is missing. When Google asks for a break, the app leaves it alone for a while.
+- **On a slow network the right meaning still arrives**: a better answer takes the first one's place, also on a word you saved in between.
+- **Long texts are translated whole**, part by part, with their lines and paragraphs. If a part fails, the rest goes on; the gap is marked […] and only that part is asked again.
+- **A text you translated offline stays on your phone** until you tap "Translate it online", also when you share it again or restart the app.
+- **The old translation no longer looks like the new one**: it is dimmed until the new answer is there.
+- **Names and rare words from the second service** are shown and marked as a guess, also in stories and photos, no longer called "not a word"; Google's answer replaces them when you look the word up again.
+
 **Translate and Recent**
-- **Nouns typed small**: "wand", "frage" or "reise" now open as die Wand, die Frage, die Reise, with article, plural and picture, also offline. "stand" and "habe" stay verbs; with a capital it is always the noun.
-- **Two words, same letters**: one line under the word names the other one ("Also the past of winden", "Also a noun: der Stand"). Tap it to open it; each can be saved.
-- **Looked up in Persian, saved in German**: the star on خانه saves "das Haus", with its article, plural and exercises.
+- **Nouns typed small**: "wand", "frage" or "reise" now open as die Wand, die Frage, die Reise, with article, plural and picture, also offline. "stand" and "habe" stay verbs; with a capital it is always the noun. "deutschland", "iran" and "u-bahn" get their capital too.
+- **Two words, same letters**: one line under the word names the other one ("Also the past of winden", "Also a noun: der Stand"). Tap it to open it; each is a card of its own, like suchen and die Suche.
+- **Looked up in Persian, saved in German**: the star on کتاب saves "das Buch", with its article, plural and exercises.
 - **Sentences can be saved and shared**: a star for a translated sentence, and Share beside Copy.
 - **Recent finds old words again**: it can be searched, shows all the words it keeps, and stays where you were when you come back.
-- **A second meaning for a saved word**: save بانک and later نیمکت, and "die Bank" keeps both. The star is on only for a meaning you have saved.
+- **A second meaning for a saved word**: save بانک and later نیمکت, and "die Bank" keeps both. The star is on only for a meaning you have saved, and a second tap takes off only what it added. If there is more on the card, Trilingo asks first.
 - **The article that fits the meaning**: دریاچه is der See, دریا is die See; Polen, the country, has none.
 - **Another meaning for a saved word**: choose it under "Which meaning?" and Review asks that one. Your progress stays.
 - **Turning the phone keeps everything**: the word, your place on the page and what was open.
 - **Pictures no longer push the text away.** They name their author and licence, and you can turn them off under Display.
 - **One sound at a time**: a second tap stops a long text, and the app tells you when the phone has no voice for a language.
 - **The keyboard helps with sentences**: it suggests words from the second word on.
-- **About 240 more everyday words in the built-in dictionary**: Filiale, Beleg, montags, immer noch, umrühren, part-time, teaspoon, tell off and more.
+- **Right words for more than 500 Persian terms**: لثه is das Zahnfleisch (it was Kaugummi), بند کفش der Schnürsenkel (it was Spitze), خودنویس der Füller, شترمرغ ostrich (it was bouquet).
+- **Nearly 700 more words in the built-in dictionary**: Filiale, Kopftuch, montags, immer noch, sich verhalten, Erste Hilfe, part-time, teaspoon and more.
 
 **Reader**
 - **The whole text is shown**: short lines ("Nein", sagte sie.), lists, recipes, tables and opening times are no longer left out, and headlines stay in their place. Menus, cookie notices and page feet are left out better.
@@ -27,7 +38,7 @@
 - **Wrong language?** Change it in the text's menu.
 
 **A tapped word**
-- **The verb that is meant**: "kommt" or "an" in "Der Zug kommt um acht an" shows ankommen, and Save keeps that word. English: "lost" and "left" show lose and leave where they are verbs; "looking for" shows look for.
+- **The verb that is meant**: "kommt" or "an" in "Der Zug kommt um acht an" shows ankommen, "Das hängt von dir ab" abhängen, and Save keeps that word. English: "lost" and "left" show lose and leave where they are verbs; "looking for" shows look for.
 - **Stories**: the meaning the word has in this story comes first, other meanings below it.
 - **A word the dictionary does not have** no longer shows another word's meaning: Gesundheitsamt says "Contains: das Amt – office".
 - **Names are said to be names**, with the word below: Frau Klein, "As a word: klein – small". The share of words you know is counted better.
@@ -48,6 +59,7 @@
 - **English explained in English**: stories, phrases, conversations and examples are now translated into Persian, not into German. Saved phrases and story words get their Persian; what you wrote yourself, your folders and your reviews stay.
 - **Translations shown** now also counts for the word of the day, "Which meaning?", the word family, example sentences and words tapped in a text.
 - **Settings** starts with language, level and reminder, and stays where you were when you change theme, style or text size.
+- **Restoring a backup** keeps the words and meanings of both sides.
 - **Offline translation** says when it waits for Wi-Fi or for the internet; you can use mobile data instead, or stop.
 - **No weekly goal** until you set one. If you already work with a goal, it stays.
 

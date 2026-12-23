@@ -703,7 +703,7 @@ final class Reading {
         return sentenceRanges(text, max, null);
     }
 
-    private static final String ENDS = ".!?…", CLOSERS = "\"“”»«')]";
+    private static final String ENDS = ".!?؟…", CLOSERS = "\"“”»«')]";
     /** German short forms written with a full stop that do not end a sentence (lower case, without the stop). */
     private static final java.util.Set<String> GERMAN_SHORT = new java.util.HashSet<>(java.util.Arrays.asList(
             "abs", "abt", "allg", "bd", "bspw", "bsp", "bzgl", "bzw", "ca", "dipl", "dr", "ebd", "ehem", "evtl", "exkl",

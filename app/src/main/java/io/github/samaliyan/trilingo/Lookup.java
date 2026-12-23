@@ -139,7 +139,8 @@ final class Lookup {
 
     /** History key: same text (ignoring case, but for essen / Essen, and extra spaces) and same source language. */
     String key() {
-        return SameLetters.key(source, query) + "|" + source.code;
+        // (two letters that begin alike are two texts)
+        return SameLetters.key(source, query) + "|" + source.code + (LongText.kept(query) ? "|" + query.hashCode() : "");
     }
 
     // ------------------------------------------------------------------ JSON

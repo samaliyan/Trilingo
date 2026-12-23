@@ -35,7 +35,7 @@ final class SmallNouns {
      */
     private static final Set<String> NOUN = set("rede folge schloss verdienst stahl schütze zwang riss strich biss floh trieb schwamm "
             + "ritt maß pfiff bissen wende rast bremse hupe sperre verbot träne funke scheide matte taube ebene erwachsene erwachsener "
-            + "verwandte verletzte note rippe maler halter "
+            + "verwandte verletzte note rippe maler halter grille "
             // plurals: everyday ones beside a verb about as common, or beside the adjective they are made of
             + "beweise berge grüße küsse scheine sprachen wiesen verhöre verwandten platten ebenen erwachsenen verletzten feigen lichter "
             + "tauben schalen matten vereine uniformen stiere "
@@ -44,6 +44,10 @@ final class SmallNouns {
             + "licht kraft regen schal gen kapital uniform rücken haken knoten streifen posten fetzen schuld not mittel viertel abkommen anliegen "
             + "schmerzen ober mensch ei daten rahmen stier terminal medium senior link power "
             + "andenken krach waise vanille kardinal "
+            // or which is the word of a later level (klasse: great; wagen: to dare; rasen: to speed; ehe: before)
+            + "klasse wagen laden husten unternehmen schulden vergnügen wiedersehen versehen tropfen rasen schrecken lokal ehe weise "
+            // people whose name says more than its adjective (acquaintance, fiancée; not obdachlose: homeless)
+            + "bekannte verlobte geliebte "
             // and their plurals beside a verb few know (tränen: to water; quellen: to swell; zeugen: to father)
             + "diamanten perlen ketten quellen tränen funken zeugen mauern schultern federn betten listen krallen schichten reihen "
             + "herzen bomben rippen schlagzeilen");
@@ -73,6 +77,25 @@ final class SmallNouns {
         if (!Resolver.hasKind(n, "noun")) return null;
         if (NOUN.contains(q)) return c;
         return r.deDict.exact(q) == null && "noun".equals(kind(q, n, entry(r.verbReading(q)), entry(r.adjectiveBase(q)))) ? c : null;
+    }
+
+    /**
+     * A name or a word with a mark or more capitals that the dictionary writes only with its capital (deutschland →
+     * Deutschland, café → Café, e-mail → E-Mail, wc → WC), or null.
+     */
+    String name(String typed) {
+        String q = Text.clean(typed == null ? "" : typed);
+        if (r.deDict == null || q.length() < 2 || q.contains(" ") || !q.equals(q.toLowerCase(Locale.GERMAN)) || SMALL.contains(q)
+                || r.deDict.exact(q) != null) return null;
+        Dict.Entry e = r.deDict.find(q);
+        if (e == null || !e.word.equalsIgnoreCase(q) || r.verbReading(q) != null || r.adjectiveBase(q) != null) return null;
+        // (any other noun is for noun() to decide)
+        return Resolver.hasKind(e, "proper noun") || !q.matches("[a-zäöüß]+") || !e.word.equals(Compounds.capital(q)) ? e.word : null;
+    }
+
+    /** Whether the small word is meant though the word list writes these letters with a capital (blas: of blasen, not der Blas). */
+    boolean staysSmall(String typed) {
+        return SMALL.contains(Text.clean(typed == null ? "" : typed));
     }
 
     /**
@@ -153,7 +176,7 @@ final class SmallNouns {
             + "Habe Hast Aus Nichts Muss Lose Selbst Unter Male Erste Dritte Beste Alte Alt Fort Tief Jenseits Sowieso Näher Bleibe Gegenüber "
             + "Leisten Fang Wart Steig Schwere Melde Führe Normale Heil Nix Bete Füllen Lade Wehe Schneide Bot Reif Schenke Wuchs "
             + "Blonde Platt Greif Lache Borg Sang Weiche Bedacht Log Fraß Mithilfe Fix Jade Leiste Eigen Kotze Fülle Mobile Spare "
-            + "Ahne Rechte Erden Heiraten Foltern Nachfragen Dauern Breiten Tiefen Fernen Schauen Buchen Scheiden Engen Weiten");
+            + "Ahne Blas Rechte Scheiße Erden Heiraten Foltern Nachfragen Dauern Breiten Tiefen Fernen Schauen Buchen Scheiden Engen Weiten");
 
     /** No form of the small word they look like (Meister: not of meist), or of one nobody would think of (ihr last). */
     private static final Set<String> NO_FORM = set("meister schaden halter maler bäcker klassen note noten orangen jaden last");
@@ -173,19 +196,19 @@ final class SmallNouns {
     /** The other word with the letters of a German word: a tap on its line opens it. */
     static final class Other {
         final Kind kind;
-        /** The word named: the infinitive (winden), the noun (Stand; for a plural its singular), the small word itself. */
+        /**
+         * The word named, which a tap opens: the infinitive (winden), the noun (Stand; for a plural its singular: fragen,
+         * die Frage, a word the dictionary has), the small word itself.
+         */
         final String word;
-        /** The word looked up by a tap: as {@link #word}, but a plural as it is (Spiele). */
-        final String open;
         /** The noun's article ("der"), else "". */
         final String article;
         /** Its first meaning in the learner's language of explanations ("to wind"), or "" (not in the dictionary). */
         final String meaning;
 
-        Other(Kind kind, String word, String open, String article, String meaning) {
+        Other(Kind kind, String word, String article, String meaning) {
             this.kind = kind;
             this.word = word;
-            this.open = open;
             this.article = article;
             this.meaning = meaning;
         }
@@ -217,15 +240,15 @@ final class SmallNouns {
         if (own != null) {
             String pos = own.targets.get(Lang.EN).get(0).pos;
             return RARE.contains(q) ? null : new Other(pos.equals("verb") ? Kind.VERB : pos.equals("adjective") ? Kind.ADJECTIVE : Kind.WORD,
-                    q, q, "", meaning(own, pos, explain));
+                    q, "", meaning(own, pos, explain));
         }
         if (NO_FORM.contains(q)) return null;
         String v = r.verbReading(q), a = r.adjectiveBase(q);
         Dict.Entry verb = entry(v), adj = entry(a);
         Kind form = verb == null || RARE.contains(v) ? null : form(v, q, verb.rank);
         if (adj != null && Resolver.hasKind(adj, "adjective") && !RARE.contains(a) && (form == null || adj.rank < verb.rank))
-            return new Other(Kind.FORM, a, a, "", meaning(adj, "adjective", explain));
-        return form == null ? null : new Other(form, v, v, "", meaning(verb, "verb", explain));
+            return new Other(Kind.FORM, a, "", meaning(adj, "adjective", explain));
+        return form == null ? null : new Other(form, v, "", meaning(verb, "verb", explain));
     }
 
     private Other nounOf(String q, Lang explain) {
@@ -238,7 +261,7 @@ final class SmallNouns {
         Nouns.Info i = one == null || RARE.contains(one.word) || !Resolver.hasKind(one, "noun") ? null : r.nouns.exact(one.word);
         // (weißer: der Weiße, but "ein Weißer")
         if (i == null || n != null && r.deDict.exact(q) == null && (q.endsWith("er") || q.endsWith("es")) && r.adjectiveBase(q) != null) return null;
-        return new Other(n != null ? Kind.NOUN : Kind.PLURAL, one.word, c, i.articles(), meaning(one, "noun", explain));
+        return new Other(n != null ? Kind.NOUN : Kind.PLURAL, one.word, i.articles(), meaning(one, "noun", explain));
     }
 
     /** What form of the verb it is: PAST when it is one of its simple past only (wand), FORM, or null: none worth naming. */

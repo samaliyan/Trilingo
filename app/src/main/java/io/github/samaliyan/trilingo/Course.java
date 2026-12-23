@@ -201,6 +201,17 @@ final class Course {
         return !bare.equals(w) && w.startsWith("die ") && d != null && d.exact(bare) != null && ReviewModes.plural(bare, nouns) ? bare : w;
     }
 
+    /**
+     * The course's word of a saved card. The course has a noun of two genders once, without an article: a card "der See" is
+     * its See when it has the meaning taught there (دریاچه); die See (دریا) stays a word of its own.
+     */
+    static String courseWord(Notebook.Card c, Nouns nouns, Dict d) {
+        String w = courseWord(c.lang, c.word, nouns, d), bare = Notebook.bareNoun(c.lang, w);
+        Dict.Entry e = bare.equals(w) || d == null ? null : d.exact(bare);
+        List<Lookup.Sense> fa = e == null ? null : e.targets.get(Lang.FA);
+        return fa != null && !fa.isEmpty() && Notebook.means(c, fa.get(0).terms.get(0)) ? bare : w;
+    }
+
     /** The German noun written exactly so (not Kind for Kinder), when it has one gender; else null. */
     static Nouns.Info oneGender(Lang l, String word, Nouns nouns) {
         Nouns.Info n = l == Lang.DE && nouns != null && !word.isEmpty() && Character.isUpperCase(word.charAt(0)) ? nouns.exact(word) : null;
@@ -1084,8 +1095,12 @@ final class Course {
      */
     WordState candidate(Lang l, String word, String display, String back, boolean noun, boolean verb) {
         WordState s = state(l, word);
-        if (s != null) return s;
-        s = new WordState();
+        return s != null ? s : withPast(loose(l, word, display, back, noun, verb), kept(l, word));
+    }
+
+    /** A word asked for itself, whatever the course has under its letters ({@link LearnDay#own}). */
+    static WordState loose(Lang l, String word, String display, String back, boolean noun, boolean verb) {
+        WordState s = new WordState();
         s.lang = l;
         s.word = word;
         s.display = display;
@@ -1093,7 +1108,7 @@ final class Course {
         s.noun = noun;
         s.verb = verb;
         s.stage = 1;
-        return withPast(s, kept(l, word));
+        return s;
     }
 
     /**

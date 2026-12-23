@@ -41,16 +41,24 @@ final class Notebook {
         String example = "", exampleTr = "";
         /** The meaning is the page's, as it was saved from there: another one chosen there takes its place. */
         boolean paged;
-        /** Another meaning was added from its own page (Bank: بانک, then نیمکت): the star of each takes off only that one. */
-        boolean joined;
+        /**
+         * What the star of a Persian word wrote on the card, letter for letter: "bank\nبانک", then "bench\nنیمکت" as lines
+         * of their own. Only that is ever taken off again; all other text was there before, or is the learner's.
+         */
+        List<String> star = Collections.emptyList();
 
         String key() {
             return key(lang, word);
         }
 
-        /** Case does not count ("tisch" is Tisch), but for the German words that are two (essen, Essen). */
+        /**
+         * A German word keeps the capital it was saved with (fragen, Fragen), in other texts case does not count.
+         * {@link #get} knows the other spellings of a word (tisch, Tisch).
+         */
         static String key(Lang l, String w) {
-            return l.code + "|" + SameLetters.key(l, w);
+            String k = Text.key(w);
+            if (l == Lang.DE && !k.isEmpty() && k.indexOf(' ') < 0 && capital(Text.clean(w))) k = first(k, true);
+            return l.code + "|" + k;
         }
 
         boolean isNew() {
@@ -131,52 +139,134 @@ final class Notebook {
 
     /**
      * The word's card; a German noun with its article and without it ("der Tisch", "Tisch") are one word, and the
-     * card of either is found for both. Not a noun with another article: der See and die See are two. Else the card an
-     * older version saved as it was typed ("the dog", "Hilfe!"), for the word the page shows now (dog, Hilfe), and the
-     * card "dog" for "the dog", which Recent may still have.
+     * card of either is found for both. Not a noun with another article: der See and die See are two, and a card See may
+     * be either. Else the card an older version saved as it was typed (haus; "the dog", "Hilfe!"), for the word the page
+     * shows now (Haus, dog, Hilfe), and the card "dog" for "the dog", which Recent may still have. Not another word with
+     * the same letters: fragen, die Fragen.
      */
     Card get(Lang l, String word) {
-        Card c = own(l, word);
+        return find(l, word, false);
+    }
+
+    /**
+     * As {@link #get}, but only a card that is surely this word's: for See not that of der See, which may be the lake alone.
+     * What is saved, imported or read from a backup goes on such a card, else on one of its own.
+     */
+    Card strict(Lang l, String word) {
+        return find(l, word, true);
+    }
+
+    /**
+     * The card a word of the course is reviewed by. The course has one word where these letters are two here (Bitte, bitte;
+     * Fragen, fragen), and an older version had one card for both: the one spelled the other way is the word's when it has a
+     * meaning of the course's text {@code back}, else it is a word of its own.
+     */
+    Card taught(Lang l, String word, String back) {
+        Card c = get(l, word);
+        if (c != null || l != Lang.DE || back == null || SameLetters.two(word) || otherCase(word).equals(word)) return c;
+        c = get(l, otherCase(word));
+        if (c != null) for (String t : back.split("\n|" + TERMS)) if (!t.trim().isEmpty() && means(c, t.trim())) return c;
+        return null;
+    }
+
+    private Card find(Lang l, String word, boolean strict) {
+        Card c = own(l, word, strict);
         java.util.function.BiFunction<Lang, String, String> page = shown;
-        String w = c != null || word == null || page == null ? "" : Text.clean(page.apply(l, Text.clean(word)));
+        String w = c != null || word == null || page == null || apart(l, word) ? "" : Text.clean(page.apply(l, Text.clean(word)));
         if (w.isEmpty() || w.indexOf(' ') >= 0) return c;
-        c = own(l, w);
-        if (c != null) return c;
-        boolean noun = l == Lang.DE && Character.isUpperCase(w.charAt(0));
-        String key = SameLetters.key(l, w);
-        for (String a : l == Lang.EN ? TYPED_EN : noun ? TYPED_DE : TYPED) for (String m : MARKS) {
-            Card x = a.isEmpty() && m.isEmpty() ? null : cards.get(l.code + "|" + a + Text.key(w) + m);
-            if (x != null && SameLetters.key(l, page.apply(l, x.word)).equals(key)) return x;
+        // ("die Alte" is Alte, but not der Alte)
+        strict |= !bareNoun(l, word).equals(Text.clean(word));
+        c = own(l, w, strict);
+        if (c != null || strict && l == Lang.DE && several(w)) return c;
+        boolean noun = l == Lang.DE && capital(w);
+        String k = Text.key(w);
+        for (String a : l == Lang.EN ? TYPED_EN : noun ? TYPED_DE : TYPED) for (String m : MARKS) for (int big = 0; big < 2; big++) {
+            if (a.isEmpty() && m.isEmpty() || big == 1 && (l != Lang.DE || !a.isEmpty())) continue;
+            Card x = cards.get(l.code + "|" + a + (big == 1 ? first(k, true) : k) + m);
+            String is = x == null ? "" : Text.clean(page.apply(l, x.word));
+            if (x != null && Text.key(is).equals(k) && (l != Lang.DE || capital(is) == capital(w) || oneWord(w))) return x;
         }
         return null;
     }
 
     /** What the page shows for a text typed with an article or a mark ({@link Resolver#bare}); null until the dictionary is read. */
     static volatile java.util.function.BiFunction<Lang, String, String> shown;
+    /** The word lists, which tell two words with the same letters from two spellings of one ({@link #oneWord}); null until they are read. */
+    static volatile Resolver lists;
     private static final String[] TYPED = {""}, TYPED_EN = {"", "the "}, TYPED_DE = {"", "ein ", "eine ", "der ", "die ", "das "};
     private static final String[] MARKS = {"", "!", "?", ".", "؟"};
 
-    private Card own(Lang l, String word) {
+    private static boolean capital(String w) {
+        return !w.isEmpty() && Character.isUpperCase(w.charAt(0));
+    }
+
+    /** The word with its first letter as a capital, or small. */
+    private static String first(String w, boolean big) {
+        String a = w.substring(0, 1);
+        return (big ? a.toUpperCase(Locale.ROOT) : a.toLowerCase(Locale.ROOT)) + w.substring(1);
+    }
+
+    /** One word with its first letter the other way (haus, Haus); a text of several words as it is. */
+    static String otherCase(String word) {
+        String w = Text.clean(word);
+        return w.isEmpty() || w.indexOf(' ') >= 0 ? word : first(w, !capital(w));
+    }
+
+    /**
+     * Whether a German word is the same with the other first letter: haus, typed so in an older version, is Haus, and Kaufen,
+     * typed so, kaufen. Not where both are words: fragen (to ask) and Fragen (questions), sein and Sein, ei (oh) and Ei. A form
+     * of a verb or an adjective that nobody means who types it small is no word: schule is Schule ({@link SmallNouns}).
+     */
+    static boolean oneWord(String word) {
+        String small = first(word, false), big = first(word, true);
+        Resolver r = lists;
+        if (SameLetters.two(small)) return false;
+        if (r == null) return true;
+        if (r.deDict != null && r.deDict.exact(small) != null && r.deDict.exact(big) != null) return false;
+        return r.germanCase(small).equals(big) || r.germanCase(big).equals(small)
+                || r.deDict != null && r.deDict.exact(small) == null && big.equals(r.small.noun(small));
+    }
+
+    private Card own(Lang l, String word, boolean strict) {
         Card c = cards.get(Card.key(l, word));
         if (c != null || l != Lang.DE || word == null) return c;
         String w = Text.clean(word);
         int space = w.indexOf(' ');
+        if (w.isEmpty()) return null;
         if (space < 0) {
-            if (w.isEmpty() || !Character.isUpperCase(w.charAt(0))) return null;
+            c = cards.get(Card.key(l, first(w, !capital(w))));
+            if (c != null && oneWord(w)) return c;
+            if (!capital(w) || strict && several(w)) return null;
             for (String a : ARTICLES) {
                 c = cards.get(Card.key(l, a + w));
-                if (c != null) return c;
+                if (c != null && !(strict && apart(l, c.word))) return c;
             }
             return null;
         }
-        String bare = w.substring(space + 1);
-        if (bare.isEmpty() || bare.indexOf(' ') >= 0 || !Character.isUpperCase(bare.charAt(0))) return null;
-        for (String a : ARTICLES) if (w.regionMatches(true, 0, a, 0, space + 1) && a.length() == space + 1) {
-            c = cards.get(Card.key(l, bare));
-            // the card is a noun's: das Schwimmen is not the card of schwimmen
-            return c != null && !c.word.isEmpty() && Character.isUpperCase(c.word.charAt(0)) ? c : null;
-        }
-        return null;
+        String bare = bareNoun(l, w);
+        if (bare.equals(w) || apart(l, w)) return null;
+        c = cards.get(Card.key(l, bare));
+        if (c != null || lists == null) return c;
+        // (das Schwimmen is not the card of schwimmen)
+        c = cards.get(Card.key(l, first(bare, false)));
+        return c != null && oneWord(bare) ? c : null;
+    }
+
+    /** Whether the noun is another word with another article (der See, die See), so that a card without one may be either. */
+    static boolean several(String noun) {
+        Resolver r = lists;
+        return ShownNoun.several(noun, r == null ? null : r.nouns);
+    }
+
+    /** Whether a noun with this article is not simply the noun: {@link #several}, or der Alte beside die Alte, the one in the list. */
+    private static boolean apart(Lang l, String word) {
+        String bare = bareNoun(l, word), w = Text.clean(word);
+        if (bare.equals(w)) return false;
+        if (several(bare)) return true;
+        Resolver r = lists;
+        Nouns.Info n = r == null || r.nouns == null || !bare.endsWith("e") ? null : r.nouns.exact(bare);
+        return n != null && n.noun.equals(bare) && !n.articles().contains(w.substring(0, 3).toLowerCase(Locale.ROOT))
+                && r.adjectiveBase(first(bare, false)) != null;
     }
 
     private static final String[] ARTICLES = {"der ", "die ", "das "};
@@ -189,10 +279,11 @@ final class Notebook {
         return a.equalsIgnoreCase("der") || a.equalsIgnoreCase("die") || a.equalsIgnoreCase("das") ? w.substring(4) : w;
     }
 
-    /** The key a word has here: its card's own ("Tisch" for "der Tisch" when Tisch is the card), else the word's. */
+    /** The key a word has here: its card's own ("Tisch" for "der Tisch" when Tisch is the card), else the word's (one for haus, Haus). */
     private String keyOf(Lang l, String word) {
         Card c = get(l, word);
-        return c == null ? Card.key(l, word) : c.key();
+        String w = c != null || l != Lang.DE ? "" : Text.clean(word);
+        return c != null ? c.key() : Card.key(l, !w.isEmpty() && w.indexOf(' ') < 0 && oneWord(w) ? first(w, true) : word);
     }
 
     boolean isSaved(Lang l, String word) {
@@ -200,14 +291,53 @@ final class Notebook {
         return c != null && c.saved;
     }
 
-    /** As {@link #save(Lang, String, String, String, long)}, from the page of the word: see {@link #choose}. */
+    /** Whether the word itself is saved ({@link #strict}): not See by the card of der See. */
+    boolean keeps(Lang l, String word) {
+        Card c = strict(l, word);
+        return c != null && c.saved;
+    }
+
+    /**
+     * Saves what the star of a page stands for. A word that has a card already (reviewed, or taken off before) gets that
+     * one back with the text it had; a Persian word's meaning comes to it when it is not there.
+     */
     Card savePage(SaveAs as, String folder, long now) {
-        Card c = save(as.lang, as.word, as.back, folder, now);
-        if (!c.paged) {
+        Card c = card(as);
+        // (polen, saved so with the learner's own text, for لهستان: the card of the word all the same, which gets the meaning)
+        if (c == null || as.persian.isEmpty()) c = strict(as.lang, as.word);
+        boolean fresh = c == null || c.back.trim().isEmpty() || c.paged && c.star.isEmpty() && as.persian.isEmpty();
+        if (fresh) {
+            c = cardFor(as.lang, c == null ? as.word : c.word, as.back, now);
             c.paged = true;
-            save();
+            if (!as.persian.isEmpty()) c.star = Collections.singletonList(as.back);
+        } else if (!means(c, as.persian.isEmpty() ? WordQuiz.shown(as.back).split(TERMS)[0] : as.persian)) {
+            add(c, as.back);                    // (the page's meaning now, on a card that has another one)
         }
-        return c;
+        // (a star has no folder to give: a word saved before, for another meaning, stays in its own)
+        return keep(c, c.saved && folder.isEmpty() ? c.folder : folder, now);
+    }
+
+    /**
+     * The card the star of a lookup stands for, saved or not; null for none. A noun that is another word with another article
+     * has a card for each: one without an article is its card only when it has this meaning.
+     */
+    private Card card(SaveAs as) {
+        Card c = get(as.lang, as.word);
+        if (as.persian.isEmpty()) {
+            // (die Alte before der Alte, which the page of Alte is not about)
+            Card own = strict(as.lang, as.word);
+            return own == null ? c : own;
+        }
+        if (as.lang != Lang.DE) return c;
+        String bare = bareNoun(Lang.DE, as.word);
+        if (!several(bare) && !apart(as.lang, as.word) || c != null && Card.key(c.lang, c.word).equals(Card.key(as.lang, as.word))) return c;
+        for (String w : new String[]{bare, first(bare, false), ARTICLES[0] + bare, ARTICLES[1] + bare, ARTICLES[2] + bare}) {
+            // (die See has its own article: der See is another word, whatever its card says)
+            if (!bare.equals(as.word) && w.indexOf(' ') > 0) continue;
+            c = cards.get(Card.key(Lang.DE, w));
+            if (c != null && means(c, as.persian) && (capital(w) || w.indexOf(' ') > 0 || oneWord(bare))) return c;
+        }
+        return null;
     }
 
     /**
@@ -215,150 +345,215 @@ final class Notebook {
      * بانک is not yet saved for نیمکت.
      */
     boolean has(SaveAs as) {
-        Card c = get(as.lang, as.word);
-        return c != null && c.saved && (as.persian.isEmpty() || line(c.back, as.persian, "[,;/\u060C\u061B()=:\u00B7|]") >= 0);
+        Card c = card(as);
+        return c != null && c.saved && (as.persian.isEmpty() || means(c, as.persian));
     }
 
     /** Whether the word of a lookup is saved, but not with this meaning yet: its star adds it ({@link #addMeaning}). */
     boolean lacks(SaveAs as) {
-        return isSaved(as.lang, as.word) && !has(as);
+        Card c = card(as);
+        return c != null && c.saved && !as.persian.isEmpty() && !means(c, as.persian);
     }
 
     /**
-     * Another meaning for a saved word, after those its card has: "bank, bench / بانک، نیمکت". Its reviews, folder and
-     * example stay, and so does what the learner wrote (the new meaning gets lines of its own under it).
+     * Another meaning for a saved word, in lines of its own under what its card has: "bank / بانک / bench / نیمکت". The
+     * text that was there stays letter for letter, as do its reviews, folder and example.
      */
     void addMeaning(SaveAs as) {
-        Card c = get(as.lang, as.word);
-        if (c == null || !c.saved || has(as)) return;
-        c.back = c.back.trim().isEmpty() ? as.back : joined(c, as);
-        c.joined = true;
+        if (!lacks(as)) return;
+        add(card(as), as.back);
         save();
     }
 
-    /** One list of terms on a line of a card's back. */
-    private static final String TERM_ENDS = "\\s*[,;/\u060C\u061B]\\s*";
-
-    private static String[] terms(String line) {
-        return line.trim().split(TERM_ENDS);
+    private static void add(Card c, String lines) {
+        c.back = c.back.isEmpty() ? lines : c.back + "\n" + lines;
+        List<String> all = new ArrayList<>(c.star);
+        all.remove(lines);
+        all.add(lines);
+        c.star = all;
     }
 
-    private static String joined(Card c, SaveAs as) {
-        int cut = as.back.lastIndexOf('\n');
-        String other = cut < 0 ? "" : as.back.substring(0, cut);
-        String[] lines = c.back.split("\n");
-        int n = lines.length;
-        // the page's own two lists take one word more; a sentence, or a meaning written otherwise, is not taken apart
-        if (c.paged && n == (other.isEmpty() ? 1 : 2) && terms(as.persian).length == 1 && terms(other).length == 1
-                && Text.hasPersian(lines[n - 1]) && (n == 1 || !Text.hasPersian(lines[0]))) {
-            boolean there = false;
-            if (n == 2) for (String t : terms(lines[0])) there |= fold(t).equals(fold(other));
-            return (n == 1 ? "" : lines[0] + (there ? "" : ", " + other) + "\n") + lines[n - 1] + "\u060C " + as.persian;
-        }
-        return c.back + "\n" + as.back;
+    /** Where the lines stand on a card's back, just as the star wrote them (the last place); -1: not any more. */
+    private static int at(String back, String lines) {
+        return ("\n" + back + "\n").lastIndexOf("\n" + lines + "\n");
     }
 
-    /** The line of a card's back with this Persian meaning, alone or as one of a list ({@code ends} between them); -1 for none. */
-    private static int line(String back, String persian, String ends) {
-        String[] lines = back.split("\n");
-        String p = fold(Text.clean(persian));
-        for (int i = 0; i < lines.length; i++) {
-            if (fold(Text.clean(lines[i])).equals(p)) return i;
-            if (Text.hasPersian(lines[i])) for (String t : lines[i].split(ends)) if (fold(t.trim()).equals(p)) return i;
+    /** The back without the lines, and as it was before they came. */
+    private static String without(String back, String lines) {
+        int i = at(back, lines), end = i + lines.length();
+        if (i < 0) return back;
+        return i > 0 ? back.substring(0, i - 1) + back.substring(end) : end < back.length() ? back.substring(end + 1) : "";
+    }
+
+    /** What stands on a card besides the star's lines: the page's own text, or the learner's. */
+    static String rest(Card c) {
+        String b = c.back;
+        for (String lines : c.star) b = without(b, lines);
+        return b;
+    }
+
+    /** The meaning a card is asked by: its own text comes before what the star added later. */
+    static String asked(Card c) {
+        String own = c.star.isEmpty() ? c.back : rest(c);
+        return own.trim().isEmpty() ? c.back : own;
+    }
+
+    /** One list of terms on a line of a card's back; {@link #PARTS} also takes brackets and "=" apart, as learners write them. */
+    private static final String TERMS = "[,;/\u060C\u061B]", PARTS = "[,;/\u060C\u061B()=:\u00B7|]";
+
+    /** Persian as the dictionary finds it: این طور is این‌طور, قبلا is قبلاً, اخر is آخر. Other texts by their letters. */
+    static String plain(String s) {
+        return Text.hasPersian(s) ? Dict.persianKey(s).replace(" ", "").replace('آ', 'ا').toLowerCase(Locale.ROOT) : Text.key(s);
+    }
+
+    /** Whether the card has this Persian meaning: on a line of its own, or as one of a list. */
+    static boolean means(Card c, String persian) {
+        String p = plain(persian);
+        for (String lines : c.star) if (at(c.back, lines) >= 0 && saysLast(lines, p)) return true;
+        for (String line : c.back.split("\n")) {
+            if (plain(line).equals(p)) return true;
+            if (Text.hasPersian(line)) for (String ends : new String[]{TERMS, PARTS}) for (String t : line.split(ends)) if (plain(t).equals(p)) return true;
         }
-        return -1;
+        return false;
+    }
+
+    /** Whether the star's lines are the ones of this Persian text ({@code p}: {@link #plain}), which stands last. */
+    private static boolean saysLast(String lines, String p) {
+        for (int i = -1; ; ) {
+            if (plain(lines.substring(i + 1)).equals(p)) return true;
+            i = lines.indexOf('\n', i + 1);
+            if (i < 0) return false;
+        }
+    }
+
+    /** The lines the star of this lookup added, when they still stand on the card as it wrote them; else null. */
+    private static String linesOf(Card c, SaveAs as) {
+        for (String lines : c.star)
+            if (at(c.back, lines) >= 0 && (as.persian.isEmpty() ? lines.equals(as.back) : saysLast(lines, plain(as.persian)))) return lines;
+        return null;
+    }
+
+    /** What a tap on a star that is on does: takes the word off, or its meaning; or asks, with or without the meaning to choose. */
+    enum Off { WORD, MEANING, ASK, ASK_WORD }
+
+    /**
+     * The word goes at once only when its card has nothing but the meaning of this lookup. Another meaning, or text of the
+     * learner: the learner is asked. The meaning can be taken off alone when the star itself wrote it.
+     */
+    Off off(SaveAs as) {
+        Card c = card(as);
+        if (c == null || c.back.trim().isEmpty() || plain(c.back).equals(plain(as.back))) {
+            // (a word saved without a meaning, which the star gave it: it stays, as it was)
+            return c != null && !c.paged && linesOf(c, as) != null && rest(c).trim().isEmpty() ? Off.MEANING : Off.WORD;
+        }
+        List<String> stars = new ArrayList<>();
+        for (String lines : c.star) if (at(c.back, lines) >= 0) stars.add(lines);
+        boolean bare = rest(c).trim().isEmpty();
+        if (as.persian.isEmpty()) return c.paged && (stars.isEmpty() || bare && stars.size() == 1) ? Off.WORD : Off.ASK_WORD;
+        if (linesOf(c, as) != null) return !bare ? Off.ASK : stars.size() > 1 ? Off.ASK : c.paged ? Off.WORD : Off.MEANING;
+        // the page's own text with this one Persian meaning, or the Persian alone
+        String fa = "";
+        for (String line : c.back.split("\n")) if (Text.hasPersian(line)) fa += line;
+        return plain(fa).equals(plain(as.persian)) && (c.paged && stars.isEmpty() || fa.equals(c.back)) ? Off.WORD : Off.ASK_WORD;
     }
 
     /** What {@link #takeMeaning} did, for {@link #giveBack}. */
     static final class Meaning {
         final Card card;
         private final String before, after;
+        private final List<String> star;
 
-        Meaning(Card card, String before, String after) {
+        Meaning(Card card, String before, List<String> star, String after) {
             this.card = card;
             this.before = before;
+            this.star = star;
             this.after = after;
         }
     }
 
     /**
-     * Takes one meaning off a card that got several of them from their own pages, with its English when that stands at
-     * the same place of the list; the card stays saved. Null when the word has no other such meaning: then the star
-     * takes the whole word off ({@link #remove}).
+     * Takes the lines off that the star of this lookup added; all else on the card stays letter for letter. Null, and nothing
+     * done, when they do not stand there as they were added (edited by hand): nothing is guessed.
      */
     Meaning takeMeaning(SaveAs as) {
-        Card c = get(as.lang, as.word);
-        if (c == null || !c.saved || !c.joined || as.persian.isEmpty()) return null;
-        int at = line(c.back, as.persian, TERM_ENDS);
-        if (at < 0) return null;
-        List<String> lines = new ArrayList<>(java.util.Arrays.asList(c.back.split("\n")));
-        String p = fold(Text.clean(as.persian));
-        boolean list = !fold(Text.clean(lines.get(at))).equals(p), other = at > 0 && !Text.hasPersian(lines.get(at - 1));
-        if (list) {
-            List<String> fa = new ArrayList<>(java.util.Arrays.asList(terms(lines.get(at))));
-            int k = 0;
-            while (!fold(fa.get(k)).equals(p)) k++;
-            if (other) {
-                List<String> en = new ArrayList<>(java.util.Arrays.asList(terms(lines.get(at - 1))));
-                if (en.size() == fa.size()) {
-                    en.remove(k);
-                    lines.set(at - 1, String.join(", ", en));
-                }
-            }
-            fa.remove(k);
-            lines.set(at, String.join("\u060C ", fa));
-        } else {
-            lines.remove(at);
-            if (other) lines.remove(at - 1);
-        }
-        String rest = String.join("\n", lines);
-        if (!Text.hasPersian(rest)) return null;
-        Meaning m = new Meaning(c, c.back, rest);
-        c.back = rest;
+        Card c = card(as);
+        String lines = c == null || !c.saved ? null : linesOf(c, as);
+        if (lines == null) return null;
+        Meaning m = new Meaning(c, c.back, c.star, without(c.back, lines));
+        List<String> left = new ArrayList<>(c.star);
+        left.remove(lines);
+        c.back = m.after;
+        c.star = left;
         save();
         return m;
     }
 
-    /** Undoes {@link #takeMeaning}; not when the card was removed or its meaning changed meanwhile. */
-    void giveBack(Meaning m) {
-        if (cards.get(m.card.key()) != m.card || !m.card.back.equals(m.after)) return;
+    /** Undoes {@link #takeMeaning}; not (false) when the card was removed or its meaning changed meanwhile. */
+    boolean giveBack(Meaning m) {
+        if (cards.get(m.card.key()) != m.card || !m.card.back.equals(m.after)) return false;
         m.card.back = m.before;
+        m.card.star = m.star;
         save();
+        return true;
+    }
+
+    /**
+     * The whole word of a star taken off, for {@link #undoRemove}. A card that stays for its reviews says again what it said
+     * before the star added this lookup's meaning.
+     */
+    Removed remove(SaveAs as, long now) {
+        Card c = card(as);
+        if (c == null) return null;
+        String lines = linesOf(c, as), before = c.back;
+        List<String> star = c.star;
+        Removed r = remove(c, now);
+        if (lines != null && !without(before, lines).trim().isEmpty()) {
+            List<String> left = new ArrayList<>(star);
+            left.remove(lines);
+            c.back = without(before, lines);
+            c.star = left;
+        }
+        r.text = new Meaning(c, before, star, c.back);
+        save();
+        return r;
     }
 
     /**
      * Another meaning was chosen for a saved word on its page: the card asks that one from now on, its reviews and
-     * folder stay. Not when the learner wrote the meaning, or it came with the word from elsewhere (a lesson, an
-     * import): then the card has none of the page's own ({@code shown}: the one the page had until now).
+     * folder stay, and so do several meanings the learner added with the star. Not when the learner wrote the meaning, or
+     * it came with the word from elsewhere (a lesson, an import): then the card has none of the page's own ({@code shown}:
+     * the one the page had until now).
      */
     boolean choose(Lang l, String word, String shown, String back) {
         Card c = get(l, word);
         if (c == null || !c.saved || back.isEmpty() || back.equals(c.back)) return false;
-        if (c.joined && c.paged) {
-            // it has several from their own pages: the chosen one comes to them
-            String fa = WordQuiz.shown(back);
-            if (line(c.back, fa, TERM_ENDS) >= 0 || line(c.back, terms(fa)[0], TERM_ENDS) >= 0) return false;
-            c.back = c.back + "\n" + back;
-            save();
-            return true;
-        }
-        if (!c.paged && !c.back.isEmpty() && !c.back.equals(shown)) return false;
-        c.back = back;
+        String own = rest(c), fa = WordQuiz.shown(back);
+        if (!c.paged && !own.trim().isEmpty() && !own.equals(shown)) return false;
+        List<String> stars = new ArrayList<>();
+        for (String lines : c.star) if (at(c.back, lines) >= 0) stars.add(lines);
+        if (own.trim().isEmpty() && stars.size() == 1) stars.clear();            // its one meaning: the chosen one instead
+        for (String lines : stars) if (saysLast(lines, plain(fa)) || saysLast(lines, plain(fa.split(TERMS)[0]))) return false;
+        c.back = stars.isEmpty() ? back : back + "\n" + String.join("\n", stars);
+        c.star = stars;
         c.paged = true;
-        c.joined = false;
         save();
         return true;
     }
 
     /** Saves (or updates) a word with its translation summary in a folder ("" = no folder). */
     Card save(Lang l, String word, String back, String folder, long now) {
-        Card before = get(l, word);
-        if (before == null || !before.saved) {
-            progress.add(now, Progress.SAVED, 1);
-            savedOn.put(keyOf(l, word), Progress.day(now));
-        }
         Card c = cardFor(l, word, back, now);
-        respell(c, word);
+        // (a noun typed small keeps the capital its card has)
+        if (l != Lang.DE || capital(Text.clean(word)) || !capital(c.word)) respell(c, word);
+        return keep(c, folder, now);
+    }
+
+    /** The card saved, in the folder; a word that was not saved counts as a new one of today. */
+    private Card keep(Card c, String folder, long now) {
+        if (!c.saved) {
+            progress.add(now, Progress.SAVED, 1);
+            savedOn.put(c.key(), Progress.day(now));
+        }
         c.saved = true;
         c.folder = folderFor(folder);
         if (!c.folder.isEmpty() && !folders.contains(c.folder)) folders.add(c.folder);
@@ -367,8 +562,14 @@ final class Notebook {
     }
 
     /** The spelling chosen now ("Tisch", not an earlier "tisch"); with or without the article a card stays as it is. */
-    private static void respell(Card c, String word) {
-        if (Card.key(c.lang, word).equals(c.key())) c.word = Text.clean(word);
+    private void respell(Card c, String word) {
+        String w = Text.clean(word), old = c.key();
+        if (!Text.key(w).equals(Text.key(c.word)) || w.equals(c.word)) return;
+        cards.remove(old);
+        c.word = w;
+        cards.put(c.key(), c);
+        Long on = savedOn.remove(old);
+        if (on != null) savedOn.put(c.key(), on);
     }
 
     /**
@@ -393,8 +594,9 @@ final class Notebook {
     /**
      * Makes the cards of {@code from} and {@code into}, two spellings of one word ("Leben" and "das Leben"), one card
      * under {@code into}: the review progress of the one reviewed more, saved when either was, with the saved one's
-     * folder and the meaning and example of {@code into} where it has them. Only {@link #rename} when {@code into}
-     * has no card. {@code write}: the file is written now. Returns whether anything changed.
+     * folder, the meaning of {@code into} with what the other one has besides ({@link #join}), and its example. Only
+     * {@link #rename} when {@code into} has no card. {@code write}: the file is written now. Returns whether anything
+     * changed.
      */
     boolean merge(Lang l, String from, String into, boolean write) {
         Card a = cards.get(Card.key(l, from)), b = cards.get(Card.key(l, into));
@@ -402,9 +604,10 @@ final class Notebook {
         if (b == null) return rename(l, from, into, write);
         Card keep = a.reps > b.reps ? a : b, other = keep == a ? b : a;
         String folder = b.saved || !a.saved ? (b.folder.isEmpty() ? a.folder : b.folder) : a.folder;
-        String back = b.back != null && !b.back.trim().isEmpty() ? b.back : a.back;
-        boolean paged = (b.back != null && !b.back.trim().isEmpty() ? b : a).paged;
-        boolean joined = (b.back != null && !b.back.trim().isEmpty() ? b : a).joined;
+        Card both = new Card();
+        both.back = "";
+        join(both, b);
+        join(both, a);
         String example = !b.example.isEmpty() ? b.example : a.example, exampleTr = !b.example.isEmpty() ? b.exampleTr : a.exampleTr;
         boolean saved = a.saved || b.saved;
         Long onA = savedOn.remove(a.key()), onB = savedOn.remove(b.key());
@@ -413,9 +616,9 @@ final class Notebook {
         keep.word = Text.clean(into);
         keep.saved = saved;
         keep.folder = folder == null ? "" : folder;
-        keep.back = back == null ? "" : back;
-        keep.paged = paged;
-        keep.joined = joined;
+        keep.back = both.back;
+        keep.paged = both.paged;
+        keep.star = both.star;
         keep.example = example;
         keep.exampleTr = exampleTr;
         keep.added = Math.min(keep.added, other.added);
@@ -448,6 +651,7 @@ final class Notebook {
         final String folder;
         final Long savedOnDay;
         final long at;
+        private Meaning text;                   // what the card said, when the star took its meaning off with the word
 
         Removed(Card card, boolean wasSaved, boolean uncounted, boolean dropped, Long savedOnDay, long at) {
             this.card = card;
@@ -504,8 +708,11 @@ final class Notebook {
         String b = back == null ? "" : back.trim();
         if (c == null || b.isEmpty() || b.equals(c.back)) return false;
         c.back = b;
-        c.paged = false;
-        c.joined = false;
+        // the star's lines that the learner left as they were can still be taken off alone
+        List<String> left = new ArrayList<>();
+        for (String lines : c.star) if (at(b, lines) >= 0) left.add(lines);
+        c.star = left;
+        c.paged = !left.isEmpty() && rest(c).trim().isEmpty();
         save();
         return true;
     }
@@ -513,6 +720,12 @@ final class Notebook {
     private Removed remove(Lang l, String word, long now, boolean write) {
         Card c = get(l, word);
         if (c == null) return null;
+        Removed r = remove(c, now);
+        if (write) save();
+        return r;
+    }
+
+    private Removed remove(Card c, long now) {
         // a word saved today and taken back is no new word of today (a star tapped twice counts once at most)
         long today = Progress.day(now);
         Long on = savedOn.remove(c.key());
@@ -522,7 +735,6 @@ final class Notebook {
         Removed r = new Removed(c, c.saved, uncounted, c.reps == 0, on, now);
         c.saved = false;
         if (c.reps == 0) cards.remove(c.key());
-        if (write) save();
         return r;
     }
 
@@ -549,6 +761,10 @@ final class Notebook {
             if (now == null) cards.put(c.key(), c);
             c.saved = r.wasSaved;
             c.folder = r.folder;
+            if (r.text != null && c.back.equals(r.text.after)) {
+                c.back = r.text.before;
+                c.star = r.text.star;
+            }
             now = c;
         }
         if (now.saved && !now.folder.isEmpty() && !folders.contains(now.folder)) folders.add(now.folder);
@@ -558,7 +774,7 @@ final class Notebook {
     }
 
     private Card cardFor(Lang l, String word, String back, long now) {
-        Card c = get(l, word);
+        Card c = strict(l, word);
         if (c == null) {
             c = new Card();
             c.lang = l;
@@ -571,7 +787,7 @@ final class Notebook {
         if (back != null && !back.isEmpty()) {
             c.back = back;
             c.paged = false;
-            c.joined = false;
+            c.star = Collections.emptyList();
         }
         if (c.back == null) c.back = "";
         return c;
@@ -646,7 +862,7 @@ final class Notebook {
         int added = 0;
         for (int i = 0; i < words.size(); i++) {
             String w = words.get(i);
-            if (isSaved(l, w)) continue;
+            if (keeps(l, w)) continue;
             Card c = cardFor(l, w, back.apply(w), now - i);       // keeps the text's order among "newest first"
             respell(c, w);
             c.saved = true;
@@ -726,7 +942,8 @@ final class Notebook {
 
     /**
      * Adds a backup's words: missing words are added, a word both have keeps the one with more review
-     * progress, and is saved when either is. Returns the number of words that are saved now and were not
+     * progress and the meanings of both ({@link #join}), and is saved when either is. Two spellings become one card only
+     * where they are surely one word and the backup has not both. Returns the number of words that are saved now and were not
      * before (the review progress of words that were only looked up is merged too, but not counted).
      */
     int merge(String json) {
@@ -741,44 +958,110 @@ final class Notebook {
             else if (!have.equals(f)) sameFolder.put(f, have);
         }
         progress.merge(other.progress);             // the days learned (streak, charts)
+        java.util.Set<String> here = new java.util.HashSet<>(cards.keySet());
         for (Card o : other.cards.values()) {
             String mapped = sameFolder.get(o.folder);
             if (mapped == null && !o.folder.isEmpty() && !folders.contains(o.folder)) mapped = folderNamed(o.folder);
             if (mapped != null) o.folder = mapped;
-            Card c = get(o.lang, o.word);
+            Card c = cards.get(o.key());
+            // (before the word lists are read nothing tells whether two spellings are one word: two cards then)
+            if (c == null && (o.lang != Lang.DE || lists != null)) c = strict(o.lang, o.word);
+            if (c != null && !c.key().equals(o.key()) && (!here.contains(c.key()) || other.cards.containsKey(c.key()))) c = null;
             if (c == null) {
                 cards.put(o.key(), o);
                 if (o.saved) added++;
                 continue;
             }
-            if (o.reps > c.reps) {
-                c.due = o.due;
-                c.interval = o.interval;
-                c.reps = o.reps;
-                c.lapses = o.lapses;
-                c.stability = o.stability;
-                c.difficulty = o.difficulty;
-                c.last = o.last;
-            }
-            if (o.saved && !c.saved) {
-                added++;
-                c.saved = true;
-                c.folder = o.folder;
-            }
-            if (c.back.isEmpty()) {
-                c.back = o.back;
-                c.paged = o.paged;
-                c.joined = o.joined;
-            }
-            if (c.example.isEmpty()) {
-                c.example = o.example;
-                c.exampleTr = o.exampleTr;
-            }
-            if (c.folder.isEmpty() && c.saved) c.folder = o.folder;
-            if (o.added > 0 && (c.added == 0 || o.added < c.added)) c.added = o.added;
+            if (o.saved && !c.saved) added++;
+            unite(c, o);
         }
         save();
         return added;
+    }
+
+    /** Two cards of one word, read from two files, as one ({@code c}): nothing that is on either gets lost. */
+    private static void unite(Card c, Card o) {
+        if (o.reps > c.reps) {
+            c.due = o.due;
+            c.interval = o.interval;
+            c.reps = o.reps;
+            c.lapses = o.lapses;
+            c.stability = o.stability;
+            c.difficulty = o.difficulty;
+            c.last = o.last;
+        }
+        if (o.saved && !c.saved) {
+            c.saved = true;
+            c.folder = o.folder;
+        }
+        join(c, o);
+        if (c.example.isEmpty()) {
+            c.example = o.example;
+            c.exampleTr = o.exampleTr;
+        }
+        if (c.folder.isEmpty() && c.saved) c.folder = o.folder;
+        if (o.added > 0 && (c.added == 0 || o.added < c.added)) c.added = o.added;
+    }
+
+    /** The meanings of {@code o} come to {@code c}, a card of the same word: those it has not yet, in lines of their own. */
+    private static void join(Card c, Card o) {
+        String theirs = o.back == null ? "" : o.back;
+        if (c.back.trim().isEmpty() || c.paged && within(c.back, theirs) && !c.back.equals(theirs)) {
+            // (the page's own text, all of which the other one has too)
+            if (theirs.trim().isEmpty()) return;
+            c.back = theirs;
+            c.paged = o.paged;
+            c.star = o.star;
+            return;
+        }
+        if (c.back.equals(theirs) && c.star.isEmpty() && !c.paged) {
+            // (what the star wrote, which a round through an older version forgets)
+            c.star = o.star;
+            c.paged = o.paged;
+        }
+        if (within(theirs, c.back)) return;
+        for (String lines : o.star)
+            if (at(theirs, lines) >= 0 && !within(lines.substring(lines.lastIndexOf('\n') + 1), c.back)) add(c, lines);
+        for (String line : theirs.split("\n")) if (!within(line, c.back)) {
+            c.back += "\n" + line;
+            c.paged &= o.paged;
+        }
+    }
+
+    /** Whether every term of the text stands on the other one. */
+    private static boolean within(String text, String on) {
+        java.util.Set<String> has = new java.util.HashSet<>();
+        for (String line : on.split("\n")) {
+            has.add(plain(line));
+            for (String t : line.split(TERMS)) has.add(plain(t));
+        }
+        for (String line : text.split("\n")) if (!has.contains(plain(line)))
+            for (String t : line.split(TERMS)) if (!t.trim().isEmpty() && !has.contains(plain(t))) return false;
+        return true;
+    }
+
+    /** A copy of what a card says, for {@link #sayAgain}. */
+    static Card said(Card c) {
+        Card x = new Card();
+        x.lang = c.lang;
+        x.word = c.word;
+        x.back = c.back;
+        x.example = c.example;
+        x.exampleTr = c.exampleTr;
+        x.paged = c.paged;
+        x.star = c.star;
+        return x;
+    }
+
+    /** The card says again what it said before ({@link #said}); not when it is another word by now. */
+    void sayAgain(Card c, Card before) {
+        if (cards.get(c.key()) != c || !Text.key(c.word).equals(Text.key(before.word))) return;
+        respell(c, before.word);
+        c.back = before.back;
+        c.example = before.example;
+        c.exampleTr = before.exampleTr;
+        c.paged = before.paged;
+        c.star = before.star;
     }
 
     /** The folder of this name in any case ("work" finds "Work"); null when there is none. */
@@ -920,6 +1203,7 @@ final class Notebook {
                 c.lang = l.source;
                 c.word = Text.clean(l.query);
                 c.back = summary(l);
+                c.paged = true;
                 c.folder = "";
                 c.added = l.time;
                 c.due = l.time;
@@ -1348,10 +1632,16 @@ final class Notebook {
                 c.example = orEmpty(Json.str(x, "e"));
                 c.exampleTr = orEmpty(Json.str(x, "et"));
                 c.paged = Json.num(x, "p", 0) == 1;
-                c.joined = Json.num(x, "j", 0) == 1;
+                List<Object> js = Json.arr(x, "j");
+                if (Json.num(x, "j", 0) == 1) c.star = Collections.singletonList(c.back);
+                if (js != null) {
+                    c.star = new ArrayList<>();
+                    for (Object j : js) if (j instanceof String && !((String) j).isEmpty()) c.star.add((String) j);
+                }
                 migrate(c);                                       // reviewed with an older version
                 if (!c.saved && c.reps == 0) continue;           // a recent word never reviewed (older versions kept these)
-                cards.put(c.key(), c);
+                Card twice = cards.putIfAbsent(c.key(), c);
+                if (twice != null) unite(twice, c);
             }
         } catch (RuntimeException e) {
             // a broken file starts empty
@@ -1396,7 +1686,13 @@ final class Notebook {
             if (!c.example.isEmpty())
                 b.append(",\"e\":").append(Json.quote(c.example)).append(",\"et\":").append(Json.quote(c.exampleTr));
             if (c.paged) b.append(",\"p\":1");
-            if (c.joined) b.append(",\"j\":1");
+            // (1: the star wrote all of it)
+            if (c.star.size() == 1 && c.star.get(0).equals(c.back)) b.append(",\"j\":1");
+            else if (!c.star.isEmpty()) {
+                b.append(",\"j\":[");
+                for (int i = 0; i < c.star.size(); i++) b.append(i > 0 ? "," : "").append(Json.quote(c.star.get(i)));
+                b.append(']');
+            }
             b.append('}');
         }
         b.append("],\"log\":").append(progress.toJson(System.currentTimeMillis())).append('}');

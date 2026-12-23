@@ -159,10 +159,29 @@ final class WordSheet {
             int service = new Store(a).service();
             // on the pool for meanings (not the one translations and the reader's pages use), and given up once
             // the card is closed
-            Net.run(Net.MEANINGS, s::wanted, () -> lookOnline(shown, lang, service, s::wanted), (found, err) -> {
+            Engine.How how = new Engine.How();
+            how.wanted = s::wanted;
+            // only shown: a card saved with it gets its meaning later
+            java.util.function.Consumer<Lookup> show = l -> {
+                boolean guess = LookupFlow.showsGuess(l);
+                String seen = Shown.meaning(Notebook.summary(l), lang, langs);
+                m.setText(guess ? a.getString(R.string.unknown_guess_note) + "\n" + seen : seen);
+                m.setTextColor(guess ? ui.sub : ui.text);
+                Ui.bidi(m);
+            };
+            // an answer the service is asked about once more, or the other one's: the last one takes its place
+            how.early = l -> Net.MAIN.post(() -> {
+                if (s.isShowing() && !LookupFlow.noMeaning(l)) show.accept(l);
+            });
+            Net.run(Net.MEANINGS, s::wanted, () -> lookOnline(shown, lang, service, how), (found, err) -> {
                 if (!s.isShowing()) return;
+                if (found != null && (LookupFlow.showsGuess(found) || how.open && !LookupFlow.noMeaning(found))) {
+                    show.accept(found);
+                    return;
+                }
                 String mm = found == null || LookupFlow.noMeaning(found) ? "" : Notebook.summary(found);
                 if (mm.isEmpty()) {
+                    m.setTextColor(ui.sub);
                     m.setText(err != null && Engine.isOffline(err) ? R.string.word_no_offline : R.string.word_not_found);
                     return;
                 }
@@ -215,14 +234,16 @@ final class WordSheet {
                     showSentence(a, ui, content, actions, tr, extra, cached);
                     return;
                 }
-                if (!online(a)) {
+                if (!online(a) && !OnPhone.stays(sentence)) {
                     Toast.makeText(a, R.string.error_offline, Toast.LENGTH_SHORT).show();
                     return;
                 }
                 tr.setEnabled(false);
                 tr.setAlpha(0.5f);
                 int service = new Store(a).service();
-                Net.run(Net.MEANINGS, s::wanted, () -> translation(lookOnline(sentence, lang, service, s::wanted), lang, want), (t, err) -> {
+                Engine.How how = new Engine.How();
+                how.wanted = s::wanted;
+                Net.run(Net.MEANINGS, s::wanted, () -> translation(lookOnline(sentence, lang, service, how), lang, want), (t, err) -> {
                     if (!s.isShowing()) return;
                     if (t == null || t.isEmpty()) {
                         tr.setEnabled(true);
@@ -295,10 +316,12 @@ final class WordSheet {
     }
 
     /** The translation service's answer for {@code q} (a word or a sentence), on a background thread. */
-    private static Lookup lookOnline(String q, Lang lang, int service, java.util.function.BooleanSupplier wanted) throws Exception {
+    private static Lookup lookOnline(String q, Lang lang, int service, Engine.How how) throws Exception {
         Engine e = new Engine(Engine.NET);
+        // (a sentence the phone translated before stays there: only the phone may do it again)
+        if (OnPhone.stays(q)) e.fallback = OnDevice::translate;
         try {
-            return e.translate(q, lang, service, System.currentTimeMillis(), wanted);
+            return e.translate(q, lang, service, System.currentTimeMillis(), how);
         } finally {
             e.shutdown();
         }

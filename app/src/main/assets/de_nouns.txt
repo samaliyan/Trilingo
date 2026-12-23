@@ -311,6 +311,7 @@ Abnormalität	f:Abnormalitäten
 Abnormität	f:Abnormitäten
 Abnutzung	f:Abnutzungen
 Abnutzungserscheinung	f:Abnutzungserscheinungen
+Abnäher	m:Abnäher
 Abo	n:Abos
 Abolition	f:Abolitionen
 Abolitionist	m:Abolitionisten
@@ -1959,6 +1960,7 @@ Antragsteller	m:Antragsteller
 Antragstellung	f:Antragstellungen
 Antrieb	m:Antriebe
 Antriebslosigkeit	f:
+Antriebswelle	f:Antriebswellen
 Antritt	m:Antritte
 Antrittsbesuch	m:Antrittsbesuche
 Antrittsvorlesung	f:Antrittsvorlesungen
@@ -5881,6 +5883,7 @@ Blumenvase	f:Blumenvasen
 Blumenverkäufer	m:Blumenverkäufer
 Blumenverkäuferin	f:Blumenverkäuferinnen
 Blumenwiese	f:Blumenwiesen
+Blumenzwiebel	f:Blumenzwiebeln
 Blunt	m:Blunts
 Blunzen	f:Blunzen
 Bluse	f:Blusen
@@ -6046,6 +6049,7 @@ Bodenschatz	m:Bodenschätze
 Bodensee	m:
 Bodentruppe	f:Bodentruppen
 Bodenturnen	n:
+Bodenwelle	f:Bodenwellen
 Bodhisattwa	m:Bodhisattwas
 Body	m:Bodys
 Body-Shaming	n:
@@ -6065,6 +6069,7 @@ Bogenminute	f:Bogenminuten
 Bogenschießen	n:Bogenschießen
 Bogenschütze	m:Bogenschützen
 Bogenschützin	f:Bogenschützinnen
+Bogensehne	f:Bogensehnen
 Bogey	n:Bogeys
 Bogner	m:Bogner
 Bohei	n:
@@ -9869,6 +9874,7 @@ Eigensucht	f:
 Eigentor	n:Eigentore
 Eigentum	n:Eigentume
 Eigentumsdelikt	n:Eigentumsdelikte
+Eigentumsurkunde	f:Eigentumsurkunden
 Eigentumswohnung	f:Eigentumswohnungen
 Eigentümer	m:Eigentümer
 Eigentümergemeinschaft	f:Eigentümergemeinschaften
@@ -12010,6 +12016,7 @@ Familienurlaub	m:Familienurlaube
 Familienvater	m:Familienväter
 Familienverband	m:Familienverbände
 Familienwagen	m:Familienwagen
+Familienwappen	n:Familienwappen
 Familienzusammenführung	f:Familienzusammenführungen
 Familienzuwachs	m:Familienzuwächse
 Fan	m:Fans
@@ -12188,6 +12195,7 @@ Federbusch	m:Federbüsche
 Federfuchser	m:Federfuchser
 Federgewicht	n:Federgewichte
 Federhalter	m:Federhalter
+Federhaube	f:Federhauben
 Federkiel	m:Federkiele
 Federkissen	n:Federkissen
 Federkleid	n:Federkleider
@@ -12551,6 +12559,7 @@ Festumzug	m:Festumzüge
 Festung	f:Festungen
 Festungsmauer	f:Festungsmauern
 Festversammlung	f:Festversammlungen
+Festwagen	m:Festwagen
 Festzelt	n:Festzelte
 Feta	m:Fetas
 Fetalchirurgie	f:
@@ -15125,6 +15134,7 @@ Geheimgang	m:Geheimgänge
 Geheimgesellschaft	f:Geheimgesellschaften
 Geheimhaltung	f:
 Geheimhaltungsvertrag	m:Geheimhaltungsverträge
+Geheiminformation	f:Geheiminformationen
 Geheimlabor	n:Geheimlabors
 Geheimnachricht	f:Geheimnachrichten
 Geheimnis	n:Geheimnisse
@@ -15239,6 +15249,7 @@ Geistesblitz	m:Geistesblitze
 Geistesgegenwart	f:
 Geistesgestörter	m:
 Geisteshaltung	f:Geisteshaltungen
+Geisteskraft	f:Geisteskräfte
 Geisteskranker	m:
 Geisteskrankheit	f:Geisteskrankheiten
 Geisteswissenschaft	f:Geisteswissenschaften
@@ -15293,6 +15304,7 @@ Geldbeutel	m:Geldbeutel
 Geldbuße	f:Geldbußen
 Geldbörse	f:Geldbörsen
 Geldeingang	m:Geldeingänge
+Geldeintreiber	m:Geldeintreiber
 Geldentwertung	f:Geldentwertungen
 Geldfälscher	m:Geldfälscher
 Geldgeber	m:Geldgeber
@@ -15345,6 +15357,7 @@ Gelee	n:Gelees
 Gelege	n:Gelege
 Gelegenheit	f:Gelegenheiten
 Gelegenheitsarbeit	f:Gelegenheitsarbeiten
+Gelegenheitsjob	m:Gelegenheitsjobs
 Gelegenheitstäter	m:Gelegenheitstäter
 Gelehrsamkeit	f:
 Gelehrte	m:Gelehrten;f:Gelehrten
@@ -16365,6 +16378,7 @@ Glaubensfreiheit	f:
 Glaubensgemeinschaft	f:Glaubensgemeinschaften
 Glaubenskrise	f:Glaubenskrisen
 Glaubensrichtung	f:Glaubensrichtungen
+Glaubenswechsel	m:Glaubenswechsel
 Glaubersalz	n:Glaubersalze
 Glaubwürdigkeit	f:
 Glazial	n:Glaziale
@@ -17448,6 +17462,7 @@ Hachel	f:Hacheln
 Hachse	f:Hachsen
 Hacienda	f:Haciendas
 Hack	n:
+Hackbeil	n:Hackbeile
 Hackblock	m:Hackblöcke
 Hackbraten	m:Hackbraten
 Hackbrett	n:Hackbretter
@@ -17754,6 +17769,7 @@ Handfessel	f:Handfesseln
 Handfeuerwaffe	f:Handfeuerwaffen
 Handfläche	f:Handflächen
 Handfunkgerät	n:Handfunkgeräte
+Handfächer	m:Handfächer
 Handgeld	n:Handgelder
 Handgelenk	n:Handgelenke
 Handgemenge	n:Handgemenge
@@ -29594,6 +29610,7 @@ Nachforschung	f:Nachforschungen
 Nachfrage	f:Nachfragen
 Nachgang	m:Nachgänge
 Nachgeburt	f:Nachgeburten
+Nachgeschmack	m:Nachgeschmäcke
 Nachgiebigkeit	f:Nachgiebigkeiten
 Nachhall	m:Nachhalle
 Nachhaltigkeit	f:
@@ -31276,6 +31293,7 @@ Ordensname	m:Ordensnamen
 Ordensregel	f:Ordensregeln
 Ordensritter	m:Ordensritter
 Ordensschwester	f:Ordensschwestern
+Ordenstracht	f:Ordenstrachten
 Order	f:Orders
 Ordinariat	n:Ordinariate
 Ordinarius	m:Ordinarien
@@ -33503,6 +33521,7 @@ Predigerin	f:Predigerinnen
 Predigt	f:Predigten
 Preis	m:Preise
 Preisabsprache	f:Preisabsprachen
+Preisangebot	n:Preisangebote
 Preisanstieg	m:Preisanstiege
 Preisausschreiben	n:Preisausschreiben
 Preiselbeere	f:Preiselbeeren
@@ -34132,6 +34151,7 @@ Punker	m:Punker
 Punkerin	f:Punkerinnen
 Punkrock	m:
 Punkt	m:Punkte
+Punktestand	m:Punktestände
 Punktrichter	m:Punktrichter
 Punktsieg	m:Punktsiege
 Punktspiel	n:Punktspiele
@@ -35274,6 +35294,7 @@ Reifegrad	m:Reifegrade
 Reifen	m:Reifen
 Reifenhändler	m:Reifenhändler
 Reifenpanne	f:Reifenpannen
+Reifenprofil	n:Reifenprofile
 Reifenspur	f:Reifenspuren
 Reifenwechsel	m:Reifenwechsel
 Reifeprozess	m:Reifeprozesse
@@ -36813,6 +36834,7 @@ Sattelgurt	m:Sattelgurte
 Sattelschlepper	m:Sattelschlepper
 Satteltasche	f:Satteltaschen
 Sattelzug	m:Sattelzüge
+Sattheit	f:
 Sattler	m:Sattler
 Sattlerei	f:Sattlereien
 Saturnmond	m:Saturnmonde
@@ -39585,6 +39607,7 @@ Sicherheitswarnung	f:Sicherheitswarnungen
 Sicherheitsweste	f:Sicherheitswesten
 Sicherung	f:Sicherungen
 Sicherungskasten	m:Sicherungskästen
+Sicherungskopie	f:Sicherungskopien
 Sicherungsmaßnahme	f:Sicherungsmaßnahmen
 Sicherungsverwahrung	f:Sicherungsverwahrungen
 Sichler	m:Sichler
@@ -40780,6 +40803,7 @@ Spiritist	m:Spiritisten
 Spiritistin	f:Spiritistinnen
 Spiritualität	f:
 Spirituose	f:Spirituosen
+Spirituosen	p:
 Spiritus	m:Spiritus
 Spirometer	n:Spirometer
 Spital	n:Spitäler
@@ -45382,6 +45406,7 @@ Unglimpf	m:
 Ungläubige	m:Ungläubigen;f:Ungläubigen
 Ungläubiger	m:
 Unglück	n:Unglücke
+Unglücksbringer	m:Unglücksbringer
 Unglücksfall	m:Unglücksfälle
 Unglücksmensch	m:Unglücksmenschen
 Unglücksnacht	f:Unglücksnächte
@@ -45501,6 +45526,7 @@ Unsumme	f:Unsummen
 Untat	f:Untaten
 Unter	m:Unter
 Unterarm	m:Unterarme
+Unterarmstütz	m:
 Unterart	f:Unterarten
 Unterausschuss	m:Unterausschüsse
 Unterbau	m:Unterbauten
@@ -45988,6 +46014,7 @@ Verbandsmaterial	n:Verbandsmaterialien
 Verbandsmull	m:Verbandsmulle
 Verbandsplatz	m:Verbandsplätze
 Verbandspäckchen	n:Verbandspäckchen
+Verbannter	m:Verbannte
 Verbannung	f:Verbannungen
 Verbeamtung	f:Verbeamtungen
 Verbene	f:Verbenen
@@ -46035,6 +46062,7 @@ Verbrüderung	f:Verbrüderungen
 Verbum	n:Verba
 Verbund	m:Verbunde
 Verbundenheit	f:Verbundenheiten
+Verbundwerkstoff	m:Verbundwerkstoffe
 Verbündete	m:Verbündeten;f:Verbündeten
 Verbündeter	m:
 Verdacht	m:Verdachte
@@ -46642,6 +46670,7 @@ Verwandlung	f:Verwandlungen
 Verwandte	m:Verwandten;f:Verwandten
 Verwandter	m:
 Verwandtschaft	f:Verwandtschaften
+Verwarnung	f:Verwarnungen
 Verwechslung	f:Verwechslungen
 Verwegenheit	f:Verwegenheiten
 Verweigerer	m:Verweigerer
@@ -46791,6 +46820,7 @@ Vierling	m:Vierlinge
 Vierradantrieb	m:Vierradantriebe
 Viertaktmotor	m:Viertaktmotoren
 Viertel	n:Viertel
+Vierteldollar	m:Vierteldollar
 Vierteldrehung	f:Vierteldrehungen
 Viertelfinale	n:Viertelfinale
 Vierteljahr	n:Vierteljahre

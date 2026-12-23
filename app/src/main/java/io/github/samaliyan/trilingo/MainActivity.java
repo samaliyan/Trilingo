@@ -70,7 +70,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
     private EditText input;
     private ImageButton clearBtn, pasteBtn;
     private ProgressBar busy;
-    private LinearLayout content;
+    private ResultPane content;
     private HorizontalScrollView suggestScroll;
     private LinearLayout suggestRow;
     private ScrollView scroll;
@@ -188,20 +188,28 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             }
 
             @Override public void showLookup(Lookup l, boolean detected, boolean corrected, boolean keepScroll) {
-                if (!keepScroll) {
-                    MainActivity.this.showLookup(l, detected, corrected);
-                    return;
-                }
                 // a richer answer for the word on screen: the reader stays where they were
-                redraw(l, detected, corrected);
+                if (keepScroll) redraw(l, detected, corrected);
+                else MainActivity.this.showLookup(l, detected, corrected);
+                StringBuilder said = new StringBuilder(l.query).append(':');
+                for (Lookup.Result r : l.shownIn(store.shownTranslations())) said.append(' ').append(r.text).append('.');
+                content.say(said.toString());
             }
 
             @Override public void showMessage(String title, String hint, boolean retry) {
                 MainActivity.this.showMessage(title, hint, retry);
+                content.say(title);
+            }
+
+            @Override public void showStays() {
+                String m = getString(R.string.stays_on_phone);
+                MainActivity.this.showMessage(m, getString(R.string.stays_on_phone_hint), R.string.translate_online, v -> flow.lookupOnline());
+                content.say(m);
             }
 
             @Override public void showUnknown(String typed, List<String> near) {
                 MainActivity.this.showUnknown(typed, near);
+                content.say(getString(R.string.unknown_word, typed));
             }
 
             @Override public void showRecent() {
@@ -210,6 +218,22 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
 
             @Override public void setBusy(boolean on) {
                 busy.setVisibility(on ? View.VISIBLE : View.INVISIBLE);
+            }
+
+            @Override public void setOld(boolean old) {
+                content.setOld(old && (shown != null || content.text != null || content.isOld()));
+                if (!old) return;
+                content.text = null;                 // the rest of the text before is not asked for any more
+                if (textVoice != null && textVoice.speaking != null) Speech.stop();
+            }
+
+            @Override public String text() {
+                String raw = longText != null ? longText : input.getText().toString();
+                return LongText.shown(raw, history, Lexicon.resolver());
+            }
+
+            @Override public void showText(String text, Lookup kept, boolean online) {
+                MainActivity.this.showText(text, kept, online);
             }
 
             @Override public boolean isFinishing() {
@@ -358,6 +382,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         }
         if (Text.clean(input.getText().toString()).isEmpty()) showRecent();   // history may have been cleared in Settings
         else if (shown != null && !shownWith.equals(choices())) redrawShown();   // changed in Settings or Me meanwhile
+        else if (content.text != null && !shownWith.equals(choices())) flow.lookup(true);
         // back from "Install voice" or the phone's settings: the new voice is found
         if (voicesAsked && !allVoices()) {
             if (Speech.recheck(this)) Speech.whenReady(this, speechReady);
@@ -391,6 +416,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         out.putBoolean("voicePermission", voice.waitingForPermission());
         if (voice.askedFor() != null) out.putString("voicePermissionFor", voice.askedFor());
         out.putString("exactKey", flow.exactKey());
+        out.putBoolean("stays", OnPhone.stays(longText != null ? longText : input.getText().toString()));
         out.putBoolean("brought", brought);
         out.putBoolean(TabBar.EXTRA_TAB, tabRoot);
         java.util.ArrayList<String> texts = new java.util.ArrayList<>(), langs = new java.util.ArrayList<>(), exact = new java.util.ArrayList<>();
@@ -406,13 +432,8 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         out.putString("recentSearch", recentSearch);
         out.putBoolean("recentAll", recentAll);
         out.putBoolean("foundAll", foundAll);
-        out.putFloat("at", shown == null || content.getHeight() == 0 ? 0 : pageY() / (float) content.getHeight());
+        out.putFloat("at", shown == null && content.text == null || content.getHeight() == 0 ? 0 : pageY() / (float) content.getHeight());
     }
-
-    /** The text {@link #cutNote} last looked at, whether it is too long, and its language for the reader (or null). */
-    private String cutText;
-    private boolean cutLong;
-    private Lang cutLang;
 
     /**
      * What a turn (or a change of style, dark mode) takes along to the new screen beside the saved state; none of it
@@ -525,8 +546,12 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         if (longText == null) {
             // the app was ended meanwhile (nothing kept): a shared text whose start is in the field is in the intent
             String in = incomingText(getIntent());
-            if (in != null && Text.tooLong(in) && Text.clean(in).equals(Text.clean(input.getText().toString())))
+            if (in != null && LongText.needed(in, Lexicon.resolver()) && Text.clean(Text.joined(in)).equals(Text.clean(input.getText().toString())))
                 longText = Text.forReader(in);
+        }
+        if (saved.getBoolean("stays")) {
+            OnPhone.stayNow(input.getText().toString());
+            if (longText != null) OnPhone.stayNow(longText);
         }
         flow.keepExact(saved.getString("exactKey"));
         updateChips();
@@ -637,9 +662,8 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             }
             // text from another app (Share, the text menu): Back returns to that app, not to the home screen
             fromOutside = !fromApp(it);
-            setInput(Text.clean(text));
+            setText(text);
             brought = true;
-            longText = Text.tooLong(text) ? Text.forReader(text) : null;
             flow.lookupOwn(l);
             hideKeyboard();
         } else if (it != null && ACTION_VOICE.equals(it.getAction()) && fromApp(it)) {
@@ -844,8 +868,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
 
         scroll = new ScrollView(this);
         scroll.setFillViewport(true);
-        content = new LinearLayout(this);
-        content.setOrientation(LinearLayout.VERTICAL);
+        content = new ResultPane(this);
         int side = ui.sidePadding(1100, 12);
         content.setPadding(side, ui.dp(4), side, ui.dp(72));      // room for the undo bar under the last row
         scroll.addView(content);
@@ -950,11 +973,18 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         updateFieldButtons();
     }
 
+    /** A text from outside (pasted, shared) or from Recent: as one line in the field, its own lines kept beside it. */
+    private void setText(String raw) {
+        String t = Text.collapse(Text.joined(raw));
+        setInput(t.length() <= LongText.KEPT ? t : Text.clean(t));
+        longText = LongText.needed(raw, Lexicon.resolver()) ? Text.forReader(raw) : null;
+    }
+
     /** The word on screen came from another app (Share, the text menu); cleared once the user types. */
     private boolean fromOutside;
     /**
-     * A shared or pasted text longer than a lookup takes (only its start is in the field), or null: as it came,
-     * with its lines, at most {@link Text#READER_MAX} characters (for the reader).
+     * A shared or pasted text that is translated in parts ({@link LongText}), or null: as it came, with its lines (the
+     * field has it as one line, or only its start), at most {@link Text#READER_MAX} characters.
      */
     private String longText;
     /** The choices the result on screen was drawn with ({@link #choices}): changed meanwhile, it is drawn again. */
@@ -1069,8 +1099,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             Toast.makeText(this, R.string.clipboard_empty, Toast.LENGTH_SHORT).show();
             return;
         }
-        setInput(Text.clean(t));
-        longText = Text.tooLong(t) ? Text.forReader(raw) : null;
+        setText(raw);
         flow.lookup(true);
         hideKeyboard();
     }
@@ -1081,7 +1110,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
      * @param corrected the typed text was misspelled and unknown, so {@code l} is the corrected word's lookup
      */
     private void showLookup(Lookup l, boolean detected, boolean corrected) {
-        if (shown == null || shown.source != l.source || !Text.key(shown.query).equals(Text.key(l.query))) {
+        if (shown == null || !shown.key().equals(l.key())) {      // (Essen and essen are two)
             hush();
             if (shown != null) opened.clear();
         }
@@ -1114,9 +1143,6 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         // 2. One line about the word: its language, its kind (when it has one), its level; save and speak
         List<String> kinds = wordKinds(l);
         content.addView(headerRow(l, detected, kinds.size() == 1 ? kinds.get(0) : null));
-        // a long text: only its start was translated (said before the translation, not under it)
-        View cut = cutNote();
-        if (cut != null) content.addView(cut);
         View kindChips = kindRow(l, kinds);
         if (kindChips != null) content.addView(kindChips);
         View numRow = numberRow(l);
@@ -1148,7 +1174,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             cols.addView(second, sp);
             content.addView(cols);
         }
-        View senseRow = senseRow(l);
+        View senseRow = senseRow(l), half = halfNote(l);
         View actions = actionRow(l);
         View groups = topicRow(l);
         // a false friend's note under the first translation: the answer stays at the top
@@ -1165,7 +1191,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             first.addView(meaningBox);
             LinearLayout hidden = column();
             // shown already for this word (a meaning chosen after it was shown: it stays shown)
-            String word = l.source + ":" + Text.clean(l.query).toLowerCase(Locale.ROOT);
+            String word = l.key();
             boolean open = word.equals(revealedWord);
             hidden.setVisibility(open ? View.VISIBLE : View.GONE);
             for (Lookup.Result r : results) {
@@ -1173,6 +1199,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
                 if (senseRow != null && senseRow.getParent() == null) hidden.addView(senseRow);
             }
             if (senseRow != null && senseRow.getParent() == null) hidden.addView(senseRow);
+            if (half != null) hidden.addView(half);
             TextView reveal = ui.pill(getString(R.string.show_translation), true);
             if (open) reveal.setVisibility(View.GONE);
             reveal.setOnClickListener(v -> {
@@ -1197,6 +1224,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
                 if (falseFriend != null && falseFriend.getParent() == null) first.addView(falseFriend);
                 if (senseRow != null && senseRow.getParent() == null) first.addView(senseRow);
             }
+            if (half != null) first.addView(half);
             if (senseRow != null && senseRow.getParent() == null) first.addView(senseRow);
             if (falseFriend != null && falseFriend.getParent() == null) first.addView(falseFriend);
             if (also != null) first.addView(also);
@@ -1284,6 +1312,9 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         return src;
     }
 
+    /** Reads a long text's translation aloud. */
+    private TextVoice textVoice;
+
     /**
      * The speaker of the text looked up or of a translation. Without a German or English voice on the phone it is
      * dimmed and offers to install one (few phones have a Persian voice: nothing is shown then; nor before the
@@ -1298,49 +1329,99 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         return b;
     }
 
+    private View shareButton(Lang l, java.util.function.Supplier<String> text) {
+        ImageButton share = ui.iconButton(Icons.Kind.SHARE, ui.sub, getString(R.string.share_lang, l.label));
+        share.setOnClickListener(Ui.once(v -> {
+            flow.saveNow();
+            try {
+                startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text.get()), null));
+            } catch (RuntimeException e) {
+                copy(text.get());                          // no app takes a text: on the clipboard at least
+            }
+        }));
+        return share;
+    }
+
     /**
-     * A pasted or shared text longer than a lookup takes: only its start was translated. A German or English
-     * text can be read whole in the reader (which takes only those two languages).
+     * A text of several lines, or one longer than a lookup takes: translated in parts, in order, with its lines
+     * ({@link LongText}). {@code kept}: its translation from Recent, or null.
      */
-    private View cutNote() {
-        // typed in the field: anything over the limit; shared or pasted: the whole text, of which the field has the start
-        String typed = longText != null ? longText : Text.forReader(input.getText().toString());
-        if (!typed.equals(cutText)) {
-            cutText = typed;
-            cutLong = Text.tooLong(typed);
-            cutLang = null;
-        }
-        if (!cutLong) return null;
-        LinearLayout box = column();
-        box.setBackground(ui.round(ui.surface, 18));
-        box.setPadding(ui.dp(18), ui.dp(12), ui.dp(18), ui.dp(12));
-        TextView t = ui.text(14, ui.text, Ui.REGULAR);
-        t.setText(getString(R.string.text_cut, Text.MAX_LEN));
-        t.setLineSpacing(0, 1.2f);
-        box.addView(t);
-        // the reader's own test of the language (a Persian text is not offered to it: it would be turned away);
-        // once the word lists are there (the page is drawn again then), and once per text
-        Words de = Lexicon.words(Lang.DE), en = Lexicon.words(Lang.EN);
-        if (cutLang == null && de != null && en != null) {
-            Lang found = Reading.language(typed, de::known, en::known);
-            cutLang = found == null ? Lang.FA : found;          // (FA: no reader for it)
-        }
-        if (cutLang == Lang.DE || cutLang == Lang.EN) {
-            TextView open = ui.pill(getString(R.string.text_cut_reader), false);
-            open.setOnClickListener(Ui.once(v -> {
-                hideKeyboard();
-                startActivity(new Intent(this, ReaderActivity.class).setAction(Intent.ACTION_SEND)
-                        .setType("text/plain").putExtra(Intent.EXTRA_TEXT, typed));
-            }));
-            LinearLayout.LayoutParams op = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            op.topMargin = ui.dp(8);
-            box.addView(open, op);
-        }
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        lp.topMargin = ui.dp(2);
-        lp.bottomMargin = ui.dp(12);
-        box.setLayoutParams(lp);
-        return box;
+    private void showText(String raw, Lookup kept, boolean online) {
+        Lang chosen = typedLang();
+        String choices = choices(), key = chosen + "|" + choices + "|" + raw;
+        if (!online && key.equals(content.text)) return;             // (Enter pressed while it is being translated)
+        if (shown != null || content.text != null) content.setOld(true);
+        int gen = flow.generation();
+        Lookup before = kept != null ? kept : LongText.before(raw, chosen, history);
+        // (right after the app starts the word lists tell the languages a moment later)
+        Net.run(() -> {
+            Lexicon.await(4000);
+            return LongText.open(raw, before, online, chosen, Lexicon.resolver());
+        }, (t, err) -> {
+            if (gen != flow.generation() || isFinishing() || isDestroyed() || t == null) return;
+            hush();
+            leaveHome();
+            shown = null;
+            shownWith = choices;
+            opened.clear();
+            content.removeAllViews();
+            content.text = key;
+            TextView from = ui.text(14, ui.sub, Ui.MEDIUM);
+            from.setText(getString(R.string.from_lang, t.lang.label));
+            from.setPadding(ui.dp(6), ui.dp(8), ui.dp(6), 0);
+            content.addView(from);
+            LinearLayout box = column();
+            content.addView(box);
+            if (textVoice == null) textVoice = new TextVoice(this, ui);
+            ScanTranslation page = new ScanTranslation(this, ui, engine, store, box, new ScanTranslation.Host() {
+                @Override public void copy(String text) {
+                    MainActivity.this.copy(text);
+                }
+
+                @Override public void say(ImageButton b, String text, Lang l) {
+                    textVoice.say(b, text, l);
+                }
+
+                @Override public void buttons(LinearLayout head, Lang l, java.util.function.Supplier<String> text) {
+                    head.addView(shareButton(l, text), new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
+                }
+
+                @Override public boolean wanted() {
+                    return key.equals(content.text);
+                }
+
+                @Override public void translated(LongText done) {
+                    Lookup whole = done.whole(System.currentTimeMillis());
+                    if (whole != null) flow.keepText(whole);
+                    content.say(getString(R.string.text_translated));
+                }
+
+                @Override public void again() {
+                    flow.lookupOnline();
+                }
+            });
+            List<Lang> order = new java.util.ArrayList<>(java.util.Arrays.asList(t.lang.targets()));
+            order.sort(java.util.Comparator.comparingInt(l -> Lang.rank(l, t.lang, store.learning(), store.explainLang())));
+            if (t.complete()) page.kept(t, order);
+            else page.start(t, order, online);
+            // the reader takes German and English
+            if (Text.tooLong(raw) && t.lang != Lang.FA) {
+                TextView open = ui.pill(getString(R.string.text_cut_reader), false);
+                open.setOnClickListener(Ui.once(v -> {
+                    hideKeyboard();
+                    startActivity(new Intent(this, ReaderActivity.class).setAction(Intent.ACTION_SEND)
+                            .setType("text/plain").putExtra(Intent.EXTRA_TEXT, Text.forReader(raw)));
+                }));
+                LinearLayout.LayoutParams op = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                op.topMargin = ui.dp(16);
+                content.addView(open, op);
+            }
+            goingTo = -1;
+            scroll.scrollTo(0, 0);
+            float at = returnTo;                                     // (turned: what is translated is there again)
+            returnTo = 0;
+            if (at > 0) scroll.post(() -> scroll.scrollTo(0, Math.round(at * content.getHeight())));
+        });
     }
 
     /** The word typed in full is one of the suggestions under the field: that chip says nothing new. */
@@ -1733,8 +1814,9 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         SaveAs own = SaveAs.own(l, Lexicon::germanCase);
         if (l.source != Lang.FA || Store.notebook(c).isSaved(own.lang, own.word)) return own;
         Lang learning = new Store(c).learning();
-        Dict d = Lexicon.dict(learning);
-        return SaveAs.of(l, learning, Lexicon::germanCase, Lexicon.nouns(), w -> d == null ? null : d.lookup(w, 0));
+        Dict d = Lexicon.dict(learning), other = Lexicon.dict(learning == Lang.DE ? Lang.EN : Lang.DE);
+        return SaveAs.of(l, learning, Lexicon::germanCase, Lexicon.nouns(), w -> d == null ? null : d.lookup(w, 0),
+                w -> other == null ? null : other.lookup(w, 0));
     }
 
     /** A translation's text as it is shown and saved ({@link SaveAs#shown}). */
@@ -1765,20 +1847,36 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         return article == null ? as.word : article + " " + as.word;
     }
 
-    /** What Undo brings back: a saved word, or one meaning of it. */
-    private static String starKey(SaveAs as) {
-        return Notebook.Card.key(as.lang, as.word) + "|" + as.persian;
+    /** What a star stands for, whatever its word is saved as by now: the text looked up. */
+    static String starKey(Lookup l) {
+        return Notebook.Card.key(l.source, l.query);
     }
 
     /**
-     * A star that is on, tapped: the saved word is taken off, or only the meaning looked up when the word has others that
-     * were added the same way. With Undo it returns as it was (folder, meanings, review progress). {@code draw}: the star
-     * shown anew.
+     * A star that is on, tapped: the saved word is taken off when its card has nothing but the meaning looked up; with more
+     * on it, the learner is asked ({@link StarQuestion}). {@code draw}: the star shown anew.
      */
-    private void takeOff(Notebook nb, SaveAs as, Runnable draw) {
-        Notebook.Meaning one = nb.takeMeaning(as);
-        Notebook.Removed was = one != null ? null : nb.remove(as.lang, as.word, System.currentTimeMillis());
-        showUndo(one != null ? getString(R.string.meaning_unsaved, named(as)) : getString(R.string.word_unsaved), starKey(as), () -> {
+    private void takeOff(Notebook nb, Lookup l, SaveAs as, Runnable draw) {
+        Notebook.Off off = nb.off(as);
+        if (off == Notebook.Off.WORD || off == Notebook.Off.MEANING) {
+            takeOff(nb, l, as, off == Notebook.Off.MEANING, draw);
+            return;
+        }
+        StarQuestion.ask(this, ui, as, off == Notebook.Off.ASK_WORD ? null : () -> {
+            takeOff(nb, l, as, true, draw);
+            draw.run();
+        }, () -> {
+            takeOff(nb, l, as, false, draw);
+            draw.run();
+        });
+    }
+
+    /** As above, once it is clear what goes. With Undo it returns as it was (folder, meanings, review progress). */
+    private void takeOff(Notebook nb, Lookup l, SaveAs as, boolean meaning, Runnable draw) {
+        Notebook.Meaning one = meaning ? nb.takeMeaning(as) : null;
+        Notebook.Removed was = meaning ? null : nb.remove(as, System.currentTimeMillis());
+        if (one == null && was == null) return;                  // (changed on another screen meanwhile)
+        showUndo(one != null ? getString(R.string.meaning_unsaved, named(as)) : getString(R.string.word_unsaved), starKey(l), () -> {
             if (one != null) nb.giveBack(one);
             else nb.undoRemove(was);
             draw.run();
@@ -1818,7 +1916,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         update.run();
         star.setOnClickListener(v -> {
             if (nb.has(as[0])) {
-                takeOff(nb, as[0], () -> {
+                takeOff(nb, l, as[0], () -> {
                     // the page drawn again meanwhile (voices or word lists ready): its own star shows it
                     if (star.isAttachedToWindow()) update.run();
                     else redrawPage();
@@ -1827,7 +1925,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
                 Feel.tick(star);
                 return;
             }
-            if (takeBack(as[0])) {
+            if (takeBack(l)) {
                 update.run();                          // it may have been taken off elsewhere on the screen
                 Feel.pop(star);
                 return;
@@ -1955,7 +2053,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         t.setMinHeight(ui.dp(48));
         t.setPadding(ui.dp(6), 0, ui.dp(6), 0);
         t.setBackground(ui.ripple(null, 12));
-        t.setOnClickListener(Ui.once(v -> openOther(o.open)));
+        t.setOnClickListener(Ui.once(v -> openOther(o.word)));
         return t;
     }
 
@@ -1976,7 +2074,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
     /** Opens the other word with the letters of the one on screen; Back brings this one back. */
     private void openOther(String word) {
         Aside last = aside.isEmpty() ? null : aside.get(aside.size() - 1);
-        if (last != null && last.reading && last.text.equals(word)) {
+        if (last != null && last.reading && Text.clean(last.text).equalsIgnoreCase(word)) {
             bringBack();                            // back to the word it came from (Essen, essen): the two do not pile up
             return;
         }
@@ -1989,16 +2087,43 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         forceOnce(Lang.DE);
         setInput(word);
         // as it is written: "rücken" is the verb here, not der Rücken
-        flow.lookupExact();
+        flow.lookupOwn(Lang.DE);
         hideKeyboard();
     }
 
-    /** Above the service's translation of a word that is in no dictionary. */
+    /** Above the service's translation of a word that is in no dictionary, with the words it may be. */
     private View guessNote() {
+        LinearLayout box = column();
         TextView t = ui.text(14, ui.sub, Ui.REGULAR);
         t.setText(R.string.unknown_guess_note);
         t.setLineSpacing(0, 1.2f);
         t.setPadding(ui.dp(4), ui.dp(4), ui.dp(4), ui.dp(12));
+        box.addView(t);
+        if (flow.guessWords().isEmpty()) return box;
+        TextView label = ui.line(13, ui.sub, Ui.MEDIUM);
+        label.setText(R.string.did_you_mean);
+        label.setPadding(ui.dp(4), 0, ui.dp(4), ui.dp(6));
+        box.addView(label);
+        for (String word : flow.guessWords()) box.addView(nearRow(word), Page.full(0, ui.dp(8)));
+        return box;
+    }
+
+    /** In place of a translation that is not there: on its way, or it did not come (a tap asks again); else null. */
+    private View halfNote(Lookup l) {
+        Lang[] all = l.source.targets();
+        if (l.results.size() != 1 || all.length < 2 || Dict.SERVICE.equals(l.service)) return null;
+        Lang missing = l.result(all[0]) == null ? all[0] : all[1];
+        if (store.shownTranslations() != null && !store.shownTranslations().contains(missing)) return null;
+        boolean waits = busy.getVisibility() == View.VISIBLE;
+        TextView t = ui.text(14, waits ? ui.sub : ui.accent, Ui.REGULAR);
+        t.setText(getString(waits ? R.string.half_waiting : R.string.half_missing, missing.label));
+        t.setGravity(Gravity.CENTER_VERTICAL);
+        t.setMinHeight(ui.dp(48));
+        t.setPadding(ui.dp(6), 0, ui.dp(6), ui.dp(12));
+        if (!waits) {
+            t.setBackground(ui.ripple(null, 12));
+            t.setOnClickListener(Ui.once(v -> flow.lookupAgain()));
+        }
         return t;
     }
 
@@ -2892,11 +3017,11 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         String typed = Text.clean(input.getText().toString());
         if (guess && flow.guessIsBase() && !typed.isEmpty()) {
             // habe → haben: "“habe” is a form of:", not a typo's closest word
-            label.setText(getString(why == LookupFlow.GUESS_OFFLINE ? R.string.offline_form
-                    : why == LookupFlow.GUESS_NOTHING ? R.string.service_nothing_form : R.string.service_form, typed));
+            label.setText(getString(why == LookupRun.GUESS_OFFLINE ? R.string.offline_form
+                    : why == LookupRun.GUESS_NOTHING ? R.string.service_nothing_form : R.string.service_form, typed));
             Ui.bidi(label);
-        } else label.setText(!guess ? R.string.showing_results_for : why == LookupFlow.GUESS_OFFLINE ? R.string.offline_closest
-                : why == LookupFlow.GUESS_NOTHING ? R.string.service_nothing_closest : R.string.service_closest);
+        } else label.setText(!guess ? R.string.showing_results_for : why == LookupRun.GUESS_OFFLINE ? R.string.offline_closest
+                : why == LookupRun.GUESS_NOTHING ? R.string.service_nothing_closest : R.string.service_closest);
         label.setSingleLine(false);
         row.addView(label);
         TextView word = ui.text(18, ui.accent, Ui.MEDIUM);
@@ -3346,16 +3471,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         final String text = noun == null || noun.named(word).contains(" / ") ? word : noun.named(word);
         copy.setOnClickListener(v -> copy(text));
         head.addView(copy, new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
-        ImageButton share = ui.iconButton(Icons.Kind.SHARE, ui.sub, getString(R.string.share_lang, r.lang.label));
-        share.setOnClickListener(Ui.once(v -> {
-            flow.saveNow();
-            try {
-                startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), null));
-            } catch (RuntimeException e) {
-                copy(text);                                // no app takes a text: on the clipboard at least
-            }
-        }));
-        head.addView(share, new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
+        head.addView(shareButton(r.lang, () -> text), new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
         c.addView(head);
 
         TextView main = ui.text(word.length() > 60 ? 18 : 24, ui.text, Ui.REGULAR);
@@ -3444,6 +3560,11 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
     }
 
     private void showMessage(String title, String hint, boolean retry) {
+        showMessage(title, hint, retry ? R.string.retry : 0, v -> flow.lookupAgain());
+    }
+
+    /** {@code button}: what a tap does about it, 0 for none. */
+    private void showMessage(String title, String hint, int button, View.OnClickListener tap) {
         if (shown != null) hush();
         leaveHome();
         shown = null;
@@ -3465,9 +3586,9 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             lp.topMargin = ui.dp(6);
             box.addView(s, lp);
         }
-        if (retry) {
-            TextView b = ui.pill(getString(R.string.retry), true);
-            b.setOnClickListener(v -> flow.lookup(true));
+        if (button != 0) {
+            TextView b = ui.pill(getString(button), true);
+            b.setOnClickListener(tap);
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             lp.topMargin = ui.dp(14);
             box.addView(b, lp);
@@ -3706,10 +3827,12 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
 
     /** The star of a row in Recent: what it stands for, and what draws it again. */
     private static final class RecentStar {
+        final Lookup of;
         final SaveAs[] as;
         final Runnable update;
 
-        RecentStar(SaveAs[] as, Runnable update) {
+        RecentStar(Lookup of, SaveAs[] as, Runnable update) {
+            this.of = of;
             this.as = as;
             this.update = update;
         }
@@ -3718,10 +3841,13 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
     /** The stars of the rows on the page. */
     private final List<RecentStar> recentStars = new ArrayList<>();
 
-    /** Draws the stars of all rows that stand for this saved word: دروازه and گل فوتبال are both das Tor. */
-    private void starsAnew(SaveAs one) {
+    /**
+     * Draws the star of the row of {@code l} and of all rows that stand for this saved word: دروازه and گل فوتبال are both
+     * das Tor. (The row's word is another one by now when its old Persian card was taken off.)
+     */
+    private void starsAnew(Lookup l, SaveAs one) {
         String key = cardKey(one);
-        for (RecentStar s : recentStars) if (s.as[0] == one || cardKey(s.as[0]).equals(key)) s.update.run();
+        for (RecentStar s : recentStars) if (s.of == l || cardKey(s.as[0]).equals(key)) s.update.run();
     }
 
     /** One key for a noun with its article and without it (der See, See): one card may stand for both. */
@@ -3740,7 +3866,9 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         LinearLayout top = new LinearLayout(this);
         top.setGravity(Gravity.CENTER_VERTICAL);
         TextView q = ui.line(16, ui.text, Ui.REGULAR);
-        q.setText(l.query);
+        // (a text of several lines as one)
+        final String name = Text.clean(l.query);
+        q.setText(name);
         Ui.bidi(q);
         top.addView(q, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         final boolean canSave = SaveAs.can(l);
@@ -3760,14 +3888,14 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         for (Lookup.Result r : l.shownIn(store.shownTranslations()))
             if (main == null || Lang.rank(r.lang, l.source, store.learning(), store.explainLang())
                     < Lang.rank(main.lang, l.source, store.learning(), store.explainLang())) main = r;
-        s.setText((main == null ? l.results.get(0) : main).summary(2));
+        s.setText(Text.clean((main == null ? l.results.get(0) : main).summary(2)));
         Ui.bidi(s);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.topMargin = ui.dp(4);
         row.addView(s, lp);
         row.setOnClickListener(v -> {
             forceOnce(l.source);                               // read in its language again when the phone is turned
-            setInput(l.query);
+            setText(l.query);
             flow.showSaved(l);
             hideKeyboard();
         });
@@ -3779,25 +3907,25 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             as[0] = saveAs(l);
             boolean saved = isSaved.getAsBoolean();
             mark.setVisibility(saved ? View.VISIBLE : View.GONE);
-            row.setContentDescription(l.query + ". " + s.getText() + (saved ? ". " + getString(R.string.word_saved) : ""));
+            row.setContentDescription(name + ". " + s.getText() + (saved ? ". " + getString(R.string.word_saved) : ""));
             swipe.onRight(saved ? Icons.Kind.STAR_ON : Icons.Kind.STAR, getString(saved ? R.string.unsave_word : R.string.save_word),
                     saved ? ui.sub : ui.accent, () -> {
                         toggleSave[0].run();
                         return false;
                     });
         };
-        if (canSave) recentStars.add(new RecentStar(as, update));
+        if (canSave) recentStars.add(new RecentStar(l, as, update));
         toggleSave[0] = () -> {
             SaveAs one = as[0];
             if (isSaved.getAsBoolean()) {
-                takeOff(nb, one, () -> {
-                    if (row.isAttachedToWindow()) starsAnew(one);
+                takeOff(nb, l, one, () -> {
+                    if (row.isAttachedToWindow()) starsAnew(l, one);
                     else if (Text.clean(input.getText().toString()).isEmpty()) showRecent();
                 });
-                starsAnew(one);
+                starsAnew(l, one);
                 return;
             }
-            if (!takeBack(one)) {
+            if (!takeBack(l)) {
                 if (nb.lacks(one)) addMeaning(nb, one);
                 else {
                     nb.savePage(one, "", System.currentTimeMillis());
@@ -3805,7 +3933,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
                     WidgetProvider.updateAll(this);
                 }
             }
-            starsAnew(one);
+            starsAnew(l, one);
             Feel.pop(mark);
         };
         Runnable remove = () -> {
@@ -3815,14 +3943,14 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             Notebook.Card card = nb.takeRecent(l.source, l.query);
             WidgetProvider.updateAll(this);
             collapse(swipe);
-            showUndo(getString(R.string.removed_word, l.query), () -> {
+            showUndo(getString(R.string.removed_word, name), () -> {
                 history.restore(l, index);
                 nb.putBack(card);
                 WidgetProvider.updateAll(this);
                 if (Text.clean(input.getText().toString()).isEmpty()) showRecent();
             });
         };
-        row.setContentDescription(l.query + ". " + s.getText());
+        row.setContentDescription(name + ". " + s.getText());
         if (canSave) update.run();
         swipe.onLeft(Icons.Kind.CLOSE, getString(R.string.remove), ui.danger, () -> {
             remove.run();
@@ -3834,7 +3962,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             if (canSave) names.add(getString(saved ? R.string.unsave_word : R.string.save_word));
             names.add(getString(R.string.remove));
             new AlertDialog.Builder(this, ui.dialogTheme())
-                    .setTitle(l.query)
+                    .setTitle(name)
                     .setItems(names.toArray(new String[0]), (d, i) -> {
                         if (canSave && i == 0) toggleSave[0].run();
                         else remove.run();
@@ -3843,6 +3971,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             return true;
         });
         // the same actions for screen readers
+        row.setContentDescription(name + ". " + Text.clean(s.getText().toString()));
         accessibilityActions(row, canSave, isSaved, () -> toggleSave[0].run(), remove);
         return swipe;
     }
@@ -3902,9 +4031,9 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
     };
 
     /** As {@link UndoBar#takeBack}: saving the word just taken off brings it back as it was. */
-    private boolean takeBack(SaveAs as) {
+    private boolean takeBack(Lookup l) {
         Runnable r = undoAction;
-        if (r == null || !starKey(as).equals(undoKey)) return false;
+        if (r == null || !starKey(l).equals(undoKey)) return false;
         handler.removeCallbacks(hideUndo);
         hideUndo.run();
         r.run();

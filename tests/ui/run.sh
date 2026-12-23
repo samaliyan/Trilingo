@@ -73,7 +73,7 @@ wait_for() {
   for r in 0 1 2; do
     for i in $(seq 1 "$t"); do [ -n "$(nfind "$1" "${2:-}")" ] && { log "ok: sees '$1'"; return 0; }; sleep 1; done
     # the translation service sometimes refuses a test machine that asks very often: wait and press Try again (twice at most)
-    [ "$r" -lt 2 ] && [ -n "$(nfind "service did not answer" "^The translation service did not answer\.$")" ] || break
+    [ "$r" -lt 2 ] && [ -n "$(nfind "service did not answer" "^The translation service (did not answer|asks for a short break)\.$")" ] || break
     log "the translation service did not answer: Try again ($((r + 1)))"; sleep 10; tap "Try again" "^Try again$" > /dev/null
   done
   fail "expected '$1' within ${t}s"; return 1
@@ -476,9 +476,11 @@ expect "butterfly" "(?i)butterfly"
 # 2.01: a word in no dictionary is not translated: the words it may be, the service's guess only when asked
 clear_field
 type_text "kumm"
-wait_for "not a word" "^“kumm” is not a word we know$" 20
+# (2.10: MyMemory does not say whether it knows a word: its answer is shown as the guess it is, with the same words offered)
+GUESS_NOTE="^Not in a dictionary: this is only the translation service’s guess\.$"
+wait_for "not a word" "(^“kumm” is not a word we know$|$GUESS_NOTE)" 20
 expect "komm offered" "^komm$"
-expect_not "no made-up meaning" ".*(تقدیر|کوم).*"
+if [ -n "$(nfind "MyMemory's guess" "$GUESS_NOTE")" ]; then log "Google did not answer: MyMemory's guess is marked as one"; else expect_not "no made-up meaning" ".*(تقدیر|کوم).*"; fi
 shot 02d_unknown_word 0.5
 tap "komm" "^komm$"
 wait_for "komm read as German" "^From German.*" 20
@@ -542,7 +544,11 @@ adb shell "am start -a android.intent.action.PROCESS_TEXT -t text/plain --es and
 wait_for "not saved with this meaning" "^Save word$" 20
 tap "Save word" "^Save word$"; sleep 1
 expect "saved with it too" "^Remove from saved words$"
+# (the card has بانک too: the star asks what to take off)
 tap "Remove from saved words" "^Remove from saved words$"; sleep 1
+expect "asked first" "^Remove die Bank\?$"; shot 03g2_star_question 1
+expect "or the word" "^The whole word$"
+tap "Only this meaning" "^Only this meaning: "; sleep 1
 expect "only this meaning" "^Meaning removed. die Bank stays saved.$"
 adb shell "am start -a android.intent.action.PROCESS_TEXT -t text/plain --es android.intent.extra.PROCESS_TEXT 'بانک' -n $PKG/.MainActivity" > /dev/null
 wait_for "still saved" "^Remove from saved words$" 20
@@ -1905,9 +1911,13 @@ type_text "Brot"
 wait_for "the dictionary's word" "^From German" 20
 sleep 12
 expect "still there without an answer of the service" "^From German"
+# 2.10: typed on, and nothing known of the new text yet: the old answer is dimmed and left out for a screen reader
+type_text "%sschmeckt%sheute"
+sleep 1
+expect_not "the old answer does not stand for the new text" "^From German"
 open_app
 type_text "hous"
-wait_for "what the app knows without the service" "^(The translation service did not answer\\..*|No internet.*|Showing results for|Closest word.*)$" 40
+wait_for "what the app knows without the service" "^(The translation service (did not answer|asks for a short break)\\..*|No internet.*|Showing results for|Closest word.*)$" 40
 shot 06e_service_silent 1
 net_alive
 
@@ -1921,6 +1931,21 @@ expect "house|home" "(?i)(house|home)"
 # 7. Copy
 tap "Copy English"
 shot 08_copied 0.3
+
+# 7a. 2.10: a text of several lines keeps them, and one longer than 450 characters is translated to its end, in parts
+T=$'شیر\nنان\nتخم مرغ'
+adb shell "am start -a android.intent.action.PROCESS_TEXT -t text/plain --es android.intent.extra.PROCESS_TEXT '$T' -n $PKG/.MainActivity" > /dev/null
+sleep 2
+wait_for "a list with its lines" "(?i)^milk\\n[^\\n]+\\n[^\\n]*eggs?$" 25
+expect "read as Persian" "^From Persian$"
+shot 08a_list 0.5
+T="سلام خانم وبر،"
+for i in 1 2 3 4 5 6 7 8 9; do T="$T من دیروز با همسرم به دفتر شما آمدم ولی هیچ کس آنجا نبود."; done
+T="$T لطفاً به شماره 4711 زنگ بزنید."
+adb shell "am start -a android.intent.action.PROCESS_TEXT -t text/plain --es android.intent.extra.PROCESS_TEXT '$T' -n $PKG/.MainActivity" > /dev/null
+sleep 2
+wait_for "a long Persian text to its end" "(?s).*[a-z].*4711.*" 40
+shot 08a_long_text 0.5
 
 # 7b. 1.98: a word from another app's text menu opens the small window over that app (not the whole app),
 #     with the language to read it as, Save, and German nouns with their article
@@ -2274,6 +2299,11 @@ if scroll_to "Translate without internet" "^Translate without internet$" quiet; 
         adb shell settings put system user_rotation 0; sleep 6
         scroll_to "the text stays on the phone after a turn" "$STAYS" && log "ok: the text stays on the phone after a turn"
         shot 26c3_stays_on_phone 0.5
+        # 2.10: nor when the app was ended and the same text is shared to it, written another way
+        adb shell am force-stop "$PKG"; sleep 1
+        adb shell "am start -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT 'Ich habe morgen einen Termin.' -n $PKG/.MainActivity" > /dev/null; sleep 8
+        scroll_to "the shared text stays on the phone too" "$STAYS" && log "ok: the shared text stays on the phone too"
+        shot 26c4_stays_shared 0.5
         tap "translate it online" "$STAYS"; sleep 10
         expect_not "the line after it was asked for" "$STAYS"
       else

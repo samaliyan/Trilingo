@@ -46,8 +46,9 @@ public class BubbleActivity extends Activity {
     private Lookup shown;
     /** Its heading when not "From German" (null: that one). */
     private String shownHead;
-    /** What was changed in the typed text ("Showing results for Müll"), and a word offered for it; or null. */
-    private String note, offer;
+    /** What was changed in the typed text ("Showing results for Müll"), or null; and the words offered for it. */
+    private String note;
+    private List<String> offers = new ArrayList<>();
     private EditText input;
     private ProgressBar busy;
     private LinearLayout results;
@@ -67,6 +68,8 @@ public class BubbleActivity extends Activity {
      * sent with a word is for that word: what is typed next is read in any language again.
      */
     private String forcedFor;
+    /** What was looked up before the line of the other word was tapped ({@link #other}): text, language, {@link #forcedFor}; for Back. */
+    private String[] before;
     private TextView langChip;
     private ImageButton star;
     /** The text {@link #shown} was looked up for, and the lookup last kept in Recent. */
@@ -78,9 +81,11 @@ public class BubbleActivity extends Activity {
     private boolean keyboardUp;
     /** The word last taken out of the saved words with the star: a second tap on it puts it back as it was. */
     private Notebook.Removed unsaved;
-    /** The Persian text it was taken out for ("" for a German or English one). */
-    private String unsavedAs = "";
-    /** The folder list the star opened, closed with the window. */
+    /** The same when only one meaning was taken off. */
+    private Notebook.Meaning unsavedMeaning;
+    /** What was looked up when it was taken out ({@link MainActivity#starKey}). */
+    private String unsavedFor = "";
+    /** The folder list or the question the star opened, closed with the window. */
     private android.app.AlertDialog folderDialog;
     /** The whole of a text longer than a lookup takes (the field has its start), its lines kept; or null. */
     private String whole;
@@ -141,6 +146,7 @@ public class BubbleActivity extends Activity {
         if (saved != null) {
             forced = Lang.of(saved.getString("forced"));                   // the language chosen stays on a turn
             forcedFor = saved.getString("forcedFor");
+            before = saved.getStringArray("before");
         }
         showLang();
         head.addView(langChip, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(48)));
@@ -258,6 +264,7 @@ public class BubbleActivity extends Activity {
         super.onRestoreInstanceState(saved);      // (the field gets its text back, as if it were typed)
         Object kept = getLastNonConfigurationInstance();
         whole = kept instanceof String ? (String) kept : null;
+        if (saved.getBoolean("stays")) OnPhone.stayNow(input.getText().toString());
     }
 
     /** Opened again after a while: in the look and the languages chosen in Settings meanwhile. */
@@ -283,6 +290,7 @@ public class BubbleActivity extends Activity {
         boolean wasForced = forced != null;
         forced = null;
         forcedFor = null;
+        before = null;
         showLang();
         boolean word = intent != null && intent.getStringExtra(EXTRA_WORD) != null;
         showWord(intent);
@@ -295,7 +303,9 @@ public class BubbleActivity extends Activity {
         super.onSaveInstanceState(out);
         if (forced != null) out.putString("forced", forced.code);
         if (forcedFor != null) out.putString("forcedFor", forcedFor);
+        if (before != null) out.putStringArray("before", before);
         out.putBoolean("read", readClipboard);
+        out.putBoolean("stays", OnPhone.stays(all()));
     }
 
     /** A word sent from the widget is translated at once (and what is copied is not read in), in its language if sent. */
@@ -423,6 +433,11 @@ public class BubbleActivity extends Activity {
     }
 
     private void translate(boolean save) {
+        translate(save, false);
+    }
+
+    /** {@code online}: the text was translated on the phone and stayed there, and is to be sent now. */
+    private void translate(boolean save, boolean online) {
         // a reading still waiting to be kept is not kept: another one takes its place now (the chip, Search)
         handler.removeCallbacks(keepIdle);
         final String field = Text.clean(input.getText().toString());
@@ -440,110 +455,151 @@ public class BubbleActivity extends Activity {
             message(getString(R.string.bubble_link));
             return;
         }
-        // the same reading as the main screen: numbers, umlauts, compound typos, language (or the one chosen)
-        final Lang chosen = Text.fitting(forced, typed);
-        Resolver.Prepared prep = Lexicon.resolver().prepare(typed, chosen, null);
-        String q = prep.text;
-        note = prep.corrected ? getString(R.string.showing_results_for) + " " + q : null;
-        offer = prep.hint;
-        if (q.isEmpty() || !Text.hasLetter(q)) {
+        // the same reading and the same decisions as on the main screen ({@link LookupRun}); "" for no text
+        LookupRun run = new LookupRun(home, new Shown(g, field, save), engine, store.service(), typed, Text.fitting(forced, typed));
+        // a word sent or opened as it is written: "rücken" is the verb here, not der Rücken
+        run.exact = forced == Lang.DE && typed.equals(forcedFor) && Lexicon.resolver().small.ownReading(typed);
+        run.online = online;
+        lookup = run;
+        note = null;
+        offers = new ArrayList<>();
+        if (run.begin()) Net.POOL.execute(run::ask);
+    }
+
+    /** The lookup of the text in the field. */
+    private LookupRun lookup;
+
+    /** What the window has at hand for a lookup. */
+    private final LookupRun.Home home = new LookupRun.Home() {
+        @Override public WordCheck.Lists lists() {
+            return Lexicon.LISTS;
+        }
+
+        @Override public void awaitLists() {
+            Lexicon.await(4000);
+        }
+
+        @Override public History history() {
+            return history;
+        }
+
+        @Override public Lookup fetched(String query, Lang chosen) {
+            return null;
+        }
+
+        @Override public boolean stale(String query) {
+            return store.stale(query);
+        }
+
+        @Override public boolean online() {
+            return LookupFlow.online(BubbleActivity.this);
+        }
+
+        @Override public boolean noInternet(Engine.Failure x) {
+            return LookupFlow.noInternet(BubbleActivity.this, x);
+        }
+
+        @Override public long time() {
+            return System.currentTimeMillis();
+        }
+    };
+
+    /** The window, for one lookup: what an older one brings is not shown. */
+    private final class Shown implements LookupRun.Screen {
+        private final int g;
+        private final String field;
+        /** Not typed here (copied, a word tapped, Search): into Recent at once. */
+        private final boolean save;
+
+        Shown(int g, String field, boolean save) {
+            this.g = g;
+            this.field = field;
+            this.save = save;
+        }
+
+        @Override public boolean wanted() {
+            return g == generation;                 // typed on meanwhile: given up, the thread is free for the new text
+        }
+
+        @Override public void post(Runnable r) {
+            handler.post(() -> {
+                if (g == generation && !isFinishing()) r.run();
+            });
+        }
+
+        @Override public void busy(boolean on) {
+            busy.setVisibility(on ? View.VISIBLE : View.INVISIBLE);
+        }
+
+        @Override public void show(Lookup l, boolean detected, boolean corrected, boolean update) {
+            if (update) LookupFlow.replaced(BubbleActivity.this, shown, l);
+            if (MainActivity.echoes(l)) {
+                message(getString(R.string.bubble_unknown));
+                return;
+            }
+            Resolver.Prepared prep = lookup.prep;
+            // read as another word before it was looked up (mude → müde), or its answer is another word's (anzeihen → anziehen)
+            boolean read = corrected && prep.corrected && Text.key(l.query).equals(Text.key(prep.text));
+            note = read ? getString(R.string.showing_results_for) + " " + l.query : null;
+            String offer = corrected ? null : l.hasSuggestion() ? l.suggestion : prep.hint;
+            offers = offer == null ? new ArrayList<>() : java.util.Collections.singletonList(offer);
+            BubbleActivity.this.show(l, corrected && !read ? getString(R.string.showing_results_for) + " " + l.query : null, field);
+        }
+
+        @Override public void guess(Lookup l, List<String> words, boolean detected, boolean update) {
+            note = null;
+            offers = words;
+            // (a heading of its own: not a word to save)
+            BubbleActivity.this.show(l, getString(R.string.unknown_guess_note), field);
+        }
+
+        @Override public void near(Lookup l, boolean detected, int why, boolean base) {
+            note = null;
+            offers = new ArrayList<>();
+            BubbleActivity.this.show(l, base ? getString(R.string.form_of, Text.clean(l.query), l.source.label)
+                    : getString(why == LookupRun.GUESS_OFFLINE ? R.string.offline_closest : why == LookupRun.GUESS_NOTHING
+                    ? R.string.service_nothing_closest : R.string.service_closest) + " " + l.query, field);
+        }
+
+        @Override public void unknown(String word, List<String> words) {
+            BubbleActivity.this.unknown(word, words);
+        }
+
+        @Override public void failed(Engine.Failure x, Resolver.Prepared prep) {
+            if (x != null && x.stays) {
+                message(getString(R.string.stays_on_phone));
+                TextView go = ui.pill(getString(R.string.translate_online), false);
+                go.setOnClickListener(Ui.once(v -> translate(true, true)));
+                results.addView(go, offeredAt());
+                return;
+            }
+            String m = getString(LookupFlow.noInternet(BubbleActivity.this, x) ? R.string.error_offline
+                    : x != null && x.refused ? R.string.error_pause : R.string.error_service);
+            String parts = LookupFlow.partsOf(prep, store.shownTranslations());
+            message(parts.isEmpty() ? m : m + "\n\n" + getString(R.string.parts_known, parts));
+        }
+
+        @Override public void noWords(boolean digits) {
             results.removeAllViews();
-            busy.setVisibility(View.INVISIBLE);
             shown = null;
             showStar();
-            if (q.codePoints().anyMatch(Character::isDigit)) message(getString(R.string.only_numbers));
-            return;
+            if (digits) message(getString(R.string.only_numbers));
         }
-        // ("Schloss" is not the "schloss" of schließen looked up before)
-        Lookup instant = Answers.kept(history, q, typed, prep.source, Lexicon::germanCase);
-        // a guess an older version saved for a word nothing knows: judged anew, not shown again
-        final Lookup oldGuess = instant != null && LookupFlow.guessKept(instant) ? instant : null;
-        if (oldGuess != null || instant != null && LookupFlow.keptAsForm(instant, false)) instant = null;
-        if (instant == null) instant = LookupFlow.builtIn(prep, false);
-        if (instant != null) show(instant, null, field);
-        // a longer text translated on the phone stays there (in the app itself it can be sent on request)
-        if (instant == null && (instant = OnDevice.kept(q, forced, history)) != null) show(instant, null, field);
-        if (OnDevice.staysHere(instant) || instant != null && !Dict.SERVICE.equals(instant.service) && !Compounds.SERVICE.equals(instant.service)
-                && !OnDevice.SERVICE.equals(instant.service)          // translated on the phone: asked again
-                && !(instant.sense.isEmpty() && store.stale(q))) {
-            busy.setVisibility(View.INVISIBLE);
-            if (save) keep(instant);
-            else handler.postDelayed(keepIdle, 2000);
-            return;
+
+        @Override public void save(Lookup l) {
+            handler.removeCallbacks(keepIdle);
+            if (l == null) return;
+            if (save) keep(l);
+            else handler.postDelayed(keepIdle, 2000);   // while the word is typed: once it has stayed a moment
         }
-        final Lookup first = instant;
-        busy.setVisibility(View.VISIBLE);
-        int service = store.service();
-        Lang guess = prep.source != null ? prep.source : Lexicon.guessLatin(q);
-        Net.POOL.execute(() -> {
-            Lookup r = null;
-            List<String> offered = null;           // a word nothing knows: the words it may be
-            String fixed = null;                   // or the one word it surely is
-            Exception fail = null;
-            try {
-                r = engine.translate(q, guess, service, System.currentTimeMillis(),
-                        () -> g == generation);        // typed on meanwhile: given up, the thread is free for the new text
-                if (prep.split == null && WordCheck.notAWord(r, prep, Lexicon.LISTS)) {
-                    String word = WordCheck.asTyped(q, prep);
-                    List<Spelling.Candidate> near = WordCheck.near(word, chosen, r.suggestion, Lexicon.LISTS);
-                    if (prep.hint != null) WordCheck.offer(near, word, prep.hint);
-                    String sure = WordCheck.sure(word, near, r.suggestion);
-                    offered = new ArrayList<>();
-                    for (Spelling.Candidate c : near) offered.add(c.word);
-                    r = null;
-                    if (sure != null) {
-                        r = engine.translate(sure, chosen != null ? chosen : Lexicon.guessLatin(sure), service,
-                                System.currentTimeMillis(), () -> g == generation);
-                        fixed = sure;
-                        offered = null;
-                    }
-                }
-            } catch (Engine.Failure | RuntimeException e) {
-                fail = e;                          // shown below
-            }
-            final Exception why = fail;
-            Lookup res = r;
-            final List<String> words = offered;
-            final String correction = fixed;
-            handler.post(() -> {
-                if (g != generation || isFinishing()) return;
-                busy.setVisibility(View.INVISIBLE);
-                // translated on the phone: only when nothing richer (saved, dictionary) is on screen already
-                boolean phone = res != null && OnDevice.SERVICE.equals(res.service);
-                if (words != null) {
-                    if (first != null) history.remove(first);   // an older version's guess for it
-                    if (oldGuess != null) history.remove(oldGuess);
-                    unknown(WordCheck.asTyped(q, prep), words);
-                    return;
-                }
-                boolean none = res != null && MainActivity.echoes(res);
-                // (the backup's one word does not take the place of the dictionary's entry with its meanings)
-                if (res != null && !none && !(phone && first != null)
-                        && (first == null || Answers.replaces(res.withSuggestion(""), null, correction != null, service))) {
-                    show(res, correction == null ? null : getString(R.string.showing_results_for) + " " + correction, field);
-                    store.fresh(q);
-                    if (save) keep(res);            // while the word is typed: once it has stayed a moment
-                    else handler.postDelayed(keepIdle, 2000);
-                } else if (first == null) {
-                    Lookup any = LookupFlow.builtIn(prep, true);
-                    // no answer and an inflected form (habe, Häuser, went): its base form's entry, said so
-                    Lookup base = any == null && res == null && prep.number < 0
-                            ? Lexicon.resolver().offlineBase(q, prep.source, System.currentTimeMillis()) : null;
-                    if (any != null) show(any, null, field);
-                    else if (base != null) show(base, getString(R.string.form_of, Text.clean(base.query), base.source.label), field);
-                    else {
-                        String m = getString(res != null ? R.string.bubble_unknown
-                                : LookupFlow.noInternet(BubbleActivity.this, why) ? R.string.error_offline : R.string.error_service);
-                        String parts = res != null ? "" : LookupFlow.partsOf(prep, store.shownTranslations());
-                        message(parts.isEmpty() ? m : m + "\n\n" + getString(R.string.parts_known, parts));
-                    }
-                } else if (save) {
-                    keepShown();                    // the saved word or dictionary entry stays on screen
-                } else {
-                    handler.postDelayed(keepIdle, 2000);
-                }
-            });
-        });
+
+        @Override public void fresh(String query) {
+            store.fresh(query);
+        }
+
+        @Override public void open(String query) {
+            store.open(query);
+        }
     }
 
     private void keep(Lookup l) {
@@ -588,29 +644,21 @@ public class BubbleActivity extends Activity {
         Lookup l = shown;
         SaveAs as = l == null ? null : saveAs(l);
         if (as == null) return;
-        Lang lang = as.lang;
-        String word = as.word;
         Notebook nb = Store.notebook(this);
         if (nb.has(as)) {
-            if (nb.takeMeaning(as) != null) {
-                // only this meaning: the word stays saved with its others; a second tap adds it again
-                Toast.makeText(this, getString(R.string.meaning_unsaved, MainActivity.named(as)), Toast.LENGTH_SHORT).show();
-                WidgetProvider.updateAll(this);
-                showStar();
-                return;
-            }
-            // taken out; a second tap on the star puts it back as it was (its folder, meaning and reviews)
-            unsaved = nb.remove(lang, word, System.currentTimeMillis());
-            unsavedAs = as.persian;
-            Toast.makeText(this, R.string.bubble_unsaved, Toast.LENGTH_SHORT).show();
-            WidgetProvider.updateAll(this);
-            showStar();
+            Notebook.Off off = nb.off(as);
+            if (off == Notebook.Off.WORD || off == Notebook.Off.MEANING) takeOff(nb, l, as, off == Notebook.Off.MEANING);
+            else folderDialog = StarQuestion.ask(this, ui, as, off == Notebook.Off.ASK_WORD ? null : () -> takeOff(nb, l, as, true),
+                    () -> takeOff(nb, l, as, false));
             return;
         }
         Notebook.Removed back = unsaved;
+        Notebook.Meaning meaning = unsavedMeaning;
         unsaved = null;
-        if (back != null && back.card != null && as.persian.equals(unsavedAs) && back.card.key().equals(Notebook.Card.key(lang, word))) {
-            nb.undoRemove(back);
+        unsavedMeaning = null;
+        boolean again = unsavedFor.equals(MainActivity.starKey(l));
+        if (again && (back != null || meaning != null && nb.giveBack(meaning))) {
+            if (back != null) nb.undoRemove(back);
             keepShown();
             WidgetProvider.updateAll(this);
             Toast.makeText(this, R.string.word_saved, Toast.LENGTH_SHORT).show();
@@ -633,6 +681,17 @@ public class BubbleActivity extends Activity {
             return;
         }
         folderDialog = FolderPicker.choose(this, ui, nb, getString(R.string.save_to), "", f -> saveIn(nb, as, f));
+    }
+
+    /** The meaning or the whole word taken out; a second tap on the star puts it back as it was (its folder, text and reviews). */
+    private void takeOff(Notebook nb, Lookup l, SaveAs as, boolean one) {
+        unsavedMeaning = one ? nb.takeMeaning(as) : null;
+        unsaved = one ? null : nb.remove(as, System.currentTimeMillis());
+        unsavedFor = MainActivity.starKey(l);
+        if (unsaved != null || unsavedMeaning != null)
+            Toast.makeText(this, one ? getString(R.string.meaning_unsaved, MainActivity.named(as)) : getString(R.string.bubble_unsaved), Toast.LENGTH_SHORT).show();
+        WidgetProvider.updateAll(this);
+        showStar();
     }
 
     private void saveIn(Notebook nb, SaveAs as, String folder) {
@@ -783,12 +842,12 @@ public class BubbleActivity extends Activity {
             rp.topMargin = ui.dp(10);
             results.addView(row, rp);
         }
-        if (offer != null) {
+        if (!offers.isEmpty()) {
             TextView label = ui.text(13, ui.sub, Ui.REGULAR);
             label.setText(R.string.did_you_mean);
             label.setPadding(0, ui.dp(10), ui.dp(10), 0);
             results.addView(label);
-            results.addView(offered(offer), offeredAt());
+            for (String o : offers) results.addView(offered(o), offeredAt());
         }
         if (cut && readable(all)) results.addView(reader(R.string.text_cut_reader, all), offeredAt());
         if (link != null) results.addView(reader(R.string.bubble_link_read, link), offeredAt());
@@ -803,8 +862,7 @@ public class BubbleActivity extends Activity {
     private View other(Lookup l) {
         Resolver res = Lexicon.resolver();
         SmallNouns.Other o = res.small.other(l.query, store.explainLang());
-        // (rücken typed here is der Rücken again)
-        if (o == null || !res.prepare(o.open, Lang.DE, null).text.equals(o.open)) return null;
+        if (o == null) return null;
         TextView t = ui.text(13, ui.accent, Ui.MEDIUM);
         t.setText(MainActivity.otherText(this, o));
         Ui.bidi(t);
@@ -812,13 +870,33 @@ public class BubbleActivity extends Activity {
         t.setMinHeight(ui.dp(48));
         t.setPadding(0, 0, ui.dp(10), 0);
         t.setBackground(ui.ripple(null, 12));
-        t.setOnClickListener(v -> {
+        t.setOnClickListener(Ui.once(v -> {
+            // back to the word it came from (Essen, essen)
+            if (before != null && before[0].equalsIgnoreCase(o.word) && goBack()) return;
+            before = new String[]{Text.clean(input.getText().toString()), forced == null ? null : forced.code, forcedFor};
             forced = Lang.DE;
-            forcedFor = o.open;
+            forcedFor = o.word;
             showLang();
-            setText(o.open);
-        });
+            setText(o.word);
+        }));
         return t;
+    }
+
+    /** The word again whose line was tapped; false when something else was typed since, or none was. */
+    private boolean goBack() {
+        String[] to = before;
+        before = null;
+        if (to == null || forcedFor == null || !forcedFor.equals(Text.clean(input.getText().toString()))) return false;
+        forced = Lang.of(to[1]);
+        forcedFor = to[2];
+        showLang();
+        setText(to[0]);
+        return true;
+    }
+
+    @SuppressWarnings("deprecation")
+    @Override public void onBackPressed() {
+        if (!goBack()) super.onBackPressed();
     }
 
     /** The Reader takes German and English texts only. */

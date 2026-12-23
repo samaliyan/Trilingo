@@ -46,6 +46,8 @@ public class WordInTextTest {
         in = new WordInText(lists, deLevels);
         separated();
         apart();
+        prefixes();
+        beforeSie();
         german();
         people();
         forms();
@@ -57,6 +59,8 @@ public class WordInTextTest {
         stories();
         reader();
         oldCards();
+        ownCards();
+        allCards();
         anyText();
         levels();
         System.out.println("WordInTextTest: " + checks + " checks, " + failures + " failures");
@@ -114,7 +118,8 @@ public class WordInTextTest {
         eq("abwinken", f.word, "winkte … ab");
         ok(f.entry != null || f.part != null && f.part.query.equals("winken"), "contains winken");
         // one that no list has at all stays the plain verb
-        de("summen", "summte", "Der Opa summte leise mit.");
+        de("pfeifen", "pfiff", "Der Opa pfiff leise mit.");
+        de("mitsummen", "summte", "Der Opa summte leise mit.");
     }
 
     /** A small word after a verb that is no part of it: the verb stays as it is. */
@@ -139,6 +144,68 @@ public class WordInTextTest {
         both("vorlesen", "lesen", "vor", "Bitte lesen Sie den Text (Seite 5) vor!");
         both("ausgehen", "gehe", "aus", "Ich gehe von einem Fehler aus.");
         both("weggehen", "geht", "weg", "Sie geht weg.");
+    }
+
+    /** Verbs that go with von, nach, in …: the last word of the clause is the verb's, not the preposition's. */
+    static void prefixes() {
+        both("abhängen", "hängt", "ab", "Das hängt von dir ab.");
+        both("abhängen", "hängt", "ab", "Es hängt von ihm ab, ob wir fahren.");
+        both("abholen", "hole", "ab", "Ich hole dich von dort ab.");
+        both("abfahren", "fährt", "ab", "Der Zug fährt von hier ab.");
+        both("abfahren", "fährt", "ab", "Der Bus fährt vom Bahnhof um acht Uhr ab.");
+        both("anfangen", "fangen", "an", "Wir fangen noch einmal von vorn an.");
+        both("anschauen", "schauen", "an", "Wir schauen den Film von gestern an.");
+        both("ansehen", "sah", "an", "Er sah mich von der Seite an.");
+        both("ankommen", "kam", "an", "Das Paket kam von Oma heute an.");
+        both("ausfüllen", "fülle", "aus", "Ich fülle das Formular vom Amt aus.");
+        both("ausgeben", "gibt", "aus", "Sie gibt das Geld von Papa aus.");
+        both("ausmachen", "macht", "aus", "Er macht das Licht vom Bett aus.");
+        both("nachdenken", "denkt", "nach", "Er denkt über den Plan nach.");
+        both("nachdenken", "denkt", "nach", "Er denkt über deine Meinung nach.");
+        both("nachgeben", "gab", "nach", "Er gab seinem Gefühl nach.");
+        both("weggehen", "geht", "weg", "Sie geht in fünf Minuten weg.");
+        both("wegwerfen", "warf", "weg", "Er warf nach zehn Minuten alles weg.");
+        both("aufschreiben", "schrieb", "auf", "Sie schrieb sich jedes unbekannte Wort auf.");
+        // von … aus, von … an, … nach, weit weg: these belong together
+        de("sehen", "sieht", "Man sieht das Meer vom Turm aus.");
+        de("arbeiten", "arbeitet", "Sie arbeitet heute von zu Hause aus.");
+        de("wissen", "wusste", "Er wusste es von Anfang an.");
+        de("gefallen", "gefiel", "Das gefiel ihr vom ersten Treffen an.");
+        de("kennen", "kenne", "Ich kenne ihn nur dem Namen nach.");
+        de("liegen", "liegt", "Das Dorf liegt weit weg.");
+        // the sentence goes on after the comma or the colon
+        de("kaufen", "kaufte", "Sie kaufte ein, zwei Bücher.");
+        de("arbeiten", "arbeitet", "Er arbeitet mit, soweit ich weiß, drei Leuten.");
+        de("fahren", "fährt", "Sie fährt mit: Anna, Tom und Lisa.");
+        both("zuhören", "Hören", "zu", "Hören Sie zu: Dialog 3.");
+        both("ankündigen", "kündigt", "an", "Er kündigt an: Morgen kommt der Chef.");
+        // a small word that is spoken of
+        de("stehen", "steht", "Nach Modalverben steht der Infinitiv ohne zu.");
+        de("stehen", "steht", "Nach müssen steht nie zu.");
+        both("zustehen", "steht", "zu", "Diese Summe steht der Familie zu.");
+        de("warten", "warten", "Bei Verben mit fester Präposition (warten auf, denken an) lernt man den Kasus mit.");
+        de("weich", "weiche", "Im Plural kommt der weiche Laut zurück.");
+    }
+
+    /** A verb before Sie, before an object without an article: not the adjective of the same letters, nor "my". */
+    static void beforeSie() {
+        de("verlassen", "verlassen", "Wann verlassen Sie das Haus?");
+        de("verlassen", "verlassen", "Wir verlassen Berlin um acht.");
+        de("meinen", "meinen", "Was meinen Sie?");
+        de("meinen", "meinen", "Welches Brot meinen Sie?");
+        ok(tap(Lang.DE, "Was meinen Sie?", "meinen").meaning().contains("mean"), "with the verb's meaning");
+        ok(tap(Lang.DE, "Wann verlassen Sie das Haus?", "verlassen").meaning().contains("leave"), "leave, not deserted");
+        ok(tap(Lang.DE, "Bitte vergessen Sie den Termin nicht.", "vergessen").meaning().contains("forget"), "forget, not forgotten");
+        ok(tap(Lang.DE, "Alle Kunden erhalten Rabatt.", "erhalten").meaning().contains("receive"), "receive, not preserved");
+        ok(tap(Lang.DE, "Wie erfahren Sie das Ergebnis?", "erfahren").meaning().contains("find out"), "find out, not experienced");
+        ok(tap(Lang.DE, "Er ist sehr erfahren.", "erfahren").meaning().contains("experienced"), "here it is the adjective");
+        de("sich verlassen", "verlassen", "Wir verlassen uns auf dich.");
+        // meine and weise after ich are verbs, but not before a noun; heiß and Arm where the sentence shows them
+        de("meinen", "meine", "Ich meine es ernst.");
+        both("hinweisen", "weise", "hin", "Ich weise ihn darauf hin.");
+        de("meine", "meine", "Heute besuche ich meine Eltern.");
+        de("heiß", "Heiße", "Heiße Suppe tut gut.");
+        de("Arm", "Arme", "Er bricht sich beide Arme.");
     }
 
     /** After Herr, Frau and family words a name only where no thing or role is meant. */
@@ -177,7 +244,8 @@ public class WordInTextTest {
         de("versteckt", "versteckt", "Der Schlüssel ist gut versteckt.");
         ok(!tap(Lang.DE, "Die Oberin leitet das Kloster.", "Oberin").meaning().contains("waiter"), "die Oberin is no waiter");
         ok(tap(Lang.DE, "Die Ärztin kommt gleich.", "Ärztin").meaning().contains("doctor"), "but die Ärztin a doctor");
-        eq("herausstellen", tap(Lang.DE, "Es wird sich herausstellen.", "herausstellen").word, "herausstellen");
+        eq("sich herausstellen", tap(Lang.DE, "Es wird sich herausstellen.", "herausstellen").word, "to turn out");
+        eq("herausstellen", tap(Lang.DE, "Er will die Stühle herausstellen.", "herausstellen").word, "to put out");
         ok(!tap(Lang.DE, "Es wird sich herausstellen.", "herausstellen").meaning().contains("exhibit"), "has no ausstellen in it");
     }
 
@@ -303,6 +371,15 @@ public class WordInTextTest {
         en("hear", "hearing", "I look forward to hearing from you.");
         ok(!tap(Lang.EN, "He looks like a doctor.", "like").meaning().contains("gern"), "looks like: not to like");
         en("Smiths", "Smiths'", "The Smiths' house is big.");
+        // run out of milk, time; but out of a place on one's feet
+        en("run", "ran", "He ran out of the house.");
+        en("run", "ran", "The dog ran out of our garden.");
+        en("run", "ran", "The children ran out of school.");
+        en("run out of", "ran", "We ran out of milk.");
+        en("run out of", "running", "I'm running out of time.");
+        en("walk", "walked", "She walked out of the shop.");
+        en("look", "looked", "He looked for a second and smiled.");
+        en("look for", "looking", "I am looking for a new job.");
     }
 
     // ------------------------------------------------------------------ the story's own meaning first (H5)
@@ -453,6 +530,74 @@ public class WordInTextTest {
     }
 
     // ------------------------------------------------------------------ any text at all
+
+    /** The noun's card is not the verb's, the small word's not the verb's, with an article or without. */
+    static void ownCards() {
+        for (String noun : new String[]{"Suche", "die Suche"}) eq(null, card(Lang.DE, noun, "search\nجستجو", "Wir suchen eine Wohnung.", "suchen"), noun + " is not suchen");
+        for (String noun : new String[]{"Frage", "die Frage"}) eq(null, card(Lang.DE, noun, "question\nسؤال", "Darf ich Sie etwas fragen?", "fragen"), noun + " is not fragen");
+        eq(null, card(Lang.DE, "fragen", "ask\nپرسیدن", "Ich habe eine Frage.", "Frage"), "fragen is not die Frage");
+        eq(null, card(Lang.DE, "Arbeit", "work, job\nکار", "Ich arbeite bei Siemens.", "arbeite"), "die Arbeit is not arbeiten");
+        eq(null, card(Lang.DE, "Krieg", "war\nجنگ", "Wir kriegen ein Baby.", "kriegen"), "der Krieg is not kriegen");
+        eq(null, card(Lang.DE, "der Wein", "wine\nشراب", "Das Baby weint.", "weint"), "der Wein is not weinen");
+        eq(null, card(Lang.DE, "Haut", "skin\nپوست", "Er haut mich.", "haut"), "die Haut is not hauen");
+        eq(null, card(Lang.DE, "Morgen", "morning\nصبح", "Morgens trinke ich Tee.", "Morgens"), "der Morgen is not morgens");
+        eq(null, card(Lang.DE, "sein", "be\nبودن", "Das ist seine Schwester.", "seine"), "sein is not seine");
+        eq(null, card(Lang.DE, "meinen", "mean, think\nمنظور داشتن", "Das ist meine Tasche.", "meine"), "meinen is not meine");
+        eq(null, card(Lang.DE, "meine", "my, mine\nمال من", "Was meinen Sie?", "meinen"), "meine is not meinen");
+        eq(null, card(Lang.DE, "einigen", "agree\nتوافق کردن", "Einige Leute warten.", "Einige"), "einigen is not einige");
+        eq(null, card(Lang.DE, "verlassen", "leave, abandon\nترک کردن", "Ich verlasse mich auf dich.", "verlasse"), "leave is not rely on");
+        eq(null, card(Lang.EN, "actual", "واقعی\ntatsächlich", "Actually, I am tired.", "Actually"), "actual is not actually");
+        eq(null, card(Lang.EN, "shopping", "خرید\nEinkaufen", "This shop is closed.", "shop"), "shopping is not shop");
+        // still found: the noun with its article, and what stood at the beginning of a sentence or was typed small
+        eq("der Tisch", card(Lang.DE, "der Tisch", "table\nمیز", "Der Tisch ist alt.", "Tisch"), "der Tisch is Tisch");
+        eq("Vergessen", card(Lang.DE, "Vergessen", "forget\nفراموش کردن", "Bitte vergessen Sie das nicht.", "vergessen"), "Vergessen, from the beginning of a sentence");
+        eq("männer", card(Lang.DE, "männer", "man\nمرد", "Die Männer warten.", "Männer"), "männer, typed small");
+    }
+
+    /**
+     * Each word of the dictionary against a notebook that has all of them but its own: no noun may find the card of a
+     * verb or an adjective, nor the other way round, also where the cards have articles as those of the course and the class.
+     */
+    static void allCards() {
+        java.util.function.BiFunction<Lang, String, String> before = Notebook.shown;
+        Notebook.shown = (l, w) -> lists.bare(w, l);
+        List<String> words = new ArrayList<>();
+        try {
+            for (String line : java.nio.file.Files.readAllLines(java.nio.file.Paths.get(A + "dict_de.txt"))) if (line.indexOf('\t') > 0) words.add(line.substring(0, line.indexOf('\t')));
+        } catch (IOException e) {
+            throw new IllegalStateException(e);
+        }
+        ok(words.size() > 8000, "the dictionary's words");
+        for (boolean article : new boolean[]{false, true}) {
+            Notebook nb = new Notebook(null);
+            Map<String, String> meaning = new HashMap<>();
+            List<String> titles = new ArrayList<>();
+            for (String w : words) {
+                WordInText.Found f = in.find(w, Lang.DE, 0);
+                if (f.word.isEmpty() || !Character.isLetter(w.charAt(0))) continue;
+                Nouns.Info n = Character.isUpperCase(w.charAt(0)) ? nouns.exact(w) : null;
+                String gender = !article || n == null || n.genders.isEmpty() ? "" : n.genders.get(0).equals("m") ? "der " : n.genders.get(0).equals("f") ? "die " : "das ";
+                Lookup x = lists.deDict.lookup(w, 0);
+                String back = x == null ? "" : Notebook.summary(x);
+                nb.save(Lang.DE, gender + w, back, "", 1000);
+                meaning.put(w, back);
+                titles.add(w);
+            }
+            int wrong = 0;
+            StringBuilder which = new StringBuilder();
+            for (String w : titles) {
+                Notebook.Card own = nb.get(Lang.DE, w);
+                if (own != null) own.saved = false;
+                Notebook.Card c = SavedCard.find(nb, in, lists, Lang.DE, w, w, meaning.get(w));
+                if (own != null) own.saved = true;
+                if (c == null) continue;
+                String other = c.word.replaceFirst("^(?:der|die|das) ", "");
+                if (Character.isUpperCase(other.charAt(0)) != Character.isUpperCase(w.charAt(0)) && wrong++ < 5) which.append(' ').append(w).append('/').append(c.word);
+            }
+            eq(0, wrong, "cards " + (article ? "with" : "without") + " article taken for a word of another kind:" + which);
+        }
+        Notebook.shown = before;
+    }
 
     /** Everything the Reader, Find new words and a tap ask of a text; what went wrong, or null. */
     static String asked(Lang l, String text) {

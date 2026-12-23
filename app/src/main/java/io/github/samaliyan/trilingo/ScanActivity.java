@@ -72,8 +72,8 @@ public final class ScanActivity extends Activity implements ScanReader.Listener,
     private boolean finger;
     /** The first row of the panel: what it is about, and its language. */
     private TextView panelTitle, panelLang;
-    /** The speaker whose text is being read aloud (a second tap stops it). */
-    private ImageButton speaking;
+    /** Reads a text aloud (a second tap on its speaker stops it). */
+    private TextVoice voice;
     /** The picture shown (camera photo, chosen or shared picture): read again when the screen is made anew. */
     private Uri source;
     /** Quarter turns made with "Turn photo", kept with {@link #source}. */
@@ -108,6 +108,7 @@ public final class ScanActivity extends Activity implements ScanReader.Listener,
         open++;
         Links.safe(this);
         ui = Ui.of(this);
+        voice = new TextVoice(this, ui);
         ui.applyWindow(this);
         store = new Store(this);
         nb = Store.notebook(this);
@@ -702,31 +703,7 @@ public final class ScanActivity extends Activity implements ScanReader.Listener,
 
     /** Reads a text aloud sentence by sentence; a second tap on the same speaker, or on another one, stops it. */
     @Override public void say(ImageButton b, String text, Lang l) {
-        if (speaking == b) {
-            Speech.stop();                       // onDone below turns the button back
-            return;
-        }
-        List<String> lines = ScanFlow.sentences(text, l);
-        if (lines.isEmpty()) return;
-        Speech.stop();
-        CharSequence name = b.getContentDescription();
-        speaking = b;
-        android.graphics.drawable.Drawable icon = b.getDrawable();
-        look(b, Icons.of(Icons.Kind.PAUSE, ui.accent), getString(R.string.stop));
-        Speech.speakAll(this, lines, l, 1f, new Speech.Progress() {
-            @Override public void onLine(int index) { }
-
-            @Override public void onDone(boolean finished) {
-                if (speaking == b) speaking = null;
-                look(b, icon, name);
-            }
-        });
-    }
-
-    private static void look(ImageButton b, android.graphics.drawable.Drawable icon, CharSequence description) {
-        b.setImageDrawable(icon);
-        b.setContentDescription(description);
-        b.setTooltipText(description);
+        voice.say(b, text, l);
     }
 
     // ------------------------------------------------------------------ the panel under the photo
@@ -790,7 +767,7 @@ public final class ScanActivity extends Activity implements ScanReader.Listener,
 
     /** What is being read aloud is a text of the panel, which is another one now. */
     private void stopPanelVoice() {
-        for (android.view.ViewParent v = speaking == null ? null : speaking.getParent(); v != null; v = v.getParent())
+        for (android.view.ViewParent v = voice.speaking == null ? null : voice.speaking.getParent(); v != null; v = v.getParent())
             if (v == panel) {
                 Speech.stop();
                 break;
@@ -1030,20 +1007,31 @@ public final class ScanActivity extends Activity implements ScanReader.Listener,
 
         // the built-in dictionary answers at once (also without internet), the service with more
         Lookup first = Lexicon.dictionary(word, src, true, System.currentTimeMillis());
-        if (first != null) show(first, res, star, sentence);
+        if (first != null) show(first, res, star, sentence, false);
         int service = store.service();
-        Net.run(() -> engine.translate(word, src, service, System.currentTimeMillis()), (l, err) -> {
+        Engine.How how = new Engine.How();
+        // an answer the service is asked about once more, or the other one's: the last one takes its place
+        if (first == null) how.early = l -> Net.MAIN.post(() -> {
+            if (gen == generation && !isDestroyed() && !LookupFlow.noMeaning(l)) show(l, res, star, sentence, true);
+        });
+        Net.run(() -> engine.translate(word, src, service, System.currentTimeMillis(), how), (l, err) -> {
             if (gen != generation || isDestroyed()) return;
             // a word nothing knows (read wrongly from the picture, or no word): the answer is a guess
             boolean none = l != null && LookupFlow.noMeaning(l);
             if (first != null) {
                 // translated on the phone, or one word of the other service: the dictionary's entry is richer
-                if (l != null && !none && !OnDevice.SERVICE.equals(l.service) && Answers.replaces(l.withSuggestion(""), null, false, service))
-                    show(l, res, star, sentence);
+                if (l != null && !none && !how.open && !OnDevice.SERVICE.equals(l.service) && Answers.replaces(l.withSuggestion(""), null, false, service))
+                    show(l, res, star, sentence, false);
                 return;
             }
             if (none) {
-                res.setText(R.string.word_not_found);
+                star.setEnabled(false);             // a guess is not saved as the meaning
+                if (LookupFlow.showsGuess(l)) {
+                    form.setText(R.string.unknown_guess_note);
+                    form.setVisibility(View.VISIBLE);
+                    res.setText(answer(l));
+                    Ui.bidi(res);
+                } else res.setText(R.string.word_not_found);
                 return;
             }
             // no answer and an inflected form (Bescheide, gingen): its base form's entry, said so
@@ -1053,7 +1041,7 @@ public final class ScanActivity extends Activity implements ScanReader.Listener,
                 form.setVisibility(View.VISIBLE);
                 opens(open, base.query, base.source);
             }
-            if (l != null || base != null) show(l != null ? l : base, res, star, sentence);
+            if (l != null || base != null) show(l != null ? l : base, res, star, sentence, l != null && how.open);
             else {
                 res.setText(LookupFlow.noInternet(this, err) ? R.string.error_offline : R.string.error_service);
                 retry.setVisibility(View.VISIBLE);
@@ -1067,14 +1055,22 @@ public final class ScanActivity extends Activity implements ScanReader.Listener,
                 .putExtra(MainActivity.EXTRA_TEXT, word).putExtra(MainActivity.EXTRA_LANG, l.code))));
     }
 
-    /** A word's answer in the panel; its star saves the word, or takes it out again. */
-    private void show(Lookup found, TextView res, ImageButton star, String sentence) {
+    /** The translations, a line for each language. */
+    private String answer(Lookup found) {
         StringBuilder b = new StringBuilder();
         for (Lookup.Result r : found.shownIn(store.shownTranslations())) {
             if (b.length() > 0) b.append('\n');
             b.append(r.lang.label).append(": ").append(r.summary(3));
         }
-        res.setText(b);
+        return b.toString();
+    }
+
+    /**
+     * A word's answer in the panel; its star saves the word, or takes it out again. {@code open}: the meaning may be a
+     * wrong one still ({@link Engine.How#open}), a card gets its meaning later.
+     */
+    private void show(Lookup found, TextView res, ImageButton star, String sentence, boolean open) {
+        res.setText(answer(found));
         res.setTextColor(ui.text);
         Ui.bidi(res);
         star.setEnabled(true);
@@ -1094,7 +1090,8 @@ public final class ScanActivity extends Activity implements ScanReader.Listener,
         star.setOnClickListener(v -> {
             if (!nb.isSaved(found.source, found.query)) {
                 if (!undoBar.takeBack(Notebook.Card.key(found.source, found.query))) {
-                    Notebook.Card saved = nb.save(found.source, found.query, Notebook.summary(found), "", System.currentTimeMillis());
+                    Notebook.Card saved = nb.save(found.source, found.query, open ? "" : Notebook.summary(found), "", System.currentTimeMillis());
+                    if (open) Backfill.start(this);
                     // the sentence it stood in comes on the back of its review card (its translation is not at
                     // hand: none is asked for, as for words saved from a text)
                     if (saved != null && saved.example.isEmpty() && !sentence.isEmpty()) nb.setExample(saved, sentence, "");

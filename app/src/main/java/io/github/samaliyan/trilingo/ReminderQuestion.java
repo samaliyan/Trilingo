@@ -26,7 +26,7 @@ final class ReminderQuestion {
         java.util.List<ReminderQuestion> all = new java.util.ArrayList<>();
         for (Notebook.Card c : due) {
             if (c.lang != lang || c.word == null || c.word.isEmpty()) continue;
-            String m = WordQuiz.shown(c.back);
+            String m = WordQuiz.shown(Notebook.asked(c));
             // the meaning's first sense only ("خانه، منزل" → "خانه")
             for (char sep : new char[]{'\u060C', ',', '·', ';'}) {
                 int cut = m.indexOf(sep);

@@ -75,7 +75,7 @@ final class SeparatedVerbs {
     /** Those verbs; no hineindauern, wegwohnen, zurückentscheiden. */
     private static final Set<String> MOVES = set("gehen laufen rennen fahren fliegen springen klettern steigen kommen kriechen schwimmen reiten "
             + "wandern rutschen fallen stürzen rollen fließen eilen ziehen schieben drücken stoßen tragen bringen holen nehmen legen stellen "
-            + "setzen werfen schicken führen schauen sehen blicken gucken rufen geben lassen drehen schleichen marschieren treten heben reißen schreiben schlucken hüpfen");
+            + "setzen werfen schicken führen schauen sehen blicken gucken rufen geben lassen drehen schleichen marschieren treten heben reißen schreiben schlucken hüpfen strömen stürmen fliehen flüchten kehren gießen schütten beugen lehnen gleiten");
 
     private static final Set<String> JOIN = set("und oder aber sondern denn");
     /** What may follow the prefix although the sentence goes on: "ging zurück in die Küche", "kommst du mit ins Kino". */
@@ -86,20 +86,31 @@ final class SeparatedVerbs {
     /** "ab und zu", "auf und ab", "hin und her", "nach und nach", "nach wie vor": no prefixes. */
     private static final Pattern FIXED = Pattern.compile("(?<![\\p{L}])(?:ab und zu|ab und an|auf und ab|auf und davon|hin und her|hin und wieder|hin und zurück|"
             + "nach und nach|nach wie vor|durch und durch|über und über|an und für sich|um und um)(?![\\p{L}])");
-    /** "von da an", "von hier aus", "von klein auf". */
-    private static final Set<String> SINCE = set("nun jetzt heute morgen gestern da hier dort klein mir dir ihm uns sich vornherein jung oben unten "
-            + "außen innen vorn hinten");
-    /** "von Anfang an", "vom ersten Augenblick an", "von der ersten Seite an", "von acht Uhr an": a time or a place in a text. */
-    private static final Pattern TIME = Pattern.compile("Anfang|Beginn|Kindheit|Kindesbeinen|Kind|Jugend|Geburt|Uhr|Augenblick|Moment|Zeitpunkt|Tage?|Stunde|Minute"
-            + "|Sekunde|Woche|Monat|Jahre?|Alter|Abend|Mittag|Nacht|Seite|Zeile|Satz|Wort|Kapitel|Klasse|Montag|Dienstag|Mittwoch|Donnerstag|Freitag"
-            + "|Samstag|Sonntag|Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember|\\p{N}+");
-    /** "meiner Meinung nach", "dem Namen nach", "der Reihe nach": according to; but "Er läuft dem Ball nach". */
-    private static final Pattern ACCORDING = Pattern.compile("Meinung|Erfahrung|Ansicht|Auffassung|Überzeugung|Einschätzung|Schätzung(?:en)?|Namen|Reihe|Anschein"
-            + "|Aussagen?|Angaben?|Bericht(?:en)?|Gefühl|Eindruck|Größe|Alter|Aussehen|Plan|Gesetz|Vernehmen|Sinn|Wortlaut|Prinzip|Wissen|Natur|Herkunft|Logik|Art");
-    /** "drei Kilometer weg", "fünf Minuten vom Strand weg". */
-    private static final Pattern FAR = Pattern.compile("weit|Kilometer|Meter|km|m|Meilen|Schritte|Sekunden|Minuten|Stunden|Tage|Autostunden?|Flugstunden?|Stationen|Haltestellen|Straßen|Häuser");
-    /** Verbs with aus that say from whom or what: Er leiht es sich von mir aus; Wir gehen von einem Fehler aus. */
-    private static final Set<String> FROM = set("gehen ruhen leihen borgen schließen nehmen ziehen suchen");
+    /** After von and before an or ab: from now on, from Monday on, from the first page on. */
+    private static final String NOW = "nun|jetzt|klein|vornherein", SOON = "heute|morgen|da|hier";
+    private static final Pattern TIME = Pattern.compile("Anfang|Beginn|Kindheit|Kindesbeinen|Kind|Jugend|Geburt|Uhr|Augenblick|Moment|Zeitpunkt|Alter|Abend|Mittag|Nacht"
+            + "|.*(?:[Tt]age?|[Mm]onat|[Jj]ahre?|[Ss]tunde|[Ww]oche|[Mm]inute|[Ss]ekunde)|Mittwoch|Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember|\\p{N}+");
+    /** With these "an" is the verb's also after "von heute", "von hier": Ich höre mir das Lied von heute an. */
+    private static final Set<String> ON = set("anrufen ansehen anschauen anhören anziehen anprobieren ankommen annehmen anmachen anschalten");
+    /** Nearly every verb with ab goes with von (hängt von dir ab, holt mich von hier ab); these seldom: Er arbeitet von heute ab. */
+    private static final Set<String> OFF = set("arbeiten gelten lernen essen spielen laufen kaufen leben wohnen schlafen");
+    /**
+     * What is done from a place, though the verb also exists with aus: Man sieht das Meer vom Turm aus. With all others aus
+     * is the verb's: Sie stieg vom Bus aus, Ich fülle das Formular vom Amt aus.
+     */
+    private static final Set<String> OUT = set("sehen schauen blicken gucken hören rufen sprechen reden schreiben schreien singen grüßen lächeln winken arbeiten "
+            + "lernen lesen spielen fahren fliegen laufen reisen wandern kommen führen schicken senden steuern leiten bezahlen starten springen werfen "
+            + "leuchten schießen kämpfen fischen denken wirken leben warten fragen");
+    /** What is switched off: Er macht das Licht vom Bett aus; but: Ich mache alles vom Handy aus. */
+    private static final Pattern SWITCHED = Pattern.compile("(?i).*(?:licht|lampe|radio|fernseher|musik|computer|laptop|handy|herd|ofen|heizung|feuer|kerzen?|maschine|gerät|motor|kamera|ton|tv|wecker)e?");
+    /** "meiner Meinung nach", "der Reihe nach": in the opinion of. */
+    private static final Pattern OPINION = Pattern.compile("Meinung|Erfahrung|Ansicht|Auffassung|Überzeugung|Einschätzung|Schätzung(?:en)?|Reihe|Anschein|Eindruck|Vernehmen");
+    /** "dem Namen nach", "den Angaben nach": according to; but "Er denkt über den Plan nach", "Sie gab ihrem Gefühl nach". */
+    private static final Pattern ACCORDING = Pattern.compile("Namen|Aussagen?|Angaben?|Bericht(?:en)?|Gefühl|Größe|Alter|Aussehen|Plan|Gesetz|Sinn|Wortlaut|Prinzip|Wissen|Natur|Herkunft|Logik|Art");
+    /** Whose nach takes the dative as well: Er ging dem Bericht nach. */
+    private static final Set<String> AFTER = set("nachgeben nachgehen nachspüren nachhängen nachhelfen nachtrauern nachlaufen nachrennen nachsehen nacheifern nachkommen");
+    /** How long: Sie tanzten bis in die Nacht hinein. */
+    private static final Pattern LONG = Pattern.compile(".*(?:[Nn]acht|[Aa]bend|[Mm]orgen|[Mm]ittag|[Ss]tunden?|[Hh]erbst|[Ww]inter|[Ss]ommer|[Ff]rühling|[Ff]rühjahr|[Jj]ahre?|[Aa]lter|[Zz]eit|[Jj]ahrhundert)");
     /** Short forms whose full stop ends no sentence. */
     private static final Set<String> SHORT = set("z b dr nr str ca bzw prof st hr fr ggf evtl inkl max min tel d h u a o s");
 
@@ -134,7 +145,7 @@ final class SeparatedVerbs {
             if (!p.word || !p.text.equals(p.low) || !isPrefix(p.low) || !closes(text, ts, j) || fixed(text, ts, j)) continue;
             int i = owner(ts, j, taken);
             String verb = i < 0 ? null : whole(ts, i, j);
-            if (verb == null || from(ts, i, j)) continue;
+            if (verb == null || from(ts, i, j, verb)) continue;
             taken.add(i);
             out.add(new Verb(verb, ts.get(i), p));
         }
@@ -162,11 +173,11 @@ final class SeparatedVerbs {
             if (n < 0) return true;
             t = ts.get(n);
         }
-        if (!t.word) return ends(text, ts, n);
+        if (!t.word) return ends(text, ts, n) && !goes(ts, p, n);
         if (JOIN.contains(t.low)) return joins(ts, j, n);
         String after = word(ts, n + 1);
         // Er fängt an zu weinen; Er sieht aus wie …; Er ging zurück in die Küche; Kommst du mit ins Kino?
-        if (t.low.equals("zu") && !p.equals("zu") && after.equals(after.toLowerCase(Locale.GERMAN)) && after.endsWith("n")) return true;
+        if (t.low.equals("zu") && !p.equals("zu") && !p.equals("um") && after.equals(after.toLowerCase(Locale.GERMAN)) && after.endsWith("n")) return true;
         if (t.low.equals("wie") || t.low.equals("als")) return !after.startsWith("viel");
         if (p.equals("mit")) return WITH.contains(t.low);
         return GOES_ON.contains(t.low) && (SURE.contains(p) || p.equals("weiter") || p.equals("teil") || p.equals("spazieren"));
@@ -190,6 +201,30 @@ final class SeparatedVerbs {
             return true;
         }
         return ".,!?;:…)]".contains(t.text) || !t.text.equals("„") && !t.text.equals("‚") && !(before && (!after || t.text.equals("«")));
+    }
+
+    /** Whether the sentence goes on with what the word is the preposition or article of: ein, zwei Bücher; mit: Anna und Tom; mit, sagen wir, zehn Leuten. */
+    private static boolean goes(List<Token> ts, String p, int n) {
+        String mark = ts.get(n).text, next = n + 1 < ts.size() ? ts.get(n + 1).text : "", low = next.toLowerCase(Locale.GERMAN);
+        if (p.equals("ein")) {
+            if (mark.equals(",") && low.matches("höchstens|vielleicht|maximal|manchmal|allerhöchstens")) low = word(ts, n + 2).toLowerCase(Locale.GERMAN);
+            return mark.equals(",") && (Numbers.valueOf(low) >= 0 || !low.isEmpty() && Character.isDigit(low.charAt(0)));
+        }
+        if (mark.equals(":")) {
+            // Auf dem Schild steht auf: …; steht mit durch: …
+            if (low.equals(p) || p.equals("auf") && word(ts, n - 2).matches("st(?:eht|and|ehen|anden)") || !word(ts, n - 2).equals("aus") && PREPOSITIONS.contains(word(ts, n - 2))) return true;
+            if (!p.matches("mit|bei|zu|an|auf|von") || next.isEmpty() || !Character.isUpperCase(next.charAt(0))) return false;
+            // Sie fährt mit: Anna, Tom und Lisa. But: Hören Sie zu: Dialog 3; Er kündigt an: Morgen kommt der Chef; Er zählt auf: Brot, Käse
+            if (p.equals("zu") && !word(ts, n - 2).matches("(?i)(?:geh|ging|fahr|fähr|fuhr|komm|kam|lauf|läuf|lief|will|woll|muss|müss).*")) return false;
+            if (p.matches("an|auf") && !word(ts, n - 2).matches("denkt|denke|denken|denkst|dachten?|wartet|warte|warten|wartest|warteten?|achtet|achte|achten|achtest|hofft|hoffe|hoffen")) return false;
+            return JOIN.contains(word(ts, n + 2)) || n + 2 < ts.size() && ts.get(n + 2).text.equals(",") || word(ts, n + 2).isEmpty() && Names.person(next);
+        }
+        // arbeitet mit, soweit ich weiß, drei Leuten; wohnt bei, ich glaube, seiner Tante
+        if (!mark.equals(",") || !p.matches("mit|bei|zu|an|auf|aus|nach|vor|um|über|unter|durch")
+                || !(low.matches("soweit|sagen|sozusagen") || (low + " " + word(ts, n + 2).toLowerCase(Locale.GERMAN)).matches("ich (?:glaube|denke|meine|schätze)|(?:glaube|denke|meine|schätze) ich|wie (?:ich|du|er|sie|wir|man|gesagt|immer|üblich)"))) return false;
+        int k = n + 1;
+        while (k < ts.size() && ts.get(k).word) k++;
+        return k + 1 < ts.size() && ts.get(k).text.equals(",") && ts.get(k + 1).word && !JOIN.contains(ts.get(k + 1).low);
     }
 
     /** Whether und or oder after the prefix begins a new clause; not "ein oder zwei", "mit oder ohne", "vor und nach dem Essen". */
@@ -230,32 +265,78 @@ final class SeparatedVerbs {
         // er murmelt vor sich hin; immer wieder, nie wieder
         if (p.low.equals("hin") && two.equals("vor") && low.matches("[sdm]ich|uns|euch")) return true;
         if (p.low.equals("wieder")) return low.matches("immer|nie|schon|nicht");
-        if (p.low.equals("nach")) return ACCORDING.matcher(before).matches();
-        // weit weg, fünf Minuten vom Strand weg; bis in die Nacht hinein
-        for (int k = j - 1; k > 0 && k > j - 6 && !word(ts, k).isEmpty(); k--) {
-            if (p.low.equals("weg") && FAR.matcher(ts.get(k).text).matches() || p.low.equals("hinein") && ts.get(k).low.equals("bis")) return true;
-        }
+        // Der Infinitiv steht ohne zu, die Person steht mit durch: a word that is spoken of
+        if (PREPOSITIONS.contains(p.low) && (low.matches("ohne|für|bei|von|kein") || low.equals("mit") && (!p.low.matches("an|auf|aus|ab|vor") || two.matches("steht|stehen")))) return true;
+        // Vor einem Nomen steht die Präposition durch; but: schrieb sich jedes Wort auf
+        if (low.equals("stehen") && before.matches("Präposition|Vorsilbe|Präfix|Partikel|Konjunktion")) return true;
+        // Angst haben vor, Rücksicht nehmen auf
+        if (low.matches("haben|nehmen") && word(ts, j - 2).matches("Angst|Lust|Interesse|Einfluss|Rücksicht|Stellung|Bezug|Abschied|Kontakt")) return true;
+        // Dativ nach helfen, danken, mit, bei, von: one of a list
+        if (j > 0 && j + 1 < ts.size() && ts.get(j - 1).text.equals(",")
+                && (ts.get(j + 1).text.equals(",") || JOIN.contains(ts.get(j + 1).low) && PREPOSITIONS.contains(word(ts, j + 2)))) return true;
+        // weit weg; but: Sie geht in fünf Minuten weg
+        if (p.low.equals("weg")) return low.equals("weit");
+        // bis in die Nacht hinein
+        if (p.low.equals("hinein") && LONG.matcher(before).matches()) for (int k = j - 1; k > 0 && k > j - 6 && !word(ts, k).isEmpty(); k--) if (ts.get(k).low.equals("bis")) return true;
         return false;
     }
 
-    /** Whether "von …" before the prefix goes with it, not with the verb: von Anfang an, vom Fenster aus, von klein auf. */
-    private boolean from(List<Token> ts, int i, int j) {
+    /** Whether "nach" belongs to the words before it: meiner Meinung nach, dem Namen nach, den Angaben nach. */
+    private static boolean according(List<Token> ts, int i, int j, String verb) {
+        String noun = word(ts, j - 1);
+        boolean opinion = OPINION.matcher(noun).matches();
+        if (!opinion && !ACCORDING.matcher(noun).matches()) return false;
+        int k = j - 2;
+        while (k > i && word(ts, k).equals(ts.get(k).low) && !PREPOSITIONS.contains(ts.get(k).low) && !ts.get(k).low.matches(OF_WHOM)) k--;
+        String of = k > i ? ts.get(k).low : "";
+        // über den Plan, über deine Meinung, das Gesetz, den Namen: no dative
+        return (of.isEmpty() ? k == j - 2 && noun.endsWith("en") && !noun.equals("Namen") : of.equals("den") ? noun.endsWith("en") && !noun.equals("Namen") || noun.equals("Angaben") : of.matches(".*e[mr]"))
+                && !PREPOSITIONS.contains(word(ts, k - 1).toLowerCase(Locale.GERMAN)) && (opinion || !AFTER.contains(verb));
+    }
+
+    private static final String OF_WHOM = "de[rmn]|(?:ein|mein|dein|sein|kein|ihr|unser|eur|dies|jed|all)e[rmn]|das|die|(?:ein|mein|dein|sein|ihr|unser|dies|all)(?:e|es)?";
+
+    /**
+     * Whether "von …" before the prefix goes with it and not with the verb: von Anfang an, vom Fenster aus, von klein auf.
+     * Only where it surely does: a verb the lists have with this prefix is the more likely one (Das hängt von dir ab, Wir
+     * fangen von vorn an, Sie gibt das Geld von Papa aus).
+     */
+    private boolean from(List<Token> ts, int i, int j, String whole) {
         String p = ts.get(j).low;
+        if (p.equals("nach")) return according(ts, i, j, whole);
         if (!p.matches("an|ab|aus|auf|her")) return false;
         int k = j - 1;
-        while (k > i && k > j - 8 && !ts.get(k).low.matches("vo[nm]") && !",;:".contains(ts.get(k).text)) k--;
-        if (!ts.get(k).low.matches("vo[nm]") || k == j - 1) return false;
-        String last = ts.get(j - 1).text, verb = whole(ts, i, j);
-        // Ich rufe dich von hier an; von hier an: from here on
-        if (SINCE.contains(last)) return !(p.equals("an") && verb.equals("anrufen") && last.matches("hier|dort|unten|oben"));
-        if (p.equals("an")) return TIME.matcher(last).matches() || last.matches(".*(?:tag|monat|jahr|seite|stunde|woche)");
-        if (p.equals("ab")) return last.equals("Uhr");
-        if (p.equals("auf")) return last.matches("Grund|Kindheit|Kindesbeinen");
-        // von zu Hause aus, von der Straße aus: one noun after von; Er sucht von den Bildern eins aus
+        while (k > i && k > j - 8 && !ts.get(k).low.matches("vo[nm]")) {
+            // vom Finanzamt am Montag an, von Oma heute an: something else stands between
+            if (ts.get(k).low.matches("wie|als") || !ts.get(k).word && !Character.isDigit(ts.get(k).text.charAt(0)) && !ts.get(k).text.equals(".") || !ts.get(k).low.equals("zu") && PREPOSITIONS.contains(ts.get(k).low)) return false;
+            if (k < j - 1 && Character.isUpperCase(ts.get(k).text.charAt(0)) && word(ts, k + 1).equals(ts.get(k + 1).low) && !ts.get(k + 1).low.matches("de[rs]|(?:sein|ihr|mein)e[rs]")) return false;
+            k--;
+        }
+        if (k == i || k == j - 1 || !ts.get(k).low.matches("vo[nm]")) return false;
+        String last = ts.get(j - 1).text, verb = whole.substring(whole.indexOf(p) + p.length()).trim();
+        boolean one = k == j - 2;
+        if (p.equals("an") || p.equals("ab")) {
+            if (verb.equals("fangen")) return false;
+            if (one && last.matches(NOW)) return true;
+            if (one && last.matches(SOON)) return p.equals("an") ? !ON.contains(whole) : OFF.contains(verb);
+            // vom ersten Treffen an, von Seite 5 an; but: Er sah mich von der Seite an
+            boolean first = word(ts, j - 2).matches("(?:aller)?erste[nr]|Seite|Zeile|Kapitel") && p.equals("an");
+            return first || TIME.matcher(last).matches() && (p.equals("an") ? last.matches("Anfang|Beginn|Kind.*|Jugend|Geburt") || !ON.contains(whole) : OFF.contains(verb));
+        }
+        if (p.equals("auf")) return last.matches("klein|jung|Grund|Kindheit|Kindesbeinen|Jugend");
+        if (p.equals("her")) return !verb.matches("stellen|geben|holen|bringen|richten|rühren|zeigen");
+        // Er tut das von sich aus; Er geht immer von sich aus
+        if (last.equals("sich")) return !verb.equals("gehen");
         int nouns = 0;
         for (int x = k + 1; x < j; x++) if (!ts.get(x).text.equals(ts.get(x).low) && !(x > k + 1 && ts.get(x - 1).low.matches("de[rs]|seine[rs]|ihre[rs]"))) nouns++;
-        if (nouns > 1 || !Character.isUpperCase(last.charAt(0))) return false;
-        return p.equals("her") ? !verb.endsWith("stellen") : !FROM.contains(verb.substring(3)) || two(ts, j, "zu", "Hause") && !verb.equals("ausziehen");
+        if (nouns > 1 || nouns == 0 && !last.matches("hier|dort|da|drüben|oben|unten|innen|außen|vorne?|hinten|draußen|drinnen|mir|dir|uns")) return false;
+        // Von außen: Es sieht von außen aus wie ein Schloss
+        if (verb.equals("sehen") && word(ts, j + 1).matches("wie|als")) return false;
+        if (verb.equals("machen")) {
+            for (int x = i + 1; x < k; x++) if (SWITCHED.matcher(ts.get(x).text).matches()) return false;
+            return true;
+        }
+        return OUT.contains(verb) || (one && last.matches("hier|dort|da|drüben") || two(ts, j, "zu", "Hause")) && !verb.matches("ziehen|schalten");
     }
 
     private static boolean two(List<Token> ts, int j, String a, String b) {
@@ -300,7 +381,10 @@ final class SeparatedVerbs {
             if (!t.text.equals(t.low) && !start) continue;                 // a noun: Fragen, Reisen
             if (taken.contains(i)) return -1;
             if (i > 0 && ts.get(i - 1).low.equals("zu")) continue;          // etwas zu essen mitbringen
-            if (finite(t.low).isEmpty() && !(orders(ts, i, start) && !order(t.low, start).isEmpty())) continue;
+            // der weiche Laut kommt zurück: an adjective before its noun
+            String noun = word(ts, i + 1);
+            if (i > 0 && !noun.isEmpty() && Character.isUpperCase(noun.charAt(0)) && !noun.equals("Sie") && ts.get(i - 1).low.matches(OF_WHOM) && lists.adjectiveBase(t.low) != null) continue;
+            if (finite(form(ts, i)).isEmpty() && !(orders(ts, i, start) && !order(t.low, start).isEmpty())) continue;
             if (whole(ts, i, j) != null) return i;
             // another verb of the clause: the word is no prefix (Er ist mit …). A verb-final clause between two commas is
             // passed over (Er ruft die Frau, die dort wohnt, an), and a form that may be an infinitive is not sure
@@ -324,7 +408,8 @@ final class SeparatedVerbs {
     private static boolean orders(List<Token> ts, int i, boolean start) {
         if (start) return true;
         Token b = ts.get(i - 1);
-        return b.text.equals(",") || JOIN.contains(b.low) || b.low.equals("bitte") || b.low.equals("dann");
+        // Ich schau mal nach, Dann mach ich das Licht aus
+        return b.text.equals(",") || JOIN.contains(b.low) || b.low.equals("bitte") || b.low.equals("dann") || b.low.equals("ich") || word(ts, i + 1).equals("ich");
     }
 
     /** Whether the word opens its sentence or a quotation, where a verb has a capital (Kommst du mit?). */
@@ -348,6 +433,12 @@ final class SeparatedVerbs {
         return e == null || !e.word.equals(low);
     }
 
+    /** The word as a verb's form: "weise" beside ich is of weisen (Ich weise darauf hin), else wise. */
+    private static String form(List<Token> ts, int i) {
+        String low = ts.get(i).low;
+        return low.equals("weise") && (i > 0 && ts.get(i - 1).low.equals("ich") || word(ts, i + 1).equals("ich")) ? "weist" : low;
+    }
+
     /** The known verb of the form {@code i} with the prefix {@code j}, or null. */
     private String whole(List<Token> ts, int i, int j) {
         String p = ts.get(j).low;
@@ -355,12 +446,18 @@ final class SeparatedVerbs {
         if (p.equals("her")) for (int k = i + 1; k < j; k++) if (ts.get(k).low.equals("hinter")) p = "hinterher";
         // Hast du den Ausweis dabei? but: Ich habe kein gutes Gefühl dabei
         if (p.equals("dabei")) for (int k = i + 1; k < j; k++) if (ts.get(k).text.matches("Angst|Gefühl|Probleme?|Spaß|Freude|Glück|Schmerzen|Ideen?|Mühe|Schwierigkeiten|Lust|Recht|Zweifel|Hintergedanken")) return null;
+        // Der Urlaub steht dir zu; but: Nach müssen steht nie zu, steht nach helfen und lernen zu
+        if (p.equals("zu") && (word(ts, j - 1).matches("nie|nur|immer|oft|meist|meistens|auch|ebenso") || GermanVerbs.isInfinitive(word(ts, j - 1))) && finite(ts.get(i).low).contains("stehen")) {
+            boolean whom = false;
+            for (int k = Math.max(0, i - 4); k < j; k++) whom |= ts.get(k).low.matches("mir|dir|ihm|ihr|uns|euch|ihnen|den|wem|(?:[dmsk]|ein|mein|dein|sein|kein|ihr|jed|unser)em");
+            if (!whom) return null;
+        }
         // sie sitzen um den Tisch herum: no herumsitzen
         if (p.equals("herum")) for (int k = i + 1; k < j; k++) if (ts.get(k).low.equals("um")) return null;
-        String key = ts.get(i).low + " " + p + (opens(ts, i) ? "!!" : orders(ts, i, false) ? "!" : ""), have = wholes.get(key);
+        String key = form(ts, i) + " " + p + (opens(ts, i) ? "!!" : orders(ts, i, false) ? "!" : ""), have = wholes.get(key);
         if (have == null) {
             have = "";
-            List<String> of = new ArrayList<>(finite(ts.get(i).low));
+            List<String> of = new ArrayList<>(finite(form(ts, i)));
             if (orders(ts, i, opens(ts, i))) of.addAll(order(ts.get(i).low, opens(ts, i)));
             for (String v : of) {
                 String w = known(p, v);
@@ -380,12 +477,14 @@ final class SeparatedVerbs {
     private String known(String prefix, String verb) {
         String whole = prefix + verb, two = prefix + " " + verb;
         if (prefix.equals("mit") && verb.length() > 8 && verb.matches("(?:über|unter|wider|hinter|ver|zer|ent|emp|er|be|ge|miss).*")) return null;
-        if (!takesPrefix(verb) || whole.equals("wiederholen") || whole.equals("übersetzen")) return null;
+        if (!takesPrefix(verb) || whole.matches("wiederholen|übersetzen|andenken|aufwarten")) return null;
+        // gefiel vom ersten Tag an: angefallen is a form of anfallen, no verb
+        if (verb.startsWith("ge") && participle(prefix + verb.substring(2)).equals(whole)) return null;
         if (lists.deDict != null) {
             if (lists.deDict.exact(whole) != null || lists.deDict.exact("sich " + whole) != null) return apart(whole, prefix) ? whole : null;
             if (lists.deDict.exact(two) != null) return two;
         }
-        if (levels != null && levels.get(whole) != null) return whole;
+        if (levels != null && levels.get(whole) != null && apart(whole, prefix)) return whole;
         if (prefix.matches("zusammen|wieder|dazu") && ALONE.contains(verb) || verb.equals("haben") || verb.equals("werden")) return null;
         if (lists.de != null && lists.de.known(whole) && Character.isLowerCase(lists.de.canonical(whole).charAt(0)) && apart(whole, prefix)) return whole;
         return SURE.contains(prefix) && MOVES.contains(verb) && lists.deDict != null && lists.deDict.exact(verb) != null ? whole : null;

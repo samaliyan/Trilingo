@@ -29,7 +29,7 @@ import java.util.concurrent.TimeUnit;
  * the learner asks for it ({@link OnPhone}).
  */
 final class OnDevice {
-    static final String SERVICE = "On-device translation";
+    static final String SERVICE = OnPhone.SERVICE;
     /** The languages that have a model (English is built into every model). */
     static final Lang[] MODELS = {Lang.DE, Lang.FA};
     /** Rough size of one model, for the Settings text. */
@@ -321,28 +321,31 @@ final class OnDevice {
         if (!ready()) throw new IOException("no offline models");
         List<Lookup.Result> rs = new ArrayList<>();
         for (Lang t : src.targets()) {
-            String out;
-            try {
-                out = Tasks.await(translator(src, t).translate(q), 8, TimeUnit.SECONDS);
-            } catch (Exception | LinkageError e) {
-                throw new IOException("offline translation failed", e);
+            // (line by line: a list or an address keeps its lines)
+            StringBuilder all = new StringBuilder();
+            for (String line : q.split("\n", -1)) {
+                if (all.length() > 0) all.append('\n');
+                if (!Text.hasLetter(line)) {
+                    all.append(line.trim());
+                    continue;
+                }
+                String out;
+                try {
+                    out = Tasks.await(translator(src, t).translate(line.trim()), 8, TimeUnit.SECONDS);
+                } catch (Exception | LinkageError e) {
+                    throw new IOException("offline translation failed", e);
+                }
+                if (out == null || out.trim().isEmpty()) throw new IOException("empty answer");
+                all.append(out.trim());
             }
-            if (out == null || out.trim().isEmpty()) throw new IOException("empty answer");
-            rs.add(new Lookup.Result(t, out.trim(), new ArrayList<>()));
+            if (all.toString().trim().isEmpty()) throw new IOException("empty answer");
+            rs.add(new Lookup.Result(t, all.toString(), new ArrayList<>()));
         }
-        Lookup l = new Lookup(Text.clean(q), src, rs, SERVICE, now);
-        OnPhone.keep(l);
-        return l;
+        return new Lookup(Text.clean(q), src, rs, SERVICE, now);
     }
 
     /** A longer text translated here: not sent to a service unless the learner asks for it. */
     static boolean staysHere(Lookup l) {
-        return l != null && SERVICE.equals(l.service) && OnPhone.longer(l.query);
-    }
-
-    /** Such a text translated before, from the history or (saving is off) from this run of the app; or null. */
-    static Lookup kept(String text, Lang from, History history) {
-        Lookup l = history.find(text, from);
-        return staysHere(l) ? l : OnPhone.find(text, from);
+        return OnPhone.staysHere(l);
     }
 }

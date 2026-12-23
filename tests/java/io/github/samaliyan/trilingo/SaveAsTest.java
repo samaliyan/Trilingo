@@ -32,13 +32,22 @@ public final class SaveAsTest {
         return new Lookup(q, from, Arrays.asList(rs), "t", 1);
     }
 
-    /** A tiny dictionary: Haus, Milch, Bank. */
+    /** The answer of the built-in dictionary. */
+    private static Lookup own(String q, String en, String de) {
+        return new Lookup(q, Lang.FA, Arrays.asList(r(Lang.EN, en), r(Lang.DE, de)), Dict.SERVICE, 1);
+    }
+
+    /** A tiny dictionary: Haus, Milch, Bank, Flugzeug, Zug. */
     private static Lookup entry(String w) {
         switch (w) {
             case "Haus": return l(w, Lang.DE, r(Lang.EN, "house", "house", "home"), r(Lang.FA, "خانه"));
             case "Milch": return l(w, Lang.DE, r(Lang.EN, "milk"), r(Lang.FA, "شیر"));
             case "Bank": return l(w, Lang.DE, r(Lang.EN, "bank", "bank", "bench"), r(Lang.FA, "بانک"));
             case "house": return l(w, Lang.EN, r(Lang.DE, "Haus"), r(Lang.FA, "خانه"));
+            case "plane": return l(w, Lang.EN, r(Lang.DE, "Flugzeug", "Flugzeug", "Hobel"), r(Lang.FA, "هواپیما", "هواپیما", "رنده"));
+            case "Flugzeug": return l(w, Lang.DE, r(Lang.EN, "plane"), r(Lang.FA, "هواپیما"));
+            case "Zug": return l(w, Lang.DE, r(Lang.EN, "train", "train", "draught"), r(Lang.FA, "قطار", "قطار", "کوران هوا"));
+            case "train": return l(w, Lang.EN, r(Lang.DE, "Zug"), r(Lang.FA, "قطار"));
             default: return null;
         }
     }
@@ -54,7 +63,7 @@ public final class SaveAsTest {
     }
 
     private static SaveAs as(Lookup l, Lang learning) {
-        return SaveAs.of(l, learning, SaveAsTest::written, nouns, SaveAsTest::entry);
+        return SaveAs.of(l, learning, SaveAsTest::written, nouns, SaveAsTest::entry, SaveAsTest::entry);
     }
 
     private static final String ASSETS = "app/src/main/assets/";
@@ -63,6 +72,7 @@ public final class SaveAsTest {
     public static void main(String[] args) throws Exception {
         nouns = Nouns.read(new FileInputStream(ASSETS + "de_nouns.txt"));
         persian();
+        otherMeaning();
         articles();
         everyPersianWord();
         meanings();
@@ -93,6 +103,16 @@ public final class SaveAsTest {
         eq("de|Können Sie mir bitte helfen?|Can you help me, please?/می‌توانید به من کمک کنید؟",
                 of(l("می‌توانید به من کمک کنید؟", Lang.FA, r(Lang.EN, "Can you help me, please?"), r(Lang.DE, "Können Sie mir bitte helfen?")), Lang.DE), "a sentence");
         eq("de|Ich lerne Deutsch.|من آلمانی یاد می‌گیرم.", of(l("من آلمانی یاد می‌گیرم.", Lang.FA, r(Lang.DE, "Ich lerne Deutsch.")), Lang.DE), "its full stop stays");
+    }
+
+    /** A translation that is only the first one of a word with several meanings is not taught as this word's. */
+    static void otherMeaning() {
+        eq("de|Flugzeug|plane/هواپیما", of(own("هواپیما", "plane", "Flugzeug"), Lang.DE), "the first meaning of plane");
+        eq("en|plane|Flugzeug/هواپیما", of(own("هواپیما", "plane", "Flugzeug"), Lang.EN), "who learns English");
+        eq("en|plane|رنده", of(own("رنده", "plane", "Flugzeug"), Lang.EN), "plane is رنده, but Flugzeug is not");
+        eq("de|Zug|کوران هوا", of(own("کوران هوا", "train", "Zug"), Lang.DE), "the English of another meaning is left out");
+        eq("de|Zug|train/قطار", of(own("قطار", "train", "Zug"), Lang.DE), "of the first meaning it stays");
+        eq("de|Hobel|plane/رنده", of(l("رنده", Lang.FA, r(Lang.EN, "plane"), r(Lang.DE, "Hobel")), Lang.DE), "a service's answer: Hobel");
     }
 
     /** The article of the meaning looked up: der See (lake), die See (sea); none for a country, a plural's for a plural. */
@@ -143,7 +163,9 @@ public final class SaveAsTest {
         for (String f : new String[]{"dict_de.txt", "dict_en.txt"}) for (String line : Files.readAllLines(Paths.get(ASSETS + f), StandardCharsets.UTF_8))
             for (String part : line.split("\t")) if (part.startsWith("fa="))
                 for (String kind : part.substring(3).split(";")) for (String t : kind.substring(kind.indexOf(':') + 1).split(",")) words.add(t.trim());
-        int asked = 0;
+        int asked = 0, guesses = 0;
+        // plane is هواپیما and رنده, but Flugzeug is not رنده: such answers were read one by one
+        Set<String> right = new LinkedHashSet<>(Files.readAllLines(Paths.get("tests/fixtures/persian_guesses.tsv"), StandardCharsets.UTF_8));
         Set<String> both = new TreeSet<>();
         for (String w : words) {
             Lookup l = w.isEmpty() ? null : res.offline(res.prepare(w, Lang.FA, null), false, 0);
@@ -152,7 +174,16 @@ public final class SaveAsTest {
                 Lookup.Result r = l.result(learned);
                 if (r == null) continue;
                 asked++;
-                SaveAs as = SaveAs.of(l, learned, res::germanCase, nouns, x -> (learned == Lang.DE ? d : e).lookup(x, 0));
+                SaveAs as = SaveAs.of(l, learned, res::germanCase, nouns, x -> (learned == Lang.DE ? d : e).lookup(x, 0),
+                        x -> (learned == Lang.DE ? e : d).lookup(x, 0));
+                Lookup.Result o = l.result(learned == Lang.DE ? Lang.EN : Lang.DE);
+                String persian = Text.clean(l.query);
+                Lookup mine = (learned == Lang.DE ? d : e).lookup(Notebook.bareNoun(learned, Text.clean(r.text)), 0), its = o == null ? null : (learned == Lang.DE ? e : d).lookup(o.text, 0);
+                if (Dict.SERVICE.equals(l.service) && SaveAs.place(mine, persian) == SaveAs.NONE && SaveAs.place(its, persian) > 0) {
+                    guesses++;
+                    String line = learned.code + "\t" + w + "\t" + r.text + "\t" + o.text;
+                    if (!right.contains(line)) eq("", line, "a new answer by the other language: read it, then tests/fixtures/persian_guesses.tsv");
+                }
                 String word = SaveAs.shown(l, r, x -> (learned == Lang.DE ? d : e).lookup(x, 0));
                 Nouns.Info n = learned == Lang.DE ? ShownNoun.of(l, word, nouns) : null;
                 String page = n == null ? word : n.named(word);
@@ -165,6 +196,7 @@ public final class SaveAsTest {
             }
         }
         eq(true, asked > 30_000, "words asked: " + asked);
+        eq(right.size() - 2, guesses, "each line of persian_guesses.tsv is still one: take out the others");
         // people of either sex, and words whose two articles mean the same; a new one belongs in ShownNoun when they do not
         eq("[Angehörige, Angeklagte, Angestellte, Arme, Betrunkene, Blog, Cola, Diner, Freiwillige, Fremde, Gefangene, Geschworene, Gummi, Joghurt, "
                 + "Ketchup, Liebende, Puff, Reiche, Sol, Tote, Unbekannte, Verdächtige, Vertraute, Verwandte, Vorsitzende, Weiße, Überlebende]",
@@ -182,11 +214,11 @@ public final class SaveAsTest {
         c.example = "Ich gehe zur Bank.";
         eq("true false true", nb.has(one) + " " + nb.has(two) + " " + nb.lacks(two), "Bank saved for بانک is not saved for نیمکت");
         nb.addMeaning(two);
-        eq("bank, bench\nبانک، نیمکت", c.back, "both meanings on one card");
+        eq("bank\nبانک\nbench\nنیمکت", c.back, "both meanings on one card, each in its own lines");
         eq("true true 1", nb.has(one) + " " + nb.has(two) + " " + nb.saved(null).size(), "both stars are on, one card");
         eq("4 9.0 Travel Ich gehe zur Bank.", c.reps + " " + c.stability + " " + c.folder + " " + c.example, "its reviews, folder and example stay");
         nb.addMeaning(two);
-        eq("bank, bench\nبانک، نیمکت", c.back, "not twice");
+        eq("bank\nبانک\nbench\nنیمکت", c.back, "not twice");
         // over the file
         Notebook read = new Notebook(null);
         read.merge(nb.toJson());
@@ -196,9 +228,10 @@ public final class SaveAsTest {
         eq("bench\nنیمکت", c.back, "the first one taken off with its English");
         eq("false true true", nb.has(one) + " " + nb.has(two) + " " + c.saved, "its star is off, the card stays");
         nb.giveBack(gone);
-        eq("bank, bench\nبانک، نیمکت", c.back, "Undo: as it was");
+        eq("bank\nبانک\nbench\nنیمکت", c.back, "Undo: as it was");
+        eq("ASK ASK", nb.off(one) + " " + nb.off(two), "with two meanings the star asks what to take off");
         nb.takeMeaning(one);
-        eq(null, nb.takeMeaning(two), "the last one: the star takes the whole word off");
+        eq("WORD", nb.off(two), "the last one: the star takes the whole word off");
         eq("bench\nنیمکت", c.back, "nothing is changed by that question");
         // words with the same English, and one whose English was left out
         Notebook home = new Notebook(null);
@@ -207,11 +240,11 @@ public final class SaveAsTest {
         home.savePage(house, "", 1000);
         home.addMeaning(same);
         home.addMeaning(bare);
-        eq("house\nخانه، منزل\nساختمان", home.get(Lang.DE, "Haus").back, "one English for two Persian words; none for the third");
+        eq("house\nخانه\nhouse\nمنزل\nساختمان", home.get(Lang.DE, "Haus").back, "each as its star wrote it; no English for the third");
         home.takeMeaning(same);
-        eq("house\nخانه\nساختمان", home.get(Lang.DE, "Haus").back, "the English still belongs to the first");
+        eq("house\nخانه\nساختمان", home.get(Lang.DE, "Haus").back, "only the lines of the second are gone");
         home.takeMeaning(house);
-        eq("ساختمان", home.get(Lang.DE, "Haus").back, "and goes with it");
+        eq("ساختمان", home.get(Lang.DE, "Haus").back, "and the first with its English");
         // the learner's own words stay as they are written
         Notebook own = new Notebook(null);
         own.save(Lang.DE, "Bank", "bank = بانک (پول)", "", 1000);
@@ -219,21 +252,25 @@ public final class SaveAsTest {
         own.addMeaning(two);
         eq("bank = بانک (پول)\nbench\nنیمکت", own.get(Lang.DE, "Bank").back, "the new one under it");
         eq(false, own.choose(Lang.DE, "Bank", "bank\nبانک", "shore\nساحل"), "another meaning chosen on the page does not come to it");
+        eq("ASK ASK_WORD", own.off(two) + " " + own.off(one), "the learner's text: the star asks, and offers only what a star wrote");
         own.takeMeaning(two);
         eq("bank = بانک (پول)", own.get(Lang.DE, "Bank").back, "and only that one goes again");
+        eq(null, own.takeMeaning(one), "the learner's text is not taken apart");
         // the card of the German page, and a meaning chosen there later
         Notebook page = new Notebook(null);
         SaveAs german = SaveAs.own(l("Bank", Lang.DE, r(Lang.EN, "bank"), r(Lang.FA, "بانک")), w -> w);
         page.savePage(german, "", 1000);
-        eq("true null", page.has(one) + " " + page.takeMeaning(one), "saved from the German page: the star of بانک stands for the whole word");
+        eq("true WORD null", page.has(one) + " " + page.off(one) + " " + page.takeMeaning(one), "saved from the German page: the star of بانک stands for the whole word");
         page.addMeaning(two);
-        eq(true, page.has(german), "the German star is on");
+        eq("true ASK_WORD ASK_WORD ASK", page.has(german) + " " + page.off(german) + " " + page.off(one) + " " + page.off(two), "the German star is on, and asks");
         eq(false, page.choose(Lang.DE, "Bank", "bank\nبانک", "bench\nنیمکت"), "chosen: it has that one already");
         eq(true, page.choose(Lang.DE, "Bank", "bank\nبانک", "shore\nساحل"), "another one");
-        eq("bank, bench\nبانک، نیمکت\nshore\nساحل", page.get(Lang.DE, "Bank").back, "comes to those the learner added");
-        // edited by hand: its own text from then on
+        eq("shore\nساحل\nbench\nنیمکت", page.get(Lang.DE, "Bank").back, "takes the place of the page's; what the learner added stays");
+        // edited by hand: what the star wrote can still be taken off as long as it stands there
+        page.editBack(Lang.DE, "Bank", "shore (see)\nbench\nنیمکت");
+        eq("ASK", page.off(two), "left as it was by the edit");
         page.editBack(Lang.DE, "Bank", "بانک، نیمکت");
-        eq(null, page.takeMeaning(two), "not taken apart any more");
+        eq("true ASK_WORD null", page.has(two) + " " + page.off(two) + " " + page.takeMeaning(two), "written anew: nothing is taken off by guess");
         // removed and brought back while a meaning is off
         Notebook.Removed r = nb.remove(Lang.DE, "Bank", 2000);
         eq("false false", nb.has(two) + " " + nb.lacks(one), "off");
@@ -291,5 +328,12 @@ public final class SaveAsTest {
         eq(false, nb.choose(Lang.DE, "Schloss", "castle, lock\nقصر", "lock\nقفل"), "another text than the page's: not touched");
         eq(true, nb.choose(Lang.DE, "Schloss", "castle\nقصر", "lock\nقفل"), "the page's own text: follows");
         eq(false, nb.choose(Lang.DE, "Tisch", "table", "desk"), "not saved");
+        // back to one meaning, which a star wrote: the chosen one takes its place
+        Notebook one = new Notebook(null);
+        SaveAs money = as(l("بانک", Lang.FA, r(Lang.EN, "bank"), r(Lang.DE, "Bank")), Lang.DE), park = as(l("نیمکت", Lang.FA, r(Lang.EN, "bench"), r(Lang.DE, "Bank")), Lang.DE);
+        one.savePage(money, "", 1000);
+        one.addMeaning(park);
+        one.takeMeaning(park);
+        eq("true bench\nنیمکت", one.choose(Lang.DE, "Bank", "bank\nبانک", "bench\nنیمکت") + " " + one.get(Lang.DE, "Bank").back, "one meaning: replaced, not added");
     }
 }

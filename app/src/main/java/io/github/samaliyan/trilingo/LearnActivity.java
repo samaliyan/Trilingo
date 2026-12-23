@@ -536,15 +536,21 @@ public final class LearnActivity extends Activity {
         t.weakDone = store.weakDrillDay(lang()) == gp.dayKey(now);
         t.readFound = readFound;
         t.readDone = readToday(now) != null;
-        t.card = w -> nb.get(lang(), w);
+        t.card = this::card;
         String folder = getString(R.string.learn_folder, lang().label, level());
         t.formerly = w -> {
             // (its card may have been moved or the folder renamed since: then a word of this level's list)
-            Notebook.Card c = nb.get(lang(), w);
+            Notebook.Card c = card(w);
             return c != null && folder.equals(c.folder)
                     || Lexicon.levels(lang()) != null && level().equals(Lexicon.levels(lang()).of(w, lang(), Lexicon.nouns()));
         };
         return new LearnDay(course, lang(), entries(), grammarLessons(), gp, t, now);
+    }
+
+    /** The card a word of the course is reviewed by, or null. */
+    private Notebook.Card card(String word) {
+        Course.WordState s = course.state(lang(), word);
+        return nb.taught(lang(), word, s == null ? null : s.back);
     }
 
     /** Draws the plan (see {@link #home}); the level's words are known. Returns the words due. */
@@ -1111,15 +1117,7 @@ public final class LearnActivity extends Activity {
 
     /** A saved word as a course word: the course's own state, else one that joins once it is answered. */
     private Course.WordState own(Notebook.Card card, Dict d) {
-        String word = Course.courseWord(lang(), card.word, Lexicon.nouns(), d);
-        Nouns.Info n = Course.oneGender(lang(), word, Lexicon.nouns());
-        boolean noun = n != null;
-        Course.WordState s = course.state(lang(), word);
-        if (s == null) s = course.saved(lang(), card.word, Lexicon.nouns());
-        if (s != null) return s;
-        Dict.Entry e = d == null ? null : d.find(word);
-        boolean verb = !noun && "verb".equals(Course.firstPos(e)) && Lexicon.mainlyVerb(lang(), word);
-        return course.candidate(lang(), word, noun ? n.articles() + " " + n.afterArticle(n.noun) : word, card.back, noun, verb);
+        return LearnDay.own(nb, course, card, Lexicon.nouns(), d, w -> Lexicon.mainlyVerb(lang(), w));
     }
 
     /**
@@ -1363,7 +1361,7 @@ public final class LearnActivity extends Activity {
                     // course's, with the line it teaches)
                     if (classLektion > 0) saveClassWord(w);
                     else {
-                        Notebook.Card had = nb.get(w.lang, w.word);
+                        Notebook.Card had = nb.taught(w.lang, w.word, w.back);
                         if (had == null || !had.saved)
                             nb.save(w.lang, w.word, w.back,
                                     getString(R.string.learn_folder, w.lang.label, level()), System.currentTimeMillis());
@@ -1970,7 +1968,7 @@ public final class LearnActivity extends Activity {
         course.answer(e, verdict, recalled && movedOn.add(w.key()), now, skill);
         if (Course.spoken(e.kind) && ok) nb.spoke(now);
         // counted once: as the saved word's review when it is due, else as practice (a wrong article: the word was known, as in Review)
-        Notebook.Card card = nb.get(w.lang, w.word);
+        Notebook.Card card = nb.taught(w.lang, w.word, w.back);
         if (recalled && card != null && card.due <= now && !e.again) {
             // an own word's first review: one of today's few (LearnDay.Due)
             if (w.introduced == 0 && !w.visitor && card.reps == 0) course.ownAsked(w.lang, now);
@@ -2231,7 +2229,7 @@ public final class LearnActivity extends Activity {
         for (ClassBook.Word w : k.words) {
             if (!ClassPlan.key(w).equals(s.word)) continue;
             if (!ClassPlan.makeRoom(nb, plan, w)) return;        // the letters hold the other word's card
-            ClassPlan.Save sv = ClassPlan.saveAs(w, ClassPlan.card(w, f -> nb.get(Lang.DE, f)), ClassPlan.folder(k));
+            ClassPlan.Save sv = ClassPlan.saveAs(w, ClassPlan.card(w, f -> nb.taught(Lang.DE, f, ClassPlan.back(w))), ClassPlan.folder(k));
             if (sv != null) nb.save(Lang.DE, sv.word, sv.back, sv.folder, System.currentTimeMillis());
             return;
         }

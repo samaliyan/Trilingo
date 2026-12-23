@@ -168,6 +168,8 @@ final class Spelling {
         int n = w.size();
         for (int r = 0; r < n; r++) {
             String word = w.word(r);
+            // (a Persian word may lose its half-spaces, so there the length is known only then)
+            if (w.lang != Lang.FA && Math.abs(word.length() - low.length()) > 3) continue;
             String c = norm(w.lang, word);
             if (Math.abs(c.length() - low.length()) > 3 || c.length() < 2) continue;
             // a cheap first test: the first or the second letter usually is right
@@ -310,27 +312,72 @@ final class Spelling {
      */
     static double distance(Lang l, String a, String b, double limit) {
         int n = a.length(), m = b.length();
-        double[][] d = new double[n + 1][m + 1];
-        for (int i = 0; i <= n; i++) d[i][0] = i == 0 ? 0 : d[i - 1][0] + indel(l, a, i - 1);
-        for (int j = 1; j <= m; j++) d[0][j] = d[0][j - 1] + indel(l, b, j - 1);
+        double[] missA = indels(l, a), missB = indels(l, b);
+        Costs costs = Costs.OF[l.ordinal()];
+        int[] codeB = new int[m];
+        for (int j = 0; j < m; j++) codeB[j] = costs.code(b.charAt(j));
+        // three rows are enough (the one before the last for two letters swapped): this runs for thousands of words
+        double[] before = new double[m + 1], last = new double[m + 1], row = new double[m + 1];
+        for (int j = 1; j <= m; j++) last[j] = last[j - 1] + missB[j - 1];
+        double left = 0;
         for (int i = 1; i <= n; i++) {
+            char x = a.charAt(i - 1);
+            int cx = costs.code(x);
+            left += missA[i - 1];
+            row[0] = left;
             double rowMin = Double.MAX_VALUE;
             for (int j = 1; j <= m; j++) {
-                char x = a.charAt(i - 1), y = b.charAt(j - 1);
-                double v = Math.min(d[i - 1][j] + indel(l, a, i - 1), d[i][j - 1] + indel(l, b, j - 1));
-                v = Math.min(v, d[i - 1][j - 1] + sub(l, x, y));
+                char y = b.charAt(j - 1);
+                double v = Math.min(last[j] + missA[i - 1], row[j - 1] + missB[j - 1]);
+                v = Math.min(v, last[j - 1] + (cx < 0 || codeB[j - 1] < 0 ? sub(l, x, y) : costs.sub[cx][codeB[j - 1]]));
                 if (i > 1 && j > 1 && x == b.charAt(j - 2) && a.charAt(i - 2) == y && x != y)
-                    v = Math.min(v, d[i - 2][j - 2] + 0.5);
-                d[i][j] = v;
+                    v = Math.min(v, before[j - 2] + 0.5);
+                row[j] = v;
                 rowMin = Math.min(rowMin, v);
             }
             if (rowMin > limit) return limit + 1;
+            double[] free = before;
+            before = last;
+            last = row;
+            row = free;
         }
-        return d[n][m];
+        return last[m];
+    }
+
+    private static double[] indels(Lang l, String s) {
+        double[] d = new double[s.length()];
+        for (int i = 0; i < d.length; i++) d[i] = indel(l, s, i);
+        return d;
+    }
+
+    /** {@link #sub} of all pairs of a language's letters, worked out once. */
+    private static final class Costs {
+        private static final String LATIN = "abcdefghijklmnopqrstuvwxyzäöüß", PERSIAN = "ابپتثجچحخدذرزژسشصضطظعغفقکگلمنوهیئآأؤ";
+        private static final Costs[] OF = {new Costs(Lang.values()[0]), new Costs(Lang.values()[1]), new Costs(Lang.values()[2])};
+        /** By {@link #code} of the two letters. */
+        final double[][] sub;
+        private final int first;
+        private final int[] codes;
+
+        private Costs(Lang l) {
+            String letters = l == Lang.FA ? PERSIAN : LATIN;
+            first = l == Lang.FA ? 0x600 : 0;
+            codes = new int[0x100];
+            java.util.Arrays.fill(codes, -1);
+            for (int i = 0; i < letters.length(); i++) codes[letters.charAt(i) - first] = i;
+            sub = new double[letters.length()][letters.length()];
+            for (int i = 0; i < sub.length; i++) for (int j = 0; j < sub.length; j++) sub[i][j] = Spelling.sub(l, letters.charAt(i), letters.charAt(j));
+        }
+
+        /** A letter's place in {@link #sub}, -1 for one that is not in it. */
+        int code(char c) {
+            int i = c - first;
+            return i >= 0 && i < codes.length ? codes[i] : -1;
+        }
     }
 
     /** A letter missing or extra: cheap when it doubles its neighbour or is a vowel left out. */
-    private static double indel(Lang l, String s, int i) {
+    static double indel(Lang l, String s, int i) {
         char c = s.charAt(i);
         if (i > 0 && s.charAt(i - 1) == c || i + 1 < s.length() && s.charAt(i + 1) == c) return 0.4;
         if (l == Lang.FA) return "اوی".indexOf(c) >= 0 ? 0.5 : 1;
@@ -343,7 +390,7 @@ final class Spelling {
         return "aeiou".indexOf(c) >= 0 ? 0.8 : 1;
     }
 
-    private static double sub(Lang l, char x, char y) {
+    static double sub(Lang l, char x, char y) {
         if (x == y) return 0;
         if (similar(l, x, y)) return 0.3;
         // soft and hard consonants, which German learners mix up (dange / danke)

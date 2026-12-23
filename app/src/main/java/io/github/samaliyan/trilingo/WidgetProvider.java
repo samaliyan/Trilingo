@@ -225,9 +225,9 @@ public final class WidgetProvider extends AppWidgetProvider {
             String meaning = meaning(l, langs);
             if (meaning == null) continue;
             v.setViewVisibility(ROWS[shown], View.VISIBLE);
-            v.setTextViewText(WORDS[shown], l.query);
+            v.setTextViewText(WORDS[shown], Text.clean(l.query));
             v.setTextViewText(MEANINGS[shown], meaning);
-            v.setOnClickPendingIntent(ROWS[shown], app ? open(c, l.query, l.source, 20 + shown) : quick(c, l.query, l.source, shown + 1, null));
+            v.setOnClickPendingIntent(ROWS[shown], app || LongText.kept(l.query) ? open(c, l.query, l.source, 20 + shown) : quick(c, l.query, l.source, shown + 1, null));
             v.setViewVisibility(MEANINGS[shown], View.VISIBLE);
             shown++;
         }
@@ -265,7 +265,7 @@ public final class WidgetProvider extends AppWidgetProvider {
         if (l == null || l.results == null) return null;
         List<Lookup.Result> rs = l.shownIn(langs);
         if (rs.isEmpty()) rs = l.results;
-        for (Lookup.Result r : rs) if (r != null && r.text != null && !Text.clean(r.text).isEmpty()) return r.text;
+        for (Lookup.Result r : rs) if (r != null && r.text != null && !Text.clean(r.text).isEmpty()) return Text.clean(r.text);
         return null;
     }
 

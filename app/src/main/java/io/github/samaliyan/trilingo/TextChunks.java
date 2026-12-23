@@ -22,7 +22,7 @@ final class TextChunks {
             if (n - at <= max) break;
             int end = at + max;
             int cut = lastEnd(text, at, end, "\n");
-            if (cut < 0) cut = lastEnd(text, at, end, ".!?");
+            if (cut < 0) cut = lastEnd(text, at, end, ".!?؟");
             if (cut < 0) cut = text.lastIndexOf(' ', end - 1) + 1;
             if (cut <= at) cut = end;
             // a surrogate pair stays whole
@@ -41,8 +41,10 @@ final class TextChunks {
         for (int i = to - 1; i > from + (to - from) / 2; i--) {
             if (chars.indexOf(t.charAt(i)) < 0) continue;
             if (lines) return i + 1;
-            // a sentence end before a space, not after a short word: "z. B." or "Dr. Müller" go on
-            if ((i + 1 >= t.length() || Character.isWhitespace(t.charAt(i + 1))) && (wordBefore(t, i) >= 4 || i > 0 && Character.isDigit(t.charAt(i - 1)))) return i + 1;
+            // a sentence end before a space, not after a short word: "z. B." or "Dr. Müller" go on (a Persian sentence
+            // ends with one: است.)
+            if ((i + 1 >= t.length() || Character.isWhitespace(t.charAt(i + 1))) && i > 0
+                    && (wordBefore(t, i) >= 4 || Character.isDigit(t.charAt(i - 1)) || wordBefore(t, i) > 1 && Text.hasPersian(t.substring(i - 1, i)))) return i + 1;
         }
         return -1;
     }

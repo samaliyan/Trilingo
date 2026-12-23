@@ -22,6 +22,31 @@ final class Services {
 
     static final int MAX_SENSES = 5, MAX_TERMS = 8;
 
+    /** What an answer's error says when it is no answer at all: a refusal, a pause kept because of one, a web page. */
+    static final String REFUSED = "refused", PAUSE = "paused", SIGN_IN = "sign-in page";
+
+    /** The service has had enough requests (or is still left alone for that): asking again makes it longer. */
+    static boolean refused(IOException e) {
+        String m = e == null ? null : e.getMessage();
+        return paused(e) || REFUSED.equals(m) || "limit".equals(m) || "service: 429".equals(m) || "http 429".equals(m)
+                || "http 403".equals(m) || "http 503".equals(m);
+    }
+
+    static boolean paused(IOException e) {
+        return e != null && PAUSE.equals(e.getMessage());
+    }
+
+    /**
+     * A web page with status 200 in place of an answer: the sign-in page of a hotel's or a train's network, which says
+     * nothing about the service, or Google's page about unusual traffic, which is a refusal.
+     */
+    private static void noPage(String body) throws IOException {
+        String s = body == null ? "" : body.trim();
+        if (!s.startsWith("<")) return;
+        String low = s.substring(0, Math.min(s.length(), 20_000)).toLowerCase(java.util.Locale.ROOT);
+        throw new IOException(low.contains("unusual traffic") || low.contains("/sorry/") ? REFUSED : SIGN_IN);
+    }
+
     /** One answer of a service: the translation and the language it detected (may be null). */
     /** One word of Google's dictionary: its kind, the words it translates back to (ruler, rule, ferule), its weight. */
     static final class Entry {
@@ -79,6 +104,7 @@ final class Services {
 
     /** Reads Google's answer; understands the object form (dj=1) and the older array form. */
     static Answer parseGoogle(String body, Lang target) throws IOException {
+        noPage(body);
         Object root;
         try {
             root = Json.parse(body);
@@ -241,6 +267,7 @@ final class Services {
     }
 
     static Answer parseMyMemory(String body, Lang target) throws IOException {
+        noPage(body);
         Map<String, Object> m;
         try {
             m = Json.obj(Json.parse(body));
@@ -251,9 +278,10 @@ final class Services {
         Object st = m.get("responseStatus");
         String status = st instanceof Double ? String.valueOf(((Double) st).intValue()) : String.valueOf(st);
         String t = Text.unescapeHtml(Json.str(Json.obj(m, "responseData"), "translatedText"));
+        // When the daily free limit is used up, the "translation" is a warning text (with status 200 or 429).
+        if (t != null && t.startsWith("MYMEMORY WARNING")) throw new IOException("limit");
+        if (t != null && t.startsWith("QUERY LENGTH LIMIT")) throw new IOException("too long");
         if (!"200".equals(status) || t == null || t.trim().isEmpty()) throw new IOException("service: " + status);
-        // When the daily free limit is used up, the "translation" is a warning text.
-        if (t.startsWith("MYMEMORY WARNING") || t.startsWith("QUERY LENGTH LIMIT")) throw new IOException("limit");
         return new Answer(new Lookup.Result(target, t.trim(), new ArrayList<>()), null, new ArrayList<>(), "");
     }
 }

@@ -233,7 +233,7 @@ public final class WordWidget extends AppWidgetProvider {
         // meaning first: "→ German", the language to answer in
         v.setTextViewText(R.id.card_lang, reversed ? c.getString(R.string.widget_card_to, card.lang.label) : card.lang.label);
         String example = WordCards.shortExample(card.example, WordCards.EXAMPLE_MAX);
-        String meaning = reversed ? WordQuiz.shown(card.back) : card.back;
+        String meaning = reversed ? WordQuiz.shown(Notebook.asked(card)) : card.back;
         // (the article beside the word has a view of its own, whose colour follows the phone's dark mode at once)
         CharSequence front = reversed ? meaning : card.word;
         v.setTextViewText(R.id.card_word, front);
@@ -261,7 +261,7 @@ public final class WordWidget extends AppWidgetProvider {
         v.setViewVisibility(R.id.card_hint, shown || compact ? View.GONE : View.VISIBLE);
         // compact and turned: the answer in the word's place, one line of it (the meaning shown on the card's
         // front when it is reversed), and said so
-        CharSequence answer = reversed ? word : WordQuiz.shown(card.back);
+        CharSequence answer = reversed ? word : WordQuiz.shown(Notebook.asked(card));
         if (compact && shown) v.setTextViewText(R.id.card_word, answer);
         v.setContentDescription(R.id.card_word, compact && shown ? (reversed ? spoken : answer.toString())
                 : (reversed ? meaning : spoken) + ", " + card.lang.label);

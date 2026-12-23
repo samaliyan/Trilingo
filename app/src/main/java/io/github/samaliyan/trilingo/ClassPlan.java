@@ -62,13 +62,15 @@ final class ClassPlan {
     /**
      * Whether a card or a word in Learn spelled {@code word} can be {@code w}: always, but for a word that shares
      * its spelling with another of the book ({@link ClassBook.Word#shared}): then a noun's has a capital letter
-     * ("Leben", "das Leben") and the other's not ("leben").
+     * ("Leben", "das Leben") and the other's not ("leben"). Not one with another article: der Single, die Single.
      */
     static boolean fits(ClassBook.Word w, String word) {
+        String t = word == null ? "" : word.trim(), bare = Notebook.bareNoun(Lang.DE, t);
+        if (!w.article().isEmpty() && !bare.equals(Text.clean(t)) && Notebook.several(bare)
+                && !w.article().contains(Text.clean(t).substring(0, 3).toLowerCase(Locale.ROOT))) return false;
         if (!w.shared) return true;
-        String t = word == null ? "" : word.trim();
         if (t.toLowerCase(Locale.ROOT).matches("(der|die|das) \\S.*")) return !w.article().isEmpty();   // "das leben" too
-        String bare = t;
+        bare = t;
         if (bare.isEmpty()) return false;
         return Character.isUpperCase(bare.charAt(0)) == !w.article().isEmpty();
     }

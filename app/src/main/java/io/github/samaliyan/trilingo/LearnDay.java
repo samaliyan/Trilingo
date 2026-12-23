@@ -74,6 +74,28 @@ final class LearnDay {
         }
     }
 
+    /**
+     * A saved word as a course word, to ask it and to grade this very card ({@link Notebook#taught} finds it again): the
+     * course's own state, else one that joins once it is answered. Where that state is reviewed by another card (Fragen beside
+     * fragen, Tisch beside der Tisch) the card is a word of its own. {@code verb}: whether a word is mainly a verb.
+     */
+    static Course.WordState own(Notebook nb, Course course, Notebook.Card card, Nouns nouns, Dict d, Predicate<String> verb) {
+        String word = Course.courseWord(card, nouns, d);
+        Course.WordState s = course.state(card.lang, word);
+        if (s == null) s = course.saved(card.lang, card.word, nouns);
+        if (s != null && nb.taught(card.lang, s.word, s.back) == card) return s;
+        boolean apart = s != null || nb.taught(card.lang, word, card.back) != card;
+        if (apart) word = card.word;
+        Nouns.Info n = Course.oneGender(card.lang, word, nouns);
+        Dict.Entry e = d == null ? null : d.find(word);
+        boolean isVerb = n == null && "verb".equals(Course.firstPos(e)) && verb.test(word);
+        String display = n != null ? n.articles() + " " + n.afterArticle(n.noun) : word;
+        if (!apart) return course.candidate(card.lang, word, display, card.back, n != null, isVerb);
+        s = Course.loose(card.lang, word, display, card.back, n != null, isVerb);
+        Course.raise(s, card);
+        return s;
+    }
+
     /** The level's words for this learner, in units; the learner's unit (index), its place on the path. */
     final List<Course.Entry> words;
     final List<List<Course.Entry>> units;

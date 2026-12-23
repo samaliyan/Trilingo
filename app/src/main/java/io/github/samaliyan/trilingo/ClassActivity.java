@@ -126,7 +126,7 @@ public final class ClassActivity extends Activity {
             Course.WordState s = course.state(Lang.DE, f);
             if (s != null && ClassPlan.fits(w, s.word)) stage = Math.max(stage, s.stage);
         }
-        Notebook.Card c = ClassPlan.card(w, f -> nb.get(Lang.DE, f));
+        Notebook.Card c = ClassPlan.card(w, f -> nb.taught(Lang.DE, f, ClassPlan.back(w)));
         return ClassPlan.status(stage, c != null && c.saved, c == null ? 0 : c.reps, c == null ? 0 : c.interval);
     }
 
@@ -524,7 +524,7 @@ public final class ClassActivity extends Activity {
 
     /** The learner's card of the word, under any of its spellings (a saved one first); null when none. */
     private Notebook.Card card(ClassBook.Word w) {
-        return ClassPlan.card(w, f -> nb.get(Lang.DE, f));
+        return ClassPlan.card(w, f -> nb.taught(Lang.DE, f, ClassPlan.back(w)));
     }
 
     private boolean isSaved(ClassBook.Word w) {

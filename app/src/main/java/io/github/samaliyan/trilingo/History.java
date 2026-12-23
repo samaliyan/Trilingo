@@ -37,9 +37,20 @@ final class History {
         String k = Text.key(q);
         for (Lookup l : items) {
             if (Text.key(l.query).equals(k) && (forced == null || l.source == forced)
+                    // (a long text is not its beginning, a list not its words in one line: findText)
+                    && !LongText.kept(l.query)
                     // "Essen" is not the lookup of "essen"
                     && SameLetters.key(l.source, l.query).equals(SameLetters.key(l.source, q))) return l;
         }
+        return null;
+    }
+
+    /**
+     * The saved translation of a text that was translated in parts ({@link LongText#text}), or null; also of the text as
+     * one line (the field has it so) or with the lines it came with, which are joined where they were only broken.
+     */
+    Lookup findText(String text) {
+        for (Lookup l : items) if (LongText.kept(l.query) && (LongText.same(l.query, text) || OnPhone.staysHere(l) && OnPhone.same(l.query, text))) return l;
         return null;
     }
 
@@ -73,6 +84,8 @@ final class History {
             if (top.source == l.source && l.time - top.time >= 0 && l.time - top.time < MERGE_MS
                     && !a.equals(b) && b.startsWith(a)) items.remove(0);
         }
+        // the same text translated on the phone before, its lines kept in another way
+        if (OnPhone.longer(l.query)) items.removeIf(x -> OnPhone.staysHere(x) && x.source == l.source && OnPhone.same(x.query, l.query));
         items.add(0, l);
         unfinished = finished || known ? null : key;
         while (items.size() > MAX) items.remove(items.size() - 1);
@@ -139,6 +152,7 @@ final class History {
             FileStore.keepDamaged(file);
             items.clear();          // a damaged file starts a fresh history instead of crashing
         }
+        OnPhone.stay(items);
     }
 
     /** All lookups as a JSON array (the file's format, also used in backups). */
@@ -169,6 +183,7 @@ final class History {
         items.addAll(byKey.values());
         items.sort((a, b) -> Long.compare(b.time, a.time));
         while (items.size() > MAX) items.remove(items.size() - 1);
+        OnPhone.stay(items);
         save();
         return added;
     }

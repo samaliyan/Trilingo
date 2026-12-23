@@ -782,7 +782,7 @@ public class LiveAuditTest {
         // noun that is no verb (Glückwunsch → تبریک می گویم; Bescheid → اطلاع دهید; Aussehen → نگاه کن)
         String[][] nv = {{"Glückwunsch", "congratulations", "تبریک می گویم", null, "تبریک"},
                 {"Bescheid", "notice", "اطلاع دهید", "اطلاع دهید|اطلاع|توجه|اخطار", "اطلاع"},
-                {"Aussehen", "look", "نگاه کن", "نگاه کن|نگاه|ظاهر|قیافه", "نگاه"},
+                {"Aussehen", "look", "نگاه کن", "نگاه کن|نگاه|ظاهر|قیافه", "قیافه"},
                 {"Essen", "food", "غذا", "غذا|خوراک", "غذا"},
                 // big list 8: a verb used as a noun (Empfinden → احساس کنید): the compound's noun, else the infinitive
                 {"Empfinden", "feel", "احساس کنید", "احساس کنید", "احساس"},

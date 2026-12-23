@@ -37,7 +37,7 @@ final class Store {
     private static final String K_CLASS_LEKTION = "classLektion", K_CLASS_CARD = "classCard", K_CLASS_CAN = "classCan",
             K_CLASS_NOTES = "classNotes";
     /** Keys that describe this phone, not the user's choices: not part of a backup. */
-    private static final String K_HISTORY_CODE = "historyCode", K_STALE = "staleLookups";
+    private static final String K_HISTORY_CODE = "historyCode", K_STALE = "staleLookups", K_ON_PHONE = "onPhone";
     /**
      * The automatic backup ({@link AutoBackupWriter}): the folder belongs to this phone (its permission does not
      * move to another one), so these live in their own file ({@link #AUTO_FILE}), left out of Android's backup
@@ -60,7 +60,7 @@ final class Store {
      */
     static final String K_DAILY_PREV = "dailyPrev", K_DAILY_SHOWN = "dailyShown", K_DAILY_OPEN = "dailyOpen";
     private static final String AUTO_FILE = "autobackup";
-    private static final java.util.Set<String> LOCAL = new java.util.HashSet<>(java.util.Arrays.asList(K_LAST_UPD, K_INTRO_PENDING, K_GERMAN_SEEN, K_LAST_TEXT + "de", K_LAST_TEXT + "en", K_UPD_SKIPPED, K_UPD_LATER, K_UPD_LATER_AT, K_BUBBLE, K_HISTORY_CODE, K_STALE, "weekReported", "weekGoalPrev", "weekGoalSince", K_DAILY_PICTURE, K_DAILY_WORD,
+    private static final java.util.Set<String> LOCAL = new java.util.HashSet<>(java.util.Arrays.asList(K_LAST_UPD, K_INTRO_PENDING, K_GERMAN_SEEN, K_LAST_TEXT + "de", K_LAST_TEXT + "en", K_UPD_SKIPPED, K_UPD_LATER, K_UPD_LATER_AT, K_BUBBLE, K_HISTORY_CODE, K_STALE, K_ON_PHONE, "weekReported", "weekGoalPrev", "weekGoalSince", K_DAILY_PICTURE, K_DAILY_WORD,
             K_DAILY_PREV, K_DAILY_SHOWN, K_DAILY_OPEN, K_AUTO, K_AUTO_TREE, K_AUTO_LAST, K_AUTO_HASH, K_AUTO_FAILED, K_AUTO_TOLD, K_AUTO_CHECKED, K_AUTO_KEPT, K_AUTO_LAST_NAME));
 
     private static History history;
@@ -231,6 +231,21 @@ final class Store {
         java.util.Set<String> n = new java.util.HashSet<>(s);
         n.remove(Text.key(q));
         p.edit().putStringSet(K_STALE, n).apply();
+    }
+
+    /** The answer saved for this text may be a wrong meaning still ({@link Engine.How#open}): asked again when it is looked up. */
+    void open(String q) {
+        java.util.Set<String> n = new java.util.HashSet<>(p.getStringSet(K_STALE, java.util.Collections.emptySet()));
+        if (n.add(Text.key(q))) p.edit().putStringSet(K_STALE, n).apply();
+    }
+
+    /** The marks of the texts translated on the phone, which are not sent ({@link OnPhone#stays}); no text can be read from them. */
+    String onPhone() {
+        return p.getString(K_ON_PHONE, "");
+    }
+
+    void setOnPhone(String marks) {
+        p.edit().putString(K_ON_PHONE, marks).apply();
     }
 
     /** The learning plan (Learn): one per app, kept in course.json. */

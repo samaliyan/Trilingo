@@ -68,9 +68,12 @@ public final class SmallNounsTest {
 
     private static final String[] NOUN = ("wand frage reise suche miete decke stelle stimme rolle schlaf fahrt band vertrag schloss fall liebe rede "
             + "folge verbot träne taube bremse hupe riss strich stahl licht kraft regen rücken schmerzen mittel viertel mensch ei tage träume beweise "
-            + "tränen ketten listen erwachsene verwandte abkommen anliegen maß schuld").split(" ");
+            + "tränen ketten listen erwachsene verwandte abkommen anliegen maß schuld "
+            // the everyday noun beside a verb or an adjective of a later level (to dare, to load, to owe …)
+            + "klasse wagen laden husten unternehmen schulden vergnügen wiedersehen versehen tropfen rasen schrecken lokal ehe weise "
+            + "bekannte verlobte").split(" ");
     private static final String[] SMALL = ("stand habe hast muss macht bleibe tat glaube sage führe trage melde schau fang lauf steig wiege buche bete "
-            + "sucht fliege spiele essen leben morgen gut schön schnell mit für nach laut arm reich weiß alte arme deutsche süße blonde mitten "
+            + "sucht fliege spiele essen leben morgen gut schön schnell mit für nach laut arm blas reich weiß alte arme deutsche süße blonde mitten "
             + "heulen laufen lachen haltbar leidtun wiederverwenden industriell").split(" ");
 
     private static void typed() {
@@ -83,6 +86,12 @@ public final class SmallNounsTest {
         for (String w : SMALL) eq(w, typed(w, Lang.DE), w + " stays the small word");
         // a capital always means the noun
         for (String w : "Stand Macht Tat Glaube Sage Essen Leben Sucht Fliege Buche Laut Fang".split(" ")) eq(w, typed(w, Lang.DE), w + " with its capital");
+        // names, and words with a mark or more capitals, as the dictionary writes them
+        for (String w : "Deutschland Iran Berlin Österreich USA Café E-Mail U-Bahn WC T-Shirt".split(" "))
+            for (Lang chosen : new Lang[]{Lang.DE, null}) {
+                if (chosen == null && (w.equals("Café") || w.equals("E-Mail") || w.equals("T-Shirt"))) continue;       // English words too
+                eq(w, typed(w.toLowerCase(java.util.Locale.GERMAN), chosen), w + " typed small");
+            }
         // the language is not chosen, for someone learning German
         for (String w : "wand frage reise schloss tag".split(" ")) {
             Resolver.Prepared p = r.prepare(w, null, null);
@@ -223,7 +232,7 @@ public final class SmallNounsTest {
 
     private static String row(String w, Lang explain) {
         SmallNouns.Other o = r.small.other(w, explain);
-        return o == null ? "" : o.kind + " " + o.shown().replaceAll("[\u2068\u2069]", "") + (o.open.equals(o.word) ? "" : " > " + o.open);
+        return o == null ? "" : o.kind + " " + o.shown().replaceAll("[\u2068\u2069]", "");
     }
 
     /** The line that names the other word with the same letters. */
@@ -231,10 +240,11 @@ public final class SmallNounsTest {
         String[][] all = {{"Wand", "PAST winden (to wind)"}, {"Band", "PAST binden (to tie)"}, {"Schloss", "PAST schließen (to close)"},
                 {"Frage", "FORM fragen (to ask)"}, {"Reise", "FORM reisen (to travel)"}, {"Fall", "FORM fallen (to fall)"},
                 {"stand", "NOUN der Stand (stand)"}, {"macht", "NOUN die Macht (power)"}, {"essen", "NOUN das Essen (food)"},
-                {"Essen", "VERB essen (to eat)"}, {"Laufen", "VERB laufen (to run)"}, {"Rücken", "VERB rücken (to move)"}, {"spiele", "PLURAL das Spiel (game) > Spiele"},
+                {"Essen", "VERB essen (to eat)"}, {"Laufen", "VERB laufen (to run)"}, {"Rücken", "VERB rücken (to move)"}, {"spiele", "PLURAL das Spiel (game)"}, {"fragen", "PLURAL die Frage (question)"},
+                {"suchen", "PLURAL die Suche (search)"}, {"Wagen", "VERB wagen (to dare)"}, {"Klasse", "ADJECTIVE klasse (great)"},
                 // nothing anybody needs: a word of its own beside a rare one, or no other word at all
                 {"habe", ""}, {"hast", ""}, {"muss", ""}, {"Haus", ""}, {"winden", ""}, {"Licht", ""}, {"Kraft", ""}, {"Meister", ""}, {"laufen", ""},
-                {"haus", ""}, {"wand", ""}, {"gut", ""}, {"weißer", ""}, {"der Stand", ""}, {"", ""}};
+                {"haus", ""}, {"wand", ""}, {"gut", ""}, {"scheiße", ""}, {"blas", ""}, {"weißer", ""}, {"der Stand", ""}, {"", ""}};
         for (String[] x : all) eq(x[1], row(x[0], Lang.EN), "the other word of \"" + x[0] + "\"");
         ok(row("Wand", Lang.FA).startsWith("PAST winden (پیچ"), "its meaning in Persian: " + row("Wand", Lang.FA));
         ok(r.small.other("Wand", Lang.EN).shown().endsWith("(\u2068to wind\u2069)"), "the meaning keeps its direction");
@@ -250,24 +260,33 @@ public final class SmallNounsTest {
                 SmallNouns.Other o = r.small.other(w, Lang.EN);
                 if (o == null) continue;
                 n++;
-                ok(!o.open.equals(w), w + " does not name itself");
+                ok(!o.word.equals(w), w + " does not name itself");
                 Dict.Entry e = r.deDict.exact(o.word);
                 if (e == null || o.meaning.isEmpty()) eq("a meaning", o.shown(), w + ": the other word");
-                if (o.open.equalsIgnoreCase(w) && o.kind == SmallNouns.Kind.NOUN && Answers.sameLetters(w, o.open))
-                    eq("two cards", "one", w + " and " + o.open);
+                // what the tap opens is that word, a noun where the line names one, also without internet
+                Resolver.Prepared p = r.small.ownReading(o.word) ? asWritten(o.word) : r.prepare(o.word, Lang.DE, null);
+                Lookup l = r.offline(p, false, 0);
+                boolean noun = o.kind == SmallNouns.Kind.NOUN || o.kind == SmallNouns.Kind.PLURAL;
+                eq(o.word + " " + noun, l == null ? null : l.query + " " + l.result(Lang.EN).senses.get(0).pos.equals("noun"), w + ": the page its line opens");
+                if (o.word.equalsIgnoreCase(w) && o.kind == SmallNouns.Kind.NOUN && Answers.sameLetters(w, o.word))
+                    eq("two cards", "one", w + " and " + o.word);
             }
         }
         ok(n > 500, "lines: " + n);
     }
 
+    private static Resolver.Prepared asWritten(String w) {
+        Resolver.Prepared p = new Resolver.Prepared();
+        p.text = w;
+        p.source = Lang.DE;
+        return p;
+    }
+
     /** Opened from its line, a card or a text a word is as it is written: rücken is the verb. */
     private static void asWritten() {
-        for (String w : "rücken haken streifen schmerzen posten".split(" ")) {
+        for (String w : "rücken haken streifen schmerzen posten wagen laden husten schulden".split(" ")) {
             ok(r.small.ownReading(w), w + " can be opened as it is");
-            Resolver.Prepared p = new Resolver.Prepared();
-            p.text = w;
-            p.source = Lang.DE;
-            Lookup l = r.offline(p, false, 0);
+            Lookup l = r.offline(asWritten(w), false, 0);
             eq(w + " verb", l == null ? null : l.query + " " + l.result(Lang.EN).senses.get(0).pos, w + " as written");
             ok(!Answers.sameLetters(w, Compounds.capital(w)), w + " and " + Compounds.capital(w) + " are two words");
         }
@@ -304,6 +323,32 @@ public final class SmallNounsTest {
             eq(c, now == null ? null : now.query, c + " is found for " + w);
         }
         for (String w : "haus tisch stand habe rücken Wand".split(" ")) ok(!r.small.keptAsForm(w), w + " in Recent is shown as it was kept");
+        // the dictionary's answer an older version showed for the rare small word (ei: "oh") is not the noun's; the
+        // service's and one whose meaning was chosen stay without internet
+        WordCheck.Lists lists = new WordCheck.Lists() {
+            @Override public Words words(Lang l) {
+                return l == Lang.EN ? en : l == Lang.DE ? de : null;
+            }
+
+            @Override public Nouns nouns() {
+                return nouns;
+            }
+
+            @Override public Dict dict(Lang l) {
+                return l == Lang.EN ? r.enDict : l == Lang.DE ? r.deDict : null;
+            }
+
+            @Override public Resolver resolver() {
+                return r;
+            }
+        };
+        for (String w : "ei not mensch power".split(" ")) {
+            Lookup old = r.offline(asWritten(w), false, 0);
+            eq(w, old == null ? null : old.query, w + " as an older version kept it");
+            ok(LookupRun.keptAsForm(old, lists, false), w + ": the noun is shown instead");
+            ok(!LookupRun.keptAsForm(kept(w, "x", "y", ""), lists, false), w + ": the service's answer stays");
+        }
+        ok(!LookupRun.keptAsForm(r.offline(r.prepare("Haus", Lang.DE, null), false, 0), lists, false), "Haus stays");
         // an older card "wand", saved with the verb's meaning, is the card of die Wand and keeps its reviews
         Notebook n = new Notebook(file());
         Notebook.grade(n.save(Lang.DE, "wand", "پیچاندن", "", 1000), Notebook.GOOD, 1000);

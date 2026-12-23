@@ -308,8 +308,11 @@ final class WordImport {
             boolean cut = meaning.length() > maxMeaning;
             if (cut) meaning = shorten(meaning, maxMeaning);
             // a word without a language may be German: "essen" and "Essen" are both kept
-            String key = (lang == null ? "" : lang.code) + "|" + SameLetters.key(lang == null ? Lang.DE : lang, word);
-            if (!seen.add(key)) {
+            Lang l = lang == null ? Lang.DE : lang;
+            String of = lang == null ? "?" : "", other = Notebook.otherCase(word);
+            // (hund is Hund, but fragen is not Fragen)
+            if (!seen.add(of + Notebook.Card.key(l, word)) || l == Lang.DE && !other.equals(word)
+                    && seen.contains(of + Notebook.Card.key(l, other)) && Notebook.oneWord(word)) {
                 r.skip(line, DUPLICATE);
                 continue;
             }
@@ -687,27 +690,13 @@ final class WordImport {
      */
     static int alreadySaved(List<Row> rows, Notebook nb, Lang lang) {
         int n = 0;
-        Set<String> seen = new HashSet<>(), nouns = new HashSet<>();
+        Notebook file = new Notebook(null);                  // (which spellings are one word: the notebook says)
         for (Row r : rows) {
             Lang l = r.lang != null ? r.lang : lang;
-            String key = Notebook.Card.key(l, r.word), w = Text.clean(r.word);
-            boolean twice = !seen.add(key);
-            // (das Schwimmen is not the card of schwimmen)
-            if (!twice && !w.isEmpty() && Character.isUpperCase(w.charAt(0))) nouns.add(key);
-            for (String other : l == Lang.DE ? spellings(r.word) : new String[0])
-                twice |= (other.indexOf(' ') < 0 ? nouns : seen).contains(Notebook.Card.key(l, other));
-            if (twice || nb.isSaved(l, r.word)) n++;
+            if (file.keeps(l, r.word) || nb.keeps(l, r.word)) n++;
+            else file.save(l, r.word, "", "", 0);
         }
         return n;
-    }
-
-    /** A German noun without its article, or with each of them: the spellings {@link Notebook#get} takes for one. */
-    private static String[] spellings(String word) {
-        String w = Text.clean(word);
-        boolean article = w.matches("(?i)(der|die|das) \\S+");
-        String bare = article ? w.substring(4) : w;
-        if (bare.isEmpty() || bare.indexOf(' ') >= 0 || !Character.isUpperCase(bare.charAt(0))) return new String[0];
-        return article ? new String[]{bare} : new String[]{"der " + bare, "die " + bare, "das " + bare};
     }
 
     /**
@@ -722,8 +711,8 @@ final class WordImport {
     static final class Done {
         final List<Notebook.Card> cards = new ArrayList<>();
         final List<String> folders = new ArrayList<>();
-        /** The words that had a card before (looked up and reviewed, not saved): its spelling, meaning, example. */
-        final Map<Notebook.Card, String[]> before = new java.util.IdentityHashMap<>();
+        /** The words that had a card before (looked up and reviewed, not saved), and what it said ({@link Notebook#said}). */
+        final Map<Notebook.Card, Notebook.Card> before = new java.util.IdentityHashMap<>();
     }
 
     /**
@@ -731,15 +720,7 @@ final class WordImport {
      * when it is empty again. Words saved before it stay, wherever they are.
      */
     static void undo(Notebook nb, Done d, long now) {
-        for (Map.Entry<Notebook.Card, String[]> e : d.before.entrySet()) {
-            Notebook.Card c = e.getKey();
-            String[] was = e.getValue();
-            if (!c.key().equals(Notebook.Card.key(c.lang, was[0]))) continue;
-            c.word = was[0];
-            c.back = was[1];
-            c.example = was[2];
-            c.exampleTr = was[3];
-        }
+        for (Map.Entry<Notebook.Card, Notebook.Card> e : d.before.entrySet()) nb.sayAgain(e.getKey(), e.getValue());
         nb.removeAll(d.cards, now);
         for (String f : d.folders) if (nb.folders().contains(f) && nb.count(f) == 0) nb.deleteFolder(f);
     }
@@ -774,16 +755,16 @@ final class WordImport {
             Map<String, Row> fresh = new LinkedHashMap<>();        // the words this import saves, once each
             for (Row r : e.getValue()) {
                 words.add(r.word);
-                backs.putIfAbsent(SameLetters.key(l, r.word), r.meaning);
-                if (nb.isSaved(l, r.word)) continue;
-                fresh.putIfAbsent(SameLetters.key(l, r.word), r);
-                Notebook.Card c = nb.get(l, r.word);
-                if (c != null) done.before.putIfAbsent(c, new String[]{c.word, c.back, c.example, c.exampleTr});
+                backs.putIfAbsent(Notebook.Card.key(l, r.word), r.meaning);
+                if (nb.keeps(l, r.word)) continue;
+                fresh.putIfAbsent(Notebook.Card.key(l, r.word), r);
+                Notebook.Card c = nb.strict(l, r.word);
+                if (c != null) done.before.computeIfAbsent(c, Notebook::said);
             }
-            nb.saveAll(l, words, w -> backs.getOrDefault(SameLetters.key(l, w), ""), folders.get(e.getKey()), t, false);
+            nb.saveAll(l, words, w -> backs.getOrDefault(Notebook.Card.key(l, w), ""), folders.get(e.getKey()), t, false);
             Set<String> counted = new HashSet<>();
             for (Row r : fresh.values()) {
-                Notebook.Card c = nb.get(l, r.word);
+                Notebook.Card c = nb.strict(l, r.word);
                 if (c == null || !c.saved || !counted.add(c.key())) continue;
                 done.cards.add(c);
                 if (!r.example.isEmpty() && c.example.isEmpty()) {

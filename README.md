@@ -67,7 +67,7 @@ What leaves the phone, and to whom:
 
 - **Text you translate** — typed, shared or selected in another app, or copied and opened with the bubble —
   goes to Google Translate (`translate.googleapis.com`), or to MyMemory (`api.mymemory.translated.net`) when
-  that service is chosen or Google does not answer. So does what you say in voice search, the text read in a
+  that service is chosen, or Google has not answered after a few seconds or asks for a break. So does what you say in voice search, the text read in a
   picture when you have it translated, and a word or sentence you tap in a text. The search does not wait for
   Enter: a short pause while typing is enough, and the first suggestion under the field (a word you have not typed
   to the end) is looked up ahead. The bubble reads the clipboard only when you open it, and never text the copying

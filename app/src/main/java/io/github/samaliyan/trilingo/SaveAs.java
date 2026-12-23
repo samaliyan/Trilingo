@@ -33,10 +33,15 @@ final class SaveAs {
         return false;
     }
 
-    /** The text as it was looked up; German nouns with their capital ({@code germanCase}: typed "tisch" → "Tisch"). */
+    /**
+     * The text as it was looked up; German nouns with their capital ({@code germanCase}: typed "tisch" → "Tisch"). The page of
+     * a small word that is another word than the noun (husten beside Husten) keeps its letters.
+     */
     static SaveAs own(Lookup l, UnaryOperator<String> germanCase) {
         String w = Text.clean(l.query);
-        return new SaveAs(l.source, l.source == Lang.DE ? germanCase.apply(w) : w, Notebook.summary(l), "");
+        boolean small = l.source == Lang.DE && !w.isEmpty() && Character.isLowerCase(w.charAt(0)) && w.indexOf(' ') < 0;
+        String word = l.source != Lang.DE || small && !Notebook.oneWord(w) ? w : germanCase.apply(w);
+        return new SaveAs(l.source, word, Notebook.summary(l), "");
     }
 
     /**
@@ -52,10 +57,12 @@ final class SaveAs {
 
     /**
      * What a lookup is saved as. {@code learning}: the language learned; {@code nouns}: the German nouns; {@code entry}:
-     * the built-in dictionary's entry for a word of it, or null. For a Persian text it is the translation letter for
-     * letter as the page shows it, with its article ({@link ShownNoun}); one without a translation is saved as it is.
+     * the built-in dictionary's entry for a word of it, or null; {@code others}: the same for the other foreign language.
+     * For a Persian text it is the translation letter for letter as the page shows it, with its article
+     * ({@link ShownNoun}); one without a translation is saved as it is.
      */
-    static SaveAs of(Lookup l, Lang learning, UnaryOperator<String> germanCase, Nouns nouns, Function<String, Lookup> entry) {
+    static SaveAs of(Lookup l, Lang learning, UnaryOperator<String> germanCase, Nouns nouns, Function<String, Lookup> entry,
+                     Function<String, Lookup> others) {
         Lookup.Result r = l.source == Lang.FA && learning != Lang.FA ? l.result(learning) : null;
         String w = r == null ? "" : Text.clean(shown(l, r, entry));
         if (w.isEmpty() || Text.hasPersian(w)) return own(l, germanCase);
@@ -65,9 +72,24 @@ final class SaveAs {
         String persian = Text.clean(l.query), other = "";
         Lookup.Result o = l.result(learning == Lang.DE ? Lang.EN : Lang.DE);
         if (o != null) other = Text.clean(o.text);
+        Lookup mine = entry.apply(w), its = other.isEmpty() ? null : others.apply(other);
         // both are translations of the Persian; شیر may be Milch in the one and lion in the other
-        if (!other.isEmpty() && !w.contains(" ") && !agrees(entry.apply(w), o.lang, other)) other = "";
+        if (!other.isEmpty() && !w.contains(" ") && !agrees(mine, o.lang, other)) other = "";
+        // کوران هوا is one meaning of Zug, and train another
+        if (place(mine, persian) > 0 && place(its, persian) == NONE) other = "";
         return new SaveAs(learning, word, other.isEmpty() ? persian : other + "\n" + persian, persian);
+    }
+
+    static final int NONE = -1, UNKNOWN = -2;
+
+    /** Where the Persian text stands among an entry's Persian meanings, 0 the first; {@link #NONE}, or {@link #UNKNOWN} without an entry. */
+    static int place(Lookup entry, String persian) {
+        Lookup.Result r = entry == null ? null : entry.result(Lang.FA);
+        if (r == null) return UNKNOWN;
+        String k = Notebook.plain(persian);
+        int i = 0;
+        for (Lookup.Sense s : r.senses) for (String t : s.terms) if (Notebook.plain(t).equals(k)) return i; else i++;
+        return NONE;
     }
 
     /** False only when the dictionary knows the word's translations and {@code other} is none of them. */

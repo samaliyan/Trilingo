@@ -624,7 +624,7 @@ public class OnlineAnswerTest {
         for (String[] x : kept) eq(x[3], fa(x[1], Lang.of(x[0]), x[2], x[3]), x[1] + " · " + x[2] + " · " + x[3]);
         ok(Polish.faKey(fa("verlegen", Lang.DE, "embarrassed", "خجالت زده")).equals(Polish.faKey("خجالت زده")), "verlegen · embarrassed is not گم کردن");
         // a word the entry does not have gives way to the entry's of the same sense
-        String[][] entry = {{"en", "jam", "Stau", "ترافیک", "راه\u200Cبندان"}, {"en", "play", "Theaterstück", "نمایشنامه", "نمایش"}, {"en", "fall", "Sturz", "زمین خوردن", "سقوط"}};
+        String[][] entry = {{"en", "jam", "Stau", "ترافیک", "راه\u200Cبندان"}, {"en", "play", "Theaterstück", "نمایشنامه", "نمایشنامه"}, {"en", "fall", "Sturz", "زمین خوردن", "سقوط"}};
         for (String[] x : entry) eq(x[4], fa(x[1], Lang.of(x[0]), x[2], x[3]), x[1] + " · " + x[2]);
         // and the service's stray word still goes
         String[][] put = {{"de", "Tisch", "table", "جدول", "میز"}, {"de", "einsteigen", "board", "تخته", "سوار شدن"},
@@ -637,7 +637,7 @@ public class OnlineAnswerTest {
      * wrong, and the German entry's own Persian is shown (Ufer · bank: not the money bank). It stays when it is right.
      */
     static void homonyms() {
-        String[][] put = {{"Ufer", "bank", "بانک", "ساحل"}, {"dauern", "last", "آخرین", "طول کشیدن"}, {"vorhanden", "present", "هدیه", "موجود"},
+        String[][] put = {{"Ufer", "bank", "بانک", "ساحل رودخانه"}, {"dauern", "last", "آخرین", "طول کشیدن"}, {"vorhanden", "present", "هدیه", "موجود"},
                 {"Etage", "floor", "کف", "طبقه‌ی ساختمان"}, {"Stock", "floor", "کف", "طبقه‌ی ساختمان"}, {"Bühne", "stage", "مرحله", "صحنه‌ی نمایش"},
                 {"Praxis", "practice", "تمرین", "مطب"}, {"Ausschlag", "rash", "عجولانه", "جوش پوستی"}, {"Vorsprung", "lead", "سرب", "برتری"},
                 {"satt", "full", "پر", "سیر از غذا"}, {"Strafzettel", "ticket", "بلیت", "برگه‌ی جریمه"}, {"gelten", "apply", "درخواست دادن", "معتبر بودن"},

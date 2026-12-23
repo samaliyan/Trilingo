@@ -319,7 +319,8 @@ public final class CoreTest {
         eq(KHANE, l.results.get(0).text, "english → persian text");
         eq("Haus", l.results.get(1).text, "english → german text");
         eq(1, l.results.get(0).senses.size(), "senses kept");
-        eq(3, f.calls.size(), "auto latin = 3 parallel requests");
+        // (the third is given up when the two needed are here: with answers this fast it may not have started)
+        ok(f.calls.size() == 2 || f.calls.size() == 3, "auto latin = 3 parallel requests");
         eq("Google Translate", l.service, "service name");
         eq(5L, l.time, "time");
 
@@ -407,7 +408,8 @@ public final class CoreTest {
         l = e.translate("Dank", null, Services.GOOGLE, 1);
         eq(Lang.DE, l.source, "dutch detection → german candidate");
         eq("thanks", l.results.get(0).text, "re-translated from german");
-        eq(5, f.calls.size(), "3 auto + 2 forced requests");
+        long forced = f.calls.stream().filter(u -> u.contains("sl=de")).count();
+        ok(forced == 2 && f.calls.size() <= 5, "3 auto (at most) + 2 forced requests: " + f.calls.size());
 
         // Detected as French, no candidates: guess (umlaut → German)
         f = new Fake();

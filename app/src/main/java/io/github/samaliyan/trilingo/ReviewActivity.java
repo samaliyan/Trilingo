@@ -867,7 +867,7 @@ public final class ReviewActivity extends Activity {
         q.setGravity(Gravity.CENTER);
         box.addView(q, Page.full(ui.dp(6), 0));
         TextView m = ui.text(15, ui.sub, Ui.REGULAR);
-        m.setText(WordQuiz.shown(c.back));
+        m.setText(WordQuiz.shown(Notebook.asked(c)));
         Ui.bidi(m);
         m.setGravity(Gravity.CENTER);
         m.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
@@ -943,7 +943,7 @@ public final class ReviewActivity extends Activity {
         it.putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE, tag);
         it.putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, tag);
         it.putExtra(android.speech.RecognizerIntent.EXTRA_MAX_RESULTS, 5);
-        it.putExtra(android.speech.RecognizerIntent.EXTRA_PROMPT, WordQuiz.shown(c.back));
+        it.putExtra(android.speech.RecognizerIntent.EXTRA_PROMPT, WordQuiz.shown(Notebook.asked(c)));
         sayingGen = shown;
         try {
             startActivityForResult(it, SPEECH);
@@ -1225,13 +1225,13 @@ public final class ReviewActivity extends Activity {
         String meaning = null;
         Notebook.Card other = nb.get(c.lang, t);
         if (other == null && c.lang == Lang.DE) other = nb.get(c.lang, Lexicon.germanCase(t));
-        if (other != null && !other.key().equals(c.key()) && !other.back.isEmpty()) meaning = firstSense(WordQuiz.shown(other.back));
+        if (other != null && !other.key().equals(c.key()) && !other.back.isEmpty()) meaning = firstSense(WordQuiz.shown(Notebook.asked(other)));
         if (meaning == null || meaning.isEmpty()) {
             Dict d = Lexicon.dict(c.lang);
             String s = d == null ? "" : d.summary(c.lang == Lang.DE ? Lexicon.germanCase(t) : t);
             meaning = firstSense(WordQuiz.shown(s));
         }
-        return ReviewModes.contrast(t, meaning, SentenceFinder.stripArticle(c.word, c.lang), firstSense(WordQuiz.shown(c.back)));
+        return ReviewModes.contrast(t, meaning, SentenceFinder.stripArticle(c.word, c.lang), firstSense(WordQuiz.shown(Notebook.asked(c))));
     }
 
     /** The first meaning of a line of meanings ("house، home" → "house"). */
@@ -1266,7 +1266,8 @@ public final class ReviewActivity extends Activity {
     private List<Runnable> takeBack = new ArrayList<>();
 
     private void mistake(Notebook.Card c, int skill, boolean slip, List<Runnable> back) {
-        String w = SentenceFinder.stripArticle(c.word, c.lang);
+        String w = SentenceFinder.stripArticle(c.word, c.lang), its = Course.courseWord(c, Lexicon.nouns(), Lexicon.dict(c.lang));
+        if (!Notebook.bareNoun(c.lang, its).equals(its)) w = its;            // der See, which is not the course's See
         if (w.isEmpty() || w.split(" ").length > 3) return;
         String a = c.lang == Lang.DE ? ReviewModes.articleOf(w, Lexicon.nouns()) : null;
         Course course = Store.course(this);
@@ -1780,7 +1781,7 @@ public final class ReviewActivity extends Activity {
             TextView w = ui.text(16, ui.text, Ui.MEDIUM);
             String a = c.lang == Lang.DE ? ReviewModes.articleOf(c.word, n) : null;
             CharSequence word = a != null ? colored(a, c.word) : c.word;
-            String meaning = WordQuiz.shown(c.back);
+            String meaning = WordQuiz.shown(Notebook.asked(c));
             w.setText(new android.text.SpannableStringBuilder(word).append(" — ").append(meaning));
             Ui.bidi(w);
             row.addView(w, Page.full());
@@ -1879,7 +1880,7 @@ public final class ReviewActivity extends Activity {
         Ui.bidi(w);
         box.addView(w, Page.full());
         TextView m = ui.text(16, ui.sub, Ui.REGULAR);
-        m.setText(WordQuiz.shown(c.back));
+        m.setText(WordQuiz.shown(Notebook.asked(c)));
         m.setGravity(Gravity.CENTER);
         Ui.bidi(m);
         m.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);

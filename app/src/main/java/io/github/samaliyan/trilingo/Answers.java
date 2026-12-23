@@ -86,4 +86,15 @@ final class Answers {
         boolean backup = asked == Services.GOOGLE && Services.NAMES[Services.MYMEMORY].equals(r.service);
         return !backup && (!r.hasSuggestion() || r.suggestion.equals(own));
     }
+
+    /**
+     * A better answer took the place of {@code before} on the page (Ader: حالت, then رگ): a word saved with its meaning
+     * gets the better one. A meaning chosen or written by the learner stays, and so does one of several.
+     */
+    static boolean follow(Notebook nb, Lookup before, Lookup now) {
+        if (!before.key().equals(now.key())) return false;
+        String was = Notebook.summary(before);
+        Notebook.Card c = nb.get(now.source, now.query);
+        return c != null && c.back.equals(was) && nb.choose(now.source, now.query, was, Notebook.summary(now));
+    }
 }
