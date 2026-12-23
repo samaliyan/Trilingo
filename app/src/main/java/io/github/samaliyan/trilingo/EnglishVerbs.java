@@ -230,9 +230,11 @@ final class EnglishVerbs {
     private static final Set<String> NOT_VERBS = new HashSet<>(Arrays.asList(
             "i", "you", "he", "she", "it", "we", "they", "a", "an", "the", "my", "your", "his", "her", "our", "their", "this", "that"));
 
+    private static final java.util.regex.Pattern VERB = java.util.regex.Pattern.compile("[a-z]+(-[a-z]+)?( [a-z]+){0,2}");
+
     /** One word, or a phrasal verb such as "give up" / "look forward to". */
     static boolean looksLikeVerb(String s) {
-        if (s.length() < 2 || !s.matches("[a-z]+(-[a-z]+)?( [a-z]+){0,2}")) return false;
+        if (s.length() < 2 || !VERB.matcher(s).matches()) return false;
         String[] w = s.split(" ");
         if (NOT_VERBS.contains(w[0])) return false;
         return w.length == 1 || PARTICLES.contains(w[1]);
@@ -320,8 +322,19 @@ final class EnglishVerbs {
         String w = clean(word);
         if (w == null || TABLE.containsKey(w) || NOT_FORMS.contains(w)) return null;
         if (w.equals("gotten")) return "get";
-        for (String[] e : TABLE.values()) if (e[1].equals(w) || e[2].equals(w)) return e[0];
-        return null;
+        return pasts().get(w);
+    }
+
+    private static Map<String, String> pasts;
+
+    /** The past forms of the table, each with its verb (asked for each word of a text). */
+    private static synchronized Map<String, String> pasts() {
+        if (pasts == null) {
+            Map<String, String> m = new HashMap<>();
+            for (String[] e : TABLE.values()) for (int i = 1; i <= 2; i++) m.putIfAbsent(e[i], e[0]);
+            pasts = m;
+        }
+        return pasts;
     }
 
     /**

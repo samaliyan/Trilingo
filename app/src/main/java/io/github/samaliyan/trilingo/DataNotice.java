@@ -77,7 +77,7 @@ final class DataNotice {
             return;
         }
         if (have != null) return;
-        TextView t = ui.text(14, 0xFFFFFFFF, Ui.MEDIUM);
+        TextView t = ui.text(14, Ui.onColor(ui.danger), Ui.MEDIUM);
         t.setTag(BAR);
         t.setText(R.string.data_not_saved_bar);
         t.setBackgroundColor(ui.danger);

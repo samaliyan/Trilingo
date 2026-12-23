@@ -5,6 +5,7 @@ Aare	f:
 Aargau	m:
 Abgeordnete	m:Abgeordneten;f:Abgeordneten
 Abgesandte	m:Abgesandten;f:Abgesandten
+Abholung	f:Abholungen
 Abhängige	m:Abhängigen;f:Abhängigen
 Abitur	n:
 Abteilen	-
@@ -146,6 +147,7 @@ Ersticken	n:
 Erwachsene	m:Erwachsenen;f:Erwachsenen
 Erzgebirge	n:
 Essig	m:
+Etikett	n:Etiketten
 Etsch	f:
 Euphrat	m:
 Expat	m:Expats
@@ -178,6 +180,7 @@ Gedanken	-
 Gefangene	m:Gefangenen;f:Gefangenen
 Gefreite	m:Gefreiten;f:Gefreiten
 Gehalt	n:Gehälter
+Gehaltsnachweis	m:Gehaltsnachweise
 Gelehrte	m:Gelehrten;f:Gelehrten
 Geliebte	m:Geliebten;f:Geliebten
 Gelähmte	m:Gelähmten;f:Gelähmten
@@ -209,6 +212,7 @@ Haue	-
 Hauptmann	m:Hauptleute
 Hausangestellte	m:Hausangestellten;f:Hausangestellten
 Havel	f:
+Hefe	f:Hefen
 Heilige	m:Heiligen;f:Heiligen
 Heimat	f:
 Herkunft	f:
@@ -336,8 +340,10 @@ Maß	n:Maße
 Medizin	f:
 Mehl	n:
 Mehrwertsteuer	f:
+Meldebescheinigung	f:Meldebescheinigungen
 Memoiren	p:
 Metro	f:Metros
+Mieterverein	m:Mietervereine
 Milch	f:
 Militär	n:
 Militärangehörige	m:Militärangehörigen;f:Militärangehörigen
@@ -412,6 +418,7 @@ Pullus	-
 Putze	-
 Pyrenäen	p:
 Quark	m:
+Quellensteuer	f:Quellensteuern
 Rabatte	-
 Raub	m:
 Rauch	m:
@@ -452,6 +459,7 @@ Schmuck	m:
 Schneck	-
 Schnitte	-
 Schrott	m:
+Schufa-Auskunft	f:Schufa-Auskünfte
 Schulden	p:
 Schuldige	m:Schuldigen;f:Schuldigen
 Schutz	m:
@@ -496,6 +504,7 @@ Steige	-
 Step	m:
 Sterbende	m:Sterbenden;f:Sterbenden
 Steuer	f:Steuern;n:Steuer
+Steuer-ID	f:Steuer-IDs
 Stift	m:Stifte
 Stillen	n:
 Stress	m:
@@ -576,6 +585,7 @@ Vertriebene	m:Vertriebenen;f:Vertriebenen
 Verwandte	m:Verwandten;f:Verwandten
 Verwundete	m:Verwundeten;f:Verwundeten
 Vesuv	m:
+Videoband	n:Videobänder
 Vierzigerjahre	p:
 Vogesen	p:
 Vogtland	n:
@@ -592,6 +602,7 @@ Wachmann	m:Wachleute
 Wallis	n:
 Wannsee	m:
 Warte	-
+Warteliste	f:Wartelisten
 Wassern	-
 Watt	n:Watt
 Watten	-

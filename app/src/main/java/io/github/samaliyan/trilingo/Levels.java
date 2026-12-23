@@ -83,6 +83,19 @@ final class Levels {
         return null;
     }
 
+    /**
+     * The level of a word as it stands in a text: the lists have some forms with a level of their own (liest B1), but who
+     * knows the word knows its form. {@code forms}: the words it is a form of ({@link Resolver#forms}).
+     */
+    String inText(String word, Lang lang, Nouns nouns, java.util.List<String> forms) {
+        String best = of(word, lang, nouns);
+        for (String f : forms) {
+            String l = of(f, lang, nouns);
+            if (l != null && (best == null || l.compareTo(best) < 0)) best = l;
+        }
+        return best;
+    }
+
     /** "Beginner" … "Proficient" for a level. */
     static String name(String level) {
         switch (level == null ? "" : level) {

@@ -455,14 +455,15 @@ public final class ClassActivity extends Activity {
         for (int i = 0; i < k.writing.size(); i++) b.append(log.done(ClassPlan.writingId(k, i)) ? 'w' : '-');
         b.append('|');
         DialogueBest best = store.dialogueBest();
+        java.util.Set<String> read = store.storiesRead();
         for (String id : k.dialogues) {
-            b.append(best.get(id, Dialogues.A, Lang.DE)).append(',').append(best.get(id, Dialogues.B, Lang.DE)).append(';');
+            b.append(best.get(id, Dialogues.A, Lang.DE)).append(',').append(best.get(id, Dialogues.B, Lang.DE))
+                    .append(read.contains(Dialogues.readKey(Lang.DE, id)) ? 'r' : '-').append(';');
         }
         StoryProgress sp = store.storyProgress();
         for (Stories.Story x : Content.stories(Lang.DE)) {
             if (!k.stories.contains(x.title)) continue;
-            StoryProgress.Entry e = sp.get(x.key());
-            b.append(e != null && e.done ? 'r' : '-');
+            b.append(sp.read(Lang.DE, x, read) ? 'r' : '-');
         }
         String folder = ClassPlan.folder(k);
         int saved = nb.count(folder);
@@ -1674,6 +1675,7 @@ public final class ClassActivity extends Activity {
     private List<View> reading(ClassBook.Lektion k, String folder) {
         List<View> reading = new ArrayList<>();
         DialogueBest best = store.dialogueBest();
+        java.util.Set<String> texts = store.storiesRead();
         for (String id : k.dialogues) {
             Dialogues.Dialogue d = null;
             for (Dialogues.Dialogue x : Content.dialogues()) if (x.id.equals(id)) d = x;
@@ -1682,7 +1684,8 @@ public final class ClassActivity extends Activity {
             String title = explain == Lang.FA && !d.nameFa.isEmpty() ? d.nameFa : d.name;
             String note = getString(R.string.class_conversation, d.level) + (b >= 0 ? "  ·  " + getString(R.string.dialogue_best, b) : "");
             String did = d.id;
-            reading.add(itemRow(Icons.Kind.BUBBLE, title, note, b >= 0, v -> startActivity(new Intent(this, DialogueActivity.class)
+            // (played with "I said it", or listened to: gone through, without a score)
+            reading.add(itemRow(Icons.Kind.BUBBLE, title, note, b >= 0 || texts.contains(Dialogues.readKey(Lang.DE, did)), v -> startActivity(new Intent(this, DialogueActivity.class)
                     .putExtra(DialogueActivity.EXTRA_ID, did).putExtra(DialogueActivity.EXTRA_LANG, Lang.DE.code))));
         }
         StoryProgress sp = store.storyProgress();
@@ -1690,11 +1693,11 @@ public final class ClassActivity extends Activity {
             Stories.Story s = null;
             for (Stories.Story x : Content.stories(Lang.DE)) if (x.title.equals(title)) s = x;
             if (s == null) continue;
-            StoryProgress.Entry e = sp.get(s.key());
+            boolean done = sp.read(Lang.DE, s, texts);
             String note = getString(R.string.class_story, s.level) + "  ·  " + s.title(explain)
-                    + (e != null && e.done ? "  ·  " + getString(R.string.class_story_read) : "");
+                    + (done ? "  ·  " + getString(R.string.class_story_read) : "");
             String key = s.key();
-            reading.add(itemRow(Icons.Kind.BOOK, s.title, note, e != null && e.done, v -> {
+            reading.add(itemRow(Icons.Kind.BOOK, s.title, note, done, v -> {
                 if (store.learning() != Lang.DE) {
                     Toast.makeText(this, R.string.class_story_german, Toast.LENGTH_LONG).show();
                     return;
@@ -2637,9 +2640,9 @@ public final class ClassActivity extends Activity {
     @SuppressWarnings("deprecation")
     @Override protected void onActivityResult(int request, int result, Intent data) {
         super.onActivityResult(request, result, data);
-        if (request != SPEECH || result != RESULT_OK || data == null) return;
-        ArrayList<String> got = data.getStringArrayListExtra(android.speech.RecognizerIntent.EXTRA_RESULTS);
-        if (got == null || got.isEmpty()) return;
+        if (request != SPEECH) return;
+        ArrayList<String> got = Heard.of(this, result, data);
+        if (got == null) return;
         if (!ready) {
             pendingHeard = got;                         // the screen was made again: used once the plan is read
             return;

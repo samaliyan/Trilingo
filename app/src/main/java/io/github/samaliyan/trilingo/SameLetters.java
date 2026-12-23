@@ -21,7 +21,16 @@ final class SameLetters {
 
     private static final String WORDS = "ansehen arm bar bedenken dank ehe essen feige fernsehen fest gefallen graben husten ihr klasse laden "
             + "laut leben lokal los mal morgen objektiv orange paar rasen reich sie treffen unternehmen vergnügen "
-            + "verhalten versehen vorhaben wagen weg weise wissen";
+            + "verhalten versehen vorhaben wagen weg weise wissen "
+            // the page of the one names the other ("Also a noun: der Stand", see SmallNouns), and each can be saved: words
+            // with an entry each, then verb and adjective forms beside a noun
+            + "auftreten bankrott beben benehmen defekt durcheinander fett fetzen gehorsam haken halt ideal "
+            + "knoten kosten leid leiden nutzen original pleite posten recht rücken safe scheiße scheu schmerzen "
+            + "schrecken schreiben schuld schulden schweigen single stolz streifen tropfen ungeheuer verlangen versagen "
+            + "versprechen vertrauen vorgehen vorkommen wert wiedersehen wild wohl würde übel überleben "
+            + "arme bekannte betrunkene buche deutsche dicke einheimische enge ferne fliege freiwillige fremde frische "
+            + "geliebte glaube kriminelle lauf liebende macht obdachlose reiche sage schau stand stille strenge sucht "
+            + "süße tat tiefe tote trage tritt unbekannte verlobte vertraute weite weiße wiege";
 
     private static final Set<String> SET = Collections.unmodifiableSet(new HashSet<>(Arrays.asList(WORDS.split(" "))));
 

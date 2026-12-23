@@ -235,14 +235,14 @@ final class Engine {
             if (det == null || det == Lang.FA) det = Text.guessLatin(q);
             Lang[] t = det.targets();
             List<Services.Answer> b = all(end, wanted, gReq(q, det.code, t[0], end), gReq(q, det.code, t[1], end));
-            return verb(defined(make(q, det, b.get(0).result, b.get(1).result, Services.GOOGLE, now, spell(b), base(b)), b),
+            return verb(defined(make(meant(q, det), det, b.get(0).result, b.get(1).result, Services.GOOGLE, now, spell(b), base(b)), b),
                     end, wanted);
         }
         Services.Answer fa = a.get(0), other = det == Lang.EN ? a.get(2) : a.get(1);
         if (other == null) throw failed[det == Lang.EN ? 2 : 1];
         Lang[] t = det.targets();
         Services.Answer r0 = t[0] == Lang.FA ? fa : other, r1 = t[1] == Lang.FA ? fa : other;
-        return verb(defined(make(q, det, r0.result, r1.result, Services.GOOGLE, now, spell(a), base(a)), a), end, wanted);
+        return verb(defined(make(meant(q, det), det, r0.result, r1.result, Services.GOOGLE, now, spell(a), base(a)), a), end, wanted);
     }
 
     /**
@@ -359,7 +359,7 @@ final class Engine {
         Lang src = forced != null ? forced : Text.persian(q) ? Lang.FA : Text.guessLatin(q);
         Lang[] t = src.targets();
         List<Services.Answer> a = all(end, wanted, mReq(q, src, t[0], end), mReq(q, src, t[1], end));
-        return make(q, src, a.get(0).result, a.get(1).result, Services.MYMEMORY, now, "", "");
+        return make(forced == null ? meant(q, src) : q, src, a.get(0).result, a.get(1).result, Services.MYMEMORY, now, "", "");
     }
 
     private Callable<Services.Answer> mReq(String q, Lang sl, Lang tl, long end) {
@@ -378,6 +378,13 @@ final class Engine {
         Lookup l = new Lookup(q, src, rs, Services.NAMES[service], now, spell, base);
         Polish p = polish;
         return p == null ? l : p.apply(l);
+    }
+
+    /** A word the service found to be German: the noun that is meant when it was typed small (wand: Wand), else as it is. */
+    private static String meant(String q, Lang found) {
+        Polish p = polish;
+        String noun = p == null || found != Lang.DE ? null : p.small.noun(q);
+        return noun == null ? q : noun;
     }
 
     /** The first dictionary form any of the answers gives. */

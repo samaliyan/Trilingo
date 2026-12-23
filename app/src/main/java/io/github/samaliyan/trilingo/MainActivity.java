@@ -88,6 +88,8 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
     private boolean tabBarCramped;
     /** The keyboard is up. */
     private boolean keyboardShown;
+    /** A keyboard on the screen (docked or floating) was up before: when it closes, the suggestions close too. */
+    private boolean keyboardSeen;
 
     /** Source language chosen with the chips; null = automatic. */
     private Lang forced;
@@ -191,9 +193,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
                     return;
                 }
                 // a richer answer for the word on screen: the reader stays where they were
-                int y = scroll.getScrollY();
-                MainActivity.this.showLookup(l, detected, corrected);
-                scroll.post(() -> scroll.scrollTo(0, y));
+                redraw(l, detected, corrected);
             }
 
             @Override public void showMessage(String title, String hint, boolean retry) {
@@ -243,6 +243,10 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
                 MainActivity.this.openWord(word, lang);
             }
 
+            @Override public java.util.Set<String> opened() {
+                return opened;
+            }
+
             @Override public void meaningShown(Lookup l, Meaning m) {
                 // Wiktionary's words of the family join the card (after the dictionary's own)
                 if (familyBox == null || family == null || !l.key().equals(familyKey)) return;
@@ -260,12 +264,21 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             // turned while the speech recognizer or the microphone question was open: its answer still counts
             voiceLang = Lang.of(saved.getString("voiceLang"));
             voice.setWaitingForPermission(saved.getBoolean("voicePermission", false), saved.getString("voicePermissionFor"));
-            Object kept = getLastNonConfigurationInstance();
-            keptLongText = kept instanceof String[] ? ((String[]) kept)[0] : null;
+            kept = getLastNonConfigurationInstance() instanceof Kept ? (Kept) getLastNonConfigurationInstance() : null;
+            homeY = saved.getInt("homeY");
+            recentSearch = saved.getString("recentSearch");
+            recentAll = saved.getBoolean("recentAll");
+            foundAll = saved.getBoolean("foundAll");
             List<String> texts = saved.getStringArrayList("aside"), langs = saved.getStringArrayList("asideLang");
-            for (int i = 0; texts != null && langs != null && i < texts.size() && i < langs.size(); i++)
-                aside.add(new Aside(texts.get(i), kept instanceof String[] && i + 1 < ((String[]) kept).length ? ((String[]) kept)[i + 1] : null,
-                        Lang.of(langs.get(i))));
+            List<String> exact = saved.getStringArrayList("asideExact");
+            for (int i = 0; texts != null && langs != null && i < texts.size() && i < langs.size(); i++) {
+                Aside a = new Aside(texts.get(i), kept != null && i < kept.whole.length ? kept.whole[i] : null, Lang.of(langs.get(i)));
+                String x = exact != null && i < exact.size() ? exact.get(i) : "";
+                a.reading = !x.isEmpty();
+                a.once = x.startsWith("1");
+                a.exact = x.isEmpty() ? "" : x.substring(1);
+                aside.add(a);
+            }
         }
 
         boolean hasText = incomingText(getIntent()) != null;
@@ -345,6 +358,11 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         }
         if (Text.clean(input.getText().toString()).isEmpty()) showRecent();   // history may have been cleared in Settings
         else if (shown != null && !shownWith.equals(choices())) redrawShown();   // changed in Settings or Me meanwhile
+        // back from "Install voice" or the phone's settings: the new voice is found
+        if (voicesAsked && !allVoices()) {
+            if (Speech.recheck(this)) Speech.whenReady(this, speechReady);
+            else onSpeechReady();
+        }
         DataNotice.onResume(this, ui);
         if (updater != null) updater.resume();      // an install question that came while away
     }
@@ -375,13 +393,20 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         out.putString("exactKey", flow.exactKey());
         out.putBoolean("brought", brought);
         out.putBoolean(TabBar.EXTRA_TAB, tabRoot);
-        java.util.ArrayList<String> texts = new java.util.ArrayList<>(), langs = new java.util.ArrayList<>();
+        java.util.ArrayList<String> texts = new java.util.ArrayList<>(), langs = new java.util.ArrayList<>(), exact = new java.util.ArrayList<>();
         for (Aside a : aside) {
+            exact.add(a.reading ? (a.once ? "1" : "0") + a.exact : "");
             texts.add(a.text);
             langs.add(a.lang == null ? "" : a.lang.code);
         }
         out.putStringArrayList("aside", texts);
         out.putStringArrayList("asideLang", langs);
+        out.putStringArrayList("asideExact", exact);
+        out.putInt("homeY", homeShown ? pageY() : homeY);
+        out.putString("recentSearch", recentSearch);
+        out.putBoolean("recentAll", recentAll);
+        out.putBoolean("foundAll", foundAll);
+        out.putFloat("at", shown == null || content.getHeight() == 0 ? 0 : pageY() / (float) content.getHeight());
     }
 
     /** The text {@link #cutNote} last looked at, whether it is too long, and its language for the reader (or null). */
@@ -389,15 +414,92 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
     private boolean cutLong;
     private Lang cutLang;
 
-    /** {@link #longText} before a rotation, until the field has its text back. */
-    private String keptLongText;
+    /**
+     * What a turn (or a change of style, dark mode) takes along to the new screen beside the saved state; none of it
+     * is written down.
+     */
+    private static final class Kept {
+        /** {@link #longText}, and the whole of each text put {@link #aside} (they may be large). */
+        String longText;
+        String[] whole;
+        /** The result on screen, or null when there is none or its answer is still on its way (asked for again then). */
+        Lookup shown;
+        boolean corrected;
+        List<String> heard;
+        /** What was open: see {@link #revealedWord}, {@link #opened}, {@link DetailSheets#openPanel}. */
+        String revealed, panel;
+        Lang panelTab;
+        java.util.Set<String> opened;
+        /** The word the learner's recording is of. */
+        String voiceFor;
+    }
 
-    /** Over a rotation (or a change of style): the long texts the field holds the start of (they may be large). */
+    /** From the screen before a turn, until the field has its text back. */
+    private Kept kept;
+
     @Override public Object onRetainNonConfigurationInstance() {
-        String[] kept = new String[aside.size() + 1];
-        kept[0] = longText;
-        for (int i = 0; i < aside.size(); i++) kept[i + 1] = aside.get(i).whole;
-        return kept;
+        Kept k = new Kept();
+        k.longText = longText;
+        k.whole = new String[aside.size()];
+        for (int i = 0; i < k.whole.length; i++) k.whole[i] = aside.get(i).whole;
+        if (flow == null || !flow.lastQueryShown() || busy.getVisibility() == View.VISIBLE
+                || flow.isOfflineGuess(shown) || flow.isServiceGuess(shown)) return k;
+        k.shown = shown;
+        k.corrected = shownCorrected;
+        k.heard = voiceAlternatives;
+        k.revealed = revealedWord;
+        k.opened = opened;
+        k.voiceFor = meaningView.voiceFor();
+        k.panel = sheets.openPanel();
+        k.panelTab = sheets.openTab();
+        return k;
+    }
+
+    /** The result that was on screen before a turn, as it was: not looked up again, what was open is open. */
+    private void showKept(Kept k) {
+        voiceAlternatives = k.heard;
+        revealedWord = k.revealed;
+        opened.addAll(k.opened);
+        meaningView.keepVoice(k.voiceFor);
+        animatedKey = k.shown.key();                        // (no fading in: it was there)
+        flow.showAgain(k.shown, typedLang() == null, k.corrected);
+        Runnable panel = k.panel == null ? null : panels.get(k.panel);
+        if (panel != null) handler.post(() -> {             // once the screen is there
+            if (isFinishing() || isDestroyed() || shown != k.shown) return;
+            sheets.startWith(k.panelTab);
+            panel.run();
+        });
+    }
+
+    /** Parts of the result on screen that the learner opened (all terms, all meanings): open when it is drawn again. */
+    private final java.util.Set<String> opened = new java.util.HashSet<>();
+    /** The panels of the word on screen by name ({@link DetailSheets#openPanel}). */
+    private final java.util.Map<String, Runnable> panels = new java.util.HashMap<>();
+
+    /** Where the page is to be scrolled to as soon as it is laid out (px; -1: nothing waits), see {@link #scrollLater}. */
+    private int goingTo = -1;
+    /** The place in a result before a turn, as a part of the page's height (it is another one now); 0: none. */
+    private float returnTo;
+
+    /** Where the page is, or is about to be: drawn twice in a row it still comes back to its place. */
+    private int pageY() {
+        return goingTo >= 0 ? goingTo : scroll.getScrollY();
+    }
+
+    private void scrollLater(int y) {
+        goingTo = y;
+        scroll.post(() -> {
+            if (goingTo != y) return;
+            goingTo = -1;
+            scroll.scrollTo(0, y);
+        });
+    }
+
+    /** Draws a result over the one on screen for the same text, the page staying where it was. */
+    private void redraw(Lookup l, boolean detected, boolean corrected) {
+        int y = pageY();
+        showLookup(l, detected, corrected);
+        if (returnTo <= 0) scrollLater(y);
     }
 
     /**
@@ -413,8 +515,13 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         fromOutside = saved.getBoolean("fromOutside");
         brought = saved.getBoolean("brought");
         // (the field's text came back as typing, which forgot these)
-        longText = keptLongText;
-        keptLongText = null;
+        Kept k = kept;
+        kept = null;
+        longText = k == null ? null : k.longText;
+        typedByHand = false;
+        if (!homeShown) homeY = saved.getInt("homeY");
+        recentSearch = saved.getString("recentSearch");
+        returnTo = saved.getFloat("at");
         if (longText == null) {
             // the app was ended meanwhile (nothing kept): a shared text whose start is in the field is in the intent
             String in = incomingText(getIntent());
@@ -423,6 +530,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         }
         flow.keepExact(saved.getString("exactKey"));
         updateChips();
+        if (k != null && k.shown != null) showKept(k);
     }
 
     @Override protected void onStop() {
@@ -532,7 +640,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             setInput(Text.clean(text));
             brought = true;
             longText = Text.tooLong(text) ? Text.forReader(text) : null;
-            flow.lookup(true);
+            flow.lookupOwn(l);
             hideKeyboard();
         } else if (it != null && ACTION_VOICE.equals(it.getAction()) && fromApp(it)) {
             wantKeyboard = false;
@@ -549,6 +657,9 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             forcedOnce = false;
             updateChips();
             setInput("");
+            leaveHome();                                // the home page from its top, not a search in it
+            homeY = 0;
+            recentSearch = null;
             showKeyboard();
         }
     }
@@ -561,6 +672,11 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
     private static final class Aside {
         final String text, whole;
         final Lang lang;
+        /** The word whose other reading was opened ({@link #openOther}); typing a new word forgets it. */
+        boolean reading;
+        /** Of such a word: {@link #forcedOnce}, and whether it was asked for as typed ({@link LookupFlow#exactKey}). */
+        boolean once;
+        String exact = "";
 
         Aside(String text, String whole, Lang lang) {
             this.text = text;
@@ -586,10 +702,11 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         flow.saveNow();                             // the word stays in Recent
         Aside a = aside.remove(aside.size() - 1);
         forced = a.lang;
-        forcedOnce = a.lang != null;
+        forcedOnce = a.reading ? a.once : a.lang != null;
         updateChips();
         setInput(a.text);
         longText = a.whole;
+        if (a.reading) flow.keepExact(a.exact);
         flow.lookup(true);
         hideKeyboard();
     }
@@ -630,7 +747,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         input.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 18 * ui.scale);     // the "Text size" setting too
         input.setTypeface(Ui.REGULAR);
         input.setPadding(ui.dp(10), ui.dp(12), ui.dp(6), ui.dp(12));
-        input.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+        input.setInputType(WORD_INPUT);
         input.setImeOptions(EditorInfo.IME_ACTION_SEARCH | EditorInfo.IME_FLAG_NO_EXTRACT_UI);
         input.setHorizontallyScrolling(false);      // long text wraps (up to 4 lines) but Enter still means "search"
         input.setMaxLines(4);
@@ -664,13 +781,13 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             onTextChanged();
             showKeyboard();
         });
-        field.addView(clearBtn, new LinearLayout.LayoutParams(ui.dp(46), ui.dp(46)));
+        field.addView(clearBtn, new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
         pasteBtn = ui.iconButton(Icons.Kind.PASTE, ui.sub, getString(R.string.paste));
         pasteBtn.setOnClickListener(v -> paste());
-        field.addView(pasteBtn, new LinearLayout.LayoutParams(ui.dp(46), ui.dp(46)));
+        field.addView(pasteBtn, new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
         micBtn = ui.iconButton(Icons.Kind.MIC, ui.sub, getString(R.string.voice_search));
         micBtn.setOnClickListener(v -> voiceSearch());
-        field.addView(micBtn, new LinearLayout.LayoutParams(ui.dp(46), ui.dp(46)));
+        field.addView(micBtn, new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
 
         top.addView(field, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         root.addView(top);
@@ -750,11 +867,21 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         // With an empty field the tab bar stays above the keyboard, so it is in sight when the app opens to
         // type (the widget, the tile). Once a word is typed the result needs the room, and on a short window
         // (landscape, a small phone) it always does: then the tab bar makes room for the keyboard.
+        int[] at = new int[2];
         root.getViewTreeObserver().addOnGlobalLayoutListener(() -> {
             android.graphics.Rect r = new android.graphics.Rect();
             root.getWindowVisibleDisplayFrame(r);
-            boolean keyboard = root.getRootView().getHeight() - r.bottom > ui.dp(150);
-            if (!keyboard && suggestScroll.getVisibility() == View.VISIBLE) suggestScroll.setVisibility(View.GONE);
+            root.getRootView().getLocationOnScreen(at);     // (split screen: the window may start lower down)
+            boolean keyboard = root.getRootView().getHeight() - (r.bottom - at[1]) > ui.dp(150);
+            // a keyboard that floats takes no room; with one of its own (plugged in) none is ever seen here: the
+            // suggestions stay then until the field is left
+            boolean typing = keyboard;
+            if (!typing && android.os.Build.VERSION.SDK_INT >= 30) {
+                android.view.WindowInsets in = root.getRootWindowInsets();
+                typing = in != null && in.isVisible(android.view.WindowInsets.Type.ime());
+            }
+            keyboardSeen |= typing;
+            if (!typing && keyboardSeen && suggestScroll.getVisibility() == View.VISIBLE) suggestScroll.setVisibility(View.GONE);
             boolean cramped = keyboard && r.height() < ui.dp(TAB_BAR_ROOM);
             if (cramped != tabBarCramped || keyboard != keyboardShown) {
                 tabBarCramped = cramped;
@@ -783,7 +910,27 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         }
     }
 
+    /**
+     * One word is typed with the app's own suggestions; from the first space on (a phrase, a sentence) the keyboard
+     * may suggest words. Enter still searches, and nothing is corrected by itself (no auto-correct flag).
+     */
+    private static final int WORD_INPUT = InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS,
+            SENTENCE_INPUT = InputType.TYPE_CLASS_TEXT;
+    private static final java.util.regex.Pattern FIRST_SPACE = java.util.regex.Pattern.compile("\\S\\s");
+
+    private void updateInputType() {
+        int type = FIRST_SPACE.matcher(input.getText()).find() ? SENTENCE_INPUT : WORD_INPUT;
+        if (type == input.getInputType()) return;
+        input.setRawInputType(type);                 // (setInputType would make the field one line again)
+        // told once the letter being typed has arrived
+        input.post(() -> {
+            InputMethodManager im = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
+            if (im != null && input.hasFocus()) im.restartInput(input);
+        });
+    }
+
     private void updateFieldButtons() {
+        updateInputType();
         boolean empty = input.getText().length() == 0;
         clearBtn.setVisibility(empty ? View.GONE : View.VISIBLE);
         pasteBtn.setVisibility(empty ? View.VISIBLE : View.GONE);
@@ -794,10 +941,12 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
     private void setInput(String t) {
         longText = null;                          // a long text, when it is one, is noted after (paste, Share)
         brought = false;
+        returnTo = 0;                             // the place kept over a turn was the word's before
         settingText = true;
         input.setText(t);
         input.setSelection(input.getText().length());
         settingText = false;
+        typedByHand = false;
         updateFieldButtons();
     }
 
@@ -833,6 +982,10 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             super.onBackPressed();
             return;
         }
+        if (homeShown && recentSearch != null) {
+            endRecentSearch();
+            return;
+        }
         if (input != null && input.getText().length() > 0 && !fromOutside) {
             flow.saveNow();                         // the word stays in Recent, as when it is left by typing
             setInput("");
@@ -848,7 +1001,15 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         if (!settingText) {
             fromOutside = false;
             brought = false;
+            returnTo = 0;
+            aside.removeIf(a -> a.reading);
             longText = null;                      // typed on: no longer the text that was cut
+            if (!Text.clean(input.getText().toString()).isEmpty()) {
+                // a new word: after it the home page starts at its top again, with all its words
+                typedByHand = true;
+                homeY = 0;
+                recentSearch = null;
+            }
         }
         updateTabBar();                           // typing: the result gets the tab bar's room
         if (forcedOnce) {                         // the language was for the opened word only
@@ -920,6 +1081,11 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
      * @param corrected the typed text was misspelled and unknown, so {@code l} is the corrected word's lookup
      */
     private void showLookup(Lookup l, boolean detected, boolean corrected) {
+        if (shown == null || shown.source != l.source || !Text.key(shown.query).equals(Text.key(l.query))) {
+            hush();
+            if (shown != null) opened.clear();
+        }
+        leaveHome();
         shown = l;
         shownCorrected = corrected;
         shownWith = choices();
@@ -962,6 +1128,9 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             View forms = l.source == Lang.DE ? verbFormsRow(l, null) : null;
             if (forms != null) content.addView(forms);
         }
+        // the other word with these letters (die Wand: the past of winden), before anything one has to scroll for
+        View other = otherRow(l);
+        if (other != null) content.addView(other);
 
         // (the explanation asks a server for the words: not for a text that stays on this phone)
         boolean meaning = MeaningView.shows(l) && !OnDevice.staysHere(l);
@@ -1055,7 +1224,12 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             content.addView(via);
         }
         if (meaning) meaningView.fill(l, picture, meaningBox);
+        goingTo = -1;
         scroll.scrollTo(0, 0);
+        if (returnTo > 0) scroll.post(() -> {
+            if (returnTo > 0 && shown == l) scroll.scrollTo(0, Math.round(returnTo * content.getHeight()));
+            if (shown == l) returnTo = 0;
+        });
         if (!l.key().equals(animatedKey)) Feel.appear(content);      // a new word fades in; a refresh does not
         animatedKey = l.key();
     }
@@ -1104,13 +1278,24 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         room.addView(info, new android.widget.FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER_VERTICAL | Gravity.START));
         src.addView(room, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-        if (MeaningView.applies(l) && !l.results.isEmpty()) src.addView(starButton(l), new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
-        if (speakable.contains(l.source)) {
-            ImageButton say = ui.iconButton(Icons.Kind.SPEAK, ui.sub, getString(R.string.speak_lang, l.source.label));
-            say.setOnClickListener(v -> speak(l.query, l.source));
-            src.addView(say, new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
-        }
+        if (SaveAs.can(l)) src.addView(starButton(l), new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
+        View say = speaker(l.query, l.source, null);
+        if (say != null) src.addView(say, ui.speakParams());
         return src;
+    }
+
+    /**
+     * The speaker of the text looked up or of a translation. Without a German or English voice on the phone it is
+     * dimmed and offers to install one (few phones have a Persian voice: nothing is shown then; nor before the
+     * phone's voice has answered).
+     */
+    private View speaker(String text, Lang lang, Runnable also) {
+        if (speakable.contains(lang)) return ui.speakButton(text, lang, getString(R.string.speak_lang, lang.label), also);
+        if (lang == Lang.FA || Speech.starting()) return null;
+        ImageButton b = ui.iconButton(Icons.Kind.SPEAK, ui.sub, getString(R.string.no_voice, lang.label));
+        b.setAlpha(0.45f);
+        b.setOnClickListener(v -> Speech.offerVoice(this, lang));
+        return b;
     }
 
     /**
@@ -1210,6 +1395,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         it.putExtra(android.speech.RecognizerIntent.EXTRA_MAX_RESULTS, 5);
         it.putExtra(android.speech.RecognizerIntent.EXTRA_PROMPT, getString(R.string.voice_prompt, l.label));
         voiceLang = l;
+        hush();                                    // the microphone would hear it
         try {
             startActivityForResult(it, VOICE_REQUEST);
         } catch (RuntimeException e) {
@@ -1221,9 +1407,9 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
     @Override protected void onActivityResult(int request, int result, Intent data) {
         super.onActivityResult(request, result, data);
         if (DataNotice.onActivityResult(this, request, result, data)) return;
-        if (request != VOICE_REQUEST || result != RESULT_OK || data == null) return;
-        java.util.ArrayList<String> heard = data.getStringArrayListExtra(android.speech.RecognizerIntent.EXTRA_RESULTS);
-        if (heard == null || heard.isEmpty()) return;
+        if (request != VOICE_REQUEST) return;
+        java.util.ArrayList<String> heard = Heard.of(this, result, data);
+        if (heard == null) return;
         List<String> alt = new java.util.ArrayList<>();
         for (String h : heard) {
             String c = Text.clean(h);
@@ -1296,9 +1482,9 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             TextView c = ui.text(13, on ? ui.onAccent : ui.accent, Ui.MEDIUM);
             c.setText(k);
             c.setGravity(Gravity.CENTER);
-            c.setMinHeight(ui.dp(44));                 // all the same height, each tall enough to tap
-            c.setPadding(ui.dp(14), ui.dp(3), ui.dp(14), ui.dp(3));
-            c.setBackground(on ? ui.round(ui.accent, 22) : o != null ? ui.ripple(ui.outline(ui.bg, ui.accent, 22), 22) : ui.round(ui.accentSoft, 22));
+            c.setMinHeight(ui.dp(48));                 // all the same height, each tall enough to tap; drawn 44dp
+            c.setPadding(ui.dp(14), ui.dp(5), ui.dp(14), ui.dp(5));
+            c.setBackground(ui.touchInset(on ? ui.round(ui.accent, 22) : o != null ? ui.ripple(ui.outline(ui.bg, ui.accent, 22), 22) : ui.round(ui.accentSoft, 22), 2));
             c.setSelected(on);
             if (o != null && !on) {
                 c.setContentDescription(getString(R.string.word_kind_show_desc, k, o.label));
@@ -1391,14 +1577,14 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         LinearLayout rows = column();
         rows.setPadding(0, 0, 0, ui.dp(8));
         // the word itself first, with its kind: where the others stand next to it
-        rows.addView(familyRow(f.kind, f.kind, "", f.word, getString(R.string.family_this_word), "", null));
+        rows.addView(familyRow(f.lang, f.kind, f.kind, "", f.word, getString(R.string.family_this_word), "", null));
         // in the languages shown (Settings, Translations shown), as the translations above it
         List<Lang> langs = Shown.of(f.lang, store.shownTranslations());
         for (java.util.Map.Entry<String, List<WordFamily.Member>> e : f.byKind.entrySet()) {
             boolean firstOfKind = true;
             for (WordFamily.Member m : e.getValue()) {
                 String[] said = m.said(langs);
-                rows.addView(familyRow(firstOfKind ? m.kind : "", m.kind, m.article, m.word, said[0], said[1], () -> openWord(m.word, f.lang)));
+                rows.addView(familyRow(f.lang, firstOfKind ? m.kind : "", m.kind, m.article, m.word, said[0], said[1], () -> openWord(m.word, f.lang)));
                 firstOfKind = false;
             }
         }
@@ -1417,7 +1603,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
      * One word of the family: its kind ({@code label}, shown on the first word of a kind), (article and) word, and
      * its meaning, with a second one under it ("" for none). {@code open} null: the looked-up word itself, not tappable.
      */
-    private View familyRow(String label, String kind, String article, String word, String fa, String en, Runnable open) {
+    private View familyRow(Lang lang, String label, String kind, String article, String word, String fa, String en, Runnable open) {
         boolean self = open == null;
         LinearLayout row = new LinearLayout(this);
         row.setGravity(Gravity.CENTER_VERTICAL);
@@ -1436,7 +1622,11 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             a.setPadding(0, 0, ui.dp(4), 0);
             w.addView(a);
         }
-        TextView t = ui.line(16, self ? ui.accent : ui.text, self && ui.plainAccent() ? Ui.BOLD : Ui.MEDIUM);
+        // the whole word: a long one ("Verantwortlichkeit") takes a second line instead of ending in "…"
+        TextView t = ui.text(16, self ? ui.accent : ui.text, self && ui.plainAccent() ? Ui.BOLD : Ui.MEDIUM);
+        t.setMaxLines(3);
+        t.setHyphenationFrequency(android.text.Layout.HYPHENATION_FREQUENCY_FULL);
+        t.setTextLocale(lang == Lang.DE ? Locale.GERMAN : Locale.ENGLISH);
         t.setText(word);
         w.addView(t, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         LinearLayout.LayoutParams wp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 0.38f);
@@ -1444,7 +1634,9 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         row.addView(w, wp);
 
         LinearLayout m = column();
-        TextView faView = ui.line(self ? 13 : 15, self ? ui.sub : ui.text, Ui.REGULAR);
+        TextView faView = ui.text(self ? 13 : 15, self ? ui.sub : ui.text, Ui.REGULAR);
+        faView.setMaxLines(2);
+        faView.setEllipsize(android.text.TextUtils.TruncateAt.END);
         faView.setText(fa);
         Ui.bidi(faView);
         m.addView(faView, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
@@ -1533,6 +1725,75 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         return c;
     }
 
+    /**
+     * What the star saves for {@code l} ({@link SaveAs}): for a Persian text its translation in the language learned,
+     * but a Persian card saved by an older version is still the one its star stands for.
+     */
+    static SaveAs saveAs(Context c, Lookup l) {
+        SaveAs own = SaveAs.own(l, Lexicon::germanCase);
+        if (l.source != Lang.FA || Store.notebook(c).isSaved(own.lang, own.word)) return own;
+        Lang learning = new Store(c).learning();
+        Dict d = Lexicon.dict(learning);
+        return SaveAs.of(l, learning, Lexicon::germanCase, Lexicon.nouns(), w -> d == null ? null : d.lookup(w, 0));
+    }
+
+    /** A translation's text as it is shown and saved ({@link SaveAs#shown}). */
+    static String shownText(Lookup l, Lookup.Result r) {
+        Dict d = r.lang == Lang.FA ? null : Lexicon.dict(r.lang);
+        return SaveAs.shown(l, r, w -> d == null ? null : d.lookup(w, 0));
+    }
+
+    private SaveAs saveAs(Lookup l) {
+        return saveAs(this, l);
+    }
+
+    /** "Saved", or for a Persian word what is saved: "Saved: das Haus". */
+    private void toastSaved(Lookup l, SaveAs as, String folder) {
+        String said = savedText(this, l, as, folder);
+        Toast.makeText(this, said, Toast.LENGTH_SHORT).show();
+    }
+
+    static String savedText(Context c, Lookup l, SaveAs as, String folder) {
+        boolean own = as.lang == l.source;
+        if (!folder.isEmpty()) return own ? c.getString(R.string.saved_to, folder) : c.getString(R.string.word_saved_as_to, folder, named(as));
+        return own ? c.getString(R.string.word_saved) : c.getString(R.string.word_saved_as, named(as));
+    }
+
+    /** The saved word with its article, as the list shows it: "das Haus". */
+    static String named(SaveAs as) {
+        String article = as.lang == Lang.DE ? ReviewModes.articleOf(as.word, Lexicon.nouns()) : null;
+        return article == null ? as.word : article + " " + as.word;
+    }
+
+    /** What Undo brings back: a saved word, or one meaning of it. */
+    private static String starKey(SaveAs as) {
+        return Notebook.Card.key(as.lang, as.word) + "|" + as.persian;
+    }
+
+    /**
+     * A star that is on, tapped: the saved word is taken off, or only the meaning looked up when the word has others that
+     * were added the same way. With Undo it returns as it was (folder, meanings, review progress). {@code draw}: the star
+     * shown anew.
+     */
+    private void takeOff(Notebook nb, SaveAs as, Runnable draw) {
+        Notebook.Meaning one = nb.takeMeaning(as);
+        Notebook.Removed was = one != null ? null : nb.remove(as.lang, as.word, System.currentTimeMillis());
+        showUndo(one != null ? getString(R.string.meaning_unsaved, named(as)) : getString(R.string.word_unsaved), starKey(as), () -> {
+            if (one != null) nb.giveBack(one);
+            else nb.undoRemove(was);
+            draw.run();
+            WidgetProvider.updateAll(this);
+        });
+        WidgetProvider.updateAll(this);
+    }
+
+    /** Another meaning of a word that is saved: it comes to the word's card, whose reviews and folder stay. */
+    private void addMeaning(Notebook nb, SaveAs as) {
+        nb.addMeaning(as);
+        WidgetProvider.updateAll(this);
+        Toast.makeText(this, getString(R.string.meaning_added, named(as)), Toast.LENGTH_SHORT).show();
+    }
+
     /** Star: saves the word in the notebook (choosing a folder when there are folders); tap again to remove. */
     private ImageButton starButton(Lookup l) {
         return starButton(l, null, ui);
@@ -1544,11 +1805,11 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
      */
     private ImageButton starButton(Lookup l, Runnable afterSave, Ui ui) {
         Notebook nb = Store.notebook(this);
-        // German nouns are saved with their capital (typed "tisch" → "Tisch")
-        String word = l.source == Lang.DE ? Lexicon.germanCase(Text.clean(l.query)) : Text.clean(l.query);
+        SaveAs[] as = {saveAs(l)};
         ImageButton star = ui.iconButton(Icons.Kind.STAR, ui.sub, "");
         Runnable update = () -> {
-            boolean saved = nb.isSaved(l.source, word);
+            as[0] = saveAs(l);
+            boolean saved = nb.has(as[0]);
             star.setImageDrawable(Icons.of(saved ? Icons.Kind.STAR_ON : Icons.Kind.STAR, saved ? ui.accent : ui.sub));
             String d = getString(saved ? R.string.unsave_word : R.string.save_word);
             star.setContentDescription(d);
@@ -1556,42 +1817,42 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         };
         update.run();
         star.setOnClickListener(v -> {
-            if (nb.isSaved(l.source, word)) {
-                // taken back with Undo: the word returns as it was (its folder, meaning and review progress)
-                Notebook.Removed was = nb.remove(l.source, word, System.currentTimeMillis());
-                update.run();
-                Feel.tick(star);
-                showUndo(getString(R.string.word_unsaved), Notebook.Card.key(l.source, word), () -> {
-                    nb.undoRemove(was);
+            if (nb.has(as[0])) {
+                takeOff(nb, as[0], () -> {
                     // the page drawn again meanwhile (voices or word lists ready): its own star shows it
                     if (star.isAttachedToWindow()) update.run();
                     else redrawPage();
-                    WidgetProvider.updateAll(this);
                 });
-                WidgetProvider.updateAll(this);
+                update.run();
+                Feel.tick(star);
                 return;
             }
-            if (takeBack(l.source, word)) {
+            if (takeBack(as[0])) {
                 update.run();                          // it may have been taken off elsewhere on the screen
+                Feel.pop(star);
+                return;
+            }
+            if (nb.lacks(as[0])) {
+                addMeaning(nb, as[0]);
+                update.run();
                 Feel.pop(star);
                 return;
             }
             List<String> folders = nb.folders();
             if (folders.isEmpty()) {
-                nb.save(l.source, word, Notebook.summary(l), "", System.currentTimeMillis());
+                nb.savePage(as[0], "", System.currentTimeMillis());
                 if (afterSave != null) afterSave.run();
                 WidgetProvider.updateAll(this);
-                Toast.makeText(this, R.string.word_saved, Toast.LENGTH_SHORT).show();
+                toastSaved(l, as[0], "");
                 update.run();
                 Feel.pop(star);
                 return;
             }
             FolderPicker.choose(this, ui, nb, getString(R.string.save_to), "", f -> {
-                nb.save(l.source, word, Notebook.summary(l), f, System.currentTimeMillis());
+                nb.savePage(as[0], f, System.currentTimeMillis());
                 if (afterSave != null) afterSave.run();
                 WidgetProvider.updateAll(this);
-                Toast.makeText(this, f.isEmpty() ? getString(R.string.word_saved) : getString(R.string.saved_to, f),
-                        Toast.LENGTH_SHORT).show();
+                toastSaved(l, as[0], f);
                 update.run();
                 Feel.pop(star);
             });
@@ -1605,7 +1866,10 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
      * may be, and the service's guess when asked for.
      */
     private void showUnknown(String typed, List<String> near) {
+        if (shown != null) hush();
+        leaveHome();
         shown = null;
+        opened.clear();
         content.removeAllViews();
         LinearLayout box = column();
         box.setBackground(ui.round(ui.surface, 18));
@@ -1677,6 +1941,58 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         return t;
     }
 
+    /**
+     * "Also the past of winden (to wind)" under die Wand, "Also a noun: der Stand (…)" under stand: the other word with
+     * the same letters ({@link SmallNouns#other}); a tap opens it as a page of its own, Back comes back.
+     */
+    private View otherRow(Lookup l) {
+        SmallNouns.Other o = l.source == Lang.DE ? Lexicon.resolver().small.other(l.query, store.explainLang()) : null;
+        if (o == null) return null;
+        TextView t = ui.text(14, ui.accent, Ui.MEDIUM);
+        t.setText(otherText(this, o));
+        Ui.bidi(t);
+        t.setGravity(Gravity.CENTER_VERTICAL);
+        t.setMinHeight(ui.dp(48));
+        t.setPadding(ui.dp(6), 0, ui.dp(6), 0);
+        t.setBackground(ui.ripple(null, 12));
+        t.setOnClickListener(Ui.once(v -> openOther(o.open)));
+        return t;
+    }
+
+    static String otherText(Context c, SmallNouns.Other o) {
+        int text;
+        switch (o.kind) {
+            case PAST: text = R.string.also_past; break;
+            case FORM: text = R.string.also_form; break;
+            case VERB: text = R.string.also_verb; break;
+            case ADJECTIVE: text = R.string.also_adjective; break;
+            case NOUN: text = R.string.also_noun; break;
+            case PLURAL: text = R.string.also_plural; break;
+            default: text = R.string.also_word;
+        }
+        return c.getString(text, o.shown());
+    }
+
+    /** Opens the other word with the letters of the one on screen; Back brings this one back. */
+    private void openOther(String word) {
+        Aside last = aside.isEmpty() ? null : aside.get(aside.size() - 1);
+        if (last != null && last.reading && last.text.equals(word)) {
+            bringBack();                            // back to the word it came from (Essen, essen): the two do not pile up
+            return;
+        }
+        flow.saveNow();                             // the word stays in Recent
+        Aside a = new Aside(input.getText().toString(), longText, forced);
+        a.reading = true;
+        a.once = forcedOnce;
+        a.exact = flow.exactKey();
+        aside.add(a);
+        forceOnce(Lang.DE);
+        setInput(word);
+        // as it is written: "rücken" is the verb here, not der Rücken
+        flow.lookupExact();
+        hideKeyboard();
+    }
+
     /** Above the service's translation of a word that is in no dictionary. */
     private View guessNote() {
         TextView t = ui.text(14, ui.sub, Ui.REGULAR);
@@ -1719,12 +2035,14 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         java.util.Map<Lang, String> verbs = Verbs.of(l);
         java.util.Map<Lang, List<Phrasal.Entry>> families = Lexicon.families(verbs);
         List<View> tiles = new java.util.ArrayList<>();
+        panels.clear();
         if (examples) {
             LinearLayout b = ui.actionTile(Icons.Kind.EXAMPLES, getString(R.string.examples));
             b.setOnClickListener(Ui.once(v -> {
                 flow.saveNow();
                 sheets.showExamples(l);
             }));
+            panels.put(DetailSheets.EXAMPLES, () -> sheets.showExamples(l));
             tiles.add(b);
         }
         if (!verbs.isEmpty()) {
@@ -1733,15 +2051,18 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
                 flow.saveNow();
                 sheets.showConjugation(verbs, l.source);
             }));
+            panels.put(DetailSheets.CONJUGATION, () -> sheets.showConjugation(verbs, l.source));
             tiles.add(b);
         }
         if (!families.isEmpty()) {
             boolean english = families.containsKey(Lang.EN);
             LinearLayout b = ui.actionTile(Icons.Kind.FAMILY, getString(english ? R.string.phrasal_verbs : R.string.prefix_verbs));
+            Runnable show = () -> sheets.showFamilies(families, verbs, l.source, (w, lang) -> openWord(w, lang));
             b.setOnClickListener(Ui.once(v -> {
                 flow.saveNow();
-                sheets.showFamilies(families, verbs, l.source, (w, lang) -> openWord(w, lang));
+                show.run();
             }));
+            panels.put(DetailSheets.FAMILIES, show);
             tiles.add(b);
         }
         List<Grammar.Lesson> lessons = Lexicon.lessonsFor(l, verbs, 8);
@@ -1808,7 +2129,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             updateChips();
         }
         setInput(word);
-        flow.lookup(true);
+        flow.lookupOwn(lang);
         hideKeyboard();
     }
 
@@ -1897,9 +2218,9 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             TextView c = ui.line(15, ui.text, Ui.MEDIUM);
             c.setText(w);
             c.setGravity(Gravity.CENTER);
-            c.setMinHeight(ui.dp(44));
+            c.setMinHeight(ui.dp(48));                 // drawn 44dp
             c.setPadding(ui.dp(16), 0, ui.dp(16), 0);
-            c.setBackground(ui.ripple(ui.outline(ui.bg, ui.line, 22), 22));
+            c.setBackground(ui.touchInset(ui.ripple(ui.outline(ui.bg, ui.line, 22), 22), 2));
             c.setContentDescription(getString(R.string.suggestion_desc, w));
             c.setOnClickListener(v -> openOffered(w, shown));
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -2312,7 +2633,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         if (kept != null) {
             android.graphics.Bitmap b = Net.cachedBitmap(kept[0]);
             if (b != null) {
-                showDailyPicture(b, kept[1]);
+                showDailyPicture(b, kept[0], kept[1]);
                 return;
             }
         }
@@ -2367,7 +2688,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
                 prefs.setDailyPicture(!record.isEmpty() ? record : WordOfDay.pictureRecord(day, l.source, word, WordOfDay.NONE, ""));
             }
             if (r[0] == null || host == null || host.isDestroyed() || !current) return;
-            host.showDailyPicture((android.graphics.Bitmap) r[0], (String) r[2]);
+            host.showDailyPicture((android.graphics.Bitmap) r[0], url, (String) r[2]);
         });
     }
 
@@ -2492,6 +2813,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
                 if (nb.isSaved(learning, word)) return;
                 nb.save(learning, word, Notebook.summary(l), "", System.currentTimeMillis());
                 Toast.makeText(this, R.string.day_added_review, Toast.LENGTH_SHORT).show();
+                WidgetProvider.updateAll(this);
                 Feel.pop(v);
                 v.setVisibility(View.GONE);
             });
@@ -2516,7 +2838,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
     }
 
     /** The picture on the card, the text kept to the card's start beside it, and who it is by. */
-    private void showDailyPicture(android.graphics.Bitmap b, String source) {
+    private void showDailyPicture(android.graphics.Bitmap b, String url, String source) {
         if (dailyScene == null || dailyCredit == null) return;
         dailyScene.setPicture(b, Pictograms.SOURCE.equals(source));
         if (dailyRoom != null) {
@@ -2524,7 +2846,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             rp.weight = 36;
             dailyRoom.setLayoutParams(rp);
         }
-        dailyCredit.setText(MeaningView.credit(this, source));
+        MeaningView.showCredit(dailyCredit, url, source);
         dailyCredit.setVisibility(View.VISIBLE);
     }
 
@@ -2588,7 +2910,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             instead.setText(getString(R.string.search_instead, typed));
             Ui.bidi(instead);
             instead.setGravity(Gravity.CENTER_VERTICAL);
-            instead.setMinHeight(ui.dp(44));
+            instead.setMinHeight(ui.dp(48));
             instead.setBackground(ui.ripple(null, 12));
             instead.setOnClickListener(v -> {
                 Feel.tick(instead);
@@ -2623,11 +2945,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
 
     /** An article's colour (der blue, die red, das green), as shown everywhere in the app (Review too). */
     static int articleColor(String article, boolean dark) {
-        switch (article) {
-            case "der": return dark ? 0xFF7AB0FF : 0xFF2563EB;
-            case "die": return dark ? 0xFFF87171 : 0xFFCF2222;
-            default: return dark ? 0xFF4ADE80 : 0xFF15803D;
-        }
+        return GenderTip.color(article, dark);
     }
 
     /** The plural "die" is not feminine: shown in a neutral colour. */
@@ -2668,9 +2986,8 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
     }
 
     static CharSequence withArticle(Nouns.Info n, String shownWord, Ui ui) {
-        boolean plural = !n.noun.equalsIgnoreCase(shownWord) && n.isPlural(shownWord);
         android.text.SpannableStringBuilder b = new android.text.SpannableStringBuilder();
-        b.append(plural || n.pluralOnly ? pluralArticle(ui) : coloredArticles(n.articles(), ui));
+        b.append(n.plural(shownWord) ? pluralArticle(ui) : coloredArticles(n.articles(), ui));
         String said = n.afterArticle(shownWord);
         b.append(' ').append(said);
         // der Angestellte, but ein Angestellter
@@ -2717,13 +3034,13 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
     }
 
     /** Noun meanings with their articles: "das Haus, das Heim, die Wohnung". */
-    private CharSequence nounsWithArticles(List<String> terms, String sep) {
+    private CharSequence nounsWithArticles(Lookup l, List<String> terms, String sep) {
         android.text.SpannableStringBuilder b = new android.text.SpannableStringBuilder();
         for (int i = 0; i < terms.size(); i++) {
             if (i > 0) b.append(sep);
             String t = terms.get(i);
-            Nouns.Info n = germanNoun(t, false);
-            if (n != null) b.append(withArticle(n, t));
+            Nouns.Info n = ShownNoun.of(l, t, Lexicon.nouns());
+            if (n != null) b.append(withArticle(n, Text.clean(t)));
             else b.append(t);
         }
         return b;
@@ -2743,7 +3060,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             if (!r.senses.isEmpty() && !r.senses.get(0).pos.toLowerCase(Locale.ROOT).startsWith("noun")
                     && !Character.isUpperCase(q.charAt(0))) return null;
         }
-        if (!nounMeaning) return null;
+        if (!nounMeaning || ShownNoun.country(l)) return null;
         Nouns.Info n = germanNoun(q, true);
         if (n == null) return null;
         String shown = Character.toUpperCase(q.charAt(0)) + q.substring(1);
@@ -2825,7 +3142,8 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             chip.setOrientation(LinearLayout.VERTICAL);
             chip.setPadding(ui.dp(12), ui.dp(6), ui.dp(12), ui.dp(6));
             chip.setBackground(ui.ripple(ui.outline(ui.bg, ui.line, 12), 12));
-            chip.setMinimumHeight(ui.dp(44));
+            chip.setGravity(Gravity.CENTER_VERTICAL);
+            chip.setMinimumHeight(ui.dp(48));
             TextView t = ui.line(15, ui.text, Ui.MEDIUM);
             t.setText(p.base);
             chip.addView(t);
@@ -2893,9 +3211,9 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             TextView c = ui.line(15, on ? ui.onAccent : ui.text, Ui.MEDIUM);
             c.setText(label);
             c.setGravity(Gravity.CENTER);
-            c.setMinHeight(ui.dp(44));
+            c.setMinHeight(ui.dp(48));                 // drawn 44dp
             c.setPadding(ui.dp(16), 0, ui.dp(16), 0);
-            c.setBackground(on ? ui.ripple(ui.round(ui.accent, 22), 22) : ui.ripple(ui.outline(ui.bg, ui.line, 22), 22));
+            c.setBackground(ui.touchInset(on ? ui.ripple(ui.round(ui.accent, 22), 22) : ui.ripple(ui.outline(ui.bg, ui.line, 22), 22), 2));
             c.setContentDescription(getString(on ? R.string.meaning_chosen_desc : R.string.meaning_choose_desc, label));
             c.setSelected(on);
             if (!on) c.setOnClickListener(v -> chooseSense(l, o, c));
@@ -2953,8 +3271,8 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         if (store.saveHistory()) history.add(chosen);       // not kept when recent words are turned off
         // a saved word is asked with the meaning chosen now; one whose meaning the learner wrote stays as it is
         Notebook nb = Store.notebook(this);
-        Notebook.Card card = nb.get(l.source, l.query);
-        if (card != null && card.saved && Notebook.summary(l).equals(card.back)) nb.editBack(l.source, l.query, Notebook.summary(chosen));
+        if (nb.choose(l.source, l.query, Notebook.summary(l), Notebook.summary(chosen)))
+            Toast.makeText(this, R.string.saved_meaning_changed, Toast.LENGTH_SHORT).show();
         WidgetProvider.updateAll(this);
         showLookup(chosen, false, shownCorrected);
     }
@@ -3019,23 +3337,29 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         tag.setText(r.lang.label.toUpperCase(Locale.ROOT));
         tag.setLetterSpacing(0.08f);
         head.addView(tag, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-        Nouns.Info noun = r.lang == Lang.DE ? germanNoun(r.text, false) : null;
-        if (speakable.contains(r.lang)) {
-            ImageButton say = ui.iconButton(Icons.Kind.SPEAK, ui.sub, getString(R.string.speak_lang, r.lang.label));
-            final String said = noun != null ? spokenNoun(noun, r.text) : r.text;
-            say.setOnClickListener(v -> {
-                speak(said, r.lang);
-                flow.saveNow();
-            });
-            head.addView(say, new LinearLayout.LayoutParams(ui.dp(44), ui.dp(44)));
-        }
+        final String word = shownText(l, r);
+        Nouns.Info noun = r.lang == Lang.DE ? ShownNoun.of(l, word, Lexicon.nouns()) : null;
+        View say = speaker(noun != null ? spokenNoun(noun, word) : word, r.lang, flow::saveNow);
+        if (say != null) head.addView(say, ui.speakParams());
         ImageButton copy = ui.iconButton(Icons.Kind.COPY, ui.sub, getString(R.string.copy_lang, r.lang.label));
-        copy.setOnClickListener(v -> copy(r.text));
-        head.addView(copy, new LinearLayout.LayoutParams(ui.dp(44), ui.dp(44)));
+        // "das Haus"; the word alone where it has two articles
+        final String text = noun == null || noun.named(word).contains(" / ") ? word : noun.named(word);
+        copy.setOnClickListener(v -> copy(text));
+        head.addView(copy, new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
+        ImageButton share = ui.iconButton(Icons.Kind.SHARE, ui.sub, getString(R.string.share_lang, r.lang.label));
+        share.setOnClickListener(Ui.once(v -> {
+            flow.saveNow();
+            try {
+                startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), null));
+            } catch (RuntimeException e) {
+                copy(text);                                // no app takes a text: on the clipboard at least
+            }
+        }));
+        head.addView(share, new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
         c.addView(head);
 
-        TextView main = ui.text(r.text.length() > 60 ? 18 : 24, ui.text, Ui.REGULAR);
-        main.setText(noun != null ? withArticle(noun, r.text) : r.text);
+        TextView main = ui.text(word.length() > 60 ? 18 : 24, ui.text, Ui.REGULAR);
+        main.setText(noun != null ? withArticle(noun, word) : word);
         main.setTextIsSelectable(true);
         main.setLineSpacing(0, 1.2f);
         Ui.bidi(main);
@@ -3043,7 +3367,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         mp.rightMargin = ui.dp(12);
         c.addView(main, mp);
         if (noun != null) {
-            View other = otherNumber(noun, r.text);
+            View other = otherNumber(noun, word);
             if (other != null) c.addView(other);
         } else if (r.lang == Lang.DE && l.source != Lang.DE) {
             // the German verb's main forms (see → sehen: sieht · sah · hat gesehen)
@@ -3073,7 +3397,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             boolean germanNouns = r.lang == Lang.DE && s.pos.toLowerCase(Locale.ROOT).startsWith("noun");
             List<String> few = s.terms.size() > TERMS_SHOWN + 1 ? s.terms.subList(0, TERMS_SHOWN) : s.terms;
             TextView terms = ui.text(16, ui.text, Ui.REGULAR);
-            terms.setText(germanNouns ? nounsWithArticles(few, sep) : String.join(sep, few));
+            terms.setText(germanNouns ? nounsWithArticles(l, few, sep) : String.join(sep, few));
             terms.setTextIsSelectable(true);
             terms.setLineSpacing(0, 1.25f);
             Ui.bidi(terms);
@@ -3090,8 +3414,10 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
                 all.setBackground(ui.ripple(null, 10));
                 final int at = c.indexOfChild(line);
                 LinearLayout.LayoutParams linePars = lp;
-                all.setOnClickListener(v -> {
-                    terms.setText(germanNouns ? nounsWithArticles(s.terms, sep) : String.join(sep, s.terms));
+                String part = r.lang + ":" + s.pos + ":" + s.terms.get(0);
+                Runnable open = () -> {
+                    opened.add(part);
+                    terms.setText(germanNouns ? nounsWithArticles(l, s.terms, sep) : String.join(sep, s.terms));
                     all.setVisibility(View.GONE);
                     // the speaker reads the whole list now: the line is made again with it
                     if (line != terms) {
@@ -3099,11 +3425,15 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
                         c.removeView(line);
                         c.addView(withSay(terms, terms.getText().toString(), r.lang), at, linePars);
                     }
+                };
+                all.setOnClickListener(v -> {
+                    open.run();
                     // the link is gone: TalkBack goes on with the whole list
                     terms.post(() -> terms.performAccessibilityAction(
                             android.view.accessibility.AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS, null));
                 });
                 c.addView(all, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+                if (opened.contains(part)) open.run();
             }
         }
 
@@ -3114,7 +3444,10 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
     }
 
     private void showMessage(String title, String hint, boolean retry) {
+        if (shown != null) hush();
+        leaveHome();
         shown = null;
+        opened.clear();
         content.removeAllViews();
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);
@@ -3144,12 +3477,30 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         content.addView(box, bp);
     }
 
+    /** The word on screen goes: what is said, played or recorded of it ends too. */
+    private void hush() {
+        Speech.stop();
+        voice.release();
+    }
+
     /** Empty field: the recent words, or a short introduction when there are none. */
     private void showRecent() {
+        if (shown != null) hush();
+        // drawn again (Undo, back from another screen, voices ready): it stays where it was; back from a word: where
+        // it was left
+        int y = homeShown ? pageY() : homeY;
+        boolean typing = recentField != null && recentField.hasFocus();
+        homeShown = true;
+        homeY = 0;
         shown = null;
+        opened.clear();
+        recentField = null;
+        goingTo = -1;
         content.removeAllViews();
         scroll.scrollTo(0, 0);                         // a long result may have been scrolled down
         if (!Store.notebookLoaded()) {
+            homeShown = false;
+            homeY = y;
             // right after the app starts the saved words may still be read (in the background, see TrilingoApp):
             // the home page comes as soon as they are there, the screen thread does not wait for the file
             Store.whenNotebookLoaded(this, () -> runOnUiThread(() -> {
@@ -3158,25 +3509,75 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             }));
             return;
         }
-        // (a Translate opened over another screen does not open more screens on top: Back goes there)
-        if (tabRoot) content.addView(toolsRow());
         List<Lookup> items = history.items();
         boolean recent = !items.isEmpty() && store.saveHistory();
-        // with recent words the word of the day is one line (tap: the whole card), so the recent words are in sight
-        View daily = wordOfDayCard(recent);
-        if (daily != null) content.addView(daily);
-        View myClass = ClassActivity.homeCard(this, ui, store);      // "My class · Lektion N — continue"
-        if (myClass != null) content.addView(myClass);
+        if (!recent) recentSearch = null;
+        if (recentSearch == null) {
+            // (a Translate opened over another screen does not open more screens on top: Back goes there)
+            if (tabRoot) content.addView(toolsRow());
+            // with recent words the word of the day is one line (tap: the whole card), so the recent words are in sight
+            View daily = wordOfDayCard(recent);
+            if (daily != null) content.addView(daily);
+            View myClass = ClassActivity.homeCard(this, ui, store);      // "My class · Lektion N — continue"
+            if (myClass != null) content.addView(myClass);
+        }
         if (!recent) {
             intro();
+            if (y > 0) scrollLater(y);
             return;
         }
+        LinearLayout list = new LinearLayout(this);
+        list.setOrientation(LinearLayout.VERTICAL);
+        if (recentSearch == null) content.addView(recentHead());
+        else {
+            content.addView(recentSearchField(list));
+            if (typing) recentField.requestFocus();
+        }
+        content.addView(list);
+        fillRecent(list, y);
+        if (y > 0) scrollLater(y);
+    }
+
+    /** The home page is on screen. */
+    private boolean homeShown;
+    /** Where the home page was scrolled to when a word of it was opened: Back or Clear leads there again. */
+    private int homeY;
+    /** What Recent is searched for (null: not searched), kept while a word found is looked at. */
+    private String recentSearch;
+    private EditText recentField;
+    /** All the recent words are listed, not only the last {@link #RECENT_SHOWN}. */
+    private boolean recentAll;
+    /** The same for the words the search finds, until its text changes. */
+    private boolean foundAll;
+
+    /** The home page makes room for a result: {@link #homeY} remembers its place, unless a new word was typed. */
+    private void leaveHome() {
+        if (!homeShown) return;
+        homeShown = false;
+        homeY = typedByHand ? 0 : pageY();
+    }
+
+    /** The text in the field was typed, not put there by a tap on a word. */
+    private boolean typedByHand;
+
+    private View recentHead() {
         LinearLayout head = new LinearLayout(this);
         head.setGravity(Gravity.CENTER_VERTICAL);
         head.setPadding(ui.dp(6), ui.dp(4), 0, 0);
         TextView t = ui.line(13, ui.accent, Ui.MEDIUM);
         t.setText(R.string.recent);
         head.addView(t, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        ImageButton find = ui.iconButton(Icons.Kind.SEARCH, ui.sub, getString(R.string.recent_search));
+        find.setOnClickListener(v -> {
+            recentSearch = "";
+            foundAll = false;
+            showRecent();
+            if (recentField == null) return;
+            recentField.requestFocus();
+            InputMethodManager im = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
+            if (im != null) im.showSoftInput(recentField, 0);
+        });
+        head.addView(find, new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
         TextView clear = ui.text(14, ui.sub, Ui.MEDIUM);
         clear.setText(R.string.clear_history_short);
         clear.setGravity(Gravity.CENTER);
@@ -3185,20 +3586,147 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         clear.setBackground(ui.ripple(null, 0));
         clear.setOnClickListener(v -> confirmClear());
         head.addView(clear);
-        content.addView(head);
+        return head;
+    }
 
+    /** The field that searches Recent, at the top of the page (nothing else is above the words found). */
+    private View recentSearchField(LinearLayout list) {
+        LinearLayout field = new LinearLayout(this);
+        field.setGravity(Gravity.CENTER_VERTICAL);
+        field.setBackground(ui.outline(ui.surface, ui.line, 22));
+        field.setPadding(ui.dp(14), 0, ui.dp(2), 0);
+        ImageView icon = new ImageView(this);
+        icon.setImageDrawable(Icons.of(Icons.Kind.SEARCH, ui.sub));
+        icon.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        field.addView(icon, new LinearLayout.LayoutParams(ui.dp(18), ui.dp(18)));
+        EditText e = new EditText(this);
+        recentField = e;
+        e.setId(R.id.recent_search);
+        e.setSaveEnabled(false);                       // kept by the screen (recentSearch)
+        e.setBackground(null);
+        e.setMinHeight(ui.dp(48));
+        e.setHint(R.string.recent_search);
+        e.setHintTextColor(ui.sub);
+        e.setTextColor(ui.text);
+        ui.textSize(e, 16);
+        e.setSingleLine(true);
+        e.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+        e.setImeOptions(EditorInfo.IME_ACTION_SEARCH);
+        e.setPadding(ui.dp(10), ui.dp(10), ui.dp(6), ui.dp(10));
+        Ui.bidi(e);
+        e.setText(recentSearch);
+        e.setSelection(e.length());
+        e.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int a, int b, int c) { }
+            @Override public void onTextChanged(CharSequence s, int a, int b, int c) { }
+            @Override public void afterTextChanged(Editable s) {
+                if (recentField != e) return;
+                recentSearch = s.toString();
+                foundAll = false;
+                fillRecent(list, 0);
+            }
+        });
+        e.setOnEditorActionListener((v, id, ev) -> {
+            hideKeyboard();
+            return true;
+        });
+        field.addView(e, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        ImageButton close = ui.iconButton(Icons.Kind.CLOSE, ui.sub, getString(R.string.recent_search_close));
+        close.setOnClickListener(v -> endRecentSearch());
+        field.addView(close, new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.topMargin = ui.dp(4);
+        lp.bottomMargin = ui.dp(10);
+        field.setLayoutParams(lp);
+        return field;
+    }
+
+    private void endRecentSearch() {
+        recentSearch = null;
+        homeShown = false;                             // the whole page again, from its top
+        homeY = 0;
+        hideKeyboard();
+        showRecent();
+    }
+
+    /** Words found by the search that are listed at once (each letter typed lists them anew). */
+    private static final int FOUND_SHOWN = 30;
+
+    /** The recent words, or the ones the search finds; at least those down to the place {@code y} at once. */
+    private void fillRecent(LinearLayout box, int y) {
+        box.removeAllViews();
+        recentStars.clear();
+        boolean searched = recentSearch != null;
+        List<Lookup> items = searched ? history.search(recentSearch, store.shownTranslations()) : new ArrayList<>(history.items());
+        if (items.isEmpty()) {
+            TextView none = ui.text(15, ui.sub, Ui.REGULAR);
+            none.setText(getString(R.string.recent_search_none, Text.clean(recentSearch)));
+            none.setPadding(ui.dp(6), ui.dp(8), ui.dp(6), 0);
+            none.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+            box.addView(none);
+            return;
+        }
         LinearLayout list = new LinearLayout(this);
         list.setOrientation(LinearLayout.VERTICAL);
         list.setBackground(ui.round(ui.surface, 18));
         list.setClipToOutline(true);                   // the swipe bands keep the rounded corners
-        Notebook nb = Store.notebook(this);
-        int n = Math.min(items.size(), RECENT_SHOWN);
-        for (int k = 0; k < n; k++) list.addView(recentRow(items.get(k), nb));
-        content.addView(list);
+        box.addView(list);
+        int n = Math.min(items.size(), (searched ? foundAll : recentAll) ? History.MAX : searched ? FOUND_SHOWN : RECENT_SHOWN);
+        // (a row is 60dp or higher)
+        addRecent(box, list, items, 0, n, Math.max(FOUND_SHOWN, y / ui.dp(60) + 20));
+        if (n < items.size()) {
+            int more = items.size() - n;
+            TextView all = ui.pill(getResources().getQuantityString(R.plurals.recent_more, more, more), false);
+            all.setOnClickListener(v -> {
+                if (searched) foundAll = true;
+                else recentAll = true;
+                box.removeView(all);
+                addRecent(box, list, items, n, items.size(), FOUND_SHOWN);
+            });
+            LinearLayout.LayoutParams ap = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            ap.topMargin = ui.dp(10);
+            box.addView(all, ap);
+        }
+        if (searched) return;
         TextView tip = ui.text(12, ui.sub, Ui.REGULAR);
         tip.setText(R.string.recent_tip);
         tip.setPadding(ui.dp(6), ui.dp(10), ui.dp(6), 0);
-        content.addView(tip);
+        box.addView(tip);
+    }
+
+    /** Adds the rows {@code from} to {@code to}: {@code now} of them at once, the others a few at a time after them. */
+    private void addRecent(LinearLayout box, LinearLayout list, List<Lookup> items, int from, int to, int now) {
+        Notebook nb = Store.notebook(this);
+        int end = Math.min(to, from + now);
+        for (int k = from; k < end; k++) list.addView(recentRow(items.get(k), nb));
+        if (end < to) list.post(() -> {
+            if (list.getParent() == box && box.getParent() == content) addRecent(box, list, items, end, to, 15);
+        });
+    }
+
+    /** The star of a row in Recent: what it stands for, and what draws it again. */
+    private static final class RecentStar {
+        final SaveAs[] as;
+        final Runnable update;
+
+        RecentStar(SaveAs[] as, Runnable update) {
+            this.as = as;
+            this.update = update;
+        }
+    }
+
+    /** The stars of the rows on the page. */
+    private final List<RecentStar> recentStars = new ArrayList<>();
+
+    /** Draws the stars of all rows that stand for this saved word: دروازه and گل فوتبال are both das Tor. */
+    private void starsAnew(SaveAs one) {
+        String key = cardKey(one);
+        for (RecentStar s : recentStars) if (s.as[0] == one || cardKey(s.as[0]).equals(key)) s.update.run();
+    }
+
+    /** One key for a noun with its article and without it (der See, See): one card may stand for both. */
+    private static String cardKey(SaveAs as) {
+        return Notebook.Card.key(as.lang, Notebook.bareNoun(as.lang, as.word));
     }
 
     /** One recent word: tap to show it; swipe right to save it, left to remove it (long press: the same as a menu). */
@@ -3215,12 +3743,13 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         q.setText(l.query);
         Ui.bidi(q);
         top.addView(q, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-        final boolean canSave = MeaningView.applies(l) && !l.results.isEmpty();
-        final String word = l.source == Lang.DE ? Lexicon.germanCase(Text.clean(l.query)) : Text.clean(l.query);
+        final boolean canSave = SaveAs.can(l);
+        final SaveAs[] as = {saveAs(l)};
+        final java.util.function.BooleanSupplier isSaved = () -> nb.has(as[0]);
         ImageView mark = new ImageView(this);
         mark.setImageDrawable(Icons.of(Icons.Kind.STAR_ON, ui.accent));
         mark.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        mark.setVisibility(canSave && nb.isSaved(l.source, word) ? View.VISIBLE : View.GONE);
+        mark.setVisibility(canSave && isSaved.getAsBoolean() ? View.VISIBLE : View.GONE);
         LinearLayout.LayoutParams mp = new LinearLayout.LayoutParams(ui.dp(16), ui.dp(16));
         mp.leftMargin = ui.dp(8);
         top.addView(mark, mp);
@@ -3247,37 +3776,37 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         Runnable[] toggleSave = {null};
         // the swipe says what it does now: a saved word is taken off the saved words by it
         Runnable update = () -> {
-            boolean saved = nb.isSaved(l.source, word);
+            as[0] = saveAs(l);
+            boolean saved = isSaved.getAsBoolean();
             mark.setVisibility(saved ? View.VISIBLE : View.GONE);
+            row.setContentDescription(l.query + ". " + s.getText() + (saved ? ". " + getString(R.string.word_saved) : ""));
             swipe.onRight(saved ? Icons.Kind.STAR_ON : Icons.Kind.STAR, getString(saved ? R.string.unsave_word : R.string.save_word),
                     saved ? ui.sub : ui.accent, () -> {
                         toggleSave[0].run();
                         return false;
                     });
         };
+        if (canSave) recentStars.add(new RecentStar(as, update));
         toggleSave[0] = () -> {
-            if (!nb.isSaved(l.source, word)) {
-                if (takeBack(l.source, word)) {
-                    update.run();
-                    Feel.pop(mark);
-                    return;
-                }
-                nb.save(l.source, word, Notebook.summary(l), "", System.currentTimeMillis());
-                update.run();
-                Feel.pop(mark);
-                Toast.makeText(this, R.string.word_saved, Toast.LENGTH_SHORT).show();
-            } else {
-                // its folder, the meaning written for it and its review progress come back with Undo
-                Notebook.Removed was = nb.remove(l.source, word, System.currentTimeMillis());
-                update.run();
-                showUndo(getString(R.string.word_unsaved), Notebook.Card.key(l.source, word), () -> {
-                    nb.undoRemove(was);
-                    if (row.isAttachedToWindow()) update.run();
+            SaveAs one = as[0];
+            if (isSaved.getAsBoolean()) {
+                takeOff(nb, one, () -> {
+                    if (row.isAttachedToWindow()) starsAnew(one);
                     else if (Text.clean(input.getText().toString()).isEmpty()) showRecent();
-                    WidgetProvider.updateAll(this);
                 });
+                starsAnew(one);
+                return;
             }
-            WidgetProvider.updateAll(this);
+            if (!takeBack(one)) {
+                if (nb.lacks(one)) addMeaning(nb, one);
+                else {
+                    nb.savePage(one, "", System.currentTimeMillis());
+                    toastSaved(l, one, "");
+                    WidgetProvider.updateAll(this);
+                }
+            }
+            starsAnew(one);
+            Feel.pop(mark);
         };
         Runnable remove = () -> {
             int index = history.items().indexOf(l);
@@ -3293,13 +3822,14 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
                 if (Text.clean(input.getText().toString()).isEmpty()) showRecent();
             });
         };
+        row.setContentDescription(l.query + ". " + s.getText());
         if (canSave) update.run();
         swipe.onLeft(Icons.Kind.CLOSE, getString(R.string.remove), ui.danger, () -> {
             remove.run();
             return true;
         });
         row.setOnLongClickListener(v -> {
-            boolean saved = canSave && nb.isSaved(l.source, word);
+            boolean saved = canSave && isSaved.getAsBoolean();
             List<String> names = new java.util.ArrayList<>();
             if (canSave) names.add(getString(saved ? R.string.unsave_word : R.string.save_word));
             names.add(getString(R.string.remove));
@@ -3313,8 +3843,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             return true;
         });
         // the same actions for screen readers
-        row.setContentDescription(l.query + ". " + s.getText());
-        accessibilityActions(row, canSave, () -> nb.isSaved(l.source, word), () -> toggleSave[0].run(), remove);
+        accessibilityActions(row, canSave, isSaved, () -> toggleSave[0].run(), remove);
         return swipe;
     }
 
@@ -3373,9 +3902,9 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
     };
 
     /** As {@link UndoBar#takeBack}: saving the word just taken off brings it back as it was. */
-    private boolean takeBack(Lang lang, String word) {
+    private boolean takeBack(SaveAs as) {
         Runnable r = undoAction;
-        if (r == null || !Notebook.Card.key(lang, word).equals(undoKey)) return false;
+        if (r == null || !starKey(as).equals(undoKey)) return false;
         handler.removeCallbacks(hideUndo);
         hideUndo.run();
         r.run();
@@ -3412,14 +3941,16 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         undoBar.setMinimumHeight(ui.dp(52));
         undoBar.setBackground(ui.round(ui.dark ? 0xFFE6E9EE : 0xFF232A33, 14));
         undoBar.setElevation(ui.dp(6));
+        undoBar.setClickable(true);                    // a tap on its message does not reach the word under it
         undoText = ui.line(14, ui.dark ? 0xFF12161C : 0xFFF2F4F7, Ui.REGULAR);
         undoText.setId(R.id.undo_text);
         undoBar.addView(undoText, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-        TextView undo = ui.text(14, ui.dark ? 0xFF2563EB : 0xFF7AB0FF, Ui.MEDIUM);
+        TextView undo = ui.text(14, ui.dark ? 0xFF1D4ED8 : 0xFF7AB0FF, Ui.MEDIUM);
         undo.setText(R.string.undo);
         undo.setId(R.id.undo_button);
         undo.setGravity(Gravity.CENTER);
-        undo.setMinHeight(ui.dp(44));
+        undo.setMinHeight(ui.dp(48));
+        undo.setMinWidth(ui.dp(48));
         undo.setPadding(ui.dp(14), 0, ui.dp(14), 0);
         undo.setBackground(ui.ripple(null, 0));
         undo.setOnClickListener(v -> {
@@ -3496,6 +4027,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
                 .setPositiveButton(R.string.clear_history_short, (d, w) -> {
                     history.clear();
                     Net.clearCache();
+                    MeaningView.forget();
                     Store.notebook(this).forgetAllRecent();
                     WidgetProvider.updateAll(this);
                     showRecent();
@@ -3554,30 +4086,33 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         // the home page was drawn before the voices were ready: its word of the day gets (or loses) its speaker
         if (shown == null && dailyCard && dailySpeaker != Speech.has(store.learning()) && input != null
                 && Text.clean(input.getText().toString()).isEmpty() && content.getChildCount() > 0) {
-            int y = scroll.getScrollY();
             showRecent();
-            scroll.post(() -> scroll.scrollTo(0, y));             // where the page had been scrolled to
             return;
         }
-        // the result gets its speakers, drawn again only when the voices changed and where it was scrolled to
-        if (shown != null && !speakable.equals(before) && input != null) redrawShown();
+        // the result gets its speakers (or the offer to install a voice), drawn again only when the voices changed
+        // and where it was scrolled to
+        boolean told = !voicesAsked && !allVoices();
+        voicesAsked = true;
+        if (shown != null && (told || !speakable.equals(before)) && input != null) redrawShown();
+    }
+
+    /** The phone's voice has answered: which languages it speaks is known. */
+    private boolean voicesAsked;
+
+    /** The phone reads both languages learned aloud. */
+    private boolean allVoices() {
+        return speakable.contains(Lang.DE) && speakable.contains(Lang.EN);
     }
 
     /** What is on screen (a result or the home page) drawn again, the page staying where it was. */
     private void redrawPage() {
         if (shown != null) redrawShown();
-        else if (input != null && Text.clean(input.getText().toString()).isEmpty()) {
-            int y = scroll.getScrollY();
-            showRecent();
-            scroll.post(() -> scroll.scrollTo(0, y));
-        }
+        else if (input != null && Text.clean(input.getText().toString()).isEmpty()) showRecent();
     }
 
     /** The result on screen drawn again (word lists or voices now ready), the page staying where it was. */
     private void redrawShown() {
-        int y = scroll.getScrollY();
-        showLookup(shown, typedLang() == null, shownCorrected);
-        scroll.post(() -> scroll.scrollTo(0, y));
+        redraw(shown, typedLang() == null, shownCorrected);
     }
 
     @Override public void speak(String text, Lang l) {

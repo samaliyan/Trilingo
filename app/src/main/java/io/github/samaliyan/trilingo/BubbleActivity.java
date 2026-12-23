@@ -78,6 +78,8 @@ public class BubbleActivity extends Activity {
     private boolean keyboardUp;
     /** The word last taken out of the saved words with the star: a second tap on it puts it back as it was. */
     private Notebook.Removed unsaved;
+    /** The Persian text it was taken out for ("" for a German or English one). */
+    private String unsavedAs = "";
     /** The folder list the star opened, closed with the window. */
     private android.app.AlertDialog folderDialog;
     /** The whole of a text longer than a lookup takes (the field has its start), its lines kept; or null. */
@@ -456,7 +458,7 @@ public class BubbleActivity extends Activity {
         Lookup instant = Answers.kept(history, q, typed, prep.source, Lexicon::germanCase);
         // a guess an older version saved for a word nothing knows: judged anew, not shown again
         final Lookup oldGuess = instant != null && LookupFlow.guessKept(instant) ? instant : null;
-        if (oldGuess != null) instant = null;
+        if (oldGuess != null || instant != null && LookupFlow.keptAsForm(instant, false)) instant = null;
         if (instant == null) instant = LookupFlow.builtIn(prep, false);
         if (instant != null) show(instant, null, field);
         // a longer text translated on the phone stays there (in the app itself it can be sent on request)
@@ -566,32 +568,40 @@ public class BubbleActivity extends Activity {
     /** The star: shown for a result that can be saved, filled when its word is saved. */
     private void showStar() {
         if (star == null) return;
-        String word = shown == null || shown.hasSuggestion() || shownHead != null ? null : savedWord(shown);
-        star.setVisibility(word == null ? View.GONE : View.VISIBLE);
-        if (word == null) return;
-        boolean saved = Store.notebook(this).isSaved(shown.source, word);
+        SaveAs as = shown == null || shown.hasSuggestion() || shownHead != null ? null : saveAs(shown);
+        star.setVisibility(as == null ? View.GONE : View.VISIBLE);
+        if (as == null) return;
+        boolean saved = Store.notebook(this).has(as);
         star.setImageDrawable(Icons.of(saved ? Icons.Kind.STAR_ON : Icons.Kind.STAR, saved ? ui.accent : ui.sub));
         String d = getString(saved ? R.string.unsave_word : R.string.save_word);
         star.setContentDescription(d);
         star.setTooltipText(d);
     }
 
-    /** The word a lookup is saved as: German nouns with their capital ("tisch" → "Tisch"); null for a long text. */
-    private static String savedWord(Lookup l) {
-        String w = Text.clean(l.query);
-        if (w.isEmpty() || w.split(" ").length > 4) return null;
-        return l.source == Lang.DE ? Lexicon.germanCase(w) : w;
+    /** What a lookup is saved as (a Persian word as the German or English one), as on the Translate page; null for a long text. */
+    private SaveAs saveAs(Lookup l) {
+        return SaveAs.can(l) ? MainActivity.saveAs(this, l) : null;
     }
 
     /** Saves the word on screen (in a folder when there are folders), or takes it out again. */
     private void toggleSave() {
         Lookup l = shown;
-        String word = l == null ? null : savedWord(l);
-        if (word == null) return;
+        SaveAs as = l == null ? null : saveAs(l);
+        if (as == null) return;
+        Lang lang = as.lang;
+        String word = as.word;
         Notebook nb = Store.notebook(this);
-        if (nb.isSaved(l.source, word)) {
+        if (nb.has(as)) {
+            if (nb.takeMeaning(as) != null) {
+                // only this meaning: the word stays saved with its others; a second tap adds it again
+                Toast.makeText(this, getString(R.string.meaning_unsaved, MainActivity.named(as)), Toast.LENGTH_SHORT).show();
+                WidgetProvider.updateAll(this);
+                showStar();
+                return;
+            }
             // taken out; a second tap on the star puts it back as it was (its folder, meaning and reviews)
-            unsaved = nb.remove(l.source, word, System.currentTimeMillis());
+            unsaved = nb.remove(lang, word, System.currentTimeMillis());
+            unsavedAs = as.persian;
             Toast.makeText(this, R.string.bubble_unsaved, Toast.LENGTH_SHORT).show();
             WidgetProvider.updateAll(this);
             showStar();
@@ -599,7 +609,7 @@ public class BubbleActivity extends Activity {
         }
         Notebook.Removed back = unsaved;
         unsaved = null;
-        if (back != null && back.card != null && back.card.key().equals(Notebook.Card.key(l.source, word))) {
+        if (back != null && back.card != null && as.persian.equals(unsavedAs) && back.card.key().equals(Notebook.Card.key(lang, word))) {
             nb.undoRemove(back);
             keepShown();
             WidgetProvider.updateAll(this);
@@ -608,28 +618,36 @@ public class BubbleActivity extends Activity {
             Feel.pop(star);
             return;
         }
-        java.util.List<String> folders = nb.folders();
-        if (folders.isEmpty()) {
-            saveIn(nb, l, word, "");
+        if (nb.lacks(as)) {
+            nb.addMeaning(as);
+            keepShown();
+            WidgetProvider.updateAll(this);
+            Toast.makeText(this, getString(R.string.meaning_added, MainActivity.named(as)), Toast.LENGTH_SHORT).show();
+            showStar();
+            Feel.pop(star);
             return;
         }
-        folderDialog = FolderPicker.choose(this, ui, nb, getString(R.string.save_to), "", f -> saveIn(nb, l, word, f));
+        java.util.List<String> folders = nb.folders();
+        if (folders.isEmpty()) {
+            saveIn(nb, as, "");
+            return;
+        }
+        folderDialog = FolderPicker.choose(this, ui, nb, getString(R.string.save_to), "", f -> saveIn(nb, as, f));
     }
 
-    private void saveIn(Notebook nb, Lookup l, String word, String folder) {
+    private void saveIn(Notebook nb, SaveAs as, String folder) {
         if (isFinishing()) return;
         // the word still on screen (its online meaning may have come in while the folders were open: saved with it)
         Lookup now = shown;
-        String nowWord = now == null ? null : savedWord(now);
-        if (now == null || now.source != l.source || nowWord == null || !Notebook.Card.key(l.source, nowWord).equals(Notebook.Card.key(l.source, word))) {
+        SaveAs one = now == null ? null : saveAs(now);
+        if (one == null || !Notebook.Card.key(one.lang, one.word).equals(Notebook.Card.key(as.lang, as.word))) {
             showStar();                  // another word is on screen now: the star is for that one
             return;
         }
-        nb.save(now.source, nowWord, Notebook.summary(now), folder, System.currentTimeMillis());
+        nb.savePage(one, folder, System.currentTimeMillis());
         keepShown();                     // a saved word is in Recent too
         WidgetProvider.updateAll(this);
-        Toast.makeText(this, folder.isEmpty() ? getString(R.string.word_saved) : getString(R.string.saved_to, folder),
-                Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, MainActivity.savedText(this, now, one, folder), Toast.LENGTH_SHORT).show();
         showStar();
         Feel.pop(star);
     }
@@ -689,8 +707,8 @@ public class BubbleActivity extends Activity {
         LinearLayout fromRow = new LinearLayout(this);
         fromRow.setGravity(Gravity.CENTER_VERTICAL);
         TextView from = ui.text(13, ui.sub, Ui.MEDIUM);
-        String word = savedWord(l);
-        String article = head == null && word != null && l.source == Lang.DE ? ReviewModes.articleOf(word, Lexicon.nouns()) : null;
+        String word = SaveAs.own(l, Lexicon::germanCase).word;
+        String article = head == null && l.source == Lang.DE ? ReviewModes.articleOf(word, Lexicon.nouns()) : null;
         android.text.SpannableStringBuilder fb = new android.text.SpannableStringBuilder(
                 head != null ? head : getString(R.string.from_lang, l.source.label));
         if (article != null) {
@@ -716,6 +734,8 @@ public class BubbleActivity extends Activity {
         fp.rightMargin = ui.dp(48);           // the speaker lines up with the translations' speakers
         if (fromRow.getChildCount() == 1) fp.rightMargin = ui.dp(10);
         results.addView(fromRow, fp);
+        View also = head == null && link == null && l.source == Lang.DE ? other(l) : null;
+        if (also != null) results.addView(also, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         // only the languages chosen in Settings (Translations shown)
         for (Lookup.Result r : l.shownIn(store.shownTranslations())) {
             LinearLayout row = new LinearLayout(this);
@@ -726,8 +746,9 @@ public class BubbleActivity extends Activity {
             tag.setText(r.lang.label.toUpperCase(Locale.ROOT));
             tag.setLetterSpacing(0.08f);
             texts.addView(tag);
-            TextView main = ui.text(r.text.length() > 60 ? 16 : 20, ui.text, Ui.REGULAR);
-            main.setText(r.text);
+            final String text = MainActivity.shownText(l, r);
+            TextView main = ui.text(text.length() > 60 ? 16 : 20, ui.text, Ui.REGULAR);
+            main.setText(text);
             main.setTextIsSelectable(true);
             Ui.bidi(main);
             texts.addView(main);
@@ -753,7 +774,7 @@ public class BubbleActivity extends Activity {
             ImageButton copy = ui.iconButton(Icons.Kind.COPY, ui.sub, getString(R.string.copy_lang, r.lang.label));
             copy.setOnClickListener(v -> {
                 ClipboardManager cm = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
-                if (cm != null) cm.setPrimaryClip(ClipData.newPlainText(getString(R.string.app_name), r.text));
+                if (cm != null) cm.setPrimaryClip(ClipData.newPlainText(getString(R.string.app_name), text));
                 if (Build.VERSION.SDK_INT < 33) Toast.makeText(this, R.string.copied, Toast.LENGTH_SHORT).show();
             });
             copy.setPadding(ui.dp(14), ui.dp(14), ui.dp(14), ui.dp(14));   // 48dp, its icon as large as before
@@ -776,6 +797,28 @@ public class BubbleActivity extends Activity {
     /** Under a translation: a button that uses it; none here (see {@link ReplaceActivity}). */
     View replace(Lookup.Result r) {
         return null;
+    }
+
+    /** "Also the past of winden (to wind)" under die Wand, as on the main screen; a tap translates that word. */
+    private View other(Lookup l) {
+        Resolver res = Lexicon.resolver();
+        SmallNouns.Other o = res.small.other(l.query, store.explainLang());
+        // (rücken typed here is der Rücken again)
+        if (o == null || !res.prepare(o.open, Lang.DE, null).text.equals(o.open)) return null;
+        TextView t = ui.text(13, ui.accent, Ui.MEDIUM);
+        t.setText(MainActivity.otherText(this, o));
+        Ui.bidi(t);
+        t.setGravity(Gravity.CENTER_VERTICAL);
+        t.setMinHeight(ui.dp(48));
+        t.setPadding(0, 0, ui.dp(10), 0);
+        t.setBackground(ui.ripple(null, 12));
+        t.setOnClickListener(v -> {
+            forced = Lang.DE;
+            forcedFor = o.open;
+            showLang();
+            setText(o.open);
+        });
+        return t;
     }
 
     /** The Reader takes German and English texts only. */

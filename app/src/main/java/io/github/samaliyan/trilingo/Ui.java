@@ -70,7 +70,7 @@ final class Ui {
             if (dark) {
                 bg = 0xFF11131A; surface = 0xFF1A1D27; text = 0xFFE9EBF2; sub = 0xFF9BA1B3; line = 0xFF2A2F3D;
                 accent = 0xFFFDE68A; accentSoft = 0xFF2E2B1C; onAccent = 0xFF172554;
-                danger = 0xFFF0605A;
+                danger = 0xFFF2706A;
                 highlight = 0xFF5C4A0E; good = 0xFF4ADE80; goodSoft = 0xFF14301F;
                 navBg = 0xFF171A23; navLine = 0xFF2A2F3D; navPill = 0xFF3A3520; navIcon = 0xFF9BA1B3;
                 en = 0xFF7AA9FF; de = 0xFFF0B44C; fa = 0xFF4FD1BE;
@@ -81,7 +81,7 @@ final class Ui {
                 danger = 0xFFC8322B;
                 highlight = 0xFFFDE68A; good = 0xFF15803D; goodSoft = 0xFFDCFCE7;
                 navBg = 0xFFEFECE3; navLine = 0xFFE1DDD1; navPill = 0xFFFDE68A; navIcon = 0xFF4A5272;
-                en = 0xFF2F63D8; de = 0xFF966008; fa = 0xFF0B7A6F;
+                en = 0xFF2F63D8; de = 0xFF8F5B06; fa = 0xFF0A766B;
                 cardLine = 0xFFA9AFC2;
             }
         } else if (style == Store.STYLE_COLOURS) {
@@ -90,14 +90,14 @@ final class Ui {
             if (dark) {
                 bg = 0xFF0B0B0B; surface = 0xFF1A1A1A; text = 0xFFF5F5F5; sub = 0xFFA3A3A3; line = 0xFF2C2C2C;
                 accent = 0xFFFFFFFF; accentSoft = 0xFF2A2A2A; onAccent = 0xFF000000;
-                danger = 0xFFF0605A;
+                danger = 0xFFF2706A;
                 highlight = 0xFF5C4A0E; good = 0xFF4ADE80; goodSoft = 0xFF14301F;
                 navBg = 0xFF111111; navLine = 0xFF2C2C2C; navPill = 0xFF303030; navIcon = 0xFFA3A3A3;
                 en = 0xFF6E93FF; de = 0xFFF2B63B; fa = 0xFF2EC4B0;
             } else {
                 bg = 0xFFFFFFFF; surface = 0xFFF3F3F1; text = 0xFF111111; sub = 0xFF5F5F5F; line = 0xFFE2E2DE;
                 accent = 0xFF111111; accentSoft = 0xFFEBEBE8; onAccent = 0xFFFFFFFF;
-                danger = 0xFFD12C24;
+                danger = 0xFFC62820;
                 highlight = 0xFFFDE68A; good = 0xFF15803D; goodSoft = 0xFFDCFCE7;
                 navBg = 0xFFFFFFFF; navLine = 0xFFE2E2DE; navPill = 0xFFEBEBE8; navIcon = 0xFF5F5F5F;
                 en = 0xFF2F5BEA; de = 0xFF8A6200; fa = 0xFF0A7568;
@@ -107,7 +107,7 @@ final class Ui {
             // a faint navy, as the tab bar's: the dark screens read as one, and less flat than plain black
             bg = 0xFF0C111A; surface = 0xFF151C28; text = 0xFFECEFF4; sub = 0xFF9AA3AF; line = 0xFF243042;
             accent = 0xFF7AB0FF; accentSoft = 0xFF1B2A42; onAccent = 0xFF0B1220;
-            danger = 0xFFF0605A;
+            danger = 0xFFF2706A;
             highlight = 0xFF5C4A0E; good = 0xFF4ADE80; goodSoft = 0xFF14301F;
             navBg = 0xFF16223A; navLine = 0xFF2A3C5C; navPill = 0xFF2B4877; navIcon = 0xFF96A4BC;
             en = 0xFF7AA9FF; de = 0xFFF0B44C; fa = 0xFF4FD1BE;
@@ -448,7 +448,12 @@ final class Ui {
     static final float SLOW_RATE = 0.6f;
 
     ImageButton speakButton(String text, Lang lang) {
-        ImageButton b = iconButton(Icons.Kind.SPEAK, sub, ctx.getString(R.string.speak_short, lang.label));
+        return speakButton(text, lang, ctx.getString(R.string.speak_short, lang.label), null);
+    }
+
+    /** As above, read out as {@code desc}; {@code also} (or null) is run with each tap that speaks. */
+    ImageButton speakButton(String text, Lang lang, String desc, Runnable also) {
+        ImageButton b = iconButton(Icons.Kind.SPEAK, sub, desc);
         // the icon stays 20 dp (smaller only in a smaller box) while the button, the touch target, is 48 dp
         android.graphics.drawable.LayerDrawable icon = new android.graphics.drawable.LayerDrawable(
                 new Drawable[]{Icons.of(Icons.Kind.SPEAK, sub)});
@@ -456,20 +461,28 @@ final class Ui {
         b.setImageDrawable(icon);
         int p = dp(10);
         b.setPadding(p, p, p, p);
-        // a second tap soon after the first says it slowly (as a language course does); a long press too
+        // a second tap soon after the first says it slowly (as a language course does); a long press too; a long
+        // text being said is stopped by it
+        int letters = text == null ? 0 : text.trim().length();
         long[] last = {0};
         b.setOnClickListener(v -> {
             long now = android.os.SystemClock.elapsedRealtime();
-            boolean slow = now - last[0] < SLOW_AGAIN_MS;
-            last[0] = slow ? 0 : now;
-            Speech.speak(ctx, text, lang, slow ? SLOW_RATE : 1f);
+            int tap = SoundTurns.tap(Speech.saying(text), letters, last[0] == 0 ? -1 : now - last[0], SLOW_AGAIN_MS);
+            last[0] = tap == SoundTurns.SAY ? now : 0;
+            if (tap == SoundTurns.STOP) {
+                Speech.stop();
+                return;
+            }
+            Speech.speak(ctx, text, lang, tap == SoundTurns.SLOW ? SLOW_RATE : 1f);
+            if (also != null) also.run();
         });
         b.setOnLongClickListener(v -> {
             last[0] = 0;
             Speech.speak(ctx, text, lang, SLOW_RATE);
+            if (also != null) also.run();
             return true;
         });
-        b.setContentDescription(ctx.getString(R.string.speak_short, lang.label) + ". " + ctx.getString(R.string.speak_slow_hint));
+        b.setContentDescription(desc + ". " + ctx.getString(letters >= SoundTurns.LONG ? R.string.speak_stop_hint : R.string.speak_slow_hint));
         return b;
     }
 

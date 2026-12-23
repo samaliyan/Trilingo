@@ -18,7 +18,6 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import java.util.List;
-import java.util.Locale;
 
 /**
  * Ready sentences for everyday situations in Germany and elsewhere (at the doctor's, at an office, the bank,
@@ -41,6 +40,8 @@ public final class PhrasesActivity extends Activity {
     private EditText search;
     private LinearLayout results;
     private String restore;
+    /** Where the list of situations was when one was opened. */
+    private int listY;
     /** The search typed, kept while a situation is open and when Android closes the app in the background. */
     private String query = "";
     private UndoBar undoBar;
@@ -74,6 +75,8 @@ public final class PhrasesActivity extends Activity {
             if (restore != null) for (Phrases.Situation s : Content.phrases()) if (s.name.equals(restore)) situation = s;
             if (situation != null) open(situation);
             else list();
+            List<Dialogues.Dialogue> talks = Content.dialogues();
+            new Thread(() -> Phrases.prepare(talks), "phrases-search").start();
         })));
     }
 
@@ -96,6 +99,8 @@ public final class PhrasesActivity extends Activity {
         if (situation != null) {
             situation = null;
             list();
+            int y = listY;
+            page.scroll.post(() -> page.scroll.scrollTo(0, y));
             return;
         }
         super.onBackPressed();
@@ -157,54 +162,66 @@ public final class PhrasesActivity extends Activity {
     private void fill() {
         LinearLayout c = results;
         c.removeAllViews();
-        String q = search == null ? "" : fold(search.getText().toString().trim());
+        String q = search == null ? "" : Phrases.fold(search.getText().toString().trim());
         Lang explain = explain();
         if (!q.isEmpty()) {
+            // what was looked for may be a situation ("doctor", "پزشک") or a conversation ("hotel"): those first
+            List<Phrases.Situation> about = Phrases.situations(Content.phrases(), q);
+            for (Phrases.Situation s : about) c.addView(situation(s), Page.full(0, ui.dp(8)));
+            List<Dialogues.Dialogue> talks = Phrases.talks(Content.dialogues(), q, 5);
+            for (Dialogues.Dialogue d : talks) c.addView(talk(d), Page.full(0, ui.dp(8)));
             int n = 0;
             for (Phrases.Situation s : Content.phrases())
                 for (Phrases.Phrase p : s.phrases) {
                     if (n >= 40) break;
-                    if (!fold(p.de).contains(q) && !fold(p.en).contains(q) && !fold(p.fa).contains(q)) continue;
+                    if (!Phrases.has(p.de, q) && !Phrases.has(p.en, q) && !Phrases.has(p.fa, q)) continue;
                     c.addView(phrase(p, s, explain, false), Page.full(0, ui.dp(8)));
                     n++;
                 }
-            if (n == 0) {
+            if (n == 0 && about.isEmpty() && talks.isEmpty()) {
                 TextView t = ui.text(15, ui.sub, Ui.REGULAR);
                 t.setText(R.string.nothing_found);
                 c.addView(t);
             }
             return;
         }
-        for (Phrases.Situation s : Content.phrases()) {
-            LinearLayout r = new LinearLayout(this);
-            r.setOrientation(LinearLayout.VERTICAL);
-            r.setBackground(ui.ripple(ui.round(ui.surface, 18), 18));
-            r.setPadding(ui.dp(16), ui.dp(12), ui.dp(16), ui.dp(12));
-            r.setMinimumHeight(ui.dp(60));
-            TextView t = ui.line(16, ui.text, Ui.MEDIUM);
-            t.setText(name(s));
-            Ui.bidi(t);
-            r.addView(t, Page.full());
-            TextView n = ui.text(13, ui.sub, Ui.REGULAR);
-            n.setText(getResources().getQuantityString(R.plurals.n_sentences, s.phrases.size(), s.phrases.size()));
-            r.addView(n);
-            r.setContentDescription(t.getText() + ". " + n.getText());
-            r.setOnClickListener(Ui.once(v -> open(s)));
-            c.addView(r, Page.full(0, ui.dp(8)));
-        }
+        for (Phrases.Situation s : Content.phrases()) c.addView(situation(s), Page.full(0, ui.dp(8)));
     }
 
-    /** For the search: lower case, without accents and Persian letter forms (ي → ی) or half-spaces. */
-    private static String fold(String s) {
-        String f = java.text.Normalizer.normalize(s.toLowerCase(Locale.ROOT), java.text.Normalizer.Form.NFD)
-                .replaceAll("\\p{M}", "").replace("ß", "ss");
-        return Text.unifyPersian(f).replace("‌", "");
+    private View situation(Phrases.Situation s) {
+        return card(name(s), getResources().getQuantityString(R.plurals.n_sentences, s.phrases.size(), s.phrases.size()), v -> open(s));
+    }
+
+    /** A conversation found by the search. */
+    private View talk(Dialogues.Dialogue d) {
+        return card(store.explainLang() == Lang.FA ? d.nameFa : d.name, getString(R.string.phrases_talk, d.level),
+                v -> startActivity(new Intent(this, DialogueActivity.class).putExtra(DialogueActivity.EXTRA_ID, d.id)
+                        .putExtra(DialogueActivity.EXTRA_LANG, lang.code)));
+    }
+
+    private View card(String title, String note, View.OnClickListener click) {
+        LinearLayout r = new LinearLayout(this);
+        r.setOrientation(LinearLayout.VERTICAL);
+        r.setBackground(ui.ripple(ui.round(ui.surface, 18), 18));
+        r.setPadding(ui.dp(16), ui.dp(12), ui.dp(16), ui.dp(12));
+        r.setMinimumHeight(ui.dp(60));
+        TextView t = ui.line(16, ui.text, Ui.MEDIUM);
+        t.setText(title);
+        Ui.bidi(t);
+        r.addView(t, Page.full());
+        TextView n = ui.text(13, ui.sub, Ui.REGULAR);
+        n.setText(note);
+        r.addView(n);
+        r.setContentDescription(title + ". " + note);
+        r.setOnClickListener(Ui.once(click));
+        return r;
     }
 
     // ------------------------------------------------------------------ one situation
 
     private void open(Phrases.Situation s) {
         if (situation != s) uncovered.clear();
+        if (situation == null) listY = page.scroll.getScrollY();
         if (search != null) {
             query = search.getText().toString();
             android.view.inputmethod.InputMethodManager imm = (android.view.inputmethod.InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);

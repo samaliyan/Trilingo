@@ -85,13 +85,15 @@ public class ReviewFairTest {
             eq(SameLetters.key(Lang.DE, w), SameLetters.key(Lang.DE, cap(w)), w + ": one key");
         }
         eq(SameLetters.key(Lang.EN, "may"), SameLetters.key(Lang.EN, "May"), "English: as before");
-        // each pair is in the dictionary twice, with two meanings, and what a lookup is saved as keeps it apart
+        // each pair is in the dictionary twice, with two meanings, or its small word is a form of a verb or an adjective
+        // there (stand: stehen); what a lookup is saved as keeps it apart
         Dict dict = Dict.read(Lang.DE, new java.io.FileInputStream(A + "dict_de.txt"));
         Resolver r = new Resolver(Words.read(Lang.EN, new java.io.FileInputStream(A + "words_en.txt")),
                 Words.read(Lang.DE, new java.io.FileInputStream(A + "words_de.txt")), Nouns.read(new java.io.FileInputStream(A + "de_nouns.txt")),
                 null, dict);
         for (String w : SameLetters.all()) for (String x : new String[]{w, cap(w)}) {
-            ok(dict.find(x) != null && dict.find(x).word.equals(x), x + " has its own entry");
+            ok(dict.find(x) != null && dict.find(x).word.equals(x) || x.equals(w) && (r.verbReading(x) != null || r.adjectiveBase(x) != null),
+                    x + " has its own entry");
             eq(x, r.germanCase(x), x + " is saved as it is typed");
         }
         eq("ازدواج", dict.find("Ehe").targets.get(Lang.FA).get(0).terms.get(0), "Ehe is the marriage, not \"before\"");

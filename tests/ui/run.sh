@@ -335,7 +335,9 @@ expect "what A1 means" "^New to the language, or a few words$"
 expect "test for who is not sure" "^Not sure\? Take a short test$"
 expect "explanations: Persian" "^Explanations in: Persian$"
 # left with Back before it is answered: asked again at the next start
-back; sleep 1
+back
+# (a slow emulator is still closing it: waited for)
+for i in $(seq 1 12); do [ -z "$(nfind "Your languages")" ] && break; sleep 1; done
 expect_not "Your languages"
 adb shell am start -W -n "$PKG/.MainActivity" > /dev/null; sleep 3
 expect "Your languages"
@@ -531,8 +533,29 @@ expect "دارم" "^دارم$"
 adb shell input swipe 540 1700 540 500 300; sleep 0.8
 shot 03g_conjugation_persian_scrolled 1
 back
-adb shell "am start -a android.intent.action.PROCESS_TEXT -t text/plain --es android.intent.extra.PROCESS_TEXT 'رفتن' -n $PKG/.MainActivity" > /dev/null
+# 2.09: two Persian words for one German word (die Bank): the second meaning comes to the same card, and goes alone
+adb shell "am start -a android.intent.action.PROCESS_TEXT -t text/plain --es android.intent.extra.PROCESS_TEXT 'بانک' -n $PKG/.MainActivity" > /dev/null
 wait_for "From Persian" "^From Persian" 20
+tap "Save word" "^Save word$"; sleep 1
+expect "Bank saved" "^Remove from saved words$"
+adb shell "am start -a android.intent.action.PROCESS_TEXT -t text/plain --es android.intent.extra.PROCESS_TEXT 'نیمکت' -n $PKG/.MainActivity" > /dev/null
+wait_for "not saved with this meaning" "^Save word$" 20
+tap "Save word" "^Save word$"; sleep 1
+expect "saved with it too" "^Remove from saved words$"
+tap "Remove from saved words" "^Remove from saved words$"; sleep 1
+expect "only this meaning" "^Meaning removed. die Bank stays saved.$"
+adb shell "am start -a android.intent.action.PROCESS_TEXT -t text/plain --es android.intent.extra.PROCESS_TEXT 'بانک' -n $PKG/.MainActivity" > /dev/null
+wait_for "still saved" "^Remove from saved words$" 20
+tap "Remove from saved words" "^Remove from saved words$"; sleep 1
+expect "the word removed" "^Removed from saved words$"
+adb shell "am start -a android.intent.action.PROCESS_TEXT -t text/plain --es android.intent.extra.PROCESS_TEXT 'رفتن' -n $PKG/.MainActivity" > /dev/null
+wait_for "its answer" "^gehen$" 20
+wait_for "From Persian" "^From Persian" 20
+# 2.09: the star of a Persian word saves the German one (gehen), and takes it out again
+expect "the star of a Persian word" "^Save word$"; tap "Save word" "^Save word$"; sleep 1
+expect "saved" "^Remove from saved words$"
+tap "Remove from saved words" "^Remove from saved words$"; sleep 1
+expect "not saved any more" "^Save word$"
 scroll_to "Conjugation"; tap "Conjugation"
 sleep 1
 shot 03h_conjugation_from_persian 1
@@ -541,9 +564,9 @@ tap "English: go"
 expect "went" "^went$"
 # 1.10: example sentences of one tense (the first tense card's Examples button)
 tap "tense examples" "^Example sentences in the .* of go$"
-wait_for "tense examples" "^(Listen in English|No sentences found with this tense yet\.)$" 30
+wait_for "tense examples" "^(Listen in English\..*|No sentences found with this tense yet\.)$" 30
 shot 03h2_tense_examples 1
-expect "tense sentences" "^Listen in English$"
+expect "tense sentences" "^Listen in English\."
 back
 back
 scroll_to "Examples"; tap "Examples"
@@ -964,8 +987,15 @@ wait_for "meaning header" "^MEANING IN GERMAN$" 25
 sleep 3
 scroll_to "German meaning" ".*Möbelstück.*"
 scroll_top
-wait_for "picture" "^Picture: Tisch.*" 25
+# 2.10: a picture that comes late stands below the meaning (it does not push the text away)
+sleep 6; scroll_to "picture" "^Picture: Tisch.*"
 shot 03v_meaning_first 1
+# 2.10: enlarged, with who it is by; Back closes it
+tap "the picture" "^Picture: Tisch.*"; sleep 2
+expect "who the picture is by" "^(Picture|Photo|Drawing): .*"
+shot 03v2_picture_large 1
+back; sleep 1
+scroll_top
 expect "Level A1, Beginner"
 tap "Save word"
 expect "Remove from saved words"
@@ -1205,7 +1235,7 @@ if [ -n "$(nfind "all blue" "^I know all [0-9]+ blue words here$")" ]; then
 fi
 # 2.09: a tap on one part of a separated verb shows the whole verb ("Sara " is about 40 dp wide, "ruft" about 30)
 DPI=$(adb shell wm density | sed -n 's/.*: *\([0-9]*\).*/\1/p' | tail -1)
-p=$(dump; python3 find_node.py "$OUT/.ui.xml" "" "^Sara ruft den Arzt an\." left:$(( 56 * ${DPI:-420} / 160 )) top:$(( 14 * ${DPI:-420} / 160 )))
+p=$(dump; python3 find_node.py "$OUT/.ui.xml" "" "^Sara ruft den Arzt an\..*geduldig\.$" left:$(( 56 * ${DPI:-420} / 160 )) top:$(( 14 * ${DPI:-420} / 160 )))
 if [ -n "$p" ]; then
   adb shell input tap $p; sleep 1.5
   wait_for "word sheet in the Reader" "^Open in Translate$" 8
@@ -1271,7 +1301,8 @@ expect "possible mistake" "^\d+ possible mistakes?$"
 expect "the app's fix" "^bin$"
 scroll_to "explained in Persian" ".*Perfekt.{0,3}آن با .{0,2}«.{0,2}sein.{0,2}».{0,2} ساخته.*"
 tap "the app's fix" "^bin$"
-wait_for "right after the fix" "^(No mistakes found\.|The checking service is busy.*)$" 30
+# (or the service cannot be reached from the test machine: the app says so, and its own rules find nothing more)
+wait_for "right after the fix" "^(No mistakes found\.|The checking service is busy.*|Offline: only the app's own rules were checked.*)$" 30
 back
 # a verb cut short after a modal verb: the infinitive first (plain letters: adb cannot type umlauts)
 scroll_to "Check a sentence"
@@ -1339,7 +1370,7 @@ scan_answer() {
   expect "its language" "^German$"
   expect "the word can be opened" "^Open the word$"
   # (the word in the photo comes first; hidden, only the panel's title would be found, which is as high as its speaker)
-  w=$(nfind "$1" "^$1(,.*)?$"); s=$(nfind "its speaker" "^Listen in German$")
+  w=$(nfind "$1" "^$1(,.*)?$"); s=$(nfind "its speaker" "^Listen in German(\..*)?$")
   if [ -n "$w" ] && [ -n "$s" ] && [ $(( ${s#* } - ${w#* } )) -gt 60 ]; then log "ok: $1 is in view above its translation"
   else fail "$1 is hidden by its translation (word at '$w', panel at '$s')"; fi
 }
@@ -1380,10 +1411,10 @@ if scan_share scan_sample; then
   keyboard_up 1 && back
   back
   expect "Leave this text?" "^Leave this text\?.*"
-  tap "Stay" "^Stay$"
+  tap "Stay" "(?i)^stay$"
   expect "the text is still there" "^The text read from the photo\. You can correct it$"
   back
-  tap "Leave" "^Leave$"
+  tap "Leave" "(?i)^leave$"
   expect_not "the text" "^The text read from the photo\. You can correct it$"
   # 2.09: a picture higher than the screen: the answer is not below it, also for a word far down
   scan_share scan_tall || fail "scan_tall.png is not in the media store"
@@ -1459,8 +1490,18 @@ back
 tab Practice
 scroll_to "Stories" "^Stories$"
 tap "Stories" "^Stories$"
-wait_for "stories list" "^Mein Tag$" 20
+# 2.10: the learner's level (A2 here) stands first, so the A1 stories are below the harder ones
+wait_for "stories list" "^Stories in German, your level first" 20
 shot 03z14b_stories 1
+scroll_down_to "Mein Tag" "^Mein Tag$"
+# 2.10: a story only opened, from far down the list, is not read (a second run on the same phone: it was read before)
+if [ -z "$(nfind "read before" "^Mein Tag\. .*read ✓$")" ]; then
+  tap "Mein Tag" "^Mein Tag$"
+  wait_for "the story open" "^Read aloud$" 8
+  back
+  expect "the list where it was left" "^Mein Tag$"
+  expect_not "read, though only opened" "^Mein Tag\. .*read ✓$"
+fi
 tap "Mein Tag" "^Mein Tag$"
 sleep 1
 scroll_top              # (a second run on the same phone opens it where it was left)
@@ -1487,7 +1528,7 @@ expect "answer marked right" "^In Berlin\. right answer$"
 shot 03z14d_story_question 0.5
 back                     # the story → the list
 expect "back to the list" "^Stories$"
-expect "the list's stories" "^Mein Tag$"
+expect "the list where it was left" "^Mein Tag$"
 back                     # → Practice
 scroll_to "Word order" "^Word order$"
 tap "Word order" "^Word order$"
@@ -1501,6 +1542,16 @@ back
 scroll_to "Phrases" "^Phrases$"
 tap "Phrases" "^Phrases$"
 wait_for "a situation" "^پیش پزشک$" 20
+# 2.10: a situation is found by its name, in any of the languages
+tap "search" "^Search in German, English or Persian$"
+type_text "doctor"
+wait_for "the situation found" "^پیش پزشک$" 8
+expect_not "the others are not" "^در بانک$"
+shot 03z14f0_phrases_search 0.5
+adb shell input keyevent KEYCODE_MOVE_END
+adb shell input keyevent $(for i in 1 2 3 4 5 6; do printf 'KEYCODE_DEL '; done)
+keyboard_up 1 && back    # the keyboard closes
+wait_for "all the situations again" "^در بانک$" 8
 tap "at the doctor's" "^پیش پزشک$"
 wait_for "a phrase" "^Ich möchte einen Termin vereinbaren\.$" 10
 shot 03z14f_phrases 1
@@ -1772,6 +1823,9 @@ wait_result 20
 shot 06_sentence 1.5
 # 5a. A sentence has a meaning section too: the meanings of its words
 back
+# 2.10: a sentence can be saved and its translation shared
+expect "the star of a sentence" "^Save word$"
+expect "Share" "^Share (German|Persian)$"
 scroll_to "sentence meaning" "^MEANING IN ENGLISH$"
 wait_for "words of the sentence" "^The words of this text$" 25
 shot 06a_sentence_meaning 1
@@ -1809,6 +1863,21 @@ wait_for "read as German" "^From German" 20
 scroll_to "also English" "^Also an English word: fast$"
 tap "Also an English word: fast"
 wait_for "now as English" "^From English" 20
+
+# 5b3. 2.09: a noun typed small is the noun (die Wand, not the past of winden); the verb is one tap away, Back returns
+open_app
+tap "Translate from German"
+type_text "wand"
+wait_for "wand is die Wand" "^German noun: die Wand" 20
+keyboard_up 1 && back                                     # it covers the lines under the article
+expect "its plural" "die Wände"
+expect "the verb with the same letters" "^Also the past of winden.*"
+shot 06d_wand 1
+tap "Also the past of winden" "^Also the past of winden.*"
+wait_for "the verb's own page" "windet.*gewunden" 20
+expect_not "the noun's line, on the verb's page" "^German noun: die Wand"
+back; sleep 1
+wait_for "Back: die Wand again" "^German noun: die Wand" 20
 
 # 5c. A German compound with a typo: the right one offered (or shown at once, when the service corrects it so too);
 #     then German, its parts, the female form
@@ -1927,6 +1996,21 @@ expect "swiped again: off the saved words" "^Removed from saved words$"
 tap "Undo" "(?i)^undo$"
 sleep 1
 expect_not "the bar, after Undo" "^Removed from saved words$"
+# 2.10: Recent can be searched; Back from a word found leads to the words found, the next Back ends the search
+scroll_top
+scroll_to "Search recent words" "^Search recent words$"; tap "Search recent words" "^Search recent words$"; sleep 1
+type_text "gif"; sleep 1
+if keyboard_up 2; then back; fi
+expect "found in Recent" "^Gift$"
+expect_not "the other words" "^house$"
+shot 10d_recent_search 0.3
+tap "Gift" "^Gift$"; sleep 1.5
+expect "the word found" "^GERMAN$|^From German.*"
+back; sleep 1
+expect "the words found, still there" "^Gift$"
+expect_not "the other words, still not" "^house$"
+back; sleep 1
+expect "Recent again" "(?i)^recent$"
 scroll_to "house"
 tap "house"
 shot 11_from_history 1
@@ -2151,6 +2235,7 @@ open_app; back; tab Me; scroll_to "Settings"; tap "Settings"
 scroll_to "Quick-translate bubble"
 tap "Quick-translate bubble"
 sleep 1
+scroll_to "Pictures of looked-up words" "^Pictures of looked-up words$"
 scroll_to "Vibration"
 log "ok: sees 'Vibration'"
 # 1.71: the offline translation models really download (Google's servers, ~60 MB); a failure shows its reason.
@@ -2416,6 +2501,18 @@ else
 fi
 adb shell settings put system user_rotation 0
 sleep 1
+# 2.10: turning the phone keeps the word and the panel that is open on it
+open_app; type_text "house"; wait_result 20
+if keyboard_up 1; then back; sleep 1; fi
+scroll_to "Examples" "^Examples$"; tap "Examples" "^Examples$"; sleep 2
+adb shell settings put system user_rotation 1; sleep 3
+expect "the panel, sideways" "^Close$"
+shot 25c_turned_with_panel 1
+adb shell settings put system user_rotation 0; sleep 3
+expect "the panel, upright again" "^Close$"
+back; sleep 1
+expect_not "the panel is closed" "^Close$"
+expect "the word is still there" "^(PERSIAN|GERMAN|Examples)$"
 
 # 14. Update check button (the test build has a huge build number → "latest version" or "could not reach")
 open_app; back
@@ -2448,7 +2545,7 @@ back
 # left here (cancelled: the option stays off). A damaged data file cannot be made here (a release build allows
 # no run-as): checked by hand.
 open_app; back; tab Me; scroll_to "Settings"; tap "Settings"
-scroll_to "Automatic backup" "^Automatic backup$"
+scroll_down_to "Automatic backup" "^Automatic backup$"
 expect "Automatic backup" "^Automatic backup$"
 scroll_to "Folder" "^Folder$"            # the next row, under the option's three lines
 expect "folder option" "^Folder$"
@@ -2469,7 +2566,7 @@ adb shell am force-stop "$PKG"; sleep 1
 open_app; back
 expect "the app starts after a stop" "^Translate$"
 tab Me; scroll_to "Settings"; tap "Settings"
-scroll_to "Automatic backup" "^Automatic backup$"
+scroll_down_to "Automatic backup" "^Automatic backup$"
 expect "option still there" "^Automatic backup$"
 back
 
@@ -2564,11 +2661,27 @@ sleep 1.5
 scroll_down_to "conversation list" "^Making an appointment by phone$"
 tap "Making an appointment by phone" "^Making an appointment by phone$"
 wait_for "conversation" "^Tap a word to see its meaning, or tap next to the words .*" 8
+# 2.10: read silently to its end, it counts: ✓ in the list
+scroll_to "the end of the conversation" "^Be the Patient"
+back
+scroll_down_to "conversation list again" "^Making an appointment by phone$"
+expect "the conversation read" "✓.*وقت گرفتن تلفنی"
+tap "Making an appointment by phone" "^Making an appointment by phone$"
+wait_for "conversation again" "^Tap a word to see its meaning, or tap next to the words .*" 8
 tap "Listen to all" "^(Listen to all|LISTEN TO ALL)$"
 sleep 2
 tap_any "Stop" "STOP"
 scroll_to "role" "^Be the Patient"
 tap "Be the Patient" "^Be the Patient"
+# 2.10: Back during a role asks, once a line was said
+for i in 1 2 3 4; do
+  sleep 1.2
+  p=$(nfind "I said it" "^(I said it|I SAID IT)$"); if [ -n "$p" ]; then adb shell input tap $p; sleep 1; break; fi
+  p=$(nfind "Next" "^(Next|NEXT)$"); [ -n "$p" ] && adb shell input tap $p
+done
+back
+expect "Back asks" "^Stop this role\? Next time it starts again from the first line\.$"
+tap "Keep going" "(?i)^keep going$"
 for i in $(seq 1 30); do        # 16 lines now (doctor-appointment); slack for a line tapped twice
   sleep 1.2
   [ -n "$(nfind "summary" "^(You said all your lines\. Well done!|Your lines: [0-9]+% on average)$")" ] && break

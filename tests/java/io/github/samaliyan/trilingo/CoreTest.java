@@ -43,6 +43,7 @@ public final class CoreTest {
         engineCancel();
         engineReach();
         history();
+        recentSearch();
         notebookUndo();
         System.out.println(checks + " checks, " + failures + " failures");
         if (failures > 0) System.exit(1);
@@ -705,5 +706,32 @@ public final class CoreTest {
         Files.write(file.toPath(), ("[" + sample("ok", Lang.EN, 1).toJson() + ",{\"bad\":1},42]").getBytes(StandardCharsets.UTF_8));
         eq(1, new History(file).items().size(), "bad entries skipped, good kept");
         ok(!new File(dir, "history.json.tmp").exists(), "no temp file left");
+    }
+
+    /** Search in Recent: the word or a translation shown, whatever the case, the dots or the article typed. */
+    static void recentSearch() {
+        History h = new History(null);
+        h.add(new Lookup("müde", Lang.DE, java.util.Arrays.asList(new Lookup.Result(Lang.EN, "tired", new ArrayList<>()),
+                new Lookup.Result(Lang.FA, "خسته", new ArrayList<>())), "t", 1));
+        h.add(new Lookup("Haus", Lang.DE, java.util.Arrays.asList(new Lookup.Result(Lang.EN, "house",
+                java.util.Arrays.asList(new Lookup.Sense("noun", java.util.Arrays.asList("house", "home", "building")))),
+                new Lookup.Result(Lang.FA, "خانه", new ArrayList<>())), "t", 2));
+        h.add(new Lookup("کتاب", Lang.FA, java.util.Arrays.asList(new Lookup.Result(Lang.DE, "Buch", new ArrayList<>()),
+                new Lookup.Result(Lang.EN, "book", new ArrayList<>())), "t", 3));
+        java.util.Set<Lang> all = java.util.EnumSet.allOf(Lang.class);
+        eq("کتاب Haus müde", found(h.search("", all)), "nothing typed: every word, newest first");
+        eq("müde", found(h.search("Mude", all)), "without the dots, in capitals");
+        eq("Haus", found(h.search("das Haus", all)), "with its article");
+        eq("Haus", found(h.search("building", all)), "by another meaning");
+        eq("Haus", found(h.search("خانه", all)), "by its Persian meaning");
+        eq("کتاب", found(h.search("كتاب", all)), "Arabic letters for the Persian ones");
+        eq("", found(h.search("Hund", all)), "not there");
+        eq("", found(h.search("خسته", java.util.EnumSet.of(Lang.DE, Lang.EN))), "a translation that is not shown is not found");
+    }
+
+    private static String found(List<Lookup> l) {
+        StringBuilder b = new StringBuilder();
+        for (Lookup x : l) b.append(b.length() == 0 ? "" : " ").append(x.query);
+        return b.toString();
     }
 }

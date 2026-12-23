@@ -130,7 +130,7 @@ Yesterday Mina gave me a box of Persian sweets.	دیروز مینا یک جعب�
 I think we can be good friends.	فکر می‌کنم می‌توانیم دوست‌های خوبی برای هم باشیم.	Ich glaube, wir können gute Freunde sein.
 ? Why can’t the writer sleep?	Max barks at night	Mina plays loud music	The street is very noisy
 ? Why is Max alone at night?	Mina works night shifts	Mina is on holiday	Mina is ill in hospital
-? What does Mina give the writer?	Persian sweets	A small dog	Some flowers
+? What does Mina give the writer?	Persian sweets	A box of chocolates	A key to her flat
 
 # Arriving in Manchester | A1 | رسیدن به منچستر | Ankunft in Manchester | New in Manchester | 1
 * airport	فرودگاه	der Flughafen
@@ -149,7 +149,7 @@ She has two big suitcases and a small bag.	دو چمدان بزرگ و یک کی
 First, she needs a train to the city centre.	اول باید با قطار به مرکز شهر برود.	Zuerst braucht sie einen Zug ins Stadtzentrum.
 She buys a ticket from a machine.	از دستگاه بلیت می‌خرد.	Sie kauft eine Fahrkarte am Automaten.
 “Which platform for Piccadilly?” she asks a man.	از مردی می‌پرسد: «قطار پیکادیلی از کدام سکو می‌رود؟»	„Welches Gleis nach Piccadilly?“, fragt sie einen Mann.
-“Platform one, love,” he says with a smile.	با لبخند می‌گوید: «سکوی یک، عزیزم.»	„Gleis eins, meine Liebe“, sagt er lächelnd.
+“Platform one, love,” he says with a smile.	مرد با لبخند می‌گوید: «سکوی یک، عزیزم.»	„Gleis eins, meine Liebe“, sagt er lächelnd.
 The train is fast, and the journey is short.	قطار سریع است و راه کوتاه.	Der Zug ist schnell, und die Fahrt ist kurz.
 
 At Piccadilly station, it is raining.	در ایستگاه پیکادیلی باران می‌بارد.	Am Bahnhof Piccadilly regnet es.
@@ -160,8 +160,8 @@ She calls her brother Reza in Leeds.	به برادرش رضا زنگ می‌زن
 
 Leila waits in the taxi queue.	لیلا در صف تاکسی منتظر می‌ماند.	Leila wartet in der Schlange am Taxistand.
 The driver puts her suitcases in the car.	راننده چمدان‌هایش را در ماشین می‌گذارد.	Der Fahrer lädt ihre Koffer ins Auto.
-She shows him the address on her phone.	آدرس را روی گوشی‌اش به او نشان می‌دهد.	Sie zeigt ihm die Adresse auf ihrem Handy.
-“Fallowfield? No problem,” he says.	می‌گوید: «فالوفیلد؟ مشکلی نیست.»	„Fallowfield? Kein Problem“, sagt er.
+She shows him the address on her phone.	لیلا آدرس را روی گوشی‌اش به او نشان می‌دهد.	Sie zeigt ihm die Adresse auf ihrem Handy.
+“Fallowfield? No problem,” he says.	راننده می‌گوید: «فالوفیلد؟ مشکلی نیست.»	„Fallowfield? Kein Problem“, sagt er.
 Then her phone dies.	بعد گوشی لیلا خاموش می‌شود.	Dann geht ihr Handy aus.
 But the driver knows the way.	اما راننده راه را بلد است.	Aber der Fahrer kennt den Weg.
 
@@ -170,7 +170,7 @@ Leila sees a red brick house with a green door.	لیلا یک خانه‌ی آج
 She is wet, tired and a little scared.	خیس و خسته است و کمی هم می‌ترسد.	Sie ist nass und müde und hat ein bisschen Angst.
 Then the rain stops, and the sun comes out.	بعد باران قطع می‌شود و آفتاب درمی‌آید.	Dann hört der Regen auf, und die Sonne kommt heraus.
 Leila smiles and rings the bell.	لیلا با لبخند زنگ در را می‌زند.	Leila lächelt und klingelt.
-? How does Leila get to Piccadilly?	By train	By taxi	By bus
+? How does Leila get to Piccadilly?	By train	By taxi	With her brother
 ? Who does Leila call at the station?	Her brother Reza	The taxi driver	Her new housemate
 ? What is the weather like at Piccadilly?	It is raining	It is sunny	It is snowing
 
@@ -214,8 +214,8 @@ On the desk, there is a key and a plant.	روی میز یک کلید و یک گ�
 Leila looks out of the window at the garden.	لیلا از پنجره به حیاط نگاه می‌کند.	Leila schaut aus dem Fenster in den Garten.
 She sends her brother a message.	به برادرش پیام می‌دهد.	Sie schickt ihrem Bruder eine Nachricht.
 “I’m here, and my housemates are lovely!”	«رسیدم! هم‌خانه‌هایم خیلی دوست‌داشتنی‌اند!»	„Ich bin da, und meine Mitbewohner sind total nett!“
-? What is Ben’s job?	He works in a bike shop	He studies art	He is a nurse
-? What does the kitchen rota say?	One person cleans the kitchen every week	Chloe cooks every evening	Ben washes all the dishes
+? What is Ben’s job?	He works in a bike shop	He studies art with Chloe	He works in a café
+? What does the kitchen rota say?	One person cleans the kitchen every week	Everybody cleans the kitchen together on Sunday	There is no loud music after ten
 ? Who gives Leila the plant?	Ben	Chloe	Reza
 
 # The first day at college | A1 | اولین روز در کالج | Der erste Tag am College | New in Manchester | 3
@@ -259,7 +259,7 @@ Leila stands up.	لیلا بلند می‌شود.	Leila steht auf.
 Grace smiles at her.	گریس به او لبخند می‌زند.	Grace lächelt sie an.
 Leila isn’t nervous now.	لیلا دیگر دلشوره ندارد.	Leila ist jetzt nicht mehr nervös.
 ? Where is Grace from?	Nigeria	Iran	Manchester
-? What is wrong with the first photo?	Leila’s eyes are closed	It is too dark	Leila is not in it
+? What is wrong with the first photo?	Leila’s eyes are closed	Leila’s hair is wet	Leila is laughing
 ? Who is Mr Patel?	The course tutor	A nursing student	The bus driver
 
 # A birthday party | A1 | جشن تولد | Eine Geburtstagsparty
@@ -302,8 +302,8 @@ The door opens, and Daniel comes in.	در باز می‌شود و دانیل و�
 “Surprise!” everyone shouts.	همه فریاد می‌زنند: «سورپرایز!»	„Überraschung!“, rufen alle.
 Daniel is very surprised, and then he laughs.	دانیل خیلی غافلگیر می‌شود و بعد می‌خندد.	Daniel ist total überrascht, und dann lacht er.
 “This is my best birthday!” he says.	می‌گوید: «این بهترین تولد عمرم است!»	„Das ist mein schönster Geburtstag!“, sagt er.
-? Why does Mark take Daniel to a football match?	So Narges can prepare the party	Daniel has a new team	Mark has free tickets
-? Why does Mark call Narges?	Daniel wants to go home early	The match is cancelled	Daniel is ill
+? Why does Mark take Daniel to a football match?	So Narges can prepare the party	So Daniel can meet his old friends	It is Mark’s birthday present
+? Why does Mark call Narges?	Daniel wants to go home early	The guests are at the football match	He can’t find the right house
 ? How old is Daniel now?	Forty	Thirty	Fifty
 
 # At the station | A1 | در ایستگاه قطار | Am Bahnhof
@@ -348,7 +348,7 @@ She sends Nadia a message.	به نادیا پیام می‌دهد.	Sie schickt N
 Nadia answers quickly.	نادیا زود جواب می‌دهد.	Nadia antwortet schnell.
 “No problem! I’m waiting with tea and cake.”	«اشکالی ندارد! با چای و کیک منتظرت هستم.»	„Kein Problem! Ich warte mit Tee und Kuchen.“
 ? What ticket does Zahra buy?	A return ticket to Oxford	A single ticket to Oxford	A return ticket to London
-? Why does Zahra ask the woman for help?	She doesn’t understand the announcement	She can’t find the ticket office	She loses her ticket
+? Why does Zahra ask the woman for help?	She doesn’t understand the announcement	She can’t find the ticket office	She wants a cheaper ticket for the train
 ? Which platform does the train leave from?	Platform 9	Platform 4	Platform 20
 
 # A rainy Saturday | A1 | شنبه‌ی بارانی | Ein verregneter Samstag
@@ -360,22 +360,22 @@ Nadia answers quickly.	نادیا زود جواب می‌دهد.	Nadia antwortet
 * oven	فر	der Ofen
 * rainbow	رنگین‌کمان	der Regenbogen
 * bench	نیمکت	die Bank
-It is Saturday morning, and Leila is very happy.	صبح شنبه است و لیلا خیلی خوشحال است.	Es ist Samstagmorgen, und Leila ist sehr glücklich.
+It is Saturday morning, and Shabnam is very happy.	صبح شنبه است و شبنم خیلی خوشحال است.	Es ist Samstagmorgen, und Shabnam ist sehr glücklich.
 She has a plan for the day.	برای امروز برنامه‌ای دارد.	Sie hat einen Plan für den Tag.
 She wants to go to the park with her son, Omid.	می‌خواهد با پسرش، امید، به پارک برود.	Sie will mit ihrem Sohn Omid in den Park gehen.
 Omid is seven, and he loves the park.	امید هفت سال دارد و عاشق پارک است.	Omid ist sieben und liebt den Park.
 
-But then Leila looks out of the window.	اما بعد لیلا از پنجره بیرون را نگاه می‌کند.	Aber dann schaut Leila aus dem Fenster.
+But then Shabnam looks out of the window.	اما بعد شبنم از پنجره بیرون را نگاه می‌کند.	Aber dann schaut Shabnam aus dem Fenster.
 The sky is grey, and it is raining.	آسمان خاکستری است و باران می‌بارد.	Der Himmel ist grau, und es regnet.
 The rain is very heavy.	باران خیلی شدید است.	Es regnet sehr stark.
 Omid comes into the kitchen in his pyjamas.	امید با لباس خواب به آشپزخانه می‌آید.	Omid kommt im Schlafanzug in die Küche.
 “Mum, can we go to the park now?” he asks.	می‌پرسد: «مامان، حالا می‌شود برویم پارک؟»	„Mama, können wir jetzt in den Park gehen?“, fragt er.
-“Sorry, love. Not today,” says Leila.	لیلا می‌گوید: «ببخشید عزیزم. امروز نه.»	„Tut mir leid, Schatz. Heute nicht“, sagt Leila.
+“Sorry, love. Not today,” says Shabnam.	شبنم می‌گوید: «ببخشید عزیزم. امروز نه.»	„Tut mir leid, Schatz. Heute nicht“, sagt Shabnam.
 Omid is very sad.	امید خیلی ناراحت است.	Omid ist sehr traurig.
 
 After breakfast, they play a board game on the floor.	بعد از صبحانه، روی زمین می‌نشینند و بازی رومیزی می‌کنند.	Nach dem Frühstück spielen sie auf dem Boden ein Brettspiel.
 Omid wins three times, and he laughs a lot.	امید سه بار می‌برد و کلی می‌خندد.	Omid gewinnt dreimal und lacht viel.
-Then Leila has a new idea.	بعد فکر تازه‌ای به ذهن لیلا می‌رسد.	Dann hat Leila eine neue Idee.
+Then Shabnam has a new idea.	بعد فکر تازه‌ای به ذهن شبنم می‌رسد.	Dann hat Shabnam eine neue Idee.
 “Let’s make bread!” she says.	می‌گوید: «بیا نان درست کنیم!»	„Lass uns Brot backen!“, sagt sie.
 They put flour, water, salt and a little sugar in a big bowl.	آرد، آب، نمک و کمی شکر را در یک کاسه‌ی بزرگ می‌ریزند.	Sie geben Mehl, Wasser, Salz und ein bisschen Zucker in eine große Schüssel.
 Omid’s hands are white, and his nose is white too.	دست‌های امید سفید شده است، دماغش هم همین‌طور.	Omids Hände sind weiß, und seine Nase ist auch weiß.
@@ -389,7 +389,7 @@ They put on their boots and take the warm bread with them.	چکمه‌هایشا
 In the park, they sit on a bench and eat it.	در پارک روی یک نیمکت می‌نشینند و نان را می‌خورند.	Im Park setzen sie sich auf eine Bank und essen es.
 The bench is still a bit wet, but they don’t care.	نیمکت هنوز کمی خیس است، اما برایشان مهم نیست.	Die Bank ist noch ein bisschen nass, aber das ist ihnen egal.
 “This is the best Saturday ever,” says Omid.	امید می‌گوید: «این بهترین شنبه‌ی عمرم است.»	„Das ist der beste Samstag überhaupt“, sagt Omid.
-? Why can’t Leila and Omid go to the park in the morning?	It is raining	Omid is ill	The park is closed
+? Why can’t Shabnam and Omid go to the park in the morning?	It is raining	Omid is ill	The park is closed
 ? What do they make in the kitchen?	Bread	A cake	Soup
 ? What do they see at four o’clock?	A rainbow	Snow	Their neighbour
 
@@ -403,37 +403,37 @@ The bench is still a bit wet, but they don’t care.	نیمکت هنوز کمی 
 * sale	حراج	der Schlussverkauf
 * till	صندوق (فروشگاه)	die Kasse
 It is November, and the weather in Leeds is cold.	ماه نوامبر است و هوای لیدز سرد است.	Es ist November, und das Wetter in Leeds ist kalt.
-Reza is from Shiraz, in the south of Iran.	رضا اهل شیراز است، در جنوب ایران.	Reza kommt aus Schiras im Süden des Iran.
+Milad is from Shiraz, in the south of Iran.	میلاد اهل شیراز است، در جنوب ایران.	Milad kommt aus Schiras im Süden des Iran.
 He has a thin jacket, and he is cold every day.	یک کاپشن نازک دارد و هر روز سردش است.	Er hat eine dünne Jacke und friert jeden Tag.
 On Saturday, he goes to the shops with his colleague Emma.	روز شنبه با همکارش اِما به خرید می‌رود.	Am Samstag geht er mit seiner Kollegin Emma einkaufen.
 “I need a warm winter jacket,” he says.	می‌گوید: «یک کاپشن زمستانی گرم لازم دارم.»	„Ich brauche eine warme Winterjacke“, sagt er.
 
 The first shop is big and very busy.	مغازه‌ی اول بزرگ و خیلی شلوغ است.	Das erste Geschäft ist groß und sehr voll.
-Reza sees a dark green jacket.	رضا یک کاپشن سبز تیره می‌بیند.	Reza sieht eine dunkelgrüne Jacke.
+Milad sees a dark green jacket.	میلاد یک کاپشن سبز تیره می‌بیند.	Milad sieht eine dunkelgrüne Jacke.
 It is warm and soft, and he likes it a lot.	گرم و نرم است و خیلی از آن خوشش می‌آید.	Sie ist warm und weich, und sie gefällt ihm sehr.
 “What size are you?” asks Emma.	اِما می‌پرسد: «سایزت چند است؟»	„Welche Größe hast du?“, fragt Emma.
-“Medium, I think,” says Reza.	رضا می‌گوید: «فکر کنم مدیوم.»	„M, glaube ich“, sagt Reza.
+“Medium, I think,” says Milad.	میلاد می‌گوید: «فکر کنم مدیوم.»	„M, glaube ich“, sagt Milad.
 He takes the jacket to the changing room and tries it on.	کاپشن را به اتاق پرو می‌برد و امتحانش می‌کند.	Er nimmt die Jacke mit in die Umkleidekabine und probiert sie an.
 It is too small, and the arms are very short.	برایش کوچک است و آستین‌هایش خیلی کوتاه است.	Sie ist zu klein, und die Ärmel sind sehr kurz.
 Emma brings him a large, and it is perfect.	اِما سایز لارج را می‌آورد و این یکی کاملاً اندازه است.	Emma bringt ihm eine L, und die passt perfekt.
 
-Then Reza looks at the price.	بعد رضا به قیمتش نگاه می‌کند.	Dann schaut Reza auf den Preis.
+Then Milad looks at the price.	بعد میلاد به قیمتش نگاه می‌کند.	Dann schaut Milad auf den Preis.
 It is a hundred and twenty pounds.	صد و بیست پوند است.	Sie kostet hundertzwanzig Pfund.
 “Oh no, that’s too expensive for me,” he says.	می‌گوید: «وای نه، این برای من خیلی گران است.»	„Oh nein, das ist zu teuer für mich“, sagt er.
 He puts the jacket back, and they go to three more shops.	کاپشن را سر جایش می‌گذارد و با هم به سه مغازه‌ی دیگر سر می‌زنند.	Er hängt die Jacke zurück, und sie gehen in drei weitere Geschäfte.
 The other jackets are ugly, too thin or too expensive.	کاپشن‌های دیگر یا زشت‌اند، یا خیلی نازک، یا خیلی گران.	Die anderen Jacken sind hässlich, zu dünn oder zu teuer.
-Reza is tired, and his feet hurt.	رضا خسته است و پاهایش درد می‌کند.	Reza ist müde, und seine Füße tun weh.
+Milad is tired, and his feet hurt.	میلاد خسته است و پاهایش درد می‌کند.	Milad ist müde, und seine Füße tun weh.
 
 On the way home, they walk past the first shop again.	در راه خانه، دوباره از جلوی مغازه‌ی اول رد می‌شوند.	Auf dem Heimweg gehen sie wieder an dem ersten Geschäft vorbei.
 There is a new sign in the window: “Sale! 50% off all jackets.”	پشت ویترین تابلوی تازه‌ای گذاشته‌اند: «حراج! ۵۰٪ تخفیف برای همه‌ی کاپشن‌ها.»	Im Schaufenster hängt ein neues Schild: „Sale! 50 % auf alle Jacken.“
-Reza can’t believe it.	رضا باورش نمی‌شود.	Reza kann es nicht glauben.
+Milad can’t believe it.	میلاد باورش نمی‌شود.	Milad kann es nicht glauben.
 The green jacket is still there, in large.	کاپشن سبز هنوز آنجاست، آن هم در سایز لارج.	Die grüne Jacke ist noch da, in L.
 Now it costs only sixty pounds.	حالا قیمتش فقط شصت پوند است.	Jetzt kostet sie nur sechzig Pfund.
-Reza pays at the till with a big smile.	رضا با لبخندی بزرگ پای صندوق پولش را می‌دهد.	Reza bezahlt mit einem breiten Lächeln an der Kasse.
+Milad pays at the till with a big smile.	میلاد با لبخندی بزرگ پای صندوق پولش را می‌دهد.	Milad bezahlt mit einem breiten Lächeln an der Kasse.
 He wears his new jacket home, and he is not cold at all.	با کاپشن نو به خانه می‌رود و دیگر اصلاً سردش نیست.	Er trägt seine neue Jacke nach Hause und friert überhaupt nicht.
-? Why does Reza need a new jacket?	His jacket is too thin	His jacket is too small	He lost his jacket
+? Why does Milad need a new jacket?	His jacket is too thin	His jacket is too small	He lost his jacket
 ? What is the problem with the medium jacket?	It is too small	It is too long	It is the wrong colour
-? How much does Reza pay in the end?	Sixty pounds	A hundred and twenty pounds	Fifty pounds
+? How much does Milad pay in the end?	Sixty pounds	A hundred and twenty pounds	Fifty pounds
 
 # A new bike | A1 | دوچرخه‌ی نو | Ein neues Fahrrad
 * ride	دوچرخه راندن؛ سوار شدن	fahren
@@ -474,7 +474,7 @@ Two weeks later, Nasrin rides her red bike to the shops.	دو هفته بعد، 
 She buys milk, eggs and flowers and puts them in the basket.	شیر و تخم‌مرغ و گل می‌خرد و در سبد می‌گذارد.	Sie kauft Milch, Eier und Blumen und legt sie in den Korb.
 She is very proud.	خیلی به خودش افتخار می‌کند.	Sie ist sehr stolz.
 The flowers are for her teacher, Sara.	گل‌ها برای معلمش است، برای سارا.	Die Blumen sind für ihre Lehrerin Sara.
-? Why can’t Nasrin ride a bike?	She had no bike as a child	She doesn’t like bikes	She has a bad knee
+? Why can’t Nasrin ride a bike?	She had no bike as a child	She fell off a bike as a child	She doesn’t like bikes
 ? Who teaches Nasrin?	Her daughter	Her husband	A teacher in the park
 ? Who are the flowers for?	Sara	Nasrin’s husband	Nasrin’s mother
 
@@ -515,7 +515,7 @@ She opens her bag and takes out her card.	کیفش را باز می‌کند و 
 “But next year, you pay. And I want two desserts!”	«ولی سال بعد تو حساب می‌کنی. من هم دو تا دسر می‌خواهم!»	„Aber nächstes Jahr bezahlst du. Und ich will zwei Nachtische!“
 Ali smiles and takes her hand.	علی لبخند می‌زند و دست مینا را می‌گیرد.	Ali lächelt und nimmt ihre Hand.
 “Happy anniversary, my love,” he says.	می‌گوید: «سالگردمان مبارک، عزیزم.»	„Alles Gute zum Hochzeitstag, mein Schatz“, sagt er.
-? Why is today a special day for Ali and Mina?	It is their wedding anniversary	It is Mina’s birthday	It is Ali’s first day at work
+? Why is today a special day for Ali and Mina?	It is their wedding anniversary	It is Mina’s fortieth birthday	They have their first date
 ? What does Mina have for the main course?	Fish with vegetables	A pizza with mushrooms	Bread with olives
 ? Who pays the bill?	Mina	Ali	The waiter
 
@@ -540,7 +540,7 @@ On Monday he sent his CV to six hotels in the city centre.	دوشنبه رزوم
 Then he waited and checked his emails every hour.	بعد منتظر ماند و هر ساعت ایمیل‌هایش را چک کرد.	Dann hat er gewartet und jede Stunde seine E-Mails kontrolliert.
 
 On Wednesday two hotels answered by email.	چهارشنبه دو هتل با ایمیل جواب دادند.	Am Mittwoch haben zwei Hotels per E-Mail geantwortet.
-Both emails said the same thing: “Sorry, we have found someone.”	در هر دو ایمیل یک چیز نوشته شده بود: «متأسفیم، کس دیگری را پیدا کرده‌ایم.»	Beide E-Mails haben dasselbe gesagt: „Leider haben wir schon jemanden gefunden.“
+Both emails said the same thing: “Sorry, the position has been filled.”	در هر دو ایمیل یک چیز نوشته شده بود: «متأسفیم، برای این کار کس دیگری را استخدام کرده‌ایم.»	In beiden E-Mails stand dasselbe: „Leider ist die Stelle schon besetzt.“
 Omid was disappointed, but his mother called from Tehran that evening.	امید دلسرد شد، اما همان شب مادرش از تهران زنگ زد.	Omid war enttäuscht, aber am Abend hat seine Mutter aus Teheran angerufen.
 “Don’t give up,” she told him.	به او گفت: «ناامید نشو.»	„Gib nicht auf“, hat sie zu ihm gesagt.
 “The right job is waiting for you.”	«کار مناسب تو یک جایی منتظرت است.»	„Die richtige Stelle wartet auf dich.“
@@ -571,7 +571,7 @@ Two days later, Mrs Hughes called again.	دو روز بعد، خانم هیوز 
 Omid called Oliver and his mother to tell them the good news.	امید به مادرش و اولیور زنگ زد تا خبر خوب را به آن‌ها بدهد.	Omid hat Oliver und seine Mutter angerufen, um ihnen die gute Nachricht zu erzählen.
 He starts work next week, and he can’t wait.	هفته‌ی بعد کارش شروع می‌شود و او برای آن روز لحظه‌شماری می‌کند.	Er fängt nächste Woche an zu arbeiten, und er kann es kaum erwarten.
 ? Where did Omid work in Iran?	At a hotel reception	In a restaurant kitchen	In a bank
-? Who helped Omid practise for the interview?	His friend Oliver	Mrs Hughes	Mrs Collins
+? Who helped Omid practise for the interview?	His friend Oliver	His neighbour, Mrs Collins	His mother
 ? What did the “guest” in the interview need?	A new room key	A taxi to the airport	A cheaper room
 
 # A weekend trip | A2 | سفر آخر هفته | Ein Wochenendausflug
@@ -625,7 +625,7 @@ Neda looked at the shells in her pocket and smiled.	ندا به صدف‌های 
 It was a tiring day, but it was exactly what she needed.	روز خسته‌کننده‌ای بود، اما دقیقاً همان چیزی بود که لازم داشت.	Es war ein anstrengender Tag, aber genau das, was sie gebraucht hat.
 ? Why did Neda want a day at the sea?	She wanted a quiet day	She wanted to visit family	She had a meeting there
 ? What did the seagull do?	It took a chip	It took Hannah’s hat	It flew into the museum
-? Where did they go when it rained?	Into a small museum	Into a café	Back to the train
+? Where did they go when it rained?	Into a small museum	Into a fish and chip shop	Back to the train
 
 # The lost phone | A2 | گوشی گم‌شده | Das verlorene Handy
 * lose	گم کردن	verlieren
@@ -785,7 +785,7 @@ At four, Sue made tea and sat down with Leila.	ساعت چهار، سو چای �
 Leila said yes and sent Grace a message straight away.	لیلا قبول کرد و فوراً به گریس پیام داد.	Leila hat Ja gesagt und Grace sofort eine Nachricht geschickt.
 “Now I can buy you a coffee,” she wrote, “a hot one!”	نوشت: «حالا می‌توانم یک قهوه مهمانت کنم، یک قهوه‌ی داغ!»	„Jetzt kann ich dir einen Kaffee ausgeben“, hat sie geschrieben, „einen heißen!“
 ? Why did Leila need a job?	Life in Manchester was expensive	She was bored at home	Her course had finished
-? What was wrong with the man’s coffee?	It was cold, without oat milk	It was too sweet	It was too small
+? What was wrong with the man’s coffee?	It was cold, without oat milk	It was hot, but too sweet	It was in the wrong cup
 ? What did Sue say at the end?	The job is Leila’s	Leila must try again	The café is closing
 
 # A visit to the GP | A2 | مراجعه به پزشک عمومی | Ein Besuch beim Hausarzt | New in Manchester | 6
@@ -839,7 +839,7 @@ Chloe was in the kitchen, making a big pot of soup.	کلوئی در آشپزخا
 The soup reminded Leila of her mother’s soup in Mashhad.	این سوپ لیلا را یاد سوپ مادرش در مشهد انداخت.	Die Suppe hat Leila an die Suppe ihrer Mutter in Maschhad erinnert.
 She was ill, but she didn’t feel alone.	مریض بود، اما احساس تنهایی نمی‌کرد.	Sie war krank, aber sie hat sich nicht allein gefühlt.
 ? Why did Leila register with a GP early?	Chloe told her to	She was already ill	Her college asked her to
-? What did Dr Evans tell Leila to do?	Rest and drink a lot of water	Take antibiotics for a week	Go to the hospital
+? What did Dr Evans tell Leila to do?	Rest and drink a lot of water	Take antibiotics for a week	Go to the hospital for a check
 ? Who made the soup?	Chloe	Ben	Leila’s mother
 
 # A parcel for next door | A2 | بسته‌ای برای همسایه | Ein Paket für nebenan
@@ -895,9 +895,9 @@ In spring, the first small green leaves appeared.	بهار که شد، اولی�
 Fatemeh sent a photo of them to her mother.	فاطمه عکسی از آن‌ها برای مادرش فرستاد.	Fatemeh hat ihrer Mutter ein Foto davon geschickt.
 Now they drink tea together every week.	حالا هر هفته با هم چای می‌خورند.	Jetzt trinken sie jede Woche zusammen Tee.
 Even the grey cat visits Fatemeh now.	حتی گربه‌ی خاکستری هم حالا به فاطمه سر می‌زند.	Sogar die graue Katze besucht Fatemeh jetzt.
-? Why did Fatemeh take the parcel?	Her neighbour wasn’t at home	It was a present for her	The driver was very late
-? Where was Mr Wilson?	With his daughter in Leeds	In hospital	At work
-? What was in the box?	Garden tools and seeds	A new teapot	Food for his cat
+? Why did Fatemeh take the parcel?	Her neighbour wasn’t at home	Mr Wilson had asked her to	She thought it was for her
+? Where was Mr Wilson?	With his daughter in Leeds	In hospital for a few days	On holiday by the sea
+? What was in the box?	Garden tools and seeds	A present for his daughter	Food for his cat
 
 # Parents’ evening | A2 | جلسه‌ی اولیا و معلمان | Der Elternsprechtag
 * parents’ evening	جلسه‌ی اولیا و معلمان	der Elternsprechtag
@@ -943,16 +943,16 @@ The last teacher, Mrs Shah, said Yasmin sometimes forgot her science homework.	�
 
 On the way home, Hamid was quiet for a long time.	در راه خانه، حمید مدتی طولانی ساکت بود.	Auf dem Heimweg war Hamid lange still.
 “Are you angry about my maths?” Yasmin asked.	یاسمین پرسید: «به خاطر ریاضی‌ام از دستم عصبانی هستی؟»	„Bist du wegen Mathe sauer auf mich?“, hat Yasmin gefragt.
-“No, I’m very proud of you,” he said.	گفت: «نه، خیلی به تو افتخار می‌کنم.»	„Nein, ich bin sehr stolz auf dich“, hat er gesagt.
+“No, I’m very proud of you,” he said.	حمید گفت: «نه، خیلی به تو افتخار می‌کنم.»	„Nein, ich bin sehr stolz auf dich“, hat er gesagt.
 “But please ask Mr Brown when you don’t understand something.”	«ولی لطفاً هر وقت چیزی را نفهمیدی، از آقای براون بپرس.»	„Aber frag bitte Mr Brown, wenn du etwas nicht verstehst.“
 “And please don’t forget your science homework.”	«تکلیف علومت هم یادت نرود.»	„Und vergiss bitte deine Hausaufgaben in Naturwissenschaften nicht.“
 
 Yasmin laughed and promised to try.	یاسمین خندید و قول داد تلاشش را بکند.	Yasmin hat gelacht und versprochen, es zu versuchen.
 When Nasrin came home from work, they read the story together.	وقتی نسرین از سر کار برگشت، داستان را با هم خواندند.	Als Nasrin von der Arbeit nach Hause gekommen ist, haben sie die Geschichte zusammen gelesen.
 Nasrin cried too, and then she hugged her daughter.	نسرین هم گریه کرد و بعد دخترش را در آغوش گرفت.	Nasrin hat auch geweint und dann ihre Tochter umarmt.
-? Why did Hamid go without his wife?	His wife works in the evenings	His wife was ill	Yasmin asked him to
+? Why did Hamid go without his wife?	His wife works in the evenings	His wife’s English wasn’t good enough	Yasmin wanted only one parent there
 ? What did Mr Brown say about Yasmin?	She is good but very quiet	She is bad at maths	She talks too much in class
-? What did Yasmin write about?	Her grandmother in Herat	Her school in England	Her father’s job
+? What did Yasmin write about?	Her grandmother in Herat	Her first day at school in England	Her father’s job
 
 # Moving house | A2 | اسباب‌کشی | Der Umzug
 * move house	اسباب‌کشی کردن	umziehen
@@ -964,7 +964,7 @@ Nasrin cried too, and then she hugged her daughter.	نسرین هم گریه ک�
 * screwdriver	پیچ‌گوشتی	der Schraubenzieher
 * exhausted	خسته و کوفته	erschöpft
 Last Saturday, Kamran moved house.	شنبه‌ی گذشته کامران اسباب‌کشی کرد.	Letzten Samstag ist Kamran umgezogen.
-For two years, he lived in a small room above a noisy pub.	دو سال در اتاق کوچکی بالای یک پاب پرسروصدا زندگی کرده بود.	Zwei Jahre lang hat er in einem kleinen Zimmer über einem lauten Pub gewohnt.
+For two years, he had lived in a small room above a noisy pub.	دو سال در اتاق کوچکی بالای یک پاب پرسروصدا زندگی کرده بود.	Zwei Jahre lang hatte er in einem kleinen Zimmer über einem lauten Pub gewohnt.
 Now he had a flat of his own, on the third floor of an old building.	حالا در طبقه‌ی سوم یک ساختمان قدیمی، آپارتمانی برای خودش داشت.	Jetzt hatte er eine eigene Wohnung im dritten Stock eines alten Hauses.
 It had a big kitchen and a view of the river.	آشپزخانه‌ی بزرگی داشت و از پنجره‌اش رودخانه پیدا بود.	Sie hatte eine große Küche und einen Blick auf den Fluss.
 He couldn’t wait to move in.	برای رفتن به آنجا لحظه‌شماری می‌کرد.	Er konnte es kaum erwarten einzuziehen.
@@ -1002,8 +1002,8 @@ Dan ate five pieces of pizza and fell asleep on the sofa.	دن پنج تکه پ�
 “Welcome to the building,” she said when she left.	مارگارت موقع رفتن گفت: «به ساختمان ما خوش آمدی.»	„Willkommen im Haus“, hat sie beim Gehen gesagt.
 Kamran knew that he was going to be happy here.	کامران می‌دانست که اینجا روزهای خوشی خواهد داشت.	Kamran wusste, dass er hier glücklich sein würde.
 ? Why were the boxes so heavy?	They were full of books	They were full of plates	They were very big
-? What was the problem with the sofa?	It didn’t fit round the corner	It was broken	It was too dirty
-? How did Margaret help?	She knew that the legs came off	She carried the boxes	She called a taxi
+? What was the problem with the sofa?	It didn’t fit round the corner	It was too heavy for three men	The legs were broken
+? How did Margaret help?	She knew that the legs came off	She gave them a bigger van	She let them use the lift
 
 # At the barber’s | A2 | در آرایشگاه | Beim Friseur
 * barber	آرایشگر مردانه	der Herrenfriseur
@@ -1057,7 +1057,7 @@ Two weeks later, Tony came back from Naples.	دو هفته بعد، تونی ا�
 “Short, please. Just like Marco does it.”	«کوتاه، لطفاً. درست مثل کار مارکو.»	„Kurz, bitte. Genau so, wie Marco es macht.“
 ? Why wasn’t Tony at the shop?	He was on holiday	He was ill	He was at a wedding
 ? Why was Farid’s hair so short?	He fell asleep and moved his head	He asked for a very short haircut	Marco didn’t understand English
-? What did Farid’s grandmother say?	He looked like his grandfather	He needed a hat	His hair was too short
+? What did Farid’s grandmother say?	He looked like his grandfather	He should wear a hat	His hair was much too short
 
 # The broken laptop | A2 | لپ‌تاپ خراب | Der kaputte Laptop
 * essay	مقاله (دانشگاهی)	der Aufsatz
@@ -1069,7 +1069,7 @@ Two weeks later, Tony came back from Naples.	دو هفته بعد، تونی ا�
 * plug in	به برق زدن	einstecken
 * save	ذخیره کردن	speichern
 Sophie was a nursing student at a university in Glasgow.	سوفی در دانشگاهی در گلاسگو پرستاری می‌خواند.	Sophie studierte Krankenpflege an einer Universität in Glasgow.
-For three weeks, she worked on a long essay about care for old people.	سه هفته بود که روی مقاله‌ی بلندی درباره‌ی مراقبت از سالمندان کار می‌کرد.	Drei Wochen lang hat sie an einem langen Aufsatz über die Pflege alter Menschen gearbeitet.
+For three weeks, she had been working on a long essay about care for old people.	سه هفته بود که روی مقاله‌ی بلندی درباره‌ی مراقبت از سالمندان کار می‌کرد.	Seit drei Wochen arbeitete sie an einem langen Aufsatz über die Pflege alter Menschen.
 The deadline was Friday at twelve o’clock.	مهلت تحویلش جمعه ساعت دوازده بود.	Die Abgabefrist war am Freitag um zwölf Uhr.
 On Thursday evening, the essay was almost finished.	پنجشنبه شب مقاله تقریباً تمام شده بود.	Am Donnerstagabend war der Aufsatz fast fertig.
 She only needed to check it one more time.	فقط لازم بود یک بار دیگر آن را بخواند.	Sie musste ihn nur noch einmal durchlesen.
@@ -1108,9 +1108,9 @@ Later she went back to the shop to say thank you.	بعداً برای تشکر �
 “And keep your cables away from your cat.”	«کابل‌هایتان را هم از گربه‌تان دور نگه دارید.»	„Und halten Sie Ihre Kabel von Ihrer Katze fern.“
 Sophie laughed and promised to do both.	سوفی خندید و قول داد هر دو کار را بکند.	Sophie hat gelacht und versprochen, beides zu tun.
 That evening, she bought a second charger and a new toy mouse for Biscuit.	همان شب یک شارژر یدکی خرید و برای بیسکویت هم یک موش اسباب‌بازی نو.	Am selben Abend hat sie ein zweites Ladegerät und eine neue Spielzeugmaus für Biscuit gekauft.
-? Why couldn’t Sophie check her essay on Thursday evening?	Her laptop didn’t turn on	She was too tired	Her cat was ill
-? What was the real problem?	The cat damaged the charger cable	The screen was broken	The essay was deleted
-? When did Sophie send her essay?	An hour before the deadline	On Thursday evening	After the deadline
+? Why couldn’t Sophie check her essay on Thursday evening?	Her laptop didn’t turn on	She had no more time	She couldn’t find her notes
+? What was the real problem?	The cat damaged the charger cable	The battery was too old	The essay was on another laptop
+? When did Sophie send her essay?	An hour before the deadline	On Thursday evening from home	A few minutes after twelve
 
 # A cooking evening | A2 | شب آشپزی | Ein Kochabend
 * dish	غذا؛ خوراک	das Gericht
@@ -1160,7 +1160,7 @@ Two colleagues wanted to visit the Iranian shop with her the next weekend.	دو 
 “Next month it’s my turn,” said Paul.	پل گفت: «ماه بعد نوبت من است.»	„Nächsten Monat bin ich dran“, hat Paul gesagt.
 “After this, I think I’m going to order pizza.”	«بعد از این غذا، فکر کنم پیتزا سفارش بدهم.»	„Nach diesem Essen bestelle ich, glaube ich, lieber Pizza.“
 ? Why did Neda go to the Iranian shop?	To buy dried limes	To eat lunch	To meet her mother
-? Why did Paul look worried?	He thought the rice was burnt	He didn’t like herbs	The food was late
+? Why did Paul look worried?	He thought the rice was burnt	There wasn’t enough rice for everyone	He didn’t like Persian food
 ? Who had the last piece of tahdig?	Paul	Neda	Nobody
 
 # Working from home | B1 | دورکاری | Arbeiten von zu Hause
@@ -1197,9 +1197,9 @@ The next day she made a careless mistake in the figures, and her manager had to 
 She felt embarrassed and completely exhausted.	هم خجالت‌زده بود و هم کاملاً از پا افتاده.	Es war ihr peinlich, und sie war völlig erschöpft.
 That evening, she realised that she could not remember the last time she had read a book.	آن شب فهمید که یادش نمی‌آید آخرین بار کی کتاب خوانده است.	An diesem Abend merkte sie, dass sie sich nicht erinnern konnte, wann sie zuletzt ein Buch gelesen hatte.
 That was the moment she decided to change something.	همان لحظه تصمیم گرفت چیزی را عوض کند.	In diesem Moment beschloss sie, etwas zu ändern.
-? Why did Farah like working from home at first?	She saved time on commuting	She earned more money	She could work fewer hours
-? What did Ryan notice?	She was working more than before	She wanted a new job	She was spending too much
-? What happened after she worked until 2 a.m.?	She made a mistake in a report	She missed the deadline	She got a promotion
+? Why did Farah like working from home at first?	She saved time on commuting	She could work fewer hours a day	She was closer to her colleagues
+? What did Ryan notice?	She was working more than before	She was thinking about a new job	She was drinking too much coffee
+? What happened after she worked until 2 a.m.?	She made a mistake in a report	She sent the report too late	Her manager thanked her for the report
 ==
 On Saturday, Farah phoned her old friend Maryam, who had worked from home for years.	روز شنبه فرح به دوست قدیمی‌اش مریم زنگ زد که سال‌ها از خانه کار کرده بود.	Am Samstag rief Farah ihre alte Freundin Maryam an, die seit Jahren von zu Hause arbeitete.
 Maryam listened carefully and then gave her some practical advice.	مریم با دقت گوش داد و بعد چند توصیه‌ی کاربردی به او کرد.	Maryam hörte aufmerksam zu und gab ihr dann ein paar praktische Tipps.
@@ -1233,8 +1233,8 @@ In the evenings she read books, cooked with Ryan or simply relaxed.	شب‌ها 
 “I still like working from home,” she told Maryam on the phone.	پشت تلفن به مریم گفت: «هنوز هم دوست دارم از خانه کار کنم.»	„Ich arbeite immer noch gern von zu Hause“, sagte sie am Telefon zu Maryam.
 “But now I know that I have to protect my free time.”	«اما حالا می‌دانم که باید مواظب وقت آزادم باشم.»	„Aber jetzt weiß ich, dass ich meine Freizeit schützen muss.“
 ? What was Maryam’s main advice?	To set clear boundaries	To go back to the office	To find a new job
-? Why did Farah go for a walk every morning?	It was like a short commute	Her doctor told her to	She had to walk the dog
-? How did Farah feel after a month?	Better and more energetic	Lonelier than before	Still very tired
+? Why did Farah go for a walk every morning?	It was like a short commute	Her manager had suggested it	She wanted to meet her neighbour
+? How did Farah feel after a month?	Better and more energetic	Less tired, but lonely	Bored with her new routine
 
 # Learning a language as an adult | B1 | یادگیری زبان در بزرگسالی | Als Erwachsener eine Sprache lernen
 * advantage	مزیت، برتری	der Vorteil
@@ -1267,8 +1267,8 @@ Mrs Turner smiled.	خانم ترنر لبخند زد.	Mrs Turner lächelte.
 “The most important thing is not your age. It’s practising a little every day.”	«مهم‌ترین چیز سن شما نیست. مهم این است که هر روز کمی تمرین کنید.»	„Das Wichtigste ist nicht Ihr Alter. Es ist, jeden Tag ein bisschen zu üben.“
 Bijan was not completely convinced, but he decided to try for three months.	بیژن کاملاً قانع نشده بود، اما تصمیم گرفت سه ماه امتحان کند.	Bijan war nicht ganz überzeugt, aber er beschloss, es drei Monate lang zu versuchen.
 She also gave him a small book of short stories and told him to read one page every evening.	خانم ترنر یک کتاب کوچک با داستان‌های کوتاه هم به او داد و گفت هر شب یک صفحه بخواند.	Sie gab ihm außerdem ein kleines Buch mit Kurzgeschichten und sagte, er solle jeden Abend eine Seite lesen.
-? Why did Bijan want to give up?	He felt too old and embarrassed	His class was too expensive	His daughter moved away
-? According to Mrs Turner, what matters most?	Practising a little every day	Starting as a child	Studying grammar for hours
+? Why did Bijan want to give up?	He felt too old and embarrassed	He had no time because of his work	His daughter always translated for him
+? According to Mrs Turner, what matters most?	Practising a little every day	Starting to learn as a young child	Studying grammar for many hours
 ==
 Bijan followed his teacher’s advice carefully.	بیژن به توصیه‌های معلمش موبه‌مو عمل کرد.	Bijan befolgte den Rat seiner Lehrerin genau.
 Every morning he spent twenty minutes with his coffee and a small notebook.	هر روز صبح بیست دقیقه با قهوه و یک دفترچه‌ی کوچک می‌نشست.	Jeden Morgen verbrachte er zwanzig Minuten mit seinem Kaffee und einem kleinen Notizbuch.
@@ -1301,8 +1301,8 @@ That evening he called Farnaz.	آن شب به فرناز زنگ زد.	An diesem 
 Bijan still makes mistakes, and his accent is still strong.	بیژن هنوز اشتباه می‌کند و لهجه‌اش هنوز غلیظ است.	Bijan macht immer noch Fehler, und sein Akzent ist immer noch stark.
 But he no longer believes that he is too old to learn.	اما دیگر فکر نمی‌کند که برای یاد گرفتن پیر شده است.	Aber er glaubt nicht mehr, dass er zu alt zum Lernen ist.
 “If you keep going,” he tells new students at the club, “your progress will surprise you.”	به زبان‌آموزهای تازه‌ی گروه می‌گوید: «اگر ادامه بدهید، از پیشرفت خودتان تعجب می‌کنید.»	„Wenn ihr dranbleibt“, sagt er zu neuen Teilnehmern im Gesprächskreis, „werden euch eure Fortschritte überraschen.“
-? How did reading help Bijan?	He learnt to guess words from context	He stopped needing a teacher	He lost his accent
-? Why did Bijan feel comfortable at the club?	Everyone there was a learner	His daughter came with him	The people spoke Persian
+? How did reading help Bijan?	He learnt to guess words from context	He learnt how to pronounce new words	He could speak without mistakes
+? Why did Bijan feel comfortable at the club?	Everyone there was a learner	He met other people from Isfahan there	The teacher corrected every mistake
 ? What was the “real test” for Bijan?	Phoning the council alone	Taking an exam	Giving a talk at the library
 
 # The flat viewing | B1 | بازدید از آپارتمان | Die Wohnungsbesichtigung
@@ -1337,9 +1337,9 @@ Outside, Mahsa felt disappointed.	مهسا ناامید از ساختمان بی
 The others seemed ready to sign anything, but she did not like the damp or the agent’s answers.	بقیه انگار حاضر بودند هر چیزی را امضا کنند، اما او نه از نم خوشش آمده بود نه از جواب‌های مشاور.	Die anderen schienen bereit, alles zu unterschreiben, aber ihr gefielen weder die Feuchtigkeit noch die Antworten des Maklers.
 She decided not to apply.	تصمیم گرفت برای این آپارتمان درخواست ندهد.	Sie beschloss, sich nicht zu bewerben.
 On the bus home, she wondered if she would ever find a decent place.	در راه خانه، توی اتوبوس با خودش فکر می‌کرد که بالاخره جای مناسبی پیدا می‌کند یا نه.	Im Bus nach Hause fragte sie sich, ob sie jemals eine ordentliche Wohnung finden würde.
-? Why did Mahsa want her own flat?	She needed quiet after night shifts	Her housemates were leaving	Her rent was too low
-? What did she notice in the bathroom?	A smell of damp	A broken door	A new shower
-? Why didn’t she apply for the flat?	She didn’t like the damp or the agent	It was too far from work	Someone else got it first
+? Why did Mahsa want her own flat?	She needed quiet after night shifts	She wanted to live with her sister	She had found a new job in Bristol
+? What did she notice in the bathroom?	A smell of damp	A broken window	A new shower
+? Why didn’t she apply for the flat?	She didn’t like the damp or the agent	The hospital was too far away by bike	Somebody else had already signed for it
 ==
 That evening, Mahsa talked to her colleague Joanna, who had moved several times.	آن شب مهسا با همکارش جوانا حرف زد که چند بار خانه عوض کرده بود.	An diesem Abend sprach Mahsa mit ihrer Kollegin Joanna, die schon mehrmals umgezogen war.
 “You need to be quick, but also well prepared,” Joanna said.	جوانا گفت: «باید سریع عمل کنی، ولی مدارکت هم باید آماده باشد.»	„Du musst schnell sein, aber auch gut vorbereitet“, sagte Joanna.
@@ -1368,8 +1368,8 @@ Two days later, he called her: the flat was hers if she still wanted it.	دو ر
 Mahsa signed the tenancy agreement the following week and moved in at the beginning of the month.	مهسا هفته‌ی بعد قرارداد اجاره را امضا کرد و اول ماه اسباب‌کشی کرد.	Mahsa unterschrieb in der folgenden Woche den Mietvertrag und zog Anfang des Monats ein.
 On her first free afternoon, she sat in the little garden with a cup of tea.	اولین بعدازظهری که آزاد بود، با یک فنجان چای در باغچه‌ی کوچک نشست.	An ihrem ersten freien Nachmittag saß sie mit einer Tasse Tee in dem kleinen Garten.
 It was not the flat from the photos, but it was much better.	این همان آپارتمان توی عکس‌ها نبود، اما خیلی بهتر بود.	Es war nicht die Wohnung von den Fotos, aber sie war viel besser.
-? How did Joanna help Mahsa?	She helped her prepare documents	She lent her money	She found her a flat
-? What impressed Mr Fletcher?	Mahsa had brought all her documents	Mahsa offered higher rent	Mahsa knew his neighbour
+? How did Joanna help Mahsa?	She helped her prepare documents	She lent her money for the deposit	She went to the viewing with her
+? What impressed Mr Fletcher?	Mahsa had brought all her documents	Mahsa offered to pay more rent	Mahsa was the first person to arrive
 ? What did the second flat have?	A small garden	A large balcony	A new kitchen
 
 # The job interview | B1 | مصاحبه‌ی کاری | Das Vorstellungsgespräch
@@ -1403,8 +1403,8 @@ Every evening that week, Ali practised his answers in front of the mirror.	آن 
 He also read about the company on its website and wrote down two questions to ask at the end.	در سایت شرکت هم مطالبی درباره‌ی آن خواند و دو سؤال نوشت که آخر مصاحبه بپرسد.	Er las auch auf der Website über die Firma und schrieb zwei Fragen auf, die er am Ende stellen wollte.
 On Wednesday night he ironed his best shirt and checked the bus times twice.	چهارشنبه‌شب بهترین پیراهنش را اتو کرد و ساعت اتوبوس‌ها را دو بار نگاه کرد.	Am Mittwochabend bügelte er sein bestes Hemd und prüfte zweimal die Busfahrzeiten.
 Still, he hardly slept.	با این حال، آن شب تقریباً خواب به چشمش نیامد.	Trotzdem schlief er kaum.
-? Why did Ali want the new job?	Better pay and daytime hours	He wanted to move city	He disliked his manager
-? What advice did Mrs Parker give about the CV?	Show what you achieved	Make it very long	List only your duties
+? Why did Ali want the new job?	Better pay and daytime hours	Shorter hours and more holidays	He wanted to work with Mrs Parker
+? What advice did Mrs Parker give about the CV?	Show what you achieved	List all your duties	Make it as long as possible
 ==
 On Thursday, Ali arrived twenty minutes early.	روز پنجشنبه علی بیست دقیقه زودتر رسید.	Am Donnerstag kam Ali zwanzig Minuten zu früh an.
 The receptionist offered him a glass of water and asked him to wait.	مسئول پذیرش یک لیوان آب به او تعارف کرد و خواست منتظر بماند.	Die Empfangsdame bot ihm ein Glas Wasser an und bat ihn zu warten.
@@ -1439,8 +1439,8 @@ On the following Friday, Karen called him.	جمعه‌ی بعد، کارن به 
 “We were impressed by your experience and your honesty,” she said. “We’d like to offer you the job.”	گفت: «تجربه و صداقت شما ما را تحت تأثیر قرار داد. می‌خواهیم این کار را به شما پیشنهاد کنیم.»	„Ihre Erfahrung und Ihre Ehrlichkeit haben uns beeindruckt“, sagte sie. „Wir möchten Ihnen die Stelle anbieten.“
 Ali thanked her several times before he hung up.	علی قبل از اینکه گوشی را بگذارد، چند بار از او تشکر کرد.	Ali bedankte sich mehrmals, bevor er auflegte.
 Then he knocked on Mrs Parker’s door with a box of pastries.	بعد با یک جعبه شیرینی در خانه‌ی خانم پارکر را زد.	Dann klopfte er mit einer Schachtel Gebäck an Mrs Parkers Tür.
-? How did Ali answer the question about the stock system?	Honestly, and said he learns quickly	He pretended he knew it	He refused to answer
-? Why did the company offer Ali the job?	His experience and honesty	He had the best degree	He knew Karen already
+? How did Ali answer the question about the stock system?	He was honest and said he learns quickly	He said he had used it in Kabul	He pretended not to understand the question
+? Why did the company offer Ali the job?	His experience and honesty	His knowledge of the stock system	His good English and his degree
 ? How did Ali thank Mrs Parker?	He brought her pastries	He sent her flowers	He invited her to dinner
 
 # A problem with the landlord | B1 | دردسر با صاحب‌خانه | Ärger mit dem Vermieter
@@ -1474,7 +1474,7 @@ She asked her colleague Gemma, who had once had a similar problem, for advice.	�
 She also told Elham that landlords have a legal duty to repair leaks and serious damp.	به الهام این را هم گفت که صاحب‌خانه قانوناً وظیفه دارد نشتی آب و نم شدید را برطرف کند.	Sie erklärte Elham auch, dass Vermieter gesetzlich verpflichtet sind, Undichtigkeiten und starke Feuchtigkeit zu beheben.
 If the landlord did nothing, the council could help.	اگر صاحب‌خانه کاری نمی‌کرد، شهرداری می‌توانست کمک کند.	Wenn der Vermieter nichts unternahm, konnte die Stadtverwaltung helfen.
 ? What did Mr Morgan say at first?	It was only condensation	He would come immediately	They should move out
-? What did Elham see during the storm?	Water running down the wall	A broken window	A leak in the kitchen
+? What did Elham see during the storm?	Water running down the wall	Mould on the kitchen wall	A broken window
 ? Why did Gemma say emails were important?	They are evidence	They are faster	The landlord prefers them
 ==
 That evening, Elham and Mehdi wrote a polite but clear email to Mr Morgan.	آن شب الهام و مهدی ایمیلی مؤدبانه اما صریح به آقای مورگان نوشتند.	An diesem Abend schrieben Elham und Mehdi eine höfliche, aber deutliche E-Mail an Mr Morgan.
@@ -1490,7 +1490,7 @@ The woman on the phone was very helpful and said that an inspector would visit.	
 
 The inspector came the following Tuesday.	بازرس سه‌شنبه‌ی بعد آمد.	Der Prüfer kam am folgenden Dienstag.
 Elham had cleaned the flat and made tea, although she was nervous.	الهام با اینکه دلشوره داشت، خانه را تمیز کرده و چای دم کرده بود.	Elham hatte die Wohnung geputzt und Tee gekocht, obwohl sie nervös war.
-He measured the damp in the walls, looked at the gutter and took his own photos.	رطوبت دیوارها را اندازه گرفت، ناودان را نگاه کرد و خودش هم عکس گرفت.	Er maß die Feuchtigkeit in den Wänden, sah sich die Dachrinne an und machte eigene Fotos.
+He measured the damp in the walls, looked at the gutter and took his own photos.	بازرس رطوبت دیوارها را اندازه گرفت، ناودان را نگاه کرد و خودش هم عکس گرفت.	Er maß die Feuchtigkeit in den Wänden, sah sich die Dachrinne an und machte eigene Fotos.
 “This isn’t your fault,” he said. “The water is coming in from outside.”	گفت: «این تقصیر شما نیست. آب از بیرون وارد می‌شود.»	„Das ist nicht Ihre Schuld“, sagte er. „Das Wasser kommt von außen herein.“
 He told them that the council would write to the landlord and require him to do the work.	به آن‌ها گفت که شهرداری به صاحب‌خانه نامه می‌نویسد و او را موظف می‌کند خرابی را تعمیر کند.	Er sagte ihnen, dass die Stadt dem Vermieter schreiben und ihn zur Reparatur verpflichten werde.
 He also advised them to keep all their photos and letters in a safe place.	به آن‌ها توصیه هم کرد که همه‌ی عکس‌ها و نامه‌ها را جای امنی نگه دارند.	Er riet ihnen auch, alle Fotos und Briefe gut aufzubewahren.
@@ -1510,8 +1510,8 @@ Elham kept a folder with all the emails, photos and letters, just in case.	ال�
 “I learnt something important,” she told Gemma at work.	سر کار به جما گفت: «یک چیز مهم یاد گرفتم.»	„Ich habe etwas Wichtiges gelernt“, sagte sie bei der Arbeit zu Gemma.
 “Be polite, but don’t give up, and always keep a written record.”	«مؤدب باش، ولی کوتاه نیا و همیشه از همه‌چیز سابقه‌ی کتبی نگه دار.»	„Sei höflich, aber gib nicht auf, und halte immer alles schriftlich fest.“
 ? Who helped when the landlord didn’t answer?	The city council	A lawyer	Their neighbours
-? What did the inspector say?	The water came in from outside	The family caused the mould	The flat was fine
-? What did the builder do?	Fixed the gutter and treated the mould	Built a new bedroom	Replaced all the windows
+? What did the inspector say?	The water came in from outside	The family didn’t open the windows enough	The wall was only a little dirty
+? What did the builder do?	Fixed the gutter and treated the mould	Painted the wall but left the gutter	Replaced all the bedroom windows
 
 # Learning to drive | B1 | یاد گرفتن رانندگی | Autofahren lernen
 * driving instructor	مربی رانندگی	der Fahrlehrer
@@ -1545,9 +1545,9 @@ She also practised the hazard perception part, where you watch videos and click 
 Her son Aryan, who was twelve, tested her at breakfast.	پسر دوازده‌ساله‌اش آرین سر صبحانه از او سؤال می‌پرسید.	Ihr zwölfjähriger Sohn Aryan fragte sie beim Frühstück ab.
 “What does a red circle mean, Mum?” he would ask with his mouth full of toast.	با دهان پر از نان تست می‌پرسید: «مامان، دایره‌ی قرمز یعنی چه؟»	„Was bedeutet ein roter Kreis, Mama?“, fragte er dann mit vollem Mund.
 Elnaz passed the theory test on her first attempt and booked her practical test.	الناز در آزمون آیین‌نامه همان بار اول قبول شد و برای آزمون عملی وقت گرفت.	Elnaz bestand die Theorieprüfung im ersten Versuch und meldete sich zur praktischen Prüfung an.
-? Why did Elnaz need to learn to drive?	Her job started before the first bus	She wanted to visit Iran	Her husband was ill
-? What was Elnaz’s biggest fear?	Roundabouts	Parking	Motorways
-? How did Aryan help his mother?	He tested her at breakfast	He drove with her	He paid for lessons
+? Why did Elnaz need to learn to drive?	Her job started before the first bus	Her children’s school was too far away	Buses and taxis were too expensive
+? What was Elnaz’s biggest fear?	Roundabouts	Parking in the rain	Night driving
+? How did Aryan help his mother?	He tested her at breakfast	He watched her park the car	He found a good instructor for her
 ==
 On the day of the practical test, the weather was grey and rainy.	روز آزمون عملی هوا ابری و بارانی بود.	Am Tag der praktischen Prüfung war das Wetter grau und regnerisch.
 The examiner was a serious woman who did not smile much.	ممتحن خانمی جدی بود که زیاد لبخند نمی‌زد.	Die Prüferin war eine ernste Frau, die nicht viel lächelte.
@@ -1579,9 +1579,9 @@ Back at the test centre, the examiner looked at her form for a long moment.	وق
 Elnaz phoned her family before she even got out of the car.	الناز هنوز از ماشین پیاده نشده بود که به خانواده‌اش زنگ زد.	Elnaz rief ihre Familie an, noch bevor sie aus dem Auto stieg.
 A month later she bought a small second-hand car, and now she drives to work at half past six.	یک ماه بعد یک ماشین کوچک دست‌دوم خرید و حالا ساعت شش و نیم با آن سر کار می‌رود.	Einen Monat später kaufte sie einen kleinen Gebrauchtwagen, und jetzt fährt sie um halb sieben zur Arbeit.
 Sometimes, on the way to school, Aryan asks her what a red circle means, just to make her laugh.	گاهی آرین سر راه مدرسه، فقط برای اینکه او را بخنداند، می‌پرسد دایره‌ی قرمز یعنی چه.	Manchmal fragt Aryan auf dem Weg zur Schule, was ein roter Kreis bedeutet, nur um sie zum Lachen zu bringen.
-? Why did Elnaz fail her first test?	She didn’t check her mirror	She drove too fast	She couldn’t park
-? What did Aryan put on the fridge?	A note with Steve’s words	A picture of a car	A list of road signs
-? How did Steve help her after she failed?	They practised difficult junctions	He took the test for her	He gave her free lessons
+? Why did Elnaz fail her first test?	She didn’t check her mirror	She drove too fast at a junction	She couldn’t reverse into a parking space
+? What did Aryan put on the fridge?	A note with Steve’s words	A list of difficult road signs	The date of the next test
+? How did Steve help her after she failed?	They practised difficult junctions	He explained the theory to her again	He talked to the examiner about her
 
 # A day out in the Lake District | B1 | یک روز گردش در منطقه‌ی دریاچه‌ها | Ein Ausflug in den Lake District
 * forecast	پیش‌بینی هوا	die Wettervorhersage
@@ -1615,9 +1615,9 @@ In the fog, however, all the paths looked the same.	اما در مه همه‌ی
 At a place where the path divided, they turned left instead of right.	جایی که راه دوشاخه می‌شد، به جای راست به چپ پیچیدند.	An einer Weggabelung bogen sie links statt rechts ab.
 They walked for almost an hour before they realised that they did not recognise anything.	نزدیک یک ساعت راه رفته بودند که فهمیدند هیچ‌چیز برایشان آشنا نیست.	Sie liefen fast eine Stunde, bevor sie merkten, dass ihnen nichts bekannt vorkam.
 Kamran looked at his phone: the battery was low, and there was no signal.	کامران گوشی‌اش را نگاه کرد: شارژش کم بود و آنتن هم نداشت.	Kamran sah auf sein Handy: Der Akku war fast leer, und es gab keinen Empfang.
-? Why did they choose that Saturday?	The forecast promised sunshine	It was Shirin’s birthday	The train was cheap
+? Why did they choose that Saturday?	The forecast promised sunshine	It was Shirin’s birthday that weekend	Train tickets were cheaper that day
 ? What happened around two o’clock?	Clouds and fog came	They lost their bags	They missed the bus
-? Why couldn’t Kamran use his phone?	No signal and a low battery	He left it on the train	It fell into the lake
+? Why couldn’t Kamran use his phone?	No signal and a low battery	He had left it at home	The rain had damaged it
 ==
 Shirin tried not to panic.	شیرین سعی کرد خودش را نبازد.	Shirin versuchte, nicht in Panik zu geraten.
 “Let’s stay calm and think,” she said.	گفت: «بیا خونسرد باشیم و فکر کنیم.»	„Lass uns ruhig bleiben und nachdenken“, sagte sie.
@@ -1650,9 +1650,9 @@ On the train home, Kamran looked at the photos from the morning.	در قطار �
 “No,” said Shirin. “It was a good day. We met Margaret.”	شیرین گفت: «نه، روز خوبی بود. با مارگارت آشنا شدیم.»	„Nein“, sagte Shirin. „Es war ein guter Tag. Wir haben Margaret kennengelernt.“
 The following week they sent her a thank-you card and a box of Persian sweets.	هفته‌ی بعد برایش یک کارت تشکر و یک جعبه شیرینی ایرانی فرستادند.	In der folgenden Woche schickten sie ihr eine Dankeskarte und eine Schachtel persische Süßigkeiten.
 They also bought two proper waterproof jackets and a paper map for their next trip.	برای سفر بعدی هم دو کاپشن ضدآب درست‌وحسابی و یک نقشه‌ی کاغذی خریدند.	Für ihren nächsten Ausflug kauften sie außerdem zwei richtige wasserdichte Jacken und eine Landkarte.
-? How did Margaret help them?	She took them home and found a lift	She called the police	She gave them her phone
-? Why were they lost?	They took the wrong path in the fog	They had taken the wrong bus	Their map was old
-? What did they buy after the trip?	Waterproof jackets and a map	A new phone	A walking stick
+? How did Margaret help them?	She took them home and found a lift	She walked with them to their village	She let them stay for the night
+? Why were they lost?	They took the wrong path in the fog	They got off the bus at the wrong village	They followed another group of walkers
+? What did they buy after the trip?	Waterproof jackets and a map	A walking stick and a flask	A phone with a better battery
 
 # Volunteering at the food bank | B1 | کار داوطلبانه در بانک غذا | Ehrenamtlich bei der Tafel
 * volunteer	داوطلب	der Ehrenamtliche
@@ -1683,14 +1683,14 @@ In the second week, Linda asked her to help at the front tables, where people ca
 Most of them had a voucher from a doctor, a social worker or another support service.	بیشترشان حواله‌ای از پزشک، مددکار اجتماعی یا یک مرکز حمایتی دیگر داشتند.	Die meisten hatten einen Berechtigungsschein von einem Arzt, einer Sozialarbeiterin oder einer anderen Beratungsstelle.
 Linda explained the most important rule: “Everybody who comes here is treated with respect.”	لیندا مهم‌ترین قانون را توضیح داد: «با هر کس که اینجا می‌آید، با احترام رفتار می‌کنیم.»	Linda erklärte die wichtigste Regel: „Jeder, der hierherkommt, wird mit Respekt behandelt.“
 “We offer a cup of tea and a chat, not just a bag of food.”	«ما فقط یک کیسه غذا دست مردم نمی‌دهیم؛ برایشان چای می‌ریزیم و با آن‌ها گپ می‌زنیم.»	„Wir bieten eine Tasse Tee und ein Gespräch an, nicht nur eine Tüte Lebensmittel.“
-? Why did Sima want to volunteer?	People had once helped her family	She needed a job	Her children asked her to
-? What was her job on the first shift?	Sorting donations in the storeroom	Cooking lunch	Driving the van
-? What was Linda’s most important rule?	Treat everybody with respect	Work as fast as possible	Don’t talk to visitors
+? Why did Sima want to volunteer?	People had once helped her family	She wanted to find a job in Glasgow	Her youngest child had asked her to
+? What was her job on the first shift?	Sorting donations in the storeroom	Making tea in the small kitchen	Giving food to the visitors
+? What was Linda’s most important rule?	Treat everybody with respect	Never give food without a voucher	Don’t ask people for their names
 ==
 On Sima’s first morning at the front, a man in a smart coat stood near the door for a long time.	اولین صبحی که سیما سر میزهای جلو بود، مردی با پالتوی شیک مدت زیادی کنار در ایستاد.	An Simas erstem Vormittag vorne stand ein Mann in einem eleganten Mantel lange an der Tür.
 He looked embarrassed and did not want to sit down.	خجالت‌زده به نظر می‌رسید و نمی‌خواست بنشیند.	Er wirkte verlegen und wollte sich nicht setzen.
 Sima brought him a cup of tea and asked if he took sugar.	سیما برایش یک فنجان چای آورد و پرسید شکر می‌خواهد یا نه.	Sima brachte ihm eine Tasse Tee und fragte, ob er Zucker nehme.
-Slowly he began to talk.	کم‌کم سر صحبت را باز کرد.	Langsam fing er an zu erzählen.
+Slowly he began to talk.	مرد کم‌کم سر صحبت را باز کرد.	Langsam fing er an zu erzählen.
 He had lost his job in a warehouse two months earlier, and his benefits had not started yet.	دو ماه پیش کارش را در یک انبار از دست داده بود و پرداخت کمک‌هزینه‌ی دولتی‌اش هنوز شروع نشده بود.	Er hatte vor zwei Monaten seine Stelle in einem Lager verloren, und seine Sozialleistungen waren noch nicht angelaufen.
 “I never thought I’d need a place like this,” he said quietly.	آرام گفت: «هیچ‌وقت فکر نمی‌کردم به چنین جایی احتیاج پیدا کنم.»	„Ich hätte nie gedacht, dass ich so einen Ort einmal brauchen würde“, sagte er leise.
 
@@ -1715,9 +1715,9 @@ Inside Sima’s card she had written: “Thank you for your kindness and your cu
 She put the card on her fridge at home.	سیما در خانه کارت را به در یخچال چسباند.	Sie hängte die Karte zu Hause an den Kühlschrank.
 Sima knew that the food bank could not solve every problem.	می‌دانست که بانک غذا نمی‌تواند همه‌ی مشکلات را حل کند.	Sima wusste, dass die Tafel nicht jedes Problem lösen konnte.
 But a small act of kindness could make a hard day a little easier, just as it once had for her.	اما یک محبت کوچک می‌توانست روزی سخت را کمی آسان‌تر کند، همان‌طور که زمانی برای خود او آسان‌تر کرده بود.	Aber eine kleine freundliche Geste konnte einen schweren Tag etwas leichter machen, so wie es einmal bei ihr gewesen war.
-? How did Sima help the man in the smart coat?	She listened and shared her story	She gave him money	She found him a job
-? What did Sima do when she recognised the mother?	She treated her like everyone else	She told other parents	She pretended not to see her
-? Why was December so busy?	High heating bills brought more families	The food bank was closing	Many volunteers were away
+? How did Sima help the man in the smart coat?	She listened and shared her story	She gave him more food than usual	She asked him many questions about his job
+? What did Sima do when she recognised the mother?	She treated her like everyone else	She asked Linda to serve her instead	She pretended not to see her
+? Why was December so busy?	High heating bills brought more families	Fewer people gave food at Christmas	The church gave a Christmas party
 
 # The cancelled train | B1 | قطار لغوشده | Der ausgefallene Zug
 * platform	سکو	der Bahnsteig
@@ -1750,8 +1750,8 @@ The only free seat was next to an elderly woman with a large tartan suitcase.	ت
 “Is anyone sitting here?” Sara asked.	سارا پرسید: «اینجا جای کسی است؟»	„Sitzt hier jemand?“, fragte Sara.
 “Only you, dear,” the woman said, and moved her handbag.	زن گفت: «فقط جای شما، عزیزم» و کیف‌دستی‌اش را کنار کشید.	„Nur Sie, meine Liebe“, sagte die Frau und nahm ihre Handtasche weg.
 Her name was Margaret, and she was travelling to Liverpool to see her first great-grandchild.	اسمش مارگارت بود و داشت به لیورپول می‌رفت تا اولین نتیجه‌اش را ببیند.	Sie hieß Margaret und war auf dem Weg nach Liverpool, um ihr erstes Urenkelkind zu sehen.
-? Why was Sara’s train cancelled?	A tree had fallen onto the line	The driver was ill	There was a strike
-? What did the man at the ticket office offer her?	A replacement bus in the morning	A free hotel room	A taxi to Manchester
+? Why was Sara’s train cancelled?	A tree had fallen onto the line	The driver was ill in Edinburgh	The train had a technical problem
+? What did the man at the ticket office offer her?	A replacement bus in the morning	A room in a hotel near the station	A taxi to Manchester
 ? Why couldn’t Sara stay in a hotel?	They were all full	They were too expensive	She had lost her bank card
 ==
 At first Sara only wanted to sleep, but it was impossible on the hard plastic seats.	اول سارا فقط می‌خواست بخوابد، اما روی آن صندلی‌های پلاستیکی سفت نمی‌شد.	Zuerst wollte Sara nur schlafen, aber auf den harten Plastiksitzen war das unmöglich.
@@ -1782,7 +1782,7 @@ It showed Margaret holding a tiny baby, and next to them, on the table, was an e
 Underneath she had written: “Best delayed train ever. Next time, the tea is on you!”	زیرش نوشته بود: «تا حالا هیچ قطاری به این خوبی تأخیر نداشته. دفعه‌ی بعد چای مهمان توام!»	Darunter hatte sie geschrieben: „Bester verspäteter Zug aller Zeiten. Nächstes Mal geht der Tee auf dich!“
 ? What did Margaret take out of her suitcase?	Tea, biscuits and cake	A blanket and a pillow	A newspaper and a book
 ? What was Margaret’s late husband’s job?	He was a train driver	He was a baker	He worked in a ticket office
-? What did Sara receive a week later?	Some money back and a photo from Margaret	A free first-class ticket	A letter from Margaret’s grandson
+? What did Sara receive a week later?	Some money back and a photo from Margaret	A free ticket and a letter from the station	A box of sweets from Margaret’s family
 
 # A night in A&E | B1 | یک شب در اورژانس | Eine Nacht in der Notaufnahme
 * A&E	اورژانس بیمارستان	die Notaufnahme
@@ -1809,8 +1809,8 @@ After several questions, the adviser told them to go to A&E, because the cut pro
 Leila sent a quick message to their friends: “Small emergency. Please come anyway – our neighbour Sue will let you in!”	لیلا پیام کوتاهی به دوستانشان فرستاد: «یک مشکل کوچک پیش آمده، ولی شما حتماً بیایید. سو، همسایه‌مان، در را برایتان باز می‌کند!»	Leila schickte ihren Freunden schnell eine Nachricht: „Kleiner Notfall. Kommt bitte trotzdem – unsere Nachbarin Sue lässt euch rein!“
 Then she called a taxi, because Hamid was in no state to drive.	بعد تاکسی گرفت، چون حمید با آن حال نمی‌توانست رانندگی کند.	Dann rief sie ein Taxi, denn Hamid war nicht in der Lage zu fahren.
 In the taxi he was pale and unusually quiet, which worried her more than the blood.	در تاکسی رنگ حمید پریده بود و برخلاف همیشه ساکت بود و همین لیلا را بیشتر از خون نگران می‌کرد.	Im Taxi war er blass und ungewöhnlich still, was ihr mehr Sorgen machte als das Blut.
-? Why was Hamid cutting a watermelon?	It was for Yalda night	It was his birthday	He was hungry
-? What did Leila do first?	She wrapped a towel around the cut	She called an ambulance	She drove him to hospital
+? Why was Hamid cutting a watermelon?	It was for Yalda night	It was for his birthday party	The guests had asked for it
+? What did Leila do first?	She wrapped a towel around the cut	She called a taxi to the hospital	She asked the neighbour for help
 ? What did the 111 adviser tell them?	To go to A&E	To wait until the morning	To put a plaster on it
 ==
 The waiting room at A&E was full.	سالن انتظار اورژانس پر بود.	Der Wartebereich der Notaufnahme war voll.
@@ -1840,8 +1840,8 @@ Hamid and Leila sat down and ate it together, in the middle of the longest night
 The next day, Leila bought a first aid kit.	روز بعد، لیلا یک جعبه‌ی کمک‌های اولیه خرید.	Am nächsten Tag kaufte Leila einen Verbandskasten.
 And Hamid now has a small scar, which he proudly shows to everyone.	حمید هم حالا جای زخم کوچکی دارد که با افتخار به همه نشان می‌دهد.	Und Hamid hat jetzt eine kleine Narbe, die er stolz allen zeigt.
 ? Why did Hamid have to wait so long?	More serious patients were seen first	The doctor was on holiday	He had arrived without an appointment
-? What did the doctor do?	She put in stitches and gave him a jab	She sent him home without treatment	She only gave him a plaster
-? What did they find when they got home?	A clean kitchen and a piece of watermelon	Their guests still eating	A broken window
+? What did the doctor do?	She put in stitches and gave him a jab	She put on a new bandage and sent him home	She told him to go to another hospital
+? What did they find when they got home?	A clean kitchen and a piece of watermelon	Their guests still eating in the living room	Dirty dishes and an empty table
 
 # Reading between the lines | B1 | حرف‌های ناگفته | Zwischen den Zeilen lesen
 * manager	مدیر؛ سرپرست	die Chefin / der Chef
@@ -1876,7 +1876,7 @@ On Thursday morning, Fiona came back. “Have you finished the Leeds invoices? T
 Arash stared at her. He had not even opened them.	آرش مات نگاهش کرد. حتی بازشان هم نکرده بود.	Arash starrte sie an. Er hatte sie noch nicht einmal geöffnet.
 ? What did Arash think when Fiona said she would “bear it in mind”?	That she loved his idea	That she didn’t understand it	That she wanted a meeting at once
 ? When did Arash plan to look at the invoices?	The following week	Immediately	On Tuesday evening
-? Why was Fiona worried on Thursday?	The director needed the invoices by lunchtime	Arash had made a mistake in them	The Leeds office had closed
+? Why was Fiona worried on Thursday?	The director needed the invoices by lunchtime	Arash had sent the wrong invoices to Leeds	The director had complained about Arash
 ==
 Arash worked through his lunch break and finished the invoices just in time, but he felt embarrassed and confused.	آرش وقت ناهار هم کار کرد و فاکتورها را درست سر وقت تمام کرد، اما هم خجالت‌زده بود و هم گیج.	Arash arbeitete die Mittagspause durch und wurde gerade noch rechtzeitig mit den Rechnungen fertig, aber er war verlegen und verwirrt.
 “She said there was no rush,” he told his colleague Priya in the kitchen afterwards.	بعداً در آشپزخانه‌ی شرکت به همکارش پریا گفت: «خودش گفت عجله‌ای نیست.»	„Sie hat doch gesagt, es eilt nicht“, sagte er danach in der Küche zu seiner Kollegin Priya.
@@ -1905,8 +1905,8 @@ Arash, in return, explained taarof to his colleagues at the office Christmas lun
 When he offered Priya the last mince pie three times and she refused it three times, everybody laughed.	وقتی آرش آخرین شیرینی کریسمسی را سه بار به پریا تعارف کرد و پریا هر سه بار گفت نه، همه خندیدند.	Als er Priya dreimal das letzte Mince Pie anbot und sie es dreimal ablehnte, lachten alle.
 “See?” said Arash. “Now you’re speaking Persian.”	آرش گفت: «دیدید؟ حالا دارید فارسی حرف می‌زنید.»	„Seht ihr?“, sagte Arash. „Jetzt sprecht ihr Persisch.“
 ? According to Priya, what does “no rush” often mean?	Today, if possible	Next month	It isn’t important at all
-? What did Arash ask Fiona for?	A deadline for each task	A higher salary	A different manager
-? What happened to Arash’s plan in the end?	Fiona decided to try part of it	Fiona threw it away	The director rejected it
+? What did Arash ask Fiona for?	A deadline for each task	Less work at the end of the month	A course in English
+? What happened to Arash’s plan in the end?	Fiona decided to try part of it	Fiona forgot it a second time	The director liked it but said no
 
 # The chess set at the charity shop | B1 | یک دست شطرنج در فروشگاه خیریه | Das Schachspiel im Wohltätigkeitsladen
 * charity shop	فروشگاه خیریه	der Wohltätigkeitsladen
@@ -1937,9 +1937,9 @@ She was pale and close to tears.	رنگش پریده بود و نزدیک بود
 “My son brought you a box this morning,” she said. “There was a chess set in it, but it wasn’t supposed to be there. It was my husband’s.”	گفت: «پسرم امروز صبح یک جعبه برایتان آورد. یک شطرنج هم تویش بود که قرار نبود بدهیم. مال شوهرم بود.»	„Mein Sohn hat Ihnen heute Morgen einen Karton gebracht“, sagte sie. „Da war ein Schachspiel drin, aber das sollte gar nicht dabei sein. Es gehörte meinem Mann.“
 Her husband had died in the spring, and her son had been helping her to clear out the house.	شوهرش بهار فوت کرده بود و پسرش داشت کمکش می‌کرد خانه را خالی کند.	Ihr Mann war im Frühjahr gestorben, und ihr Sohn half ihr, das Haus auszuräumen.
 He had taken the wrong box by mistake.	پسرش اشتباهی جعبه‌ی دیگری را برداشته بود.	Er hatte aus Versehen den falschen Karton mitgenommen.
-? Why did Parisa start volunteering?	To practise English and get work experience	To earn some money	To find a cheap chess set
-? What did Parisa do with the chess set?	She checked the pieces and put it in the window	She bought it for her father	She threw it away
-? Why was the elderly woman upset?	Her late husband’s chess set had been given away by mistake	She had lost her purse in the shop	The shop had refused her donation
+? Why did Parisa start volunteering?	To practise English and get work experience	To earn some money for her family	To meet people who play chess
+? What did Parisa do with the chess set?	She checked the pieces and put it in the window	She kept it in the back room for a friend	She gave it back to the woman’s son
+? Why was the elderly woman upset?	Her late husband’s chess set had been given away by mistake	The shop had sold her husband’s chess set for too little money	Her son had lost some of the chess pieces
 ==
 Parisa felt terrible.	پریسا خیلی ناراحت شد.	Parisa fühlte sich schrecklich.
 The woman, whose name was Mrs Davies, explained that her husband had played chess with their grandson every Sunday.	زن که اسمش خانم دیویس بود، توضیح داد که شوهرش هر یکشنبه با نوه‌شان شطرنج بازی می‌کرده است.	Die Frau, die Mrs Davies hieß, erklärte, dass ihr Mann jeden Sonntag mit ihrem Enkel Schach gespielt hatte.
@@ -1966,9 +1966,9 @@ When she saw it, she held it against her chest and could not speak for a while.	
 A week later, a card arrived for “the girl who plays chess”.	یک هفته بعد کارتی رسید برای «دختری که شطرنج بازی می‌کند».	Eine Woche später kam eine Karte für „das Mädchen, das Schach spielt“.
 In it, Mrs Davies invited Parisa and Tom to her house on Boxing Day to play against her grandson.	خانم دیویس در این کارت، پریسا و تام را برای روز بعد از کریسمس به خانه‌اش دعوت کرده بود تا با نوه‌اش شطرنج بازی کنند.	Darin lud Mrs Davies Parisa und Tom für den zweiten Weihnachtsfeiertag zu sich nach Hause ein, um gegen ihren Enkel zu spielen.
 Parisa lost both of her games, but she had never enjoyed losing so much.	پریسا هر دو بازی را باخت، اما هیچ‌وقت از باختن این‌قدر لذت نبرده بود.	Parisa verlor beide Partien, aber sie hatte noch nie so gern verloren.
-? Who had made the chess pieces?	Mrs Davies’s late husband	Her grandson	A shop in Cardiff
-? How did Parisa find the buyer?	She remembered the chess club on his hoodie	She found his name on the receipt	Gwen knew where he lived
-? What did Tom do with his money?	He let the shop keep it as a donation	He asked for it back	He gave it to Mrs Davies
+? Who had made the chess pieces?	Mrs Davies’s late husband	A member of the chess club	Tom’s grandad
+? How did Parisa find the buyer?	She remembered the chess club on his hoodie	She found his full name on the receipt	Gwen knew him from the pub near the castle
+? What did Tom do with his money?	He let the shop keep it as a donation	He took it back after the game	He used it to buy a new chess set
 
 # The box in the loft | B1 | جعبه‌ای در زیرشیروانی | Die Dose auf dem Dachboden
 * loft	زیرشیروانی	der Dachboden
@@ -1987,7 +1987,7 @@ The previous owner had been an old man who had lived there all his life.	صاح�
 One rainy Saturday in March, Babak decided to insulate the loft.	شنبه‌ای بارانی در ماه مارس بود که بابک تصمیم گرفت زیرشیروانی را عایق‌کاری کند.	An einem regnerischen Samstag im März beschloss Babak, den Dachboden zu dämmen.
 He climbed up the ladder with a torch and began to move the dusty boards.	با یک چراغ‌قوه از نردبان بالا رفت و شروع کرد به جابه‌جا کردن تخته‌های خاک‌گرفته.	Er stieg mit einer Taschenlampe die Leiter hinauf und begann, die staubigen Bretter zu verschieben.
 Under one of them, in the corner near the chimney, he found a small metal box.	زیر یکی از آن‌ها، در گوشه‌ای نزدیک دودکش، جعبه‌ی فلزی کوچکی پیدا کرد.	Unter einem davon, in der Ecke neben dem Schornstein, fand er eine kleine Blechdose.
-It was rusty, and the lid was difficult to open.	زنگ زده بود و درش به سختی باز می‌شد.	Sie war rostig, und der Deckel ließ sich schwer öffnen.
+It was rusty, and the lid was difficult to open.	زنگ زده بود و درش به‌سختی باز می‌شد.	Sie war rostig, und der Deckel ließ sich schwer öffnen.
 “Shirin!” he shouted. “Come and see this!”	داد زد: «شیرین! بیا این را ببین!»	„Shirin!“, rief er. „Komm und sieh dir das an!“
 
 Inside the box there were about thirty letters, tied together with a faded blue ribbon.	توی جعبه حدود سی نامه بود که با یک روبان آبیِ رنگ‌ورورفته به هم بسته شده بودند.	In der Dose lagen etwa dreißig Briefe, zusammengebunden mit einem verblichenen blauen Band.
@@ -2001,8 +2001,8 @@ But most of all he wrote about Edith, and about the life they would have togethe
 The last letter, from June 1944, ended with the words: “Keep the box safe until I come home.”	آخرین نامه، مال ژوئن ۱۹۴۴، با این جمله تمام می‌شد: «جعبه را خوب نگه دار تا به خانه برگردم.»	Der letzte Brief vom Juni 1944 endete mit den Worten: „Bewahr die Dose gut auf, bis ich nach Hause komme.“
 Shirin looked at Babak. “Did he come home?” she asked.	شیرین به بابک نگاه کرد و پرسید: «یعنی به خانه برگشت؟»	Shirin sah Babak an. „Ist er nach Hause gekommen?“, fragte sie.
 ? Why did Babak go up into the loft?	To insulate it	To look for old letters	To repair the chimney
-? What was in the metal box?	Letters, a photo and a pressed flower	Money and jewellery	Old tools
-? Who wrote the letters?	A soldier called Jack	The previous owner	Edith’s father
+? What was in the metal box?	Letters, a photo and a pressed flower	Jack’s uniform and his medals	A few old coins and a map of the house
+? Who wrote the letters?	A soldier called Jack	Edith’s brother in the army	The previous owner
 ==
 They could not stop thinking about Jack and Edith.	فکر جک و ایدیث از سرشان بیرون نمی‌رفت.	Sie konnten nicht aufhören, an Jack und Edith zu denken.
 Shirin, who was a librarian, knew where to start.	شیرین که کتابدار بود، می‌دانست از کجا شروع کند.	Shirin, die Bibliothekarin war, wusste, wo sie anfangen sollte.
@@ -2070,9 +2070,9 @@ His back hurt, but slowly the plot began to look like a garden.	کمرش درد 
 Then he planted the seeds that his sister had sent him from Iran: coriander, dill, fenugreek, basil and chives.	بعد بذرهایی را کاشت که خواهرش از ایران برایش فرستاده بود: گشنیز، شوید، شنبلیله، ریحان و تره.	Dann säte er die Samen, die seine Schwester ihm aus dem Iran geschickt hatte: Koriander, Dill, Bockshornklee, Basilikum und Schnittlauch.
 Brian watched from the other side of the path and shook his head.	برایان از آن طرف راه تماشا می‌کرد و سرش را تکان می‌داد.	Brian sah von der anderen Seite des Weges zu und schüttelte den Kopf.
 “Herbs? You need proper vegetables,” he said.	گفت: «سبزی خوردن؟ باید محصول درست‌وحسابی بکارید.»	„Kräuter? Sie brauchen richtiges Gemüse“, sagte er.
-? How long had Mr Rostami waited for an allotment?	Almost four years	Six weeks	Forty-one years
-? What was plot 27 like when he got it?	Covered in weeds and rubbish	Full of vegetables	Brand new, with a new shed
-? What did Brian think of the herbs?	He thought proper vegetables were better	He loved them	He wanted some of the seeds
+? How long had Mr Rostami waited for an allotment?	Almost four years	About six weeks	Forty-one years
+? What was plot 27 like when he got it?	Covered in weeds and rubbish	Tidy, with straight rows of vegetables	Empty, with a new shed
+? What did Brian think of the herbs?	He thought proper vegetables were better	He was curious and wanted some of the seeds	He thought they were difficult to grow
 ==
 The summer was wet, and soon the slugs arrived.	تابستان بارانی بود و طولی نکشید که سروکله‌ی حلزون‌ها پیدا شد.	Der Sommer war nass, und bald kamen die Nacktschnecken.
 One morning Mr Rostami found that half of his young basil plants had been eaten overnight.	یک روز صبح آقای رستمی دید که حلزون‌ها شبانه نصف بوته‌های جوان ریحانش را خورده‌اند.	Eines Morgens stellte Mr Rostami fest, dass die Hälfte seiner jungen Basilikumpflanzen über Nacht aufgefressen worden war.
@@ -2098,8 +2098,8 @@ Brian won first prize for his onions, as he did almost every year.	برایان 
 But this year the judges created a new category, “Something Different”, and the winner was plot 27 with a basket of Persian herbs.	اما آن سال داورها بخش تازه‌ای به اسم «چیزی متفاوت» درست کردند و برنده‌اش قطعه‌ی ۲۷ بود، با یک سبد سبزی ایرانی.	Aber in diesem Jahr schufen die Preisrichter eine neue Kategorie, „Etwas anderes“, und der Gewinner war Parzelle 27 mit einem Korb persischer Kräuter.
 Brian clapped louder than anyone.	برایان از همه محکم‌تر دست زد.	Brian klatschte lauter als alle anderen.
 “Not bad for a beginner,” he said, and this time he was smiling.	گفت: «برای یک تازه‌کار بد نیست» و این بار لبخند می‌زد.	„Nicht schlecht für einen Anfänger“, sagte er, und diesmal lächelte er.
-? How did Brian help with the slugs?	He brought eggshells and showed him a trap	He bought him new plants	He gave him some poison
-? Why did Brian spend so much time at the allotment?	He didn’t want to sit in an empty house	He sold his vegetables at the market	He worked there as a gardener
+? How did Brian help with the slugs?	He brought eggshells and showed him a trap	He gave him some of his own basil plants	He told him to use poison
+? Why did Brian spend so much time at the allotment?	He didn’t want to sit in an empty house	He wanted to win first prize every year	He looked after his neighbours’ plots
 ? What did Mr Rostami win at the show?	A prize in a new category	First prize for onions	A prize for the best potatoes
 
 # Getting my qualifications recognised | B2 | به رسمیت شناخته شدن مدرکم | Die Anerkennung meiner Abschlüsse
@@ -2129,9 +2129,9 @@ I remember sitting on the bus home, staring out of the window at the grey hills 
 My wife, Simin, was more practical than me.	همسرم، سیمین، از من واقع‌بین‌تر بود.	Meine Frau Simin war pragmatischer als ich.
 “It’s half a point,” she said.	گفت: «فقط نیم نمره کم آورده‌ای.»	„Es ist ein halber Punkt“, sagte sie.
 “It isn’t a wall, it’s a step.”	«این دیوار نیست، یک پله است.»	„Das ist keine Mauer, das ist eine Stufe.“
-? Where did the narrator work in Iran?	In a hospital emergency department	In a private clinic in Tehran	At a university in Sheffield
+? Where did the narrator work in Iran?	In a hospital emergency department	In a private clinic in Tehran	At the university hospital in Isfahan
 ? Why was his first English test result useless?	His writing score was too low	He missed the speaking test	The GMC had changed the rules
-? How did Simin see the problem?	As a small step to overcome	As a reason to go home	As the end of his career
+? How did Simin see the problem?	As a small step to overcome	As proof that he needed a different job	As bad luck on the day of the test
 ==
 I took a writing course at the local college and practised every evening after my shifts in a warehouse.	در کالج محلی در یک دوره‌ی نگارش شرکت کردم و هر شب بعد از شیفتم در انبار تمرین می‌کردم.	Ich besuchte einen Schreibkurs am örtlichen College und übte jeden Abend nach meinen Schichten in einem Lager.
 On the second attempt I passed, and a few months later I also passed PLAB 1, the written exam, by a comfortable margin.	بار دوم قبول شدم و چند ماه بعد امتحان کتبی، یعنی PLAB 1، را هم با نمره‌ای خیلی بالاتر از حد قبولی پشت سر گذاشتم.	Beim zweiten Versuch bestand ich, und ein paar Monate später bestand ich auch PLAB 1, die schriftliche Prüfung, mit deutlichem Abstand.
@@ -2152,9 +2152,9 @@ Then Farhad, an Iranian doctor who had gone through the same process, invited me
 “Everyone thinks the exam is about medicine,” he said.	گفت: «همه خیال می‌کنند موضوع این امتحان پزشکی است.»	„Alle denken, in der Prüfung geht es um Medizin“, sagte er.
 “It’s really about listening.”	«ولی اصل کار گوش دادن است.»	„In Wirklichkeit geht es ums Zuhören.“
 He admitted that he had failed PLAB 2 too, and that today he was a senior doctor in a hospital in Leeds.	اعتراف کرد که خودش هم در PLAB 2 رد شده بود و حالا پزشک ارشد یک بیمارستان در لیدز است.	Er gab zu, dass er auch bei PLAB 2 durchgefallen war und heute Oberarzt in einem Krankenhaus in Leeds ist.
-? What does PLAB 2 test apart from medical knowledge?	Communication with patients	Speed of writing	Knowledge of British law
-? What did the feedback criticise?	He ignored the patient’s concerns	He made a wrong diagnosis	He arrived late
-? Why did Farhad’s story help?	He had failed and still succeeded	He offered him a job	He knew the examiners
+? What does PLAB 2 test apart from medical knowledge?	Communication with patients	Working quickly under pressure	Knowledge of the British health system
+? What did the feedback criticise?	He ignored the patient’s concerns	He explained too many options	He gave the wrong medicine to an actor
+? Why did Farhad’s story help?	He had failed and still succeeded	He had passed without much preparation	He had helped to write the exam
 ==
 Farhad helped me make a plan, and for once I wrote it down instead of keeping it in my head.	فرهاد کمکم کرد برنامه‌ریزی کنم و من این بار به جای اینکه برنامه را فقط در ذهنم نگه دارم، روی کاغذ آوردمش.	Farhad half mir, einen Plan zu machen, und ausnahmsweise schrieb ich ihn auf, statt ihn nur im Kopf zu behalten.
 First, I would practise consultations twice a week with two other doctors preparing for the same exam.	اول اینکه هفته‌ای دو بار با دو پزشک دیگر که برای همین امتحان آماده می‌شدند، گفت‌وگو با بیمار را تمرین کنم.	Erstens wollte ich zweimal pro Woche mit zwei anderen Ärzten, die sich auf dieselbe Prüfung vorbereiteten, Patientengespräche üben.
@@ -2173,8 +2173,8 @@ I may have to start at a lower level than I worked at in Iran, and I have accept
 Simin has already bought a box of sweets for the day I sign my first contract.	سیمین از همین حالا برای روزی که اولین قراردادم را امضا کنم، یک جعبه شیرینی خریده است.	Simin hat schon eine Schachtel Süßigkeiten für den Tag gekauft, an dem ich meinen ersten Vertrag unterschreibe.
 When people ask me whether it was worth it, I tell them the truth.	وقتی کسی از من می‌پرسد ارزشش را داشت یا نه، راستش را می‌گویم.	Wenn mich Leute fragen, ob es sich gelohnt hat, sage ich ihnen die Wahrheit.
 The process took far longer than I had expected, but it made me a better doctor.	این مسیر خیلی بیشتر از آنچه انتظار داشتم طول کشید، اما از من پزشک بهتری ساخت.	Das Verfahren hat viel länger gedauert, als ich erwartet hatte, aber es hat mich zu einem besseren Arzt gemacht.
-? How did the narrator get a clinical attachment?	He sent many emails to hospitals	Farhad gave him a job	The GMC organised it for him
-? What did he learn from the junior doctors?	To ask patients about their worries	To work faster on the wards	To give clearer instructions
+? How did the narrator get a clinical attachment?	He sent many emails to hospitals	Farhad recommended him to his hospital	The GMC organised it for him
+? What did he learn from the junior doctors?	To ask patients about their worries	To give patients clearer instructions	To write letters with Latin phrases
 ? How does he feel about starting at a lower level?	He has accepted it	He refuses to do it	He is very angry about it
 
 # Starting a small business | B2 | راه‌اندازی یک کسب‌وکار کوچک | Ein kleines Unternehmen gründen
@@ -2203,7 +2203,7 @@ The answer was about eight hundred pounds, which was not much, but it was enough
 “If it doesn’t work, at least you’ll know,” Kourosh said.	کوروش گفت: «اگر هم نگرفت، لااقل تکلیفت روشن می‌شود.»	„Wenn es nicht klappt, weißt du es wenigstens“, sagte Kourosh.
 Ladan realised that this was exactly what she was afraid of.	لادن فهمید که دقیقاً از همین می‌ترسد.	Ladan wurde klar, dass sie genau davor Angst hatte.
 ? What happened to Ladan’s job at the school?	It was cut	She left to start a business	She got a promotion
-? Why was Kourosh worried?	Friends had lost money on restaurants	He didn’t like Persian baking	The market was too far away
+? Why was Kourosh worried?	Friends had lost money on restaurants	He thought their kitchen was too small to bake in	Ladan had already lost her savings once
 ? How much money were they ready to risk?	About eight hundred pounds	All their savings	About eight thousand pounds
 ==
 The paperwork turned out to be less frightening than she had imagined, but there was more of it.	کاغذبازی آن‌قدر که لادن فکر می‌کرد ترسناک نبود، ولی از آنچه فکر می‌کرد بیشتر بود.	Der Papierkram war weniger beängstigend, als sie gedacht hatte, aber es war mehr davon.
@@ -2225,7 +2225,7 @@ She knew that a single mistake could make a child seriously ill, so she checked 
 Kourosh, who worked in IT, designed the labels on his laptop and printed them at the kitchen table late at night.	کوروش که در فناوری اطلاعات کار می‌کرد، برچسب‌ها را با لپ‌تاپش طراحی و آخر شب‌ها پشت میز آشپزخانه چاپ می‌کرد.	Kourosh, der in der IT arbeitete, gestaltete die Etiketten auf seinem Laptop und druckte sie spätabends am Küchentisch aus.
 Finally she bought public liability insurance, which the market required, and paid forty pounds for her first pitch.	در آخر بیمه‌ی مسئولیت مدنی خرید که شرط بازار بود، و چهل پوند هم برای جای اولین غرفه‌اش داد.	Schließlich schloss sie eine Haftpflichtversicherung ab, die der Markt verlangte, und zahlte vierzig Pfund für ihren ersten Standplatz.
 ? Why did the inspector mention the cat?	It must stay out of the kitchen	It was not allowed in the house	It had damaged the fridge
-? Why did Ladan check each recipe three times?	A mistake with allergens could be dangerous	The inspector told her to	She wanted to lower her costs
+? Why did Ladan check each recipe three times?	A mistake with allergens could be dangerous	The inspector had found a mistake on a label	She wanted to use cheaper ingredients
 ==
 On the first Saturday it rained from six in the morning, and the market was almost empty until ten.	شنبه‌ی اول از ساعت شش صبح باران می‌بارید و بازار تا ساعت ده تقریباً خالی بود.	Am ersten Samstag regnete es ab sechs Uhr morgens, und der Markt war bis zehn fast leer.
 Ladan stood behind her table of cakes, biscuits and baklava, smiling at people who walked past without looking.	لادن پشت میز کیک و شیرینی و باقلوایش ایستاده بود و به رهگذرهایی لبخند می‌زد که بدون نگاه کردن رد می‌شدند.	Ladan stand hinter ihrem Tisch mit Kuchen, Plätzchen und Baklava und lächelte Leute an, die vorbeigingen, ohne hinzusehen.
@@ -2244,9 +2244,9 @@ That evening, Ladan and Kourosh counted the money on the kitchen table, just as 
 After ingredients, packaging and the pitch fee, the profit was sixty-two pounds.	بعد از کم کردن پول مواد اولیه، بسته‌بندی و کرایه‌ی غرفه، شصت‌ودو پوند سود مانده بود.	Nach Abzug von Zutaten, Verpackung und Standgebühr blieb ein Gewinn von zweiundsechzig Pfund.
 It was hardly a fortune, but Kourosh was already drawing a sign for the next Saturday.	ثروتی نبود، اما کوروش همان موقع داشت تابلویی برای شنبه‌ی بعد می‌کشید.	Ein Vermögen war das kaum, aber Kourosh zeichnete schon ein Schild für den nächsten Samstag.
 She went to bed tired, but for the first time in months she was not worried about Monday.	لادن خسته به رختخواب رفت، اما بعد از ماه‌ها برای اولین بار نگران دوشنبه نبود.	Sie ging müde ins Bett, aber zum ersten Mal seit Monaten machte sie sich keine Sorgen wegen des Montags.
-? What helped Ladan sell more on the first day?	Offering small pieces to taste	A big sign from Kourosh	Lower prices in the afternoon
-? Who asked for Ladan’s phone number?	The owner of a café	The elderly man	The food inspector
-? How did Kourosh react to the first day?	He started preparing for next week	He wanted her to stop	He complained about the profit
+? What helped Ladan sell more on the first day?	Offering small pieces to taste	A bigger sign above the table	Lower prices in the afternoon
+? Who asked for Ladan’s phone number?	The owner of a café	The elderly man with grandchildren	A student from Kermanshah
+? How did Kourosh react to the first day?	He started preparing for next week	He said the profit was not worth the work	He advised her to try another market
 
 # The deposit dispute | B2 | اختلاف بر سر ودیعه | Der Streit um die Kaution
 * deposit	ودیعه، پول پیش	die Kaution
@@ -2270,11 +2270,11 @@ Laura gently took the laptop away from him.	لورا آرام لپ‌تاپ را
 
 “Let’s not argue with him,” she said.	گفت: «بیا با او جروبحث نکنیم.»	„Lass uns nicht mit ihm streiten“, sagte sie.
 “Let’s find out what our rights are first.”	«اول ببینیم چه حق و حقوقی داریم.»	„Lass uns erst herausfinden, welche Rechte wir haben.“
-That evening they read about deposits on a government website and on the pages of a housing charity.	همان شب در یک وبسایت دولتی و در سایت یک خیریه‌ی مسکن درباره‌ی ودیعه مطلب خواندند.	An diesem Abend lasen sie auf einer Regierungswebsite und auf den Seiten einer Wohnungshilfsorganisation über Kautionen.
+That evening they read about deposits on a government website and on the pages of a housing charity.	همان شب در یک وب‌سایت دولتی و در سایت یک خیریه‌ی مسکن درباره‌ی ودیعه مطلب خواندند.	An diesem Abend lasen sie auf einer Regierungswebsite und auf den Seiten einer Wohnungshilfsorganisation über Kautionen.
 They learned that in England a landlord must put a tenant’s deposit into a government-approved protection scheme within thirty days of receiving it.	فهمیدند که در انگلستان صاحب‌خانه باید ودیعه‌ی مستأجر را تا سی روز بعد از گرفتنش به یک صندوق حفاظت از ودیعه بسپارد که دولت تأییدش کرده باشد.	Sie erfuhren, dass ein Vermieter in England die Kaution eines Mieters innerhalb von dreißig Tagen nach Erhalt bei einem staatlich anerkannten Kautionsschutzsystem hinterlegen muss.
 They also learned that the landlord cannot simply decide to keep the money: if the tenant disagrees, the scheme offers a free service to settle the dispute.	این را هم فهمیدند که صاحب‌خانه نمی‌تواند سرخود پول را نگه دارد. اگر مستأجر قبول نداشته باشد، صندوق رایگان به اختلافشان رسیدگی می‌کند.	Außerdem erfuhren sie, dass der Vermieter das Geld nicht einfach behalten darf: Ist der Mieter nicht einverstanden, bietet das System einen kostenlosen Schlichtungsdienst an.
-? How did Nima and Laura leave the flat?	Cleaner than when they moved in	With some damage to the walls	Without cleaning the oven
-? What was strange about the landlord’s list of costs?	It equalled the deposit exactly	It included many photos	It was written in German
+? How did Nima and Laura leave the flat?	Cleaner than when they moved in	Clean, but with small holes in the walls	Just as they had found it
+? What was strange about the landlord’s list of costs?	It equalled the deposit exactly	It was higher than the deposit	It did not mention the carpet at all
 ? What did Laura want to do first?	Find out their rights	Write an angry reply	Call a lawyer immediately
 ==
 Laura searched through her emails and found a message from the start of the tenancy.	لورا ایمیل‌هایش را گشت و پیامی از اول دوره‌ی اجاره پیدا کرد.	Laura durchsuchte ihre E-Mails und fand eine Nachricht vom Beginn des Mietverhältnisses.
@@ -2295,8 +2295,8 @@ Nima wanted to add a few sharp comments about Mr Dawson, but Laura insisted that
 There was one thing, however, that they could not deny.	اما یک چیز را نمی‌توانستند انکار کنند.	Eine Sache konnten sie allerdings nicht leugnen.
 A kitchen drawer had broken a few months earlier, and they had never reported it.	چند ماه قبل یکی از کشوهای آشپزخانه شکسته بود و آن‌ها هیچ‌وقت به صاحب‌خانه خبر نداده بودند.	Eine Küchenschublade war ein paar Monate zuvor kaputtgegangen, und sie hatten das nie gemeldet.
 They decided to mention it themselves rather than wait for it to be discovered.	تصمیم گرفتند منتظر نمانند تا کسی پیدایش کند و خودشان موضوع را بگویند.	Sie beschlossen, es selbst zu erwähnen, statt abzuwarten, bis es entdeckt wurde.
-? Why did Nima feel relieved?	The deposit was protected by an approved scheme	Mr Dawson had apologised	The landlord sent the money back
-? What did the inventory say about the carpet?	It was already worn and stained	It was brand new	It was missing
+? Why did Nima feel relieved?	The deposit was protected by an approved scheme	Mr Dawson had not answered within thirty days	Laura had found the receipt for the carpets
+? What did the inventory say about the carpet?	It was already worn and stained	It had been cleaned professionally	It was almost new
 ? Why did they mention the broken drawer?	To be honest about the damage	Because the landlord found it	To get a bigger refund
 ==
 Mr Dawson had the chance to send his own evidence, and he did: three blurry photos of a carpet and a quote from a painter.	آقای داوسون هم می‌توانست مدارک خودش را بفرستد و فرستاد: سه عکس تار از یک موکت و پیش‌فاکتور یک نقاش ساختمان.	Herr Dawson hatte die Möglichkeit, eigene Beweise einzureichen, und er tat es: drei unscharfe Fotos von einem Teppich und einen Kostenvoranschlag von einem Maler.
@@ -2316,7 +2316,7 @@ When the money arrived in their account a few days later, Nima admitted that Lau
 An angry email would have made him feel better for ten minutes, but evidence had won the argument.	یک ایمیل تند شاید ده دقیقه دلش را خنک می‌کرد، اما آنچه دعوا را برد مدرک بود.	Eine wütende E-Mail hätte ihm zehn Minuten lang gutgetan, aber die Beweise hatten den Streit gewonnen.
 He even sent Mr Dawson a short, polite message to say that he hoped the next tenants would be happy there.	حتی پیامی کوتاه و مؤدبانه برای آقای داوسون فرستاد و نوشت امیدوار است مستأجرهای بعدی در آن خانه خوش باشند.	Er schickte Herrn Dawson sogar eine kurze, höfliche Nachricht und schrieb, er hoffe, die nächsten Mieter würden dort glücklich sein.
 In their new flat, the first thing they did, before unpacking a single box, was film every room.	در آپارتمان جدید، پیش از آنکه حتی یک جعبه را باز کنند، اول از همه‌ی اتاق‌ها فیلم گرفتند.	In ihrer neuen Wohnung war das Erste, was sie taten, noch bevor sie einen einzigen Karton auspackten, jedes Zimmer zu filmen.
-? Why were the landlord’s photos weak evidence?	They had no dates and showed other furniture	They were taken by Laura	They showed a clean carpet
+? Why were the landlord’s photos weak evidence?	They had no dates and showed other furniture	They had arrived after the deadline	They showed only the broken drawer
 ? What did the adjudicator decide about the carpet and walls?	They were normal wear and tear	The tenants had to pay for them	They needed a second inspection
 ? What did the couple do first in their new flat?	They filmed every room	They painted the walls	They unpacked all the boxes
 
@@ -2346,7 +2346,7 @@ He had worked for years to make a new life here, and Persian was one of the few 
 He spoke English fluently now, but he still counted, dreamed and lost his temper in Persian.	حالا انگلیسی را روان حرف می‌زد، اما هنوز به فارسی می‌شمرد، به فارسی خواب می‌دید و به فارسی از کوره درمی‌رفت.	Inzwischen sprach er fließend Englisch, aber er zählte, träumte und verlor die Beherrschung immer noch auf Persisch.
 Watching his son struggle to talk to his own grandmother felt to him like watching that last thing slowly disappear.	وقتی می‌دید پسرش برای حرف زدن با مادربزرگ خودش به زحمت می‌افتد، انگار می‌دید که این آخرین چیز هم کم‌کم از دست می‌رود.	Seinem Sohn zuzusehen, wie er sich abmühte, mit seiner eigenen Großmutter zu sprechen, fühlte sich für ihn an, als würde dieses letzte Stück langsam verschwinden.
 ? How did Dariush usually behave during the video calls?	He gave short answers and left	He told long stories in Persian	He refused to join at all
-? Why did Babak care so much about Persian?	It was something he had kept from home	He needed it for his job	He could not speak English
+? Why did Babak care so much about Persian?	It was something he had kept from home	He still found English too difficult	He wanted his son to live in Iran
 ? How did Dariush feel when he spoke Persian?	Slow and clumsy	Proud and confident	Bored and tired
 ==
 The argument finally broke out one Tuesday evening over dinner.	سرانجام یک سه‌شنبه شب سر شام کار به دعوا کشید.	Der Streit brach schließlich an einem Dienstagabend beim Abendessen aus.
@@ -2368,9 +2368,9 @@ Later that night, Negin knocked on Dariush’s door and sat on the edge of his b
 She told him something he had never known: when Babak first came to Britain, people at work had laughed at his English, and he had once cried in the car park after a meeting.	چیزی برایش تعریف کرد که او هیچ‌وقت نشنیده بود: وقتی بابک تازه به بریتانیا آمده بود، همکارانش به انگلیسی حرف زدنش می‌خندیدند و یک بار بعد از جلسه‌ای در پارکینگ گریه کرده بود.	Sie erzählte ihm etwas, das er nie gewusst hatte: Als Babak nach Großbritannien kam, hatten Kollegen über sein Englisch gelacht, und einmal hatte er nach einer Besprechung auf dem Parkplatz geweint.
 “He knows exactly how it feels to be slow in a language,” she said.	گفت: «پدرت خوب می‌داند آدم وقتی در زبانی کند است چه حالی دارد.»	„Er weiß genau, wie es sich anfühlt, in einer Sprache langsam zu sein“, sagte sie.
 “That’s why he should understand you, and that’s why you should understand him.”	«برای همین، او باید تو را درک کند و تو هم باید او را درک کنی.»	„Deshalb sollte er dich verstehen, und deshalb solltest du ihn verstehen.“
-? What new rule did Babak introduce?	Only Persian at the dinner table	No phones during dinner	English lessons every evening
-? What did Dariush say that he regretted?	A comment about his father’s accent	That he hated his grandmother	That he wanted to leave home
-? What did Negin tell Dariush about Babak?	People had once laughed at his English	He had never learned English	He wanted to return to Iran
+? What new rule did Babak introduce?	Only Persian at the dinner table	No more excuses on Sunday mornings	One hour of Persian lessons every evening
+? What did Dariush say that he regretted?	A comment about his father’s accent	A joke about his grandmother’s questions	A comment about his mother’s cooking
+? What did Negin tell Dariush about Babak?	People had once laughed at his English	He had wanted to go back to Iran at first	He was worried about his job
 ==
 A few weeks later, Dariush’s history teacher set a project on family heritage.	چند هفته بعد، معلم تاریخ داریوش از کلاس خواست پروژه‌ای درباره‌ی میراث خانوادگی انجام بدهند.	Ein paar Wochen später gab Dariushs Geschichtslehrerin ein Projekt über Familienerbe auf.
 Each student had to interview an older relative about their childhood and write it up.	هر دانش‌آموز باید با یکی از بزرگ‌ترهای فامیل درباره‌ی کودکی‌اش مصاحبه می‌کرد و آن را می‌نوشت.	Jeder Schüler sollte einen älteren Verwandten über seine Kindheit interviewen und darüber schreiben.
@@ -2391,9 +2391,9 @@ In return, Dariush offered to read through the report Babak was writing for his 
 Babak pretended to be offended, then handed him the laptop.	بابک وانمود کرد به او برخورده است و بعد لپ‌تاپ را به دستش داد.	Babak tat so, als sei er beleidigt, und reichte ihm dann den Laptop.
 Dariush realised that he no longer resented the Sunday calls; if anything, he had started to look forward to them.	داریوش دید که دیگر از تماس‌های یکشنبه دلخور نیست. برعکس، حالا منتظرشان هم بود.	Dariush merkte, dass er die Sonntagsanrufe nicht mehr als Last empfand; im Gegenteil, er freute sich inzwischen sogar darauf.
 Dariush’s project got the highest mark in his class, but that was not what he remembered most about it.	پروژه‌ی داریوش بهترین نمره‌ی کلاس را گرفت، اما آنچه بیشتر از همه در خاطرش ماند این نبود.	Dariushs Projekt bekam die beste Note der Klasse, aber das war nicht das, woran er sich am meisten erinnerte.
-? Why did Dariush stay at the table that Sunday?	He needed to interview his grandmother	His father forced him to	His grandmother was ill
-? How did Babak help during the conversation?	He translated when Dariush got lost	He corrected Dariush’s grammar	He answered the questions himself
-? What did Dariush offer his father in return?	To check his report for work	To cook dinner on Sundays	To teach him to ride a bike
+? Why did Dariush stay at the table that Sunday?	He needed to interview his grandmother	His father had promised him something in return	He wanted to say sorry to his father
+? How did Babak help during the conversation?	He translated when Dariush got lost	He corrected Dariush’s grammar mistakes	He wrote down the answers for him
+? What did Dariush offer his father in return?	To check his report for work	To help him with his accent	To wash the dishes after every dinner
 
 # A difficult decision | B2 | یک تصمیم سخت | Eine schwierige Entscheidung
 * job offer	پیشنهاد شغلی	das Stellenangebot
@@ -2420,8 +2420,8 @@ Her younger sister, Golnaz, had had her first baby eleven months earlier, and Sa
 And then there was Emily, her best friend since university, who lived on the same street and knew all her secrets.	امیلی هم بود، بهترین دوستش از دوران دانشگاه، که در همان خیابان زندگی می‌کرد و از همه‌ی رازهایش خبر داشت.	Und dann war da noch Emily, ihre beste Freundin seit der Uni, die in derselben Straße wohnte und alle ihre Geheimnisse kannte.
 Relocating would mean missing the ordinary moments that made up her life: Friday dinners, birthday cakes, late phone calls about nothing.	نقل مکان یعنی از دست دادن لحظه‌های ساده‌ای که زندگی‌اش از آن‌ها ساخته شده بود: شام‌های جمعه، کیک‌های تولد و تلفن‌های آخر شب، بی‌هیچ حرف خاصی.	Umzuziehen würde bedeuten, die gewöhnlichen Momente zu verpassen, aus denen ihr Leben bestand: Abendessen am Freitag, Geburtstagskuchen, späte Telefonate über nichts Besonderes.
 By the time Sanaz got home, her excitement had already turned into something closer to guilt.	تا سناز به خانه برسد، هیجانش جای خود را به چیزی شبیه احساس گناه داده بود.	Als Sanaz zu Hause ankam, hatte sich ihre Aufregung schon in etwas verwandelt, das eher einem Schuldgefühl glich.
-? Why was the new job attractive to Sanaz?	She could grow and earn more	It was closer to her family	Her friends worked there
-? How did Sanaz feel when she got home?	Guilty rather than excited	Completely happy	Angry with her boss
+? Why was the new job attractive to Sanaz?	She could grow and earn more	Her old firm wanted to close its office	She had always wanted to live by the sea
+? How did Sanaz feel when she got home?	Guilty rather than excited	Excited and completely sure	Angry with her old boss
 ==
 That weekend she tried to weigh up the decision sensibly.	آن آخر هفته سعی کرد همه‌چیز را عاقلانه سبک‌سنگین کند.	An diesem Wochenende versuchte sie, die Entscheidung vernünftig abzuwägen.
 She drew two columns on a sheet of paper, one for going and one for staying.	روی یک برگه دو ستون کشید، یکی برای رفتن و یکی برای ماندن.	Sie zeichnete zwei Spalten auf ein Blatt Papier, eine fürs Gehen und eine fürs Bleiben.
@@ -2441,7 +2441,7 @@ They had lived on the same street for six years and walked to the gym together e
 “Of course you should go,” she said, “but I’m allowed to hate it.”	گفت: «معلوم است که باید بروی، ولی من هم حق دارم از این ماجرا متنفر باشم.»	„Natürlich solltest du gehen“, sagte sie, „aber ich darf es trotzdem furchtbar finden.“
 They both laughed, and then they both cried a little, which was how most of their important conversations ended.	هر دو خندیدند و بعد هر دو کمی گریه کردند؛ بیشتر گفت‌وگوهای مهمشان همین‌طور تمام می‌شد.	Sie lachten beide, und dann weinten sie beide ein bisschen, so wie die meisten ihrer wichtigen Gespräche endeten.
 Later, Golnaz sent a message saying that her baby would need an aunt who had seen something of the world.	کمی بعد گلناز پیام داد که بچه‌اش خاله‌ای لازم دارد که کمی دنیا را دیده باشد.	Später schickte Golnaz eine Nachricht, ihr Baby brauche eine Tante, die etwas von der Welt gesehen habe.
-? What did Sanaz notice about her list?	Every reason to stay was a person	The list was equal on both sides	She had no reasons to go
+? What did Sanaz notice about her list?	Every reason to stay was a person	There were far more reasons to stay than to go	Both columns were equally long
 ? How did her mother react?	She encouraged her to go	She asked her to stay	She refused to talk about it
 ? What did Emily think about the move?	She supported it but was sad	She was angry and refused to talk	She wanted to move too
 ==
@@ -2462,9 +2462,9 @@ Her heart was beating fast, but her hands were completely steady.	قلبش تن�
 She knew there would be evenings when she felt homesick, and Wednesdays when she missed holding the baby.	می‌دانست شب‌هایی خواهد بود که دلتنگ خانه می‌شود و چهارشنبه‌هایی که دلش برای بغل کردن بچه پر می‌کشد.	Sie wusste, dass es Abende geben würde, an denen sie Heimweh hätte, und Mittwoche, an denen ihr fehlen würde, das Baby im Arm zu halten.
 But she also knew that staying out of fear would have been a decision too, and probably the harder one to live with.	اما این را هم می‌دانست که اگر از ترس می‌ماند، آن هم یک تصمیم بود و احتمالاً کنار آمدن با آن سخت‌تر می‌شد.	Aber sie wusste auch, dass Bleiben aus Angst ebenfalls eine Entscheidung gewesen wäre, und wahrscheinlich die, mit der man schwerer leben kann.
 When she arrived in Leicester late that night, her mother was waiting at the station with a flask of tea and a printed train timetable.	آن شب دیروقت که به لستر رسید، مادرش با یک فلاسک چای و برنامه‌ی چاپ‌شده‌ی قطارها در ایستگاه منتظرش بود.	Als sie spät in der Nacht in Leicester ankam, wartete ihre Mutter am Bahnhof mit einer Thermoskanne Tee und einem ausgedruckten Zugfahrplan.
-? What did Fiona offer that made the move easier?	Working from home and long weekends	A higher salary	A job for her sister
-? Why did Sanaz ask for a later start date?	To be at her nephew’s birthday	To finish a course	To sell her flat first
-? Why did her mother bring a train timetable?	She planned to visit Edinburgh	She wanted Sanaz to stay	She was moving to Scotland
+? What did Fiona offer that made the move easier?	Working from home and long weekends	A flat close to the new office	A higher salary than in the email
+? Why did Sanaz ask for a later start date?	To be at her nephew’s birthday	To finish a project in Leicester	To find a flat in Edinburgh first
+? Why did her mother bring a train timetable?	She planned to visit Edinburgh	She wanted to show how far away Edinburgh was	She thought Sanaz had missed her train
 
 # The neighbourhood meeting | B2 | جلسه‌ی اهالی محل | Die Nachbarschaftsversammlung
 * council	شورای شهر	der Stadtrat
@@ -2492,7 +2492,7 @@ He was organising a neighbourhood meeting at the community centre on Friday and 
 Roya, who had never spoken in public in English, said yes before she had time to think about it.	رویا هیچ‌وقت به انگلیسی جلوی جمع حرف نزده بود، اما پیش از آنکه فرصت فکر کردن داشته باشد، قبول کرد.	Roya, die noch nie auf Englisch vor Publikum gesprochen hatte, sagte zu, bevor sie Zeit hatte, darüber nachzudenken.
 She spent the next three evenings practising her speech in front of the bathroom mirror.	سه شب پشت سر هم جلوی آینه‌ی حمام سخنرانی‌اش را تمرین کرد.	Die nächsten drei Abende übte sie ihre Rede vor dem Badezimmerspiegel.
 ? What did the council want to replace the library with?	A mobile library every two weeks	A new library in the city centre	An online library only
-? Why was the library important to Roya?	It helped her when she was new	She worked there for years	Her husband built it
+? Why was the library important to Roya?	It helped her when she was new	Her first job in England was there	It was close to her children’s school
 ? Why did Graham ask Roya to speak?	She actually used the library	She was a professional speaker	She worked for the council
 ==
 On Friday the hall was so full that people were standing at the back and in the doorway.	جمعه سالن آن‌قدر پر بود که عده‌ای آخر سالن و جلوی در ایستاده بودند.	Am Freitag war der Saal so voll, dass die Leute hinten und in der Tür standen.
@@ -2511,8 +2511,8 @@ Her hands were shaking, so she held her notes against the table and spoke slowly
 She did not talk about budgets; she talked about the first winter after she arrived, when the library was the only warm place where no one expected her to buy anything.	از بودجه حرف نزد. از اولین زمستان بعد از آمدنش گفت، وقتی کتابخانه تنها جای گرمی بود که کسی در آن از او انتظار نداشت چیزی بخرد.	Sie sprach nicht über Haushaltszahlen, sondern über ihren ersten Winter nach der Ankunft, als die Bücherei der einzige warme Ort war, an dem niemand von ihr erwartete, etwas zu kaufen.
 She said that a van every two weeks could lend books, but it could not offer that.	گفت ونی که هر دو هفته یک بار می‌آید می‌تواند کتاب امانت بدهد، اما چنین چیزی را نمی‌تواند به کسی بدهد.	Sie sagte, ein Bus alle zwei Wochen könne zwar Bücher verleihen, aber so etwas könne er nicht bieten.
 When she sat down, the room was silent for a second, and then people started clapping.	وقتی نشست، سالن یک لحظه ساکت ماند و بعد مردم شروع کردند به دست زدن.	Als sie sich setzte, war es im Raum eine Sekunde lang still, und dann begannen die Leute zu klatschen.
-? How did the councillor describe the situation?	Every option meant closing something loved	The library was too expensive to repair	Nobody used the library any more
-? What did Roya talk about in her speech?	Her first winter in the library	The council’s budget	New books for children
+? How did the councillor describe the situation?	Every option meant closing something loved	Hardly anyone in the area used the library any more	The decision had already been made
+? What did Roya talk about in her speech?	Her first winter in the library	The council’s plans for the budget	Her children and their schoolwork
 ==
 After the meeting, a group of twenty residents formed a campaign called Keep Hillside Reading.	بعد از جلسه، بیست نفر از اهالی کارزاری به اسم «هیل‌ساید کتاب‌خوان بماند» راه انداختند.	Nach der Versammlung gründeten zwanzig Anwohner eine Kampagne mit dem Namen „Hillside liest weiter“.
 Graham took charge of a paper petition, which he carried from door to door on his old postal round.	گراهام طومار کاغذی را به عهده گرفت و آن را در همان مسیر قدیمی نامه‌رسانی‌اش خانه به خانه برد.	Graham übernahm eine Unterschriftenliste auf Papier und trug sie auf seiner alten Zustellroute von Tür zu Tür.
@@ -2532,8 +2532,8 @@ Councillor Brooks later visited the library and admitted that the campaign had c
 Today Roya volunteers there every Thursday evening, running the same conversation group that once helped her.	این روزها رویا هر پنجشنبه عصر داوطلبانه به آنجا می‌رود و همان گروه گفت‌وگویی را اداره می‌کند که روزی به خودش کمک کرده بود.	Heute engagiert sich Roya dort jeden Donnerstagabend ehrenamtlich und leitet dieselbe Gesprächsgruppe, die ihr einst geholfen hat.
 The mobile van still comes, but now it visits the villages further out, where there has never been a library at all.	ون کتابخانه‌ی سیار هنوز هم می‌آید، اما حالا به روستاهای دورتر سر می‌زند که هیچ‌وقت کتابخانه‌ای نداشته‌اند.	Der Bücherbus kommt immer noch, aber jetzt fährt er in die weiter entfernten Dörfer, wo es noch nie eine Bücherei gab.
 ? How did Graham collect signatures?	He went from door to door	He used social media	He stood outside the council
-? Why was the campaign’s proposal realistic?	It still saved the council money	It cost nothing at all	It doubled the opening hours
-? What does Roya do at the library now?	She runs a conversation group	She works as the manager	She drives the mobile van
+? Why was the campaign’s proposal realistic?	It still saved the council money	It would save more than closing the library	It needed no paid staff at all
+? What does Roya do at the library now?	She runs a conversation group	She checks the figures for the council	She reads to the children on Mondays
 
 # The citizenship test | B2 | آزمون شهروندی | Der Einbürgerungstest
 * citizenship	تابعیت، شهروندی	die Staatsbürgerschaft
@@ -2560,8 +2560,8 @@ My fifteen-year-old son, Aria, found this extremely funny.	این موضوع ب�
 “Mum, you know the periodic table by heart, but you don’t know who Henry the Eighth was?” he laughed.	با خنده گفت: «مامان، تو جدول تناوبی را از حفظی، آن‌وقت نمی‌دانی هنری هشتم که بود؟»	„Mama, du kannst das Periodensystem auswendig, aber du weißt nicht, wer Heinrich der Achte war?“, lachte er.
 From then on, he insisted on testing me every evening while I was cooking dinner.	از آن به بعد اصرار داشت هر شب که شام می‌پزم از من درس بپرسد.	Von da an bestand er darauf, mich jeden Abend abzufragen, während ich das Abendessen kochte.
 It became a kind of game, and to my surprise, it was the best time we had spent together in months.	این کار برایمان یک جور بازی شد و با تعجب دیدم که ماه‌ها بود این‌قدر با هم خوش نگذرانده بودیم.	Es wurde zu einer Art Spiel, und zu meiner Überraschung war es die schönste Zeit, die wir seit Monaten miteinander verbracht hatten.
-? Why did the narrator decide to apply for citizenship?	For practical reasons and to stop feeling like a guest	Because her visa had been refused	Because her employer required it
-? What were most of the narrator’s mistakes in the first practice test about?	British history	Chemistry	British law
+? Why did the narrator decide to apply for citizenship?	For practical reasons and to stop feeling like a guest	Because she needed it to teach chemistry at a British school	Because her visa was about to end
+? What were most of the narrator’s mistakes in the first practice test about?	British history	The rules of cricket	British law
 ? How did Aria help his mother?	He tested her every evening	He wrote a summary of the handbook	He booked the test for her
 ==
 Over the next six weeks I read the handbook twice and filled a whole notebook with dates.	در شش هفته‌ی بعد، کتاب راهنما را دو بار خواندم و یک دفتر کامل را با تاریخ رویدادها پر کردم.	In den folgenden sechs Wochen las ich das Handbuch zweimal und füllte ein ganzes Notizbuch mit Jahreszahlen.
@@ -2582,7 +2582,7 @@ I sat down in front of a computer next to a young man from Poland, who looked ev
 We exchanged a nervous smile, and then the clock on the screen began to count down.	با اضطراب به هم لبخند زدیم و بعد شمارش معکوس روی صفحه شروع شد.	Wir tauschten ein nervöses Lächeln aus, dann begann die Uhr auf dem Bildschirm herunterzuzählen.
 ? What did Nasrin think about some parts of the handbook?	They seemed pointless	They were too difficult to understand	They were out of date
 ? What happened when Pete tried a practice test?	He failed it	He got every answer right	He refused to finish it
-? What was taken from Nasrin at the test centre?	Her bag, her phone and her water	Her passport	Her residence permit
+? What was taken from Nasrin at the test centre?	Her bag, her phone and her water	Her passport and her notebook	Only her phone
 ==
 The first question was about the Battle of Hastings, and I almost smiled, because Aria had asked me about it at least ten times.	اولین سؤال درباره‌ی نبرد هستینگز بود و نزدیک بود لبخند بزنم، چون آریا دست‌کم ده بار آن را از من پرسیده بود.	Die erste Frage betraf die Schlacht bei Hastings, und ich musste fast lächeln, denn Aria hatte mich mindestens zehnmal danach gefragt.
 After that my nerves settled, and I answered all twenty-four questions in less than fifteen minutes.	بعد از آن آرام شدم و در کمتر از پانزده دقیقه به هر بیست‌وچهار سؤال جواب دادم.	Danach beruhigten sich meine Nerven, und ich beantwortete alle vierundzwanzig Fragen in weniger als fünfzehn Minuten.
@@ -2599,9 +2599,9 @@ He had brought a small Union Jack and a card that said, “Welcome, although you
 Below it, in smaller letters, he had added: “P.S. I’m still studying for my own test.”	زیرش با حروف ریزتر اضافه کرده بود: «پی‌نوشت: من هنوز دارم برای امتحان خودم درس می‌خوانم.»	Darunter hatte er in kleinerer Schrift hinzugefügt: „PS: Ich lerne immer noch für meinen eigenen Test.“
 That card is now on our fridge, next to Aria’s school photo and a postcard from Isfahan.	آن کارت حالا روی یخچال ماست، کنار عکس مدرسه‌ی آریا و کارت‌پستالی از اصفهان.	Diese Karte hängt jetzt an unserem Kühlschrank, neben Arias Schulfoto und einer Postkarte aus Isfahan.
 I still feel Iranian, and I always will, but for the first time Bristol feels like home rather than a waiting room.	هنوز خودم را ایرانی می‌دانم و همیشه هم خواهم دانست، اما برای اولین بار بریستول برایم مثل خانه است، نه مثل اتاق انتظار.	Ich fühle mich immer noch als Iranerin und werde es immer tun, aber zum ersten Mal fühlt sich Bristol wie ein Zuhause an und nicht wie ein Wartezimmer.
-? Why did the first question make Nasrin smile?	Aria had asked her about it many times	It was a question about chemistry	She had seen the answer on the wall
-? Why did her voice fail during the anthem?	She was moved, thinking of her parents and her past	She did not know the words	She had a sore throat
-? What had Pete written at the bottom of the card?	That he was still studying for the test	That he had failed again	That he wanted to visit Iran
+? Why did the first question make Nasrin smile?	Aria had asked her about it many times	Pete had answered the same question wrongly	It was the only easy question in the test
+? Why did her voice fail during the anthem?	She was moved, thinking of her parents and her past	She was still nervous because of the test result	She had forgotten the words of the anthem
+? What had Pete written at the bottom of the card?	That he was still studying for the test	That the test was too difficult for him	That she had always been one of them
 
 # Running on empty | B2 | با باک خالی | Am Ende meiner Kräfte
 * burnout	فرسودگی شغلی	das Burnout
@@ -2628,9 +2628,9 @@ It all came to a head one Tuesday morning in March.	صبح یک سه‌شنبه 
 I was sitting in my car in the office car park, and I simply could not make myself open the door.	در پارکینگ شرکت، داخل ماشینم نشسته بودم و هر کاری می‌کردم، نمی‌توانستم در را باز کنم.	Ich saß in meinem Auto auf dem Firmenparkplatz und schaffte es einfach nicht, die Tür zu öffnen.
 My heart was racing, my hands were shaking, and for one frightening moment I thought I was having a heart attack.	قلبم تندتند می‌زد، دست‌هایم می‌لرزید و یک لحظه با وحشت فکر کردم دارم سکته‌ی قلبی می‌کنم.	Mein Herz raste, meine Hände zitterten, und einen beängstigenden Moment lang dachte ich, ich hätte einen Herzinfarkt.
 After twenty minutes I drove home again, and that afternoon Hannah booked me an appointment with our GP.	بعد از بیست دقیقه به خانه برگشتم و همان روز بعدازظهر هانا برایم از پزشک عمومی‌مان وقت گرفت.	Nach zwanzig Minuten fuhr ich wieder nach Hause, und am Nachmittag machte Hannah für mich einen Termin in unserer Hausarztpraxis.
-? Why did the narrator never complain at work?	He thought saying no was a sign of weakness	He enjoyed the extra work	His manager had promised him a promotion
+? Why did the narrator never complain at work?	He thought saying no was a sign of weakness	He was afraid of losing his two new teams	His manager had promised him a promotion
 ? Which of these was one of the warning signs?	He could not concentrate	He started playing more football	He slept too much
-? What happened in the car park?	He could not make himself get out of the car	He had a car accident	He had an argument with his manager
+? What happened in the car park?	He could not make himself get out of the car	He had an argument with a colleague about a parking space	He fell asleep after a long night
 ==
 The GP, Dr Okafor, listened patiently and then asked me a question nobody had asked me in years: “When did you last feel rested?”	پزشکمان، دکتر اوکافور، با حوصله گوش داد و بعد سؤالی کرد که سال‌ها کسی از من نپرسیده بود: «آخرین بار کی احساس کردید خستگی از تنتان دررفته است؟»	Die Hausärztin, Dr. Okafor, hörte geduldig zu und stellte mir dann eine Frage, die mir seit Jahren niemand gestellt hatte: „Wann haben Sie sich zuletzt erholt gefühlt?“
 I could not answer.	نتوانستم جواب بدهم.	Ich konnte nicht antworten.
@@ -2648,8 +2648,8 @@ His name was Mr Rahimi, and he had worked as a carpenter in Iran for forty years
 When he noticed me watching, he handed me a piece of sandpaper without a word.	وقتی دید نگاهش می‌کنم، بی‌آنکه چیزی بگوید یک تکه کاغذ سنباده به دستم داد.	Als er bemerkte, dass ich zusah, reichte er mir wortlos ein Stück Schleifpapier.
 “Slowly,” he said after a while, when he saw how hard I was pressing.	کمی بعد که دید چقدر محکم فشار می‌دهم، گفت: «آرام.»	„Langsam“, sagte er nach einer Weile, als er sah, wie fest ich drückte.
 “Wood is like people: if you rush it, it breaks.”	«چوب مثل آدم است. عجله کنی، می‌شکند.»	„Holz ist wie ein Mensch: Wenn man es hetzt, bricht es.“
-? What did Dr Okafor do for the narrator?	She signed him off work and referred him to therapy	She gave him sleeping pills	She told him to change jobs immediately
-? Why did Hannah hide his laptop?	He kept checking his work emails	It was broken	She needed it for her own work
+? What did Dr Okafor do for the narrator?	She signed him off work and referred him to therapy	She told him to look for a less stressful job immediately	She sent him to hospital because of his heart
+? Why did Hannah hide his laptop?	He kept checking his work emails	He was looking for a new job all day	He would not go for walks with her
 ? What advice did Mr Rahimi give him?	Not to rush	To buy better tools	To go back to work soon
 ==
 After that I went to Mr Rahimi’s garage almost every day.	بعد از آن تقریباً هر روز به گاراژ آقای رحیمی می‌رفتم.	Danach ging ich fast jeden Tag in Herrn Rahimis Garage.
@@ -2668,8 +2668,8 @@ However, I work four days a week, I leave the office at half past five, and my p
 On Fridays I still go to Mr Rahimi’s garage, where we work on chairs and tables that the charity later gives away.	جمعه‌ها هنوز به گاراژ آقای رحیمی می‌روم و با هم روی میز و صندلی‌هایی کار می‌کنیم که خیریه بعداً به مردم می‌بخشد.	Freitags gehe ich immer noch in Herrn Rahimis Garage, wo wir an Stühlen und Tischen arbeiten, die die Organisation später verschenkt.
 Last week he examined a table I had built entirely on my own and nodded slowly.	هفته‌ی پیش میزی را که از اول تا آخر خودم تنهایی ساخته بودم خوب وارسی کرد و آرام سر تکان داد.	Letzte Woche begutachtete er einen Tisch, den ich ganz allein gebaut hatte, und nickte langsam.
 “Good,” he said. “You didn’t rush it.”	گفت: «خوب است. عجله نکردی.»	„Gut“, sagte er. „Du hast es nicht gehetzt.“
-? What did the narrator gain from working with wood?	He learned to focus on one thing at a time	He learned how to earn more money	He learned how to manage a team
-? Why could he not stay in his old job?	The company would not allow part-time work in his role	He was dismissed	His manager was rude to him
+? What did the narrator gain from working with wood?	He learned to focus on one thing at a time	He learned to work faster under pressure	He found a new way to earn extra money
+? Why could he not stay in his old job?	The company would not allow part-time work in his role	His manager had given his teams to a colleague	The company did not want him back after his sick leave
 ? What has he given up with the new job?	Part of his income	His free weekends	His Fridays with Mr Rahimi
 
 # Whose turn is it to save the planet? | B2 | نوبت کیست که زمین را نجات بدهد؟ | Wer rettet heute den Planeten?
@@ -2698,9 +2698,9 @@ Sophie found it in the general waste and held it up as if it were evidence in a 
 “And it takes two seconds to relax,” Jake replied, which did not help at all.	جیک جواب داد: «دو ثانیه هم طول می‌کشد که آدم آرام بگیرد.» این حرف اصلاً کمکی نکرد.	„Und es dauert zwei Sekunden, sich zu entspannen“, antwortete Jake, was überhaupt nicht half.
 “Maryam, tell him!” Sophie demanded.	سوفی با لحنی طلبکارانه گفت: «مریم، تو یک چیزی به او بگو!»	„Maryam, sag du es ihm!“, verlangte Sophie.
 I stood between them with my cup of tea, trying to look invisible.	من با فنجان چایم بین آن دو ایستاده بودم و سعی می‌کردم به چشم نیایم.	Ich stand mit meiner Tasse Tee zwischen ihnen und versuchte, unsichtbar zu wirken.
-? What was Maryam mainly worried about before she moved in?	The rent and the weather	Her flatmates	Her exams
-? How did Sophie react to the yoghurt pot?	She treated it like evidence of a crime	She threw it at Jake	She laughed about it
-? Which words describe Jake best?	Generous but careless	Strict and serious	Shy and quiet
+? What was Maryam mainly worried about before she moved in?	The rent and the weather	The kitchen and its bins	Her two flatmates
+? How did Sophie react to the yoghurt pot?	She treated it like evidence of a crime	She rinsed it herself without a word	She left an angry note on the fridge
+? Which words describe Jake best?	Generous but careless	Friendly but very strict	Shy and rather quiet
 ==
 Over the following weeks the atmosphere in the flat grew steadily worse.	در هفته‌های بعد، جو خانه روزبه‌روز بدتر شد.	In den folgenden Wochen wurde die Stimmung in der Wohnung immer schlechter.
 Sophie started leaving notes on the fridge, such as “The planet is not your servant!” and “Who left the heating on all day?”	سوفی شروع کرد به چسباندن یادداشت روی یخچال، مثل «زمین نوکر تو نیست!» یا «چه کسی شوفاژ را تمام روز روشن گذاشته است؟»	Sophie fing an, Zettel an den Kühlschrank zu kleben, etwa „Der Planet ist nicht dein Diener!“ und „Wer hat den ganzen Tag die Heizung angelassen?“
@@ -2718,7 +2718,7 @@ It was almost twice as high as we had expected, and Sophie immediately blamed Ja
 Jake pointed out that Sophie charged her electric bike in the hall every night.	جیک هم یادآوری کرد که سوفی هر شب دوچرخه‌ی برقی‌اش را در راهرو شارژ می‌کند.	Jake wies darauf hin, dass Sophie jede Nacht ihr E-Bike im Flur auflud.
 For a moment there was complete silence, and then they both turned to look at me.	یک لحظه سکوت کامل شد و بعد هر دو برگشتند و به من نگاه کردند.	Einen Moment lang herrschte völlige Stille, dann drehten sich beide zu mir um.
 “You decide,” said Sophie. “You’re the only neutral person here.”	سوفی گفت: «تو تصمیم بگیر. اینجا فقط تو بی‌طرفی.»	„Du entscheidest“, sagte Sophie. „Du bist hier die Einzige, die neutral ist.“
-? How did Sophie and Jake communicate after a while?	Through notes on the fridge	Only through Maryam	By text message
+? How did Sophie and Jake communicate after a while?	Through notes on the fridge	Through long talks in the kitchen	Only through Maryam
 ? How did Maryam’s grandmother see saving resources?	As common sense	As a political statement	As a modern fashion
 ? What caused the crisis?	A very high electricity bill	A broken fridge	A complaint from the landlord
 ==
@@ -2742,8 +2742,8 @@ Sophie, meanwhile, has discovered that Jake’s favourite ready meals taste much
 Last week I came home to find the two of them arguing again, this time about whether eggshells belong in the compost.	هفته‌ی پیش که به خانه آمدم، دیدم آن دو باز دارند جروبحث می‌کنند؛ این بار سر اینکه جای پوست تخم‌مرغ در کمپوست است یا نه.	Letzte Woche kam ich nach Hause und fand die beiden wieder im Streit vor, diesmal darüber, ob Eierschalen in den Kompost gehören.
 This time, I noticed, they were both laughing.	ولی این بار متوجه شدم که هر دو دارند می‌خندند.	Diesmal, so fiel mir auf, lachten beide.
 ? Why did Maryam invite her flatmates to dinner?	To help them make peace	To celebrate her birthday	To ask them to pay the bill
-? What did Sophie admit at dinner?	That she had been preaching rather than persuading	That she did not like Persian food	That she wanted to move out
-? What has been the biggest surprise since then?	Jake’s new passion for compost	Sophie moving out	Maryam joining the arguments
+? What did Sophie admit at dinner?	That she had been preaching rather than persuading	That her electric bike used more power than the showers	That she had thrown away the yoghurt pot herself
+? What has been the biggest surprise since then?	Jake’s new passion for compost	Sophie’s love of long showers	The end of all arguments in the flat
 
 # Caring from a distance | B2 | مراقبت از راه دور | Pflege aus der Ferne
 * frail	ضعیف و شکننده (از پیری)	gebrechlich
@@ -2769,9 +2769,9 @@ I booked the first available flight, which went via Istanbul and took nearly a w
 My manager was understanding and told me to take as long as I needed, although we both knew there was a project deadline at the end of the month.	مدیرم درکم کرد و گفت هر قدر لازم است بمانم، هرچند هر دو می‌دانستیم که آخر ماه باید پروژه‌ای را تحویل بدهیم.	Mein Chef zeigte Verständnis und sagte, ich solle mir so viel Zeit nehmen, wie ich brauchte, obwohl wir beide wussten, dass Ende des Monats eine Projektfrist anstand.
 On the plane I could not sleep.	در هواپیما نتوانستم بخوابم.	Im Flugzeug konnte ich nicht schlafen.
 I kept picturing my father on that bathroom floor, alone and frightened, and wondering why I had never noticed on our video calls how frail he had become.	مدام پدرم را تصور می‌کردم که تنها و ترسیده کف حمام افتاده است. از خودم می‌پرسیدم چرا در تماس‌های تصویری هیچ‌وقت نفهمیده بودم این‌قدر ضعیف شده است.	Ich stellte mir immer wieder meinen Vater auf dem Badezimmerboden vor, allein und verängstigt, und fragte mich, warum mir bei unseren Videoanrufen nie aufgefallen war, wie gebrechlich er geworden war.
-? What happened to the narrator’s father?	He fell and broke his hip	He had a heart attack	He got lost in the city
-? How had the narrator helped his father until then?	By sending money and phoning every week	By visiting him every month	By paying for a nurse
-? Why could he not sleep on the plane?	He kept thinking of his father alone and afraid	The flight was too noisy	He was working on his project
+? What happened to the narrator’s father?	He fell and broke his hip	He became seriously ill during a trip	He had a heart attack
+? How had the narrator helped his father until then?	By sending money and phoning every week	By visiting him every three months	By talking to his doctors online
+? Why could he not sleep on the plane?	He kept thinking of his father alone and afraid	He was angry with his sister because of her call	He had to finish his project before landing
 ==
 The operation went well, but the doctors warned us that recovery at my father’s age would be slow.	عمل خوب پیش رفت، اما پزشک‌ها هشدار دادند که در سن پدرم بهبودی طول می‌کشد.	Die Operation verlief gut, aber die Ärzte warnten uns, dass die Genesung im Alter meines Vaters langsam sein würde.
 He would need help with almost everything for at least three months, and someone would have to be with him at night.	دست‌کم سه ماه تقریباً برای هر کاری به کمک نیاز داشت و شب‌ها هم باید کسی پیشش می‌ماند.	Er würde mindestens drei Monate lang bei fast allem Hilfe brauchen, und nachts müsste jemand bei ihm sein.
@@ -2790,7 +2790,7 @@ For years her resentment had been growing quietly, while I had been telling myse
 The whole burden had fallen on her simply because she was the one who lived nearby, and because she was a daughter rather than a son.	همه‌ی بار روی دوش او افتاده بود، فقط چون خانه‌اش نزدیک بود و چون دختر بود، نه پسر.	Die ganze Last war auf sie gefallen, nur weil sie in der Nähe wohnte und weil sie eine Tochter war und kein Sohn.
 I apologised, and for the first time since we were children, we talked until long after midnight.	عذرخواهی کردم و بعد از دوران بچگی، برای اولین بار تا مدت‌ها پس از نیمه‌شب با هم حرف زدیم.	Ich entschuldigte mich, und zum ersten Mal seit unserer Kindheit redeten wir bis lange nach Mitternacht.
 ? What did the doctors say about the father’s recovery?	It would be slow	It would take only a few days	It would not be possible
-? Why was Mina angry?	She had carried the burden of care alone for years	Her brother had arrived too late	She did not want to look after her father
+? Why was Mina angry?	She had carried the burden of care alone for years	Her brother had arrived only after the operation	She thought a carer was a waste of money
 ? Why did her words hurt the narrator?	Because they were true	Because she shouted at him	Because their father heard them
 ==
 By the morning we had a plan, and it was a compromise rather than a perfect solution.	تا صبح به برنامه‌ای رسیدیم که راه‌حل بی‌نقصی نبود، اما راه‌حل میانه‌ای بود.	Bis zum Morgen hatten wir einen Plan, und er war eher ein Kompromiss als eine perfekte Lösung.
@@ -2810,9 +2810,9 @@ I have given up trying to explain what I actually do.	دیگر سعی نمی‌�
 Mina and I speak every few days, and not only about our father.	من و مینا هر چند روز یک بار با هم حرف می‌زنیم، آن هم نه فقط درباره‌ی پدرمان.	Mina und ich sprechen alle paar Tage miteinander, und nicht nur über unseren Vater.
 Next month, for the first time in ten years, she is taking a holiday of her own, and she has chosen to spend it with us in Newcastle.	ماه آینده، بعد از ده سال، مینا برای اولین بار خودش به تعطیلات می‌رود و تصمیم گرفته است این تعطیلات را پیش ما در نیوکاسل بگذراند.	Nächsten Monat macht sie zum ersten Mal seit zehn Jahren selbst Urlaub, und sie hat beschlossen, ihn bei uns in Newcastle zu verbringen.
 I have already warned her about the weather, but she says that after the last ten years, a little rain will feel like a rest.	از همین حالا درباره‌ی هوای اینجا به او هشدار داده‌ام، اما می‌گوید بعد از این ده سال، کمی باران هم برایش استراحت است.	Ich habe sie schon vor dem Wetter gewarnt, aber sie sagt, nach den letzten zehn Jahren werde sich ein bisschen Regen wie Erholung anfühlen.
-? What did the brother and sister agree on?	To hire a carer and share the tasks more fairly	To move their father to England	To sell their father’s house
-? How did the father react to Golnar at first?	He complained that he did not need a stranger	He was happy from the first day	He refused to speak to her
-? What is Mina doing next month?	Spending a holiday in Newcastle	Moving to England for good	Starting a new job
+? What did the brother and sister agree on?	To hire a carer and share the tasks more fairly	To take turns living with their father in Shiraz	To move their father into Mina’s flat
+? How did the father react to Golnar at first?	He complained that he did not need a stranger	He was pleased to have someone to play backgammon with	He refused to speak to her for weeks
+? What is Mina doing next month?	Spending a holiday in Newcastle	Moving in with their father	Taking their father to England
 
 # The flat that was never available | B2 | آپارتمانی که هیچ‌وقت خالی نبود | Die Wohnung, die nie frei war
 * letting agent	بنگاه یا مشاور املاک (برای اجاره)	der Makler (für Mietwohnungen)
@@ -2839,9 +2839,9 @@ Then one Tuesday he rang an agency about a two-bedroom flat near the river and w
 Out of frustration rather than suspicion, he mentioned it to his colleague Chris at lunch.	سر ناهار ماجرا را برای همکارش کریس تعریف کرد، بیشتر از سر کلافگی تا از روی شک.	Mehr aus Frust als aus Misstrauen erwähnte er es beim Mittagessen gegenüber seinem Kollegen Chris.
 Chris frowned, took out his phone and called the same agency.	کریس اخم کرد، گوشی‌اش را درآورد و به همان بنگاه زنگ زد.	Chris runzelte die Stirn, holte sein Handy heraus und rief bei derselben Agentur an.
 Three minutes later he put the phone down, looking embarrassed: he had been offered a viewing of the flat that very evening.	سه دقیقه بعد با شرمندگی گوشی را کنار گذاشت: به او گفته بودند همان شب می‌تواند آپارتمان را ببیند.	Drei Minuten später legte er auf und sah verlegen aus: Man hatte ihm noch für denselben Abend eine Besichtigung der Wohnung angeboten.
-? Why were Hamid and Elnaz ideal tenants on paper?	They had good jobs, references and savings	They had lived in Nottingham for years	They had a British guarantor
-? What did some agents ask about first?	Where Hamid was from	How much he earned	Whether he had pets
-? What happened when Chris called the agency?	He was offered a viewing that evening	He was told the flat was taken	He was asked for his passport
+? Why were Hamid and Elnaz ideal tenants on paper?	They had good jobs, references and savings	They were ready to pay more rent than others	They knew many local landlords
+? What did some agents ask about first?	Where Hamid was from	How much money he earned	What kind of job he had
+? What happened when Chris called the agency?	He was offered a viewing that evening	He was told that the flat had been taken	He was asked whether he knew Hamid
 ==
 That evening Hamid told Elnaz what had happened, and for a long time neither of them said anything.	آن شب حمید ماجرا را برای الناز تعریف کرد و تا مدتی طولانی هیچ‌کدام چیزی نگفتند.	An diesem Abend erzählte Hamid Elnaz, was passiert war, und lange sagte keiner von beiden etwas.
 Hamid felt humiliated, and he was surprised by how much it hurt.	حمید احساس می‌کرد تحقیر شده است و خودش هم تعجب می‌کرد که چقدر از این ماجرا رنجیده است.	Hamid fühlte sich gedemütigt, und es überraschte ihn, wie sehr es ihn verletzte.
@@ -2857,12 +2857,12 @@ An adviser called Priya listened carefully and then explained that under the Equ
 “That’s exactly the kind of evidence these cases usually lack.”	«این درست همان مدرکی است که معمولاً در این پرونده‌ها پیدا نمی‌شود.»	„Genau diese Art von Beweis fehlt in solchen Fällen meistens.“
 
 With Priya’s help, Hamid wrote down everything that had happened, with dates and times.	حمید با کمک پریا همه‌ی اتفاق‌ها را با تاریخ و ساعت یادداشت کرد.	Mit Priyas Hilfe schrieb Hamid alles auf, was passiert war, mit Datum und Uhrzeit.
-Chris agreed to write a short statement, and he forwarded the email in which the agency had confirmed his viewing.	کریس قبول کرد شهادت کوتاهی بنویسد و ایمیلی را هم که بنگاه در آن وقت بازدیدش را تأیید کرده بود، برای حمید فرستاد.	Chris erklärte sich bereit, eine kurze Stellungnahme zu schreiben, und leitete die E-Mail weiter, in der die Agentur seine Besichtigung bestätigt hatte.
+Chris agreed to write a short statement, and he forwarded the email in which the agency had confirmed his viewing.	کریس قبول کرد شهادت کوتاهی بنویسد و ایمیلی را هم که بنگاه در آن، وقت بازدیدش را تأیید کرده بود، برای حمید فرستاد.	Chris erklärte sich bereit, eine kurze Stellungnahme zu schreiben, und leitete die E-Mail weiter, in der die Agentur seine Besichtigung bestätigt hatte.
 Hamid then sent a formal complaint to the agency, politely but firmly asking for an explanation.	بعد حمید شکایتی رسمی برای بنگاه فرستاد و مؤدبانه اما محکم توضیح خواست.	Dann schickte Hamid eine offizielle Beschwerde an die Agentur und bat höflich, aber bestimmt um eine Erklärung.
 Priya warned him that the process might be slow and that he should be prepared for a defensive reply.	پریا به او هشدار داد که کار شاید طول بکشد و بنگاه احتمالاً در جواب اول زیر بار نمی‌رود.	Priya warnte ihn, dass das Verfahren langsam sein könne und er mit einer abwehrenden Antwort rechnen müsse.
-? How did Hamid feel after Chris’s call?	Humiliated	Relieved	Amused
-? Why was Chris’s call useful as evidence?	It showed that the flat was still available	The agency had recorded it	Chris knew the landlord personally
-? What did Elnaz want to do at first?	Forget it and look for another landlord	Go to the police	Contact a newspaper
+? How did Hamid feel after Chris’s call?	Humiliated	Not very surprised	Relieved
+? Why was Chris’s call useful as evidence?	It showed that the flat was still available	The agency had recorded the conversation	Chris had asked about Hamid during the call
+? What did Elnaz want to do at first?	Forget it and look for another landlord	Write a formal complaint to the agency	Ask Chris to rent the flat for them
 ==
 The first reply was exactly what Priya had predicted.	جواب اول درست همان بود که پریا پیش‌بینی کرده بود.	Die erste Antwort war genau so, wie Priya es vorausgesagt hatte.
 The agency claimed that there had been “a misunderstanding” and that the flat had become available again by chance.	بنگاه ادعا کرد که «سوءتفاهمی» پیش آمده و آپارتمان اتفاقی دوباره خالی شده است.	Die Agentur behauptete, es habe sich um „ein Missverständnis“ gehandelt und die Wohnung sei zufällig wieder frei geworden.
@@ -2883,9 +2883,9 @@ What matters to him is not the apology itself, but the thought that the next fam
 Last month he spoke about his experience at an evening for newcomers organised by the housing advice service.	ماه پیش در برنامه‌ای که مرکز مشاوره‌ی مسکن یک شب برای تازه‌واردها ترتیب داده بود، از تجربه‌اش گفت.	Letzten Monat sprach er bei einem Abend für Neuankömmlinge, den die Wohnungsberatungsstelle organisiert hatte, über seine Erfahrung.
 Afterwards, a young woman from Syria came up to him and said that exactly the same thing had happened to her the week before.	بعد از برنامه، زن جوانی از سوریه پیشش آمد و گفت هفته‌ی قبل دقیقاً همین اتفاق برای او هم افتاده است.	Danach kam eine junge Frau aus Syrien auf ihn zu und erzählte, dass ihr in der Woche davor genau dasselbe passiert sei.
 Hamid gave her Priya’s number and one piece of advice: “Write everything down, and ask a friend to make the same call.”	حمید شماره‌ی پریا را به او داد و یک توصیه هم کرد: «همه‌چیز را یادداشت کنید و از دوستی بخواهید همان تماس را بگیرد.»	Hamid gab ihr Priyas Nummer und einen Rat: „Schreib alles auf und bitte eine Freundin, denselben Anruf zu machen.“
-? How did the agency first explain what had happened?	They called it a misunderstanding	They admitted discrimination	They blamed the landlord
-? Why did Hamid and Elnaz decline the flat by the river?	They had already found another flat	The rent was too high	The flat was in bad condition
-? What advice did Hamid give the young woman?	To write everything down and ask a friend to call	To stop looking for a flat	To move to another city
+? How did the agency first explain what had happened?	They called it a misunderstanding	They blamed the landlord for the decision	They said that Hamid had called too late
+? Why did Hamid and Elnaz decline the flat by the river?	They had already found another flat	They did not like the director’s letter	The rent was still too high for them
+? What advice did Hamid give the young woman?	To write everything down and ask a friend to call	To forget it and look for another landlord	To phone the agency again and complain loudly
 
 # Six weeks at a design agency | B2 | شش هفته در یک آژانس طراحی | Sechs Wochen in einer Designagentur
 * internship	دوره‌ی کارآموزی	das Praktikum
@@ -2912,8 +2912,8 @@ She told herself that every intern had to start somewhere, but she was beginning
 In meetings she sat at the end of the table, and nobody asked for her opinion.	در جلسه‌ها آخر میز می‌نشست و کسی نظرش را نمی‌پرسید.	In Besprechungen saß sie am Ende des Tisches, und niemand fragte nach ihrer Meinung.
 One afternoon she overheard the team discussing a new project: a rebrand for a small independent toy museum.	یک روز بعدازظهر شنید که تیم درباره‌ی پروژه‌ی تازه‌ای حرف می‌زند: تغییر هویت بصری یک موزه‌ی کوچک و مستقل اسباب‌بازی.	Eines Nachmittags hörte sie zufällig, wie das Team über ein neues Projekt sprach: ein Rebranding für ein kleines unabhängiges Spielzeugmuseum.
 That evening, instead of going home, she stayed behind and started sketching.	آن شب به خانه نرفت. در دفتر ماند و شروع کرد به طرح زدن.	An diesem Abend ging sie nicht nach Hause, sondern blieb im Büro und begann zu skizzieren.
-? Why did Bahar keep her job at the bakery?	The internship paid very little	She preferred baking to design	The agency asked her to
-? What were her tasks in the first two weeks?	Simple jobs like resizing photos and making coffee	Designing logos for clients	Presenting ideas to clients
+? Why did Bahar keep her job at the bakery?	The internship paid very little	She did not expect to finish the internship	She liked baking more than design
+? What were her tasks in the first two weeks?	Simple jobs like resizing photos and making coffee	Designing logos and presenting them to clients	Helping the team with the toy museum project
 ? What did she do after hearing about the museum project?	She stayed late and started sketching	She asked Fiona to put her in the team	She went home and forgot about it
 ==
 For a week she worked on her ideas every evening.	یک هفته‌ی تمام، هر شب روی ایده‌هایش کار کرد.	Eine Woche lang arbeitete sie jeden Abend an ihren Ideen.
@@ -2931,9 +2931,9 @@ At first she thought that the British were simply impossible to understand.	او
 Then she laughed at herself: Iranians are hardly famous for saying things directly, and she of all people should have recognised polite indirectness when she saw it.	بعد به خودش خندید: ایرانی‌ها هم که به رک‌گویی معروف نیستند و او بیشتر از هر کسی باید حرف مؤدبانه و غیرمستقیم را می‌شناخت.	Dann lachte sie über sich selbst: Iraner sind nicht gerade dafür bekannt, Dinge direkt auszusprechen, und ausgerechnet sie hätte höfliche Umschweife erkennen müssen.
 Fiona’s message, she decided, was simply a British version of taarof.	به این نتیجه رسید که پیام فیونا همان تعارف خودمان است، از نوع بریتانیایی‌اش.	Fionas Nachricht, beschloss sie, war einfach eine britische Version von Taarof, der iranischen Kunst der höflichen Umschreibung.
 She put the sketches in a drawer and went back to resizing photos.	طرح‌ها را در کشو گذاشت و دوباره سراغ تغییر اندازه‌ی عکس‌ها رفت.	Sie legte die Skizzen in eine Schublade und machte sich wieder daran, Fotos zu skalieren.
-? What inspired Bahar’s logo?	The wooden toys her grandfather made	A famous museum in London	A photo she found online
+? What inspired Bahar’s logo?	The wooden toys her grandfather made	The colours of the museum building	The old warehouse near the seafront
 ? What did Tom think Fiona’s reply really meant?	A polite no	Real enthusiasm	A request for more designs
-? How did Bahar finally interpret Fiona’s message?	As a British form of taarof	As an insult	As a mistake in the email
+? How did Bahar finally interpret Fiona’s message?	As a British form of taarof	As a serious invitation to talk	As a joke between colleagues
 ==
 Two weeks later, on the morning of the museum pitch, the senior designer working on the project phoned in sick with flu.	دو هفته بعد، صبح روز ارائه به موزه، طراح ارشد پروژه زنگ زد و گفت آنفولانزا گرفته است و نمی‌آید.	Zwei Wochen später, am Morgen der Präsentation für das Museum, meldete sich der Senior-Designer, der an dem Projekt arbeitete, mit Grippe krank.
 The office was in chaos, because half of his designs were still unfinished.	دفتر به هم ریخته بود، چون نصف طرح‌های او هنوز نیمه‌کاره بود.	Im Büro herrschte Chaos, denn die Hälfte seiner Entwürfe war noch unfertig.
@@ -2953,6 +2953,6 @@ She apologised for leaving her to resize photos for so long and offered her a jo
 Bahar accepted on the spot and then, being Bahar, asked whether she could keep her Saturday shifts at the bakery for a few more weeks.	بهار همان‌جا قبول کرد و بعد، بهار است دیگر، پرسید آیا می‌تواند شیفت‌های شنبه‌اش در نانوایی را چند هفته‌ی دیگر نگه دارد.	Bahar sagte sofort zu und fragte dann, typisch Bahar, ob sie ihre Samstagsschichten in der Bäckerei noch ein paar Wochen behalten dürfe.
 “Just until I’m sure this is really happening,” she said.	گفت: «فقط تا وقتی مطمئن شوم که همه‌ی این‌ها واقعی است.»	„Nur bis ich sicher bin, dass das wirklich passiert“, sagte sie.
 Fiona laughed and said that this was quite an interesting idea.	فیونا خندید و گفت این هم ایده‌ی نسبتاً جالبی است.	Fiona lachte und sagte, das sei eine ganz interessante Idee.
-? Why did Fiona suddenly ask about the sketches?	The senior designer was ill on the day of the pitch	The client had asked for Bahar	Bahar had complained to her
-? How did the museum director react to Bahar’s story?	He leaned forward and smiled	He looked bored	He asked her to hurry up
+? Why did Fiona suddenly ask about the sketches?	The senior designer was ill on the day of the pitch	The client had not liked the first designs of the team	She had just found them in her inbox
+? How did the museum director react to Bahar’s story?	He leaned forward and smiled	He asked her to come to the point	He said that he would think about it
 ? What did Fiona offer Bahar at the end?	A job as a junior designer	A longer unpaid internship	A job at the bakery

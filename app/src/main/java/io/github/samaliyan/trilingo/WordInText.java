@@ -29,7 +29,7 @@ final class WordInText {
         final boolean name;
         /**
          * Without an entry: what the dictionary knows of it, no form of the word (Amt of Gesundheitsamt, winken of
-         * abwinken, Sonntag of sonntags); else null.
+         * abwinken, Sonntag of sonntags); of a name, the word it also is (Frau Klein: klein); else null.
          */
         final Lookup part;
 
@@ -70,6 +70,19 @@ final class WordInText {
         return find(word, lang, null, -1, now);
     }
 
+    /** As {@link #find(String, Lang, long)}, kept: the Reader asks for each word of a text again whenever it is opened. */
+    Found kept(String word, Lang lang) {
+        String key = lang.code + word;
+        Found f = kept.get(key);
+        if (f != null) return f;
+        if (kept.size() > 6000) kept.clear();
+        f = find(word, lang, 0);
+        kept.put(key, f);
+        return f;
+    }
+
+    private final Map<String, Found> kept = new java.util.concurrent.ConcurrentHashMap<>();
+
     /**
      * The word at {@code at} of its sentence.
      * @param sentence the sentence, or null
@@ -85,7 +98,7 @@ final class WordInText {
     /** @param phrases whether "of course" and "look for" are one word */
     private Found find(String w, Lang lang, Place p, boolean phrases, long now) {
         Found f = p == null || !phrases ? null : phrase(p, lang, now);
-        if (f == null) f = lang == Lang.DE ? german(w, p, now) : lang == Lang.EN ? english(w, p, phrases, now) : null;
+        if (f == null && !w.isEmpty()) f = lang == Lang.DE ? german(w, p, now) : lang == Lang.EN ? english(w, p, phrases, now) : null;
         return f != null ? f : found(w, w, null);
     }
 
@@ -127,10 +140,11 @@ final class WordInText {
         Place p = Place.read(text);
         for (p.i = 0; p.i < p.tokens.size(); p.i++) {
             if (!Place.word(p.token(0))) continue;
-            Found f = name(p) ? null : out.containsKey(p.at()) ? null : phrase(p, lang, 0);
-            if (f == null && lang == Lang.EN && !name(p)) f = phrasal(p, 0);
+            boolean name = name(p, lang);
+            Found f = name || out.containsKey(p.at()) ? null : phrase(p, lang, 0);
+            if (f == null && lang == Lang.EN && !name) f = phrasal(p, 0);
             if (f != null) out.put(p.at(), f.word);
-            else if (name(p)) out.put(p.at(), "");
+            else if (name) out.put(p.at(), "");
         }
         return out;
     }
@@ -144,13 +158,23 @@ final class WordInText {
     private static final String[] GERMAN = {"es gibt", "vor allem", "zum Beispiel", "zum Glück", "gar nicht", "noch einmal", "noch nicht", "noch nie",
             "nicht mehr", "immer wieder", "immer noch", "ein paar", "ein bisschen", "ein wenig", "Auf Wiedersehen", "in Ordnung", "nach Hause", "zu Hause",
             "zu Fuß", "gern geschehen", "auf jeden Fall", "auf keinen Fall"};
+    /** The phrases of each word that is in one: a text's words are asked one by one, and most are in none. */
+    private static final Map<String, List<String>> ENGLISH_BY = byWord(ENGLISH), GERMAN_BY = byWord(GERMAN);
+
+    private static Map<String, List<String>> byWord(String[] phrases) {
+        Map<String, List<String>> out = new java.util.HashMap<>();
+        for (String whole : phrases) for (String w : new HashSet<>(Arrays.asList(whole.equals("es gibt") ? new String[]{"es", "gibt", "gab", "gäbe", "gebe"}
+                : whole.toLowerCase(Locale.ROOT).split(" ")))) out.computeIfAbsent(w, k -> new ArrayList<>()).add(whole);
+        return out;
+    }
 
     /** The fixed phrase the word is part of (of course, zu Hause, es gibt), or null. */
     private Found phrase(Place p, Lang lang, long now) {
+        List<String> phrases = (lang == Lang.DE ? GERMAN_BY : ENGLISH_BY).get(p.low(0));
         Dict d = dict(lang);
-        if (d == null) return null;
+        if (d == null || phrases == null) return null;
         Found best = null;
-        for (String whole : lang == Lang.DE ? GERMAN : ENGLISH) {
+        for (String whole : phrases) {
             String[] words = whole.toLowerCase(Locale.ROOT).split(" ");
             if (best != null && whole.length() < best.word.length()) continue;
             String as = whole.equals("es gibt") ? thereIs(p) : null;
@@ -197,6 +221,8 @@ final class WordInText {
         private static final Pattern TOKEN = Pattern.compile("[\\p{L}\\p{N}]+(?:['’\\-][\\p{L}\\p{N}]+)*|[^\\s\\p{L}\\p{N}]|\\n(?=\\s*\\n)");
         final List<String> tokens = new ArrayList<>();
         final List<Integer> starts = new ArrayList<>();
+        /** The tokens in small letters. */
+        private final List<String> low = new ArrayList<>();
         int i = -1;
 
         static Place of(String sentence, int at, String word) {
@@ -212,7 +238,9 @@ final class WordInText {
             Place p = new Place();
             Matcher m = TOKEN.matcher(text);
             while (m.find()) {
-                p.tokens.add(m.group().replace('’', '\''));
+                String t = m.group().replace('’', '\'');
+                p.tokens.add(t);
+                p.low.add(t.toLowerCase(Locale.ROOT));
                 p.starts.add(m.start());
             }
             return p;
@@ -229,7 +257,8 @@ final class WordInText {
         }
 
         String low(int by) {
-            return token(by).toLowerCase(Locale.ROOT);
+            int k = i + by;
+            return k < 0 || k >= low.size() ? "" : low.get(k);
         }
 
         static boolean word(String t) {
@@ -256,14 +285,19 @@ final class WordInText {
         }
     }
 
-    private static final Set<String> TITLES = set("Herr Herrn Frau Familie Dr Prof Mr Mrs Ms Miss Sir Onkel Tante Aunt Uncle Opa Oma Schwester "
-            + "Pfleger Professor Doktor Doctor Officer Nurse");
-
-    /** Whether the word is the name after Frau, Mr or a first name: Herr Klein, Dr. Becker, Tom Baker. */
-    static boolean isName(String sentence, int at) {
-        Place p = Place.of(sentence, at, "");
-        return p != null && name(p);
-    }
+    private static final Set<String> TITLES = set("Herr Herrn Frau Dr Prof Mr Mrs Ms Miss Sir Aunt Uncle Professor Doktor Doctor Officer");
+    /** Before a name, but as often before a thing: Tante Erna, ihrer Oma Geld schicken, mit der Familie Urlaub machen. */
+    private static final Set<String> FAMILY = set("Familie Onkel Tante Opa Oma Schwester Bruder Pfleger Nurse");
+    /** What a person is called by after Herr and Frau without its being a name: Herr Ober, Frau Bundeskanzlerin. */
+    private static final java.util.regex.Pattern ROLE = java.util.regex.Pattern.compile("(?i:\\p{L}*(?:lehrer|direktor|nachbar|kollege|minister|präsident|kanzler"
+            + "|bürgermeister|doktor|professor|anwalt|pfarrer|pastor|kommissar|hauptmann|wachtmeister|inspektor|ingenieur|architekt|vorsitzende|abgeordnete"
+            + "|beamte|dozent|rektor|trainer|chef|kapitän|botschafter|senator|bischof|schaffner|polizist|leiter|sekretär|general|kellner|arzt)[nrs]?)|Ober|Oberst|Wirt|Gott");
+    /** Family names that are words as well (Names has more: Klein, Stein). */
+    private static final Set<String> SURNAMES = set("Bauer Klein Wolf Schwarz König Kaiser Fuchs Lang Lange Weiß Jung Hahn Vogel Stein Jäger Groß Busch Engel Graf Richter Koch "
+            + "Fischer Schneider Becker Weber Wagner Zimmermann Schäfer Keller Krüger Mann Braun Kraus Horn Winkler Schreiber Kramer Krämer Berger Roth Beck Ziegler Sauer Schuster "
+            + "Vogt Bäcker Müller Schmidt Hoffmann Schulz Sommer Winter Kurz Hartmann");
+    /** First names that are words as well: meine Schwester Rosa. */
+    private static final Set<String> FLOWERS = set("Rosa Viola Erika Iris Jasmin Heide Flora Linde Ernst Mark Kai");
 
     /** Whether the word at a place begins its sentence. */
     static boolean opens(String text, int at) {
@@ -276,21 +310,50 @@ final class WordInText {
         return true;
     }
 
-    private static boolean name(Place p) {
-        if (!Character.isUpperCase(p.token(0).charAt(0))) return false;
-        String before = p.token(-1);
-        // Dr. Becker, Mr. Brook (Herr Doktor. Auf Wiedersehen!)
-        if (before.equals(".") && p.token(-2).matches("Dr|Prof|Mr|Mrs|Ms|Hr|Fr|St|Gen|Sen|Gov|Rev|Capt")) return true;
-        // eine Frau Kräuter aus ihrem Garten: that Frau is no title
-        if (before.equals("Frau") && p.low(-2).matches(ARTICLES)) return false;
-        if (before.equals("Schwester") || before.equals("Pfleger") || before.equals("Nurse")) return Names.person(p.token(0));
-        return TITLES.contains(before) && !TITLES.contains(p.token(0)) || Names.person(before) && !before.endsWith("s")
-                && !before.contains("'") && p.token(0).length() > 1 && surname(p.token(0));
+    /** Whether the word is the name after Frau, Mr or a first name (Herr Klein, Dr. Becker, Tom Baker), and no thing or role there. */
+    private boolean name(Place p, Lang lang) {
+        String w = p.token(0), before = p.token(-1);
+        if (!Character.isUpperCase(w.charAt(0)) || w.equals("I")) return false;
+        // Dr. Becker, Mr. Brook, Dr. med. Vogel (Herr Doktor. Auf Wiedersehen!)
+        if (before.equals(".") && p.token(-2).matches("Dr|Prof|Mr|Mrs|Ms|Hr|Fr|St|Gen|Sen|Gov|Rev|Capt")
+                || before.equals(".") && p.token(-2).matches("med|jur|phil|nat|Ing") && p.token(-4).equals("Dr")) return true;
+        if (FAMILY.contains(before)) return Names.person(w) || FLOWERS.contains(w) || before.equals("Familie") && SURNAMES.contains(w) || !before.equals("Nurse") && unknown(w, lang);
+        if (before.startsWith("Herr") || before.equals("Frau")) {
+            if (TITLES.contains(w)) return false;
+            boolean called = Names.person(w) || FLOWERS.contains(w) || SURNAMES.contains(w) || Names.is(w) && !w.equals("Essen");
+            // half dem Herrn Koffer tragen, seiner Frau Blumen kaufen, eine Frau Kräuter aus ihrem Garten: the article is that of a man, a wife
+            if (p.low(-2).matches(ARTICLES)) return called || unknown(w, lang);
+            // Herr Lehrer, Frau Kollegin; Frau Martin is a name
+            return called || !ROLE.matcher(w).matches() && !(before.equals("Frau") && w.endsWith("in") && !unknown(w, lang));
+        }
+        if (lang == Lang.EN && CALLED.contains(w)) {
+            // I met Rose at the library; Rose called; Will Smith was here (not: Will Anna come?)
+            if (!p.opens()) return Place.word(before) && !BEFORE_NOUN.contains(p.low(-1)) && Character.isLowerCase(before.charAt(0)) && !adjective(before);
+            return w.equals("Will") ? Place.word(p.token(1)) && Character.isUpperCase(p.token(1).charAt(0)) && past(p.low(2)) : past(p.low(1));
+        }
+        // die Müllers
+        if (w.endsWith("s") && before.matches("[Dd]ie|den") && SURNAMES.contains(w.substring(0, w.length() - 1)) && lists.nounFirst(w) == null) return true;
+        return TITLES.contains(before) && !TITLES.contains(w) || Names.person(before) && (!before.endsWith("s") || Names.is(before))
+                && !before.contains("'") && w.length() > 2 && Character.isLowerCase(w.charAt(1)) && (Names.person(w) || SURNAMES.contains(w));
     }
 
-    /** After a first name: a family name, no noun of the sentence (gibt Neda Wasser). */
-    private static boolean surname(String w) {
-        return w.length() > 2 && Character.isLowerCase(w.charAt(1)) && Names.person(w);
+    /** English first names that are words as well. */
+    private static final Set<String> CALLED = set("Rose Grace Will Lily Daisy Ivy Jasmine Amber Ruby Pearl Iris Holly Heather Violet");
+
+    /** Is it what somebody did or is: called, said, was. */
+    private boolean past(String t) {
+        return ASKED.contains(t) || t.matches("has|had") || EnglishVerbs.irregularPast(t) != null && !EnglishVerbs.irregularPast(t).equals(t) || t.endsWith("ed") && EnglishVerbs.lemma(t) != null;
+    }
+
+    /** No list knows the word, whole or in parts: after Tante it is a name (Tante Svenja). */
+    private boolean unknown(String w, Lang lang) {
+        return dict(lang) != null && dict(lang).find(w) == null && !lists.isWord(lang, w) && lists.forms(w, lang).isEmpty() && (lang != Lang.DE || lists.lastPart(w) == null);
+    }
+
+    /** A name, with the word it also is. */
+    private Found named(String w, Lang lang, long now) {
+        Dict d = dict(lang);
+        return new Found(w, w, null, true, d == null || d.find(w) == null ? null : d.lookup(w, now));
     }
 
     // ------------------------------------------------------------------ entries
@@ -350,11 +413,12 @@ final class WordInText {
         FORMS.put("seiest", "sein");
         FORMS.put("gesehen", "sehen");
         FORMS.put("getrunken", "trinken");
+        FORMS.put("gelangt", "gelangen");                                // not: ihr gelangt, past of gelingen
     }
 
     private Found german(String w, Place p, long now) {
         String low = w.toLowerCase(Locale.GERMAN);
-        if (p != null && name(p)) return new Found(w, w, null, true, null);
+        if (p != null && name(p, Lang.DE)) return named(w, Lang.DE, now);
         boolean upper = Character.isUpperCase(w.charAt(0));
         if (p != null && upper && low.matches("sie|ihr(e[mnrs]?)?")) return polite(w, low, p, now);
         // geht's, gibt's, hab's
@@ -373,7 +437,8 @@ final class WordInText {
         for (String s : WITH_DAS) if (low.equals(s + "s")) return found(s, w, lookup(s, Lang.DE, now));
         long n = w.length() > 4 ? Numbers.valueOf(low) : -1;
         if (n > 12 && Numbers.languageOf(low, n) == Lang.DE) return found(w, w, Resolver.number(n, Lang.DE, now));
-        return untold(w, low, upper, !inside, now);
+        String adj = !upper || !inside && p != null && describes(p) ? described(low) : null;
+        return adj != null ? found(adj, w, null) : untold(w, low, upper, !inside, now);
     }
 
     /**
@@ -386,7 +451,10 @@ final class WordInText {
         if (e == null || !e.word.equals(low)) return null;
         for (String c : WOULD) if (low.matches(c.substring(0, c.length() - 1) + "(?:e|en|e?st|e?t)") && has(d.exact(c), "verb"))
             return found(c, w, only(d.lookup(c, now), c, "verb"));
-        String verb = GermanVerbs.knownLemma(low);
+        // ans Ziel gelangen, Kinder verziehen: verbs of their own, not the past of gelingen, verzeihen
+        String verb = GermanVerbs.knownLemma(low), stem = low.replaceFirst("^(ge|ver)", "");
+        if (has(e, "verb") && !stem.equals(low) && has(d.exact(stem), "verb") && !SeparatedVerbs.participle(stem).equals(low)
+                && !(verb != null && SeparatedVerbs.participle(verb).equals(low) && p != null && has(p, HAD))) return null;
         return verb == null || verb.equals(low) || !d.firstKind(e).equals("verb") || !has(d.exact(verb), "verb") ? null : verb(verb, w, p, now);
     }
 
@@ -466,6 +534,10 @@ final class WordInText {
             Lookup l = lookup(adj, Lang.DE, now);
             if (l != null) return found(adj, w, only(l, adj, "adjective", "adverb", "number"));
         }
+        // im Folgenden, die Befragten: folgen, befragen
+        java.util.regex.Matcher doing = DOING.matcher(low);
+        String of = title != null || d == null ? null : doing.matches() ? doing.group(1) : low.matches(".*(?:t|en)e[mnrs]?") ? SeparatedVerbs.of(low.replaceFirst("e[mnrs]?$", "")) : null;
+        if (of != null && entry(of)) return partly(w.replaceFirst("e[mnrs]$", "e"), w, only(d.lookup(has(d.exact(of), "verb") ? of : "sich " + of, now), of, "verb"));
         // viele, andere, etwas with the capital of a title or an old spelling
         Dict.Entry e = d == null ? null : d.exact(low);
         if (title == null && e != null && !has(e, "verb")) return found(low, w, lookup(low, Lang.DE, now));
@@ -476,6 +548,8 @@ final class WordInText {
     /** A female form keeps its own title with the male noun's meaning: Hausärztinnen → Hausärztin. */
     private static Found titled(String w, String base, Lookup l) {
         String f = female(w, base);
+        // no waiter, no magic, no gentleman
+        if (f.matches("Oberin|Zauberin|Herrin|Stadträtin|Stickerin")) return found(f, w, null);
         return found(f, w, f.equals(base) ? l : only(l, f));
     }
 
@@ -489,7 +563,10 @@ final class WordInText {
         // ich weiß, weiß er: the clause has no other verb
         String v = p == null ? null : verbOf(low, p);
         if (v == null && p != null && !upper) v = noAdjective(low, p);
+        if (v == null && p != null) v = either(low, p);
         if (v != null) return verb(v, w, p, now);
+        Found f = upper && p != null && p.opens() ? first(w, low, p, now) : null;
+        if (f != null) return f;
         if (low.matches("hohe[mnrs]?") && lookup("hoch", Lang.DE, now) != null) return found("hoch", w, only(lookup("hoch", Lang.DE, now), "hoch", "adjective"));
         // Fragen Sie den Arzt: the verb, not die Fragen
         boolean asks = upper && p != null && p.opens() && p.token(1).matches("Sie|sie|wir|ich|ihr|du|er|es|man|uns|mich|mir");
@@ -506,9 +583,10 @@ final class WordInText {
         if (l != null) {
             Dict.Entry e = d.find(l.query);
             String title = upper && e.word.equals(low) ? low : lists.germanCase(l.query);
-            // hat verloren: to lose; ist verloren: lost
+            // hat verloren, ist gestorben, wurde geschrieben: the verb; ist verloren, ist gut geschrieben: lost, written
             if (p != null && !upper && !has(e, "verb")) for (String x : GermanVerbs.lemmas(low))
-                if (has(d.exact(x), "verb") && SeparatedVerbs.participle(x).equals(low) && had(p)) return verb(x, w, p, now);
+                if (has(d.exact(x), "verb") && SeparatedVerbs.participle(x).equals(low)
+                        && (has(p, HAD) || has(p, IS) && withSein(x) || has(p, BECOME) && low.endsWith("en") && !STATES.contains(low) && !p.low(1).matches("ge(?:hen|ht)"))) return verb(x, w, p, now);
             // the verb of the same letters is not meant beside another verb: Das Hemd ist weiß
             if (p != null && !upper && !verbs.finite(low).isEmpty() && !has(e, "verb") && !e.word.equals(l.baseForm)) l = d.lookup(l.query, now);
             if (has(e, "verb") && e.word.equals(low)) {
@@ -521,8 +599,9 @@ final class WordInText {
             return found(title, w, l);
         }
         if (upper && Names.is(w)) return found(w, w, null);
-        List<String> forms = new ArrayList<>(lists.forms(w, Lang.DE));
-        if (upper) for (String b : lists.forms(low, Lang.DE)) if (!forms.contains(b)) forms.add(b);
+        // Waren Sie schon …: the verb before die Ware
+        List<String> forms = new ArrayList<>(lists.forms(asks ? low : w, Lang.DE));
+        if (upper) for (String b : lists.forms(asks ? w : low, Lang.DE)) if (!forms.contains(b)) forms.add(b);
         // mitten is no Mitte, notfalls no Notfall: a small word of the word list is no form of a noun
         boolean own = !upper && lists.de != null && lists.de.known(w) && Character.isLowerCase(lists.de.canonical(w).charAt(0));
         for (String b : forms) {
@@ -539,10 +618,137 @@ final class WordInText {
         return whole == null ? null : verb(whole, w, p, now);
     }
 
-    private static boolean had(Place p) {
-        for (String t : p.clause(JOINS)) if (t.toLowerCase(Locale.GERMAN).matches("hat|habe|hast|haben|habt|hatte|hatten|hattest|hattet|hätte|hätten|hättest")) return true;
+    private static final String HAD = "hat|habe|hast|haben|habt|hatte|hatten|hattest|hattet|hätte|hätten|hättest",
+            IS = "ist|sind|bin|bist|war|waren|warst|wart|seid|sei|seien|wäre|wären", BECOME = "wird|werden|werde|wurde|wurden|würde|würden|worden";
+    /** What somebody or something is, though spelled like a participle: wurde geboren, wurde betrunken. */
+    private static final Set<String> STATES = set("geboren betrunken gelassen besessen verschieden verlegen vollkommen offen eigen");
+
+    private static boolean has(Place p, String words) {
+        for (String t : p.clause(JOINS)) if (t.toLowerCase(Locale.GERMAN).matches(words)) return true;
         return false;
     }
+
+    /** ist gefallen, ist verschwunden. */
+    private static boolean withSein(String verb) {
+        Conjugation c = GermanVerbs.conjugate(verb);
+        if (c != null) for (Conjugation.Info i : c.info) if (i.label.equals("Perfect with")) return i.value.startsWith("sein");
+        return false;
+    }
+
+    /**
+     * A form of two verbs: "Das gehört mir", "Hat das dir gehört?" (gehören), "Ich habe es gehört" (hören); "Es hat mir
+     * gefallen" (gefallen), "Er ist gefallen" (fallen). Null for other words.
+     */
+    private String either(String low, Place p) {
+        for (int i = low.indexOf("ge"); i >= 0 && i < 6; i = low.indexOf("ge", i + 1)) {
+            String pre = low.substring(0, i), rest = low.substring(i);
+            if (i > 0 && !SeparatedVerbs.isPrefix(pre) || !rest.matches("ge.{3,}[nt]")) continue;
+            List<String> of = new ArrayList<>(GermanVerbs.lemmas(rest));
+            String strong = GermanVerbs.strongParticiple("ab" + rest);            // abgefallen: fallen
+            if (strong != null) of.add(strong.substring(2));
+            for (String own : of) {
+                String other = own.startsWith("ge") ? own.substring(2) : "";
+                if (!of.contains(other) || !SeparatedVerbs.participle(other).equals(rest) || !entry(pre + own) || !entry(pre + other)) continue;
+                boolean sein = withSein(other);
+                if (has(p, HAD)) return pre + (sein || own.equals("gehören") && dative(p) ? own : other);
+                if (has(p, IS) && !has(p, "worden")) return pre + (sein ? other : own);
+                if (has(p, BECOME)) return pre + (sein || rest.endsWith("n") && !p.clause(JOINS).contains("es") ? own : other);
+                // Schon gehört?
+                for (String t : p.clause(JOINS)) if (Character.isUpperCase(t.charAt(0)) && !t.matches("Schon|Nie|Noch|Gut") || t.matches("ich|du|er|sie|es|wir|ihr|das|mir|dir|wem|zu|man")) return pre + own;
+                return pre + (sein ? own : other);
+            }
+        }
+        return null;
+    }
+
+    private boolean entry(String verb) {
+        Dict d = dict(Lang.DE);
+        return d != null && (has(d.exact(verb), "verb") || d.exact("sich " + verb) != null);
+    }
+
+    /** Somebody is given, told or owned by: mir, dem Mann; not "von ihm". */
+    private static boolean dative(Place p) {
+        String before = "";
+        for (String t : p.clause(JOINS)) {
+            if (t.toLowerCase(Locale.GERMAN).matches("mir|dir|ihm|ihnen|wem|(?:[dmsk]|ein|mein|dein|sein|kein|ihr|unser|eur|dies|jed)em")
+                    && !before.matches("(?:[Vv]on|[Mm]it|[Bb]ei|[Zz]u|[Aa]us|[Nn]ach|[Ss]eit|[Ii]n|[Aa]n|[Aa]uf|[Vv]or|[Üü]ber|[Uu]nter|[Hh]inter|[Nn]eben)")) return true;
+            before = t;
+        }
+        return false;
+    }
+
+    /** Words that say how, after an order: Schlaf gut, Spiel nicht so laut, Macht nichts. */
+    private static final String MANNER = "nicht|nichts|nie|mal|doch|bloß|so|weiter|lieber|(?:schön|schnell|langsam|leise|laut|ruhig|vorsichtig|fleißig|gut|tief)(?:er)?";
+
+    /**
+     * The first word of a sentence has a capital whatever it is: Liebe Anna, Morgen fahre ich, Laut Polizei, Macht das
+     * Spaß?, Koch die Kartoffeln! Null where the words after it do not say that no noun is meant.
+     */
+    private Found first(String w, String low, Place p, long now) {
+        Dict d = dict(Lang.DE);
+        String next = p.token(1), after = p.low(1);
+        if (d == null || !Place.word(next)) return null;
+        Dict.Entry own = d.exact(low);
+        List<String> forms = lists.forms(w, Lang.DE);
+        // Falls du kommst: no Fall, a small word of the word list
+        if (own == null && !forms.isEmpty() && Character.isUpperCase(forms.get(0).charAt(0)) && verbs.order(low, true).isEmpty() && d.exact(w) == null && lists.nouns != null && lists.nouns.exact(w) == null && lists.de != null && lists.de.known(w)
+                && Character.isLowerCase(lists.de.canonical(w).charAt(0)) && GermanVerbs.lemmas(low).isEmpty() && lists.adjectiveBase(low) == null) return found(low, w, null);
+        boolean noun = d.exact(w) != null || lists.nounFirst(w) != null || own == null && !forms.isEmpty() && Character.isUpperCase(forms.get(0).charAt(0));
+        if (!noun && !low.matches("lieber|halt|achtet?")) return null;
+        String adj = low.equals("lieber") ? "lieb" : lists.adjectiveBase(low);
+        if (adj != null && !adj.equals(low) && has(d.exact(adj), "adjective") && (own == null || !Dict.FUNCTION.contains(d.firstKind(own)))
+                && !(low.equals("lieber") && p.clause(JOINS).contains("als")) && describes(p)) return found(adj, w, only(lookup(adj, Lang.DE, now), adj, "adjective"));
+        if (low.equals("morgen") && (!verbs.finite(after).isEmpty() || next.matches("früh|Früh|Abend|Nachmittag|Mittag|Vormittag|Nacht"))) return found(low, w, lookup(low, Lang.DE, now));
+        // Sowieso kommt er nicht, Weg ist er, Mal sehen, Ehe er geht
+        if (own != null && (d.firstKind(own).equals("adverb") && (!verbs.finite(after).isEmpty() || low.equals("mal") && GermanVerbs.isInfinitive(after))
+                || low.equals("los") && after.matches("geht|ging|geht's|gehts") || low.equals("ehe") && after.matches("ich|du|er|sie|es|wir|ihr|man|das|die"))) return found(low, w, lookup(low, Lang.DE, now));
+        if (low.equals("weg") && after.matches("mit|damit|da|hier|von")) return found(low, w, lookup(low, Lang.DE, now));
+        if (low.matches("dank|laut|trotz|statt") && (Character.isUpperCase(next.charAt(0)) && !next.matches("Sie|Ihnen|Gott") || after.matches("de[rsm]|(?:ein|mein|dein|sein|kein|ihr|unser|eur|dies)e[rsm]")))
+            return found(low, w, only(lookup(low, Lang.DE, now), low, "preposition"));
+        // Laut ist es hier; Laut und deutlich; Fest steht, dass …
+        if (own != null && has(own, "adjective") && (after.matches("ist|war|wird|steht") && p.low(2).matches("es|er|sie|das|hier|,")
+                || after.equals("und") && Character.isLowerCase((p.token(2) + "A").charAt(0)) && has(d.exact(p.token(2)), "adjective"))) return found(low, w, only(lookup(low, Lang.DE, now), low, "adjective", "adverb"));
+        String v = order(low, p);
+        return v == null ? null : verb(v, w, p, now);
+    }
+
+    /** "Liebe Anna", "Alte und kranke Menschen": an adjective, for its noun follows. */
+    private boolean describes(Place p) {
+        for (int k = 1; k <= 6; k++) {
+            String t = p.token(k);
+            if (t.matches(",|und|oder")) t = p.token(++k);
+            else if (Place.word(t) && Character.isUpperCase(t.charAt(0))) return !t.matches("Sie|Ihr(?:e[mnrs]?)?|Ihnen");
+            if (!Place.word(t) || Character.isUpperCase(t.charAt(0)) || lists.adjectiveBase(t) == null || t.matches(ARTICLES)) return false;
+        }
+        return false;
+    }
+
+    /** The verb that begins a question or an order (Kosten die Tomaten …?, Kauf bitte Brot), when its sentence has no other finite verb; else null. */
+    private String order(String low, Place p) {
+        List<String> all = new ArrayList<>(verbs.finite(low));
+        all.addAll(verbs.order(low, true));
+        String v = null;
+        for (String x : all) if (v == null && entry(x)) v = x;
+        if (v == null || low.equals("ende")) return null;
+        List<String> clause = p.clause(JOINS);
+        if (clause.isEmpty()) return null;                                       // Leben und leben lassen
+        for (String t : clause) if (finite(t)) return null;
+        String next = p.token(1), after = p.low(1), last = clause.get(clause.size() - 1);
+        // Schlaf nicht vergessen!
+        if (clause.size() > 1 && last.equals(last.toLowerCase(Locale.GERMAN)) && GermanVerbs.isInfinitive(last) && entry(last)) return null;
+        String end = "";
+        for (int k = 1; end.isEmpty() && !p.token(k).isEmpty(); k++) if (p.token(k).matches("[.!?…]")) end = p.token(k);
+        boolean asks = end.equals("?"), many = low.endsWith("n");
+        // Kosten der Reise, Klage einer Mieterin: whose; only a question has the verb there
+        if (after.matches("d(?:er|es)|(?:ein|mein|dein|sein|kein|ihr|unser|eur|dies)e[rs]") || many) return asks && (after.matches(ARTICLES) || Character.isUpperCase(next.charAt(0))) ? v : null;
+        if (after.matches(ARTICLES)) return end.isEmpty() ? null : v;
+        if (after.matches("mi(?:r|ch)|di(?:r|ch)|uns|ihm|ihn")) return v;             // Mal mir ein Bild!
+        if (after.equals("bitte")) return Place.word(p.token(2)) && !PLACES.contains(p.low(2)) ? v : null;
+        if (after.equals("auf")) return low.startsWith("achte") ? v : null;
+        return after.matches(MANNER) ? v : null;
+    }
+
+    private static final Set<String> PLACES = set("in im an am auf bei beim zu zum zur um für von vom mit nach ab aus über unter vor");
 
     private boolean beforeNoun(Place p) {
         for (int k = 1; k <= 3 && Place.word(p.token(k)); k++) {
@@ -565,15 +771,17 @@ final class WordInText {
     private String verbOf(String low, Place p) {
         Dict.Entry e = dict(Lang.DE) == null ? null : dict(Lang.DE).exact(low);
         // only where the dictionary has another word of the same letters (weiß, danke, schicke)
-        if (e == null || has(e, "verb") || Dict.FUNCTION.contains(dict(Lang.DE).firstKind(e)) || !p.token(0).equals(low) && !p.opens()) return null;
-        String v = null;
+        boolean ich = low.matches("bitte|danke") && (p.low(-1).equals("ich") || p.low(1).equals("ich"));
+        if (e == null || has(e, "verb") || !ich && Dict.FUNCTION.contains(dict(Lang.DE).firstKind(e)) || !p.token(0).equals(low) && !p.opens()) return null;
+        String v = ich && low.equals("bitte") ? "bitten" : null;
         for (String x : verbs.finite(low)) if (v == null && has(dict(Lang.DE).exact(x), "verb")) v = x;
         if (v == null || v.equals(low)) return null;
         boolean subject = false;
         List<String> clause = p.clause(JOINS);
         if (clause.isEmpty()) return null;
         // entfernt, überrascht: as often a participle; the verb only beside its subject or at the end of a clause with dass
-        if (SeparatedVerbs.participle(v).equals(low) && !(p.token(-1) + " " + p.token(1)).matches("(?:.* )?(?:ich|er|sie|es|du|man|wer)(?: .*)?")
+        // (die Katze versteckt sich, versteckt den Ball)
+        if (SeparatedVerbs.participle(v).equals(low) && !p.low(1).matches("sich|mich|dich|uns|euch|den|einen|(?:m|d|s|k)einen|ihren|unseren") && !(p.token(-1) + " " + p.token(1)).matches("(?:.* )?(?:ich|er|sie|es|du|man|wer)(?: .*)?")
                 && !clause.get(0).matches("dass|weil|wenn|ob|obwohl|als|wo|wie|was|der|die|das|den|dem|denen|dessen|deren")) return null;
         for (int k = 0; k < clause.size(); k++) {
             String t = clause.get(k);
@@ -625,7 +833,7 @@ final class WordInText {
         if (l != null) return found(infinitive, written, only(l, infinitive, "verb"));
         // sie winkte ab, no entry: to wave is a part of it
         Lookup simple = null;
-        for (int k = 2; k < infinitive.length() - 3 && d != null; k++)
+        for (int k = infinitive.length() - 4; k >= 2 && d != null; k--)        // herausstellen: stellen, not ausstellen
             if (simple == null && SeparatedVerbs.isPrefix(infinitive.substring(0, k)) && has(d.exact(infinitive.substring(k)), "verb"))
                 simple = only(d.lookup(infinitive.substring(k), now), infinitive.substring(k), "verb");
         return partly(infinitive, written, simple);
@@ -675,10 +883,24 @@ final class WordInText {
         return partly(w.substring(0, part.at) + part.base.toLowerCase(Locale.GERMAN), w, l);
     }
 
+    private static final java.util.regex.Pattern ADJECTIVE = java.util.regex.Pattern.compile("(\\p{L}{2,}(?:isch|lich|ig|los|voll|(?<!sc)haft|reich|iv|al|ell|iert|bar|sam|mäßig))(?:e[mnrs]?)");
+
+    /** An adjective without an entry, known by its ending: biologische → biologisch; not beschäftige, a verb. Else null. */
+    private String described(String low) {
+        java.util.regex.Matcher m = ADJECTIVE.matcher(low);
+        if (lists.de == null || !m.matches()) return null;
+        String s = m.group(1);
+        for (String f : new String[]{s + "t", s + "et", s + "te", s.endsWith("iert") ? s.substring(0, s.length() - 1) + "en" : s + "t"}) if (lists.de.known(f)) return null;
+        // nachreichen: reichen
+        for (int i = 2; i < low.length() - 4; i++)
+            if ((SeparatedVerbs.isPrefix(low.substring(0, i)) || low.substring(0, i).matches("be|ver|er|ent|zer|miss")) && entry(low.substring(i).replaceFirst("e$", "en"))) return null;
+        return entry(s + "en") ? null : s;
+    }
+
     // ------------------------------------------------------------------ English
 
     private Found english(String w, Place p, boolean phrases, long now) {
-        if (p != null && name(p)) return new Found(w, w, null, true, null);
+        if (p != null && name(p, Lang.EN)) return named(w, Lang.EN, now);
         String low = w.toLowerCase(Locale.ROOT);
         Dict d = dict(Lang.EN);
         if (d == null) return null;
@@ -690,7 +912,10 @@ final class WordInText {
             int cut = w.indexOf('\'');
             if (cut > 0) {
                 String host = w.endsWith("n't") ? w.substring(0, w.length() - 3) : w.substring(0, cut);
+                if (host.isEmpty()) return null;                                  // He did n't come: a word of its own in some texts
                 if (Names.is(host) || Names.person(host)) return found(host, w, null);
+                // the Smiths' house: no smith
+                if (p != null && !p.opens() && Character.isUpperCase(w.charAt(0)) && d.find(host) == null && !Character.isUpperCase((p.token(1) + " ").charAt(0))) return found(host, w, null);
                 Found f = english(host, null, false, now);
                 if (f == null) return null;
                 // what's, I'll: no form of what; teacher's is one of teacher
@@ -701,6 +926,8 @@ final class WordInText {
             long n = w.length() > 4 ? Numbers.valueOf(low) : -1;
             if (n > 12 && Numbers.languageOf(low, n) == Lang.EN) return found(w, w, Resolver.number(n, Lang.EN, now));
         }
+        Found meant = p == null ? null : meant(w, low, p, own, now);
+        if (meant != null) return meant;
         String kind = p == null ? null : kind(p, w, low);
         // saw, left, felt as verbs: see, leave, feel
         String past = EnglishVerbs.irregularPast(low);
@@ -726,12 +953,66 @@ final class WordInText {
         for (String b : forms) {
             Lookup l = lookup(b, Lang.EN, now);
             if (l == null) continue;
+            // the Millers live next door; not: the Germans
+            if (upper && p != null && !p.opens() && w.endsWith("s") && p.low(-1).equals("the") && Character.isLowerCase((p.token(1) + "A").charAt(0))
+                    && Character.isLowerCase(d.find(b).word.charAt(0))) return found(w, w, null);
             if (kind == null && !low.endsWith("s") && !low.endsWith("er") && !low.endsWith("est") && has(d.find(b), "verb")
                     && (low.endsWith("ed") || low.endsWith("ing") || b.equals(EnglishVerbs.lemma(low)))) kind = "verb";
             return found(b, w, kind == null ? l : only(l, b, kind));
         }
+        // teaspoons: looked up online as teaspoon
+        for (String b : forms) if (!name && low.endsWith("s") && lists.en != null && !b.endsWith("s") && lists.en.known(b) && Character.isLowerCase(lists.en.canonical(b).charAt(0))) return found(b, w, null);
         return null;
     }
+
+    /**
+     * The verb of a form that has an entry of its own as another word (I used a knife, They are building a school, The sun
+     * rose at six, He lay on the sofa), or "like" as in "looks like rain"; null where the words around do not say so.
+     */
+    private Found meant(String w, String low, Place p, Dict.Entry own, long now) {
+        Dict d = dict(Lang.EN);
+        int b = -1;
+        while (OFTEN.contains(p.low(b)) || p.low(b).equals("not")) b--;
+        String before = p.low(b), next = p.low(1), past = EnglishVerbs.irregularPast(low);
+        if (low.equals("like") && (before.matches("(?:look|sound|feel|smell|taste|seem)(?:s|ed)?|felt|smelt|be|been|being|just|something|anything|nothing") || ASKED.contains(before) || before.matches(".*'(?:s|re|m)")))
+            return found(low, w, only(lookup(low, Lang.EN, now), low, "preposition"));
+        // to found, to saw: no past there
+        if ((p.low(-1).equals("to") || TO_DO.contains(before)) && !low.endsWith("ing")) {
+            if (past == null || past.equals(low)) return null;
+            if (own == null) return low.equals("found") ? found(low, w, null) : null;
+            return own.word.equals(low) && has(own, "verb") ? found(low, w, only(lookup(low, Lang.EN, now), low, "verb")) : null;
+        }
+        if (own == null || !own.word.equals(low)) return null;
+        if (low.equals("lay")) return next.matches("in|on|at|under|beside|between|behind|near|next|across|down|there|here|still|awake|asleep|dead|flat|back|around|[.,!?;]") && !THINGS.contains(p.low(2).equals("your") ? "your" : "")
+                ? found("lie", w, only(lookup("lie", Lang.EN, now), "lie", "verb")) : null;
+        boolean subject = SUBJECTS.contains(before) || Place.word(before) && (Names.person(p.token(b)) || isNoun(before) && !adjective(before) && !before.equals("bit") && !verbFirst(before));
+        String verb = null;
+        if (low.endsWith("ing") && d.firstKind(own).equals("noun") && !next.equals("of")
+                && (!has(own, "adjective") || THINGS.contains(next) || PREPOSITIONS.contains(next))) {
+            if ((ASKED.contains(before) || before.equals("be")) && !p.low(b - 1).startsWith("there") || before.matches("been|(?:i'm|(?:you|we|they)'re|(?:he|she|it)'s)") || p.low(-1).equals("to") && p.low(-2).equals("forward")
+                    || THINGS.contains(next) && (PREPOSITIONS.contains(before) || before.matches("before|after|while|when"))) verb = EnglishVerbs.lemma(low);
+        } else if (low.endsWith("ed") && !has(own, "verb") && past == null) {
+            if (SUBJECTS.contains(before) || HAVE.contains(before) && !(isNoun(next) && !THINGS.contains(next)) || subject && THINGS.contains(next)) verb = EnglishVerbs.lemma(low);
+        } else if (past != null && !past.equals(low) && d.firstKind(own).equals("noun") && subject && !next.equals("of") && !alone(p, b)) {
+            verb = past;
+        }
+        return verb == null || verb.equals(low) || !has(d.exact(verb), "verb") ? null : found(verb, w, only(lookup(verb, Lang.EN, now), verb, "verb"));
+    }
+
+    /** Whether the clause has a verb besides the word: "He bought a chain saw in town", "The knife wound was deep". */
+    private boolean alone(Place p, int subject) {
+        for (int k = 1; Place.word(p.token(k)) && !CLAUSE.contains(p.low(k)); k++) if (TO_BE.contains(p.low(k)) || MODALS.contains(p.low(k)) || k == 1 && past(p.low(k))) return true;
+        for (int k = subject; Place.word(p.token(k)) && !CLAUSE.contains(p.low(k)); k--) {
+            String t = p.low(k);
+            if (TO_BE.contains(t) || MODALS.contains(t) || past(t) || k < subject && verbFirst(t) && !PREPOSITIONS.contains(t)) return true;
+        }
+        return false;
+    }
+
+    private static final Set<String> CLAUSE = set("and but or because when while if that who which as so before after until than what where how");
+    /** Before the plain form of a verb. */
+    private static final Set<String> TO_DO = set("will would can could shall should may might must do does did don't doesn't didn't can't cannot won't couldn't wouldn't "
+            + "shouldn't mustn't let's i'll you'll we'll they'll he'll she'll it'll");
 
     /** lost his phone, had never spoken, everything felt new: the past of a verb, not the adjective (or felt, the cloth) it also is. */
     private boolean acts(Place p, String low, String past, Dict.Entry own) {
@@ -756,7 +1037,7 @@ final class WordInText {
 
     private static final Set<String> BEFORE_NOUN = set("a an the my your his her its our their these those some any every each another no whose "
             + "one two three four five six seven eight nine ten many few several both");
-    private static final Set<String> SUBJECTS = set("i you we they he she it who");
+    private static final Set<String> SUBJECTS = set("i you we they he she it who everyone everybody someone somebody nobody anyone people");
     private static final Set<String> MODALS = set("will would can could shall should may might must do does did don't doesn't didn't can't cannot "
             + "won't couldn't wouldn't shouldn't mustn't let's please i'll you'll we'll they'll he'll she'll it'll i'd you'd we'd they'd he'd she'd");
     private static final Set<String> OFTEN = set("always never also often just really still usually only sometimes then even not now both all");
@@ -859,19 +1140,27 @@ final class WordInText {
     /** The English verb of two words a tapped word is part of (woke up, put it on), from the built-in list; else null. */
     private Found phrasal(Place p, long now) {
         if (lists.phrasal == null) return null;
+        Set<String> small = small();
         // the tapped word is the verb, or one of the small words after it
-        for (int back = 0; back <= 4; back++) {
+        for (int back = 0; back <= (small.contains(p.low(0)) ? 4 : 0); back++) {
             String t = p.token(-back);
             if (!Place.word(t)) return null;
-            for (Phrasal.Entry e : lists.phrasal.english(infinitive(p, -back))) {
+            boolean follows = false;
+            for (int k = 1; k <= 4 && !follows; k++) follows = small.contains(p.low(k - back));
+            if (!follows) continue;
+            Phrasal.Entry best = null;                                     // put up with, before put up
+            int[] places = null;
+            for (Phrasal.Entry e : families.computeIfAbsent(p.low(-back), w -> lists.phrasal.english(infinitive(w)))) {
                 int[] at = parts(p, -back, e.verb.split(" "));
-                if (at == null || back > 0 && !contains(at, 0)) continue;
-                Lookup l = lists.phrasal.lookup(e.verb, now);
-                if (l == null) continue;
-                StringBuilder b = new StringBuilder(t);
-                for (int k = 1; k < at.length; k++) b.append(at[k] == at[k - 1] + 1 ? " " : " … ").append(p.token(at[k]));
-                return found(e.verb, b.toString(), l);
+                if (at == null || places != null && at.length <= places.length) continue;
+                best = e;
+                places = at;
             }
+            Lookup l = best == null || back > 0 && !contains(places, 0) ? null : lists.phrasal.lookup(best.verb, now);
+            if (l == null) continue;
+            StringBuilder b = new StringBuilder(t);
+            for (int k = 1; k < places.length; k++) b.append(places[k] == places[k - 1] + 1 ? " " : " … ").append(p.token(places[k]));
+            return found(best.verb, b.toString(), l);
         }
         return null;
     }
@@ -892,8 +1181,18 @@ final class WordInText {
         return false;
     }
 
-    private String infinitive(Place p, int by) {
-        String low = p.low(by), known = EnglishVerbs.knownLemma(low);
+    /** The phrasal verbs of each verb form met so far: a text has few different ones. */
+    private final Map<String, List<Phrasal.Entry>> families = new java.util.concurrent.ConcurrentHashMap<>();
+    private volatile Set<String> small;
+
+    private Set<String> small() {
+        Set<String> s = small;
+        if (s == null) small = s = lists.phrasal.small();
+        return s;
+    }
+
+    private String infinitive(String low) {
+        String known = EnglishVerbs.knownLemma(low);
         if (known != null) return known;
         String l = EnglishVerbs.lemma(low);
         if (l == null) return low;
@@ -907,7 +1206,7 @@ final class WordInText {
         String whole = String.join(" ", verb), before = p.low(from - 1);
         int k = from + 1;
         // his hand in his pocket, go back down the hill: no verb
-        if (BEFORE_NOUN.contains(before) || before.endsWith("'s") && !before.equals("let's") || verb[0].equals("back") && MOVING.contains(before)) return null;
+        if (BEFORE_NOUN.contains(before) || before.endsWith("'s") && !before.matches("(?:let|what|that|who|he|she|it|there|where|how|everything|something|nothing)'s") || verb[0].equals("back") && MOVING.contains(before)) return null;
         // put it on, take your shoes off: up to three words between, none of them another preposition
         if (!p.low(k).equals(verb[1])) {
             if (verb.length > 2 || PREPOSITIONS.contains(verb[1]) && !verb[1].equals("on") && !verb[1].equals("in")) return null;
@@ -917,23 +1216,41 @@ final class WordInText {
                 if (!Place.word(t) || PREPOSITIONS.contains(t) || t.equals("to") || PARTICLES.contains(t)) return null;
                 if (gap == 0 && !OBJECTS.contains(t) && !BEFORE_NOUN.contains(t) && !Character.isUpperCase(p.token(k).charAt(0))) return null;
                 // When do you get up? You've got your work cut out: up is the other verb's
-                if (gap > 0 && (OBJECTS.contains(p.low(k - 1)) && !BEFORE_NOUN.contains(p.low(k - 1)) || verbFirst(t))) return null;
+                if (gap > 0 && !BEFORE_NOUN.contains(p.low(k - 1)) && !p.low(k - 1).equals("this") && (OBJECTS.contains(p.low(k - 1)) || verbFirst(t))) return null;
                 gap++;
                 k++;
             }
             // holds the back of the bike
             if (!p.low(k).equals(verb[1]) || BEFORE_NOUN.contains(p.low(k - 1)) && !OBJECTS.contains(p.low(k - 1))) return null;
+            String thing = p.low(k - 1), then = p.low(k + 1);
+            // brought the box up the stairs, looked him up and down, work the night shift out of town (but: woke me up the next day)
+            // gave you back the card
+            boolean again = verb[1].equals("back") && gap == 1 && OBJECTS.contains(thing);
+            if (then.equals("home")
+                    || !again && then.matches("a|an|the|my|your|his|her|its|our|their") && !p.low(k + 2).matches("next|following|same|other|moment|minute|second|whole")
+                    || then.equals("to") && verb[1].matches("up|down") || then.equals("and") && PARTICLES.contains(p.low(k + 2))) return null;
+            // took a day off, took the bus back, put her hand up
+            if (whole.equals("take off") && thing.matches(TIME) || verb[1].equals("back") && thing.matches(RIDE) || whole.equals("put up") && thing.matches("hands?|arms?")) return null;
             // put the book on the table
-            if (!PARTICLES.contains(verb[1]) && Place.word(p.token(k + 1)) && !p.low(k + 1).matches("and|or|but|before|when|because|again|now|for|as|so")) return null;
+            if (!PARTICLES.contains(verb[1]) && Place.word(p.token(k + 1)) && !then.matches("and|or|but|before|when|because|again|now|for|as|so")
+                    && !(whole.equals("hand in") && then.matches("by|late|early|on|at|today|tomorrow|yesterday|yet|last|next"))) return null;
         } else if (!PARTICLES.contains(verb[1]) && verb.length == 2 && !SURE_VERBS.contains(whole)) {
             // came in the evening, went on Monday
             String t = p.low(k + 1);
-            if (Place.word(t) && !t.matches("and|or|but|before|when|because|again|now|as|so|to|with")) return null;
+            if (Place.word(t) && !t.matches("and|or|but|before|when|because|again|now|as|so|to|with") && !(whole.equals("go on") && t.matches("here|there|in|at|outside|inside"))
+                    && !(whole.equals("get on") && t.matches("well|badly|better|fine|at")) && !(whole.equals("take on") && (BEFORE_NOUN.contains(t) || t.matches("more|new|extra")) && !p.low(k + 2).matches("left|right|first|last|way|day|morning")))
+                return null;
+        }
+        // ran into an old friend, into trouble; ran into the house
+        if (whole.equals("run into")) {
+            boolean met = false;
+            for (int x = k + 1; x <= k + 4 && Place.word(p.token(x)) && !PREPOSITIONS.contains(p.low(x)); x++) met |= p.low(x).matches(MET) || Names.person(p.token(x));
+            if (!met) return null;
         }
         // looked up at the board, looks out of the window, came up to him, wait for an hour: said of the place or the time
         String then = p.low(k + 1);
         if (verb.length == 2 && (whole.equals("look up") && then.matches("at|from|to") || whole.equals("look out") && Place.word(then)
-                || whole.matches("(?:come|go|look|put|back) (?:up|down)") && then.equals("to") || whole.equals("hold up") && !BE.contains(before)
+                || whole.matches("(?:come|go|look|put|back) (?:up|down)") && then.equals("to") || whole.equals("hold up") && !BE.contains(before) || whole.equals("work out") && then.equals("of")
                 || whole.equals("wait for") && (Numbers.valueOf(then) >= 0 || Character.isDigit((then + " ").charAt(0))
                 || (then + " " + p.low(k + 2)).matches("(?:long|hours|ages|days|weeks|months|years) .*|(?:a|an) (?:while|moment|minute|second|hour|few|long|week|couple).*")))) return null;
         at[1] = k;
@@ -944,9 +1261,14 @@ final class WordInText {
         return at;
     }
 
+    private static final String TIME = "(?:day|week|month|year|morning|afternoon|evening|night|hour|minute|time|monday|tuesday|wednesday|thursday|friday|saturday|sunday"
+            + "|january|february|march|april|may|june|july|august|september|october|november|december|summer|winter|weekend)s?";
+    private static final String MET = "(?:friend|neighbou?r|colleague|teacher|classmate|cousin|brother|sister|problem|difficult(?:y|ie)|people|boss|uncle|aunt|doctor)s?|trouble|someone|somebody|me|you|him|her|us|them|each";
+    private static final String RIDE = "bus|train|ferry|boat|plane|flight|taxi|cab|tram|tube|metro|underground|subway|coach|car|lift|bike|ship";
+
     /** Two-word verbs meant whatever follows: look for the key, turn on the light. */
     private static final Set<String> SURE_VERBS = new HashSet<>(Arrays.asList("look for", "look after", "look at", "look into", "wait for",
-            "listen to", "deal with", "think about", "turn on", "switch on", "put on", "try on", "fill in", "hand in", "turn into", "take after", "stand for"));
+            "listen to", "deal with", "think about", "turn on", "switch on", "put on", "try on", "fill in", "hand in", "turn into", "take after", "stand for", "come across", "run into", "hold on"));
 
     private static Set<String> set(String words) {
         return new HashSet<>(Arrays.asList(words.split(" ")));

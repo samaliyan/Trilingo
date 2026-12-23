@@ -749,8 +749,10 @@ public class LiveAuditTest {
                 eq(c[1], p.text, c[0] + " → " + c[1]);
                 eq(Lang.DE, p.source, c[0] + " → German");
             }
-            // a word of its own stays (essen, liebe, gehen, war; English words: hand, kind)
-            for (String w : new String[]{"essen", "liebe", "gehen", "war", "hand", "kind", "leben", "schon", "toten", "nahe"})
+            // die Liebe is meant rather than "ich liebe" (whoever wants the verb types lieben)
+            eq("Liebe", r.prepare("liebe", null, null).text, "liebe → Liebe");
+            // a word of its own stays (essen, gehen, war; English words: hand, kind)
+            for (String w : new String[]{"essen", "gehen", "war", "hand", "kind", "leben", "schon", "toten", "nahe"})
                 eq(w, r.prepare(w, null, null).text, w + " stays");
         } finally {
             r.learning = was;

@@ -127,7 +127,7 @@ final class TabBar extends LinearLayout implements DueCount.Listener {
                 // the number due, at the icon's top end
                 android.widget.FrameLayout box = new android.widget.FrameLayout(a);
                 box.addView(icon, new android.widget.FrameLayout.LayoutParams(ui.dp(compact ? 44 : 56), ui.dp(28)));
-                TextView b = ui.line(10, 0xFFFFFFFF, Ui.MEDIUM);
+                TextView b = ui.line(10, Ui.onColor(ui.danger), Ui.MEDIUM);
                 b.setGravity(Gravity.CENTER);
                 b.setMinWidth(ui.dp(16));
                 b.setPadding(ui.dp(4), 0, ui.dp(4), 0);

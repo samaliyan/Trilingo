@@ -146,8 +146,8 @@ final class LookupFlow {
     void showSaved(Lookup l) {
         // a guess an older version saved for a word nothing knows: judged anew, not shown again
         // the answer of the phone or the built-in dictionary: the service's replaces it now that there is internet
-        if (guessKept(l) || needsRefresh(l) && online() && Text.key(host.typed()).equals(Text.key(l.query))) {
-            lookup(true);
+        if (guessKept(l) || keptAsForm(l, online()) || needsRefresh(l) && online() && Text.key(host.typed()).equals(Text.key(l.query))) {
+            lookupOwn(l.source);
             return;
         }
         lastQuery = Text.clean(l.query);
@@ -155,6 +155,16 @@ final class LookupFlow {
         host.showLookup(l, true, false, false);
         shownFor = SameLetters.key(Lang.DE, l.query);
         scheduleSave(l, true);
+    }
+
+    /** The result on screen before a turn is put there again: nothing is asked for, and nothing saved again. */
+    void showAgain(Lookup l, boolean detected, boolean corrected) {
+        handler.removeCallbacks(typeTask);
+        lastQuery = Text.clean(host.typed());
+        generation++;
+        host.setBusy(false);
+        host.showLookup(l, detected, corrected, false);
+        shownFor = SameLetters.key(Lang.DE, host.typed());
     }
 
     /** A kept answer that is asked for again when there is internet. */
@@ -185,6 +195,15 @@ final class LookupFlow {
     void lookupExact() {
         exactKey = Text.key(host.typed());
         lookup(true);
+    }
+
+    /**
+     * Looks up a word the app itself put in the field, written as German writes it (a card, a word of the family, of a
+     * text): "rücken" is the verb there, though typing it means der Rücken.
+     */
+    void lookupOwn(Lang lang) {
+        if (lang == Lang.DE && Lexicon.resolver().small.ownReading(host.typed())) lookupExact();
+        else lookup(true);
     }
 
     /** The text asked for with "translate it online" ({@link #lookupOnline}), "" for none. */
@@ -266,6 +285,9 @@ final class LookupFlow {
         Lookup cached = unsure ? null : Answers.kept(history, query, q, known, Lexicon::germanCase);
         // a corrected word kept under the typed one is not the typed word
         if (exact && cached != null && !Text.key(cached.query).equals(Text.key(query))) cached = null;
+        // nor the noun the verb with its letters (Rücken, rücken)
+        if (exact && cached != null && known == Lang.DE && !Answers.sameLetters(cached.query, query)) cached = null;
+        if (cached != null && keptAsForm(cached, online())) cached = null;
         // a guess an older version saved for a word nothing knows: not shown again, the word is judged anew
         final Lookup oldGuess = cached != null && guessKept(cached) ? cached : null;
         if (oldGuess != null) cached = null;
@@ -554,6 +576,15 @@ final class LookupFlow {
     /** A saved answer that is only a guess (kumm → "cum", saved by an older version). */
     static boolean guessKept(Lookup l) {
         return l.sense.isEmpty() && WordCheck.notAWord(l, null, Lexicon.LISTS);
+    }
+
+    /**
+     * An answer an older version kept for the verb or adjective with the letters of the noun that is meant (wand: of
+     * winden), when it can be asked for anew: by the service, or in the built-in dictionary.
+     */
+    static boolean keptAsForm(Lookup l, boolean online) {
+        return l.source == Lang.DE && Lexicon.resolver().small.keptAsForm(l.query)
+                && (online || Lexicon.dictionary(Compounds.capital(Text.clean(l.query)), Lang.DE, true, 0) != null);
     }
 
     /** No meaning to keep from this answer: the text given back, or a guess for a word nothing knows. */

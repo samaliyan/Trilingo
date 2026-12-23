@@ -156,7 +156,7 @@ final class LearnPath {
 
     /**
      * As above, with a text to read right after the new words: when one has today's new words in it
-     * ({@code readFound}, looked for once some were met), done once opened today ({@code readDone}).
+     * ({@code readFound}, looked for once some were met), done once one was read to its end today ({@code readDone}).
      */
     static List<Step> today(int newLeft, int newToday, boolean grammarWaiting, boolean grammarDoneToday,
                             int dueWords, int grammarQuestions, boolean reviewedToday, int weak, boolean weakDoneToday,
@@ -177,24 +177,37 @@ final class LearnPath {
     }
 
     /**
-     * The text to read with today's new words: of {@code texts} (each as its sentences in the language learned), the
-     * one in which most of {@code words} stand (each word with its forms, the base form first; counted once a
-     * word), the first of those; -1 when none has any.
+     * The text to read with today's new words: of {@code texts} (each as its sentences in the language learned) one in
+     * which many of {@code words} stand (each word with its forms, the base form first; counted once a word); -1 when
+     * none has any. Of two with as many the shorter one (a story of 750 words has a word of the day by chance, and takes
+     * eight minutes), and one not read yet ({@code read}, may be null) before one that is: a text read comes again only
+     * for three times as many of the words. The easier texts are the shorter ones: each level a text is under the learner's
+     * ({@code below}, may be null) makes it worth a third less, or somebody at B1 would mostly read A1.
      */
-    static int bestText(List<String> texts, List<List<String>> words) {
-        int best = -1, most = 0;
+    static int bestText(List<String> texts, List<List<String>> words, boolean[] read, int[] below) {
+        int best = -1;
+        double most = 0;
         if (texts == null || words == null) return -1;
         for (int i = 0; i < texts.size(); i++) {
             String t = texts.get(i);
             if (t == null || t.isEmpty()) continue;
             int n = 0;
             for (List<String> forms : words) if (forms != null && !forms.isEmpty() && WordOfDay.place(t, forms) != null) n++;
-            if (n > most) {
-                most = n;
+            double worth = n / (300.0 + Stories.words(t).size()) / (read != null && i < read.length && read[i] ? 3 : 1);
+            if (below != null && i < below.length) worth *= Math.pow(0.7, Math.max(0, below[i]));
+            if (worth > most) {
+                most = worth;
                 best = i;
             }
         }
         return best;
+    }
+
+    /** How many levels {@code text} is under {@code mine} ("A1" for a learner at B1: 2), 0 when it is not or one is not known. */
+    static int below(String text, String mine) {
+        List<String> levels = java.util.Arrays.asList("A1", "A2", "B1", "B2", "C1", "C2");
+        int t = levels.indexOf(text), m = levels.indexOf(mine);
+        return t < 0 || m < 0 ? 0 : Math.max(0, m - t);
     }
 
     /** Whether any step is done (the button then says Continue instead of Start). */

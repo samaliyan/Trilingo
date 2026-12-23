@@ -27,13 +27,24 @@ final class Polish {
         this.en = en;
         this.de = de;
         this.nouns = nouns;
+        small = new Resolver(en, de, nouns, enDict, deDict).small;
     }
+
+    /** Which word a German word in small letters is (wand: die Wand). */
+    final SmallNouns small;
 
     Lookup apply(Lookup l) {
         if (l == null || l.results.isEmpty()) return l;
         String q = Text.clean(l.query);
         boolean word = !q.isEmpty() && q.split(" ").length <= 3;
         if (!word) return l;
+        // a noun in small letters the service itself reads as the noun (kante: Kante, edge): that noun, with its article
+        String noun = l.source == Lang.DE ? small.read(q, l.baseForm, nounMeanings(l)) : null;
+        if (noun != null) {
+            q = noun;
+            l = new Lookup(q, l.source, l.results, l.service, l.time, l.suggestion, l.baseForm.equals(q) ? "" : l.baseForm, l.sense);
+        }
+        l = withoutTheVerb(l, q);
         final Lookup given = l;
         Lookup read = idiom(objectVerb(baseForm(notTheNoun(persianVerbForm(nounNotVerbForm(l))))));
         boolean changed = read != l;
@@ -789,6 +800,39 @@ final class Polish {
         Dict.Entry e = deDict == null ? null : deDict.exact(low);
         List<Lookup.Sense> fs = e == null ? null : e.targets.get(Lang.FA);
         return fs != null && !fs.isEmpty() && kind(fs.get(0)).startsWith("verb");
+    }
+
+    /**
+     * A noun of the dictionary the service was asked for in small letters and read as the verb with its letters (wand:
+     * a form of winden, "wind, twist"): without that verb, with the dictionary's own meanings where none are left.
+     */
+    private Lookup withoutTheVerb(Lookup l, String q) {
+        if (l.source != Lang.DE || deDict == null || !Character.isUpperCase(q.charAt(0)) || l.baseForm.isEmpty()
+                || !Character.isLowerCase(l.baseForm.charAt(0))) return l;
+        Dict.Entry e = deDict.exact(q);
+        String low = q.toLowerCase(Locale.GERMAN);
+        if (e == null || !Resolver.hasKind(e, "noun") || deDict.exact(low) != null || !l.baseForm.equals(GermanVerbs.lemma(low))) return l;
+        List<Lookup.Result> rs = new ArrayList<>();
+        for (Lookup.Result r : l.results) {
+            List<Lookup.Sense> own = e.targets.get(r.lang), left = new ArrayList<>(), verb = new ArrayList<>();
+            for (Lookup.Sense s : r.senses) (kind(s).startsWith("verb") ? verb : left).add(s);
+            if (own == null || own.isEmpty()) {
+                rs.add(r);
+                continue;
+            }
+            boolean verbs = left.isEmpty() && !listedText(own, r.text) && (listedText(verb, r.text) || persianVerb(r.text));
+            rs.add(new Lookup.Result(r.lang, verbs ? own.get(0).terms.get(0) : r.text, left.isEmpty() ? own : left));
+        }
+        return new Lookup(l.query, l.source, rs, l.service, l.time, l.suggestion, "", l.sense);
+    }
+
+    /** Whether the English of a German word is a noun: its first meanings, or the group its translation stands in. */
+    private static boolean nounMeanings(Lookup l) {
+        Lookup.Result r = l.result(Lang.EN);
+        if (r == null || r.senses.isEmpty()) return false;
+        if (kind(r.senses.get(0)).startsWith("noun")) return true;
+        for (Lookup.Sense s : r.senses) if (kind(s).startsWith("noun") && listed(java.util.Collections.singletonList(s), r.text)) return true;
+        return false;
     }
 
     private Lookup notTheNounRead(Lookup l) {

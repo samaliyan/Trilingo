@@ -34,6 +34,16 @@ Before you start, make a backup on the phone with the **previous** release: Sett
 - [ ] Offline translation (Settings → Translate without internet): download it (respect "Download on Wi-Fi only"), then
       translate a sentence in airplane mode. Delete it again.
 - [ ] Translation service: switch to MyMemory and back to Google, and translate a word after each switch.
+- [ ] Look up a Persian word (خانه) and tap its star: "Saved: das Haus". It is under German in Saved words; a second tap
+      on the star takes it out again. Star and share a translated sentence.
+- [ ] Star بانک, then look up نیمکت: its star is off, and a tap says "Meaning added to: die Bank". The one card has both
+      meanings, its folder and its reviews; the star of نیمکت takes off only that meaning, with Undo.
+- [ ] Choose another meaning under "Which meaning?" for a saved word, also in airplane mode: the saved card has it too,
+      and Review keeps the card's place. A meaning you wrote yourself stays.
+- [ ] Recent: scroll far down, open a word, go Back: the list is where it was. Search in it; "Show more" goes on past
+      100 words.
+- [ ] Write a sentence in the text field: the keyboard offers words from the second word on, also a floating keyboard
+      or one plugged in.
 - [ ] From another app: select text → Trilingo in the text menu; share text to Trilingo; the Quick Settings
       tile opens it.
 - [ ] Quick-translate bubble: turn it on (the overlay permission is asked), copy text in another app, tap the
@@ -49,14 +59,20 @@ Before you start, make a backup on the phone with the **previous** release: Sett
 
 - [ ] Open a noun, a verb and an adjective: the meaning in its own language, examples, synonyms, opposites and
       word family are shown. The translation can stay hidden until you tap it.
-- [ ] A picture is shown for a concrete noun, with its credit (author, source and licence) under it. A tap on
-      the credit opens the source.
+- [ ] A picture is shown for a concrete noun, with its credit (author, licence, source) under it. A tap on the picture
+      enlarges it; there a tap on the credit opens the picture's own page.
+- [ ] On a slow connection, scroll down before the picture comes: the text you read does not move.
+- [ ] Settings → Display → "Pictures of looked-up words" off: only the app's own drawings are shown.
 - [ ] Small words: an adverb such as "manchmal", "immer" or "heute" shows an ARASAAC drawing of what it means
       (for "manchmal", boxes with only some ticked), never a photo. A preposition gets no picture, and there is
       never a picture of another word. ARASAAC drawings also show for actions and qualities.
 - [ ] Verb conjugation (German, English, Persian) opens and works offline.
-- [ ] The speaker reads the word. With no text-to-speech voice for the language, the speaker is hidden or
-      explains how to install one.
+- [ ] The speaker reads the word. With no text-to-speech voice for the language, it is dimmed and a tap explains how
+      to install one.
+- [ ] Play a long text, then a word, a pronunciation from the internet or your own recording: only one is heard at a
+      time, and a second tap stops it. Recording stops the voice first.
+- [ ] Turn the phone, or switch dark mode, with "Word family" or the verb table open: the page stays at its place and
+      the panel is still open.
 
 ## Word of the day (home page)
 
@@ -91,11 +107,19 @@ Before you start, make a backup on the phone with the **previous** release: Sett
 
 - [ ] Practice hub: each drill opens (type the word, der/die/das, plurals, verb forms, sentence drills,
       listen and write, letters, placement test).
-- [ ] Conversations: the list shows all 44 under the headings A1, A2 and B1 (with the German and with the English chip), and a
+- [ ] Conversations: the list shows all 63 under the headings A1, A2 and B1, your level first (with the German and with the English chip), and a
       few from each level open.
 - [ ] Conversations: listen to one, then play a role. The other person's lines are spoken, your words are scored,
       and "Hide my lines" and "I said it" (phone without speech recognition) work. The best score is kept.
-- [ ] Stories: read one, tap a word for its meaning, save a word from it.
+      After a line that was heard wrongly, "I said it right" lets it count as said. Back during a role asks first.
+- [ ] Stories: read one, tap a word for its meaning, save a word from it. Back in the list, it stands where it was left.
+- [ ] Stories: open one from far down the list and go back at once: it is not marked as read, nor after turning the phone.
+      Scroll another one to its end: it is. A conversation scrolled to its end gets its ✓ too.
+- [ ] Earphones: start a story (or any text) reading aloud, screen on or off, and pull the plug or switch the Bluetooth
+      earphones off: the voice stops and does not go on through the loudspeaker.
+- [ ] Stories and conversations: start reading aloud (or a role) and switch the screen off with the power button. The
+      voice goes on to the end of the part; unlocked with another app in front, it stops at the next sentence. Try a
+      phone that saves power strictly too (Samsung, Xiaomi).
 - [ ] Sound pairs: hear a word and pick it, hear both, and "Say it" with the recogniser. Without a voice the screen
       stays closed and explains why.
 - [ ] Shadowing: say a sentence after the voice. Numbers, times and "z. B." are scored fairly.

@@ -122,12 +122,13 @@ final class ReviewModes {
 
     /**
      * The article of a German noun with one gender ("der" for Tisch), or null (no noun, several genders, plural
-     * only, or a plural form: a card saved as "Kinder" is not asked "das", the article of Kind).
+     * only, or a plural form: a card saved as "Kinder" is not asked "das", the article of Kind). Null too for the
+     * form of an adjective that has no "der" before it: ein Angestellter, but der Angestellte.
      */
     static String articleOf(String word, Nouns n) {
         if (n == null || word == null || word.isEmpty() || !Character.isUpperCase(word.charAt(0))) return null;
         Nouns.Info info = singular(word, n);
-        return info == null || info.pluralOnly || info.genders.size() != 1 ? null : Nouns.article(info.genders.get(0));
+        return info == null || info.pluralOnly || info.genders.size() != 1 || !info.weak.isEmpty() ? null : Nouns.article(info.genders.get(0));
     }
 
     /**
@@ -243,6 +244,8 @@ final class ReviewModes {
             // saved with its article ("das Leben"): "Leben" or "die Leben" misses the article, not the word
             java.util.regex.Matcher m = java.util.regex.Pattern.compile("(?i)^(der|die|das)\\s+(.+)$").matcher(t);
             boolean with = m.matches();
+            // the die of a plural (die Leute) has nothing to learn: it may be left out, as on a card "Kinder"
+            if (!with && plural(own.group(2), n)) return Dictation.check(own.group(2), t, lang);
             if (!with || !m.group(1).equalsIgnoreCase(own.group(1))) {
                 Dictation.Result bare = Dictation.check(own.group(2), with ? m.group(2) : t, lang);
                 if (bare.grade != Dictation.Grade.WRONG)
@@ -289,6 +292,12 @@ final class ReviewModes {
         Nouns.Info info = n.lookup(w);
         String cap = Character.toUpperCase(w.charAt(0)) + w.substring(1);
         return info != null && info.isPlural(cap);
+    }
+
+    /** Whether {@code word} is a plural: a plural form (Kinder), or a noun used only so (Leute). */
+    static boolean plural(String word, Nouns n) {
+        Nouns.Info info = singular(word, n);
+        return info != null ? info.pluralOnly : pluralForm(word, n);
     }
 
     /** The answer the buttons suggest for a typed answer: right or almost → Good, wrong → Again. */

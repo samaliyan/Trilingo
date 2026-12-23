@@ -157,6 +157,14 @@ final class Stories {
             return out;
         }
 
+        /** The first part with a question not answered yet ({@code answers}: -1), or the first one when there is none. */
+        int openPart(int[] answers) {
+            int first = -1;
+            for (int i = 0; i < questions.size() && i < answers.length; i++)
+                if (answers[i] < 0 && (first < 0 || questions.get(i).part < first)) first = questions.get(i).part;
+            return Math.max(0, first);
+        }
+
         /** A stable name for remembering that the story was read. */
         String key() {
             // the same key whichever apostrophe the title is written with (progress saved before stays)
@@ -287,6 +295,57 @@ final class Stories {
         if (out.isEmpty()) out.addAll(all);
         Collections.sort(out, (a, b) -> a.level.compareTo(b.level));
         return out;
+    }
+
+    /**
+     * The levels of {@code all} in the order a list shows them: the learner's own ("B1") first, then the harder ones,
+     * then the easier ones from the nearest down. Without texts of the learner's level the nearest easier one is first (a
+     * C1 learner starts at B2).
+     */
+    static List<String> levelsFor(java.util.Collection<String> all, String mine) {
+        java.util.TreeSet<String> have = new java.util.TreeSet<>(all);
+        if (have.isEmpty()) return new ArrayList<>();
+        String own = mine == null ? null : have.floor(mine);
+        if (own == null) own = have.first();
+        List<String> out = new ArrayList<>(have.tailSet(own, true));
+        out.addAll(have.headSet(own, false).descendingSet());
+        return out;
+    }
+
+    /**
+     * The level a series is listed at, of {@code order} ({@link #levelsFor}): the learner's own when the series has
+     * episodes of it or was begun and not finished, else its hardest one below it or its easiest one above.
+     */
+    static String seriesLevel(List<Story> episodes, List<String> order, java.util.function.Predicate<Story> read) {
+        String own = order.get(0), low = episodes.get(0).level, high = episodes.get(episodes.size() - 1).level;
+        int done = 0;
+        for (Story s : episodes) if (read.test(s)) done++;
+        if (done > 0 && done < episodes.size() || low.compareTo(own) <= 0 && high.compareTo(own) >= 0) return own;
+        return high.compareTo(own) < 0 ? high : low;
+    }
+
+    /**
+     * The order the {@code n} answers of question {@code qi} are shown in (0 is the right one). The right one stands in
+     * another place in each of {@code n} questions one after the other, and in another place than the last time the story
+     * was read ({@code round}: how often its questions were answered already): who remembers the place has not read it.
+     */
+    static List<Integer> order(String key, int round, int qi, int n) {
+        List<Integer> places = new ArrayList<>(), wrong = new ArrayList<>(), out = new ArrayList<>();
+        if (n <= 0) return out;
+        for (int i = 0; i < n; i++) places.add(i);
+        for (int i = 1; i < n; i++) wrong.add(i);
+        Collections.shuffle(places, new java.util.Random(mix(key.hashCode() * 31L + qi / n)));
+        Collections.shuffle(wrong, new java.util.Random(mix((key.hashCode() * 31L + qi) * 31L + round)));
+        out.addAll(wrong);
+        out.add((places.get(qi % n) + Math.max(0, round)) % n, 0);
+        return out;
+    }
+
+    /** Spreads a number over all its bits: java.util.Random gives nearly the same first numbers for 7 and 8. */
+    private static long mix(long x) {
+        x = (x ^ x >>> 33) * 0xff51afd7ed558ccdL;
+        x = (x ^ x >>> 33) * 0xc4ceb9fe1a85ec53L;
+        return x ^ x >>> 33;
     }
 
     /** The series of {@code all}, in the order their first episodes come, with their episodes in order. */

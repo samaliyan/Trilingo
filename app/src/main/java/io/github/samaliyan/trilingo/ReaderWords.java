@@ -53,7 +53,7 @@ final class ReaderWords {
         while (m.find()) {
             String s = at.get(m.start());
             // Mrd., Abs., Gen.: a short form without an entry is no word to learn
-            if (s == null && page.startsWith(".", m.end()) && Reading.isShort(m.group(), lang) && words.find(m.group(), lang, 0).entry == null) s = "";
+            if (s == null && page.startsWith(".", m.end()) && Reading.isShort(m.group(), lang) && words.kept(m.group(), lang).entry == null) s = "";
             to.word(s == null ? m.group() : s.isEmpty() ? NAME + m.group() : s, m.start(), m.end());
         }
     }
@@ -88,7 +88,7 @@ final class ReaderWords {
         if (w.length() < 2 || TITLES.matcher(w).matches()) return Reading.Status.KNOWN;
         String k = Reading.key(w);
         if (known.test(k)) return Reading.Status.KNOWN;
-        WordInText.Found f = words.find(w, lang, 0);
+        WordInText.Found f = words.kept(w, lang);
         String base = Reading.key(f.word);
         Double iv = saved.get(k);
         if (iv == null) iv = saved.get(base);
@@ -104,6 +104,8 @@ final class ReaderWords {
         if (host != null && !host.equals(k)) return judge(Character.isUpperCase(w.charAt(0)) ? Compounds.capital(host) : host, saved, known, my);
         String dictionary = plain(f.word), l = level.apply(dictionary);
         if (l == null) l = level.apply(dictionary.contains(" ") ? dictionary.substring(0, dictionary.indexOf(' ')) : w);    // spazieren gehen
+        // Hausärztin: as well known as Hausarzt
+        if (l == null && lang == Lang.DE && dictionary.endsWith("in")) for (String b : forms) if (l == null && sameCase(b, w)) l = level.apply(b);
         // sonntags, vormittags: as well known as Sonntag
         if (l == null && f.entry == null && f.part != null && k.equals(w) && k.equals(Reading.key(f.part.query) + "s")) l = level.apply(f.part.query);
         if (l != null && my != null && l.compareTo(my) < 0) return Reading.Status.KNOWN;
@@ -164,11 +166,12 @@ final class ReaderWords {
     /**
      * The names a text shows: any word after Herr or Mr; and in German a word no list has that comes again and again
      * without an article and with a verb of one person ("Effi lachte", never "die Effis lachten"): without this the
-     * hero of a novel would count as its most common new word; or that is a place (in Neukölln, aus Schiras).
+     * hero of a novel would count as its most common new word; or that is a place (in Neukölln, aus Schiras). A word
+     * met once or twice needs more: what only a person does ("Laleh lachte") or is ("meine Freundin Laleh").
      */
     private Set<String> findNames(Iterable<String> pages) {
         Set<String> out = new HashSet<>();
-        Map<String, int[]> seen = new HashMap<>();             // how often, after an article, before such a verb, as a place
+        Map<String, int[]> seen = new HashMap<>();             // how often, after an article, before such a verb, as a place, as a person
         for (String page : pages) {
             Map<Integer, String> at = special(page);
             for (Map.Entry<Integer, String> e : at.entrySet()) if (e.getValue().isEmpty()) {
@@ -181,13 +184,15 @@ final class ReaderWords {
             while (m.find()) {
                 String w = m.group();
                 if (capital != null && ONE_PERSON.matcher(w).matches()) seen.get(capital)[2]++;
+                if (capital != null && SAID.matcher(w).matches()) seen.get(capital)[4]++;
                 capital = null;
                 if (Character.isUpperCase(w.charAt(0)) && w.length() > 2 && !THING.matcher(w).matches()) {
                     capital = owner(w);
-                    int[] n = seen.computeIfAbsent(capital, x -> new int[4]);
+                    int[] n = seen.computeIfAbsent(capital, x -> new int[5]);
                     n[0]++;
                     if (ARTICLE.matcher(before).matches()) n[1]++;
                     if (before.matches("in|nach|aus")) n[3]++;
+                    if (FRIEND.matcher(before).matches()) n[4]++;
                 }
                 before = w;
             }
@@ -195,10 +200,10 @@ final class ReaderWords {
         for (Map.Entry<String, int[]> e : seen.entrySet()) {
             int[] n = e.getValue();
             String w = Compounds.capital(e.getKey());
-            boolean person = n[0] >= 3 && n[1] * 5 <= n[0] && n[2] > 0, place = n[3] > 0 && n[1] == 0;
+            boolean often = n[0] >= 3 && n[1] * 5 <= n[0] && n[2] > 0, person = often || n[4] > 0 && n[1] == 0, place = n[3] > 0 && n[1] == 0;
             if (!person && !place || lists.isWord(lang, w)) continue;
-            WordInText.Found f = words.find(w, lang, 0);
-            if (f.entry == null && (person || f.part == null)) out.add(e.getKey());
+            WordInText.Found f = words.kept(w, lang);
+            if (f.entry == null && (often || f.part == null && (lists.nouns == null || lists.nouns.exact(w) == null))) out.add(e.getKey());
         }
         return out;
     }
@@ -206,5 +211,7 @@ final class ReaderWords {
     private static final Pattern ARTICLE = Pattern.compile("(?i)(d(er|ie|as|en|em|es)|(k|m|d|s)?ein(e[mnrs]?)?|(ihr|unser|euer|eur|dies|jed|jen|welch|viel|all)(e[mnrs]?)?|im|am|zum|zur|beim|vom|ins|ans|\\p{L}+(e|en|er|es|em))");
     private static final Pattern ONE_PERSON = Pattern.compile("ist|war|hat|hatte|wird|wurde|kann|konnte|will|wollte|muss|musste|ging|kam|sah|stand|lag|saß|gab|nahm|ließ|sprach|blieb|rief|lief|fand|schrieb"
             + "|sagt|geht|kommt|steht|sieht|macht|fragt|nickt|lacht|sagte|fragte|nickte|lachte|lächelte|machte|dachte|wusste|schüttelte|antwortete|meinte|erzählte|hörte|legte|setzte|stellte|blickte|schaute");
+    private static final Pattern SAID = Pattern.compile("(?:sag|frag|nick|lach|lächel|antworte|erzähl|mein|schüttel|wohn|arbeite|lern|freu)(?:t|te)|geht|ging|kommt|kam|sah|saß|rief|lief|schrieb|sprach|dachte|wusste|heißt|hieß|möchte|wollte");
+    private static final Pattern FRIEND = Pattern.compile("(?:Freund|Kollege|Kollegin|Nachbar|Bruder|Schwester|Mutter|Vater|Sohn|Tochter|Cousine?|Onkel|Tante|Opa|Oma|Frau|Mann|Chef|Lehrer|Mitbewohner)(?:in|n)?|heiße|heißt|namens");
     private static final Pattern THING = Pattern.compile(".*(ung|heit|keit|schaft|ion|tät|ismus|ment|[A-ZÄÖÜ])s?");
 }

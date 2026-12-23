@@ -34,8 +34,7 @@ import java.util.List;
 public final class DialogueActivity extends Activity {
     static final String EXTRA_ID = "dialogue", EXTRA_SITUATION = "situation", EXTRA_LANG = "lang";
     private static final int SPEECH = 53;
-    /** Not tried, and said without a score (no speech recognition, or "I said it"). */
-    private static final int NONE = -1, SAID = -2;
+
     private static final int LISTEN = 0, PLAY = 1, SUMMARY = 2, CHOOSE = 3;
 
     private Ui ui;
@@ -47,7 +46,7 @@ public final class DialogueActivity extends Activity {
     private String role;
     /** In a role: the line reached (all lines before it are shown). */
     private int at;
-    /** Each line's best score of this play (only the learner's lines), or NONE / SAID. */
+    /** Each line's best score of this play (only the learner's lines), or {@link Dialogues#NONE} / {@link Dialogues#SAID}. */
     private int[] scores = new int[0];
     /** The words each line's best judged try missed (one a line; null or "": none), noted when the line is left. */
     private String[] missedBest = new String[0];
@@ -60,8 +59,20 @@ public final class DialogueActivity extends Activity {
     /** The last try of the line reached (null: none yet). */
     private Shadowing.Result last;
     private boolean hideMine;
-    /** The line being said in Listen (-1 none). */
-    private int saying = -1;
+    /** What was heard in that try: scored again when the phone was turned (null: none). */
+    private ArrayList<String> lastHeard;
+    /** The line being said in Listen (-1 none); the one being said when the phone was turned: read on from there. */
+    private int saying = -1, turnedAt = -1;
+    /** The voice goes on when the screen goes dark. */
+    private final ReadOn readOn = new ReadOn();
+    /** Whether the learner scrolled to the conversation's end, or looked at one that fits on the screen. */
+    private EndWatch watch;
+    /** It counted as read already since it was opened. */
+    private boolean gone;
+    /** How long the screen stays on in a role without anything done in it (the phone was put down). */
+    private static final long AWAKE_MS = 3 * 60_000;
+    /** Where the list was when the phone was turned. */
+    private int listY;
     /** Counts what the screen asked for: a voice or a score that comes back after the learner moved on is dropped. */
     private int generation;
     private final Handler handler = new Handler(Looper.getMainLooper());
@@ -146,9 +157,14 @@ public final class DialogueActivity extends Activity {
                 noted = new boolean[scores.length];
             }
             hideMine = saved.getBoolean("hide");
+            pendingHeard = saved.getStringArrayList("heard");
+            turnedAt = saved.getInt("sayAt", -1);
+            listY = saved.getInt("listY");
             summarySaved = saved.getBoolean("summarySaved");
+            gone = saved.getBoolean("gone");
         }
         page = new Page(this, ui, getString(R.string.dialogue_title));
+        watch = new EndWatch(page.scroll, this::scrolled);
         String id = getIntent().getStringExtra(EXTRA_ID);
         // the course and the dictionary, read away from the screen's thread: a line said badly notes its words there
         if (id != null) {
@@ -162,6 +178,8 @@ public final class DialogueActivity extends Activity {
             if (isFinishing() || isDestroyed()) return;
             if (id == null) {
                 showList();
+                int y = listY;
+                page.scroll.post(() -> page.scroll.scrollTo(0, y));
                 return;
             }
             dialogue = Dialogues.byId(all, id);
@@ -179,7 +197,9 @@ public final class DialogueActivity extends Activity {
                 noted = new boolean[0];
             }
             show();
-            if (pendingHeard != null) {
+            if (mode == LISTEN && turnedAt >= 0) {
+                listenAll(turnedAt);
+            } else if (pendingHeard != null) {
                 List<String> h = pendingHeard;
                 pendingHeard = null;
                 score(h);
@@ -199,7 +219,11 @@ public final class DialogueActivity extends Activity {
         out.putStringArray("missedBest", missedBest);
         out.putBooleanArray("noted", noted);
         out.putBoolean("hide", hideMine);
+        if (last != null) out.putStringArrayList("heard", lastHeard);
+        out.putInt("sayAt", turnedAt);
+        out.putInt("listY", page.scroll.getScrollY());
         out.putBoolean("summarySaved", summarySaved);
+        out.putBoolean("gone", gone);
     }
 
     @Override protected void onPause() {
@@ -207,16 +231,25 @@ public final class DialogueActivity extends Activity {
         // the voice does not go on behind another app (but goes on beside one in split screen)
         // the screen closed during a role: the line reached, said badly, is noted (as Next would)
         if (isFinishing() && dialogue != null && mode == PLAY) noteLine(at);
-        if (!isInMultiWindowMode() || isFinishing()) {
+        turnedAt = isChangingConfigurations() ? saying : -1;
+        if (readOn.stops(isFinishing() || isChangingConfigurations(), isInMultiWindowMode(), Speech.screenOn(this))) {
             paused = !listeningForSpeech;
             generation++;
             saying = -1;
             Speech.stop();
         }
+        watch.away();
+    }
+
+    @Override public void onUserInteraction() {
+        super.onUserInteraction();
+        watch.touch();
     }
 
     @Override protected void onResume() {
         super.onResume();
+        readOn.back();
+        watch.back();
         // back to a role whose other line was stopped when the screen was left: said again
         if (paused && dialogue != null && mode == PLAY) sayOther();
         paused = false;
@@ -228,26 +261,36 @@ public final class DialogueActivity extends Activity {
 
     /**
      * Back (the key or the top bar's arrow) during a role or its summary: to the conversation itself, as its
-     * Done button does, not out of the screen.
+     * Done button does, not out of the screen. A role with a line said already is left only when the learner says so.
      */
     @Override public void onBackPressed() {
         if (dialogue != null && (mode == PLAY || mode == SUMMARY)) {
-            if (mode == PLAY) noteLine(at);           // the line reached, said badly, is noted as Next would
-            generation++;                             // the other role's line waiting to be said is not said
-            handler.removeCallbacksAndMessages(null);
-            Speech.stop();
-            saying = -1;
-            mode = CHOOSE;
-            role = null;
-            summarySaved = false;
-            show();
-            page.scroll.post(() -> page.scroll.scrollTo(0, 0));
+            if (mode == PLAY && Dialogues.begun(scores)) {
+                new android.app.AlertDialog.Builder(this, ui.dialogTheme()).setMessage(R.string.dialogue_quit_question)
+                        .setPositiveButton(R.string.learn_quit, (d, w) -> leaveRole())
+                        .setNegativeButton(R.string.learn_keep_going, null).show();
+            } else leaveRole();
             return;
         }
         super.onBackPressed();
     }
 
+    private void leaveRole() {
+        if (mode == PLAY) noteLine(at);           // the line reached, said badly, is noted as Next would
+        generation++;                             // the other role's line waiting to be said is not said
+        handler.removeCallbacksAndMessages(null);
+        Speech.stop();
+        saying = -1;
+        mode = CHOOSE;
+        role = null;
+        summarySaved = false;
+        show();
+        page.scroll.post(() -> watch.to(0));
+    }
+
     @Override protected void onDestroy() {
+        // made anew after listening in the dark (the phone turned meanwhile): the new page does not know this voice
+        if (saying >= 0) Speech.stop();
         generation++;
         handler.removeCallbacksAndMessages(null);
         super.onDestroy();
@@ -289,32 +332,26 @@ public final class DialogueActivity extends Activity {
             return;
         }
         DialogueBest best = store.dialogueBest();
-        String level = null;
-        LinearLayout group = null;
-        for (Dialogues.Dialogue d : sorted(list)) {
-            if (!d.level.equals(level)) {
-                level = d.level;
-                TextView h = ui.text(13, ui.sub, Ui.MEDIUM);
-                h.setText(level);
-                h.setPadding(ui.dp(6), ui.dp(16), 0, ui.dp(6));
-                c.addView(h);
-                group = new LinearLayout(this);
-                group.setOrientation(LinearLayout.VERTICAL);
-                group.setBackground(ui.round(ui.surface, 18));
-                c.addView(group, Page.full());
-            }
-            group.addView(row(d, best));
+        java.util.Set<String> gone = store.storiesRead();
+        // by level, the learner's own first, each level in the file's order
+        String mine = store.myLevel(lang);
+        java.util.Set<String> have = new java.util.HashSet<>();
+        for (Dialogues.Dialogue d : list) have.add(d.level);
+        for (String level : Stories.levelsFor(have, mine)) {
+            TextView h = ui.text(13, ui.sub, Ui.MEDIUM);
+            h.setText(level.equals(mine) ? level + " · " + getString(R.string.your_level) : level);
+            h.setPadding(ui.dp(6), ui.dp(16), 0, ui.dp(6));
+            c.addView(h);
+            LinearLayout group = new LinearLayout(this);
+            group.setOrientation(LinearLayout.VERTICAL);
+            group.setBackground(ui.round(ui.surface, 18));
+            c.addView(group, Page.full());
+            for (Dialogues.Dialogue d : list) if (d.level.equals(level)) group.addView(row(d, best, gone.contains(Dialogues.readKey(lang, d.id))));
         }
     }
 
-    /** By level (A1 first), each level in the file's order. */
-    private static List<Dialogues.Dialogue> sorted(List<Dialogues.Dialogue> list) {
-        List<Dialogues.Dialogue> out = new ArrayList<>();
-        for (String l : Dialogues.LEVELS) for (Dialogues.Dialogue d : list) if (d.level.equals(l)) out.add(d);
-        return out;
-    }
-
-    private View row(Dialogues.Dialogue d, DialogueBest best) {
+    /** {@code gone}: gone through without a score (listened to, or each line said with "I said it"). */
+    private View row(Dialogues.Dialogue d, DialogueBest best, boolean gone) {
         LinearLayout row = new LinearLayout(this);
         row.setOrientation(LinearLayout.VERTICAL);
         row.setPadding(ui.dp(16), ui.dp(12), ui.dp(16), ui.dp(12));
@@ -328,6 +365,7 @@ public final class DialogueActivity extends Activity {
         int ba = best.get(d.id, Dialogues.A, lang), bb = best.get(d.id, Dialogues.B, lang);
         int top = Math.max(ba, bb);
         if (top >= 0) s.append("  ·  ").append(getString(R.string.dialogue_best, top));
+        else if (gone) s.append("  ·  ✓");
         s.append("  ·  ").append(d.nameFa);
         sub.setText(s);
         Ui.bidi(sub);
@@ -351,6 +389,9 @@ public final class DialogueActivity extends Activity {
 
     private void show() {
         handler.removeCallbacksAndMessages(null);
+        watch.page();
+        page.scroll.setKeepScreenOn(mode == PLAY || saying >= 0);
+        if (mode == PLAY) handler.postDelayed(() -> page.scroll.setKeepScreenOn(false), AWAKE_MS);
         page.title.setText(dialogue.name);
         LinearLayout c = page.content;
         c.removeAllViews();
@@ -371,7 +412,7 @@ public final class DialogueActivity extends Activity {
         TextView listen = ui.pill(getString(saying >= 0 ? R.string.stop : R.string.dialogue_listen), true);
         listen.setOnClickListener(v -> {
             if (saying >= 0) stopListening();
-            else listenAll();
+            else listenAll(0);
         });
         actions.addView(listen);
         c.addView(actions, Page.full(0, ui.dp(10)));
@@ -410,8 +451,8 @@ public final class DialogueActivity extends Activity {
     }
 
     /**
-     * One line as a speech bubble: role A on the start side, role B on the end side; a tap shows its meaning
-     * (Persian, and English for German). {@code hidden}: only the meaning (the learner says the line from it).
+     * One line as a speech bubble: role A on the start side, role B on the end side; a tap shows its meaning (in the
+     * language of the explanations; a German line in Persian and in English, that one first). {@code hidden}: only the meaning (the learner says the line from it).
      */
     private View bubble(int i, boolean hidden, boolean lit) {
         Dialogues.Turn t = dialogue.turns.get(i);
@@ -447,17 +488,12 @@ public final class DialogueActivity extends Activity {
         b.addView(text, Page.full(ui.dp(2), 0));
         LinearLayout meaning = new LinearLayout(this);
         meaning.setOrientation(LinearLayout.VERTICAL);
-        TextView fa = ui.text(14, ui.sub, Ui.REGULAR);
-        fa.setText(t.fa);
-        fa.setMaxWidth(max);
-        GrammarViews.direction(fa, Lang.FA);
-        meaning.addView(fa);
-        if (lang == Lang.DE) {
-            TextView en = ui.text(14, ui.sub, Ui.REGULAR);
-            en.setText(t.en);
-            en.setMaxWidth(max);
-            GrammarViews.direction(en, Lang.EN);
-            meaning.addView(en);
+        for (Lang l : lang != Lang.DE ? new Lang[]{own} : own == Lang.EN ? new Lang[]{Lang.EN, Lang.FA} : new Lang[]{Lang.FA, Lang.EN}) {
+            TextView m = ui.text(14, ui.sub, Ui.REGULAR);
+            m.setText(t.in(l));
+            m.setMaxWidth(max);
+            GrammarViews.direction(m, l);
+            meaning.addView(m);
         }
         meaning.setVisibility(View.GONE);
         if (!hidden) {
@@ -477,23 +513,58 @@ public final class DialogueActivity extends Activity {
 
     // ------------------------------------------------------------------ Listen
 
-    private void listenAll() {
+    /** Reads the conversation aloud from line {@code from}. */
+    private void listenAll(int from) {
         List<String> lines = new ArrayList<>();
-        for (Dialogues.Turn t : dialogue.turns) lines.add(t.in(lang));
+        for (int i = from; i < dialogue.turns.size(); i++) lines.add(dialogue.turns.get(i).in(lang));
+        if (lines.isEmpty()) return;
         int gen = ++generation;
         mode = LISTEN;
-        light(0);
+        light(from);
         Speech.speakAll(this, lines, lang, 1f, new Speech.Progress() {
             @Override public void onLine(int index) {
                 if (gen != generation || isDestroyed()) return;
-                light(index);
+                if (elsewhere()) {
+                    stopListening();
+                    return;
+                }
+                if (readOn.unsure()) handler.postDelayed(() -> {
+                    if (gen == generation && saying >= 0 && elsewhere()) stopListening();
+                }, ReadOn.BACK_MS);
+                light(from + index);
             }
 
             @Override public void onDone(boolean finished) {
                 if (gen != generation || isDestroyed()) return;
                 light(-1);
+                if (finished) goneThrough();
             }
         });
+    }
+
+    /** The screen was switched off, and now the phone is used again with another app in front. */
+    private boolean elsewhere() {
+        return readOn.stopsAt(Speech.screenOn(this), Speech.locked(this), android.os.SystemClock.uptimeMillis());
+    }
+
+    /**
+     * Scrolled by the learner, or a page that fits on the screen looked at for a while: with the last line in sight the
+     * conversation was read (not in a role, where that line comes by itself, nor while it is read aloud).
+     */
+    private void scrolled() {
+        if (gone || dialogue == null || mode != CHOOSE && mode != LISTEN || saying >= 0 || shown.isEmpty()) return;
+        View last = shown.get(shown.size() - 1);
+        int[] at = new int[2], top = new int[2];
+        last.getLocationInWindow(at);
+        page.scroll.getLocationInWindow(top);
+        if (at[1] + last.getHeight() <= top[1] + page.scroll.getHeight()) goneThrough();
+    }
+
+    /** Heard or read to its end, or a role played: it counts as read (Learn's "Read" of today, My class, the list). */
+    private void goneThrough() {
+        gone = true;
+        store.setStoryRead(Dialogues.readKey(lang, dialogue.id));
+        store.setLastText(lang, dialogue.id, System.currentTimeMillis());
     }
 
     private void stopListening() {
@@ -505,6 +576,8 @@ public final class DialogueActivity extends Activity {
     /** Lights line {@code i} (-1: none) and keeps it in sight. */
     private void light(int i) {
         saying = i;
+        if (i < 0) watch.again();
+        page.scroll.setKeepScreenOn(i >= 0);
         for (int k = 0; k < shown.size(); k++) {
             shown.get(k).setBackground(k == i ? ui.outline(ui.accentSoft, ui.accent, 16) : ui.round(ui.surface, 16));
         }
@@ -516,7 +589,7 @@ public final class DialogueActivity extends Activity {
             page.scroll.getLocationInWindow(top);
             int y = at[1] - top[1];
             if (y < 0 || y + v.getHeight() > page.scroll.getHeight()) {
-                page.scroll.smoothScrollBy(0, y - page.scroll.getHeight() / 3);
+                watch.glide(page.scroll.getScrollY() + y - page.scroll.getHeight() / 3);
             }
         }
     }
@@ -532,7 +605,7 @@ public final class DialogueActivity extends Activity {
         at = 0;
         last = null;
         scores = new int[dialogue.turns.size()];
-        java.util.Arrays.fill(scores, NONE);
+        java.util.Arrays.fill(scores, Dialogues.NONE);
         missedBest = new String[scores.length];
         noted = new boolean[scores.length];
         show();
@@ -547,6 +620,11 @@ public final class DialogueActivity extends Activity {
         int gen = ++generation, line = at;
         Speech.speakAll(this, Collections.singletonList(t.in(lang)), lang, 1f, new Speech.Progress() {
             @Override public void onLine(int index) {
+                if (gen != generation) return;
+                if (elsewhere()) sayLater();
+                else if (readOn.unsure()) handler.postDelayed(() -> {
+                    if (gen == generation && elsewhere()) sayLater();
+                }, ReadOn.BACK_MS);
             }
 
             @Override public void onDone(boolean finished) {
@@ -559,9 +637,18 @@ public final class DialogueActivity extends Activity {
         });
     }
 
+    /** The other role's line is stopped (the learner is in another app) and said again when the learner is back. */
+    private void sayLater() {
+        paused = true;
+        generation++;
+        Speech.stop();
+    }
+
     private void showPlay(LinearLayout c) {
         if (at >= dialogue.turns.size()) {
             mode = SUMMARY;
+            goneThrough();
+            page.scroll.setKeepScreenOn(false);
             showSummary(c);
             return;
         }
@@ -620,10 +707,21 @@ public final class DialogueActivity extends Activity {
         // without a try: "I said it" (no recognition on the phone, or the learner said it without scoring)
         TextView on = ui.pill(getString(last == null ? R.string.dialogue_said : R.string.next), last != null || !listen);
         on.setOnClickListener(v -> {
-            if (last == null) scores[at] = Math.max(scores[at], SAID);
+            if (last == null) scores[at] = Dialogues.said(scores[at]);
             next();
         });
         row2.addView(on);
+        if (last != null && last.judged && last.percent < 100) {
+            // the recogniser writes a name its own way, or did not catch a word said well: the learner knows better
+            TextView right = ui.pill(getString(R.string.dialogue_said_right), false);
+            right.setOnClickListener(v -> {
+                // said, without a score: not among the lines to say again, no mistakes noted
+                scores[at] = Dialogues.saidRight(scores[at]);
+                if (at < missedBest.length) missedBest[at] = null;
+                next();
+            });
+            row2.addView(right, gap());
+        }
         c.addView(row2, Page.full(ui.dp(8), 0));
         scrollDown();
     }
@@ -700,13 +798,14 @@ public final class DialogueActivity extends Activity {
             if (r != null) runOnUiThread(() -> {
                 if (gen != generation || isDestroyed() || at != line || mode != PLAY) return;
                 last = r;
+                lastHeard = new ArrayList<>(g);
                 // the best judged try's missed words are kept with it: they are noted if the line stays said badly
                 if (r.judged && r.percent >= scores[line] && line < missedBest.length) {
                     missedBest[line] = android.text.TextUtils.join("\n",
                             Shadowing.wordsMarked(text, r.marks, Shadowing.MISSED));
                 }
                 if (r.judged) scores[line] = Math.max(scores[line], r.percent);
-                else scores[line] = Math.max(scores[line], SAID);
+                else scores[line] = Dialogues.said(scores[line]);
                 show();
             });
         }, "dialogue-score").start();
@@ -868,7 +967,7 @@ public final class DialogueActivity extends Activity {
                     android.widget.Toast.LENGTH_SHORT).show();
             int y = page.scroll.getScrollY();
             show();
-            page.scroll.post(() -> page.scroll.scrollTo(0, y));
+            page.scroll.post(() -> watch.to(y));
         });
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.topMargin = ui.dp(8);

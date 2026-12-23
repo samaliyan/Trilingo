@@ -92,14 +92,9 @@ final class WordSheet {
         java.util.function.BooleanSupplier canSave;
     }
 
-    /**
-     * The saved card for a word shown in the sheet (its dictionary form, else as tapped) when it is due now for a
-     * review; else null (also for a word saved a moment ago: a new card is due at once, see {@link Reading#recallDue}).
-     */
-    static Notebook.Card dueCard(Notebook nb, Lang lang, String shown, String word, long now) {
-        Notebook.Card c = nb.get(lang, shown);
-        if (c == null || !c.saved) c = nb.get(lang, word);
-        return Reading.recallDue(c, now) ? c : null;
+    /** The saved card for a word shown with its meaning, also under the title an earlier version gave it; or null. */
+    static Notebook.Card saved(Notebook nb, Lang lang, String shown, String written, String meaning) {
+        return SavedCard.find(nb, Lexicon.inText(), Lexicon.resolver(), lang, shown, written, meaning);
     }
 
     static void show(Activity a, Ui ui, String word, Lang lang, String folder) {
@@ -118,7 +113,8 @@ final class WordSheet {
         String subtitle = shown.equalsIgnoreCase(f.written) ? lang.label : a.getString(R.string.sheet_form, f.written, shown, lang.label);
         Sheet s = new Sheet(a, ui, shown, subtitle);
         Notebook nb = Store.notebook(a);
-        Notebook.Card due = extra != null && extra.askRecall ? dueCard(nb, lang, shown, word, now) : null;
+        // due now for a review; not a word saved a moment ago (a new card is due at once, see Reading.recallDue)
+        Notebook.Card card = saved(nb, lang, shown, word, meaning), due = extra != null && extra.askRecall && Reading.recallDue(card, now) ? card : null;
         // everything below the question while the learner tries to remember the word
         LinearLayout content = new LinearLayout(a);
         content.setOrientation(LinearLayout.VERTICAL);
@@ -151,7 +147,8 @@ final class WordSheet {
         String part = part(said.part, lang, langs), also = said.also(lang, langs);
         if (part != null || !also.isEmpty()) {
             TextView c = ui.text(15, ui.sub, Ui.REGULAR);
-            c.setText(part != null ? a.getString(R.string.sheet_contains, part) : a.getString(R.string.sheet_also, also));
+            // Frau Klein: a name; as a word: klein
+            c.setText(part != null ? a.getString(name ? R.string.sheet_name_word : R.string.sheet_contains, part) : a.getString(R.string.sheet_also, also));
             c.setLineSpacing(0, 1.2f);
             Ui.bidi(c);
             c.setPadding(ui.dp(22), 0, ui.dp(22), ui.dp(12));
@@ -185,11 +182,13 @@ final class WordSheet {
         actions.setPadding(ui.dp(16), 0, ui.dp(16), ui.dp(16));
         // Save first and filled: the sheet's main action, for any word (a meaning still missing is filled in later)
         String keep = extra != null && extra.saveAs != null ? extra.saveAs : shown;
-        boolean saved = nb.isSaved(lang, keep);
+        java.util.function.BooleanSupplier isSaved = () -> extra != null && extra.saveAs != null ? nb.isSaved(lang, keep)
+                : saved(nb, lang, keep, word, meaning) != null;
+        boolean saved = isSaved.getAsBoolean();
         LinearLayout save = ui.actionPill(saved ? Icons.Kind.STAR_ON : Icons.Kind.STAR,
                 a.getString(saved ? R.string.saved_word : R.string.save_word), !saved);
         save.setOnClickListener(v -> {
-            if (nb.isSaved(lang, keep)) return;
+            if (isSaved.getAsBoolean()) return;
             if (extra != null && extra.canSave != null && !extra.canSave.getAsBoolean()) return;
             nb.save(lang, keep, meant[0], folder, System.currentTimeMillis());
             if (extra != null && extra.sentence != null && !extra.sentence.isEmpty())
@@ -497,7 +496,8 @@ final class WordSheet {
                 return;
             }
             // saved now, or (saved before) answered "Again" once: it comes back soon
-            boolean changed = Reading.notYet(Store.notebook(a), lang, r.word, r.meaning, folder, r.sentence, r.translation,
+            Notebook.Card card = saved(Store.notebook(a), lang, r.word, r.word, r.meaning);
+            boolean changed = Reading.notYet(Store.notebook(a), lang, card == null ? r.word : card.word, r.meaning, folder, r.sentence, r.translation,
                     System.currentTimeMillis());
             r.state = Recall.NOT_YET;
             recallRow(a, ui, lang, row, r, folder, onSaved);
@@ -602,11 +602,7 @@ final class WordSheet {
 
     /** der blue, die red, das green: the colours of the translate screen's articles. */
     static int articleColor(Ui ui, String article) {
-        switch (article) {
-            case "der": return ui.dark ? 0xFF7AB0FF : 0xFF2563EB;
-            case "die": return ui.dark ? 0xFFF87171 : 0xFFCF2222;
-            default: return ui.dark ? 0xFF4ADE80 : 0xFF15803D;
-        }
+        return GenderTip.color(article, ui.dark);
     }
 
     /**

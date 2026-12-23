@@ -234,6 +234,7 @@ Abhandlung	f:Abhandlungen
 Abhang	m:Abhänge
 Abhebung	f:Abhebungen
 Abhilfe	f:Abhilfen
+Abholung	f:Abholungen
 Abholzen	n:
 Abholzung	f:Abholzungen
 Abhängige	m:Abhängigen;f:Abhängigen
@@ -11488,7 +11489,7 @@ Ethnologie	f:
 Ethylalkohol	m:
 Ethylen	n:
 Ethylenglykol	n:Ethylenglykole
-Etikett	n:Etikette
+Etikett	n:Etiketten
 Etikette	f:Etiketten
 Etikettenschwindel	m:Etikettenschwindel
 Etmal	n:Etmale
@@ -15104,6 +15105,7 @@ Gehaltsabrechnung	f:Gehaltsabrechnungen
 Gehaltsempfänger	m:Gehaltsempfänger
 Gehaltserhöhung	f:Gehaltserhöhungen
 Gehaltsliste	f:Gehaltslisten
+Gehaltsnachweis	m:Gehaltsnachweise
 Geheft	n:Gehefte
 Gehege	n:Gehege
 Geheimabkommen	n:Geheimabkommen
@@ -18268,7 +18270,7 @@ Heerführer	m:Heerführer
 Heerführerin	f:Heerführerinnen
 Heermeister	m:Heermeister
 Heerschar	f:Heerscharen
-Hefe	f:Hefen;n:Hefe
+Hefe	f:Hefen
 Hefepilz	m:Hefepilze
 Heferl	n:Heferl
 Hefeteig	m:Hefeteige
@@ -27757,6 +27759,7 @@ Melanozyt	m:Melanozyten
 Melasse	f:Melassen
 Melatonin	n:
 Melde	f:Melden
+Meldebescheinigung	f:Meldebescheinigungen
 Meldegänger	m:Meldegänger
 Meldepflicht	f:Meldepflichten
 Melder	m:Melder
@@ -28082,6 +28085,7 @@ Miete	f:Mieten
 Mieter	m:Mieter
 Mieterhöhung	f:Mieterhöhungen
 Mieterin	f:Mieterinnen
+Mieterverein	m:Mietervereine
 Miethaus	n:Miethäuser
 Mietpreis	m:Mietpreise
 Mietrecht	n:Mietrechte
@@ -34358,6 +34362,7 @@ Quelle	f:Quellen
 Quellenangabe	f:Quellenangaben
 Quellenmaterial	n:Quellenmaterialien
 Quellenschutz	m:
+Quellensteuer	f:Quellensteuern
 Queller	m:Queller
 Quellgebiet	n:Quellgebiete
 Quelltext	m:Quelltexte
@@ -38218,6 +38223,7 @@ Schublade	f:Schubladen
 Schubladendenken	n:
 Schubs	m:Schubse
 Schubverlust	m:Schubverluste
+Schufa-Auskunft	f:Schufa-Auskünfte
 Schuft	m:Schufte
 Schufterei	f:Schuftereien
 Schuh	m:Schuhe
@@ -41691,6 +41697,7 @@ Stethoskop	n:Stethoskope
 Stetl	n:Stetl
 Stetson	m:Stetsons
 Steuer	f:Steuern;n:Steuer
+Steuer-ID	f:Steuer-IDs
 Steueraufkommen	n:Steueraufkommen
 Steuerbefreiung	f:Steuerbefreiungen
 Steuerberater	m:Steuerberater
@@ -46720,6 +46727,7 @@ Vicomtesse	f:Vicomtessen
 Video	n:Videos
 Videoabend	m:Videoabende
 Videoaufnahme	f:Videoaufnahmen
+Videoband	n:Videobänder
 Videobeweis	m:Videobeweise
 Videobotschaft	f:Videobotschaften
 Videochat	m:Videochats
@@ -47809,6 +47817,7 @@ Warrant	m:Warrants
 Wart	m:Warte
 Wartebereich	m:Wartebereiche
 Wartehalle	f:Wartehallen
+Warteliste	f:Wartelisten
 Warteraum	m:Warteräume
 Warterei	f:Wartereien
 Wartesaal	m:Wartesäle

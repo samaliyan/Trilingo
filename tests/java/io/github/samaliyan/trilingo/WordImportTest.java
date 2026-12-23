@@ -44,6 +44,12 @@ public class WordImportTest {
         Notebook.Card c = nb.save(Lang.DE, "laufen", "to run", "Kurs", 3000);
         c.example = "Wir laufen\tschnell.";
         c.exampleTr = "We run fast.";
+        Notebook semi = new Notebook(null);
+        semi.save(Lang.DE, "Es ist spät; gehen wir.", "It is late; let's go.\nدیر است؛ برویم.", "", 1);
+        semi.save(Lang.DE, "der See", "lake\nدریاچه", "", 2);
+        List<WordImport.Row> two = WordImport.parse(semi.ankiExport(null, w -> null)).rows;
+        eq("It is late; let's go.\nدیر است؛ برویم.", two.get(1).meaning, "the sentence's own semicolon is no line break");
+        eq("der See", two.get(0).word, "a word saved with its article comes back with it");
         String file = nb.ankiExport(null, w -> w.word.equals("Tisch") ? "der" : null);
         ok(file.contains("der Tisch\ttable"), "with its article: " + file);
         ok(file.contains("\tWir laufen schnell.\tWe run fast."), "with its sentence: " + file);
@@ -384,8 +390,8 @@ public class WordImportTest {
             ok(d != null, "round trip has " + c.word);
             if (d == null) continue;
             eq(c.word, d.word, "word of " + c.word);
-            // a ";" of the meaning itself comes back as a line break (the file has no other way to show one)
-            eq(c.back.replace(";", "\n").replace("\n ", "\n"), d.back, "meaning of " + c.word);
+            // (a ";" of the meaning itself has a space after it, the one of a line break has none)
+            eq(c.back, d.back, "meaning of " + c.word);
             eq(c.lang, d.lang, "language of " + c.word);
             eq(c.folder, d.folder, "folder of " + c.word);
         }

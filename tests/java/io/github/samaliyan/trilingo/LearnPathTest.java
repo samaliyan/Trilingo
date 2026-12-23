@@ -150,6 +150,7 @@ public final class LearnPathTest {
         ok(!by.get("enA2").contains("adulterer"), "nor a rare one under A2");
         for (String x : new String[]{"whole", "though", "since", "unlike", "boss", "worried", "lost", "dead"}) ok(by.get("enA2").contains(x), "English A2 teaches " + x);
         for (String x : new String[]{"recht", "wohl", "eben", "halt"}) ok(by.get("deA2").contains(x), "German A2 teaches " + x);
+        ok(!by.get("deA2").contains("freuen"), "freuen without its sich is looked up, not taught as: to please");
         themes();
         ok(by.get("deB1").contains("Seele"), "the other levels as before");
         for (String x : new String[]{"entlang", "außerhalb"}) ok(by.get("deB1").contains(x), "German B1 teaches " + x);
@@ -353,6 +354,20 @@ public final class LearnPathTest {
         eq("die Kinder", Course.courseWord(Lang.DE, "die Kinder", nouns), "Kinder is not written Kind");
         eq("Tisch", Course.courseWord(Lang.DE, "der Tisch", nouns), "der Tisch is the course's Tisch");
         eq("der See", Course.courseWord(Lang.DE, "der See", nouns), "der See stays");
+        eq("Leute", Course.courseWord(Lang.DE, "die Leute", nouns), "die Leute is the course's Leute");
+        eq("der Erste", Course.courseWord(Lang.DE, "der Erste", nouns), "der Erste is not die Erste");
+        eq("Beamte", Course.courseWord(Lang.DE, "der Beamte", nouns), "der Beamte");
+        Course news = new Course(null);
+        news.met(news.candidate(Lang.DE, "Nachrichten", "Nachrichten", "news\nاخبار", false, false), T0);
+        ok(news.saved(Lang.DE, "die Nachrichten", nouns) != null, "the saved die Nachrichten is the course's Nachrichten");
+        eq("Nachrichten", Course.courseWord(Lang.DE, "die Nachrichten", nouns, de), "die Nachrichten not met yet: the word the course teaches");
+        eq("die Kinder", Course.courseWord(Lang.DE, "die Kinder", nouns, de), "die Kinder has no entry of its own");
+        eq("die See", Course.courseWord(Lang.DE, "die See", nouns, de), "die See stays");
+        Notebook book = new Notebook(null);
+        for (String w : new String[]{"die Leute", "die Nachrichten", "der Beamte"}) {
+            book.save(Lang.DE, w, "x", "", 1);
+            ok(book.isSaved(Lang.DE, Course.courseWord(Lang.DE, w, nouns, de)), w + ": its card is found for the course's word");
+        }
         eq(Arrays.asList("to go", "go"), Course.accepted(go, nouns), "to go or go");
         // a plan without the level's words has nothing to do and is not done
         Course none = new Course(null);

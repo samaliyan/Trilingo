@@ -73,7 +73,9 @@ final class Voice {
 
     /** Forgets the recording (a new word was looked up). */
     void clear() {
+        asked++;            // its sound still on its way, or playing, is the old word's
         stopRecording();
+        stopPlaying();
         mine.delete();
     }
 
@@ -98,7 +100,9 @@ final class Voice {
             return;
         }
         stopPlaying();
-        final int ask = ++asked;
+        stopRecording();
+        Speech.stop();      // (what the phone's voice waits to say, too)
+        final int ask = ++asked, turn = Quiet.count();
         File f = new File(act.getCacheDir(), "sound_" + Integer.toHexString(url.hashCode()) + ".mp3");
         if (f.length() > 0) {
             f.setLastModified(System.currentTimeMillis());          // used now: among the last to go (trimSounds)
@@ -115,7 +119,8 @@ final class Voice {
             trimSounds(act.getCacheDir());
             return f;
         }, (file, e) -> {
-            if (ask != asked || act.isFinishing() || act.isDestroyed()) return;      // another sound was asked for meanwhile
+            // another sound was asked for meanwhile
+            if (ask != asked || turn != Quiet.count() || act.isFinishing() || act.isDestroyed()) return;
             if (file == null) failed(otherwise);
             else playFile(file.getAbsolutePath(), otherwise);
         });
@@ -150,6 +155,9 @@ final class Voice {
 
     private void playFile(String path, Runnable otherwise) {
         stopPlaying();
+        stopRecording();
+        Speech.stop();
+        final int turn = Quiet.count();
         MediaPlayer p = new MediaPlayer();
         player = p;
         try {
@@ -158,6 +166,10 @@ final class Voice {
             p.setDataSource(path);
             p.setOnPreparedListener(mp -> {
                 if (player != mp) return;
+                if (turn != Quiet.count()) {        // another sound has begun meanwhile: this one is not wanted any more
+                    stopPlaying();
+                    return;
+                }
                 Quiet.take(act, this, false, Math.max(0, mp.getDuration()) + 5_000L, this::stopPlaying);
                 mp.start();
             });

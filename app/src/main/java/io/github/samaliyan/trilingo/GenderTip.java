@@ -20,12 +20,12 @@ final class GenderTip {
     private GenderTip() {
     }
 
-    /** The colour of an article as the app shows it everywhere (MainActivity's article colours). */
+    /** The colour of an article as the app shows it everywhere: at least 4.5:1 on every light card, tinted ones too. */
     static int color(String article, boolean dark) {
         switch (article == null ? "" : article) {
-            case "der": return dark ? 0xFF7AB0FF : 0xFF2563EB;
+            case "der": return dark ? 0xFF7AB0FF : 0xFF1D5BE0;
             case "die": return dark ? 0xFFF87171 : 0xFFCF2222;
-            default: return dark ? 0xFF4ADE80 : 0xFF15803D;
+            default: return dark ? 0xFF4ADE80 : 0xFF137537;
         }
     }
 

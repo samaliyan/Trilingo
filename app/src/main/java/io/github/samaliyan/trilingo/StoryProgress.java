@@ -9,9 +9,9 @@ import java.util.Map;
 /**
  * Where the learner is in each story: the sentence reached, the questions answered right, whether it was read
  * to the end, and when it was last read (for "Continue reading" and the list's progress bars). Kept as text,
- * one story a line: {@code key<TAB>sentence<TAB>right<TAB>questions<TAB>done (1/0)<TAB>time<TAB>answers}, the answers
- * chosen so far while it is being read (a story in parts is often read in more than one sitting), as
- * {@code 0,-1,2} (-1 not answered). Pure Java.
+ * one story a line: {@code key<TAB>sentence<TAB>right<TAB>questions<TAB>done (1/0)<TAB>time<TAB>answers<TAB>rounds}, the
+ * answers chosen so far (a story in parts is often read in more than one sitting) as {@code 0,-1,2} (-1 not answered),
+ * and how often all its questions were answered (missing before 2.10: once, when there is a result). Pure Java.
  */
 final class StoryProgress {
     /** Stories remembered at most (the oldest are left out). */
@@ -27,12 +27,18 @@ final class StoryProgress {
         final long time;
         /** The answers chosen so far in this reading ("" none). */
         final String answers;
+        /** How often all its questions were answered: the answers stand in another order each time ({@link Stories#order}). */
+        final int rounds;
 
         Entry(String key, int sentence, int right, int questions, boolean done, long time) {
             this(key, sentence, right, questions, done, time, "");
         }
 
         Entry(String key, int sentence, int right, int questions, boolean done, long time, String answers) {
+            this(key, sentence, right, questions, done, time, answers, questions > 0 ? 1 : 0);
+        }
+
+        Entry(String key, int sentence, int right, int questions, boolean done, long time, String answers, int rounds) {
             this.key = key;
             this.sentence = Math.max(0, sentence);
             this.questions = Math.max(0, questions);
@@ -40,6 +46,7 @@ final class StoryProgress {
             this.done = done;
             this.time = time;
             this.answers = answers == null || !answers.matches("-?\\d+(,-?\\d+)*") ? "" : answers;
+            this.rounds = Math.max(this.questions > 0 ? 1 : 0, rounds);
         }
 
         /** The answers chosen so far for a story of {@code questions} questions (-1 not answered), or null. */
@@ -78,7 +85,7 @@ final class StoryProgress {
             if (c.length < 6 || c[0].isEmpty()) continue;
             try {
                 p.entries.put(c[0], new Entry(c[0], Integer.parseInt(c[1]), Integer.parseInt(c[2]), Integer.parseInt(c[3]),
-                        "1".equals(c[4]), Long.parseLong(c[5]), c.length > 6 ? c[6] : ""));
+                        "1".equals(c[4]), Long.parseLong(c[5]), c.length > 6 ? c[6] : "", c.length > 7 && c[7].matches("\\d{1,6}") ? Integer.parseInt(c[7]) : 0));
             } catch (NumberFormatException ignored) {
                 // a damaged line
             }
@@ -91,9 +98,21 @@ final class StoryProgress {
         for (Entry e : entries.values()) {
             if (b.length() > 0) b.append('\n');
             b.append(e.key.replace('\t', ' ').replace('\n', ' ')).append('\t').append(e.sentence).append('\t').append(e.right)
-                    .append('\t').append(e.questions).append('\t').append(e.done ? '1' : '0').append('\t').append(e.time).append('\t').append(e.answers);
+                    .append('\t').append(e.questions).append('\t').append(e.done ? '1' : '0').append('\t').append(e.time).append('\t').append(e.answers)
+                    .append('\t').append(e.rounds);
         }
         return b.toString();
+    }
+
+    /** The key a story is kept under: with its language, as the same title may be a German and an English story. */
+    static String key(Lang l, Stories.Story s) {
+        return l.code + ":" + s.key();
+    }
+
+    /** Whether the story was read to its end: here, or in the texts read ({@link Store#storiesRead}, older than this record). */
+    boolean read(Lang l, Stories.Story s, java.util.Set<String> read) {
+        Entry e = entries.get(key(l, s));
+        return e != null && e.done || read.contains(key(l, s));
     }
 
     /** The story's progress, or null when it was never opened. */
@@ -101,11 +120,17 @@ final class StoryProgress {
         return entries.get(key);
     }
 
+    /** The sentence reached when it was noted after {@code time}, else -1: heard with the screen off, after the screen was saved. */
+    int since(String key, long time) {
+        Entry e = entries.get(key);
+        return e == null || e.time <= time ? -1 : e.sentence;
+    }
+
     /** The learner reached sentence {@code sentence} of the story (it does not go back once read to the end). */
     void reached(String key, int sentence, long now) {
         Entry e = entries.get(key);
         put(e == null ? new Entry(key, sentence, 0, 0, false, now)
-                : new Entry(key, sentence, e.right, e.questions, e.done, now, e.answers));
+                : new Entry(key, sentence, e.right, e.questions, e.done, now, e.answers, e.rounds));
     }
 
     /** The answers chosen so far in this reading of the story (kept until it is finished). */
@@ -114,7 +139,7 @@ final class StoryProgress {
         StringBuilder b = new StringBuilder();
         for (int a : answers) b.append(b.length() > 0 ? "," : "").append(a);
         put(e == null ? new Entry(key, sentence, 0, 0, false, now, b.toString())
-                : new Entry(key, sentence, e.right, e.questions, e.done, now, b.toString()));
+                : new Entry(key, sentence, e.right, e.questions, e.done, now, b.toString(), e.rounds));
     }
 
     /**
@@ -131,7 +156,8 @@ final class StoryProgress {
             }
             Entry newer = e.time > mine.time ? e : mine, older = newer == e ? mine : e;
             Entry score = better(older, newer) ? older : newer;
-            put(new Entry(e.key, newer.sentence, score.right, score.questions, newer.done || older.done, newer.time, newer.answers));
+            put(new Entry(e.key, newer.sentence, score.right, score.questions, newer.done || older.done, newer.time, newer.answers,
+                    Math.max(e.rounds, mine.rounds)));
         }
         return this;
     }
@@ -142,9 +168,16 @@ final class StoryProgress {
         return b.questions == 0 || (long) a.right * b.questions > (long) b.right * a.questions;
     }
 
-    /** Read to the end, with {@code right} of {@code questions} answered right (the latest round counts). */
+    /** All questions answered, {@code right} of {@code questions} right (the latest round counts): read to the end. */
     void finished(String key, int right, int questions, long now) {
-        put(new Entry(key, 0, right, questions, true, now));
+        Entry e = entries.get(key);
+        put(new Entry(key, 0, right, questions, true, now, "", (e == null ? 0 : e.rounds) + (questions > 0 ? 1 : 0)));
+    }
+
+    /** The last sentence was reached: the story is read. Its questions stay open, those answered stay answered. */
+    void readToEnd(String key, long now) {
+        Entry e = entries.get(key);
+        put(e == null ? new Entry(key, 0, 0, 0, true, now) : new Entry(key, 0, e.right, e.questions, true, now, e.answers, e.rounds));
     }
 
     private void put(Entry e) {

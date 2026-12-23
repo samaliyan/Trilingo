@@ -1,9 +1,13 @@
 package io.github.samaliyan.trilingo;
 
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
+import android.content.IntentFilter;
+import android.media.AudioManager;
 import android.os.Handler;
 import android.os.Looper;
 import android.speech.tts.TextToSpeech;
@@ -29,6 +33,7 @@ import java.util.Set;
  */
 final class Speech {
     private static TextToSpeech tts;
+    private static Context appContext;                  // for a message when no screen is known
     private static boolean ready, failed;
     private static final Set<Lang> available = EnumSet.noneOf(Lang.class);
     /** Asked for before the engine was ready: said as soon as it is. */
@@ -89,6 +94,7 @@ final class Speech {
 
     /** {@code userBack}: see {@link SpeechRetry#startAgain}. */
     private static void init(Context c, boolean userBack) {
+        appContext = c.getApplicationContext();
         if (tts != null) return;
         if (failed) {
             // a voice installed or an engine updated meanwhile: tried once more, not on every tap
@@ -199,11 +205,11 @@ final class Speech {
     private static void speak(Context app, WeakReference<Activity> screen, String text, Lang l, float rate, Locale accent,
                               boolean secondTry) {
         endRun(false);
+        saying = null;
+        refused = null;
         if (text == null || l == null) return;
-        String t = text.trim();
-        if (t.isEmpty()) return;
-        if (t.length() > 3900) t = t.substring(0, 3900);   // longer than the engine accepts
-        final String said = t;
+        final String said = accepted(text);
+        if (said.isEmpty()) return;
         init(app);
         if (failed || tts == null) {
             // the fresh engine did not even start: the voice is broken, not just this text
@@ -213,12 +219,14 @@ final class Speech {
         }
         if (!ready) {
             pending = () -> speak(app, screen, said, l, rate, accent, secondTry);
+            saying = said;
             return;
         }
         if (!available.contains(l)) {
             Toast.makeText(app, app.getString(R.string.speak_no_voice, l.label), Toast.LENGTH_SHORT).show();
             return;
         }
+        Runnable again = () -> failedToSay(app, screen, secondTry, () -> speak(app, screen, said, l, rate, accent, true));
         boolean otherRate = rate != 1f;
         // setSpeechRate replaces the rate chosen in the phone's settings: the rate asked for is relative to it,
         // and that rate (not 1) is set back afterwards
@@ -244,8 +252,33 @@ final class Speech {
         }
         // ERROR here means the engine lost its service: nothing is said, and no listener would ever be told
         if (queued == TextToSpeech.ERROR) {
-            Quiet.give(Speech.class);
-            failedToSay(app, screen, secondTry, () -> speak(app, screen, said, l, rate, accent, true));
+            said();
+            again.run();
+        } else {
+            saying = said;
+            refused = again;
+        }
+    }
+
+    /** {@code text} without spaces around it, no longer than an engine accepts. */
+    private static String accepted(String text) {
+        String t = text.trim();
+        return t.length() > 3900 ? t.substring(0, 3900) : t;
+    }
+
+    /** The single text being said, or waiting for the engine to start (null: none). */
+    private static String saying;
+    /** What to do when the engine reports that it could not say {@link #saying} after all (null: nothing). */
+    private static Runnable refused;
+
+    /** Whether {@code text} is being said now: a tap on its speaker can stop it. */
+    static boolean saying(String text) {
+        if (saying == null || text == null || !accepted(text).equals(saying)) return false;
+        if (pending != null) return true;
+        try {
+            return tts != null && tts.isSpeaking();
+        } catch (RuntimeException e) {
+            return false;                              // engine gone
         }
     }
 
@@ -253,10 +286,53 @@ final class Speech {
     private static final String ONE = "trilingo-speech:";
     private static int one;
 
-    /** Other apps' music is turned down while {@code letters} letters are said: to their end, or as long as they can take. */
+    /**
+     * Other apps' music is turned down while {@code letters} letters are said: to their end, or as long as they can take.
+     * Meanwhile the voice also stops when the earphones are pulled out.
+     */
     private static void quiet(Context app, int letters, float rate) {
-        Quiet.take(app, Speech.class, false, 10_000 + (long) (letters * 200 / Math.max(0.3f, rate)), Speech::stop);
+        long most = 10_000 + (long) (letters * 200 / Math.max(0.3f, rate));
+        Quiet.take(app, Speech.class, false, most, Speech::stop);
+        MAIN.removeCallbacks(SAID);
+        MAIN.postDelayed(SAID, most);
+        phone = app;
+        UNPLUGGED.begins();
     }
+
+    /** The text or the reading has ended, or was stopped (also when an engine never told its end). */
+    private static void said() {
+        MAIN.removeCallbacks(SAID);
+        UNPLUGGED.ends();
+        Quiet.give(Speech.class);
+    }
+
+    private static final Runnable SAID = Speech::said;
+    /** The application context {@link #UNPLUGGED} listens with. */
+    private static Context phone;
+    private static final Unplugged UNPLUGGED = new Unplugged(new Unplugged.Phone() {
+        private final BroadcastReceiver told = new BroadcastReceiver() {
+            @Override public void onReceive(Context c, Intent i) {
+                UNPLUGGED.pulledOut(Speech::stop);
+            }
+        };
+
+        @Override @SuppressLint("InlinedApi") public boolean listen() {
+            try {
+                phone.registerReceiver(told, new IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY), Context.RECEIVER_NOT_EXPORTED);
+                return true;
+            } catch (RuntimeException e) {
+                return false;                         // too many receivers: read on without it
+            }
+        }
+
+        @Override public void leave() {
+            try {
+                phone.unregisterReceiver(told);
+            } catch (RuntimeException ignored) {
+                // gone already
+            }
+        }
+    });
 
     /** The screen behind {@code c} (weakly: a restart that never answers must not keep a closed screen). */
     private static WeakReference<Activity> screenOf(Context c) {
@@ -336,6 +412,22 @@ final class Speech {
         }
     }
 
+    /** For a speaker shown although the phone has no voice for {@code l}: says so, with a button that installs one. */
+    static void offerVoice(Activity a, Lang l) {
+        new AlertDialog.Builder(a, Ui.of(a).dialogTheme())
+                .setTitle(a.getString(R.string.no_voice, l.label))
+                .setMessage(R.string.no_voice_page)
+                .setPositiveButton(R.string.install_voice, (d, w) -> {
+                    try {
+                        a.startActivity(new Intent(TextToSpeech.Engine.ACTION_INSTALL_TTS_DATA));
+                    } catch (RuntimeException e) {
+                        openVoiceSettings(a);
+                    }
+                })
+                .setNegativeButton(R.string.close, null)
+                .show();
+    }
+
     /** The speech rate chosen in the phone's text-to-speech settings (1 = normal). */
     private static float systemRate(Context c) {
         int r = 100;
@@ -350,6 +442,8 @@ final class Speech {
     /** Stops what is being said (e.g. when a screen closes). */
     static void stop() {
         pending = null;
+        saying = null;
+        refused = null;
         endRun(false);
         if (tts == null || !ready) return;
         try {
@@ -357,7 +451,7 @@ final class Speech {
         } catch (RuntimeException ignored) {
             // engine gone
         }
-        Quiet.give(Speech.class);
+        said();
     }
 
     /** Told, on the screen thread, which line of {@link #speakAll} is being said and when it has ended. */
@@ -387,23 +481,23 @@ final class Speech {
             tts.setOnUtteranceProgressListener(new android.speech.tts.UtteranceProgressListener() {
                 @Override
                 public void onStart(String id) {
-                    MAIN.post(() -> heard(id, false, false));
+                    MAIN.post(() -> heard(id, false, 0));
                 }
 
                 @Override
                 public void onDone(String id) {
-                    MAIN.post(() -> heard(id, true, false));
+                    MAIN.post(() -> heard(id, true, 0));
                 }
 
                 @Override
                 @SuppressWarnings("deprecation")
                 public void onError(String id) {
-                    MAIN.post(() -> heard(id, true, true));
+                    MAIN.post(() -> heard(id, true, TextToSpeech.ERROR));
                 }
 
                 @Override
                 public void onError(String id, int code) {
-                    MAIN.post(() -> heard(id, true, true));
+                    MAIN.post(() -> heard(id, true, code == 0 ? TextToSpeech.ERROR : code));
                 }
             });
         } catch (RuntimeException ignored) {
@@ -411,9 +505,16 @@ final class Speech {
         }
     }
 
-    /** An utterance of a reading started or ended; one of an older reading is ignored. */
-    private static void heard(String id, boolean ended, boolean error) {
-        if (ended && (ONE + one).equals(id) && progress == null) Quiet.give(Speech.class);
+    /** An utterance started or ended ({@code error}: 0, or why it was not said); one of an older reading is ignored. */
+    private static void heard(String id, boolean ended, int error) {
+        if (ended && (ONE + one).equals(id) && progress == null) {
+            said();
+            Runnable again = refused;
+            refused = null;
+            saying = null;
+            // the engine took the text and then could not say it: as when it does not take it, tried once more, then told
+            if (error != 0 && again != null && !needsNet(error)) again.run();
+        }
         if (id == null || !id.startsWith(RUN) || progress == null) return;
         String[] c = id.substring(RUN.length()).split(":");
         int r, i;
@@ -424,20 +525,28 @@ final class Speech {
             return;
         }
         if (r != run) return;
-        if (error) {
+        if (error != 0) {
+            needsNet(error);
             // the lines queued after it are not said either: the reading ends here
             try {
                 tts.stop();
             } catch (RuntimeException ignored) {
                 // engine gone
             }
-            Quiet.give(Speech.class);
+            said();
             endRun(false);
         } else if (!ended) progress.onLine(i);
         else if (i == runLines - 1) {
-            Quiet.give(Speech.class);
+            said();
             endRun(true);
         }
+    }
+
+    /** A voice that speaks only online, without a connection: a new engine would not help, so that is said. */
+    private static boolean needsNet(int error) {
+        if (error != TextToSpeech.ERROR_NETWORK && error != TextToSpeech.ERROR_NETWORK_TIMEOUT || appContext == null) return false;
+        Toast.makeText(appContext, R.string.speak_needs_net, Toast.LENGTH_LONG).show();
+        return true;
     }
 
     /**
@@ -456,6 +565,8 @@ final class Speech {
     private static void speakAll(Context app, WeakReference<Activity> screen, List<String> lines, Lang l, float rate,
                                  Progress p, boolean secondTry) {
         endRun(false);
+        saying = null;
+        refused = null;
         if (lines == null || lines.isEmpty() || l == null) {
             if (p != null) p.onDone(false);
             return;
@@ -512,7 +623,7 @@ final class Speech {
             }
         }
         if (!refused || run != mine) return;
-        Quiet.give(Speech.class);
+        said();
         // the lines queued before the refused one went to the same dying engine and may never be said: the
         // fresh engine reads the text from its start
         SpeechRetry.Step step = retry.failed(secondTry, android.os.SystemClock.elapsedRealtime());
@@ -543,6 +654,18 @@ final class Speech {
             progress = null;
             speakAll(app, screen, lines, l, rate, p, secondTry);
         };
+    }
+
+    /** Whether the phone's screen is on (for {@link ReadOn}); also true when the phone does not say. */
+    static boolean screenOn(Context c) {
+        android.os.PowerManager m = (android.os.PowerManager) c.getSystemService(Context.POWER_SERVICE);
+        return m == null || m.isInteractive();
+    }
+
+    /** Whether the lock screen is shown. */
+    static boolean locked(Context c) {
+        android.app.KeyguardManager m = (android.app.KeyguardManager) c.getSystemService(Context.KEYGUARD_SERVICE);
+        return m != null && m.isKeyguardLocked();
     }
 
     /** Whether a reading of {@link #speakAll} is going on. */

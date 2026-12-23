@@ -958,10 +958,9 @@ public final class ReviewActivity extends Activity {
     @SuppressWarnings("deprecation")
     @Override protected void onActivityResult(int request, int result, android.content.Intent data) {
         super.onActivityResult(request, result, data);
-        if (request != SPEECH || result != RESULT_OK || data == null || queue.isEmpty() || sayingGen != shown
-                || curMode != ReviewModes.SPEAK || heardLine == null) return;
-        List<String> heard = data.getStringArrayListExtra(android.speech.RecognizerIntent.EXTRA_RESULTS);
-        if (heard == null || heard.isEmpty()) return;
+        if (request != SPEECH || queue.isEmpty() || sayingGen != shown || curMode != ReviewModes.SPEAK || heardLine == null) return;
+        List<String> heard = Heard.of(this, result, data);
+        if (heard == null) return;
         Notebook.Card c = queue.get(0);
         WordQuiz.Question q = new WordQuiz.Question(WordQuiz.SAY, c.lang, "", "", c.word,
                 ReviewModes.sayable(c.word, c.lang, Lexicon.nouns()), new ArrayList<>(), c.word);
@@ -1684,9 +1683,9 @@ public final class ReviewActivity extends Activity {
         if (word.isEmpty()) return;
         String key = c.key();
         boolean[] now = {true};
-        WordPicture.forWord(c.lang, word, online(), (b, source) -> {
+        WordPicture.forWord(c.lang, word, online(), (b, url, source) -> {
             if (!still(gen, key) || box.indexOfChild(sep) < 0) return;
-            View pic = pictureView(b, source, word);
+            View pic = pictureView(b, url, source, word);
             if (now[0]) box.addView(pic, box.indexOfChild(sep) + 1, Page.full(ui.dp(14), 0));
             else lateBelow(pic);
         });
@@ -1711,7 +1710,7 @@ public final class ReviewActivity extends Activity {
     }
 
     /** A picture about 120dp tall, whole and with round corners, and its source's line under it. */
-    private View pictureView(android.graphics.Bitmap b, String source, String word) {
+    private View pictureView(android.graphics.Bitmap b, String url, String source, String word) {
         LinearLayout col = new LinearLayout(this);
         col.setOrientation(LinearLayout.VERTICAL);
         col.setGravity(Gravity.CENTER_HORIZONTAL);
@@ -1729,7 +1728,7 @@ public final class ReviewActivity extends Activity {
         ip.gravity = Gravity.CENTER_HORIZONTAL;
         col.addView(img, ip);
         TextView credit = ui.line(10, ui.sub, Ui.REGULAR);
-        credit.setText(MeaningView.credit(this, source));
+        MeaningView.showCredit(credit, url, source);
         credit.setGravity(Gravity.CENTER);
         LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         cp.gravity = Gravity.CENTER_HORIZONTAL;

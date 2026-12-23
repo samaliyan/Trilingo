@@ -268,7 +268,8 @@ final class ScanReader {
                         String w = words.get(i).word();
                         langs[i] = ScanLang.word(w, in.get(of[i]), r);
                         Levels lv = Lexicon.levels(langs[i]);
-                        above[i] = lv != null && ScanText.aboveLevel(lv.of(w, langs[i], Lexicon.nouns()), mine.get(langs[i]));
+                        above[i] = lv != null && ScanText.aboveLevel(
+                                lv.inText(w, langs[i], Lexicon.nouns(), r == null ? new ArrayList<>() : r.forms(w, langs[i])), mine.get(langs[i]));
                     }
                     post(p, () -> {
                         for (int i = 0; i < of.length; i++) {

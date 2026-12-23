@@ -60,6 +60,8 @@ public final class ShadowingHeardTest {
             "D|Sie fährt mit dem Rad.|sie fährt mit dem Rat|100|",
             "D|Wie geht's dir?|wie geht es dir|100|",
             "D|Wie geht es Ihnen?|wie geht's Ihnen|100|",
+            "D|Ich hab's gefunden.|ich habe es gefunden|100|",
+            "D|Ich habe es gefunden.|ich hab's gefunden|100|",
             "D|Ist das okay?|ist das OK|100|",
             "D|Ich habe keine Zeit.|ich hab keine Zeit|100|",
             "E|I have two sisters.|I have to sisters|100|",

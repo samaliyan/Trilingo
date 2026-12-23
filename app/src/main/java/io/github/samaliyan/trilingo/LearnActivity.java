@@ -82,7 +82,7 @@ public final class LearnActivity extends Activity {
     /** What a wrong choice means ("You chose «X»: that means …"), for the feedback; null when not known. */
     private String chosenNote;
     /** This screen's own small store: the day the text with today's words was opened. */
-    private static final String PREFS = "learn_extra", READ_DAY = "readDay", QUIET_UNTIL = "quietUntil";
+    private static final String PREFS = "learn_extra", QUIET_UNTIL = "quietUntil";
     /** "I can't speak now": no word is asked to be said for an hour (on a bus, beside someone asleep). */
     private static final long QUIET_MS = 3_600_000L;
 
@@ -535,7 +535,7 @@ public final class LearnActivity extends Activity {
         t.wordsReviewed = store.reviewLessonDay(lang()) == gp.dayKey(now);
         t.weakDone = store.weakDrillDay(lang()) == gp.dayKey(now);
         t.readFound = readFound;
-        t.readDone = readDay(now).equals(getSharedPreferences(PREFS, MODE_PRIVATE).getString(READ_DAY, ""));
+        t.readDone = readToday(now) != null;
         t.card = w -> nb.get(lang(), w);
         String folder = getString(R.string.learn_folder, lang().label, level());
         t.formerly = w -> {
@@ -591,7 +591,9 @@ public final class LearnActivity extends Activity {
                     text = Grammar.ownLine(getString(R.string.learn_step_grammar, stepLesson.title(store.explainLang())), stepLesson.title(store.explainLang()));
                     break;
                 case LearnPath.READ:
-                    text = read == null ? getString(R.string.stories) : getString(R.string.learn_step_read, (String) read[2], (Integer) read[3]);
+                    // done: the text read today, whichever it was
+                    text = s.done ? readTitle(readToday(now)) : read == null ? getString(R.string.stories)
+                            : getString(R.string.learn_step_read, (String) read[2], (Integer) read[3]);
                     break;
                 case LearnPath.REVIEW: {
                     int g = GrammarReviewActivity.plan(this).size();
@@ -607,7 +609,7 @@ public final class LearnActivity extends Activity {
             final int k = s.kind;
             // the grammar step opens its lesson: the next one, or the one done today (ticked)
             box.addView(stepRow(text, s.done, i == open, v -> {
-                if (k == LearnPath.READ) openRead(read, now);
+                if (k == LearnPath.READ) openRead(s.done ? readText(readToday(now)) : read);
                 else openStep(k, day, due, stepLesson);
             }), Page.full(0, ui.dp(2)));
         }
@@ -630,7 +632,7 @@ public final class LearnActivity extends Activity {
         } else {
             TextView start = ui.pill(getString(LearnPath.anyDone(steps) ? R.string.learn_continue : R.string.learn_start), true);
             start.setOnClickListener(Ui.once(v -> {
-                if (steps.get(open).kind == LearnPath.READ) openRead(read, now);
+                if (steps.get(open).kind == LearnPath.READ) openRead(read);
                 else openStep(steps.get(open).kind, day, due, day.nextGrammar);
             }));
             box.addView(tall(start, 50), Page.full(ui.dp(10), 0));
@@ -1109,11 +1111,11 @@ public final class LearnActivity extends Activity {
 
     /** A saved word as a course word: the course's own state, else one that joins once it is answered. */
     private Course.WordState own(Notebook.Card card, Dict d) {
-        String word = Course.courseWord(lang(), card.word, Lexicon.nouns());
+        String word = Course.courseWord(lang(), card.word, Lexicon.nouns(), d);
         Nouns.Info n = Course.oneGender(lang(), word, Lexicon.nouns());
         boolean noun = n != null;
         Course.WordState s = course.state(lang(), word);
-        if (s == null) s = course.state(lang(), card.word);
+        if (s == null) s = course.saved(lang(), card.word, Lexicon.nouns());
         if (s != null) return s;
         Dict.Entry e = d == null ? null : d.find(word);
         boolean verb = !noun && "verb".equals(Course.firstPos(e)) && Lexicon.mainlyVerb(lang(), word);
@@ -1726,8 +1728,31 @@ public final class LearnActivity extends Activity {
     private static Object[] readFound;
     private static final Object[] NONE = new Object[0];
 
-    private String readDay(long now) {
-        return lang().code + "|" + Progress.day(now);
+    /** The story or conversation read to its end today ({@link Store#lastText}), or null. */
+    private String readToday(long now) {
+        String t = store.lastText(lang()), day = Progress.day(now) + "|";
+        return t.startsWith(day) ? t.substring(day.length()) : null;
+    }
+
+    /** A story or conversation by its key: {kind, id, title}; null while they are not read from the app's files, or when it is gone. */
+    private Object[] readText(String id) {
+        Lang explain = store.explainLang();
+        for (Dialogues.Dialogue d : Content.dialogues()) if (d.id.equals(id)) return text(d, explain);
+        for (Stories.Story s : Content.stories(lang())) if (s.key().equals(id)) return text(s, explain);
+        return null;
+    }
+
+    private String readTitle(String id) {
+        Object[] t = readText(id);
+        return t == null ? getString(R.string.stories) : getString(R.string.learn_step_read_done, (String) t[2]);
+    }
+
+    private static Object[] text(Dialogues.Dialogue d, Lang explain) {
+        return new Object[]{"d", d.id, explain == Lang.FA && !d.nameFa.isEmpty() ? d.nameFa : d.name};
+    }
+
+    private static Object[] text(Stories.Story s, Lang explain) {
+        return new Object[]{"s", s.key(), s.title(explain).isEmpty() ? s.title : s.title(explain)};
     }
 
     /** Today's new words of the language learned (met today), in the order met. */
@@ -1756,28 +1781,46 @@ public final class LearnActivity extends Activity {
         if (key.equals(readLoading)) return null;
         readLoading = key;
         Lang explain = store.explainLang();
+        // read before today: the other texts come first (today's keeps its place, or another one would stand here ticked)
+        StoryProgress sp = store.storyProgress();
+        java.util.Set<String> gone = store.storiesRead();
+        DialogueBest best = store.dialogueBest();
+        String today = readToday(now);
         Content.load(this, () -> Net.run(() -> {
             List<List<String>> forms = new ArrayList<>();
             for (Course.WordState s : words) forms.add(formsOf(s));
             List<String> texts = new ArrayList<>();
             List<Object[]> what = new ArrayList<>();
+            List<Boolean> before = new ArrayList<>();
+            List<Integer> easier = new ArrayList<>();
             int top = Dialogues.LEVELS.indexOf(level);
             for (Dialogues.Dialogue d : Content.dialogues()) {
                 if (top >= 0 && Dialogues.LEVELS.indexOf(d.level) > top) continue;
                 StringBuilder t = new StringBuilder();
                 for (Dialogues.Turn turn : d.turns) t.append(turn.in(l)).append(' ');
                 texts.add(t.toString());
-                what.add(new Object[]{"d", d.id, explain == Lang.FA && !d.nameFa.isEmpty() ? d.nameFa : d.name});
+                what.add(text(d, explain));
+                easier.add(LearnPath.below(d.level, level));
+                before.add(!d.id.equals(today) && (gone.contains(Dialogues.readKey(l, d.id))
+                        || best.get(d.id, Dialogues.A, l) >= 0 || best.get(d.id, Dialogues.B, l) >= 0));
             }
             for (Stories.Story st : Stories.upTo(Content.stories(l), level)) {
                 texts.add(st.text());
-                what.add(new Object[]{"s", st.key(), st.title(explain).isEmpty() ? st.title : st.title(explain)});
+                what.add(text(st, explain));
+                easier.add(LearnPath.below(st.level, level));
+                before.add(!st.key().equals(today) && sp.read(l, st, gone));
             }
-            int best = LearnPath.bestText(texts, forms);
-            if (best < 0) return NONE;
+            boolean[] read = new boolean[before.size()];
+            int[] below = new int[read.length];
+            for (int i = 0; i < read.length; i++) {
+                read[i] = before.get(i);
+                below[i] = easier.get(i);
+            }
+            int at = LearnPath.bestText(texts, forms, read, below);
+            if (at < 0) return NONE;
             int n = 0;
-            for (List<String> f : forms) if (!f.isEmpty() && WordOfDay.place(texts.get(best), f) != null) n++;
-            Object[] w = what.get(best);
+            for (List<String> f : forms) if (!f.isEmpty() && WordOfDay.place(texts.get(at), f) != null) n++;
+            Object[] w = what.get(at);
             return new Object[]{w[0], w[1], w[2], n};
         }, (r, err) -> {
             if (key.equals(readLoading)) readLoading = "";
@@ -1790,10 +1833,10 @@ public final class LearnActivity extends Activity {
     }
 
     /**
-     * Opens the text with today's words: the conversation or the story itself. The step is ticked once opened.
+     * Opens the text with today's words: the conversation or the story itself. The step is ticked once its end is
+     * reached, or a role of it played ({@link Store#setLastText}).
      */
-    private void openRead(Object[] read, long now) {
-        getSharedPreferences(PREFS, MODE_PRIVATE).edit().putString(READ_DAY, readDay(now)).apply();
+    private void openRead(Object[] read) {
         if (read != null && "d".equals(read[0]))
             startActivity(new Intent(this, DialogueActivity.class).putExtra(DialogueActivity.EXTRA_ID, (String) read[1])
                     .putExtra(DialogueActivity.EXTRA_LANG, lang().code));
@@ -2260,9 +2303,8 @@ public final class LearnActivity extends Activity {
         super.onActivityResult(request, result, data);
         if (DataNotice.onActivityResult(this, request, result, data)) return;
         if (request != SPEECH || lesson == null || at >= lesson.size() || answered) return;
-        if (result != RESULT_OK || data == null) return;
-        List<String> heard = data.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS);
-        if (heard == null || heard.isEmpty()) return;
+        List<String> heard = Heard.of(this, result, data);
+        if (heard == null) return;
         Course.Exercise e = lesson.get(at);
         Course.WordState w = e.word;
         if (!Course.spoken(e.kind)) return;                 // (made a typed one meanwhile)

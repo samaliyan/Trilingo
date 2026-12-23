@@ -220,7 +220,7 @@ final class KeyWords {
     }
 
     /** A meaning without what makes no other word of it: note, article, half-space, spelling of -ise. */
-    private static String plain(String term) {
+    static String plain(String term) {
         return term.replaceAll("\\([^)]*\\)|[؟?!]|[\\s\u200c]+(?=[\u0600-\u06ff])", "").replace('’', '\'').replaceAll("is(e|ation)\\b", "iz$1").trim()
                 .toLowerCase(java.util.Locale.ROOT).replaceFirst("^(der|die|das|to|the|a|an) ", "");
     }

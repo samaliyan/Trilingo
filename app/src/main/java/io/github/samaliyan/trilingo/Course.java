@@ -177,16 +177,28 @@ final class Course {
         if (s != null) return s;
         // (looked up only for a word saved with its article: there may be thousands of cards)
         String bare = Notebook.bareNoun(l, word);
-        return bare.equals(word) || oneGender(l, bare, nouns) == null ? null : state(l, bare);
+        if (bare.equals(word)) return null;
+        // (die Nachrichten: the course has the plural itself, without its article)
+        return !courseWord(l, word, nouns).equals(word) || ReviewModes.plural(bare, nouns) ? state(l, bare) : null;
     }
 
     /**
-     * A saved word as the course writes it: "der Tisch" is the course's word Tisch (a second one would leave that one's
-     * unit unfinished); der See and die See stay two.
+     * A saved word as the course writes it: "der Tisch" is the course's word Tisch and "die Leute" its Leute (a second one
+     * would leave that one's unit unfinished); der See and die See stay two, and "der Erste" is not die Erste.
      */
     static String courseWord(Lang l, String word, Nouns nouns) {
         String bare = Notebook.bareNoun(l, word);
-        return oneGender(l, bare, nouns) == null ? word : bare;
+        if (bare.equals(word)) return word;
+        Nouns.Info n = nouns == null || l != Lang.DE ? null : nouns.exact(bare), man = n == null ? null : nouns.exact(bare + "r");
+        if (n != null && n.pluralOnly && n.noun.equals(bare)) return bare;
+        boolean other = man != null && man.weak.equals(bare) && !word.startsWith(n.articles() + " ");
+        return other || oneGender(l, bare, nouns) == null ? word : bare;
+    }
+
+    /** The same with the dictionary: "die Nachrichten" is the course's Nachrichten, a plural with an entry of its own; die Kinder stays. */
+    static String courseWord(Lang l, String word, Nouns nouns, Dict d) {
+        String w = courseWord(l, word, nouns), bare = Notebook.bareNoun(l, w);
+        return !bare.equals(w) && w.startsWith("die ") && d != null && d.exact(bare) != null && ReviewModes.plural(bare, nouns) ? bare : w;
     }
 
     /** The German noun written exactly so (not Kind for Kinder), when it has one gender; else null. */

@@ -279,8 +279,9 @@ final class WordImport {
                 b = noSound(b);
             }
             boolean own = lang != null;
-            // our export's ";" stands for a line break of the meaning (after the entities: "&amp;" has one too)
-            if (own) b = b.replace(';', '\n');
+            // our export's ";" stands for a line break of the meaning (after the entities: "&amp;" has one too); one with
+            // a space after it is the sentence's own ("It is late; let's go.")
+            if (own) b = b.replaceAll(";(?! )", "\n");
             // swapped, the word column is the meaning's language: the tag's language does not fit it
             if (swap) lang = null;
             String word = oneLine(swap ? b : a);

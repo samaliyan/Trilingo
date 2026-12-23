@@ -88,6 +88,16 @@ final class Nouns {
             return weak.isEmpty() || !shown.equals(noun) ? shown : weak;
         }
 
+        /** Whether {@code shown} is a plural: another form of the noun than its singular, or a noun used only so (Leute). */
+        boolean plural(String shown) {
+            return pluralOnly || !noun.equalsIgnoreCase(shown) && isPlural(shown);
+        }
+
+        /** The word as it is shown and said: "das Haus", "die Häuser", "der Angestellte" for Angestellter, "der / die See". */
+        String named(String shown) {
+            return (plural(shown) ? "die" : articles()) + " " + afterArticle(shown);
+        }
+
         /** First plural, or "" (uncountable nouns). */
         String plural() {
             for (String p : plurals) if (!p.isEmpty()) return p;

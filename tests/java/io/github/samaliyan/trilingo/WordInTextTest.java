@@ -45,12 +45,20 @@ public class WordInTextTest {
         lists.phrasal = Phrasal.read(new FileInputStream(A + "phrasal_en.txt"));
         in = new WordInText(lists, deLevels);
         separated();
+        apart();
         german();
+        people();
+        forms();
+        firstWords();
         compounds();
         names();
         english();
+        particles();
         stories();
         reader();
+        oldCards();
+        anyText();
+        levels();
         System.out.println("WordInTextTest: " + checks + " checks, " + failures + " failures");
         if (failures > 0) System.exit(1);
     }
@@ -61,6 +69,16 @@ public class WordInTextTest {
             at = sentence.indexOf(word, at + 1);
         if (at < 0) throw new IllegalArgumentException(word + " is not in: " + sentence);
         return in.find(word, l, sentence, at, 0);
+    }
+
+    /** A form of a word is not harder than the word (Scan text marked liest, regnet and blauen as above A2). */
+    static void levels() {
+        for (String w : new String[]{"liest", "regnet", "blauen", "weiter", "gingen", "Kindern"})
+            eq("A1", deLevels.inText(w, Lang.DE, nouns, lists.forms(w, Lang.DE)), "level of " + w);
+        for (String w : new String[]{"went", "children", "bought"})
+            eq("A1", enLevels.inText(w, Lang.EN, nouns, lists.forms(w, Lang.EN)), "level of " + w);
+        eq("B2", deLevels.inText("Verwaltung", Lang.DE, nouns, lists.forms("Verwaltung", Lang.DE)), "a hard word stays hard");
+        eq(null, deLevels.inText("Xqzt", Lang.DE, nouns, lists.forms("Xqzt", Lang.DE)), "no word: no level");
     }
 
     static void de(String title, String word, String sentence) {
@@ -95,6 +113,94 @@ public class WordInTextTest {
         WordInText.Found f = tap(Lang.DE, "Sie winkte freundlich ab.", "winkte");
         eq("abwinken", f.word, "winkte … ab");
         ok(f.entry != null || f.part != null && f.part.query.equals("winken"), "contains winken");
+        // one that no list has at all stays the plain verb
+        de("summen", "summte", "Der Opa summte leise mit.");
+    }
+
+    /** A small word after a verb that is no part of it: the verb stays as it is. */
+    static void apart() {
+        de("fragen", "fragt", "Er fragt von zu Hause aus.");
+        de("hören", "hört", "Man hört die Musik von der Straße aus.");
+        de("anrufen", "ruft", "Er ruft vom Bahnhof aus an.");
+        de("trinken", "trinkt", "Er trinkt ein oder zwei Tassen Kaffee.");
+        de("wohnen", "wohnt", "Er wohnt nicht weit weg von hier.");
+        de("wohnen", "wohnt", "Sie wohnt bei Anna.");
+        de("lesen", "Lies", "Lies den Text mit „Guten Tag“ am Anfang.");
+        de("gehen", "geht", "Meiner Meinung nach geht das nicht.");
+        de("machen", "macht", "Ab und an macht er Sport.");
+        de("kosten", "kostet", "Das kostet mit oder ohne Frühstück gleich viel.");
+        de("stehen", "steht", "Das Auto steht vor und hinter dem Haus.");
+        de("arbeiten", "arbeitet", "Er arbeitet den ganzen Tag über.");
+        de("ein", "ein", "Er kauft ein oder zwei Brote.");
+        // but where it ends its clause it is
+        both("aufhören", "hört", "auf", "Die Party fängt um acht an und hört um zwölf auf.");
+        both("ankommen", "kam", "an", "Er kam an und in der Halle wartete schon seine Frau.");
+        both("anrufen", "ruft", "an", "Er ruft die Frau, die dort wohnt, an.");
+        both("vorlesen", "lesen", "vor", "Bitte lesen Sie den Text (Seite 5) vor!");
+        both("ausgehen", "gehe", "aus", "Ich gehe von einem Fehler aus.");
+        both("weggehen", "geht", "weg", "Sie geht weg.");
+    }
+
+    /** After Herr, Frau and family words a name only where no thing or role is meant. */
+    static void people() {
+        for (String[] x : new String[][]{{"Ich schenke meiner Frau Schmuck.", "Schmuck"}, {"Oma backt Kuchen.", "Kuchen"}, {"Er zeigte der Tante Bilder.", "Bilder"},
+                {"Der Opa hilft seiner Oma Holz zu tragen.", "Holz"}, {"Herr Doktor, ich habe Schmerzen.", "Doktor"}, {"Sie half dem Herrn Koffer tragen.", "Koffer"}}) {
+            WordInText.Found f = tap(Lang.DE, x[0], x[1]);
+            ok(!f.name && f.entry != null, x[1] + " is a thing or a role in: " + x[0]);
+        }
+        for (String[] x : new String[][]{{"Ich habe mit Herrn Koch gesprochen.", "Koch"}, {"Die Familie Wagner ist nett.", "Wagner"}, {"Meine Tante Erna kommt.", "Erna"},
+                {"Tante Svenja kommt heute.", "Svenja"}, {"Dr. med. Vogel ist im Urlaub.", "Vogel"}, {"Meine Schwester Rosa wohnt in Ulm.", "Rosa"},
+                {"Der Schriftsteller Thomas Mann lebte in Lübeck.", "Mann"}})
+            ok(tap(Lang.DE, x[0], x[1]).name, x[1] + " is a name in: " + x[0]);
+        ok(tap(Lang.EN, "I met Rose at the library.", "Rose").name, "Rose, whom I met");
+        ok(!tap(Lang.EN, "Rose petals fell on the ground.", "Rose").name, "rose petals");
+        ok(!tap(Lang.EN, "Will Anna come?", "Will").name, "Will Anna come?");
+        // what the name is as a word stands under it
+        eq("klein", tap(Lang.DE, "Frau Klein ruft morgen an.", "Klein").part.query.toLowerCase(java.util.Locale.ROOT), "the word a name also is");
+    }
+
+    /** Participles, adjectives, verbs of the same letters. */
+    static void forms() {
+        de("gehören", "gehört", "Das Buch gehört mir.");
+        de("hören", "gehört", "Ich habe nichts gehört.");
+        de("fallen", "gefallen", "Das Glas ist auf den Boden gefallen.");
+        de("gefallen", "gefallen", "Hat dir der Film gefallen?");
+        de("raten", "geraten", "Der Arzt hat mir zu mehr Sport geraten.");
+        de("gelangen", "gelangen", "Um ans Ziel zu gelangen, braucht man Geduld.");
+        de("gelangen", "gelangt", "So gelangt man schnell ans Ziel.");
+        de("verziehen", "verziehen", "Sie verziehen ihre Kinder.");
+        de("biologisch", "biologische", "Die biologische Landwirtschaft wächst langsam.");
+        de("zahlreich", "Zahlreiche", "Zahlreiche Gäste kamen zu spät.");
+        de("verlieren", "verloren", "Ich habe meinen Schlüssel verloren.");
+        de("ankommen", "angekommen", "Der Brief ist gestern angekommen.");
+        de("verstecken", "versteckt", "Der Hund versteckt den Knochen im Garten.");
+        de("versteckt", "versteckt", "Der Schlüssel ist gut versteckt.");
+        ok(!tap(Lang.DE, "Die Oberin leitet das Kloster.", "Oberin").meaning().contains("waiter"), "die Oberin is no waiter");
+        ok(tap(Lang.DE, "Die Ärztin kommt gleich.", "Ärztin").meaning().contains("doctor"), "but die Ärztin a doctor");
+        eq("herausstellen", tap(Lang.DE, "Es wird sich herausstellen.", "herausstellen").word, "herausstellen");
+        ok(!tap(Lang.DE, "Es wird sich herausstellen.", "herausstellen").meaning().contains("exhibit"), "has no ausstellen in it");
+    }
+
+    /** The first word of a sentence, which has its capital there whatever it is. */
+    static void firstWords() {
+        de("lieb", "Liebe", "Liebe Anna, wie geht es dir?");
+        de("Liebe", "Liebe", "Liebe macht blind.");
+        de("jung", "Junge", "Junge Leute reisen gern.");
+        de("machen", "Macht", "Macht das Spaß?");
+        de("Macht", "Macht", "Macht und Geld sind nicht alles.");
+        de("sein", "Waren", "Waren die Kinder schon im Bett?");
+        de("Ware", "Waren", "Waren aus China sind billig.");
+        de("leben", "Leben", "Leben deine Großeltern noch?");
+        de("Leben", "Leben", "Leben und leben lassen.");
+        de("kochen", "Koch", "Koch die Kartoffeln!");
+        de("schlafen", "Schlaf", "Schlaf gut!");
+        de("Schlaf", "Schlaf", "Schlaf ist wichtig.");
+        de("laut", "Laut", "Laut ist es hier!");
+        de("morgen", "Morgen", "Morgen beginnt der Kurs.");
+        de("Hilfe", "Hilfe", "Hilfe kommt gleich.");
+        de("falls", "Falls", "Falls du Zeit hast, ruf mich an.");
+        de("sowieso", "Sowieso", "Sowieso kommt er morgen nicht.");
+        de("machen", "Mach", "Mach schnell einen Termin!");
     }
 
     static void german() {
@@ -167,6 +273,36 @@ public class WordInTextTest {
         // L2: the curly apostrophe
         eq(tap(Lang.EN, "I don't know.", "don't").word, tap(Lang.EN, "I don’t know.", "don’t").word, "don’t as don't");
         ok(!tap(Lang.EN, "I don’t know.", "don’t").meaning().isEmpty(), "with its meaning");
+    }
+
+    /** Verbs with a small word after them, and words of two kinds. */
+    static void particles() {
+        for (String v : new String[]{"take off|He took his shoes off.|took", "take off|The plane took off at nine.|took", "put up with|I can't put up with the noise.|put",
+                "call off|They called the match off.|called", "run into|We ran into an old friend.|ran", "fill in|Fill this form in and sign it.|Fill",
+                "go on|What's going on here?|on", "get on|She gets on well with her sister.|gets", "come back|She came back the next day.|back"}) {
+            String[] x = v.split("\\|");
+            en(x[0], x[2], x[1]);
+        }
+        // the small word belongs to what follows
+        en("run", "ran", "He ran into the house.");
+        en("take", "took", "They took the train back to Manchester.");
+        en("put", "put", "He put the cup on the table.");
+        en("work", "work", "We work out of town.");
+        en("take", "took", "She took a day off.");
+        en("hand", "hand", "He sat with his hand in his pocket.");
+        // the noun, the verb or the small word
+        en("see", "saw", "I saw her yesterday.");
+        en("saw", "saw", "He bought a chain saw in town.");
+        en("lie", "lay", "He lay on the sofa all day.");
+        en("lay", "lay", "Please lay the table.");
+        en("rise", "rose", "Prices rose again last year.");
+        en("rose", "rose", "He gave her a rose.");
+        en("wound", "wound", "The knife wound healed slowly.");
+        en("learn", "learning", "He is learning to drive.");
+        en("building", "building", "This building is old.");
+        en("hear", "hearing", "I look forward to hearing from you.");
+        ok(!tap(Lang.EN, "He looks like a doctor.", "like").meaning().contains("gern"), "looks like: not to like");
+        en("Smiths", "Smiths'", "The Smiths' house is big.");
     }
 
     // ------------------------------------------------------------------ the story's own meaning first (H5)
@@ -274,6 +410,12 @@ public class WordInTextTest {
         eq(Reading.Status.NAME, st.get("Warnemünde"), "and one no list has");
         ok(!st.containsKey("Mrd"), "a short form is no new word");
         eq(Reading.Status.NEW, st.get("Abnutzung"), "but a noun without an entry is");
+        // met once, in no list: a name where a person does something or is called so, not beside an article
+        st = judged(Lang.DE, "Laleh lachte. Das ist meine Kollegin Behnaz. Eine Drohnenpilotin wohnt hier. Sie ist Juristin geworden.", "B1", new HashMap<>(), no);
+        eq(Reading.Status.NAME, st.get("Laleh"), "Laleh");
+        ok(st.get("Behnaz") == null || st.get("Behnaz") == Reading.Status.NAME, "Behnaz");
+        eq(Reading.Status.NEW, st.get("Juristin"), "Juristin is a word");
+        eq(Reading.Status.KNOWN, judged(Lang.DE, "Die Fahrerin war nett.", "B1", new HashMap<>(), no).get("Fahrerin"), "Fahrerin is as well known as Fahrer");
         // the places are those of the text: colours stand on the word
         String page = "Er lehnt das Angebot ab.";
         ReaderWords rw = new ReaderWords(in, lists, Lang.DE, w -> deLevels.of(w, Lang.DE, nouns));
@@ -281,5 +423,77 @@ public class WordInTextTest {
         rw.each(page, (w, a, b) -> at.add(w + ":" + page.substring(a, b)));
         eq("[Er:Er, ablehnen:lehnt, das:das, Angebot:Angebot, ablehnen:ab]", at.toString(), "both parts of ablehnen");
         eq("ablehnen", rw.at(page, page.indexOf("ab.")), "tapped on its last part");
+    }
+
+    // ------------------------------------------------------------------ cards of earlier versions
+
+    static String card(Lang l, String old, String meaning, String sentence, String word) {
+        Notebook nb = new Notebook(null);
+        nb.save(l, old, meaning, "", 1000);
+        WordInText.Found f = tap(l, sentence, word);
+        Notebook.Card c = SavedCard.find(nb, in, lists, l, f.word, word, f.meaning());
+        return c == null ? null : c.word;
+    }
+
+    /** A card saved under the title an earlier version gave a word is the word's: not saved twice, and its review comes. */
+    static void oldCards() {
+        eq("freuen", card(Lang.DE, "freuen", "be glad\nخوشحال شدن", "Ich freue mich auf den Urlaub.", "freue"), "freuen, now sich freuen");
+        eq("bist", card(Lang.DE, "bist", "are\nهستی", "Du bist zu spät.", "bist"), "bist, now sein");
+        eq("bist", card(Lang.DE, "bist", "", "Wo ist er?", "ist"), "for each of its forms");
+        eq("geschrieben", card(Lang.DE, "geschrieben", "written\nنوشته‌شده", "Ich habe ihr geschrieben.", "geschrieben"), "geschrieben, now schreiben");
+        eq("mögen", card(Lang.DE, "mögen", "like, would like\nدوست داشتن", "Was möchten Sie trinken?", "möchten"), "mögen, now möchte");
+        eq("felt", card(Lang.EN, "felt", "احساس کردن، نمد\nfühlen, Filz", "She felt tired.", "felt"), "felt, now feel");
+        eq("lost", card(Lang.EN, "lost", "گم‌شده، از دست دادن\nverloren, verlieren", "He lost his phone on the train.", "lost"), "lost, now lose");
+        // another word of the same letters is not
+        eq(null, card(Lang.EN, "left", "چپ\nlinks, nach links", "She left the house at eight.", "left"), "left (links) is not leave");
+        eq(null, card(Lang.DE, "gefallen", "please, like, fallen\nخوش آمدن", "Das Glas ist auf den Boden gefallen.", "gefallen"), "gefallen is not fallen");
+        eq(null, card(Lang.DE, "kommen", "come\nآمدن", "Der Zug kommt um acht an.", "kommt"), "kommen is not ankommen");
+        eq(null, card(Lang.DE, "Fahrer", "driver\nراننده", "Die Fahrerin war nett.", "Fahrerin"), "der Fahrer is not die Fahrerin");
+        eq(null, card(Lang.DE, "Haus", "house\nخانه", "Ich gehe nach Hause.", "Hause"), "das Haus is not nach Hause");
+    }
+
+    // ------------------------------------------------------------------ any text at all
+
+    /** Everything the Reader, Find new words and a tap ask of a text; what went wrong, or null. */
+    static String asked(Lang l, String text) {
+        try {
+            ReaderWords rw = new ReaderWords(in, lists, l, w -> (l == Lang.EN ? enLevels : deLevels).of(w, l, nouns));
+            rw.stats(Collections.singletonList(text), w -> rw.judge(w, new HashMap<>(), x -> false, "B1"));
+            in.all(text, l, 0);
+            java.util.regex.Matcher m = Reading.WORD.matcher(text);
+            while (m.find()) if (in.find(m.group(), l, text, m.start(), 0).word.isEmpty()) return "no title for " + m.group();
+            return null;
+        } catch (RuntimeException e) {
+            return e + " at " + e.getStackTrace()[0];
+        }
+    }
+
+    static void anyText() {
+        for (String t : new String[]{"He did n't come.", "We add n't to the verb.", "'s", "n't", "“I 'm here,” he said.", ", ein bis", "an.", "… aus!"})
+            for (Lang l : new Lang[]{Lang.DE, Lang.EN}) eq(null, asked(l, t), l + " " + t);
+        eq("", in.find("", Lang.DE, 0).word, "no word at all");
+        // the words of the app's texts and odd ones, mixed at random (the same ones on each run)
+        List<String> de = new ArrayList<>(), en = new ArrayList<>();
+        try (FileInputStream a = new FileInputStream(A + "stories_de.txt"); FileInputStream b = new FileInputStream(A + "stories_en.txt")) {
+            for (Stories.Story x : Stories.read(a)) for (Stories.Line line : x.lines) de.addAll(Arrays.asList(line.text.split("(?<=[^\\p{L}])|(?=[^\\p{L}])")));
+            for (Stories.Story x : Stories.read(b)) for (Stories.Line line : x.lines) en.addAll(Arrays.asList(line.text.split("(?<=[^\\p{L}])|(?=[^\\p{L}])")));
+        } catch (IOException e) {
+            throw new IllegalStateException(e);
+        }
+        String[] odd = "' ’ - – — … . , ! ? : ; „ “ \" ( ) [ ] / * & % 1 2. 3.5 12:30 's 't n't 're x's s' -s ge- an- -ung z.B. Dr. HTML5 rock'n'roll in/out und/oder ß İ \n \n\n 😀 کتاب".split(" ");
+        java.util.Random r = new java.util.Random(7);
+        int bad = 0;
+        for (int n = 0; n < 6000; n++) {
+            List<String> words = n % 2 == 0 ? de : en;
+            StringBuilder b = new StringBuilder();
+            for (int k = r.nextInt(14); k >= 0; k--) {
+                String w = r.nextInt(4) == 0 ? odd[r.nextInt(odd.length)] : words.get(r.nextInt(words.size()));
+                if (r.nextInt(12) == 0 && w.length() > 2) w = w.substring(r.nextInt(w.length() - 1));
+                b.append(r.nextInt(12) == 0 ? w.toUpperCase(java.util.Locale.ROOT) : w).append(r.nextInt(6) == 0 ? "" : " ");
+            }
+            String wrong = asked(n % 2 == 0 ? Lang.DE : Lang.EN, b.toString());
+            if (wrong != null && bad++ == 0) System.out.println("  in <" + b + ">: " + wrong);
+        }
+        eq(0, bad, "texts of random words that cannot be read");
     }
 }

@@ -159,7 +159,7 @@ public final class DictDataTest {
     }
 
     /** Word | first German or English translation | first Persian one: the same, most common meaning. */
-    static final String FIRST = "de bist|are|هستی;de möchte|would like|می‌خواهم;de mochte|liked|دوست داشت;de gesehen|seen|دیده‌شده;de trank|drank|نوشید;de hätte|would have|می‌داشت;"
+    static final String FIRST = "de bist|are|هستی;de möchte|would like|خواستن;de mochte|liked|دوست داشت;de gesehen|seen|دیده‌شده;de trank|drank|نوشید;de hätte|would have|می‌داشت;"
             + "de wäre|would be|می‌بود;de worden|been|شده در جمله‌ی مجهول;de um|at|در ساعت;de schon|already|قبلاً;de ihnen|them|به آن‌ها;de Ihnen|you|به شما;de ihm|him|به او;"
             + "de dauern|last|طول کشیدن;de Technik|technology|فناوری;de pleite|broke|بی‌پول;de Bahn|train|قطار;de anmachen|switch on|روشن کردن;de Koks|cocaine|کوکائین;"
             + "en mark|Zeichen|علامت;en paint|malen|نقاشی کردن;en vessel|Schiff|کشتی;en fuse|Sicherung|فیوز;en pitcher|Krug|پارچ;en starter|Vorspeise|پیش‌غذا;"

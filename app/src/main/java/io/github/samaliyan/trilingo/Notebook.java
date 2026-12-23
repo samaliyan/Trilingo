@@ -39,6 +39,10 @@ final class Notebook {
         long last;
         /** A real sentence with the word (from the text it was saved from, or from Tatoeba) and its translation. */
         String example = "", exampleTr = "";
+        /** The meaning is the page's, as it was saved from there: another one chosen there takes its place. */
+        boolean paged;
+        /** Another meaning was added from its own page (Bank: بانک, then نیمکت): the star of each takes off only that one. */
+        boolean joined;
 
         String key() {
             return key(lang, word);
@@ -196,6 +200,156 @@ final class Notebook {
         return c != null && c.saved;
     }
 
+    /** As {@link #save(Lang, String, String, String, long)}, from the page of the word: see {@link #choose}. */
+    Card savePage(SaveAs as, String folder, long now) {
+        Card c = save(as.lang, as.word, as.back, folder, now);
+        if (!c.paged) {
+            c.paged = true;
+            save();
+        }
+        return c;
+    }
+
+    /**
+     * Whether the star of a lookup is on: its word is saved and, for a Persian text, with this meaning. Bank saved for
+     * بانک is not yet saved for نیمکت.
+     */
+    boolean has(SaveAs as) {
+        Card c = get(as.lang, as.word);
+        return c != null && c.saved && (as.persian.isEmpty() || line(c.back, as.persian, "[,;/\u060C\u061B()=:\u00B7|]") >= 0);
+    }
+
+    /** Whether the word of a lookup is saved, but not with this meaning yet: its star adds it ({@link #addMeaning}). */
+    boolean lacks(SaveAs as) {
+        return isSaved(as.lang, as.word) && !has(as);
+    }
+
+    /**
+     * Another meaning for a saved word, after those its card has: "bank, bench / بانک، نیمکت". Its reviews, folder and
+     * example stay, and so does what the learner wrote (the new meaning gets lines of its own under it).
+     */
+    void addMeaning(SaveAs as) {
+        Card c = get(as.lang, as.word);
+        if (c == null || !c.saved || has(as)) return;
+        c.back = c.back.trim().isEmpty() ? as.back : joined(c, as);
+        c.joined = true;
+        save();
+    }
+
+    /** One list of terms on a line of a card's back. */
+    private static final String TERM_ENDS = "\\s*[,;/\u060C\u061B]\\s*";
+
+    private static String[] terms(String line) {
+        return line.trim().split(TERM_ENDS);
+    }
+
+    private static String joined(Card c, SaveAs as) {
+        int cut = as.back.lastIndexOf('\n');
+        String other = cut < 0 ? "" : as.back.substring(0, cut);
+        String[] lines = c.back.split("\n");
+        int n = lines.length;
+        // the page's own two lists take one word more; a sentence, or a meaning written otherwise, is not taken apart
+        if (c.paged && n == (other.isEmpty() ? 1 : 2) && terms(as.persian).length == 1 && terms(other).length == 1
+                && Text.hasPersian(lines[n - 1]) && (n == 1 || !Text.hasPersian(lines[0]))) {
+            boolean there = false;
+            if (n == 2) for (String t : terms(lines[0])) there |= fold(t).equals(fold(other));
+            return (n == 1 ? "" : lines[0] + (there ? "" : ", " + other) + "\n") + lines[n - 1] + "\u060C " + as.persian;
+        }
+        return c.back + "\n" + as.back;
+    }
+
+    /** The line of a card's back with this Persian meaning, alone or as one of a list ({@code ends} between them); -1 for none. */
+    private static int line(String back, String persian, String ends) {
+        String[] lines = back.split("\n");
+        String p = fold(Text.clean(persian));
+        for (int i = 0; i < lines.length; i++) {
+            if (fold(Text.clean(lines[i])).equals(p)) return i;
+            if (Text.hasPersian(lines[i])) for (String t : lines[i].split(ends)) if (fold(t.trim()).equals(p)) return i;
+        }
+        return -1;
+    }
+
+    /** What {@link #takeMeaning} did, for {@link #giveBack}. */
+    static final class Meaning {
+        final Card card;
+        private final String before, after;
+
+        Meaning(Card card, String before, String after) {
+            this.card = card;
+            this.before = before;
+            this.after = after;
+        }
+    }
+
+    /**
+     * Takes one meaning off a card that got several of them from their own pages, with its English when that stands at
+     * the same place of the list; the card stays saved. Null when the word has no other such meaning: then the star
+     * takes the whole word off ({@link #remove}).
+     */
+    Meaning takeMeaning(SaveAs as) {
+        Card c = get(as.lang, as.word);
+        if (c == null || !c.saved || !c.joined || as.persian.isEmpty()) return null;
+        int at = line(c.back, as.persian, TERM_ENDS);
+        if (at < 0) return null;
+        List<String> lines = new ArrayList<>(java.util.Arrays.asList(c.back.split("\n")));
+        String p = fold(Text.clean(as.persian));
+        boolean list = !fold(Text.clean(lines.get(at))).equals(p), other = at > 0 && !Text.hasPersian(lines.get(at - 1));
+        if (list) {
+            List<String> fa = new ArrayList<>(java.util.Arrays.asList(terms(lines.get(at))));
+            int k = 0;
+            while (!fold(fa.get(k)).equals(p)) k++;
+            if (other) {
+                List<String> en = new ArrayList<>(java.util.Arrays.asList(terms(lines.get(at - 1))));
+                if (en.size() == fa.size()) {
+                    en.remove(k);
+                    lines.set(at - 1, String.join(", ", en));
+                }
+            }
+            fa.remove(k);
+            lines.set(at, String.join("\u060C ", fa));
+        } else {
+            lines.remove(at);
+            if (other) lines.remove(at - 1);
+        }
+        String rest = String.join("\n", lines);
+        if (!Text.hasPersian(rest)) return null;
+        Meaning m = new Meaning(c, c.back, rest);
+        c.back = rest;
+        save();
+        return m;
+    }
+
+    /** Undoes {@link #takeMeaning}; not when the card was removed or its meaning changed meanwhile. */
+    void giveBack(Meaning m) {
+        if (cards.get(m.card.key()) != m.card || !m.card.back.equals(m.after)) return;
+        m.card.back = m.before;
+        save();
+    }
+
+    /**
+     * Another meaning was chosen for a saved word on its page: the card asks that one from now on, its reviews and
+     * folder stay. Not when the learner wrote the meaning, or it came with the word from elsewhere (a lesson, an
+     * import): then the card has none of the page's own ({@code shown}: the one the page had until now).
+     */
+    boolean choose(Lang l, String word, String shown, String back) {
+        Card c = get(l, word);
+        if (c == null || !c.saved || back.isEmpty() || back.equals(c.back)) return false;
+        if (c.joined && c.paged) {
+            // it has several from their own pages: the chosen one comes to them
+            String fa = WordQuiz.shown(back);
+            if (line(c.back, fa, TERM_ENDS) >= 0 || line(c.back, terms(fa)[0], TERM_ENDS) >= 0) return false;
+            c.back = c.back + "\n" + back;
+            save();
+            return true;
+        }
+        if (!c.paged && !c.back.isEmpty() && !c.back.equals(shown)) return false;
+        c.back = back;
+        c.paged = true;
+        c.joined = false;
+        save();
+        return true;
+    }
+
     /** Saves (or updates) a word with its translation summary in a folder ("" = no folder). */
     Card save(Lang l, String word, String back, String folder, long now) {
         Card before = get(l, word);
@@ -249,6 +403,8 @@ final class Notebook {
         Card keep = a.reps > b.reps ? a : b, other = keep == a ? b : a;
         String folder = b.saved || !a.saved ? (b.folder.isEmpty() ? a.folder : b.folder) : a.folder;
         String back = b.back != null && !b.back.trim().isEmpty() ? b.back : a.back;
+        boolean paged = (b.back != null && !b.back.trim().isEmpty() ? b : a).paged;
+        boolean joined = (b.back != null && !b.back.trim().isEmpty() ? b : a).joined;
         String example = !b.example.isEmpty() ? b.example : a.example, exampleTr = !b.example.isEmpty() ? b.exampleTr : a.exampleTr;
         boolean saved = a.saved || b.saved;
         Long onA = savedOn.remove(a.key()), onB = savedOn.remove(b.key());
@@ -258,6 +414,8 @@ final class Notebook {
         keep.saved = saved;
         keep.folder = folder == null ? "" : folder;
         keep.back = back == null ? "" : back;
+        keep.paged = paged;
+        keep.joined = joined;
         keep.example = example;
         keep.exampleTr = exampleTr;
         keep.added = Math.min(keep.added, other.added);
@@ -346,6 +504,8 @@ final class Notebook {
         String b = back == null ? "" : back.trim();
         if (c == null || b.isEmpty() || b.equals(c.back)) return false;
         c.back = b;
+        c.paged = false;
+        c.joined = false;
         save();
         return true;
     }
@@ -408,7 +568,11 @@ final class Notebook {
             c.due = now;
             cards.put(c.key(), c);
         }
-        if (back != null && !back.isEmpty()) c.back = back;
+        if (back != null && !back.isEmpty()) {
+            c.back = back;
+            c.paged = false;
+            c.joined = false;
+        }
         if (c.back == null) c.back = "";
         return c;
     }
@@ -430,7 +594,7 @@ final class Notebook {
         return out;
     }
 
-    private static String fold(String s) {
+    static String fold(String s) {
         String x = Text.unifyPersian(s == null ? "" : s).toLowerCase(Locale.ROOT).replace("\u200C", "");
         return x.replace("ä", "a").replace("ö", "o").replace("ü", "u").replace("ß", "ss");
     }
@@ -601,7 +765,11 @@ final class Notebook {
                 c.saved = true;
                 c.folder = o.folder;
             }
-            if (c.back.isEmpty()) c.back = o.back;
+            if (c.back.isEmpty()) {
+                c.back = o.back;
+                c.paged = o.paged;
+                c.joined = o.joined;
+            }
             if (c.example.isEmpty()) {
                 c.example = o.example;
                 c.exampleTr = o.exampleTr;
@@ -1061,7 +1229,7 @@ final class Notebook {
                 + "#columns:Front\tBack\tTags\tExample\tExample translation\n");
         for (Card c : saved(folder)) {
             String art = article == null ? null : article.apply(c);
-            b.append(clean(art == null ? c.word : art + " " + c.word)).append('\t').append(clean(c.back.replace('\n', ';'))).append('\t')
+            b.append(clean(art == null ? c.word : art + " " + c.word)).append('\t').append(clean(c.back.replaceAll("\n\\s*", ";"))).append('\t')
                     // tags that keep their meaning in any order (Anki sorts a note's tags and may add its own),
                     // so an import can give each word its language and folder back (WordImport)
                     .append("trilingo::").append(c.lang.code)
@@ -1179,6 +1347,8 @@ final class Notebook {
                 c.last = (long) Json.num(x, "lr", 0);
                 c.example = orEmpty(Json.str(x, "e"));
                 c.exampleTr = orEmpty(Json.str(x, "et"));
+                c.paged = Json.num(x, "p", 0) == 1;
+                c.joined = Json.num(x, "j", 0) == 1;
                 migrate(c);                                       // reviewed with an older version
                 if (!c.saved && c.reps == 0) continue;           // a recent word never reviewed (older versions kept these)
                 cards.put(c.key(), c);
@@ -1225,6 +1395,8 @@ final class Notebook {
                         .append(",\"lr\":").append(c.last);
             if (!c.example.isEmpty())
                 b.append(",\"e\":").append(Json.quote(c.example)).append(",\"et\":").append(Json.quote(c.exampleTr));
+            if (c.paged) b.append(",\"p\":1");
+            if (c.joined) b.append(",\"j\":1");
             b.append('}');
         }
         b.append("],\"log\":").append(progress.toJson(System.currentTimeMillis())).append('}');

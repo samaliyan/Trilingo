@@ -67,6 +67,16 @@ final class Phrasal {
         return l == null ? new ArrayList<>() : new ArrayList<>(l);
     }
 
+    /** The words after the verb in the whole list: up, for, forward, to … */
+    java.util.Set<String> small() {
+        java.util.Set<String> out = new java.util.HashSet<>();
+        for (List<Entry> l : english.values()) for (Entry e : l) {
+            String[] w = e.verb.split(" ");
+            out.addAll(java.util.Arrays.asList(w).subList(1, w.length));
+        }
+        return out;
+    }
+
     /** Meaning of an English phrasal verb ("give up"), or null. */
     String meaning(String phrasal) {
         Entry e = entry(phrasal);

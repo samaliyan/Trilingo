@@ -18,13 +18,14 @@ import java.util.Locale;
  * <p>
  * Format of {@code dialogues.txt}:
  * <pre>
- * ## id | level | English name | Persian name | situation in phrases.txt (English name, may be empty)
+ * ## id | level | English name | Persian name | situation in phrases.txt (English name, may be empty) | words
  * &#64;A Patient | بیمار
  * &#64;B Receptionist | منشی
  * A&lt;TAB&gt;German&lt;TAB&gt;English&lt;TAB&gt;Persian
  * B&lt;TAB&gt;…
  * </pre>
- * Lines starting with {@code //} are comments. A conversation with a bad line is left out (and reported), so a
+ * The words (optional) are those a learner may look for it with ("Apotheke, chemist, دارو"). Lines starting with
+ * {@code //} are comments. A conversation with a bad line is left out (and reported), so a
  * slip in the file costs that conversation, not the screen.
  */
 final class Dialogues {
@@ -68,15 +69,20 @@ final class Dialogues {
         final String id, level, name, nameFa;
         /** The English name of the situation in phrases.txt on the same subject ("" none). */
         final String situation;
+        /** Other words to look for it with ("" none). */
+        final String words;
         final Role a, b;
         final List<Turn> turns;
+        /** For the search ({@link Phrases#talks}), made once: its names and words, then each line in the three languages. */
+        volatile String[] folded;
 
-        Dialogue(String id, String level, String name, String nameFa, String situation, Role a, Role b, List<Turn> turns) {
+        Dialogue(String id, String level, String name, String nameFa, String situation, String words, Role a, Role b, List<Turn> turns) {
             this.id = id;
             this.level = level;
             this.name = name;
             this.nameFa = nameFa;
             this.situation = situation;
+            this.words = words;
             this.a = a;
             this.b = b;
             this.turns = Collections.unmodifiableList(turns);
@@ -175,11 +181,37 @@ final class Dialogues {
         return out;
     }
 
+    /** The key a conversation gone through is kept under, beside the stories read ({@link Store#storiesRead}). */
+    static String readKey(Lang l, String id) {
+        return l.code + ":talk:" + id;
+    }
+
     /** Every line of {@code all} as a sentence in {@code learning}, for the word of the day's example. */
     static List<Stories.Line> lines(List<Dialogue> all, Lang learning) {
         List<Stories.Line> out = new ArrayList<>();
         for (Dialogue d : all) for (Turn t : d.turns) out.add(t.asLine(learning));
         return out;
+    }
+
+    // ------------------------------------------------------------------ a role's scores
+
+    /** In a role, a line's score when it was not tried yet, and when it was said without one ("I said it"). */
+    static final int NONE = -1, SAID = -2;
+
+    /** A line said without a score: a try scored before stays. */
+    static int said(int score) {
+        return score < 0 ? SAID : score;
+    }
+
+    /** "I said it right" after a try heard badly: it has no score then, but a good one from an earlier try stays. */
+    static int saidRight(int score) {
+        return score < Shadowing.GOOD ? SAID : score;
+    }
+
+    /** Whether any line of the role was said (Back asks before it is dropped). */
+    static boolean begun(int[] scores) {
+        for (int s : scores) if (s != NONE) return true;
+        return false;
     }
 
     static Dialogue byId(List<Dialogue> all, String id) {
@@ -189,7 +221,7 @@ final class Dialogues {
 
     /** A conversation being read. */
     private static final class Builder {
-        String id, level, name, nameFa, situation;
+        String id, level, name, nameFa, situation, words = "";
         Role a, b;
         int line;
         final List<Turn> turns = new ArrayList<>();
@@ -199,8 +231,8 @@ final class Dialogues {
             Builder b = new Builder();
             b.line = line;
             String[] c = head.split("\\|", -1);
-            if (c.length != 5) {
-                b.bad("line " + line + ": a conversation's first line is ## id | level | name | Persian name | situation");
+            if (c.length != 5 && c.length != 6) {
+                b.bad("line " + line + ": a conversation's first line is ## id | level | name | Persian name | situation | words (or without them)");
                 return b;
             }
             b.id = c[0].trim();
@@ -208,6 +240,7 @@ final class Dialogues {
             b.name = c[2].trim();
             b.nameFa = c[3].trim();
             b.situation = c[4].trim();
+            if (c.length > 5) b.words = c[5].trim();
             if (!b.id.matches("[a-z0-9_-]+")) b.bad("line " + line + ": the id is lower-case letters, digits, - and _");
             if (!LEVELS.contains(b.level)) b.bad("line " + line + ": the level is A1, A2 or B1");
             if (b.name.isEmpty() || b.nameFa.isEmpty()) b.bad("line " + line + ": both names are needed");
@@ -231,7 +264,7 @@ final class Dialogues {
                 r.errors.addAll(errors);
                 return;
             }
-            r.dialogues.add(new Dialogue(id, level, name, nameFa, situation, a, b, turns));
+            r.dialogues.add(new Dialogue(id, level, name, nameFa, situation, words, a, b, turns));
         }
     }
 }

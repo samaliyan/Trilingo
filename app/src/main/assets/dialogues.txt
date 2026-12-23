@@ -1,6 +1,6 @@
 // Conversations with roles: German, English, Persian (TAB-separated)
 
-## doctor-appointment | A2 | Making an appointment by phone | وقت گرفتن تلفنی از مطب | At the doctor's
+## doctor-appointment | A2 | Making an appointment by phone | وقت گرفتن تلفنی از مطب | At the doctor's | Arzttermin, Termin, Arzt, Arztpraxis, Praxis, نوبت دکتر, دکتر
 @A Patient | بیمار
 @B Receptionist | منشی
 B	Praxis Dr. Berg, guten Tag.	Dr Berg's practice, hello.	سلام، مطب دکتر برگ، بفرمایید.
@@ -20,7 +20,7 @@ A	Gut. Und wenn es mir heute Nacht schlechter geht?	OK. And what if I get worse 
 B	Dann rufen Sie den Bereitschaftsdienst an: eins eins sechs, eins eins sieben.	Then call the out-of-hours service: one one six, one one seven.	آن‌وقت به پزشک کشیک زنگ بزنید، شماره‌ی ۱۱۶۱۱۷.
 A	Mache ich. Vielen Dank und auf Wiederhören!	I will. Thank you very much, goodbye!	چشم. خیلی ممنون، خداحافظ!
 
-## pharmacy | A1 | At the pharmacy | در داروخانه | At the doctor's
+## pharmacy | A1 | At the pharmacy | در داروخانه | At the doctor's | Apotheke, Apothekerin, Rezept, Medikament, chemist, drugstore, medicine, prescription, دارو, نسخه
 @A Customer | مشتری
 @B Pharmacist | داروساز
 B	Guten Tag, was kann ich für Sie tun?	Hello, how can I help you?	سلام، چه کمکی از دستم برمی‌آید؟
@@ -37,12 +37,12 @@ B	Sieben Euro fünfzig, bitte.	Seven euros fifty, please.	می‌شود هفت �
 A	Kann mein Kind den Saft auch nehmen?	Can my child take the syrup too?	بچه‌ام هم می‌تواند این شربت را بخورد؟
 B	Wie alt ist Ihr Kind?	How old is your child?	بچه‌تان چند سال دارد؟
 A	Vier Jahre.	Four.	چهار سالش است.
-B	Dann lieber nicht. Für Kinder gibt es einen milderen Saft.	Better not, then. There's a milder syrup for children.	پس بهتر است نخورد. برای بچه‌ها شربت ملایم‌تری هست.
+B	Dann lieber nicht. Für Kinder gibt es einen anderen Saft.	Better not, then. There's a different syrup for children.	پس بهتر است نخورد. برای بچه‌ها شربت دیگری هست.
 A	Gut, den nehme ich auch.	OK, I'll take that one too.	باشد، آن را هم برمی‌دارم.
 B	Zusammen macht das dreizehn Euro zwanzig.	Together that's thirteen euros twenty.	روی هم سیزده یورو و بیست سنت می‌شود.
 A	Hier, bitte. Vielen Dank!	Here you are. Thank you very much!	بفرمایید. خیلی ممنون!
 
-## residence-permit | B1 | Extending a residence permit | تمدید اجازه‌ی اقامت | At an office
+## residence-permit | B1 | Extending a residence permit | تمدید اجازه‌ی اقامت | At an office | Aufenthaltstitel, Aufenthaltserlaubnis, Ausländerbehörde, Visum, visa, ویزا
 @A Applicant | متقاضی
 @B Official | کارمند اداره
 B	Guten Tag, bitte nehmen Sie Platz. Worum geht es?	Hello, please take a seat. What can I do for you?	سلام، بفرمایید بنشینید. کارتان چیست؟
@@ -64,7 +64,7 @@ A	Ich wollte im August meine Eltern besuchen.	I wanted to visit my parents in Au
 B	Dann warten Sie besser, bis Sie die neue Karte haben.	Then you'd better wait until you have the new card.	پس بهتر است صبر کنید تا کارت جدید را بگیرید.
 A	Gut, dann vielen Dank für Ihre Hilfe!	All right, thank you very much for your help!	بسیار خب، از کمکتان خیلی ممنونم!
 
-## address-registration | A2 | Registering your address | ثبت آدرس محل زندگی | At an office
+## address-registration | A2 | Registering your address | ثبت آدرس محل زندگی | At an office | Anmeldung, Bürgeramt, Adresse, ثبت نشانی
 @A New resident | مراجعه‌کننده
 @B Clerk | کارمند
 B	Guten Morgen. Haben Sie einen Termin?	Good morning. Do you have an appointment?	صبح بخیر. وقت قبلی دارید؟
@@ -75,7 +75,7 @@ B	Danke. Wohnen Sie allein oder mit Familie?	Thank you. Do you live alone or wit
 A	Mit meinem Mann und unserer Tochter.	With my husband and our daughter.	با شوهرم و دخترمان.
 B	Dann brauche ich auch die Pässe von beiden.	Then I need both of their passports too.	پس پاسپورت آن دو نفر را هم لازم دارم.
 A	Die habe ich mitgebracht. Hier, bitte.	I've brought them. Here you are.	آورده‌ام. بفرمایید.
-B	Seit wann wohnen Sie in der neuen Wohnung?	When did you move into the new flat?	از کی در خانه‌ی جدید زندگی می‌کنید؟
+B	Seit wann wohnen Sie in der neuen Wohnung?	How long have you been living in the new flat?	از کی در خانه‌ی جدید زندگی می‌کنید؟
 A	Seit dem ersten Oktober.	Since the first of October.	از اول اکتبر.
 B	Alles erledigt. Hier ist Ihre Meldebescheinigung.	All done. Here is your registration certificate.	کارتان تمام شد. این هم گواهی ثبت آدرستان.
 A	Super, vielen Dank! Brauche ich die noch für etwas?	Great, thank you! Will I need it for anything else?	عالی، خیلی ممنون! برای کار دیگری هم لازم می‌شود؟
@@ -87,7 +87,7 @@ B	Im selben Gebäude, im dritten Stock.	In the same building, on the third floor
 A	Danke für die Hilfe. Auf Wiedersehen!	Thanks for your help. Goodbye!	ممنون از کمکتان. خداحافظ!
 B	Auf Wiedersehen!	Goodbye!	خداحافظ!
 
-## bank-account | A2 | Opening a bank account | باز کردن حساب بانکی | At the bank
+## bank-account | A2 | Opening a bank account | باز کردن حساب بانکی | At the bank | Bankkonto, Girokonto, Konto, Kontoeröffnung, افتتاح حساب
 @A Customer | مشتری
 @B Bank clerk | کارمند بانک
 A	Guten Tag, ich möchte ein Girokonto eröffnen.	Hello, I'd like to open a current account.	سلام، می‌خواهم یک حساب جاری باز کنم.
@@ -109,7 +109,7 @@ B	Am besten richten Sie online einen Dauerauftrag ein.	It's best to set up a sta
 A	Kann mir dabei jemand helfen, wenn ich Probleme habe?	Can someone help me with that if I have problems?	اگر در این کار به مشکل بربخورم، کسی هست که کمکم کند؟
 B	Natürlich. Rufen Sie einfach unseren Kundenservice an oder kommen Sie vorbei.	Of course. Just call our customer service or drop in.	البته. کافی است به خدمات مشتریان زنگ بزنید یا سری به ما بزنید.
 
-## flat-viewing | A2 | Viewing a flat | بازدید از خانه | Looking for a flat
+## flat-viewing | A2 | Viewing a flat | بازدید از خانه | Looking for a flat | Wohnungsbesichtigung, Besichtigung, Wohnung, apartment, آپارتمان
 @A Flat hunter | متقاضی خانه
 @B Landlord | صاحب‌خانه
 B	Guten Tag, kommen Sie herein. Das ist die Wohnung.	Hello, come in. This is the flat.	سلام، بفرمایید داخل. این هم خانه.
@@ -131,7 +131,7 @@ A	Wann entscheiden Sie sich?	When will you decide?	کی تصمیم می‌گیر
 B	Spätestens nächste Woche. Ich rufe Sie dann an.	By next week at the latest. I'll call you then.	حداکثر تا هفته‌ی آینده. آن‌وقت به شما زنگ می‌زنم.
 A	Vielen Dank. Ich würde mich sehr freuen.	Thank you very much. I'd be delighted.	خیلی ممنون. اگر جور شود، خیلی خوشحال می‌شوم.
 
-## job-interview | B1 | A job interview | مصاحبه‌ی کاری | Job interview
+## job-interview | B1 | A job interview | مصاحبه‌ی کاری | Job interview | Vorstellungsgespräch, Bewerbungsgespräch, Bewerbung, Job, استخدام, کار
 @A Applicant | متقاضی کار
 @B Interviewer | مصاحبه‌کننده
 B	Guten Tag, Herr Karimi. Schön, dass Sie da sind.	Hello, Mr Karimi. Thanks for coming in.	سلام آقای کریمی. خوشحالم که تشریف آوردید.
@@ -140,7 +140,7 @@ B	Erzählen Sie doch bitte kurz etwas über sich.	Please tell me a little about 
 A	Ich bin Elektriker und habe acht Jahre im Iran gearbeitet.	I'm an electrician and worked in Iran for eight years.	من برق‌کارم و هشت سال در ایران کار کرده‌ام.
 B	Ist Ihre Ausbildung in Deutschland schon anerkannt?	Has your qualification been recognised in Germany yet?	مدرک فنی‌تان در آلمان به رسمیت شناخته شده است؟
 A	Ja, seit letztem Jahr ist sie voll anerkannt.	Yes, it has been fully recognised since last year.	بله، از پارسال کاملاً به رسمیت شناخته شده است.
-B	Warum möchten Sie gerade bei uns arbeiten?	Why do you want to work for us in particular?	چرا از بین این همه شرکت، ما را انتخاب کرده‌اید؟
+B	Warum möchten Sie gerade bei uns arbeiten?	Why do you want to work for us in particular?	چرا از بین این‌همه شرکت، ما را انتخاب کرده‌اید؟
 A	Ihre Firma baut viele Solaranlagen. Das interessiert mich sehr.	Your company installs a lot of solar systems. That really interests me.	شرکت شما پنل‌های خورشیدی زیادی نصب می‌کند. این کار برایم خیلی جالب است.
 B	Wie gut kommen Sie im Arbeitsalltag mit Deutsch zurecht?	How well do you manage with German in everyday work?	در کار روزمره با زبان آلمانی چقدر راحت هستید؟
 A	Ich verstehe fast alles und besuche gerade einen Abendkurs.	I understand almost everything, and I'm taking an evening class now.	تقریباً همه‌چیز را می‌فهمم و الان هم به یک کلاس شبانه می‌روم.
@@ -153,7 +153,7 @@ A	Bei meiner jetzigen Firma habe ich eine Kündigungsfrist von einem Monat.	I ha
 B	Das passt. Sie hören bis Ende nächster Woche von uns.	That works. You'll hear from us by the end of next week.	مشکلی نیست. تا آخر هفته‌ی بعد خبرتان می‌کنیم.
 A	Vielen Dank für das angenehme Gespräch.	Thank you for the pleasant interview.	از این گفت‌وگوی خوب خیلی ممنونم.
 
-## restaurant | A1 | At the restaurant | در رستوران |
+## restaurant | A1 | At the restaurant | در رستوران | | Essen, bestellen, Kellner, Kellnerin, waiter, menu, food, غذا, گارسون, سفارش
 @A Guest | مهمان
 @B Waiter | گارسون
 B	Guten Abend! Haben Sie reserviert?	Good evening! Do you have a reservation?	عصر بخیر! میز رزرو کرده‌اید؟
@@ -174,7 +174,7 @@ B	Das macht neunzehn Euro fünfzig.	That's nineteen euros fifty.	می‌شود �
 A	Machen Sie zweiundzwanzig. Das Essen war sehr lecker.	Make it twenty-two. The food was delicious.	بیست و دو یورو حساب کنید. غذا خیلی خوشمزه بود.
 B	Vielen Dank! Das freut mich. Einen schönen Abend noch!	Thank you! I'm glad. Have a nice evening!	خیلی ممنون! خوشحالم که خوشتان آمد. شب خوبی داشته باشید!
 
-## train-ticket | A1 | Buying a train ticket | خرید بلیت قطار | Bus and train
+## train-ticket | A1 | Buying a train ticket | خرید بلیت قطار | Bus and train | Fahrkarte, Zugticket, Zug, Bahnhof, station, بلیط
 @A Passenger | مسافر
 @B Ticket clerk | فروشنده‌ی بلیت
 A	Guten Tag, ich brauche eine Fahrkarte nach Hamburg.	Hello, I need a ticket to Hamburg.	سلام، یک بلیت برای هامبورگ می‌خواهم.
@@ -182,7 +182,7 @@ B	Für heute? Einfach oder hin und zurück?	For today? Single or return?	برا�
 A	Ja, für heute. Hin und zurück, bitte. Ich komme am Sonntag zurück.	Yes, today. A return, please. I'm coming back on Sunday.	بله، برای امروز. رفت‌وبرگشت، لطفاً. یکشنبه برمی‌گردم.
 B	Der nächste Zug fährt um elf Uhr zehn.	The next train leaves at ten past eleven.	قطار بعدی ساعت یازده و ده دقیقه حرکت می‌کند.
 A	Muss ich umsteigen?	Do I have to change trains?	باید قطار عوض کنم؟
-B	Nein, der Zug fährt direkt, und zwar von Gleis sieben.	No, it's a direct train. It leaves from platform seven.	نه، قطار مستقیم است. از سکوی هفت حرکت می‌کند.
+B	Nein, der Zug fährt direkt, von Gleis sieben.	No, it's a direct train. It leaves from platform seven.	نه، قطار مستقیم است. از سکوی هفت حرکت می‌کند.
 A	Was kostet die Fahrkarte?	How much is the ticket?	بلیت چند است؟
 B	Hundertzwanzig Euro. Haben Sie eine Bahncard?	A hundred and twenty euros. Do you have a railcard?	صد و بیست یورو. کارت تخفیف قطار دارید؟
 A	Nein. Gibt es auch etwas Günstigeres?	No. Is there anything cheaper?	نه. بلیت ارزان‌تری هم دارید؟
@@ -196,7 +196,7 @@ B	Am Fenster oder am Gang?	Window or aisle?	کنار پنجره یا راهرو�
 A	Am Fenster, bitte.	By the window, please.	کنار پنجره، لطفاً.
 B	Hier ist Ihre Fahrkarte. Gute Reise!	Here's your ticket. Have a good trip!	این هم بلیتتان. سفر خوش!
 
-## garage-appointment | A2 | Booking a car repair by phone | وقت گرفتن تلفنی از تعمیرگاه |
+## garage-appointment | A2 | Booking a car repair by phone | وقت گرفتن تلفنی از تعمیرگاه | | Autowerkstatt, Werkstatt, Auto, mechanic, مکانیک, ماشین
 @A Car owner | صاحب ماشین
 @B Mechanic | مکانیک
 B	Autowerkstatt Neumann, guten Tag.	Neumann's Garage, hello.	سلام، تعمیرگاه نویمان، بفرمایید.
@@ -218,7 +218,7 @@ A	Darf ich bis dahin noch mit dem Auto fahren?	Can I still drive the car until t
 B	Fahren Sie lieber vorsichtig und nur kurze Strecken.	Better drive carefully and only short distances.	بهتر است با احتیاط برانید و فقط مسیرهای کوتاه بروید.
 A	In Ordnung. Dann bis Donnerstag, auf Wiederhören!	All right. See you on Thursday, goodbye!	باشد. پس تا پنجشنبه، خداحافظ!
 
-## parent-teacher | B1 | Talking to the teacher | گفت‌وگو با معلم | School and nursery
+## parent-teacher | B1 | Talking to the teacher | گفت‌وگو با معلم | School and nursery | Elterngespräch, Lehrerin, Lehrer, Schule, school, مدرسه
 @A Parent | پدر یا مادر
 @B Teacher | معلم
 B	Guten Tag, Frau Hosseini. Danke, dass Sie gekommen sind.	Hello, Mrs Hosseini. Thank you for coming.	سلام خانم حسینی. ممنون که آمدید.
@@ -240,7 +240,7 @@ A	Das machen wir. Wann sprechen wir uns wieder?	We'll do that. When shall we tal
 B	In drei Monaten, beim nächsten Elternsprechtag.	In three months, at the next parents' evening.	سه ماه دیگر، در جلسه‌ی بعدی اولیا و مربیان.
 A	Gut. Auf Wiedersehen!	Good. Goodbye!	بسیار خب. خداحافظ!
 
-## return-goods | A1 | Returning something to a shop | پس دادن جنس به فروشگاه | Shopping
+## return-goods | A1 | Returning something to a shop | پس دادن جنس به فروشگاه | Shopping | Umtausch, umtauschen, Rückgabe, zurückgeben, refund, exchange, تعویض, مرجوعی
 @A Customer | مشتری
 @B Shop assistant | فروشنده
 A	Guten Tag, ich möchte diese Jacke zurückgeben.	Hello, I'd like to return this jacket.	سلام، می‌خواهم این کاپشن را پس بدهم.
@@ -256,13 +256,13 @@ B	Kein Problem. Haben Sie mit Karte bezahlt?	No problem. Did you pay by card?	م
 A	Nein, ich habe bar bezahlt.	No, I paid in cash.	نه، نقدی پرداخت کردم.
 B	Gut, dann bekommen Sie neunundvierzig Euro zurück.	Fine, then you get forty-nine euros back.	بسیار خب، پس چهل و نه یورو به شما برمی‌گردانم.
 A	Hier ist noch ein Pullover. Kann ich den auch zurückgeben?	Here's a jumper too. Can I return that as well?	این پلیور هم هست. این را هم می‌توانم پس بدهم؟
-B	Haben Sie ihn schon getragen?	Have you worn it yet?	قبلاً پوشیده‌ایدش؟
+B	Haben Sie ihn schon getragen?	Have you worn it at all?	قبلاً پوشیده‌ایدش؟
 A	Nein, das Etikett ist noch dran.	No, the label is still on it.	نه، برچسبش هنوز رویش است.
-B	Dann ist das kein Problem. Das sind noch mal zwanzig Euro.	Then that's no problem. That's another twenty euros.	پس مشکلی نیست. این هم بیست یورو دیگر.
+B	Dann ist das kein Problem. Das sind noch mal zwanzig Euro.	Then that's no problem. That's another twenty euros.	پس مشکلی نیست. این هم بیست یوروی دیگر.
 A	Vielen Dank! Schönen Tag noch!	Thank you very much! Have a nice day!	خیلی ممنون! روز خوبی داشته باشید!
 B	Danke, gleichfalls!	Thank you, you too!	ممنون، همچنین!
 
-## supermarket | A1 | At the supermarket | در سوپرمارکت | Shopping
+## supermarket | A1 | At the supermarket | در سوپرمارکت | Shopping | Supermarkt, Einkaufen, Lebensmittel, groceries, خرید
 @A Customer | مشتری
 @B Shop assistant | فروشنده
 A	Entschuldigung, wo finde ich die Milch?	Excuse me, where can I find the milk?	ببخشید، شیر را کجا می‌توانم پیدا کنم؟
@@ -280,7 +280,7 @@ B	Ja, und dann kleben Sie den Zettel auf die Tüte.	Yes, and then you stick the 
 A	Alles klar. Vielen Dank für Ihre Hilfe!	All right. Thank you for your help!	متوجه شدم. از کمکتان خیلی ممنونم!
 B	Gern geschehen.	You're welcome.	خواهش می‌کنم.
 
-## bakery | A1 | At the bakery | در نانوایی | Shopping
+## bakery | A1 | At the bakery | در نانوایی | Shopping | Bäckerei, Bäcker, Brot, Brötchen, bread, نان
 @A Customer | مشتری
 @B Baker | نانوا
 B	Guten Morgen! Was darf es sein?	Good morning! What can I get you?	صبح بخیر! بفرمایید، چه بدهم خدمتتان؟
@@ -298,7 +298,7 @@ A	Zum Mitnehmen, bitte. Was macht das zusammen?	To take away, please. How much i
 B	Das macht sieben Euro zwanzig.	That's seven euros twenty.	می‌شود هفت یورو و بیست سنت.
 A	Hier sind acht Euro. Stimmt so.	Here's eight euros. Keep the change.	بفرمایید، هشت یورو. بقیه‌اش مال خودتان.
 
-## cafe | A1 | At the café | در کافه |
+## cafe | A1 | At the café | در کافه | | Kaffee, Kuchen, coffee, cake, قهوه, کیک, کافی‌شاپ
 @A Guest | مهمان
 @B Waitress | پیشخدمت
 B	Hallo! Was darf ich Ihnen bringen?	Hello! What can I get you?	سلام! چه برایتان بیاورم؟
@@ -317,7 +317,7 @@ B	Das macht sechs Euro achtzig.	That's six euros eighty.	می‌شود شش یو
 A	Kann ich mit Karte zahlen?	Can I pay by card?	می‌توانم با کارت پرداخت کنم؟
 B	Ja, natürlich. Halten Sie die Karte einfach hier dran.	Yes, of course. Just hold your card here.	بله، البته. کارت را به اینجا نزدیک کنید.
 
-## bus-ticket | A1 | Taking the bus | سوار اتوبوس شدن | Bus and train
+## bus-ticket | A1 | Taking the bus | سوار اتوبوس شدن | Bus and train | Busfahrt, Busfahrer, Haltestelle, Fahrschein, bus stop, بلیت اتوبوس, بلیط
 @A Passenger | مسافر
 @B Bus driver | راننده‌ی اتوبوس
 A	Guten Tag. Fährt dieser Bus zum Hauptbahnhof?	Hello. Does this bus go to the main station?	سلام. این اتوبوس به ایستگاه مرکزی قطار می‌رود؟
@@ -335,7 +335,7 @@ B	Das ist die Endhaltestelle. Da steigen alle aus.	It's the last stop. Everyone 
 A	Ach so, wie praktisch. Danke!	Oh, how handy. Thanks!	آهان، چه خوب. ممنون!
 B	Bitte. Setzen Sie sich, wir fahren gleich los.	You're welcome. Take a seat, we're leaving in a moment.	خواهش می‌کنم. بنشینید، الان راه می‌افتیم.
 
-## taxi | A1 | Taking a taxi | سوار تاکسی شدن |
+## taxi | A1 | Taking a taxi | سوار تاکسی شدن | | Taxifahrt, Taxifahrer, cab
 @A Passenger | مسافر
 @B Taxi driver | راننده‌ی تاکسی
 B	Guten Abend! Wohin möchten Sie?	Good evening! Where would you like to go?	عصر بخیر! کجا تشریف می‌برید؟
@@ -353,7 +353,7 @@ A	Das ging schnell! Was macht das?	That was quick! How much is it?	چه زود! 
 B	Zweiundzwanzig Euro, bitte.	Twenty-two euros, please.	بیست و دو یورو می‌شود.
 A	Machen Sie fünfundzwanzig. Und eine Quittung, bitte.	Make it twenty-five. And a receipt, please.	بیست و پنج یورو حساب کنید. لطفاً رسید هم بدهید.
 
-## directions | A1 | Asking the way | پرسیدن نشانی | Talking to people
+## directions | A1 | Asking the way | پرسیدن نشانی | Talking to people | Weg, Wegbeschreibung, directions, آدرس, مسیر, راه
 @A Newcomer | تازه‌وارد
 @B Passer-by | رهگذر
 A	Entschuldigung, können Sie mir helfen?	Excuse me, can you help me?	ببخشید، می‌توانید کمکم کنید؟
@@ -371,7 +371,7 @@ B	Ich glaube, bis achtzehn Uhr.	I think until six in the evening.	فکر کنم 
 A	Vielen Dank für Ihre Hilfe!	Thank you very much for your help!	خیلی ممنون از کمکتان!
 B	Gern geschehen. Einen schönen Tag noch!	You're welcome. Have a nice day!	خواهش می‌کنم. روز خوبی داشته باشید!
 
-## hotel-check-in | A1 | Checking in at a hotel | پذیرش در هتل |
+## hotel-check-in | A1 | Checking in at a hotel | پذیرش در هتل | | Rezeption, Zimmer, reception, booking, اتاق, رزرو
 @A Guest | مهمان
 @B Receptionist | متصدی پذیرش
 A	Guten Abend. Ich habe ein Zimmer reserviert.	Good evening. I've booked a room.	عصر بخیر. یک اتاق رزرو کرده‌ام.
@@ -385,11 +385,11 @@ B	Im Erdgeschoss, gleich hier rechts.	On the ground floor, just here on the righ
 A	Gibt es im Zimmer WLAN?	Is there Wi-Fi in the room?	اتاق وای‌فای دارد؟
 B	Ja, das Passwort steht auf Ihrer Schlüsselkarte.	Yes, the password is on your key card.	بله، رمزش روی کارت کلیدتان نوشته شده.
 A	Danke. Bis wann muss ich am Freitag auschecken?	Thanks. What time do I have to check out on Friday?	ممنون. جمعه تا چه ساعتی باید اتاق را تحویل بدهم؟
-B	Bis elf Uhr. Danach können Sie Ihr Gepäck hier lassen.	By eleven. After that you can leave your luggage here.	تا ساعت یازده. بعدش هم می‌توانید وسایلتان را اینجا بگذارید.
+B	Bis elf Uhr. Danach können Sie Ihr Gepäck hierlassen.	By eleven. After that you can leave your luggage here.	تا ساعت یازده. بعدش هم می‌توانید وسایلتان را اینجا بگذارید.
 A	Prima. Vielen Dank!	Great. Thank you very much!	عالی. خیلی ممنون!
 B	Ihr Zimmer ist im dritten Stock. Der Aufzug ist dort hinten.	Your room is on the third floor. The lift is back there.	اتاقتان در طبقه‌ی سوم است. آسانسور آن پشت است.
 
-## hairdresser | A1 | At the hairdresser's | در آرایشگاه |
+## hairdresser | A1 | At the hairdresser's | در آرایشگاه | | Friseur, Friseurin, Frisör, Haarschnitt, Haare, haircut, barber, سلمانی, مو
 @A Customer | مشتری
 @B Hairdresser | آرایشگر
 B	Hallo! Haben Sie einen Termin?	Hello! Do you have an appointment?	سلام! وقت قبلی دارید؟
@@ -407,7 +407,7 @@ A	Gut. Und die Seiten bitte etwas kürzer.	Fine. And the sides a bit shorter, pl
 B	Kein Problem. So, fertig! Gefällt es Ihnen?	No problem. There, all done! Do you like it?	چشم. خب، تمام شد! می‌پسندید؟
 A	Ja, sehr schön. Vielen Dank!	Yes, it looks great. Thank you very much!	بله، خیلی قشنگ شده. خیلی ممنون!
 
-## clothes-shop | A1 | Buying clothes | خرید لباس | Shopping
+## clothes-shop | A1 | Buying clothes | خرید لباس | Shopping | Kleidung, Kleider, Klamotten, clothing, لباس‌فروشی, پوشاک
 @A Customer | مشتری
 @B Shop assistant | فروشنده
 B	Kann ich Ihnen helfen?	Can I help you?	می‌توانم کمکتان کنم؟
@@ -425,7 +425,7 @@ A	Gut, dann nehme ich sie. Gibt es sie auch in Dunkelblau?	Good, I'll take them.
 B	Ja, in Ihrer Größe haben wir noch eine.	Yes, we still have one pair in your size.	بله، از سایز شما هنوز یکی داریم.
 A	Dann nehme ich beide!	Then I'll take both!	پس هر دو را برمی‌دارم!
 
-## making-plans | A1 | Making plans with a friend | قرار گذاشتن با دوست | Talking to people
+## making-plans | A1 | Making plans with a friend | قرار گذاشتن با دوست | Talking to people | Verabredung, verabreden, Treffen, meeting, دیدار
 @A Sara | سارا
 @B Jonas | یوناس
 A	Hallo Jonas! Hast du am Samstag Zeit?	Hi Jonas! Are you free on Saturday?	سلام یوناس! شنبه وقت داری؟
@@ -443,7 +443,7 @@ B	Danke! Ich bezahle dann die Pizza.	Thanks! Then I'll pay for the pizza.	ممن
 A	Abgemacht! Bis Samstag!	Deal! See you on Saturday!	قبول! تا شنبه!
 B	Bis dann, tschüss!	See you then, bye!	می‌بینمت، خداحافظ!
 
-## weather-small-talk | A1 | Small talk about the weather | گپ زدن درباره‌ی هوا | Talking to people
+## weather-small-talk | A1 | Small talk about the weather | گپ زدن درباره‌ی هوا | Talking to people | Wetter, Smalltalk
 @A Ali | علی
 @B Mrs Braun | خانم براون
 B	Guten Morgen! Heute ist es aber kalt, oder?	Good morning! It's really cold today, isn't it?	صبح بخیر! امروز خیلی سرد است، نه؟
@@ -460,7 +460,7 @@ B	Wirklich? Dann muss ich meine Winterstiefel suchen.	Really? Then I'll have to 
 A	Ich auch. Oh, da kommt unser Bus.	Me too. Oh, here comes our bus.	من هم همین‌طور. نگاه کنید، اتوبوسمان آمد.
 B	Endlich! Im Bus ist es wenigstens warm.	At last! At least it's warm on the bus.	بالاخره! لااقل در اتوبوس گرم است.
 
-## library | A1 | At the library | در کتابخانه |
+## library | A1 | At the library | در کتابخانه | | Bibliothek, Bücherei, Bücher, books, کتاب
 @A Visitor | مراجعه‌کننده
 @B Librarian | کتابدار
 A	Guten Tag. Ich möchte gern Bücher ausleihen.	Hello. I'd like to borrow some books.	سلام. می‌خواهم کتاب امانت بگیرم.
@@ -478,7 +478,7 @@ B	Dann kostet es zwanzig Cent pro Tag und Buch.	Then it's twenty cents per book 
 A	Alles klar. Dann mache ich jetzt den Ausweis.	All right. Then I'll get the card now.	باشد. پس همین الان کارت می‌گیرم.
 B	Gern. Füllen Sie bitte dieses Formular aus.	Fine. Please fill in this form.	حتماً. لطفاً این فرم را پر کنید.
 
-## landlord-repair | A2 | Reporting a repair to the landlord | گزارش خرابی به صاحب‌خانه | 
+## landlord-repair | A2 | Reporting a repair to the landlord | گزارش خرابی به صاحب‌خانه | | Vermieter, Vermieterin, Reparatur, kaputt, landlady, تعمیر
 @A Tenant | مستأجر
 @B Landlord | صاحب‌خانه
 B	Wolf, guten Tag.	Wolf speaking, hello.	وولف هستم، بفرمایید.
@@ -500,7 +500,7 @@ A	Nein, der ist seit letzter Woche wieder in Ordnung.	No, it's been fine again s
 B	Schön. Melden Sie sich, wenn es wieder Probleme gibt.	Good. Get in touch if there are any more problems.	خوب است. اگر باز مشکلی پیش آمد، خبرم کنید.
 A	Mache ich. Vielen Dank und auf Wiederhören!	I will. Thank you very much, goodbye!	چشم. خیلی ممنون، خداحافظ!
 
-## first-day-at-work | A2 | The first day at work | روز اول کار |
+## first-day-at-work | A2 | The first day at work | روز اول کار | | Arbeit, Arbeitstag, Job, Kollegen, colleagues, محل کار, همکار
 @A New employee | کارمند تازه‌وارد
 @B Team leader | سرپرست گروه
 B	Guten Morgen! Sie sind sicher Herr Navabi.	Good morning! You must be Mr Navabi.	صبح بخیر! شما باید آقای نوابی باشید.
@@ -522,7 +522,7 @@ A	Hallo Markus, freut mich!	Hi Markus, nice to meet you!	سلام مارکوس،
 B	Wenn du Fragen hast, frag einfach ihn oder mich.	If you have any questions, just ask him or me.	هر سؤالی داشتی، از او یا من بپرس.
 A	Danke, das ist sehr nett.	Thanks, that's very kind.	ممنون، خیلی لطف داری.
 
-## hotel-complaint | A2 | A problem with the hotel room | مشکل اتاق هتل |
+## hotel-complaint | A2 | A problem with the hotel room | مشکل اتاق هتل | | Hotelzimmer, Beschwerde, complaint, شکایت
 @A Guest | مهمان
 @B Receptionist | متصدی پذیرش
 A	Entschuldigung, ich habe ein Problem mit meinem Zimmer.	Excuse me, I have a problem with my room.	ببخشید، اتاقم مشکل دارد.
@@ -544,7 +544,7 @@ B	Sofort. Hier ist Ihre neue Schlüsselkarte.	Right now. Here's your new key car
 A	Danke. Und die alte Karte gebe ich Ihnen zurück.	Thanks. And I'll give you back the old card.	ممنون. کارت قبلی را هم پس می‌دهم.
 B	Als Entschuldigung ist Ihr Frühstück morgen kostenlos.	As an apology, your breakfast tomorrow is free.	برای عذرخواهی، صبحانه‌ی فردا مهمان ما هستید.
 
-## post-office | A2 | Sending a parcel | فرستادن بسته |
+## post-office | A2 | Sending a parcel | فرستادن بسته | | Post, Postamt, Paket, Päckchen, post office, package, mail, پست, اداره‌ی پست
 @A Customer | مشتری
 @B Post office clerk | کارمند پست
 A	Guten Tag, ich möchte dieses Paket in die Türkei schicken.	Hello, I'd like to send this parcel to Turkey.	سلام، می‌خواهم این بسته را به ترکیه بفرستم.
@@ -566,7 +566,7 @@ B	Ja, die Sendungsnummer steht auf Ihrem Beleg.	Yes, the tracking number is on y
 A	Sehr gut. Ich brauche auch noch zehn Briefmarken für Postkarten.	Very good. I also need ten stamps for postcards.	خیلی خوب. ده تا تمبر برای کارت‌پستال هم لازم دارم.
 B	Innerhalb Deutschlands? Dann sind es zehn Marken zu fünfundneunzig Cent.	Within Germany? Then that's ten ninety-five-cent stamps.	داخل آلمان؟ پس می‌شود ده تا تمبر نود و پنج سنتی.
 
-## doctor-visit | A2 | At the doctor's: the examination | پیش پزشک: معاینه | At the doctor's
+## doctor-visit | A2 | At the doctor's: the examination | پیش پزشک: معاینه | At the doctor's | Arzt, Ärztin, Doktor, Arztbesuch, Untersuchung, check-up, دکتر
 @A Patient | بیمار
 @B Doctor | پزشک
 B	Guten Tag, Frau Amiri. Was kann ich für Sie tun?	Hello, Ms Amiri. What can I do for you?	سلام خانم امیری. بفرمایید، چه کمکی از دستم برمی‌آید؟
@@ -588,7 +588,7 @@ A	Ich brauche auch eine Krankmeldung für meinen Arbeitgeber.	I also need a sick
 B	Ich schreibe Sie bis Freitag krank. Ruhen Sie sich gut aus.	I'll sign you off sick until Friday. Get plenty of rest.	تا جمعه برایتان استعلاجی می‌نویسم. خوب استراحت کنید.
 A	Vielen Dank, Herr Doktor. Auf Wiedersehen!	Thank you very much, doctor. Goodbye!	خیلی ممنون، آقای دکتر. خداحافظ!
 
-## dentist | A2 | At the dentist's | پیش دندان‌پزشک | At the doctor's
+## dentist | A2 | At the dentist's | پیش دندان‌پزشک | At the doctor's | Zahnarzt, Zahnärztin, Zahnschmerzen, Zahn, toothache, tooth, دندان‌درد
 @A Patient | بیمار
 @B Dentist | دندان‌پزشک
 B	Guten Morgen. Was führt Sie zu mir?	Good morning. What brings you here?	صبح بخیر. مشکلتان چیست؟
@@ -611,11 +611,11 @@ B	Dann machen Sie bitte vorne einen Termin dafür.	Then please make an appointme
 A	Mache ich. Darf ich nach der Behandlung gleich essen?	I will. Can I eat straight after the treatment?	چشم. بعد از درمان می‌توانم بلافاصله غذا بخورم؟
 B	Nein, bitte warten Sie zwei Stunden, bis die Betäubung weg ist.	No, please wait two hours until the anaesthetic wears off.	نه، لطفاً دو ساعت صبر کنید تا بی‌حسی از بین برود.
 
-## emergency-call | A2 | Calling an ambulance | تماس با اورژانس | Emergency
+## emergency-call | A2 | Calling an ambulance | تماس با اورژانس | Emergency | Notruf, Notarzt, Krankenwagen, Rettungsdienst, Notfall, emergency, آمبولانس
 @A Caller | تماس‌گیرنده
 @B Emergency operator | اپراتور اورژانس
 B	Notruf Feuerwehr und Rettungsdienst. Wo genau ist der Notfallort?	Emergency, fire and ambulance. Where exactly is the emergency?	مرکز امداد، آتش‌نشانی و اورژانس. محل حادثه دقیقاً کجاست؟
-A	Schillerstraße zwölf in Köln, im zweiten Stock.	Twelve Schillerstraße in Cologne, on the second floor.	کلن، خیابان شیلر، پلاک دوازده، طبقه‌ی دوم.
+A	Schillerstraße zwölf in Köln, im zweiten Stock.	Schillerstraße twelve in Cologne, on the second floor.	کلن، خیابان شیلر، پلاک دوازده، طبقه‌ی دوم.
 B	Was ist passiert?	What has happened?	چه اتفاقی افتاده؟
 A	Mein Vater ist plötzlich umgefallen. Er hat Schmerzen in der Brust.	My father suddenly collapsed. He has chest pains.	پدرم یک‌دفعه افتاد زمین. قفسه‌ی سینه‌اش درد می‌کند.
 B	Ist er wach? Kann er mit Ihnen sprechen?	Is he conscious? Can he talk to you?	هوشیار است؟ می‌تواند با شما حرف بزند؟
@@ -633,7 +633,7 @@ A	Er sagt, er hat jetzt etwas weniger Schmerzen.	He says the pain is a bit less 
 B	Gut. Lassen Sie ihn nicht allein und beruhigen Sie ihn.	Good. Don't leave him alone, and keep him calm.	خوب است. تنهایش نگذارید و آرامش کنید.
 A	Ich höre schon die Sirene. Vielen Dank!	I can already hear the siren. Thank you so much!	دیگر صدای آژیر می‌آید. خیلی ممنون!
 
-## language-course | A2 | Signing up for a German course | ثبت‌نام در کلاس زبان آلمانی |
+## language-course | A2 | Signing up for a German course | ثبت‌نام در کلاس زبان آلمانی | | Sprachkurs, Deutschkurs, Sprachschule, language school, کلاس آلمانی, آموزشگاه
 @A Learner | زبان‌آموز
 @B Course adviser | مشاور آموزشگاه
 A	Guten Tag. Ich möchte mich für einen Deutschkurs anmelden.	Hello. I'd like to sign up for a German course.	سلام. می‌خواهم در یک کلاس آلمانی ثبت‌نام کنم.
@@ -655,7 +655,7 @@ B	Ja, eine Teilnahmebestätigung. Die Prüfung ist extra.	Yes, a certificate of 
 A	Kann ich den Test gleich heute machen?	Can I do the test today?	می‌توانم همین امروز آزمون بدهم؟
 B	Ja, kommen Sie mit. Der Raum ist gleich hier.	Yes, come with me. The room is just here.	بله، با من بیایید. اتاقش همین‌جاست.
 
-## gym | A2 | Joining a gym | ثبت‌نام در باشگاه ورزشی |
+## gym | A2 | Joining a gym | ثبت‌نام در باشگاه ورزشی | | Fitnessstudio, Sport, fitness, بدنسازی, ورزش
 @A Customer | مشتری
 @B Gym receptionist | متصدی باشگاه
 A	Hallo, ich interessiere mich für eine Mitgliedschaft.	Hi, I'm interested in a membership.	سلام، برای عضویت در باشگاه آمده‌ام.
@@ -677,7 +677,7 @@ B	Gute Idee. Wann hast du Zeit?	Good idea. When are you free?	فکر خوبی ا
 A	Am Donnerstag nach der Arbeit, so gegen sieben?	On Thursday after work, around seven?	پنجشنبه بعد از کار، حدود ساعت هفت؟
 B	Passt. Bring Sportschuhe und ein Handtuch mit.	That works. Bring trainers and a towel.	خوب است. کفش ورزشی و حوله همراهت بیاور.
 
-## neighbours | A2 | Meeting a new neighbour | آشنایی با همسایه‌ی جدید | Talking to people
+## neighbours | A2 | Meeting a new neighbour | آشنایی با همسایه‌ی جدید | Talking to people | Nachbarn, Nachbar, Nachbarin, neighbor
 @A New neighbour | همسایه‌ی جدید
 @B Neighbour | همسایه
 B	Hallo! Sind Sie neu hier im Haus?	Hello! Are you new in the building?	سلام! تازه به این ساختمان آمده‌اید؟
@@ -699,7 +699,7 @@ A	Natürlich, wir achten darauf. Möchten Sie vielleicht auch kurz vorbeikommen?
 B	Sehr gern! Dann bringe ich einen Kuchen mit.	I'd love to! I'll bring a cake.	با کمال میل! پس یک کیک با خودم می‌آورم.
 A	Wunderbar, dann bis Samstag!	Wonderful, see you on Saturday then!	عالی، پس تا شنبه!
 
-## birthday-party | A2 | At a birthday party | در جشن تولد | Talking to people
+## birthday-party | A2 | At a birthday party | در جشن تولد | Talking to people | Geburtstag, Geburtstagsfeier, Feier, مهمانی
 @A Guest | مهمان
 @B Host | میزبان
 B	Hallo Sina! Schön, dass du da bist. Komm rein!	Hi Sina! Great that you could come. Come in!	سلام سینا! چه خوب که آمدی. بیا تو!
@@ -710,18 +710,18 @@ B	Ein Kochbuch! Super, das kann ich gut gebrauchen.	A cookbook! Great, that'll c
 A	Wie alt wirst du eigentlich?	How old are you turning, by the way?	راستی، چند سالت می‌شود؟
 B	Dreißig! Ich kann es selbst kaum glauben.	Thirty! I can hardly believe it myself.	سی سال! خودم هم باورم نمی‌شود.
 A	Kenne ich hier eigentlich jemanden?	Do I actually know anyone here?	راستی، من اینجا کسی را می‌شناسم؟
-B	Bestimmt Anna von unserem Sprachkurs. Sie ist dort in der Küche.	You'll know Anna from our language course. She's over there in the kitchen.	آنا را که حتماً از کلاس زبانمان می‌شناسی. آنجا در آشپزخانه است.
+B	Bestimmt Anna aus unserem Sprachkurs. Sie ist dort in der Küche.	You'll know Anna from our language course. She's over there in the kitchen.	آنا را که حتماً از کلاس زبانمان می‌شناسی. آنجا در آشپزخانه است.
 A	Ah, schön! Ich gehe gleich mal Hallo sagen.	Oh, nice! I'll go and say hello in a minute.	چه خوب! الان می‌روم سلام کنم.
 B	Möchtest du vorher etwas trinken? Es gibt Saft, Limo und Tee.	Would you like a drink first? There's juice, lemonade and tea.	قبلش چیزی می‌خوری؟ آب‌میوه، لیموناد و چای داریم.
 A	Einen Apfelsaft, bitte. Das Essen riecht übrigens fantastisch!	An apple juice, please. The food smells fantastic, by the way!	یک آب سیب، لطفاً. راستی، بوی غذا فوق‌العاده است!
 B	Danke! Ich habe persische Gerichte gekocht, mit Rezepten von meiner Nachbarin.	Thanks! I've cooked Persian dishes, with recipes from my neighbour.	ممنون! غذای ایرانی پخته‌ام. دستور پختش را از همسایه‌ام گرفته‌ام.
 A	Wirklich? Da bin ich aber gespannt!	Really? I can't wait to try them!	واقعاً؟ پس خیلی کنجکاوم بچشم!
-B	Das Buffet ist gleich fertig. Bedien dich einfach.	The buffet's almost ready. Just help yourself.	میز غذا الان آماده می‌شود. هر چه خواستی، خودت بردار.
+B	Das Buffet ist gleich fertig. Bedien dich einfach.	The buffet's almost ready. Just help yourself.	میز غذا الان آماده می‌شود. هرچه خواستی، خودت بردار.
 A	Mache ich. Gibt es später auch Musik?	I will. Will there be music later?	باشد. بعدش موسیقی هم داریم؟
 B	Klar, nach dem Essen wird getanzt!	Of course, there'll be dancing after the meal!	معلوم است، بعد از غذا می‌رقصیم!
 A	Super! Danke für die Einladung!	Great! Thanks for inviting me!	عالی! ممنون که دعوتم کردی!
 
-## calling-in-sick | A2 | Calling in sick | تماس با محل کار به خاطر بیماری |
+## calling-in-sick | A2 | Calling in sick | تماس با محل کار به خاطر بیماری | | Krankmeldung, krankmelden, krank, sick leave, مرخصی, مریضی
 @A Employee | کارمند
 @B Manager | مدیر
 B	Firma Lorenz, Schmidt am Apparat.	Lorenz company, Schmidt speaking.	شرکت لورنتس، اشمیت هستم، بفرمایید.
@@ -741,7 +741,7 @@ A	Ich melde mich wieder, wenn ich weiß, wie lange ich krankgeschrieben bin.	I'l
 B	Gute Besserung, Herr Tehrani!	Get well soon, Mr Tehrani!	امیدوارم زود خوب شوید، آقای تهرانی!
 A	Danke, auf Wiederhören!	Thanks, goodbye!	ممنون، خداحافظ!
 
-## colleague-call | B1 | A phone call with a colleague | تماس تلفنی با همکار |
+## colleague-call | B1 | A phone call with a colleague | تماس تلفنی با همکار | | Telefonat, telefonieren, Kollege, Kollegin, Büro, office
 @A Employee | کارمند
 @B Colleague | همکار
 B	Hallo Mina, hier ist Thomas. Hast du kurz Zeit?	Hi Mina, it's Thomas. Have you got a minute?	سلام مینا، توماس هستم. یک لحظه وقت داری؟
@@ -765,7 +765,7 @@ A	Und schick mir bitte auch den Link zur Videokonferenz am Mittwoch.	And please 
 B	Mache ich, sobald der Kunde ihn bestätigt hat.	I will, as soon as the client has confirmed it.	حتماً، به محض اینکه مشتری تأییدش کند.
 A	Super. Dann bis morgen!	Great. See you tomorrow then!	عالی. پس تا فردا!
 
-## train-delay | B1 | A delayed train | تأخیر قطار | Bus and train
+## train-delay | B1 | A delayed train | تأخیر قطار | Bus and train | Verspätung, Zug, Bahnhof, station
 @A Passenger | مسافر
 @B Rail staff | کارمند راه‌آهن
 A	Entschuldigung, fährt der ICE nach München heute noch?	Excuse me, is the ICE to Munich still running today?	ببخشید، قطار سریع‌السیر مونیخ امروز حرکت می‌کند؟
@@ -789,7 +789,7 @@ B	Ab einer Stunde Verspätung am Ziel bekommen Sie einen Teil des Preises zurüc
 A	Gut zu wissen. Vielen Dank!	Good to know. Thank you very much!	خوب شد گفتید. خیلی ممنون!
 B	Gern. Beeilen Sie sich, Gleis vier ist dort drüben.	You're welcome. Hurry, platform four is over there.	خواهش می‌کنم. عجله کنید، سکوی چهار آن طرف است.
 
-## police-theft-report | B1 | Reporting a stolen wallet to the police | گزارش سرقت کیف پول به پلیس | Emergency
+## police-theft-report | B1 | Reporting a stolen wallet to the police | گزارش سرقت کیف پول به پلیس | Emergency | Polizei, Diebstahl, Anzeige, gestohlen, Portemonnaie, theft, دزدی
 @A Person reporting | شاکی
 @B Police officer | مأمور پلیس
 B	Guten Tag. Wie kann ich Ihnen helfen?	Hello. How can I help you?	سلام. چه کمکی از دستم برمی‌آید؟
@@ -797,7 +797,7 @@ A	Ich möchte einen Diebstahl anzeigen. Mein Portemonnaie wurde gestohlen.	I'd l
 B	Das tut mir leid. Wann und wo ist das passiert?	I'm sorry. When and where did it happen?	متأسفم. کی و کجا این اتفاق افتاد؟
 A	Heute Vormittag in der U-Bahn, kurz vor dem Hauptbahnhof.	This morning on the underground, just before the main station.	امروز صبح در مترو، کمی مانده به ایستگاه مرکزی.
 B	Haben Sie etwas Verdächtiges bemerkt?	Did you notice anything suspicious?	متوجه چیز مشکوکی شدید؟
-A	Ein Mann hat mich beim Aussteigen angerempelt. Danach war meine Tasche offen.	A man bumped into me as I got off. Then my bag was open.	موقع پیاده شدن مردی به من تنه زد. بعد دیدم کیفم باز است.
+A	Ein Mann hat mich beim Aussteigen angerempelt. Danach war meine Tasche offen.	A man bumped into me as I got off. Afterwards my bag was open.	موقع پیاده شدن مردی به من تنه زد. بعد دیدم کیفم باز است.
 B	Können Sie den Mann beschreiben?	Can you describe the man?	می‌توانید بگویید آن مرد چه شکلی بود؟
 A	Er war ziemlich groß, etwa dreißig und trug eine graue Kapuzenjacke.	He was quite tall, about thirty, and wore a grey hoodie.	قدش نسبتاً بلند بود و حدود سی سال داشت. یک سویشرت کلاه‌دار خاکستری تنش بود.
 B	Haben Sie gesehen, wohin er gegangen ist?	Did you see where he went?	دیدید کدام طرف رفت؟
@@ -814,7 +814,7 @@ B	Manchmal werfen Diebe es weg. Fragen Sie auch beim Fundbüro der Verkehrsbetri
 A	Das mache ich. Rufen Sie mich an, wenn Sie etwas finden?	I'll do that. Will you call me if you find anything?	حتماً. اگر چیزی پیدا کردید، به من زنگ می‌زنید؟
 B	Ja, natürlich. Ihre Telefonnummer steht ja in der Anzeige.	Yes, of course. Your phone number is in the report.	بله، البته. شماره‌ی تلفنتان در گزارش هست.
 
-## nursery-first-day | B1 | Settling in at nursery | روزهای اول در مهدکودک | School and nursery
+## nursery-first-day | B1 | Settling in at nursery | روزهای اول در مهدکودک | School and nursery | Kita, Kindergarten, Eingewöhnung, kindergarten, مهد
 @A Mother | مادر
 @B Nursery teacher | مربی مهدکودک
 B	Herzlich willkommen! Sie sind die Mutter von Lina, oder?	Welcome! You're Lina's mother, aren't you?	خوش آمدید! شما مادر لینا هستید، درست است؟
@@ -838,7 +838,7 @@ A	Und bis wann muss ich sie abholen?	And by what time do I have to pick her up?	
 B	Spätestens um sechzehn Uhr. Wenn jemand anderes kommt, sagen Sie uns bitte vorher Bescheid.	By four at the latest. Please tell us beforehand if someone else is coming.	حداکثر تا ساعت چهار. اگر کس دیگری می‌آید، لطفاً از قبل به ما خبر بدهید.
 A	Alles klar. Komm, Lina, wir gehen zu den anderen Kindern.	All right. Come on, Lina, let's go to the other children.	باشد. بیا لینا، برویم پیش بچه‌های دیگر.
 
-## phone-repair | B1 | Getting a phone repaired | تعمیر گوشی موبایل | Shopping
+## phone-repair | B1 | Getting a phone repaired | تعمیر گوشی موبایل | Shopping | Handyreparatur, Handy, Smartphone, Reparatur, mobile, تلفن همراه
 @A Customer | مشتری
 @B Repair technician | تعمیرکار
 A	Guten Tag. Mein Handy ist mir runtergefallen, und das Display ist kaputt.	Hello. I dropped my phone, and the screen is broken.	سلام. گوشی‌ام از دستم افتاد و صفحه‌اش شکست.
@@ -862,7 +862,7 @@ B	Ja, sechs Monate auf das neue Display.	Yes, six months on the new screen.	بل
 A	Dann bestellen Sie das Teil bitte. Ich bringe das Handy morgen früh.	Then please order the part. I'll bring the phone in tomorrow morning.	پس لطفاً قطعه را سفارش بدهید. گوشی را فردا صبح می‌آورم.
 B	Gern. Ich brauche nur noch Ihren Namen und Ihre Telefonnummer.	Sure. I just need your name and phone number.	حتماً. فقط اسم و شماره‌ی تلفنتان را لازم دارم.
 
-## mobile-contract | B1 | Choosing a mobile phone contract | انتخاب قرارداد تلفن همراه |
+## mobile-contract | B1 | Choosing a mobile phone contract | انتخاب قرارداد تلفن همراه | | Handyvertrag, Handy, Vertrag, Tarif, موبایل
 @A Customer | مشتری
 @B Sales adviser | مشاور فروش
 B	Guten Tag! Kann ich Ihnen helfen?	Hello! Can I help you?	سلام! کمکی از من برمی‌آید؟
@@ -887,7 +887,7 @@ B	Sobald die Nummer übertragen ist, meistens nach zwei bis drei Tagen.	As soon 
 A	Und bis dahin funktioniert meine alte Karte noch?	And my old card still works until then?	تا آن موقع سیم‌کارت قبلی‌ام کار می‌کند؟
 B	Ja, genau. Sie sind die ganze Zeit erreichbar.	Yes, exactly. You can be reached the whole time.	بله، دقیقاً. در تمام این مدت می‌توانند به شما زنگ بزنند.
 
-## holiday-planning | B1 | Planning a holiday together | برنامه‌ریزی برای سفر |
+## holiday-planning | B1 | Planning a holiday together | برنامه‌ریزی برای سفر | | Urlaub, Urlaubsplanung, Reise, vacation, trip, مسافرت, تعطیلات
 @A Neda | ندا
 @B Paul | پاول
 A	Paul, hast du schon überlegt, wohin wir im Sommer fahren?	Paul, have you thought about where we're going in the summer?	پاول، فکر کرده‌ای تابستان کجا برویم؟
@@ -911,7 +911,7 @@ B	Ich frage morgen meine Chefin, aber das sollte klappen.	I'll ask my boss tomor
 A	Perfekt. Ich schaue heute Abend schon mal nach Unterkünften.	Perfect. I'll start looking for places to stay tonight.	عالی. من از همین امشب دنبال جا می‌گردم.
 B	Aber bitte früh buchen, im Juli ist dort alles schnell voll.	But please book early. In July everything there fills up quickly.	ولی لطفاً زود رزرو کن. ماه ژوئیه آنجا همه‌جا زود پر می‌شود.
 
-## car-accident-insurance | B1 | Reporting a car accident to the insurance | گزارش تصادف به بیمه |
+## car-accident-insurance | B1 | Reporting a car accident to the insurance | گزارش تصادف به بیمه | | Autounfall, Unfall, Versicherung, ماشین
 @A Policyholder | بیمه‌گذار
 @B Insurance adviser | کارشناس بیمه
 B	Guten Tag, Sie sprechen mit Frau Krüger. Was kann ich für Sie tun?	Hello, you're speaking to Ms Krüger. What can I do for you?	سلام، کروگر هستم. چه کمکی از دستم برمی‌آید؟
@@ -935,7 +935,7 @@ A	Wie lange habe ich Zeit, mich zu entscheiden?	How long do I have to decide?	چ
 B	Wir teilen Ihnen die Höhe des Schadens mit. Danach haben Sie sechs Monate Zeit.	We'll tell you how much the damage costs. After that you have six months.	مبلغ خسارت را به شما اطلاع می‌دهیم. بعد از آن شش ماه وقت دارید.
 A	Gut, dann melde ich mich, wenn ich Ihren Brief habe.	Good, then I'll get back to you when I have your letter.	باشد، پس وقتی نامه‌تان به دستم رسید، خبر می‌دهم.
 
-## course-introductions | A1 | Introducing yourself in a course | معرفی خود در کلاس زبان | Talking to people
+## course-introductions | A1 | Introducing yourself in a course | معرفی خود در کلاس زبان | Talking to people | Vorstellung, vorstellen, Kennenlernen, Deutschkurs, introduction, آشنایی
 @A Student | زبان‌آموز
 @B Teacher | معلم
 B	Guten Morgen! Ich bin Frau Keller. Wie heißen Sie?	Good morning! I'm Ms Keller. What's your name?	صبح بخیر! من خانم کلر هستم. اسم شما چیست؟
@@ -955,7 +955,7 @@ A	Hallo, Anna! Ich bin Reza.	Hi, Anna! I'm Reza.	سلام، آنا! من رضا 
 B	Alles klar. Danke, Herr Karimi!	All right. Thank you, Mr Karimi!	بسیار خب. ممنون، آقای کریمی!
 A	Bitte!	You're welcome!	خواهش می‌کنم!
 
-## phone-number | A1 | Asking for a phone number and an e-mail address | پرسیدن شماره تلفن و آدرس ایمیل | Talking to people
+## phone-number | A1 | Asking for a phone number and an e-mail address | پرسیدن شماره تلفن و آدرس ایمیل | Talking to people | Telefonnummer, Handynummer, E-Mail-Adresse, email
 @A Lena | لنا
 @B Omid | امید
 A	Hallo, hier ist Lena.	Hello, this is Lena.	سلام، لنا هستم.
@@ -973,7 +973,7 @@ B	Alles klar. Danke, Lena!	All right. Thanks, Lena!	بسیار خب. ممنون�
 A	Bitte! Tschüss, Omid!	You're welcome! Bye, Omid!	خواهش می‌کنم! خداحافظ، امید!
 B	Tschüss!	Bye!	خداحافظ!
 
-## greetings-goodbye | A1 | Hello, how are you, goodbye | سلام، چطوری، خداحافظ | Talking to people
+## greetings-goodbye | A1 | Hello, how are you, goodbye | سلام، چطوری، خداحافظ | Talking to people | Begrüßung, Hallo, Tschüss, Abschied, greeting, احوال‌پرسی, خداحافظی
 @A Mina | مینا
 @B Jonas | یوناس
 A	Hallo, Jonas! Wie geht's?	Hi, Jonas! How are you?	سلام، یوناس! چطوری؟
@@ -992,7 +992,7 @@ A	Ja, ein Mädchen. Ihr Name ist Lili. Oh, mein Bus ist da!	Yes, a girl. Her nam
 B	Tschüss, Mina! Bis bald!	Bye, Mina! See you soon!	خداحافظ، مینا! تا بعد!
 A	Tschüss, Jonas!	Bye, Jonas!	خداحافظ، یوناس!
 
-## flea-market | A1 | At the flea market | در بازار دست‌دوم | Shopping
+## flea-market | A1 | At the flea market | در بازار دست‌دوم | Shopping | Flohmarkt, gebraucht, second-hand, دست دوم
 @A Buyer | خریدار
 @B Seller | فروشنده
 A	Entschuldigung, was kostet die Lampe?	Excuse me, how much is the lamp?	ببخشید، این چراغ چند است؟
@@ -1011,7 +1011,7 @@ A	Hier sind zwanzig Euro.	Here's twenty euros.	بفرمایید، بیست یو�
 B	Und vier Euro zurück. Viel Spaß mit der Lampe!	And four euros back. Enjoy the lamp!	این هم چهار یورو بقیه‌اش. چراغ مبارکتان باشد!
 A	Danke, schönes Wochenende!	Thanks, have a nice weekend!	ممنون، آخر هفته خوش بگذرد!
 
-## personal-details-phone | A1 | Giving your details on the phone | گفتن مشخصات شخصی پشت تلفن | At an office
+## personal-details-phone | A1 | Giving your details on the phone | گفتن مشخصات شخصی پشت تلفن | At an office | Personalien, Angaben, Adresse, buchstabieren, spelling, اطلاعات شخصی
 @A Caller | تماس‌گیرنده
 @B Office worker | کارمند
 B	Volkshochschule, Anmeldung, guten Tag!	Adult education centre, registration, hello!	سلام، آموزشگاه بزرگسالان، بخش ثبت‌نام، بفرمایید!
@@ -1036,7 +1036,7 @@ B	Fünfzig Euro. Sie bekommen alles per E-Mail.	Fifty euros. You'll get everythi
 A	Vielen Dank. Auf Wiederhören!	Thank you very much. Goodbye!	خیلی ممنون. خداحافظ!
 B	Auf Wiederhören, Herr Karimi!	Goodbye, Mr Karimi!	خداحافظ، آقای کریمی!
 
-## dream-job | A2 | Talking about your dream job | گفت‌وگو درباره‌ی شغل رؤیایی | Talking to people
+## dream-job | A2 | Talking about your dream job | گفت‌وگو درباره‌ی شغل رؤیایی | Talking to people | Traumberuf, Beruf, Berufswunsch, profession, کار
 @A Café worker | کارمند کافه
 @B Friend | دوست
 B	Du siehst müde aus. War die Arbeit stressig?	You look tired. Was work stressful?	خسته به نظر می‌رسی. سر کار خیلی استرس داشتی؟
@@ -1058,7 +1058,7 @@ A	Ja. Und vielleicht kann ich dort ein Praktikum machen.	Yes. And maybe I can do
 B	Viel Glück! Du schaffst das.	Good luck! You can do it.	موفق باشی! از پسش برمی‌آیی.
 A	Danke! Du bist eine echte Freundin.	Thanks! You're a real friend.	ممنون! تو یک دوست واقعی هستی.
 
-## phone-call-friend | A1 | A short phone call to a friend's home | یک تماس تلفنی کوتاه با خانه‌ی دوست | Talking to people
+## phone-call-friend | A1 | A short phone call to a friend's home | یک تماس تلفنی کوتاه با خانه‌ی دوست | Talking to people | Anruf, anrufen, telefonieren, Telefonat, تلفن
 @A Darius | داریوش
 @B Ms Krüger | خانم کروگر
 B	Krüger, guten Abend.	Krüger speaking, good evening.	کروگر هستم، عصر بخیر.
@@ -1077,7 +1077,7 @@ B	Gern, Darius. Tschüss!	You're welcome, Darius. Bye!	خواهش می‌کنم�
 A	Auf Wiederhören!	Goodbye!	خداحافظ!
 
 
-## family-photos | A1 | Looking at family photos | نگاه کردن به عکس‌های خانوادگی | Talking to people
+## family-photos | A1 | Looking at family photos | نگاه کردن به عکس‌های خانوادگی | Talking to people | Familie, Familienfotos, Fotos, خانواده
 @A Nora | نورا
 @B Kian | کیان
 A	Kian, ist das deine Familie?	Kian, is that your family?	کیان، این خانواده‌ات است؟
@@ -1097,7 +1097,7 @@ B	Nein, das ist kein Hund. Das ist eine Katze! Sie heißt Luna.	No, that's not a
 A	Oh, so süß! Wohnt deine Familie in Isfahan?	Oh, so sweet! Does your family live in Isfahan?	وای، چه بامزه! خانواده‌ات در اصفهان زندگی می‌کنند؟
 B	Ja, aber meine Großeltern wohnen in Teheran.	Yes, but my grandparents live in Tehran.	آره، ولی پدربزرگ و مادربزرگم در تهران زندگی می‌کنند.
 
-## market-stall | A1 | At a market stall | خرید از بازار روز | Shopping
+## market-stall | A1 | At a market stall | خرید از بازار روز | Shopping | Markt, Wochenmarkt, Obst, Gemüse, fruit, vegetables, میوه, سبزی
 @A Customer | مشتری
 @B Market seller | فروشنده‌ی بازار
 B	Guten Morgen! Was möchten Sie?	Good morning! What would you like?	صبح بخیر! بفرمایید، چه می‌خواهید؟
@@ -1117,24 +1117,24 @@ A	Hier sind zehn Euro.	Here's ten euros.	بفرمایید، ده یورو.
 B	Und einen Euro zurück. Danke und schönen Tag noch!	And one euro change. Thanks, and have a nice day!	این هم یک یورو بقیه‌اش. ممنون، روز خوبی داشته باشید!
 A	Danke, gleichfalls! Tschüss!	Thanks, you too! Bye!	ممنون، همچنین! خداحافظ!
 
-## classroom-questions | A1 | Asking questions in class | پرسیدن سؤال سر کلاس |
+## classroom-questions | A1 | Asking questions in class | پرسیدن سؤال سر کلاس | | Unterricht, Deutschkurs, Fragen, lesson, درس
 @A Omid | امید
 @B Teacher | معلم
 B	So, wir lesen jetzt den Text auf Seite zwölf.	Right, now we'll read the text on page twelve.	خب، حالا متن صفحه‌ی دوازده را می‌خوانیم.
 A	Entschuldigung, wie bitte? Seite zehn?	Sorry, what was that? Page ten?	ببخشید، چه فرمودید؟ صفحه‌ی ده؟
 B	Nein, Seite zwölf.	No, page twelve.	نه، صفحه‌ی دوازده.
 A	Danke. Ich habe noch eine Frage. Was ist ein Radiergummi?	Thanks. I have another question. What's a "Radiergummi"?	ممنون. یک سؤال دیگر هم دارم. «Radiergummi» چیست؟
-B	Schau mal, das hier ist ein Radiergummi.	Look, this is a Radiergummi, an eraser.	ببین، این Radiergummi است، یعنی پاک‌کن.
+B	Schauen Sie mal, das hier ist ein Radiergummi.	Look, this is a Radiergummi, an eraser.	ببینید، این Radiergummi است، یعنی پاک‌کن.
 A	Ah, ein Radiergummi! Bitte schreiben Sie das Wort an die Tafel.	Ah, an eraser! Please write the word on the board.	آهان، پاک‌کن! لطفاً کلمه را روی تخته بنویسید.
 B	Gern. Hier: der Radiergummi, die Radiergummis.	Sure. Here: der Radiergummi, die Radiergummis.	حتماً. بفرمایید: der Radiergummi، die Radiergummis.
 A	Danke! Leider habe ich keinen Radiergummi.	Thanks! I'm afraid I don't have an eraser.	ممنون! متأسفانه پاک‌کن ندارم.
-B	Kein Problem. Hier, ich habe zwei.	No problem. Here, I have two.	اشکالی ندارد. بیا، من دو تا دارم.
+B	Kein Problem. Hier, ich habe zwei.	No problem. Here, I have two.	اشکالی ندارد. بفرمایید، من دو تا دارم.
 A	Danke! Und was bedeutet „ausmachen“?	Thanks! And what does "ausmachen" mean?	ممنون! «ausmachen» یعنی چه؟
 B	Zum Beispiel: Ich mache das Licht aus.	For example: I switch the light off.	مثلاً: چراغ را خاموش می‌کنم.
 A	Ah, jetzt verstehe ich. Danke schön!	Ah, now I understand. Thank you!	آهان، حالا فهمیدم. خیلی ممنون!
 
 
-## jobs-working-hours | A1 | Jobs and working hours | شغل و ساعت کاری | Talking to people
+## jobs-working-hours | A1 | Jobs and working hours | شغل و ساعت کاری | Talking to people | Arbeitszeit, Arbeitszeiten, Beruf, Arbeit, profession, work
 @A Tobias | توبیاس
 @B Shirin | شیرین
 A	Was bist du von Beruf, Shirin?	What do you do for a living, Shirin?	شغلت چیست، شیرین؟
@@ -1154,7 +1154,7 @@ B	Und abends?	And in the evening?	شب‌ها چطور؟
 A	Abends bin ich sehr müde. Um neun gehe ich schlafen!	In the evening I'm very tired. I go to bed at nine!	شب‌ها خیلی خسته‌ام. ساعت نه می‌خوابم!
 B	Ich nicht! Um neun arbeite ich noch.	Not me! At nine I'm still working.	من نه! ساعت نه هنوز سر کارم.
 
-## weekend-plans | A1 | Plans for the weekend | برنامه‌ی آخر هفته | Talking to people
+## weekend-plans | A1 | Plans for the weekend | برنامه‌ی آخر هفته | Talking to people | Wochenende
 @A Laleh | لاله
 @B Jonas | یوناس
 A	Hallo Jonas! Hast du am Samstag Zeit?	Hi Jonas! Are you free on Saturday?	سلام یوناس! شنبه وقت داری؟
@@ -1173,7 +1173,7 @@ A	Danke! Ich bin um Viertel vor fünf da.	Thanks! I'll be there at a quarter to 
 B	Ich auch. Bis Sonntag, Laleh!	Me too. See you on Sunday, Laleh!	من هم همین‌طور. تا یکشنبه، لاله!
 A	Bis Sonntag! Tschüss!	See you on Sunday! Bye!	تا یکشنبه! خداحافظ!
 
-## flat-for-rent | A1 | Calling about a flat for rent | تماس برای خانه‌ی اجاره‌ای | Looking for a flat
+## flat-for-rent | A1 | Calling about a flat for rent | تماس برای خانه‌ی اجاره‌ای | Looking for a flat | Wohnungssuche, Wohnung, Miete, Mietwohnung, apartment, اجاره, آپارتمان
 @A Babak | بابک
 @B Ms Brandl | خانم براندل
 B	Brandl, guten Tag.	Brandl speaking, hello.	براندل هستم، بفرمایید.
@@ -1193,7 +1193,7 @@ A	Ja, das geht. Wie ist die Hausnummer?	Yes, that works. What's the house number
 B	Gartenstraße zwölf. Bitte klingeln Sie bei Brandl.	Gartenstraße twelve. Please ring the bell for Brandl.	خیابان گارتن، پلاک دوازده. لطفاً زنگ براندل را بزنید.
 A	Gut, bis morgen! Auf Wiederhören!	Good, see you tomorrow! Goodbye!	باشد، تا فردا! خداحافظ!
 
-## last-weekend | A1 | How was your weekend? | آخر هفته‌ات چطور بود؟ | Talking to people
+## last-weekend | A1 | How was your weekend? | آخر هفته‌ات چطور بود؟ | Talking to people | Wochenende
 @A Nele | نله
 @B Navid | نوید
 A	Guten Morgen, Navid! Wie war dein Wochenende?	Good morning, Navid! How was your weekend?	صبح بخیر، نوید! آخر هفته‌ات چطور بود؟
@@ -1213,7 +1213,7 @@ B	Oh nein, ich habe nichts gelernt!	Oh no, I haven't studied at all!	وای نه
 A	Kein Problem. Wir können heute Nachmittag zusammen lernen.	No problem. We can study together this afternoon.	اشکالی ندارد. امروز بعدازظهر می‌توانیم با هم درس بخوانیم.
 B	Danke, Nele! Das ist super.	Thanks, Nele! That's great.	ممنون، نله! عالی است.
 
-## station-pickup | A1 | Picking someone up at the station | رفتن به ایستگاه قطار دنبال کسی | Bus and train
+## station-pickup | A1 | Picking someone up at the station | رفتن به ایستگاه قطار دنبال کسی | Bus and train | Bahnhof, abholen, Zug, استقبال
 @A Mona | مونا
 @B Kaveh | کاوه
 A	Hallo Kaveh, hier ist Mona. Ich bin im Zug.	Hi Kaveh, it's Mona. I'm on the train.	سلام کاوه، مونا هستم. توی قطارم.
@@ -1231,7 +1231,7 @@ B	Kein Problem, ich nehme einen Koffer. Die Haltestelle ist nicht weit.	No probl
 A	Danke, du bist super!	Thanks, you're great!	ممنون، تو بهترینی!
 B	Bis gleich, Mona!	See you soon, Mona!	پس می‌بینمت، مونا!
 
-## party-small-talk | A1 | Small talk at a party | گپ زدن در مهمانی | Talking to people
+## party-small-talk | A1 | Small talk at a party | گپ زدن در مهمانی | Talking to people | Smalltalk, Feier
 @A Felix | فلیکس
 @B Nasrin | نسرین
 A	Hallo! Ich bin Felix. Woher kennst du Svenja?	Hi! I'm Felix. How do you know Svenja?	سلام! من فلیکس هستم. اسونیا را از کجا می‌شناسی؟
@@ -1251,7 +1251,7 @@ B	Ich finde Bremen toll! Aber das Wetter mag ich nicht so.	I think Bremen is gre
 A	Hör mal, am Freitag spielt meine Band hier im Café. Willst du kommen?	Listen, my band is playing in this café on Friday. Want to come?	ببین، جمعه گروهم همین‌جا در کافه برنامه دارد. می‌خواهی بیایی؟
 B	Ja, gern! Ich bringe Svenja mit.	Yes, I'd love to! I'll bring Svenja along.	آره، حتماً! اسونیا را هم با خودم می‌آورم.
 
-## holiday-report | A1 | Talking about a holiday | گفت‌وگو درباره‌ی سفر تعطیلات | Talking to people
+## holiday-report | A1 | Talking about a holiday | گفت‌وگو درباره‌ی سفر تعطیلات | Talking to people | Urlaub, Ferien, Reise, vacation, trip, مسافرت
 @A Lukas | لوکاس
 @B Parisa | پریسا
 A	Parisa, was ist das? Das sieht lecker aus!	Parisa, what's that? It looks tasty!	پریسا، این چیست؟ چه خوشمزه به نظر می‌رسد!
@@ -1272,7 +1272,7 @@ A	Porto klingt super. Im Herbst möchte ich auch mal hinfahren.	Porto sounds gre
 B	Mach das! Aber nimm nur Handgepäck mit!	Do it! But only take hand luggage!	حتماً برو! ولی فقط ساک دستی ببر!
 
 
-## doctor-cold | A1 | At the doctor's with a cold | رفتن پیش پزشک به خاطر سرماخوردگی | At the doctor's
+## doctor-cold | A1 | At the doctor's with a cold | رفتن پیش پزشک به خاطر سرماخوردگی | At the doctor's | Arzt, Ärztin, Doktor, Erkältung, Husten, Schnupfen, دکتر
 @A Patient | بیمار
 @B Doctor | پزشک
 B	Guten Morgen, Frau Sadeghi. Was fehlt Ihnen?	Good morning, Ms Sadeghi. What's the matter?	صبح بخیر، خانم صادقی. چه مشکلی دارید؟
@@ -1291,7 +1291,7 @@ B	Ja, kommen Sie bitte am Freitag. Dann sehen wir weiter.	Yes, please come on Fr
 A	Gut, am Freitag. Vielen Dank, Frau Doktor!	OK, on Friday. Thank you very much, doctor!	باشد، جمعه. خیلی ممنون، خانم دکتر!
 B	Bitte. Gute Besserung, Frau Sadeghi!	You're welcome. Get well soon, Ms Sadeghi!	خواهش می‌کنم. زودتر خوب شوید، خانم صادقی!
 
-## sport-free-time | A1 | Sport and free time | ورزش و اوقات فراغت | Talking to people
+## sport-free-time | A1 | Sport and free time | ورزش و اوقات فراغت | Talking to people | Freizeit, Hobby, Hobbys, سرگرمی, تفریح
 @A Lea | لِئا
 @B Amir | امیر
 A	Amir, machst du Sport?	Amir, do you do any sport?	امیر، ورزش می‌کنی؟

@@ -19671,7 +19671,7 @@ view	A2
 viewed	A2
 viewer	B2
 viewers	B2
-viewing	A2
+viewing	B2
 viewpoint	B1
 views	A2
 vigor	B2

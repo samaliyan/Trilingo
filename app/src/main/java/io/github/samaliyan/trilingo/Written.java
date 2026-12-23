@@ -162,11 +162,11 @@ final class Written {
         return !said.endsWith(" had") || perfect || either || n.startsWith("better ");
     }
 
-    /** geht's or gehts → geht es; null for a word without "es". */
+    /** geht's or gehts → geht es, hab's → habe es; null for a word without "es". */
     static String withEs(String word) {
         String w = word.toLowerCase(Locale.ROOT).replace('’', '\'');
         String head = w.endsWith("'s") ? w.substring(0, w.length() - 2) : w.equals("gehts") || w.equals("gibts") ? w.substring(0, w.length() - 1) : "";
-        return WITH_ES.contains(head) ? head + " es" : null;
+        return WITH_ES.contains(head) ? head + " es" : head.equals("hab") ? "habe es" : null;
     }
 
     /** Whether one is the short form of the other: I'm and I am. */

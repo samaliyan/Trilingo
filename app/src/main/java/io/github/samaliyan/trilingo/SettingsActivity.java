@@ -627,6 +627,7 @@ public final class SettingsActivity extends Activity {
         }));
 
         toggle(getString(R.string.haptics), getString(R.string.haptics_hint), store.haptics(), store::setHaptics);
+        toggle(getString(R.string.word_pictures), getString(R.string.word_pictures_hint), store.wordPictures(), store::setWordPictures);
         toggle(getString(R.string.daily_pictures), getString(R.string.daily_pictures_hint), store.dailyPictures(), store::setDailyPictures);
 
         section(R.string.section_history);
@@ -644,6 +645,7 @@ public final class SettingsActivity extends Activity {
                     .setPositiveButton(R.string.clear_history_short, (d, w) -> {
                         Store.history(this).clear();
                         Net.clearCache();
+                        MeaningView.forget();
                         Store.notebook(this).forgetAllRecent();
                         WidgetProvider.updateAll(this);
                         Toast.makeText(this, R.string.history_cleared, Toast.LENGTH_SHORT).show();

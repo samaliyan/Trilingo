@@ -31,7 +31,7 @@ final class Store {
     /** The learning profile: the language being learned (German or English). */
     private static final String K_LEARNING = "learning";
 
-    private static final String K_HAPTICS = "haptics", K_ONBOARDED = "onboarded", K_INTRO_PENDING = "introPending", K_GERMAN_SEEN = "germanSeen", K_BUBBLE = "bubble";
+    private static final String K_HAPTICS = "haptics", K_ONBOARDED = "onboarded", K_INTRO_PENDING = "introPending", K_GERMAN_SEEN = "germanSeen", K_LAST_TEXT = "lastText", K_BUBBLE = "bubble";
     private static final String K_SORT = "notebookSort", K_MY_LEVEL = "myLevel", K_START_LEVEL = "startLevel", K_DICTATION = "dictationLang";
     /** "My class" ({@link ClassActivity}): the Lektion opened last (0: none yet), and whether Home shows its card. */
     private static final String K_CLASS_LEKTION = "classLektion", K_CLASS_CARD = "classCard", K_CLASS_CAN = "classCan",
@@ -52,14 +52,15 @@ final class Store {
      * the folder has to be chosen again ({@link #autoBackupWasOn}).
      */
     static final String K_AUTO_MODE = "autoBackupMode";
-    static final String K_DAILY_PICTURE = "dailyPicture", K_DAILY_WORD = "dailyWord", K_DAILY_PICTURES = "dailyPictures";
+    static final String K_DAILY_PICTURE = "dailyPicture", K_DAILY_WORD = "dailyWord", K_DAILY_PICTURES = "dailyPictures",
+            K_WORD_PICTURES = "wordPictures";
     /**
      * Yesterday's word of the day (a {@link WordOfDay#dayRecord}), the card whose meaning was shown today and the card
      * opened in full today. Day-only, not backed up.
      */
     static final String K_DAILY_PREV = "dailyPrev", K_DAILY_SHOWN = "dailyShown", K_DAILY_OPEN = "dailyOpen";
     private static final String AUTO_FILE = "autobackup";
-    private static final java.util.Set<String> LOCAL = new java.util.HashSet<>(java.util.Arrays.asList(K_LAST_UPD, K_INTRO_PENDING, K_GERMAN_SEEN, K_UPD_SKIPPED, K_UPD_LATER, K_UPD_LATER_AT, K_BUBBLE, K_HISTORY_CODE, K_STALE, "weekReported", "weekGoalPrev", "weekGoalSince", K_DAILY_PICTURE, K_DAILY_WORD,
+    private static final java.util.Set<String> LOCAL = new java.util.HashSet<>(java.util.Arrays.asList(K_LAST_UPD, K_INTRO_PENDING, K_GERMAN_SEEN, K_LAST_TEXT + "de", K_LAST_TEXT + "en", K_UPD_SKIPPED, K_UPD_LATER, K_UPD_LATER_AT, K_BUBBLE, K_HISTORY_CODE, K_STALE, "weekReported", "weekGoalPrev", "weekGoalSince", K_DAILY_PICTURE, K_DAILY_WORD,
             K_DAILY_PREV, K_DAILY_SHOWN, K_DAILY_OPEN, K_AUTO, K_AUTO_TREE, K_AUTO_LAST, K_AUTO_HASH, K_AUTO_FAILED, K_AUTO_TOLD, K_AUTO_CHECKED, K_AUTO_KEPT, K_AUTO_LAST_NAME));
 
     private static History history;
@@ -470,7 +471,10 @@ final class Store {
         p.edit().putInt(K_SORT, s).apply();
     }
 
-    /** The graded stories read to the end (their {@link Stories.Story#key()} with the language: "de:A1:Mein Tag"). */
+    /**
+     * The graded stories read to the end ({@link StoryProgress#key}: "de:A1:Mein Tag") and the conversations gone through
+     * ({@link Dialogues#readKey}: "de:talk:doctor-appointment").
+     */
     java.util.Set<String> storiesRead() {
         return new java.util.HashSet<>(p.getStringSet("storiesRead", new java.util.HashSet<>()));
     }
@@ -478,6 +482,16 @@ final class Store {
     void setStoryRead(String key) {
         java.util.Set<String> s = storiesRead();
         if (s.add(key)) learned(p.edit().putStringSet("storiesRead", s));
+    }
+
+    /** The story or conversation read to its end last in {@code l}: its day ({@link Progress#day}) and key, "20321|A1:Mein Tag"; "" none. */
+    String lastText(Lang l) {
+        return p.getString(K_LAST_TEXT + l.code, "");
+    }
+
+    /** A story ({@link Stories.Story#key}) or a conversation (its id) was read to its end: Learn's "Read" is done today. */
+    void setLastText(Lang l, String id, long now) {
+        p.edit().putString(K_LAST_TEXT + l.code, Progress.day(now) + "|" + id).apply();
     }
 
     /** Whether a story shows each sentence's translation under it (else a tap on the sentence shows it). */
@@ -563,6 +577,15 @@ final class Store {
 
     void setDailyOpen(String cardKey) {
         p.edit().putString(K_DAILY_OPEN, cardKey).apply();
+    }
+
+    /** Whether a looked-up word's picture is looked for on the internet (on by default). */
+    boolean wordPictures() {
+        return p.getBoolean(K_WORD_PICTURES, true);
+    }
+
+    void setWordPictures(boolean b) {
+        p.edit().putBoolean(K_WORD_PICTURES, b).apply();
     }
 
     /** Whether the word of the day's card looks for a picture of the word on the internet (on by default). */
@@ -792,7 +815,7 @@ final class Store {
         switch (key) {
             case K_SAVE_HISTORY: case K_AUTO_UPD: case K_MEANING_FIRST: case K_REVIEW_RECENT: case K_HAPTICS:
             case K_ONBOARDED: case "storyTranslations": case "offlineWifiOnly": case K_FAMILY_OPEN:
-            case K_AUTO_FAILED: case K_AUTO_TOLD: case K_DAILY_PICTURES: case K_CLASS_CARD:
+            case K_AUTO_FAILED: case K_AUTO_TOLD: case K_DAILY_PICTURES: case K_WORD_PICTURES: case K_CLASS_CARD:
                 return 'b';
             case K_THEME: case K_STYLE: case K_SERVICE: case K_SCALE: case K_WIDGET_THEME: case K_WIDGET_OPENS: case K_SORT: case "reminder":
             case "weekGoal": case "storyTextSize": case "reviewMode": case K_AUTO: case K_AUTO_MODE: case K_CLASS_LEKTION:

@@ -30,6 +30,8 @@ final class Page {
         root.setOrientation(LinearLayout.VERTICAL);
         // a search field on the page does not take the focus (and open the keyboard) by itself
         root.setFocusableInTouchMode(true);
+        // nor does the whole page turn grey as "focused" when a keyboard is connected to the phone
+        root.setDefaultFocusHighlightEnabled(false);
         root.setBackgroundColor(ui.bg);
         bar = new LinearLayout(a);
         bar.setGravity(Gravity.CENTER_VERTICAL);

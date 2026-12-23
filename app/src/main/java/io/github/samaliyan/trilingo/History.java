@@ -80,6 +80,27 @@ final class History {
         return true;
     }
 
+    /**
+     * The lookups whose word, or a translation of it in the languages {@code shown}, contains the search (any case;
+     * "mude" finds "müde", "das Haus" finds "Haus"), newest first; all of them for an empty search.
+     */
+    List<Lookup> search(String query, java.util.Set<Lang> shown) {
+        String q = Notebook.fold(Text.clean(query)).replaceFirst("^(der|die|das) (?=.)", "");
+        if (q.isEmpty()) return new ArrayList<>(items);
+        List<Lookup> out = new ArrayList<>();
+        for (Lookup l : items) if (contains(l, q, shown)) out.add(l);
+        return out;
+    }
+
+    private static boolean contains(Lookup l, String q, java.util.Set<Lang> shown) {
+        if (Notebook.fold(l.query).contains(q)) return true;
+        for (Lookup.Result r : l.shownIn(shown)) {
+            if (Notebook.fold(r.text).contains(q)) return true;
+            for (Lookup.Sense s : r.senses) for (String t : s.terms) if (Notebook.fold(t).contains(q)) return true;
+        }
+        return false;
+    }
+
     /** Puts a removed lookup back where it was (undo). */
     void restore(Lookup l, int index) {
         for (Lookup x : items) if (x.key().equals(l.key())) return;

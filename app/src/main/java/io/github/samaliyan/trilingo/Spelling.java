@@ -53,20 +53,23 @@ final class Spelling {
         return false;
     }
 
+    /** The British endings and the American ones, for any word. */
+    private static final java.util.Map<java.util.regex.Pattern, String> ENDINGS = new java.util.LinkedHashMap<>();
+    static {
+        ENDINGS.put(java.util.regex.Pattern.compile("is(e|ed|es|ing|er|ers|ation|ations)$"), "iz$1");  // organise, realised, organisation
+        ENDINGS.put(java.util.regex.Pattern.compile("ys(e|ed|es|ing)$"), "yz$1");  // analyse
+        ENDINGS.put(java.util.regex.Pattern.compile("our(s|ed|ing|ite|ites|ful|able|er|ers|hood|hoods)?$"), "or$1");  // colour, favourite, neighbourhood
+        ENDINGS.put(java.util.regex.Pattern.compile("([aeiou])ll(ed|ing|er|ers)$"), "$1l$2");  // travelling, cancelled, traveller
+        ENDINGS.put(java.util.regex.Pattern.compile("ogue(s)?$"), "og$1");  // catalogue, dialogue
+        ENDINGS.put(java.util.regex.Pattern.compile("amme(s)?$"), "am$1");  // programme
+    }
+
     /** The American spellings a British one may stand for (colour → color, organise → organize). */
     static List<String> american(String low) {
         List<String> out = new ArrayList<>();
         if (low.length() < 4 || low.contains(" ")) return out;
-        String[][] rules = {
-                {"is(e|ed|es|ing|er|ers|ation|ations)$", "iz$1"},       // organise, realised, organisation
-                {"ys(e|ed|es|ing)$", "yz$1"},                           // analyse
-                {"our(s|ed|ing|ite|ites|ful|able|er|ers|hood|hoods)?$", "or$1"}, // colour, favourite, neighbourhood
-                {"([aeiou])ll(ed|ing|er|ers)$", "$1l$2"},               // travelling, cancelled, traveller
-                {"ogue(s)?$", "og$1"},                                  // catalogue, dialogue
-                {"amme(s)?$", "am$1"},                                  // programme
-        };
-        for (String[] r : rules) {
-            String us = low.replaceFirst(r[0], r[1]);
+        for (java.util.Map.Entry<java.util.regex.Pattern, String> r : ENDINGS.entrySet()) {
+            String us = r.getKey().matcher(low).replaceFirst(r.getValue());
             if (!us.equals(low)) out.add(us);
         }
         // -re and -ence only for the known British words: a general rule took typos (ovre, numbre, sence) for them

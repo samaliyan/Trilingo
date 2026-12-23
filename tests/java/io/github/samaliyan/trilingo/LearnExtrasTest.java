@@ -145,9 +145,28 @@ public class LearnExtrasTest {
         ok(GenderTip.endsInMixedNoun("Haupttor", "n", tor), "das Haupttor ends in das/der Tor");
         ok(!GenderTip.endsInMixedNoun("Motor", "m", tor) && !GenderTip.endsInMixedNoun("Haupttor", "f", tor), "no mixed end");
         ok(GenderTip.femaleForm("Köchin", GenderTip.masculine(new Nouns(Arrays.asList("Koch\tm:Köche")))), "Köchin by its stem");
-        eq(0xFF2563EB, GenderTip.color("der", false), "der blue");
+        eq(0xFF1D5BE0, GenderTip.color("der", false), "der blue");
         eq(0xFFCF2222, GenderTip.color("die", false), "die red");
         eq(0xFF4ADE80, GenderTip.color("das", true), "das green (dark)");
+        // small articles stand on the tinted cards of the style "Three colours" too (its English, German, Persian card)
+        for (String a : Arrays.asList("der", "die", "das"))
+            for (int card : new int[]{0xFFEAECF1, 0xFFEEECE6, 0xFFE8EDEB, 0xFFFFFFFF})
+                ok(contrast(GenderTip.color(a, false), card) >= 4.5, a + " on " + Integer.toHexString(card));
+    }
+
+    private static double contrast(int a, int b) {
+        double x = luminance(a) + 0.05, y = luminance(b) + 0.05;
+        return Math.max(x, y) / Math.min(x, y);
+    }
+
+    private static double luminance(int c) {
+        double l = 0;
+        double[] weight = {0.0722, 0.7152, 0.2126};
+        for (int i = 0; i < 3; i++) {
+            double v = (c >> 8 * i & 255) / 255.0;
+            l += weight[i] * (v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4));
+        }
+        return l;
     }
 
     static void diff() {
@@ -312,9 +331,27 @@ public class LearnExtrasTest {
         eq("[W, L, R, K]", LearnPath.today(5, 0, true, false, 4, 2, false, 3, false).toString(), "the old steps as before");
         List<String> texts = Arrays.asList("Der Hund spielt im Garten.", "Ich gehe mit dem Hund in den Park. Das Wetter ist schön.", "");
         List<List<String>> words = Arrays.asList(Arrays.asList("Hund", "Hunde"), Arrays.asList("Park"), Arrays.asList("Wetter"));
-        eq(1, LearnPath.bestText(texts, words), "the text with most of the words");
-        eq(-1, LearnPath.bestText(texts, Collections.singletonList(Arrays.asList("Katze"))), "none");
-        eq(0, LearnPath.bestText(texts, Collections.singletonList(Arrays.asList("Hund"))), "a tie: the first");
+        eq(1, LearnPath.bestText(texts, words, null, null), "the text with most of the words");
+        eq(-1, LearnPath.bestText(texts, Collections.singletonList(Arrays.asList("Katze")), null, null), "none");
+        eq(0, LearnPath.bestText(texts, Collections.singletonList(Arrays.asList("Hund")), null, null), "a tie: the first (the shorter one)");
+        // not the same text day after day, nor a long one for the sake of one word
+        List<List<String>> dog = Collections.singletonList(Arrays.asList("Hund"));
+        eq(1, LearnPath.bestText(texts, dog, new boolean[]{true, false, false}, null), "one not read yet comes first");
+        eq(0, LearnPath.bestText(texts, dog, new boolean[]{true, true, false}, null), "all read: the best of them again");
+        StringBuilder many = new StringBuilder("Der Hund geht in den Park.");
+        for (int i = 0; i < 100; i++) many.append(" Das ist noch ein langer Satz.");
+        List<String> longer = Arrays.asList(many.toString(), texts.get(0));
+        eq(1, LearnPath.bestText(longer, words, null, null), "600 words for two of the words: the short one with one of them");
+        eq(1, LearnPath.bestText(Arrays.asList(texts.get(0), texts.get(1)), words, new boolean[]{true, false}, null), "more of the words and new");
+        // of two alike the one of the learner's own level, but not one with much fewer of the words
+        String same = "Der Hund kommt.", other = "Ein Hund kommt.", three = "Der Hund ist im Park, das Wetter ist gut.";
+        eq(1, LearnPath.bestText(Arrays.asList(same, other), words, null, new int[]{1, 0}), "a level below: the other one");
+        eq(0, LearnPath.bestText(Arrays.asList(same, other), words, null, new int[]{0, 0}), "both at the level: the first");
+        eq(0, LearnPath.bestText(Arrays.asList(three, other), words, null, new int[]{2, 0}), "three of the words for one: the easier one");
+        eq(0, LearnPath.below("B1", "B1"), "the own level");
+        eq(2, LearnPath.below("A1", "B1"), "two under it");
+        eq(0, LearnPath.below("B1", "A2"), "a harder one");
+        eq(0, LearnPath.below("A1", ""), "no level known");
     }
 
     static void plurals() {

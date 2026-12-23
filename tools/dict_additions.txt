@@ -2392,7 +2392,7 @@ de	durchziehen	en=verb:go through with	fa=verb:تا آخر انجام دادن
 de	einstellen	en=verb:hire,adjust,stop	fa=verb:استخدام کردن,تنظیم کردن,متوقف کردن
 de	anstellen	en=verb:employ,turn on	fa=verb:استخدام کردن,روشن کردن
 de	sich anstellen	en=verb:queue,line up	fa=verb:در صف ایستادن
-de	abnehmen	en=verb:lose weight,take off,decrease	fa=verb:لاغر شدن,برداشتن,کم شدن
+de	abnehmen	en=verb:lose weight,take off,decrease,pick up the phone	fa=verb:لاغر شدن,برداشتن,کم شدن,تلفن را جواب دادن
 de	zunehmen	en=verb:gain weight,increase	fa=verb:چاق شدن,زیاد شدن
 de	reingehen	en=verb:go in	fa=verb:داخل رفتن
 de	reinkommen	en=verb:come in	fa=verb:داخل آمدن
@@ -3596,7 +3596,7 @@ de	wären	en=verb:would be,were	fa=verb:می‌بودند
 de	wärt	en=verb:would be,were	fa=verb:می‌بودید
 de	müsste	en=verb:would have to,should	fa=verb:می‌بایست,باید
 de	müssten	en=verb:would have to,should	fa=verb:می‌بایست,باید
-de	möchte	en=verb:would like,want,like	fa=verb:می‌خواهم
+de	möchte	en=verb:would like,want,like	fa=verb:خواستن,میل داشتن
 de	möchtest	en=verb:would like,want,like	fa=verb:خواستن,مایل بودن
 de	möchtet	en=verb:would like,want,like	fa=verb:خواستن,مایل بودن
 de	mochte	en=verb:liked	fa=verb:دوست داشت
@@ -3605,3 +3605,243 @@ de	gesehen	en=adjective:seen	fa=adjective:دیده‌شده
 de	trank	en=verb:drank	fa=verb:نوشید
 de	getrunken	en=adjective:drunk	fa=adjective:نوشیده‌شده
 de	worden	en=verb:been	fa=verb:شده در جمله‌ی مجهول
+de	winden	en=verb:wind,twist	fa=verb:پیچاندن,پیچیدن
+de	immer noch	en=adverb:still	fa=adverb:هنوز,هنوز هم
+de	am liebsten	en=adverb:most of all,preferably	fa=adverb:بیشتر از همه,ترجیحاً
+de	Abholung	en=noun:pickup,collection	fa=noun:تحویل گرفتن
+de	Abnutzung	en=noun:wear,wear and tear	fa=noun:فرسودگی,ساییدگی
+de	Bearbeitung	en=noun:processing,handling,editing	fa=noun:رسیدگی,ویرایش
+de	Filiale	en=noun:branch,branch office	fa=noun:شعبه
+de	Etikett	en=noun:label,tag	fa=noun:برچسب,اتیکت
+de	Statik	en=noun:statics,structural stability	fa=noun:ایستایی,استاتیک
+de	Schimmel	en=noun:mould,mold	fa=noun:کپک
+de	Schleim	en=noun:mucus,phlegm,slime	fa=noun:خلط,مخاط
+de	Sanierung	en=noun:renovation,refurbishment	fa=noun:بازسازی,نوسازی
+de	Spalte	en=noun:column,crack,gap	fa=noun:ستون جدول,شکاف
+de	Koordinator	en=noun:coordinator	fa=noun:هماهنگ‌کننده
+de	Lieferant	en=noun:supplier	fa=noun:تأمین‌کننده,عرضه‌کننده
+de	Interessent	en=noun:interested person,prospective customer	fa=noun:متقاضی,فرد علاقه‌مند
+de	Zertifikat	en=noun:certificate	fa=noun:گواهی‌نامه,مدرک
+de	Versand	en=noun:shipping,dispatch	fa=noun:ارسال
+de	Vertrieb	en=noun:sales,distribution	fa=noun:فروش,توزیع,پخش
+de	Beleg	en=noun:receipt,proof,voucher	fa=noun:رسید,سند
+de	Nachweis	en=noun:proof,evidence	fa=noun:مدرک,گواهی,اثبات
+de	Gehaltsnachweis	en=noun:proof of salary,payslip	fa=noun:گواهی حقوق,فیش حقوقی
+de	Angabe	en=noun:detail,information,statement	fa=noun:اطلاعات,مشخصات
+de	Aushang	en=noun:notice	fa=noun:اطلاعیه,آگهی
+de	Bescherung	en=noun:exchange of Christmas presents	fa=noun:هدیه دادن در شب کریسمس
+de	Einarbeitung	en=noun:training,familiarization	fa=noun:آموزش اولیه‌ی کار,آشنا شدن با کار
+de	Eingewöhnung	en=noun:settling in	fa=noun:عادت کردن به محیط جدید
+de	Backstube	en=noun:bakery,bakehouse	fa=noun:کارگاه نانوایی
+de	Burnout	en=noun:burnout	fa=noun:فرسودگی شغلی
+de	Genossenschaft	en=noun:cooperative	fa=noun:شرکت تعاونی,تعاونی
+de	Berufsgenossenschaft	en=noun:statutory accident insurer	fa=noun:نهاد بیمه‌ی حوادث کار
+de	Gehaltsabrechnung	en=noun:payslip,salary statement	fa=noun:فیش حقوقی
+de	Hausverwaltung	en=noun:property management	fa=noun:مدیریت ساختمان
+de	Nachzahlung	en=noun:additional payment,back payment	fa=noun:پرداخت مابه‌التفاوت
+de	Weiterfahrt	en=noun:onward journey,continuation of the journey	fa=noun:ادامه‌ی سفر,ادامه‌ی مسیر
+de	Touchscreen	en=noun:touchscreen	fa=noun:صفحه‌ی لمسی
+de	Bahncard	en=noun:rail discount card	fa=noun:کارت تخفیف قطار
+de	Steuer-ID	en=noun:tax ID,tax identification number	fa=noun:شناسه‌ی مالیاتی
+de	Schufa-Auskunft	en=noun:credit report	fa=noun:گزارش اعتبار مالی
+de	Teamleiter	en=noun:team leader	fa=noun:سرپرست تیم,سرگروه
+de	Strandkorb	en=noun:roofed wicker beach chair	fa=noun:صندلی سبدی ساحلی
+de	Warteliste	en=noun:waiting list	fa=noun:لیست انتظار,فهرست انتظار
+de	Pflegekraft	en=noun:nurse,carer,caregiver	fa=noun:پرستار,مراقب بیمار
+de	Sprachnachricht	en=noun:voice message	fa=noun:پیام صوتی
+de	Meldebescheinigung	en=noun:proof of residence,registration certificate	fa=noun:گواهی ثبت محل سکونت
+de	Mieterverein	en=noun:tenants' association	fa=noun:انجمن مستأجران
+de	tagsüber	en=adverb:during the day,in the daytime	fa=adverb:در طول روز
+de	tagelang	en=adverb:for days	fa=adverb:چندین روز
+de	stundenweise	en=adverb:by the hour	fa=adverb:ساعتی
+de	frühestens	en=adverb:at the earliest	fa=adverb:نه زودتر از
+de	flexibel	en=adjective:flexible	fa=adjective:انعطاف‌پذیر,منعطف
+de	mitten	en=adverb:in the middle,right in the middle	fa=adverb:در وسط,درست وسط
+de	falls	en=conjunction:if,in case	fa=conjunction:اگر,در صورتی که
+de	namens	en=adverb:by the name of,named	fa=adverb:به نام,به اسم
+de	notfalls	en=adverb:if necessary,if need be	fa=adverb:در صورت لزوم,اگر لازم باشد
+de	inbegriffen	en=adjective:included	fa=adjective:جزو قیمت
+de	vergilbt	en=adjective:yellowed	fa=adjective:زردشده
+de	kommend	en=adjective:coming,next,upcoming	fa=adjective:آینده,بعدی
+de	montags	en=adverb:on Mondays	fa=adverb:دوشنبه‌ها
+de	dienstags	en=adverb:on Tuesdays	fa=adverb:سه‌شنبه‌ها
+de	mittwochs	en=adverb:on Wednesdays	fa=adverb:چهارشنبه‌ها
+de	donnerstags	en=adverb:on Thursdays	fa=adverb:پنج‌شنبه‌ها
+de	freitags	en=adverb:on Fridays	fa=adverb:جمعه‌ها
+de	samstags	en=adverb:on Saturdays	fa=adverb:شنبه‌ها
+de	sonntags	en=adverb:on Sundays	fa=adverb:یکشنبه‌ها
+de	zurecht	en=adverb:right,in order	fa=adverb:درست
+de	ungewohnt	en=adjective:unfamiliar,unusual	fa=adjective:نامأنوس
+de	abwechseln	en=verb:take turns,alternate	fa=verb:نوبتی انجام دادن,به نوبت عوض شدن
+de	aufrufen	en=verb:call,call up,call on	fa=verb:صدا زدن,فراخواندن
+de	auschecken	en=verb:check out	fa=verb:اتاق هتل را تحویل دادن
+de	ausspülen	en=verb:rinse,rinse out	fa=verb:آب کشیدن,شستن
+de	kürzen	en=verb:shorten,cut,reduce	fa=verb:کوتاه کردن,کم کردن
+de	nachreichen	en=verb:hand in later	fa=verb:بعداً تحویل دادن
+de	ummelden	en=verb:register a change of address,re-register	fa=verb:تغییر نشانی را ثبت کردن
+de	zuteilen	en=verb:assign,allocate	fa=verb:اختصاص دادن
+de	übertreffen	en=verb:exceed,surpass,outdo	fa=verb:پیشی گرفتن,فراتر رفتن
+de	schulen	en=verb:train	fa=verb:آموزش دادن
+de	wachen	en=verb:be awake,keep watch	fa=verb:بیدار بودن
+de	zucken	en=verb:twitch,flinch	fa=verb:ناگهان تکان خوردن,پریدن
+de	reizen	en=verb:irritate,provoke,appeal to	fa=verb:تحریک کردن,عصبانی کردن,جذب کردن
+de	freuen	en=verb:please,make happy,be glad	fa=verb:باعث خوشحالی شدن,خوشحال شدن
+de	abfragen	en=verb:quiz,test,query	fa=verb:درس پرسیدن
+de	abwinken	en=verb:wave aside,decline	fa=verb:با دست رد کردن,نپذیرفتن
+de	aufspringen	en=verb:jump up,burst open	fa=verb:از جا پریدن
+de	aufkommen	en=verb:arise,come up,pay for	fa=verb:به وجود آمدن,پدید آمدن,هزینه‌ی چیزی را دادن
+de	abschicken	en=verb:send off,send,submit	fa=verb:فرستادن,ارسال کردن
+de	abräumen	en=verb:clear,clear away	fa=verb:میز را جمع کردن,جمع کردن
+de	ablaufen	en=verb:expire,run out,proceed	fa=verb:منقضی شدن,پیش رفتن
+de	anerkennen	en=verb:recognize,acknowledge,appreciate	fa=verb:به رسمیت شناختن,پذیرفتن,قدردانی کردن
+de	anlächeln	en=verb:smile at	fa=verb:به کسی لبخند زدن
+de	einparken	en=verb:park	fa=verb:پارک کردن
+de	einsammeln	en=verb:collect,gather	fa=verb:جمع کردن,جمع‌آوری کردن
+de	einbehalten	en=verb:withhold,retain	fa=verb:نگه داشتن,کسر کردن
+de	einberufen	en=verb:convene,call,draft	fa=verb:فراخواندن,تشکیل دادن
+de	ausrechnen	en=verb:calculate,work out	fa=verb:حساب کردن,محاسبه کردن
+de	nachrechnen	en=verb:check the calculation,recalculate	fa=verb:دوباره حساب کردن
+de	vorrechnen	en=verb:show the calculation	fa=verb:جلوی کسی حساب کردن
+de	mitfahren	en=verb:ride along,go along	fa=verb:با ماشین همراه کسی رفتن,همراه رفتن
+de	mitessen	en=verb:eat with the others,join for a meal	fa=verb:با کسی غذا خوردن
+de	mitschreiben	en=verb:take notes	fa=verb:یادداشت برداشتن
+de	hinbringen	en=verb:take there	fa=verb:به آنجا بردن
+de	hineinschreiben	en=verb:write in	fa=verb:داخل چیزی نوشتن
+de	herauskommen	en=verb:come out,turn out	fa=verb:بیرون آمدن
+de	herausschauen	en=verb:look out	fa=verb:به بیرون نگاه کردن
+de	herausziehen	en=verb:pull out,extract	fa=verb:بیرون کشیدن
+de	herunterschlucken	en=verb:swallow	fa=verb:قورت دادن,فرو دادن
+de	hinaufrennen	en=verb:run up	fa=verb:دوان‌دوان بالا رفتن
+de	vorbeigehen	en=verb:pass,go by,walk past	fa=verb:گذشتن,رد شدن
+de	vorbeibringen	en=verb:bring over,drop off	fa=verb:سر راه آوردن,آوردن
+de	vorbeischicken	en=verb:send over	fa=verb:پیش کسی فرستادن
+de	wegfallen	en=verb:be dropped,no longer apply	fa=verb:حذف شدن,از بین رفتن
+de	zurückzahlen	en=verb:pay back,repay	fa=verb:پس دادن,بازپرداخت کردن
+de	zurückfliegen	en=verb:fly back	fa=verb:با هواپیما برگشتن
+de	zurückdenken	en=verb:think back	fa=verb:به گذشته فکر کردن
+de	zuklappen	en=verb:close,shut	fa=verb:بستن
+de	zuknallen	en=verb:slam,slam shut	fa=verb:محکم بستن,به هم کوبیدن
+de	zuflüstern	en=verb:whisper to	fa=verb:در گوش کسی گفتن
+de	stehenbleiben	en=verb:stop,stand still	fa=verb:ایستادن,توقف کردن
+de	entgegennehmen	en=verb:accept,receive,take	fa=verb:تحویل گرفتن,دریافت کردن,پذیرفتن
+de	durchlesen	en=verb:read through	fa=verb:تا آخر خواندن,کامل خواندن
+de	durchatmen	en=verb:take a deep breath,breathe deeply	fa=verb:نفس عمیق کشیدن
+de	leidtun	en=verb:be sorry,feel sorry for	fa=verb:متأسف بودن,دل سوختن
+en	there is	de=phrase:es gibt,da ist	fa=phrase:هست,وجود دارد
+en	there are	de=phrase:es gibt,da sind	fa=phrase:وجود دارند
+en	adviser	de=noun:Berater,Beraterin,Ratgeber	fa=noun:مشاور,راهنما
+en	attendance	de=noun:Anwesenheit,Teilnahme,Besucherzahl	fa=noun:حضور
+en	renew	de=verb:verlängern,erneuern	fa=verb:تمدید کردن,نو کردن
+en	shorten	de=verb:kürzen,verkürzen	fa=verb:کوتاه کردن
+en	centimetre	de=noun:Zentimeter	fa=noun:سانتی‌متر
+en	instalment	de=noun:Rate,Folge	fa=noun:قسط,قسمت
+en	locker	de=noun:Schließfach,Spind	fa=noun:کمد قفل‌دار,کمد
+en	padlock	de=noun:Vorhängeschloss	fa=noun:قفل آویز
+en	lozenge	de=noun:Lutschtablette	fa=noun:قرص مکیدنی
+en	rosewater	de=noun:Rosenwasser	fa=noun:گلاب
+en	runny	de=adjective:flüssig,laufend	fa=adjective:آبکی,روان
+en	stairwell	de=noun:Treppenhaus	fa=noun:راه‌پله
+en	stockroom	de=noun:Lagerraum,Lager	fa=noun:انبار
+en	cookbook	de=noun:Kochbuch	fa=noun:کتاب آشپزی
+en	holder	de=noun:Inhaber,Besitzer,Halter	fa=noun:دارنده,صاحب,نگه‌دارنده
+en	allotment	de=noun:Schrebergarten,Zuteilung	fa=noun:باغچه‌ی اجاره‌ای,سهمیه
+en	adjudicator	de=noun:Preisrichter,Schiedsrichter	fa=noun:داور
+en	examiner	de=noun:Prüfer,Prüferin	fa=noun:ممتحن
+en	carer	de=noun:Pflegekraft,Betreuer	fa=noun:مراقب بیمار,پرستار
+en	ombudsman	de=noun:Ombudsmann	fa=noun:مسئول رسیدگی به شکایات
+en	rota	de=noun:Dienstplan	fa=noun:برنامه‌ی نوبت‌کاری,برنامه‌ی شیفت
+en	rebrand	de=verb:umbenennen,das Markenimage ändern	fa=verb:تغییر نام تجاری دادن
+en	resize	de=verb:die Größe ändern	fa=verb:تغییر اندازه دادن
+en	sheepish	de=adjective:verlegen	fa=adjective:خجالت‌زده,شرمنده
+en	unlawful	de=adjective:rechtswidrig,gesetzwidrig	fa=adjective:غیرقانونی
+en	burnout	de=noun:Burnout	fa=noun:فرسودگی شغلی
+en	hand-carved	de=adjective:handgeschnitzt	fa=adjective:حکاکی‌شده با دست
+en	viewing	de=noun:Besichtigung,Betrachtung	fa=noun:بازدید خانه
+en	triage	de=noun:Triage,Ersteinschätzung	fa=noun:تریاژ,اولویت‌بندی بیماران
+en	self-employed	de=adjective:selbstständig	fa=adjective:دارای شغل آزاد,خویش‌فرما
+en	part-time	de=adverb:in Teilzeit,halbtags	fa=adverb:پاره‌وقت,نیمه‌وقت
+en	full-time	de=adverb:in Vollzeit,ganztags	fa=adverb:تمام‌وقت
+en	second-hand	de=adjective:gebraucht,aus zweiter Hand	fa=adjective:دست دوم,کارکرده
+en	old-fashioned	de=adjective:altmodisch	fa=adjective:قدیمی,از مد افتاده
+en	X-ray	de=noun:Röntgenbild,Röntgenaufnahme;verb:röntgen	fa=noun:عکس رادیولوژی;verb:عکس رادیولوژی گرفتن
+en	TV	de=noun:Fernseher,Fernsehen	fa=noun:تلویزیون
+en	Wi-Fi	de=noun:WLAN	fa=noun:وای‌فای
+en	GP	de=noun:Hausarzt,Hausärztin	fa=noun:پزشک عمومی,پزشک خانواده
+en	overhear	de=verb:zufällig mithören,zufällig hören	fa=verb:اتفاقی شنیدن
+en	overstep	de=verb:überschreiten	fa=verb:از حد گذشتن
+en	restructure	de=verb:umstrukturieren	fa=verb:تغییر ساختار دادن
+en	reuse	de=verb:wiederverwenden	fa=verb:دوباره استفاده کردن
+en	be used to	de=verb:gewohnt sein	fa=verb:عادت داشتن
+en	I'd	de=verb:ich würde,ich hatte,= I would / I had	fa=verb:من … می‌کردم,= I would / I had
+en	you've	de=verb:du hast,ihr habt,Sie haben,= you have	fa=verb:تو داری,شما دارید,= you have
+en	you'll	de=verb:du wirst,ihr werdet,Sie werden,= you will	fa=verb:تو … خواهی کرد,شما … خواهید کرد,= you will
+en	you'd	de=verb:du würdest,ihr würdet,Sie würden,= you would / you had	fa=verb:تو … می‌کردی,شما … می‌کردید,= you would / you had
+en	we'll	de=verb:wir werden,= we will	fa=verb:ما … خواهیم کرد,= we will
+en	we'd	de=verb:wir würden,wir hatten,= we would / we had	fa=verb:ما … می‌کردیم,= we would / we had
+en	we've	de=verb:wir haben,= we have	fa=verb:ما داریم,کرده‌ایم,= we have
+en	they'll	de=verb:sie werden,= they will	fa=verb:آن‌ها … خواهند کرد,= they will
+en	they've	de=verb:sie haben,= they have	fa=verb:آن‌ها دارند,کرده‌اند,= they have
+en	they'd	de=verb:sie würden,sie hatten,= they would / they had	fa=verb:آن‌ها … می‌کردند,= they would / they had
+en	he'll	de=verb:er wird,= he will	fa=verb:او … خواهد کرد,= he will
+en	she'll	de=verb:sie wird,= she will	fa=verb:او … خواهد کرد,= she will
+en	it'll	de=verb:es wird,= it will	fa=verb:آن … خواهد کرد,= it will
+en	he'd	de=verb:er würde,er hatte,= he would / he had	fa=verb:او … می‌کرد,= he would / he had
+en	she'd	de=verb:sie würde,sie hatte,= she would / she had	fa=verb:او … می‌کرد,= she would / she had
+en	that'll	de=verb:das wird,= that will	fa=verb:آن … خواهد کرد,= that will
+en	there'll	de=verb:es wird … geben,= there will	fa=verb:وجود خواهد داشت,= there will
+en	what's	de=verb:was ist,= what is	fa=verb:چیست,= what is
+en	here's	de=verb:hier ist,= here is	fa=verb:این هم,اینجاست,= here is
+en	where's	de=verb:wo ist,= where is	fa=verb:کجاست,= where is
+en	who's	de=verb:wer ist,= who is	fa=verb:کیست,= who is
+en	how's	de=verb:wie ist,= how is	fa=verb:چطور است,= how is
+en	o'clock	de=adverb:Uhr	fa=adverb:ساعت
+de	mitplanen	en=verb:plan together	fa=verb:با هم برنامه‌ریزی کردن
+de	einplanen	en=verb:plan for,allow for	fa=verb:در برنامه در نظر گرفتن
+de	zusammenbrechen	en=verb:collapse,break down	fa=verb:فرو ریختن,از پا افتادن
+de	zusammenhängen	en=verb:be connected	fa=verb:به هم مربوط بودن
+de	zusammensetzen	en=verb:put together,assemble	fa=verb:سر هم کردن
+de	wiedergeben	en=verb:give back,reproduce	fa=verb:پس دادن,بازگو کردن
+de	zurückweisen	en=verb:reject,turn away	fa=verb:رد کردن
+de	umrühren	en=verb:stir	fa=verb:هم زدن
+de	hinzugeben	en=verb:add	fa=verb:اضافه کردن
+de	vorlegen	en=verb:present,submit	fa=verb:ارائه دادن
+de	auswechseln	en=verb:replace	fa=verb:تعویض کردن
+de	einbilden	en=verb:imagine	fa=verb:خیال باطل کردن
+de	auseinandersetzen	en=verb:deal with,explain	fa=verb:به موضوعی پرداختن,توضیح دادن
+de	vorfallen	en=verb:happen,occur	fa=verb:اتفاق افتادن
+de	anfallen	en=verb:attack,arise	fa=verb:حمله کردن,پیش آمدن
+de	abraten	en=verb:advise against	fa=verb:توصیه نکردن
+de	hereinfallen	en=verb:be taken in	fa=verb:گول خوردن
+de	umstoßen	en=verb:knock over	fa=verb:چپه کردن
+de	ausrollen	en=verb:roll out	fa=verb:پهن کردن خمیر
+de	mitreden	en=verb:join in the conversation,have a say	fa=verb:در گفت‌وگو شرکت کردن
+de	nachlaufen	en=verb:run after	fa=verb:دنبال کسی دویدن
+de	durchschlafen	en=verb:sleep through	fa=verb:یکسره خوابیدن
+de	einarbeiten	en=verb:train,settle into a job	fa=verb:با کار آشنا کردن,با کار آشنا شدن
+de	zuschicken	en=verb:send	fa=verb:فرستادن
+de	abtropfen	en=verb:drip off,drain	fa=verb:چکیدن آب
+de	schnurren	en=verb:purr	fa=verb:خرخر کردن گربه
+de	zurückliegen	en=verb:be behind,be in the past	fa=verb:عقب بودن,در گذشته بودن
+de	biologisch	en=adjective:biological,organic	fa=adjective:زیستی,ارگانیک
+de	chemisch	en=adjective:chemical	fa=adjective:شیمیایی
+de	zahlreich	en=adjective:numerous	fa=adjective:پرشمار,متعدد
+de	detailliert	en=adjective:detailed	fa=adjective:با جزئیات
+de	spezifisch	en=adjective:specific	fa=adjective:مشخص,ویژه
+de	verlässlich	en=adjective:reliable	fa=adjective:قابل اعتماد
+de	massiv	en=adjective:solid,massive	fa=adjective:یکپارچه,شدید
+de	Oberin	en=noun:matron,mother superior	fa=noun:سرپرستار,مدیر صومعه
+de	Zauberin	en=noun:sorceress,magician	fa=noun:زن جادوگر,شعبده‌باز
+de	Herrin	en=noun:mistress,lady	fa=noun:ارباب زن
+de	Stadträtin	en=noun:city councillor	fa=noun:عضو زن شورای شهر
+de	Bauarbeiten	en=noun:construction work	fa=noun:عملیات ساختمانی
+de	Hackfleisch	en=noun:minced meat,ground meat	fa=noun:گوشت چرخ‌کرده
+de	Salzwasser	en=noun:salt water	fa=noun:آب شور,آب‌نمک
+de	Schlusspfiff	en=noun:final whistle	fa=noun:سوت پایان
+de	Französin	en=noun:Frenchwoman	fa=noun:زن فرانسوی
+en	sincerely	de=adverb:aufrichtig,mit freundlichen Grüßen	fa=adverb:از صمیم قلب,با احترام
+en	teaspoon	de=noun:Teelöffel	fa=noun:قاشق چای‌خوری
+en	well-known	de=adjective:bekannt	fa=adjective:سرشناس
+en	interested	de=adjective:interessiert	fa=adjective:علاقه‌مند
+en	simmer	de=verb:köcheln	fa=verb:آرام جوشیدن
+en	prick	de=verb:stechen,pieksen	fa=verb:سوراخ کردن,سوزن زدن
+en	cloakroom	de=noun:Garderobe	fa=noun:رختکن

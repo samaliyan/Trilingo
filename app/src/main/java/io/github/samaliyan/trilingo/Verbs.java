@@ -53,6 +53,13 @@ final class Verbs {
         return !b.isEmpty() && !b.equalsIgnoreCase(q) && !b.contains(" ") && infinitive(Lang.DE, b) == null;
     }
 
+    /** A German word with its capital and the meanings of a noun. */
+    private static boolean noun(Lookup l, String q) {
+        if (!Character.isUpperCase(q.charAt(0))) return false;
+        for (Lookup.Result r : l.results) if (!r.senses.isEmpty() && r.senses.get(0).pos.toLowerCase(Locale.ROOT).startsWith("noun")) return true;
+        return false;
+    }
+
     /** Language → infinitive, the typed word's language first. Only verbs that can be conjugated are included. */
     static Map<Lang, String> of(Lookup l) {
         Map<Lang, String> out = new LinkedHashMap<>();
@@ -67,7 +74,8 @@ final class Verbs {
                 case DE:
                     // a form of a built-in verb ("ich gleiche") that the service took as a form of another
                     // word (gleiche → the adjective gleich, translated "same"): no conjugation of gleichen
-                    if (verbSense || GermanVerbs.isKnownForm(q) && !formOfOtherWord(l, q)) {
+                    // nor for a noun with the letters of a verb form (die Wand, of winden)
+                    if (verbSense || GermanVerbs.isKnownForm(q) && !formOfOtherWord(l, q) && !noun(l, q)) {
                         String base = l.baseForm.isEmpty() ? null : infinitive(Lang.DE, l.baseForm);
                         src = base != null ? base : GermanVerbs.lemma(q);
                     }

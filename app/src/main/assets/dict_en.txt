@@ -2681,6 +2681,7 @@ naughty	de=adjective:unartig,frech	fa=adjective:بازیگوش,شیطون,بی�
 tend	de=verb:neigen,tendieren,sich kümmern um	fa=verb:تمایل داشتن,گرایش داشتن,رسیدگی کردن
 tap	de=noun:Wasserhahn,Klopfen;verb:klopfen,tippen,anzapfen	fa=noun:شیر آب,ضربه‌ی آرام;verb:ضربه زدن,شنود کردن
 soap	de=noun:Seife	fa=noun:صابون
+locker	de=noun:Schließfach,Spind	fa=noun:کمد قفل‌دار,کمد
 development	de=noun:Entwicklung	fa=noun:توسعه,رشد,تحول
 global	de=adjective:global,weltweit	fa=adjective:جهانی
 string	de=noun:Schnur,Saite,Zeichenkette	fa=noun:نخ,رشته,سیم ساز
@@ -5896,6 +5897,7 @@ prominent	de=adjective:überstehend,hervorstehend,hervorstechend,prominent	fa=ad
 hairdresser	de=noun:Friseur,Friseurin	fa=noun:آرایشگر
 stuffing	de=noun:Füllung,Füllmaterial	fa=noun:پرکننده,مواد داخل شکم‌پر
 intimacy	de=noun:Intimität	fa=noun:صمیمیت,نزدیکی
+examiner	de=noun:Prüfer,Prüferin	fa=noun:ممتحن
 imminent	de=adjective:bevorstehend	fa=adjective:قریب‌الوقوع,بسیار نزدیک
 masked	de=adjective:maskiert	fa=adjective:نقاب‌دار
 meditation	de=noun:Meditation	fa=noun:مدیتیشن,مراقبه
@@ -6131,6 +6133,7 @@ receptionist	de=noun:Empfangsdame,Rezeptionist	fa=noun:متصدی پذیرش,م�
 millennium	de=noun:Millennium,Jahrtausend	fa=noun:هزاره
 layout	de=noun:Anordnung,Gestaltung,Layout	fa=noun:چیدمان,طرح‌بندی
 pollution	de=noun:Umweltverschmutzung,Verschmutzung,Verunreinigung	fa=noun:آلودگی
+holder	de=noun:Inhaber,Besitzer,Halter	fa=noun:دارنده,صاحب,نگه‌دارنده
 journalism	de=noun:Journalismus,Journalistik	fa=noun:روزنامه‌نگاری,خبرنگاری
 miraculous	de=adjective:wundersam,wunderbar	fa=adjective:معجزه‌آسا
 swearing	de=noun:Fluchen	fa=noun:فحاشی,ناسزاگویی
@@ -6206,6 +6209,7 @@ tenderness	de=noun:Zärtlichkeit	fa=noun:مهربانی,لطافت
 garland	de=noun:Girlande	fa=noun:حلقه‌ی گل,ریسه
 beforehand	de=adverb:vorher,zuvor,davor	fa=adverb:از قبل,پیشاپیش
 continuous	de=adjective:stetig,kontinuierlich	fa=adjective:مداوم,پیوسته
+attendance	de=noun:Anwesenheit,Teilnahme,Besucherzahl	fa=noun:حضور
 maple	de=noun:Ahorn	fa=noun:افرا
 wanker	de=noun:Wichser	fa=noun:لفظ رکیک برای آدم عوضی
 moan	de=noun:Stöhnen,Ächzen;verb:beklagen,wehklagen,stöhnen,jammern	fa=noun:ناله;verb:نالیدن,غر زدن
@@ -6259,6 +6263,7 @@ headphones	de=noun:Kopfhörer	fa=noun:هدفون,گوشی
 appoint	de=verb:ernennen,festlegen	fa=verb:منصوب کردن,تعیین کردن
 rotation	de=noun:Rotation,Umdrehung	fa=noun:چرخش,گردش
 aging	de=noun:Altern,Alterung;adjective:alternd	fa=noun:پیر شدن,سالخوردگی
+viewing	de=noun:Besichtigung,Betrachtung	fa=noun:بازدید خانه
 memorize	de=verb:auswendig lernen,memorieren	fa=verb:از بر کردن,حفظ کردن
 mango	de=noun:Mangobaum,Mango	fa=noun:انبه
 decay	de=noun:Verfall,Verwesung,Fäulnis;verb:verderben,verfallen	fa=noun:پوسیدگی,زوال;verb:پوسیدن,رو به زوال رفتن
@@ -6664,6 +6669,7 @@ intellect	de=noun:Intellekt	fa=noun:قوه‌ی تفکر,عقل,هوش
 giraffe	de=noun:Giraffe	fa=noun:زرافه
 peer	de=noun:Gleichaltriger,Ebenbürtiger;verb:spähen	fa=noun:هم‌رده,هم‌سن‌وسال,همتا;verb:با دقت نگاه کردن
 colossal	de=adjective:riesig,kolossal	fa=adjective:غول‌آسا,عظیم
+renew	de=verb:verlängern,erneuern	fa=verb:تمدید کردن,نو کردن
 iceberg	de=noun:Eisberg	fa=noun:کوه یخ
 cellular	de=adjective:zellulär	fa=adjective:سلولی
 indecent	de=adjective:unanständig	fa=adjective:زننده,بی‌شرمانه
@@ -6926,6 +6932,7 @@ ploy	de=noun:Trick,List,Manöver	fa=noun:ترفند,حیله
 imply	de=verb:andeuten,bedeuten,implizieren	fa=verb:به طور ضمنی گفتن,دلالت داشتن
 conception	de=noun:Empfängnis,Vorstellung	fa=noun:لقاح,برداشت,تصور
 municipal	de=adjective:städtisch,kommunal	fa=adjective:شهری,مربوط به شهرداری
+adviser	de=noun:Berater,Beraterin,Ratgeber	fa=noun:مشاور,راهنما
 commune	de=noun:Kommune,Gemeinde	fa=noun:جامعه‌ی اشتراکی,کمون
 granite	de=noun:Granit	fa=noun:سنگ گرانیت,سنگ خارا
 proximity	de=noun:Nähe,Nachbarschaft	fa=noun:نزدیکی,مجاورت
@@ -7086,6 +7093,7 @@ charger	de=noun:Ladegerät	fa=noun:شارژر
 outing	de=noun:Ausflug,Exkursion,Auftritt,Outing	fa=noun:گردش,سفر کوتاه
 porcelain	de=noun:Porzellan	fa=noun:ظروف چینی,پورسلن
 scarcely	de=adverb:kaum	fa=adverb:به‌سختی,به‌ندرت
+stairwell	de=noun:Treppenhaus	fa=noun:راه‌پله
 negligence	de=noun:Nachlässigkeit,Unachtsamkeit,Fahrlässigkeit	fa=noun:سهل‌انگاری,غفلت
 bellows	de=noun:Blasebalg,Balg	fa=noun:دم آهنگری
 snowy	de=adjective:schneeig,schneereich	fa=adjective:برفی
@@ -7557,6 +7565,7 @@ yeast	de=noun:Hefe	fa=noun:مخمر,خمیرمایه
 campsite	de=noun:Camping,Campingplatz	fa=noun:کمپینگ,محل چادر زدن
 discourage	de=verb:abschrecken,entmutigen,abraten	fa=verb:دلسرد کردن,منصرف کردن
 recycle	de=verb:recyceln,wiederverwerten	fa=verb:بازیافت کردن
+unlawful	de=adjective:rechtswidrig,gesetzwidrig	fa=adjective:غیرقانونی
 birthplace	de=noun:Geburtsort	fa=noun:زادگاه
 thriller	de=noun:Thriller	fa=noun:فیلم دلهره‌آور,رمان دلهره‌آور
 hepatitis	de=noun:Hepatitis,Leberentzündung	fa=noun:هپاتیت
@@ -7631,7 +7640,9 @@ barbershop	de=noun:Friseursalon,Friseurgeschäft,Friseurladen	fa=noun:آرایش
 spacious	de=adjective:geräumig,weiträumig	fa=adjective:جادار,وسیع
 confine	de=verb:beschränken;noun:Begrenzung	fa=verb:محدود کردن,حبس کردن
 exaggeration	de=noun:Übertreibung	fa=noun:اغراق,مبالغه
+shorten	de=verb:kürzen,verkürzen	fa=verb:کوتاه کردن
 toothache	de=noun:Zahnschmerzen	fa=noun:دندان‌درد
+overhear	de=verb:zufällig mithören,zufällig hören	fa=verb:اتفاقی شنیدن
 ordinance	de=noun:Verfügung,Verordnung,Ritus,Anordnung	fa=noun:مصوبه,مقررات محلی
 chlorine	de=noun:Chlor	fa=noun:کلر
 radiology	de=noun:Radiologie,Röntgenologie	fa=noun:رادیولوژی
@@ -7713,6 +7724,7 @@ combustion	de=noun:Verbrennung	fa=noun:احتراق,سوختن
 stubbornness	de=noun:Sturheit	fa=noun:لجبازی,یکدندگی
 irrigation	de=noun:Bewässerung,Beregnung	fa=noun:آبیاری
 injure	de=verb:verletzen	fa=verb:زخمی کردن,صدمه زدن,آسیب زدن
+cookbook	de=noun:Kochbuch	fa=noun:کتاب آشپزی
 geographic	de=adjective:geografisch	fa=adjective:جغرافیایی
 subordinate	de=adjective:untergeordnet,nachgeordnet;noun:Untergebene,Befehlsempfänger	fa=adjective:زیردست,فرعی;noun:زیردست
 Uzbekistan	de=proper noun:Usbekistan	fa=proper noun:ازبکستان
@@ -7906,6 +7918,7 @@ axle	de=noun:Achse,Welle	fa=noun:محور چرخ,اکسل
 iodine	de=noun:Jod,Iod,Jodtinktur	fa=noun:ید
 hasten	de=verb:eilen,hasten,sich beeilen,beschleunigen	fa=verb:عجله کردن,شتاب کردن,تسریع کردن
 imprison	de=verb:einsperren,einkerkern	fa=verb:زندانی کردن,حبس کردن
+triage	de=noun:Triage,Ersteinschätzung	fa=noun:تریاژ,اولویت‌بندی بیماران
 specified	de=adjective:angegeben,festgelegt	fa=adjective:مشخص‌شده,معین
 anthropology	de=noun:Anthropologie,Menschenkunde,Menschenlehre	fa=noun:انسان‌شناسی,مردم‌شناسی
 particulars	de=noun:Einzelheiten	fa=noun:جزئیات,مشخصات
@@ -7915,6 +7928,7 @@ overwhelm	de=verb:überwältigen,übermannen	fa=verb:از پا درآوردن,م
 conform	de=verb:sich anpassen,entsprechen	fa=verb:مطابقت داشتن,خود را وفق دادن
 prawn	de=noun:Garnele	fa=noun:میگو
 constitute	de=verb:bilden,darstellen	fa=verb:تشکیل دادن,به شمار رفتن
+runny	de=adjective:flüssig,laufend	fa=adjective:آبکی,روان
 conjunction	de=noun:Konjunktion,Bindewort,Zusammenhang	fa=noun:حرف ربط,پیوند,هم‌زمانی
 twelfth	de=adjective:zwölfte	fa=adjective:دوازدهم
 neurologist	de=noun:Neurologe,Neurologin,Nervenarzt	fa=noun:متخصص مغز و اعصاب
@@ -8266,6 +8280,7 @@ practitioner	de=noun:Fachmann,Praktiker	fa=noun:متخصص شاغل,پزشک ش�
 congenital	de=adjective:angeboren,kongenital	fa=adjective:مادرزادی
 peat	de=noun:Torf	fa=noun:خاک پیت,تورب
 torrent	de=noun:Sturzbach,Strom	fa=noun:سیلاب
+padlock	de=noun:Vorhängeschloss	fa=noun:قفل آویز
 workman	de=noun:Arbeiter	fa=noun:کارگر
 fatherly	de=adjective:väterlich	fa=adjective:پدرانه
 amazement	de=noun:Staunen,Verwunderung	fa=noun:حیرت,شگفتی
@@ -8415,6 +8430,7 @@ magenta	de=noun:Magenta	fa=noun:رنگ سرخابی,سرخابی
 Magi	de=proper noun:Heilige Drei Könige,Weise aus dem Morgenland	fa=proper noun:سه مرد خردمند,مغان
 magnify	de=verb:vergrößern	fa=verb:بزرگ‌نمایی کردن,بزرگ کردن
 annually	de=adverb:jährlich	fa=adverb:سالانه,هر سال
+allotment	de=noun:Schrebergarten,Zuteilung	fa=noun:باغچه‌ی اجاره‌ای,سهمیه
 noun	de=noun:Substantiv,Nomen,Hauptwort	fa=noun:اسم در دستور زبان,اسم
 scattering	de=noun:Streuen,Verstreuen,Verstreuung,Streuung	fa=noun:پراکندگی
 tearful	de=adjective:tränenreich	fa=adjective:اشک‌آلود,گریان
@@ -8502,6 +8518,7 @@ isotope	de=noun:Isotop	fa=noun:ایزوتوپ
 Psalms	de=proper noun:Psalmen	fa=proper noun:مزامیر داوود,زبور
 orifice	de=noun:Öffnung	fa=noun:سوراخ بدن,دهانه
 maize	de=noun:Mais,Türkenkorn,Türkisch Korn	fa=noun:ذرت
+rota	de=noun:Dienstplan	fa=noun:برنامه‌ی نوبت‌کاری,برنامه‌ی شیفت
 furnishings	de=noun:Einrichtung,Ausstattung	fa=noun:اثاثیه,مبلمان
 infringement	de=noun:Verstoß,Verletzung	fa=noun:نقض,تجاوز به حقوق
 flax	de=noun:Leinen,Flachs,Flachsfaser	fa=noun:گیاه کتان,کتان
@@ -8548,6 +8565,7 @@ telex	de=noun:Telex	fa=noun:تلکس
 molar	de=noun:Backenzahn;adjective:molar	fa=noun:دندان آسیاب,دندان کرسی;adjective:مولار
 rectangle	de=noun:Rechteck,Karree	fa=noun:مستطیل
 mountainous	de=adjective:bergig,gebirgig	fa=adjective:کوهستانی
+burnout	de=noun:Burnout	fa=noun:فرسودگی شغلی
 subsidy	de=noun:Subvention	fa=noun:یارانه
 unbiased	de=adjective:unvoreingenommen,unbefangen	fa=adjective:بی‌طرف,بی‌غرض
 disloyalty	de=noun:Illoyalität	fa=noun:بی‌وفایی,خیانت
@@ -8581,6 +8599,7 @@ fraternal	de=adjective:brüderlich	fa=adjective:برادرانه
 hitherto	de=adverb:bisher,zuvor,bislang	fa=adverb:تاکنون,تا به حال
 accuser	de=noun:Ankläger	fa=noun:اتهام‌زننده,شاکی
 ravage	de=verb:zerstören,verwüsten;noun:Verwüstung	fa=verb:ویران کردن;noun:ویرانی
+overstep	de=verb:überschreiten	fa=verb:از حد گذشتن
 arcane	de=adjective:geheimnisvoll,rätselhaft	fa=adjective:مرموز,اسرارآمیز
 verily	de=adverb:wahrlich,gewiss	fa=adverb:به‌راستی,همانا
 ricotta	de=noun:Ricotta	fa=noun:پنیر ریکوتا
@@ -8644,6 +8663,7 @@ capacitor	de=noun:Kondensator	fa=noun:خازن
 theorist	de=noun:Theoretiker,Theoretikerin	fa=noun:نظریه‌پرداز
 manliness	de=noun:Männlichkeit,Mannhaftigkeit	fa=noun:مردانگی
 activism	de=noun:Aktivismus	fa=noun:کنشگری,فعالیت اجتماعی و سیاسی
+carer	de=noun:Pflegekraft,Betreuer	fa=noun:مراقب بیمار,پرستار
 soybean	de=noun:Sojabohne	fa=noun:دانه‌ی سویا,سویا
 perennial	de=adjective:mehrjährig,immer wiederkehrend	fa=adjective:همیشگی,چندساله
 dearth	de=noun:Mangel,Knappheit	fa=noun:کمبود
@@ -8722,6 +8742,7 @@ sunbeam	de=noun:Sonnenstrahl	fa=noun:پرتو خورشید
 kingship	de=noun:Königschaft	fa=noun:پادشاهی,مقام پادشاهی
 legible	de=adjective:leserlich	fa=adjective:خوانا
 reviewer	de=noun:Rezensent,Rezensentin	fa=noun:منتقد,داور مقاله
+stockroom	de=noun:Lagerraum,Lager	fa=noun:انبار
 dimmer	de=noun:Dimmer	fa=noun:دیمر,کلید تنظیم نور
 combatant	de=noun:Kämpfer,Kämpferin	fa=noun:رزمنده,جنگجو
 antibody	de=noun:Antikörper	fa=noun:پادتن,آنتی‌بادی
@@ -8812,6 +8833,7 @@ worldview	de=noun:Weltanschauung,Weltbild	fa=noun:جهان‌بینی
 stipulation	de=noun:Bedingung,Bestimmung	fa=noun:شرط قرارداد,قید و شرط
 aggregate	de=noun:Ansammlung,Anhäufung,Häufung,Aggregation;adjective:zusammengestellt,kombiniert,zusammengetragen,zusammengemischt;verb:zusammenfügen,ansammeln,zusammentragen,sich vereinen	fa=noun:مجموع,کل;adjective:کلی,مجموع;verb:جمع کردن
 disparity	de=noun:Ungleichheit,Unterschied	fa=noun:نابرابری,اختلاف
+restructure	de=verb:umstrukturieren	fa=verb:تغییر ساختار دادن
 oscillator	de=noun:Oszillator	fa=noun:نوسان‌ساز,اسیلاتور
 denote	de=verb:bedeuten,bezeichnen	fa=verb:نشان دادن,دلالت کردن
 protester	de=noun:Demonstrant,Protestierender	fa=noun:معترض,تظاهرکننده
@@ -8833,6 +8855,7 @@ Satanist	de=noun:Satanist	fa=noun:شیطان‌پرست
 proliferation	de=noun:Sprossung,Knospung,Vermehrung,Verbreitung	fa=noun:گسترش سریع,تکثیر
 additive	de=noun:Zusatz,Zusatzstoff,Additiv	fa=noun:افزودنی,ماده‌ی افزودنی
 discus	de=noun:Diskus,Wurfscheibe,Diskuswerfen	fa=noun:دیسک پرتابی,پرتاب دیسک
+reuse	de=verb:wiederverwenden	fa=verb:دوباره استفاده کردن
 prideful	de=adjective:stolz,überheblich	fa=adjective:مغرور,متکبر
 chromium	de=noun:Chrom	fa=noun:کروم
 figurative	de=adjective:übertragen,symbolisch,bildlich,im übertragenen Sinne	fa=adjective:مجازی,استعاری
@@ -9005,3 +9028,55 @@ washing machine	de=noun:Waschmaschine	fa=noun:ماشین لباس‌شویی
 what's your name?	de=phrase:Wie heißt du?,Wie heißen Sie?	fa=phrase:اسمت چیست؟,اسمتان چیست؟
 where is	de=phrase:wo ist	fa=phrase:کجاست
 you're welcome	de=phrase:gern geschehen,bitte schön	fa=phrase:خواهش می‌کنم
+there is	de=phrase:es gibt,da ist	fa=phrase:هست,وجود دارد
+there are	de=phrase:es gibt,da sind	fa=phrase:وجود دارند
+centimetre	de=noun:Zentimeter	fa=noun:سانتی‌متر
+instalment	de=noun:Rate,Folge	fa=noun:قسط,قسمت
+lozenge	de=noun:Lutschtablette	fa=noun:قرص مکیدنی
+rosewater	de=noun:Rosenwasser	fa=noun:گلاب
+adjudicator	de=noun:Preisrichter,Schiedsrichter	fa=noun:داور
+ombudsman	de=noun:Ombudsmann	fa=noun:مسئول رسیدگی به شکایات
+rebrand	de=verb:umbenennen,das Markenimage ändern	fa=verb:تغییر نام تجاری دادن
+resize	de=verb:die Größe ändern	fa=verb:تغییر اندازه دادن
+sheepish	de=adjective:verlegen	fa=adjective:خجالت‌زده,شرمنده
+hand-carved	de=adjective:handgeschnitzt	fa=adjective:حکاکی‌شده با دست
+self-employed	de=adjective:selbstständig	fa=adjective:دارای شغل آزاد,خویش‌فرما
+part-time	de=adverb:in Teilzeit,halbtags	fa=adverb:پاره‌وقت,نیمه‌وقت
+full-time	de=adverb:in Vollzeit,ganztags	fa=adverb:تمام‌وقت
+second-hand	de=adjective:gebraucht,aus zweiter Hand	fa=adjective:دست دوم,کارکرده
+old-fashioned	de=adjective:altmodisch	fa=adjective:قدیمی,از مد افتاده
+X-ray	de=noun:Röntgenbild,Röntgenaufnahme;verb:röntgen	fa=noun:عکس رادیولوژی;verb:عکس رادیولوژی گرفتن
+TV	de=noun:Fernseher,Fernsehen	fa=noun:تلویزیون
+Wi-Fi	de=noun:WLAN	fa=noun:وای‌فای
+GP	de=noun:Hausarzt,Hausärztin	fa=noun:پزشک عمومی,پزشک خانواده
+be used to	de=verb:gewohnt sein	fa=verb:عادت داشتن
+how's	de=verb:wie ist,= how is	fa=verb:چطور است,= how is
+who's	de=verb:wer ist,= who is	fa=verb:کیست,= who is
+where's	de=verb:wo ist,= where is	fa=verb:کجاست,= where is
+here's	de=verb:hier ist,= here is	fa=verb:این هم,اینجاست,= here is
+what's	de=verb:was ist,= what is	fa=verb:چیست,= what is
+there'll	de=verb:es wird … geben,= there will	fa=verb:وجود خواهد داشت,= there will
+that'll	de=verb:das wird,= that will	fa=verb:آن … خواهد کرد,= that will
+she'd	de=verb:sie würde,sie hatte,= she would / she had	fa=verb:او … می‌کرد,= she would / she had
+he'd	de=verb:er würde,er hatte,= he would / he had	fa=verb:او … می‌کرد,= he would / he had
+it'll	de=verb:es wird,= it will	fa=verb:آن … خواهد کرد,= it will
+she'll	de=verb:sie wird,= she will	fa=verb:او … خواهد کرد,= she will
+he'll	de=verb:er wird,= he will	fa=verb:او … خواهد کرد,= he will
+they'd	de=verb:sie würden,sie hatten,= they would / they had	fa=verb:آن‌ها … می‌کردند,= they would / they had
+they've	de=verb:sie haben,= they have	fa=verb:آن‌ها دارند,کرده‌اند,= they have
+they'll	de=verb:sie werden,= they will	fa=verb:آن‌ها … خواهند کرد,= they will
+we've	de=verb:wir haben,= we have	fa=verb:ما داریم,کرده‌ایم,= we have
+we'd	de=verb:wir würden,wir hatten,= we would / we had	fa=verb:ما … می‌کردیم,= we would / we had
+we'll	de=verb:wir werden,= we will	fa=verb:ما … خواهیم کرد,= we will
+you'd	de=verb:du würdest,ihr würdet,Sie würden,= you would / you had	fa=verb:تو … می‌کردی,شما … می‌کردید,= you would / you had
+you'll	de=verb:du wirst,ihr werdet,Sie werden,= you will	fa=verb:تو … خواهی کرد,شما … خواهید کرد,= you will
+you've	de=verb:du hast,ihr habt,Sie haben,= you have	fa=verb:تو داری,شما دارید,= you have
+I'd	de=verb:ich würde,ich hatte,= I would / I had	fa=verb:من … می‌کردم,= I would / I had
+o'clock	de=adverb:Uhr	fa=adverb:ساعت
+sincerely	de=adverb:aufrichtig,mit freundlichen Grüßen	fa=adverb:از صمیم قلب,با احترام
+teaspoon	de=noun:Teelöffel	fa=noun:قاشق چای‌خوری
+well-known	de=adjective:bekannt	fa=adjective:سرشناس
+interested	de=adjective:interessiert	fa=adjective:علاقه‌مند
+simmer	de=verb:köcheln	fa=verb:آرام جوشیدن
+prick	de=verb:stechen,pieksen	fa=verb:سوراخ کردن,سوزن زدن
+cloakroom	de=noun:Garderobe	fa=noun:رختکن

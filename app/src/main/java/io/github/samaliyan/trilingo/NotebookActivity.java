@@ -481,7 +481,9 @@ public final class NotebookActivity extends Activity {
         if (art == null && w.lang == Lang.DE && w.word.matches("(der|die|das) \\p{Lu}\\S*")) art = w.word.substring(0, 3);
         if (art == null) return whole;
         android.text.SpannableString b = new android.text.SpannableString(whole);
-        b.setSpan(new android.text.style.ForegroundColorSpan(MainActivity.articleColor(art, ui.dark)), 0, 3, 0);
+        // (the die of a plural is not feminine: in grey, as on the Translate page)
+        boolean plural = whole.equals(w.word) && ReviewModes.plural(w.word.substring(4), Lexicon.nouns());
+        b.setSpan(new android.text.style.ForegroundColorSpan(plural ? ui.sub : MainActivity.articleColor(art, ui.dark)), 0, 3, 0);
         return b;
     }
 

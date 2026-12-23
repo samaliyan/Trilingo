@@ -26,13 +26,12 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Random;
 import java.util.Set;
 
 /**
  * Graded stories in the language being learned, A1 to B2, as in the reading apps learners like (LingQ,
  * Beelinguapp, Duolingo Stories): the list (Continue reading, the series with their episodes, the stories of each
- * level with how far each was read); the reader (the story in paragraphs, or each sentence with its translation;
+ * level, the learner's own first, with how far each was read); the reader (the story in paragraphs, or each sentence with its translation;
  * a tap on a word gives its meaning and its sentence's translation; ▶ reads the part aloud, the sentence being
  * said marked as it goes; questions after each part); and its end (the score, the words looked up to save, the
  * sentence drills, the next story).
@@ -55,8 +54,10 @@ public final class StoriesActivity extends Activity {
     private boolean slow;
     /** The answer chosen for each question of the story being read (-1 none yet). */
     private int[] answers = new int[0];
-    /** Whether the story was read before it was opened: its questions answered again do not count twice. */
+    /** Whether the story's questions were all answered before it was opened: answered again they do not count twice. */
     private boolean readBefore;
+    /** How often its questions were answered before it was opened: their answers stand in another order each time. */
+    private int round;
     /** The words looked up in this story, with their meanings (for "Save all"). */
     private final LinkedHashMap<String, String> looked = new LinkedHashMap<>();
     /** The sentence each looked-up word was tapped in (its index in the story), kept with it when saved. */
@@ -72,6 +73,12 @@ public final class StoriesActivity extends Activity {
     private boolean playing;
     /** The reading going on: callbacks of an older one are ignored. */
     private int playRun;
+    /** The voice goes on when the screen goes dark. */
+    private final ReadOn readOn = new ReadOn();
+    /** Whether the learner scrolled to the end, or looked at a page that fits on the screen. */
+    private EndWatch watch;
+    /** The sentence being said when the phone was turned: read on from there (-1 none). */
+    private int turnedAt = -1;
     /** The sentence being said (-1 none). */
     private int reading = -1;
 
@@ -87,12 +94,16 @@ public final class StoriesActivity extends Activity {
      */
     private int[] paragraphTops;
     private int lastBottom;
-    /** The end of the open story was already reached (or it was read before): not looked up again per scroll. */
-    private boolean endDone;
+    /** The open story is read (now or before); {@code told}: Learn knows that its end was reached this time. */
+    private boolean endDone, told;
     /** The stories read, read once for the whole list (not from the settings once or twice per card). */
     private Set<String> listRead;
     private BackgroundColorSpan mark;
     private Spannable marked;
+
+    /** Where the list was when a story was opened (-1: not shown yet); that story's card and how far under the top it stood. */
+    private int listY = -1, cameTop;
+    private String cameFrom;
 
     private Bar bar;
     private ImageButton fab;
@@ -121,6 +132,7 @@ public final class StoriesActivity extends Activity {
         asked = saved == null ? getIntent().getStringExtra(EXTRA_STORY) : saved.getString(STATE_ASKED);
         fromOutside = saved == null ? asked != null : saved.getBoolean(STATE_OUTSIDE);
         slow = saved != null && saved.getBoolean("slow");
+        if (saved != null) listY = saved.getInt("listY", -1);
         TextView wait = ui.text(15, ui.sub, Ui.REGULAR);
         wait.setText(R.string.loading);
         page.content.addView(wait);
@@ -164,7 +176,7 @@ public final class StoriesActivity extends Activity {
         fp.setMargins(0, 0, ui.dp(20), ui.dp(20));
         f.addView(fab, fp);
         root.addView(f, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
-        page.scroll.setOnScrollChangeListener((v, x, y, ox, oy) -> scrolled(y));
+        watch = new EndWatch(page.scroll, this::scrolled);
         page.content.addOnLayoutChangeListener((lv, l1, t1, r1, b1, l0, t0, r0, b0) -> paragraphTops = null);
         setFab();
     }
@@ -177,13 +189,16 @@ public final class StoriesActivity extends Activity {
     @Override protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
         out.putBoolean("slow", slow);
+        out.putInt("listY", story == null && listRead != null ? page.scroll.getScrollY() : listY);
         out.putBoolean(STATE_OUTSIDE, fromOutside);
         if (story == null && asked != null) out.putString(STATE_ASKED, asked);
         // turned before the stories were loaded: the story asked for is opened after all
         if (story == null && restore != null && restoreState != null) {
             out.putString(STATE_STORY, restore);
-            for (String k : new String[]{"part", "pos", "selected"}) out.putInt(k, restoreState.getInt(k, k.equals("selected") ? -1 : 0));
-            for (String k : new String[]{"keywords", "readBefore"}) out.putBoolean(k, restoreState.getBoolean(k));
+            for (String k : new String[]{"part", "pos", "selected", "round", "playAt"})
+                out.putInt(k, restoreState.getInt(k, k.equals("selected") || k.equals("playAt") ? -1 : 0));
+            for (String k : new String[]{"keywords", "readBefore", "told"}) out.putBoolean(k, restoreState.getBoolean(k));
+            out.putLong("at", restoreState.getLong("at", Long.MAX_VALUE));
             out.putIntArray("answers", restoreState.getIntArray("answers"));
             out.putStringArrayList("looked", restoreState.getStringArrayList("looked"));
             out.putIntArray("lookedLine", restoreState.getIntArray("lookedLine"));
@@ -197,6 +212,10 @@ public final class StoriesActivity extends Activity {
             out.putInt("selected", selected);
             out.putBoolean("keywords", keywordsOpen);
             out.putBoolean("readBefore", readBefore);
+            out.putInt("round", round);
+            out.putInt("playAt", turnedAt);
+            out.putBoolean("told", told);
+            out.putLong("at", System.currentTimeMillis());
             ArrayList<String> w = new ArrayList<>();
             for (Map.Entry<String, String> e : looked.entrySet()) w.add(e.getKey() + "\t" + e.getValue());
             out.putStringArrayList("looked", w);
@@ -219,9 +238,17 @@ public final class StoriesActivity extends Activity {
         if (a != null && a.length == answers.length) answers = a;
         part = Math.max(0, Math.min(s.parts - 1, in.getInt("part", 0)));
         pos = Math.max(0, Math.min(s.lines.size() - 1, in.getInt("pos", 0)));
+        // read on in the dark after the screen was saved, and then made anew: to the sentence heard last
+        int heard = progress.since(readKey(s), in.getLong("at", Long.MAX_VALUE));
+        if (heard > 0 && heard < s.lines.size()) {
+            pos = heard;
+            part = s.lines.get(pos).part;
+        }
+        told = in.getBoolean("told");
         selected = in.getInt("selected", -1);
         keywordsOpen = in.getBoolean("keywords", keywordsOpen);
         readBefore = in.getBoolean("readBefore", readBefore);
+        round = in.getInt("round", round);
         ArrayList<String> w = in.getStringArrayList("looked");
         int[] lines = in.getIntArray("lookedLine"), states = in.getIntArray("recallState");
         if (w != null) for (int k = 0; k < w.size(); k++) {
@@ -235,6 +262,19 @@ public final class StoriesActivity extends Activity {
         }
         render();
         scrollToSentence(pos);
+        int playAt = in.getInt("playAt", -1);
+        if (playAt >= 0) play(playAt);
+    }
+
+    @Override protected void onResume() {
+        super.onResume();
+        readOn.back();
+        watch.back();
+    }
+
+    @Override public void onUserInteraction() {
+        super.onUserInteraction();
+        watch.touch();
     }
 
     @Override protected void onStart() {
@@ -245,14 +285,23 @@ public final class StoriesActivity extends Activity {
 
     @Override protected void onPause() {
         // here, not in onStop: that runs after the next screen (Listen, Shadowing) has begun to speak
-        // (beside another app on a split screen, Android 8 and 9 pause the one not touched: it goes on reading)
-        if (!isInMultiWindowMode() || isFinishing()) Speech.stop();
+        // (beside another app on a split screen, Android 8 and 9 pause the one not touched: it goes on reading;
+        // and a screen switched off is listened to)
+        turnedAt = playing && isChangingConfigurations() ? Math.max(pos, 0) : -1;
+        if (readOn.stops(isFinishing() || isChangingConfigurations(), isInMultiWindowMode(), Speech.screenOn(this))) Speech.stop();
+        watch.away();
         super.onPause();
     }
 
     @Override protected void onStop() {
         saveProgress();
         super.onStop();
+    }
+
+    @Override protected void onDestroy() {
+        // made anew after reading in the dark (the phone turned meanwhile): the new page does not know this voice
+        if (playing) Speech.stop();
+        super.onDestroy();
     }
 
     @SuppressWarnings("deprecation")
@@ -303,24 +352,50 @@ public final class StoriesActivity extends Activity {
         StoryProgress.Entry go = progress.toContinue(k -> keyStory(k, all) != null);
         if (go != null) c.addView(continueCard(keyStory(go.key, all), go), Page.full(0, ui.dp(8)));
 
+        // the learner's level first, each series where its episodes belong
+        String mine = store.myLevel(lang);
+        Set<String> have = new java.util.HashSet<>();
+        for (Stories.Story s : all) have.add(s.level);
+        List<String> levels = Stories.levelsFor(have, mine);
         Map<Stories.Series, List<Stories.Story>> series = Stories.series(all);
-        if (!series.isEmpty()) {
-            c.addView(header(getString(R.string.story_series)), Page.full(ui.dp(12), ui.dp(6)));
-            for (Map.Entry<Stories.Series, List<Stories.Story>> e : series.entrySet())
+        for (String level : levels) {
+            boolean head = false;
+            for (Map.Entry<Stories.Series, List<Stories.Story>> e : series.entrySet()) {
+                if (!level.equals(Stories.seriesLevel(e.getValue(), levels, s -> progress.read(lang, s, listRead)))) continue;
+                if (!head) c.addView(header(getString(R.string.story_series)), Page.full(ui.dp(12), ui.dp(6)));
+                head = true;
                 c.addView(seriesCard(e.getKey(), e.getValue(), explain), Page.full(0, ui.dp(8)));
-        }
-
-        String mine = store.myLevel(lang), level = null;
-        for (Stories.Story s : all) {
-            if (s.series != null) continue;
-            if (!s.level.equals(level)) {
-                level = s.level;
-                c.addView(header(level + " · " + Grammar.levelName(level, Lang.EN)
-                        + (level.equals(mine) ? " · " + getString(R.string.your_level) : "")), Page.full(ui.dp(12), ui.dp(6)));
             }
-            c.addView(storyCard(s, explain), Page.full(0, ui.dp(8)));
+            head = false;
+            for (Stories.Story s : all) {
+                if (s.series != null || !s.level.equals(level)) continue;
+                if (!head) c.addView(header(level + " · " + Grammar.levelName(level, Lang.EN)
+                        + (level.equals(mine) ? " · " + getString(R.string.your_level) : "")), Page.full(ui.dp(12), ui.dp(6)));
+                head = true;
+                c.addView(storyCard(s, explain), Page.full(0, ui.dp(8)));
+            }
         }
-        page.scroll.post(() -> page.scroll.scrollTo(0, 0));
+        backToPlace();
+    }
+
+    /** The list is about to be left for {@code s}: where it is, and where that story's card stands on the screen. */
+    private void keepPlace(Stories.Story s) {
+        listY = page.scroll.getScrollY();
+        View card = page.content.findViewWithTag(readKey(s));
+        cameTop = card == null ? 0 : topIn(card) - listY;
+        // opened from "Continue reading": its own card is somewhere else
+        cameFrom = card != null && cameTop > -card.getHeight() && cameTop < page.scroll.getHeight() ? readKey(s) : null;
+    }
+
+    /** The list is shown where it was left (the card of the story read at the same height, whatever came above it since). */
+    private void backToPlace() {
+        String from = cameFrom;
+        int y = Math.max(0, listY), top = cameTop;
+        cameFrom = null;
+        page.scroll.post(() -> {
+            View card = from == null || story != null ? null : page.content.findViewWithTag(from);
+            page.scroll.scrollTo(0, card == null ? y : Math.max(0, topIn(card) - top));
+        });
     }
 
     private Stories.Story keyStory(String key, List<Stories.Story> all) {
@@ -390,13 +465,13 @@ public final class StoriesActivity extends Activity {
         r.addView(n, Page.full(ui.dp(2), ui.dp(10)));
         Set<String> read = listRead != null ? listRead : store.storiesRead();
         Stories.Story next = null;
-        for (Stories.Story s : eps) if (!read.contains(readKey(s))) {
+        for (Stories.Story s : eps) if (!progress.read(lang, s, read)) {
             next = s;
             break;
         }
         LinearLayout chips = new LinearLayout(this);
         for (Stories.Story s : eps) {
-            boolean done = read.contains(readKey(s)), isNext = s == next;
+            boolean done = progress.read(lang, s, read), isNext = s == next;
             TextView chip = ui.text(14, done ? ui.good : isNext ? ui.onAccent : ui.text, Ui.MEDIUM);
             chip.setText(done ? "✓ " + s.episode : String.valueOf(s.episode));
             chip.setGravity(Gravity.CENTER);
@@ -407,6 +482,7 @@ public final class StoriesActivity extends Activity {
                     : ui.outline(ui.surface, ui.line, 20), 20));
             chip.setContentDescription(getString(R.string.story_episode, s.episode, s.title)
                     + (done ? ", " + getString(R.string.story_read) : ""));
+            chip.setTag(readKey(s));
             chip.setOnClickListener(Ui.once(v -> open(s)));
             LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             cp.rightMargin = ui.dp(8);
@@ -433,7 +509,7 @@ public final class StoriesActivity extends Activity {
     /** A story of the list: its title, translated title and length, and how far it was read. */
     private View storyCard(Stories.Story s, Lang explain) {
         StoryProgress.Entry e = progress.get(readKey(s));
-        boolean done = (listRead != null ? listRead : store.storiesRead()).contains(readKey(s)) || e != null && e.done;
+        boolean done = progress.read(lang, s, listRead != null ? listRead : store.storiesRead());
         boolean started = !done && e != null && e.sentence > 0;
         LinearLayout r = new LinearLayout(this);
         r.setOrientation(LinearLayout.VERTICAL);
@@ -476,13 +552,13 @@ public final class StoriesActivity extends Activity {
         }
         r.setContentDescription(s.title + ". " + note + (done ? ". " + getString(R.string.story_read)
                 : started ? ". " + getString(R.string.story_read_percent, e.percent(s.lines.size())) : ""));
+        r.setTag(readKey(s));
         r.setOnClickListener(Ui.once(v -> open(s)));
         return r;
     }
 
-    /** The story's key with its language: the same title may be a German and an English story. */
     private String readKey(Stories.Story s) {
-        return lang.code + ":" + s.key();
+        return StoryProgress.key(lang, s);
     }
 
     /** Persian, or the other language (English for German stories, German for English ones). */
@@ -499,23 +575,29 @@ public final class StoriesActivity extends Activity {
     private void open(Stories.Story s) {
         Speech.stop();
         if (story != null) saveProgress();
+        else if (listRead != null) keepPlace(s);
         story = s;
         answers = new int[s.questions.size()];
         java.util.Arrays.fill(answers, -1);
-        readBefore = store.storiesRead().contains(readKey(s));
-        endDone = readBefore;
+        StoryProgress.Entry e = progress.get(readKey(s));
+        // read to its end, but its questions still open: they count when they are answered
+        endDone = progress.read(lang, s, store.storiesRead());
+        readBefore = endDone && (e == null || e.questions > 0 || s.questions.isEmpty());
+        round = e == null ? 0 : e.rounds;
+        told = false;
         listRead = null;                              // the list's copy is read again when it is shown
         looked.clear();
         lookedLine.clear();
         recall.clear();
         selected = -1;
-        keywordsOpen = !readBefore;
-        StoryProgress.Entry e = progress.get(readKey(s));
+        keywordsOpen = !endDone;
         pos = e != null && !e.done ? Math.min(e.sentence, s.lines.size() - 1) : 0;
-        // the questions of the parts read in an earlier sitting stay answered
-        int[] before = e == null || e.done ? null : e.answers(answers.length);
+        // the questions of the parts read in an earlier sitting stay answered (kept until all of them are)
+        int[] before = e == null ? null : e.answers(answers.length);
         if (before != null) for (int i = 0; i < answers.length; i++)
             answers[i] = before[i] >= -1 && before[i] < s.questions.get(i).answers.size() ? before[i] : -1;
+        // read to its end with questions still open: at the first part that has one
+        if (endDone && !readBefore) pos = s.partStart(s.openPart(answers));
         part = s.lines.get(pos).part;
         page.title.setText(s.title);
         clearActions();
@@ -531,9 +613,10 @@ public final class StoriesActivity extends Activity {
         bar.setVisibility(View.VISIBLE);
         playing = false;
         setFab();
+        watch.page();
         render();
         if (pos > s.partStart(part)) scrollToSentence(pos);
-        else page.scroll.post(() -> page.scroll.scrollTo(0, 0));
+        else page.scroll.post(() -> watch.to(0));
     }
 
     private void saveProgress() {
@@ -634,17 +717,14 @@ public final class StoriesActivity extends Activity {
 
         if (playing && reading >= 0) markLine(reading, false);
         updateBar();
-        // a part that fits on the screen is read without scrolling
-        page.scroll.post(() -> {
-            if (story != null && page.content.getHeight() <= page.scroll.getHeight()) scrolled(0);
-        });
+        watch.again();
     }
 
     /** Shows the story again where it was (after a setting changed). */
     private void rerender() {
         int y = page.scroll.getScrollY();
         render();
-        page.scroll.post(() -> page.scroll.scrollTo(0, y));
+        page.scroll.post(() -> watch.to(y));
     }
 
     private void goPart(int p) {
@@ -653,8 +733,9 @@ public final class StoriesActivity extends Activity {
         pos = story.partStart(p);
         selected = -1;
         saveProgress();
+        watch.page();
         render();
-        page.scroll.post(() -> page.scroll.scrollTo(0, 0));
+        page.scroll.post(() -> watch.to(0));
     }
 
     private LinearLayout.LayoutParams sp(int left) {
@@ -833,6 +914,14 @@ public final class StoriesActivity extends Activity {
         Speech.speakAll(this, lines, lang, slow ? Ui.SLOW_RATE : 1f, new Speech.Progress() {
             @Override public void onLine(int i) {
                 if (run != playRun || story != s) return;
+                // the screen was switched off, and now another app is in front
+                if (elsewhere()) {
+                    Speech.stop();
+                    return;
+                }
+                if (readOn.unsure()) page.scroll.postDelayed(() -> {
+                    if (run == playRun && playing && elsewhere()) Speech.stop();
+                }, ReadOn.BACK_MS);
                 reading = first + i;
                 pos = reading;
                 markLine(reading, true);
@@ -850,14 +939,22 @@ public final class StoriesActivity extends Activity {
                         updateBar();
                         if (end == s.lines.size()) reachedEnd();
                     }
+                    saveProgress();                         // also in the dark: the place is kept
+                    watch.again();
                 }
                 setFab();
             }
         });
     }
 
+    /** The screen was switched off, and now the phone is used again with another app in front. */
+    private boolean elsewhere() {
+        return readOn.stopsAt(Speech.screenOn(this), Speech.locked(this), android.os.SystemClock.uptimeMillis());
+    }
+
     private void setFab() {
         boolean show = story != null;
+        page.scroll.setKeepScreenOn(show && playing);
         fab.setVisibility(show ? View.VISIBLE : View.GONE);
         // room under the last answers for the ▶ button (56dp and its 20dp margin), so it never covers one
         LinearLayout c = page.content;
@@ -884,7 +981,7 @@ public final class StoriesActivity extends Activity {
             if (l == null) return;
             int top = topIn(t) + l.getLineTop(l.getLineForOffset(r[0])), bottom = topIn(t) + l.getLineBottom(l.getLineForOffset(r[1]));
             int y = page.scroll.getScrollY(), h = page.scroll.getHeight();
-            if (top < y + ui.dp(24) || bottom > y + h - ui.dp(96)) page.scroll.smoothScrollTo(0, Math.max(0, top - h / 3));
+            if (top < y + ui.dp(24) || bottom > y + h - ui.dp(96)) watch.glide(Math.max(0, top - h / 3));
         });
     }
 
@@ -903,14 +1000,17 @@ public final class StoriesActivity extends Activity {
         page.scroll.post(() -> {
             TextView t = lineView.get(i);
             if (t == null) return;
-            page.scroll.scrollTo(0, Math.max(0, topIn(t) - ui.dp(16)));
+            watch.to(Math.max(0, topIn(t) - ui.dp(16)));
         });
     }
 
-    /** Scrolling: the learner is at the paragraph at the top third of the screen (not while it is read aloud). */
-    private void scrolled(int y) {
+    /**
+     * Scrolled by the learner, or a page that fits on the screen looked at for a while: the learner is at the paragraph at
+     * the top third of the screen (not while it is read aloud).
+     */
+    private void scrolled() {
         if (story == null || playing || paragraphView.isEmpty()) return;
-        int at = -1, h = page.scroll.getHeight();
+        int at = -1, y = page.scroll.getScrollY(), h = page.scroll.getHeight();
         if (paragraphTops == null || paragraphTops.length != paragraphView.size()) {
             int[] tops = new int[paragraphView.size()];
             for (int k = 0; k < tops.length; k++) tops[k] = topIn(paragraphView.get(k));
@@ -928,13 +1028,16 @@ public final class StoriesActivity extends Activity {
         if (at == story.lines.size() - 1) reachedEnd();
     }
 
-    /** The end of the story was reached (scrolled to or heard): a story without questions is read then. */
+    /** The end of the story was reached (scrolled to or heard): it is read, also with its questions still open. */
     private void reachedEnd() {
-        if (story == null || endDone || !story.questions.isEmpty()) return;
+        if (story == null) return;
+        long now = System.currentTimeMillis();
+        if (!told) store.setLastText(lang, story.key(), now);          // Learn's "Read", also for a story read again
+        told = true;
+        if (endDone) return;
         endDone = true;
-        if (store.storiesRead().contains(readKey(story))) return;
         store.setStoryRead(readKey(story));
-        progress.finished(readKey(story), 0, 0, System.currentTimeMillis());
+        progress.readToEnd(readKey(story), now);
         store.setStoryProgress(progress);
     }
 
@@ -1020,12 +1123,12 @@ public final class StoriesActivity extends Activity {
         holder.removeAllViews();
         Notebook nb = Store.notebook(this);
         int unsaved = 0;
-        for (String word : looked.keySet()) if (!nb.isSaved(lang, word)) unsaved++;
+        for (String word : looked.keySet()) if (WordSheet.saved(nb, lang, word, word, looked.get(word)) == null) unsaved++;
         TextView save = ui.pill(unsaved == 0 ? getString(R.string.story_all_saved) : getString(R.string.story_save_all), unsaved > 0);
         save.setEnabled(unsaved > 0);
         save.setOnClickListener(v -> {
             List<String> words = new ArrayList<>();
-            for (String word : looked.keySet()) if (!nb.isSaved(lang, word)) words.add(word);
+            for (String word : looked.keySet()) if (WordSheet.saved(nb, lang, word, word, looked.get(word)) == null) words.add(word);
             if (words.isEmpty()) {                    // all saved meanwhile: no "0 saved"
                 saveAll(holder, explain);
                 return;
@@ -1087,13 +1190,10 @@ public final class StoriesActivity extends Activity {
         box.setBackground(ui.round(ui.surface, 16));
         box.setPadding(ui.dp(14), ui.dp(12), ui.dp(14), ui.dp(12));
         TextView t = ui.text(16, ui.text, Ui.MEDIUM);
-        t.setText(q.question);
+        tappable(t, "", q.question, ui.text);
         box.addView(t, Page.full(0, ui.dp(8)));
-        List<Integer> order = new ArrayList<>();
-        for (int i = 0; i < q.answers.size(); i++) order.add(i);
-        Collections.shuffle(order, new Random(story.key().hashCode() * 31L + qi));
         int chosen = answers[qi];
-        for (int i : order) {
+        for (int i : Stories.order(story.key(), round, qi, q.answers.size())) {
             TextView a = ui.text(15, ui.text, Ui.REGULAR);
             a.setMinHeight(ui.dp(48));
             a.setGravity(Gravity.CENTER_VERTICAL);
@@ -1104,17 +1204,31 @@ public final class StoriesActivity extends Activity {
                 a.setOnClickListener(v -> answer(qi, i));
             } else {
                 boolean right = i == 0, picked = i == chosen;
-                // marked, not only coloured (for colour blindness)
-                a.setText((right ? "✓  " : picked ? "✗  " : "") + q.answers.get(i));
+                // marked, not only coloured (for colour blindness); answered, its words can be looked up too
+                tappable(a, right ? "✓  " : picked ? "✗  " : "", q.answers.get(i), right ? ui.good : picked ? ui.danger : ui.text);
                 a.setBackground(right ? ui.outline(ui.goodSoft, ui.good, 12)
                         : picked ? ui.outline(ui.bg, ui.danger, 12) : ui.outline(ui.bg, ui.line, 12));
-                if (right) a.setTextColor(ui.good);
-                if (picked && !right) a.setTextColor(ui.danger);
                 a.setContentDescription(q.answers.get(i) + (right ? ". " + getString(R.string.right_answer) : picked ? ". " + getString(R.string.wrong) : ""));
             }
             box.addView(a, Page.full(0, ui.dp(6)));
         }
         return box;
+    }
+
+    /** A question or an answer: a tap on a word gives its meaning, as in the story. */
+    private void tappable(TextView t, String mark, String text, int color) {
+        WordSheet.words(this, ui, t, mark + text, lang, (w, at) -> {
+            WordSheet.Extra x = new WordSheet.Extra();
+            x.sentence = text;
+            x.text = text;
+            x.at = at - mark.length();
+            x.glossary = new KeyWords(story.keywords);
+            x.onLookup = (word, m) -> looked.putIfAbsent(word, m);
+            WordSheet.show(this, ui, w, lang, getString(R.string.stories), x);
+        });
+        t.setTextColor(color);
+        if (color != ui.text) ((Spannable) t.getText()).setSpan(new android.text.style.ForegroundColorSpan(color), 0, t.length(),
+                Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
     }
 
     private void answer(int qi, int i) {
@@ -1129,7 +1243,7 @@ public final class StoriesActivity extends Activity {
             if (x == 0) right++;
         }
         if (all) {
-            store.setStoryRead(readKey(story));
+            reachedEnd();
             progress.finished(readKey(story), right, answers.length, System.currentTimeMillis());
         } else progress.answered(readKey(story), pos, answers, System.currentTimeMillis());
         store.setStoryProgress(progress);

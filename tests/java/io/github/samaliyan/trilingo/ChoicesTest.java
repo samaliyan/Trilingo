@@ -80,9 +80,8 @@ public final class ChoicesTest {
         for (String f : new String[]{"StoriesActivity.java", "PhrasesActivity.java", "ShadowingActivity.java", "SentenceDrillActivity.java",
                 "DialogueActivity.java", "WritingActivity.java"})
             ok(source(f).contains("Profile.translationLang("), f + " asks Profile for the language of its translations");
-        // a conversation's lines to say from their meaning, and those saved, follow it too: Persian by itself stands only
-        // under a line that was tapped (with the English beside it)
-        eq(2, source("DialogueActivity.java").split("\\bt\\.fa\\b", -1).length, "t.fa in the conversations");
+        // a conversation's lines to say from their meaning, those tapped and those saved follow it too: no Persian by itself
+        eq(1, source("DialogueActivity.java").split("\\bt\\.fa\\b", -1).length, "t.fa in the conversations");
         ok(source("MainActivity.java").contains("nb.setExample(c, e.text, e.meaning(Profile.translationLang(store, learning)))"),
                 "the word of the day is saved with its example as the card shows it");
         for (File f : new File(J).listFiles((d, n) -> n.endsWith(".java")))
@@ -304,6 +303,10 @@ public final class ChoicesTest {
         for (Stories.Story st : stories) all += st.lines.size();
         for (Phrases.Situation p : phrases) all += p.phrases.size();
         eq(all, n, "every sentence of the stories and phrases is found with its Persian");
+        eq("رضا باورش نمی‌شود.", former.of("Reza can’t believe it.", "Reza kann es nicht glauben."), "a sentence that was changed after 2.09, as it was");
+        eq("بعد فکر تازه‌ای به ذهن لیلا می‌رسد.", former.of("Then Leila has a new idea.", "Dann hat Leila eine neue Idee."), "and one whose person has another name now");
+        eq(null, former.of("Reza can’t believe it.", "Reza glaubt es nicht."), "with the learner's own German: not touched");
+        ok(new FormerGerman(java.util.Collections.emptyList(), java.util.Collections.emptyList()).isEmpty(), "the files not read: nothing is known");
 
         Phrases.Phrase p = phrases.get(0).phrases.get(0), p2 = phrases.get(1).phrases.get(1), p3 = phrases.get(2).phrases.get(0);
         Stories.Line l = stories.get(0).lines.get(0), l2 = stories.get(1).lines.get(2);

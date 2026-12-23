@@ -2,6 +2,21 @@
 
 ## 2.09 — 2026-12-23
 
+**Translate and Recent**
+- **Nouns typed small**: "wand", "frage" or "reise" now open as die Wand, die Frage, die Reise, with article, plural and picture, also offline. "stand" and "habe" stay verbs; with a capital it is always the noun.
+- **Two words, same letters**: one line under the word names the other one ("Also the past of winden", "Also a noun: der Stand"). Tap it to open it; each can be saved.
+- **Looked up in Persian, saved in German**: the star on خانه saves "das Haus", with its article, plural and exercises.
+- **Sentences can be saved and shared**: a star for a translated sentence, and Share beside Copy.
+- **Recent finds old words again**: it can be searched, shows all the words it keeps, and stays where you were when you come back.
+- **A second meaning for a saved word**: save بانک and later نیمکت, and "die Bank" keeps both. The star is on only for a meaning you have saved.
+- **The article that fits the meaning**: دریاچه is der See, دریا is die See; Polen, the country, has none.
+- **Another meaning for a saved word**: choose it under "Which meaning?" and Review asks that one. Your progress stays.
+- **Turning the phone keeps everything**: the word, your place on the page and what was open.
+- **Pictures no longer push the text away.** They name their author and licence, and you can turn them off under Display.
+- **One sound at a time**: a second tap stops a long text, and the app tells you when the phone has no voice for a language.
+- **The keyboard helps with sentences**: it suggests words from the second word on.
+- **About 240 more everyday words in the built-in dictionary**: Filiale, Beleg, montags, immer noch, umrühren, part-time, teaspoon, tell off and more.
+
 **Reader**
 - **The whole text is shown**: short lines ("Nein", sagte sie.), lists, recipes, tables and opening times are no longer left out, and headlines stay in their place. Menus, cookie notices and page feet are left out better.
 - **Long books and PDFs go on**: the app says "Pages 1 to 60 of 312" and reads the next pages when you get there. A PDF page that cannot be read is skipped, not the whole PDF.
@@ -15,7 +30,18 @@
 - **The verb that is meant**: "kommt" or "an" in "Der Zug kommt um acht an" shows ankommen, and Save keeps that word. English: "lost" and "left" show lose and leave where they are verbs; "looking for" shows look for.
 - **Stories**: the meaning the word has in this story comes first, other meanings below it.
 - **A word the dictionary does not have** no longer shows another word's meaning: Gesundheitsamt says "Contains: das Amt – office".
-- **Names are said to be names**, and the share of words you know is counted better.
+- **Names are said to be names**, with the word below: Frau Klein, "As a word: klein – small". The share of words you know is counted better.
+- **Words you saved in earlier versions are found again** under their better title (freuen: sich freuen): nothing is saved twice.
+
+**Stories, conversations, phrases**
+- **They open at your own level**, and Back brings you to the same place in the list.
+- **The voice goes on reading** when you switch the screen off, and stops when you pull out the earphones.
+- **A story counts as read when you have read it to its end**, also without the questions. My class shows the stories and conversations you have read.
+- **The questions need reading now**: the right answer is no longer the longest one and stands in another place each time. Tap a word in a question for its meaning.
+- **Conversations**: "I said it right" when the phone heard a line wrongly, and Back asks before a role is lost.
+- **Phrases can be searched** in German, English and Persian: "doctor", "Wohnung", "بلیت".
+- **The text of the day in Learn** is shorter and one you have not read yet.
+- **The Persian of all stories and conversations was read once more** and corrected.
 
 **First start and settings**
 - **The introduction asks first**: which language, your level and the language of the explanations, each question in Persian too, on one screen. Closed too early, it asks again next time.
@@ -38,6 +64,7 @@
 - **Long screenshots can be read**: a whole chat or article, at full size.
 - **Choose lines with your finger**: hold it on a line and draw over the others. "+" and "−" add or remove a line.
 - **Whole sentences are translated**, not single lines; lists stay lists; words are looked up in the language of the page.
+- **Forms of easy words are no longer marked as hard**: liest, regnet, blauen.
 - **Several pictures at once** can be shared to Scan text. Your corrections stay, and Scan asks before they are lost.
 
 ## 2.08 — 2026-12-23

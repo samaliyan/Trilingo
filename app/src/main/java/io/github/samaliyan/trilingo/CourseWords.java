@@ -49,7 +49,9 @@ final class CourseWords {
             + "forschungsstation wintertyp dran ran au tschüs "
             + "näher tagen zeugen angetan narren listen zwecke engen nahen lose rechte tote heilige diamanten lord major "
             + "bist würde würdest würden würdet hätte hättest hätten hättet wäre wärst wären wärt müsste müssten möchte möchtest "
-            + "möchtet mochte mochten gesehen trank getrunken worden");
+            + "möchtet mochte mochten gesehen trank getrunken worden "
+            // said with "sich" nearly always, which a card "freuen: please" would teach wrongly
+            + "freuen");
 
     /** English words of the lists not taught: forms of other words, names, and abbreviations. */
     private static final Set<String> SKIP_EN = set(

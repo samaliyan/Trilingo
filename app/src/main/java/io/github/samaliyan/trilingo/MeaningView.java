@@ -6,9 +6,6 @@ import android.graphics.Bitmap;
 import android.graphics.Typeface;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
-import android.text.TextPaint;
-import android.text.method.LinkMovementMethod;
-import android.text.style.ClickableSpan;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -16,6 +13,7 @@ import android.view.Window;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
+import android.widget.ScrollView;
 import android.widget.TextView;
 
 import java.util.List;
@@ -34,6 +32,9 @@ final class MeaningView {
 
         /** Looks up a word tapped in the meaning (a synonym, a family word), a word of {@code lang} (null: not known). */
         void openWord(String word, Lang lang);
+
+        /** The parts of the word on screen that were opened: they are open when it is drawn again. */
+        java.util.Set<String> opened();
 
         /** The meaning of {@code l} is shown (its related words can join the word family card). */
         default void meaningShown(Lookup l, Meaning m) { }
@@ -55,12 +56,28 @@ final class MeaningView {
         };
     }
 
+    /** The history was cleared: the meanings and pictures of its words go too. */
+    static void forget() {
+        TEXTS.clear();
+        PICTURES.clear();
+        CREDITS.clear();
+    }
+
     private final Activity act;
     private final Ui ui;
     private final Host host;
     private final Voice voice;
     /** The word whose Record button was drawn last ({@code source:word}); null: none yet. */
     private String voiceFor;
+
+    String voiceFor() {
+        return voiceFor;
+    }
+
+    /** The screen was made anew (turned): the learner's recording is still of the word {@code key}. */
+    void keepVoice(String key) {
+        voiceFor = key;
+    }
 
     MeaningView(Activity act, Ui ui, Host host, Voice voice) {
         this.act = act;
@@ -142,6 +159,11 @@ final class MeaningView {
 
     /** The picture of the meaning {@code text} (shown now): from the cache, or looked for. */
     private void loadPicture(Lookup l, String k, Meaning text) {
+        // turned off in Settings: only what the app draws itself (a number, a day, a colour), nothing is asked
+        if (!new Store(act).wordPictures()) {
+            showPicture(l, k, new Meaning(l.source, text.word), shownPicture);
+            return;
+        }
         Meaning cached = PICTURES.get(k);
         // a Pixabay picture's address expires after a day: an old one is looked for again
         if (cached != null && cached.expired(System.currentTimeMillis())) {
@@ -212,7 +234,46 @@ final class MeaningView {
         pictureBox.removeAllViews();
         meaningBox.removeAllViews();
         meaningBox.addView(meaningCard(l, m));
+        textAt = android.os.SystemClock.uptimeMillis();
         host.meaningShown(l, m);
+    }
+
+    /** When the meaning on screen was shown, and how long after it a picture still counts as arriving with it. */
+    private long textAt;
+    private static final long WITH_TEXT = 1500;
+
+    /**
+     * Shows a picture that arrived ({@code card} in {@code box}, above the meaning) without pushing away what is
+     * being read: above the part on screen, the page moves with it; in the upper part of the screen, a while after
+     * the text, it goes below the meaning instead.
+     */
+    private void reveal(View card, LinearLayout box) {
+        ScrollView page = null;
+        for (android.view.ViewParent p = box.getParent(); p instanceof View && page == null; p = p.getParent())
+            if (p instanceof ScrollView) page = (ScrollView) p;
+        ViewGroup column = box.getParent() instanceof ViewGroup ? (ViewGroup) box.getParent() : null;
+        if (page == null || column == null || !box.isLaidOut() || android.os.SystemClock.uptimeMillis() - textAt < WITH_TEXT) {
+            card.setVisibility(View.VISIBLE);
+            return;
+        }
+        android.graphics.Rect at = new android.graphics.Rect();
+        page.offsetDescendantRectToMyCoords(box, at);
+        int y = at.top - page.getScrollY(), before = box.getHeight();
+        if (y < 0) {
+            ScrollView s = page;
+            box.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
+                @Override public void onLayoutChange(View v, int l, int t, int r, int b, int ol, int ot, int or, int ob) {
+                    int more = b - t - before;
+                    if (more <= 0) return;
+                    v.removeOnLayoutChangeListener(this);
+                    s.scrollBy(0, more);                      // (before it is drawn: the text does not move at all)
+                }
+            });
+        } else if (y < page.getHeight() * 2 / 3 && box == shownPicture && shownMeaning != null && shownMeaning.getParent() == column) {
+            column.removeView(box);
+            column.addView(box, column.indexOfChild(shownMeaning) + 1);
+        }
+        card.setVisibility(View.VISIBLE);
     }
 
     /**
@@ -253,7 +314,6 @@ final class MeaningView {
             card.addView(cap);
         }
         TextView credit = ui.text(11, ui.sub, Ui.REGULAR);
-        credit.setText(credit(act, m.imageSource));
         credit.setGravity(Gravity.CENTER);
         credit.setPadding(0, ui.dp(2), 0, 0);
         card.addView(credit);
@@ -264,7 +324,8 @@ final class MeaningView {
         Bitmap cached = Net.cachedBitmap(url);
         if (cached != null) {
             img.setImageBitmap(cached);
-            card.setVisibility(View.VISIBLE);
+            reveal(card, box);
+            showCredit(credit, m.image, m.imageSource);
         } else {
             Net.run(() -> Net.bitmap(url, 700), (b, err) -> {
                 if (b == null) {
@@ -275,10 +336,35 @@ final class MeaningView {
                 }
                 if (act.isFinishing() || act.isDestroyed()) return;
                 img.setImageBitmap(b);
-                card.setVisibility(View.VISIBLE);
+                reveal(card, box);
+                showCredit(credit, m.image, m.imageSource);
             });
         }
-        img.setOnClickListener(v -> zoom(url));
+        img.setOnClickListener(v -> zoom(url, m.image, m.imageSource));
+    }
+
+    /** Author and licence of Commons pictures seen in this run, by address. Main thread only. */
+    private static final Map<String, String> CREDITS = new java.util.LinkedHashMap<String, String>(16, 0.75f, true) {
+        @Override protected boolean removeEldestEntry(Map.Entry<String, String> e) {
+            return size() > 200;
+        }
+    };
+
+    /**
+     * Who the picture {@code image} (a Commons file or an address) from {@code source} is by, in {@code t}: a
+     * Commons picture's author and licence as soon as they are known.
+     */
+    static void showCredit(TextView t, String image, String source) {
+        android.content.Context c = t.getContext();
+        String known = CREDITS.get(image);
+        t.setTag(image);                                       // the view may show another picture by then
+        t.setText(credit(c, known == null ? source : known));
+        if (known != null || PictureCredit.file(image).isEmpty()) return;
+        Net.run(() -> PictureCredit.of(image, source, Net::get), (by, err) -> {
+            if (by == null) return;                            // no answer: the source stays named
+            CREDITS.put(image, by);
+            if (image.equals(t.getTag())) t.setText(credit(c, by));
+        });
     }
 
     /** Who a picture from {@code source} is by, as the picture's licence asks it to be shown. */
@@ -424,7 +510,8 @@ final class MeaningView {
         return w.length() <= n ? w : w.substring(0, n);
     }
 
-    private void zoom(String url) {
+    /** The picture on the whole screen, larger when it comes from Commons, with who it is by; that line opens its page. */
+    private void zoom(String url, String image, String source) {
         Bitmap b = Net.cachedBitmap(url);
         if (b == null || act.isFinishing() || act.isDestroyed()) return;
         Dialog d = new Dialog(act, android.R.style.Theme_Black_NoTitleBar_Fullscreen);
@@ -449,8 +536,40 @@ final class MeaningView {
         big.setContentDescription(act.getString(R.string.close));
         big.setOnClickListener(v -> d.dismiss());
         d.requestWindowFeature(Window.FEATURE_NO_TITLE);
-        d.setContentView(big);
+        LinearLayout all = new LinearLayout(act);
+        all.setOrientation(LinearLayout.VERTICAL);
+        all.setBackgroundColor(0xFF000000);
+        all.addView(big, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
+        TextView credit = ui.text(13, 0xFFFFFFFF, Ui.REGULAR);
+        credit.setGravity(Gravity.CENTER);
+        credit.setMinHeight(ui.dp(48));
+        credit.setPadding(ui.dp(16), ui.dp(8), ui.dp(16), ui.dp(8));
+        showCredit(credit, image, source);
+        String page = PictureCredit.page(image);
+        if (!page.isEmpty()) {
+            credit.setPaintFlags(credit.getPaintFlags() | android.graphics.Paint.UNDERLINE_TEXT_FLAG);
+            credit.setAccessibilityDelegate(new View.AccessibilityDelegate() {
+                @Override public void onInitializeAccessibilityNodeInfo(View v, android.view.accessibility.AccessibilityNodeInfo info) {
+                    super.onInitializeAccessibilityNodeInfo(v, info);
+                    info.setClassName(android.widget.Button.class.getName());
+                    info.addAction(new android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction(
+                            android.view.accessibility.AccessibilityNodeInfo.ACTION_CLICK, act.getString(R.string.picture_page)));
+                }
+            });
+            credit.setOnClickListener(Ui.once(v -> About.open(act, page)));
+        }
+        all.addView(credit, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        // the bars of the system stand over the screen's edges (Android 15 and later draw behind them)
+        all.setOnApplyWindowInsetsListener((v, in) -> {
+            v.setPadding(in.getSystemWindowInsetLeft(), in.getSystemWindowInsetTop(), in.getSystemWindowInsetRight(), in.getSystemWindowInsetBottom());
+            return in;
+        });
+        d.setContentView(all);
         d.show();
+        String large = PictureCredit.large(image);
+        if (!large.isEmpty()) Net.run(() -> Net.bitmap(large, 1280), (more, err) -> {
+            if (more != null && d.isShowing()) big.setImageBitmap(more);
+        });
     }
 
     /** Activity lifecycle callbacks that do nothing, for one that needs only a single event. */
@@ -526,7 +645,7 @@ final class MeaningView {
         LinearLayout senses = new LinearLayout(act);
         senses.setOrientation(LinearLayout.VERTICAL);
         card.addView(senses, full());
-        renderSenses(senses, Meaning.NOTE_ENGLISH.equals(m.note) ? Lang.EN : l.source, m, false);
+        renderSenses(senses, Meaning.NOTE_ENGLISH.equals(m.note) ? Lang.EN : l.source, m, host.opened().contains(ALL_MEANINGS));
 
         chips(card, R.string.collocations, m.collocations, l.source);
         chips(card, R.string.synonyms, m.synonyms, l.source);
@@ -574,6 +693,8 @@ final class MeaningView {
             default: return "";
         }
     }
+
+    private static final String ALL_MEANINGS = "meanings";
 
     private void renderSenses(LinearLayout box, Lang lang, Meaning m, boolean all) {
         box.removeAllViews();
@@ -629,7 +750,10 @@ final class MeaningView {
         if (hidden > 0) {
             TextView more = ui.pill(act.getResources().getQuantityString(R.plurals.more_meanings, hidden, hidden), false);
             more.setMinHeight(ui.dp(48));
-            more.setOnClickListener(v -> renderSenses(box, lang, m, true));
+            more.setOnClickListener(v -> {
+                host.opened().add(ALL_MEANINGS);
+                renderSenses(box, lang, m, true);
+            });
             LinearLayout.LayoutParams mp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             mp.topMargin = ui.dp(12);
             box.addView(more, mp);
@@ -672,18 +796,25 @@ final class MeaningView {
                 if (real) voice.play(m.audio.get(0), any ? () -> host.speak(m.word, l.source) : null);
                 else host.speak(m.word, l.source);
             });
-            listen.setEnabled(any);
+            if (!any && !Speech.starting()) {
+                // no recording and no voice for the language: a tap offers to install one
+                listen.setContentDescription(act.getString(R.string.no_voice, l.source.label));
+                listen.setOnClickListener(v -> Speech.offerVoice(act, l.source));
+            } else listen.setEnabled(any);
             listen.setAlpha(any ? 1f : 0.4f);
             row.addView(listen, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         }
+        // four in one row would cut "My voice" on a narrow phone: two and two, as Examples / Conjugation above
+        boolean four = row.getChildCount() == 2;
+        LinearLayout second = four ? new LinearLayout(act) : row;
         LinearLayout rec = ui.actionTile(Icons.Kind.MIC, act.getString(R.string.record));
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
-        lp.leftMargin = ui.dp(8);
-        row.addView(rec, lp);
+        lp.leftMargin = four ? 0 : ui.dp(8);
+        second.addView(rec, lp);
         LinearLayout mine = ui.actionTile(Icons.Kind.PLAY, act.getString(R.string.my_voice));
         LinearLayout.LayoutParams mp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
         mp.leftMargin = ui.dp(8);
-        row.addView(mine, mp);
+        second.addView(mine, mp);
         Runnable update = () -> {
             boolean on = voice.isRecording();
             ((TextView) rec.getChildAt(1)).setText(on ? R.string.stop : R.string.record);
@@ -696,10 +827,17 @@ final class MeaningView {
         rec.setOnClickListener(v -> voice.toggleRecording());
         mine.setOnClickListener(v -> voice.playMine());
         mine.setContentDescription(act.getString(R.string.my_voice_desc));
-        return row;
+        if (!four) return row;
+        LinearLayout both = new LinearLayout(act);
+        both.setOrientation(LinearLayout.VERTICAL);
+        both.setLayoutParams(rp);
+        both.addView(row, full());
+        LinearLayout.LayoutParams sp = full();
+        sp.topMargin = ui.dp(8);
+        both.addView(second, sp);
+        return both;
     }
 
-    /** "Synonyms: a, b, c" — each word can be tapped to look it up. */
     /**
      * "Related words" by word kind (Luft → Adjective: luftig, luftleer …; Verb: lüften): a word of another kind
      * made from this one, as chips; tap one to look it up.
@@ -742,6 +880,7 @@ final class MeaningView {
         }
     }
 
+    /** "Synonyms", "Opposites", "Common combinations": a chip for each; a tap looks it up. */
     private void chips(LinearLayout card, int label, List<String> words, Lang lang) {
         if (words.isEmpty()) return;
         TextView h = ui.line(13, ui.accent, Ui.MEDIUM);
@@ -749,32 +888,24 @@ final class MeaningView {
         LinearLayout.LayoutParams hp = full();
         hp.topMargin = ui.dp(14);
         card.addView(h, hp);
-        SpannableStringBuilder b = new SpannableStringBuilder();
+        PracticeActivity.Flow row = new PracticeActivity.Flow(act, ui.dp(6));
         for (String w : words) {
-            // word combinations hold commas of their own: set apart by a dot
-            if (b.length() > 0) b.append(label == R.string.collocations ? "  ·  " : lang == Lang.FA ? "، " : ",  ");
-            int start = b.length();
-            b.append(w);
-            b.setSpan(new ClickableSpan() {
-                @Override public void onClick(View v) {
-                    // a shortened list of combinations: its first phrase, not the whole list
-                    host.openWord(Meaning.lookupOf(w), lang);
-                }
-
-                @Override public void updateDrawState(TextPaint ds) {
-                    ds.setColor(ui.accent);
-                    ds.setUnderlineText(ui.plainAccent());        // a link in the text's own colour: underlined
-                }
-            }, start, b.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            TextView c = ui.text(15, ui.text, Ui.MEDIUM);       // (a long combination takes a second line)
+            c.setText(w);
+            c.setGravity(Gravity.CENTER_VERTICAL);
+            c.setMinHeight(ui.dp(48));                          // the smallest reliable touch target; drawn 40dp
+            c.setPadding(ui.dp(14), ui.dp(6), ui.dp(14), ui.dp(6));
+            c.setBackground(ui.touchInset(ui.ripple(ui.outline(ui.surface, ui.line, 20), 20), 4));
+            c.setTextDirection(lang == Lang.FA ? View.TEXT_DIRECTION_RTL : View.TEXT_DIRECTION_LTR);
+            // a shortened list of combinations: its first phrase, not the whole list
+            String open = Meaning.lookupOf(w);
+            c.setContentDescription(act.getString(R.string.suggestion_desc, open));
+            c.setOnClickListener(v -> host.openWord(open, lang));
+            row.addView(c);
         }
-        TextView t = ui.text(16, ui.text, Ui.REGULAR);
-        t.setText(b);
-        t.setLineSpacing(0, 1.35f);
-        t.setMovementMethod(LinkMovementMethod.getInstance());
-        GrammarViews.direction(t, lang);
         LinearLayout.LayoutParams tp = full();
         tp.topMargin = ui.dp(4);
-        card.addView(t, tp);
+        card.addView(row, tp);
     }
 
     private View loadingRow() {

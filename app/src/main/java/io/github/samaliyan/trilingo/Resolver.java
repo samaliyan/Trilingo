@@ -25,7 +25,11 @@ final class Resolver {
         this.deDict = deDict;
         compounds = de == null ? null : new Compounds(de, nouns, deDict);
         if (compounds != null) compounds.setEnglish(enDict);
+        small = new SmallNouns(this);
     }
+
+    /** Which word a German word typed in small letters is (wand: die Wand). */
+    final SmallNouns small;
 
     /** Typed text made ready for translating. */
     static final class Prepared {
@@ -149,9 +153,13 @@ final class Resolver {
             }
         }
         // a German noun typed small that the service reads as another word: the word list writes it only with its
-        // capital (stunden → Stunden, not the verb stunden "to defer"; dinge → Dinge, not dingen "to hire")
-        if ((forced == null || forced == Lang.DE) && !p.corrected && p.split == null && !Text.persian(p.text)) {
-            String c = smallNoun(p.text);
+        // capital (stunden → Stunden, not the verb stunden "to defer"; dinge → Dinge, not dingen "to hire"), or it is
+        // meant rather than the small word (wand: die Wand, not the past of winden; see SmallNouns)
+        if ((forced == null || forced == Lang.DE) && p.split == null && !Text.persian(p.text)) {
+            // ("tag" is English too: for someone not learning German the service says which it is)
+            String c = p.source == Lang.DE || Words.guessLatin(en, de, p.text) == Lang.DE && (learning == Lang.DE || en == null || !en.known(p.text))
+                    ? small.noun(p.text) : null;
+            if (c == null && !p.corrected) c = smallNoun(p.text);
             if (c != null) {
                 p.text = c;
                 p.source = Lang.DE;
@@ -175,7 +183,11 @@ final class Resolver {
         if (forced == null && p.source == null && p.hint != null && !(en != null && en.known(p.text)) && !Names.is(p.text)) p.source = Lang.DE;
         // a word both languages have, read as German by someone learning German (war, Bank): decided here, so
         // the built-in dictionary's instant answer and the service both take it as German
-        if (forced == null && p.source == null && Words.guessLatin(en, de, p.text) == null) p.source = forLearner(p.text);
+        if (forced == null && p.source == null && Words.guessLatin(en, de, p.text) == null) {
+            p.source = forLearner(p.text);
+            String c = p.source == Lang.DE ? small.noun(p.text) : null;
+            if (c != null) p.text = c;
+        }
         return p;
     }
 
@@ -287,13 +299,13 @@ final class Resolver {
 
     /**
      * A German noun typed small that the word list has only with its capital ("stunden": Stunden; "dinge":
-     * Dinge), not as a word of its own (essen, liebe stay); null otherwise, or when it is an English word.
+     * Dinge), not as a word of its own (essen, pinkeln stay); null otherwise, or when it is an English word.
      */
     String smallNoun(String text) {
         if (de == null || nouns == null || text == null) return null;
         String t = Text.clean(text);
         if (t.length() < 3 || t.contains(" ") || !t.equals(t.toLowerCase(Locale.GERMAN)) || !t.matches("[a-zäöüß]+")) return null;
-        if (en != null && en.known(t)) return null;
+        if (en != null && en.known(t) || deDict != null && deDict.exact(t) != null) return null;
         String c = de.canonical(t);
         if (c.equals(t) || !c.equalsIgnoreCase(t) || !Character.isUpperCase(c.charAt(0))) return null;
         for (String v : de.allSameKey(Words.fold(Lang.DE, t))) if (v.equals(t)) return null;
@@ -399,7 +411,10 @@ final class Resolver {
     String suggested(String w, boolean capital) {
         if (w.isEmpty() || Character.isUpperCase(w.charAt(0)) || nouns == null || deDict == null) return w;
         String c = Compounds.capital(w);
-        return nouns.exact(c) != null && deDict.exact(c) != null && (capital || deDict.exact(w) == null) ? c : w;
+        if (!capital && small.noun(w) != null) return c;
+        // (habe, macht: the verb's form, not die Habe, die Macht)
+        return nouns.exact(c) != null && deDict.exact(c) != null
+                && (capital || deDict.exact(w) == null && !(hasKind(deDict.exact(c), "noun") && w.matches("[a-zäöüß]+"))) ? c : w;
     }
 
     /** A German word as it is offered ("Did you mean"), whatever its case: schule is the noun Schule, not a form of schulen. */
@@ -478,6 +493,8 @@ final class Resolver {
      */
     private Lookup smallGerman(Prepared p, boolean anyway, long now) {
         String q = Text.clean(p.text);
+        // read as the noun already (spiel: das Spiel): the verb's meanings still come after the noun's
+        if (p.typed != null && !q.equals(p.typed) && q.equals(small.noun(p.typed)) && smallNoun(p.typed) == null) q = p.typed;
         if (deDict == null || p.source != null && p.source != Lang.DE || !q.matches("[a-zäöüß]{2,}") || q.equals("selbst")) return null;
         Dict.Entry noun = deDict.find(q);
         if (noun == null || !noun.word.equals(Compounds.capital(q))) return null;
@@ -489,19 +506,29 @@ final class Resolver {
         String v = verbReading(q), a = adjectiveBase(q);
         Dict.Entry verb = v == null ? null : deDict.exact(v), adj = a == null ? null : deDict.exact(a);
         if (!hasKind(noun, "noun")) return verb != null || adj != null || !forms(q, Lang.DE).isEmpty() ? null : deDict.lookup(q, now);
-        if (adj != null && (IRREGULAR_DE.containsKey(q) || adj.rank * 2 < noun.rank
-                || nouns != null && nouns.exact(noun.word) != null && nouns.exact(noun.word).plurals.isEmpty() && adj.rank < noun.rank
-                // an adjective with its ending that is a noun as well (alte: die Alte; not junge: der Junge, liebe: die Liebe)
-                // nor süßen, frischen, made of the adjective
-                || verb != null && verb.word.equals(adj.word + "en") && adj.rank < verb.rank && adj.rank < noun.rank
-                || (verb == null || adj.rank < verb.rank) && nouns != null && nouns.exact(noun.word + "r") != null
-                && (adj.rank < noun.rank || q.endsWith("e"))))
-            return formOf(q, adj, noun, "adjective", now);
-        if (verb != null && verbFirst(q, verb, noun)) return formOf(q, verb, noun, "verb", now);
+        String kind = small.kind(q, noun, verb, adj);
+        if (kind.equals("adjective")) return formOf(q, adj, noun, "adjective", now);
+        if (kind.equals("verb")) return formOf(q, verb, noun, "verb", now);
         Lookup l = deDict.lookup(noun.word, now);
         if (l != null && verb != null) l = Dict.joined(l, verb, "verb", false, "");
         if (l != null && adj != null) l = Dict.joined(l, adj, "adjective", false, "");
         return l;
+    }
+
+    /**
+     * Whether a small word that is also a noun of the dictionary is a form of the adjective {@code adj} or of the verb
+     * {@code verb} (null: of none) rather than the noun: what the letters and the ranks say (see {@link SmallNouns}).
+     */
+    String kindOfSmall(String q, Dict.Entry noun, Dict.Entry verb, Dict.Entry adj) {
+        if (adj != null && (IRREGULAR_DE.containsKey(q) || adj.rank * 2 < noun.rank
+                || nouns != null && nouns.exact(noun.word) != null && nouns.exact(noun.word).plurals.isEmpty() && adj.rank < noun.rank
+                // an adjective with its ending that is a noun as well (alte: die Alte; not junge: der Junge, liebe: die Liebe)
+                // nor süßen, frischen, made of the adjective (but die Wache is no form of wach)
+                || verb != null && verb.word.equals(adj.word + "en") && !q.equals("wache") && adj.rank < verb.rank && adj.rank < noun.rank
+                || (verb == null || adj.rank < verb.rank) && nouns != null && nouns.exact(noun.word + "r") != null
+                && (adj.rank < noun.rank || q.endsWith("e"))))
+            return "adjective";
+        return verb != null && verbFirst(q, verb, noun) ? "verb" : "noun";
     }
 
     /** {@link #nounFirst(String)} as an answer: the noun (Fragen: die Frage), then the small word (fragen). */
@@ -592,7 +619,7 @@ final class Resolver {
      * The verb of the dictionary a small German word is really a form of: one whose table has it (macht, kauftest),
      * or an order without its ending (spiel, frag). Not a word that only ends like one (bett is no form of beten).
      */
-    private String verbReading(String word) {
+    String verbReading(String word) {
         String q = Text.clean(word);
         if (deDict == null || !q.matches("[a-zäöüß]{2,}")) return null;
         String known = GermanVerbs.knownLemma(q);
@@ -641,9 +668,13 @@ final class Resolver {
         return d != null ? d : base(q, english ? Lang.DE : Lang.EN, now);
     }
 
+    /** Verbs nearly always said with "sich", which have an entry without it too (Das freut mich): freut → sich freuen. */
+    private static final java.util.Set<String> MOSTLY_SELF = set("freuen");
+
     private Lookup base(String q, Lang l, long now) {
         for (String b : q.contains(" ") ? phraseForms(q, l) : forms(q, l)) {
             if (b.equalsIgnoreCase(q)) continue;
+            if (l == Lang.DE && MOSTLY_SELF.contains(b) && deDict != null && deDict.exact("sich " + b) != null) b = "sich " + b;
             Lookup d = l == Lang.FA ? Dict.persian(b, enDict, deDict, now) : Dict.choose(b, l, true, now, enDict, deDict, en, de);
             if (d == null && l == Lang.EN && phrasal != null) d = phrasal.lookup(b, now);
             if (d != null && d.source == l) return d;
@@ -828,7 +859,10 @@ final class Resolver {
 
     // ------------------------------------------------------------------ dictionary forms
 
-    /** "tisch" → "Tisch": the case the word list (or the noun list) writes. */
+    /**
+     * "tisch" → "Tisch": the case the word list (or the noun list) writes. A small word of the dictionary stays small
+     * (leidtun is no Leidtun, haltbar no Bar), unless its noun is what is meant (ei → Ei, see {@link SmallNouns}).
+     */
     String germanCase(String word) {
         String w = Text.clean(word);
         if (w.isEmpty() || w.contains(" ")) return w;
@@ -836,9 +870,28 @@ final class Resolver {
         // way (Schale, not "schale" of schal; Weise, not weise; Schloss, not "schloss" of schließen)
         if (Character.isUpperCase(w.charAt(0)) && (nouns != null && nouns.exact(w) != null
                 || deDict != null && deDict.find(w) != null && deDict.find(w).word.equals(w))) return w;
+        if (deDict != null && deDict.exact(w) != null && (SameLetters.two(w) || small.noun(w) == null)) return w;
         if (de != null && de.known(w)) return de.canonical(w);
-        if (nouns != null && Character.isLowerCase(w.charAt(0)) && nouns.lookup(w) != null) return Compounds.capital(w);
-        return w;
+        if (nouns == null || !Character.isLowerCase(w.charAt(0)) || nouns.lookup(w) == null) return w;
+        String c = Compounds.capital(w);
+        if (nouns.exact(c) != null) return c;
+        // only its end is a noun (balkonstuhl: Balkonstuhl): an adjective or a verb may end like one (industriell: die
+        // Elle, haltbar: die Bar, fettarm: der Arm, wiederverwenden)
+        if (w.matches(".+(iell|atisch)") || ableTo(w)) return w;
+        Compounds.Split s = compounds == null ? null : compounds.split(w);
+        if (s != null && !s.corrected) {
+            // (plants of the balcony, though pflanzen is a verb too: a verb's first part is no noun)
+            boolean plural = GermanVerbs.isInfinitive(w) && nouns.exact(Compounds.capital(s.parts.get(0).base)) != null;
+            return Character.isLowerCase(s.word.charAt(0)) && !plural ? w : c;
+        }
+        return GermanVerbs.isInfinitive(w) || w.matches(".+(haft|los|sam|weise)") ? w : c;
+    }
+
+    /** An adjective in -bar made of a verb: haltbar (halten), unhaltbar, wiederverwendbar; not Minibar. */
+    private boolean ableTo(String w) {
+        if (!w.endsWith("bar") || w.length() < 6) return false;
+        String verb = w.substring(w.startsWith("un") ? 2 : 0, w.length() - 3) + "en";
+        return GermanVerbs.isInfinitive(verb) && !verb.endsWith("ien") || de != null && de.known(verb);
     }
 
     private static final String[] SEPARABLE = {"zusammen", "kennen", "zurück", "weiter", "wieder", "heraus", "hinaus", "herum", "fest",
@@ -1471,7 +1524,7 @@ final class Resolver {
         return e != null && e.word.equals(w) && hasKind(e, "verb") || GermanVerbs.isIrregular(w);
     }
 
-    private static boolean hasKind(Dict.Entry e, String kind) {
+    static boolean hasKind(Dict.Entry e, String kind) {
         for (List<Lookup.Sense> ss : e.targets.values()) for (Lookup.Sense x : ss) if (kind.equals(x.pos)) return true;
         return false;
     }

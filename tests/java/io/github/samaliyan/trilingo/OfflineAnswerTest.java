@@ -28,6 +28,7 @@ public final class OfflineAnswerTest {
         forms();
         lastPart();
         phrases();
+        everydayWords();
         spokenPersian();
         persianEndings();
         closest();
@@ -81,6 +82,40 @@ public final class OfflineAnswerTest {
         eq("arm", first(now("Arm", null), Lang.EN), "Arm is the noun");
         eq("kaufen", now("kauftest", null) == null ? null : now("kauftest", null).baseForm, "kauftest is no Kauf + Test");
         eq("oneself", first(now("selbst", null), Lang.EN), "selbst is the pronoun, no Selbst");
+    }
+
+    /** Words of letters, the flat and work that had no entry, each with its first meaning in both directions. */
+    private static void everydayWords() {
+        String[][] words = {{"Filiale", "branch", "شعبه"}, {"Beleg", "receipt", "رسید"}, {"Warteliste", "waiting list", "لیست انتظار"}, {"immer noch", "still", "هنوز"},
+                {"am liebsten", "most of all", "بیشتر از همه"}, {"montags", "on Mondays", "دوشنبه‌ها"}, {"mitten", "in the middle", "در وسط"}, {"falls", "if", "اگر"},
+                {"aufrufen", "call", "صدا زدن"}, {"ablaufen", "expire", "منقضی شدن"}, {"zurückzahlen", "pay back", "پس دادن"}, {"möchte", "would like", "خواستن"}};
+        for (String[] x : words) {
+            Lookup l = now(x[0], Lang.DE);
+            eq(x[0] + "|" + x[1] + "|" + x[2], word(l) + "|" + first(l, Lang.EN) + "|" + first(l, Lang.FA), "German " + x[0]);
+        }
+        String[][] english = {{"there is", "es gibt", "هست"}, {"o'clock", "Uhr", "ساعت"}, {"you've", "du hast", "تو داری"}, {"locker", "Schließfach", "کمد قفل‌دار"},
+                {"part-time", "in Teilzeit", "پاره‌وقت"}, {"X-ray", "Röntgenbild", "عکس رادیولوژی"}, {"be used to", "gewohnt sein", "عادت داشتن"}, {"renew", "verlängern", "تمدید کردن"}};
+        for (String[] x : english) {
+            Lookup l = now(x[0], Lang.EN);
+            eq(x[0] + "|" + x[1] + "|" + x[2], word(l) + "|" + first(l, Lang.DE) + "|" + first(l, Lang.FA), "English " + x[0]);
+        }
+        // a word with several translations keeps its most common one from the Persian side too
+        String[][] persian = {{"ستون", "Säule"}, {"خوشحال شدن", "sich freuen"}, {"شعبه", "Filiale"}, {"عادت داشتن", "gewohnt sein"}, {"پردازش", "Verarbeitung"},
+                // each Persian word goes with the first German one of its entry, so an entry has only those that fit it
+                {"مراقب", "wachsam"}, {"مراقب بیمار", "Pflegekraft"}, {"روبه‌راه", "okay"}, {"خوشحال کردن", "erfreuen"}, {"نگهبانی دادن", "bewachen"},
+                {"بیدار بودن", "wachen"}, {"پیش رفتن", "vorrücken"}, {"کپک", "Schimmel"}, {"قرص مکیدنی", "Lutschtablette"}, {"عکس رادیولوژی", "Röntgenbild"},
+                {"در طول روز", "tagsüber"}, {"بیرون آمدن", "herauskommen"}, {"جزو قیمت", "inbegriffen"}, {"پرستار", "Krankenschwester"}};
+        for (String[] x : persian) eq(x[1], first(now(x[0], Lang.FA), Lang.DE), "Persian " + x[0]);
+        // a meaning that no entry has as its own is not answered with a near word (a rhombus is no cough sweet)
+        for (String w : new String[]{"لوزی", "اسب سفید", "به پایان رسیدن", "روزها", "اشعه‌ی ایکس", "استعلام کردن", "معلوم شدن", "شامل",
+                "ناگهان باز شدن", "پرداخت معوقه", "غیرمعمول"}) {
+            Lookup l = now(w, Lang.FA);
+            String de = first(l, Lang.DE);
+            ok(de == null || !"Lutschtablette Schimmel ablaufen tagsüber Röntgenbild abfragen herauskommen inbegriffen aufspringen Nachzahlung ungewohnt".contains(de), w + " is not " + de);
+        }
+        eq("be dropped", first(now("حذف شدن", Lang.FA), Lang.EN), "wegfallen, with the English that means it");
+        ok(kinds(now("wache", null)).startsWith("noun"), "wache is die Wache, no form of wach");
+        ok(first(now("abnehmen", Lang.DE), Lang.EN).equals("lose weight"), "abnehmen: the first meaning stays");
     }
 
     /** English words with a capital stay English, German nouns with theirs are the noun first. */

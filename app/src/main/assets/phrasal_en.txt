@@ -30,6 +30,7 @@ check in|register at a hotel or airport|einchecken, sich anmelden|پذیرش ش�
 check out|leave a hotel; look at|auschecken, sich ansehen|تسویه کردن هتل, نگاه کردن
 cheer up|become happier; make happier|aufheitern, Mut fassen|روحیه گرفتن, خوشحال کردن
 clean up|make clean and tidy|aufräumen, sauber machen|تمیز کردن, مرتب کردن
+close down|stop business for good|schließen, dichtmachen|تعطیل کردن
 come across|find by chance; seem|zufällig finden, wirken|اتفاقی پیدا کردن, به نظر رسیدن
 come along|go with someone; make progress|mitkommen, vorankommen|همراه آمدن, پیش رفتن
 come back|return|zurückkommen|برگشتن
@@ -43,6 +44,7 @@ come up with|think of (an idea)|sich ausdenken, einfallen|به فکر رسیدن
 count on|depend on|zählen auf, sich verlassen auf|حساب کردن روی کسی
 cross out|draw a line through|durchstreichen|خط زدن
 cut back|reduce|kürzen, einschränken|کم کردن
+cut down|reduce; make (a tree) fall|reduzieren, fällen|کم کردن, قطع کردن درخت
 cut down on|reduce (an amount)|reduzieren, einschränken|کم کردن
 cut off|disconnect; stop the supply of|abschneiden, unterbrechen|قطع کردن, بریدن
 cut out|remove; stop doing|ausschneiden, weglassen|بریدن, کنار گذاشتن
@@ -79,6 +81,7 @@ get in|enter (a car); arrive|einsteigen, ankommen|سوار شدن, رسیدن
 get married|become husband and wife|heiraten|ازدواج کردن
 get off|leave (a bus, train)|aussteigen|پیاده شدن
 get on|enter (a bus, train); have a good relationship|einsteigen, sich verstehen|سوار شدن, با هم خوب بودن
+get on with|have a good relationship with; continue|sich verstehen mit, weitermachen mit|با کسی خوب بودن, ادامه دادن
 get out|leave|hinausgehen, aussteigen|بیرون رفتن
 get over|recover from|hinwegkommen über, überwinden|پشت سر گذاشتن, فراموش کردن
 get rid of|throw away; remove|loswerden|از شر چیزی خلاص شدن, دور انداختن
@@ -194,6 +197,7 @@ take over|take control|übernehmen|به دست گرفتن, تحویل گرفتن
 take up|start (a hobby); occupy (space or time)|anfangen mit, einnehmen|شروع کردن, جا گرفتن
 talk over|discuss|besprechen|درباره‌ی چیزی صحبت کردن
 tear up|rip into pieces|zerreißen|پاره کردن
+tell off|speak angrily to|ausschimpfen|دعوا کردن, سرزنش کردن
 think about|consider|nachdenken über, denken an|فکر کردن به
 think over|consider carefully|überdenken, überlegen|خوب فکر کردن
 throw away|put in the rubbish|wegwerfen|دور انداختن

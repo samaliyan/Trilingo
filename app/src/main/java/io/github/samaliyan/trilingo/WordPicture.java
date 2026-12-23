@@ -307,9 +307,9 @@ final class WordPicture {
     /** The words whose picture is being looked for now. Main thread only. */
     private static final java.util.Set<String> LOADING = new java.util.HashSet<>();
 
-    /** Gives a word's picture on the main thread: the bitmap and its source. */
+    /** Gives a word's picture on the main thread: the bitmap, its address and its source. */
     interface Shown {
-        void shown(Bitmap b, String source);
+        void shown(Bitmap b, String url, String source);
     }
 
     /**
@@ -333,7 +333,7 @@ final class WordPicture {
             if (seen.none()) return;
             Bitmap b = Net.cachedBitmap(seen.address);
             if (b != null) {
-                shown.shown(b, seen.source);
+                shown.shown(b, seen.address, seen.source);
                 return;
             }
         }
@@ -370,7 +370,7 @@ final class WordPicture {
             // kept (a new search's answer; the kept address downloaded again keeps its time), unless Clear history
             // came while looking
             if (gen == GEN.get() && !r[1].equals(keptUrl)) rememberKey(key, r);
-            if (r[0] != null) shown.shown((Bitmap) r[0], (String) r[2]);
+            if (r[0] != null) shown.shown((Bitmap) r[0], (String) r[1], (String) r[2]);
         });
     }
 }

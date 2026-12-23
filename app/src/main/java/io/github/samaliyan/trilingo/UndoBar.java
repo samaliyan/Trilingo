@@ -108,7 +108,7 @@ final class UndoBar {
         message = ui.line(14, ui.dark ? 0xFF12161C : 0xFFF2F4F7, Ui.REGULAR);
         message.setId(R.id.undo_text);
         bar.addView(message, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-        TextView undo = ui.text(14, ui.dark ? 0xFF2563EB : 0xFF7AB0FF, Ui.MEDIUM);
+        TextView undo = ui.text(14, ui.dark ? 0xFF1D4ED8 : 0xFF7AB0FF, Ui.MEDIUM);
         undo.setText(R.string.undo);
         undo.setId(R.id.undo_button);
         undo.setGravity(Gravity.CENTER);

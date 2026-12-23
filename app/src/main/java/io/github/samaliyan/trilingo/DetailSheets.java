@@ -107,6 +107,38 @@ final class DetailSheets {
         return Lexicon.germanCase(word);
     }
 
+    /** The panels of a word, by name. */
+    static final String EXAMPLES = "examples", CONJUGATION = "conjugation", FAMILIES = "families";
+    /** The panel opened last, its tab and its sheet; the tab the next one starts with (null: its first). */
+    private String panelName;
+    private Lang panelTab, startTab;
+    private Sheet panelSheet;
+
+    /** The panel on screen, or null: opened again after a turn. */
+    String openPanel() {
+        return panelSheet != null && panelSheet.isShowing() ? panelName : null;
+    }
+
+    Lang openTab() {
+        return panelTab;
+    }
+
+    /** The next panel starts with the tab of {@code l}, when it has one. */
+    void startWith(Lang l) {
+        startTab = l;
+    }
+
+    private void opening(String name) {
+        panelName = name;
+        panelSheet = null;
+    }
+
+    private int start(List<Lang> tabs) {
+        int i = tabs.indexOf(startTab);
+        startTab = null;
+        return Math.max(0, i);
+    }
+
     boolean hasExamples(Lookup l) {
         return !exampleWords(l).isEmpty();
     }
@@ -127,16 +159,19 @@ final class DetailSheets {
      * for a German word too.
      */
     void showExamples(Lookup l) {
+        opening(EXAMPLES);
         Map<Lang, String> words = exampleWords(l);
         if (words.isEmpty()) return;
         List<Lang> langs = new ArrayList<>(words.keySet());
         List<String> ws = new ArrayList<>(words.values());
         Sheet sheet = new Sheet(act, ui, act.getString(R.string.examples), langs.size() == 1 ? ws.get(0) : null);
-        selectExampleTab(sheet, l, langs, ws, 0);
+        selectExampleTab(sheet, l, langs, ws, start(langs));
         sheet.show();
+        panelSheet = sheet;
     }
 
     private void selectExampleTab(Sheet sheet, Lookup l, List<Lang> langs, List<String> ws, int index) {
+        panelTab = langs.get(index);
         sheet.top.removeAllViews();
         if (langs.size() > 1) sheet.top.addView(tabBar(langs, ws, index, i -> selectExampleTab(sheet, l, langs, ws, i)));
         sheet.scroll.scrollTo(0, 0);
@@ -345,11 +380,7 @@ final class DetailSheets {
             sp.topMargin = ui.dp(6);
             row.addView(s, sp);
             if (host.canSpeak(src)) {
-                ImageButton say = ui.iconButton(Icons.Kind.SPEAK, ui.sub, act.getString(R.string.speak_lang, src.label));
-                say.setOnClickListener(v -> host.speak(e.text, src));
-                // a 48 dp touch target, its icon as large as before (20 dp)
-                say.setPadding(ui.dp(14), ui.dp(14), ui.dp(14), ui.dp(14));
-                row.addView(say, ui.speakParams());
+                row.addView(ui.speakButton(e.text, src, act.getString(R.string.speak_lang, src.label), null), ui.speakParams());
             } else {
                 row.setPadding(0, 0, ui.dp(10), 0);
             }
@@ -458,13 +489,16 @@ final class DetailSheets {
                 if (pool[0] != null) pool[0].shutdownNow();
             }
         });
-        selectFamilyTab(sheet, families, langs, base, 0, open, pool);
+        opening(FAMILIES);
+        selectFamilyTab(sheet, families, langs, base, start(langs), open, pool);
         sheet.show();
+        panelSheet = sheet;
     }
 
     private void selectFamilyTab(Sheet sheet, Map<Lang, List<Phrasal.Entry>> families, List<Lang> langs, List<String> base,
                                  int index, java.util.function.BiConsumer<String, Lang> open,
                                  java.util.concurrent.ExecutorService[] pool) {
+        panelTab = langs.get(index);
         sheet.top.removeAllViews();
         if (langs.size() > 1) sheet.top.addView(tabBar(langs, base, index, i -> selectFamilyTab(sheet, families, langs, base, i, open, pool)));
         Lang lang = langs.get(index);
@@ -506,13 +540,14 @@ final class DetailSheets {
             LinearLayout.LayoutParams fp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             fp.topMargin = ui.dp(2);
             row.addView(fa, fp);
-            row.setContentDescription(e.verb);
+            row.setTag(e.verb);
             row.setOnClickListener(v -> {
                 sheet.dialog.dismiss();
                 open.accept(e.verb, lang);
             });
             card.addView(row);
             rows.add(new TextView[]{meaning, fa});
+            describe(rows.get(rows.size() - 1));
         }
         sheet.body.addView(card);
 
@@ -537,6 +572,7 @@ final class DetailSheets {
                     // no answer: the meaning known without one, rather than none
                     act.runOnUiThread(() -> {
                         if (views[0].getText().length() > 0) views[0].setVisibility(View.VISIBLE);
+                        describe(views);
                     });
                     return;
                 }
@@ -579,6 +615,15 @@ final class DetailSheets {
         }
         // the answer has none of the languages shown: the meaning known without it, rather than none
         if (views[1].getVisibility() != View.VISIBLE && views[0].getText().length() > 0) views[0].setVisibility(View.VISIBLE);
+        describe(views);
+    }
+
+    /** A screen reader reads the verb of the row with the meanings it shows. */
+    private static void describe(TextView[] views) {
+        View row = (View) views[0].getParent();
+        StringBuilder b = new StringBuilder((String) row.getTag());
+        for (TextView t : views) if (t.getVisibility() == View.VISIBLE && t.getText().length() > 0) b.append(". ").append(t.getText());
+        row.setContentDescription(b);
     }
 
     // ------------------------------------------------------------------ Conjugation
@@ -635,6 +680,7 @@ final class DetailSheets {
                 tab.setOnClickListener(v -> {
                     if (index == selected) return;
                     selected = index;
+                    panelTab = tables.get(selected).lang;
                     rebuildTabs();
                     renderTable(sheet, tables.get(selected), tables.size() == 1);
                     sheet.scroll.scrollTo(0, 0);
@@ -660,10 +706,15 @@ final class DetailSheets {
             if (c != null) panel.add(c, order);
         }
         if (panel.tables.isEmpty()) return;
-        panel.selected = 0;
+        opening(CONJUGATION);
+        List<Lang> there = new ArrayList<>();
+        for (Conjugation c : panel.tables) there.add(c.lang);
+        panel.selected = start(there);
+        panelTab = there.get(panel.selected);
         panel.rebuildTabs();
-        renderTable(sheet, panel.tables.get(0), panel.tables.size() == 1);
+        renderTable(sheet, panel.tables.get(panel.selected), panel.tables.size() == 1);
         sheet.show();
+        panelSheet = sheet;
 
         if (panel.tables.size() >= 3) return;
         // A missing language (e.g. Persian, when the translation was the conjugated "دارند") is found by

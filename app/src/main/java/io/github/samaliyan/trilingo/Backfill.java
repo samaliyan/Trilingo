@@ -46,6 +46,7 @@ final class Backfill {
             Notebook.Card now = l == null ? null : nb.get(l, f[1]);
             if (now == null || !now.back.isEmpty() || f[2] == null || f[2].isEmpty()) continue;
             now.back = f[2];
+            now.paged = true;                       // (the meaning its page shows)
             changed = true;
         }
         return changed;

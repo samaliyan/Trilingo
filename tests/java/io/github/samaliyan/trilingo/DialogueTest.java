@@ -42,6 +42,7 @@ public final class DialogueTest {
         }
         parser();
         best();
+        said();
         checker();
         content();
         System.out.println(checks + " checks, " + failures + " failures");
@@ -121,6 +122,24 @@ public final class DialogueTest {
         eq(2, Dialogues.about(all, "At the doctor's").size(), "about a situation (any case)");
         eq(0, Dialogues.about(all, "").size(), "no situation: none");
         eq("doc-b", Dialogues.byId(all, "doc-b").id, "by id");
+    }
+
+    /** What Back asks about, and what is left of a try: "I said it" (no score) counts as said. */
+    static void said() {
+        int[] s = {Dialogues.NONE, Dialogues.NONE};
+        ok(!Dialogues.begun(s), "nothing said yet");
+        s[0] = Dialogues.said(s[0]);
+        ok(Dialogues.begun(s), "one line said without a score: Back asks before the role is dropped");
+        eq(55, Dialogues.said(55), "a try scored before stays");
+        eq(Dialogues.SAID, Dialogues.saidRight(40), "said right, badly heard: no score");
+        eq(90, Dialogues.saidRight(90), "a good first try stays after a worse second one");
+        eq(Dialogues.SAID, Dialogues.saidRight(Dialogues.NONE), "not scored");
+        // the words to look for it with may be there or not
+        List<String> l = sample();
+        eq("", Dialogues.parse(l).dialogues.get(0).words, "a header without the words, as before");
+        l.set(1, l.get(1) + " | Arzt, clinic");
+        eq("Arzt, clinic", Dialogues.parse(l).dialogues.get(0).words, "with them");
+        eq("At the doctor's", Dialogues.parse(l).dialogues.get(0).situation, "the situation");
     }
 
     static void best() {

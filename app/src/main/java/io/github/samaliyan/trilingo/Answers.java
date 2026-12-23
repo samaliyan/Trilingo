@@ -42,6 +42,11 @@ final class Answers {
         return a.equals(b) || kept.source != Lang.DE || a.contains(" ") || germanCase.apply(a).equals(germanCase.apply(b));
     }
 
+    /** One word, whatever its capital (haus, Haus), and not two with the same letters (rücken, der Rücken). */
+    static boolean sameLetters(String a, String b) {
+        return SameLetters.key(Lang.DE, a).equals(SameLetters.key(Lang.DE, b));
+    }
+
     /**
      * The answer Recent keeps for the word looked up now, or null: under the word as it is shown, else as an older
      * version kept it, with its article or mark ({@code typed}: "the dog", "Hilfe!").

@@ -188,7 +188,7 @@ wieso	en=adverb:why	fa=adverb:چرا
 Sir	en=noun:sir	fa=noun:قربان,آقا
 Selbst	en=noun:self	fa=noun:خود
 selbst	en=pronoun:oneself,myself;adverb:even	fa=pronoun:خود,خودم;adverb:حتی
-möchte	en=verb:would like,want,like	fa=verb:می‌خواهم
+möchte	en=verb:would like,want,like	fa=verb:خواستن,میل داشتن
 ohne	en=preposition:without;conjunction:without	fa=preposition:بدون,بی
 her	en=adverb:here,ago	fa=adverb:به اینجا,پیش
 helfen	en=verb:help	fa=verb:کمک کردن
@@ -445,6 +445,7 @@ Typ	en=noun:guy,type	fa=noun:یارو,نوع,تیپ
 schlafen	en=verb:sleep	fa=verb:خوابیدن
 euer	en=pronoun:your	fa=pronoun:مال شما
 Gesicht	en=noun:face	fa=noun:صورت,چهره
+falls	en=conjunction:if,in case	fa=conjunction:اگر,در صورتی که
 bloß	en=adverb:only,just;adjective:bare	fa=adverb:فقط;adjective:برهنه
 unten	en=adverb:below,downstairs,down	fa=adverb:پایین,طبقه‌ی پایین
 Teil	en=noun:part,piece,portion	fa=noun:بخش,قسمت
@@ -931,6 +932,7 @@ witzig	en=adjective:funny,witty	fa=adjective:بامزه,خنده‌دار
 zerstört	en=adjective:destroyed	fa=adjective:ویران
 übrigens	en=adverb:by the way,incidentally	fa=adverb:راستی,در ضمن,ضمناً
 heim	en=adverb:home	fa=adverb:به خانه
+namens	en=adverb:by the name of,named	fa=adverb:به نام,به اسم
 geliebt	en=adjective:beloved,dear	fa=adjective:محبوب,عزیز
 gehören	en=verb:belong to	fa=verb:متعلق بودن,مال کسی بودن
 Blick	en=noun:look,view,glance	fa=noun:نگاه,منظره
@@ -1096,6 +1098,7 @@ daher	en=adverb:therefore,from there	fa=adverb:بنابراین,به همین د
 zufällig	en=adjective:random,accidental;adverb:by chance	fa=adjective:تصادفی,شانسی;adverb:اتفاقی
 Dorf	en=noun:village	fa=noun:روستا,ده
 bewegt	en=adjective:moved,eventful	fa=adjective:متأثر,پرماجرا
+mitten	en=adverb:in the middle,right in the middle	fa=adverb:در وسط,درست وسط
 Feind	en=noun:enemy,foe	fa=noun:دشمن
 einverstanden	en=adjective:agreed,in agreement	fa=adjective:موافق,راضی
 bauen	en=verb:build	fa=verb:ساختن,احداث کردن
@@ -1157,6 +1160,7 @@ Frühstück	en=noun:breakfast	fa=noun:صبحانه
 Meter	en=noun:meter,metre	fa=noun:متر
 aufpassen	en=verb:pay attention,look after,be careful	fa=verb:دقت کردن,مراقب بودن,توجه کردن
 dessen	en=pronoun:whose	fa=pronoun:که … ش,مال او
+freuen	en=verb:please,make happy,be glad	fa=verb:باعث خوشحالی شدن,خوشحال شدن
 Engel	en=noun:angel	fa=noun:فرشته
 offenbar	en=adverb:apparently,evidently;adjective:obvious	fa=adverb:ظاهراً;adjective:آشکار
 Gelegenheit	en=noun:opportunity,chance,occasion	fa=noun:فرصت,موقعیت
@@ -1424,6 +1428,7 @@ Schweigen	en=noun:silence	fa=noun:سکوت
 schweigen	en=verb:be silent,say nothing	fa=verb:سکوت کردن,ساکت بودن
 Krankheit	en=noun:illness,disease	fa=noun:بیماری
 Schatten	en=noun:shadow,shade	fa=noun:سایه
+wachen	en=verb:be awake,keep watch	fa=verb:بیدار بودن
 Tatsache	en=noun:fact	fa=noun:واقعیت,حقیقت
 Stock	en=noun:floor,stick	fa=noun:طبقه‌ی ساختمان,چوب‌دستی,عصا
 hingehen	en=verb:go there,go	fa=verb:به آنجا رفتن
@@ -1844,6 +1849,7 @@ Klang	en=noun:sound,tone	fa=noun:صدا,طنین
 Internet	en=noun:Internet	fa=noun:اینترنت
 aufregend	en=adjective:exciting	fa=adjective:هیجان‌انگیز
 Politik	en=noun:politics,policy	fa=noun:سیاست
+zurecht	en=adverb:right,in order	fa=adverb:درست
 Besitz	en=noun:possession,property	fa=noun:دارایی,مالکیت
 irren	en=verb:be wrong,wander	fa=verb:اشتباه کردن,سرگردان بودن
 Kommando	en=noun:command	fa=noun:فرمان,دستور
@@ -2470,7 +2476,7 @@ Abstand	en=noun:distance,gap	fa=noun:فاصله
 Bewusstsein	en=noun:consciousness,awareness	fa=noun:آگاهی,هوشیاری
 Nation	en=noun:nation	fa=noun:ملت
 Treffer	en=noun:hit,goal	fa=noun:اصابت به هدف,گل فوتبال
-abnehmen	en=verb:lose weight,take off,decrease	fa=verb:لاغر شدن,برداشتن,کم شدن
+abnehmen	en=verb:lose weight,take off,decrease,pick up the phone	fa=verb:لاغر شدن,برداشتن,کم شدن,تلفن را جواب دادن
 Tempel	en=noun:temple	fa=noun:معبد,پرستشگاه
 vergiftet	en=adjective:poisoned	fa=adjective:مسموم
 Kunde	en=noun:customer,client	fa=noun:مشتری,خریدار
@@ -3432,6 +3438,7 @@ Schrecken	en=noun:fear,horror,terror	fa=noun:وحشت,ترس
 schrecken	en=verb:frighten	fa=verb:ترساندن
 Stall	en=noun:stable,stall,barn	fa=noun:اصطبل,طویله
 quitt	en=adjective:even	fa=adjective:بی‌حساب
+schulen	en=verb:train	fa=verb:آموزش دادن
 Geschäftsmann	en=noun:businessman	fa=noun:تاجر,بازرگان
 Champion	en=noun:champion	fa=noun:قهرمان
 unverständlich	en=adjective:incomprehensible,unintelligible	fa=adjective:غیرقابل‌فهم
@@ -3615,6 +3622,7 @@ Kurzer	en=noun:shot,short circuit	fa=noun:یک پیک مشروب,اتصال کو
 Schirm	en=noun:umbrella,screen	fa=noun:چتر,صفحه‌ی نمایش
 Charme	en=noun:charm	fa=noun:جذابیت,دلربایی
 vorlesen	en=verb:read out,read aloud	fa=verb:با صدای بلند خواندن,برای کسی خواندن
+mitfahren	en=verb:ride along,go along	fa=verb:با ماشین همراه کسی رفتن,همراه رفتن
 anzeigen	en=verb:show,display,report	fa=verb:نشان دادن,گزارش دادن,شکایت کردن
 empfindlich	en=adjective:sensitive,susceptible,thin-skinned,tender	fa=adjective:حساس
 parken	en=verb:park	fa=verb:پارک کردن
@@ -3883,6 +3891,7 @@ Gestank	en=noun:stench	fa=noun:بوی بد,بوی گند
 Truthahn	en=noun:turkey	fa=noun:بوقلمون
 gefüllt	en=adjective:filled	fa=adjective:پرشده,پر
 bereithalten	en=verb:keep ready,have available	fa=verb:آماده نگه داشتن
+tagsüber	en=adverb:during the day,in the daytime	fa=adverb:در طول روز
 feucht	en=adjective:wet,damp,moist	fa=adjective:مرطوب,نمناک,خیس
 Jeans	en=noun:jeans	fa=noun:شلوار جین,شلوار لی
 Befragung	en=noun:questioning,interrogation,survey	fa=noun:پرس‌وجو,نظرسنجی,بازجویی
@@ -4140,6 +4149,7 @@ Autogramm	en=noun:autograph	fa=noun:امضای یادگاری
 Kompanie	en=noun:company (military)	fa=noun:گروهان
 Casino	en=noun:casino	fa=noun:کازینو
 Einbrecher	en=noun:burglar	fa=noun:سارق,دزد
+stehenbleiben	en=verb:stop,stand still	fa=verb:ایستادن,توقف کردن
 Flüssigkeit	en=noun:liquid,fluid	fa=noun:مایع,مایعات
 erraten	en=verb:guess	fa=verb:حدس زدن
 Vorsprung	en=noun:lead,protrusion	fa=noun:برتری,جلو بودن,برآمدگی
@@ -4320,6 +4330,7 @@ Drache	en=noun:dragon	fa=noun:اژدها
 deuten	en=verb:interpret,point	fa=verb:تعبیر کردن,اشاره کردن
 Bildung	en=noun:education,formation,culture	fa=noun:تحصیلات,آموزش,فرهیختگی,تشکیل
 Sang	en=noun:song	fa=noun:آواز,ترانه
+hinbringen	en=verb:take there	fa=verb:به آنجا بردن
 Herrschaft	en=noun:rule,reign,control,lordship	fa=noun:حکومت,سلطه,فرمانروایی
 verhören	en=verb:interrogate,mishear	fa=verb:بازجویی کردن,اشتباه شنیدن
 unverzüglich	en=adjective:immediate,prompt	fa=adjective:فوری,بی‌درنگ,بلافاصله
@@ -4693,7 +4704,7 @@ Kassette	en=noun:cassette	fa=noun:نوار کاست,کاست
 Kandidat	en=noun:candidate	fa=noun:کاندیدا,نامزد انتخابات,داوطلب
 Klempner	en=noun:plumber,tinsmith	fa=noun:لوله‌کش
 Spaghetti	en=noun:spaghetti	fa=noun:اسپاگتی
-Franzose	en=noun:Frenchman,monkey wrench	fa=noun:فرانسوی
+Franzose	en=noun:Frenchman	fa=noun:فرانسوی
 Schlauch	en=noun:hose,tube	fa=noun:شلنگ
 gelähmt	en=adjective:paralyzed	fa=adjective:فلج
 grillen	en=verb:grill,barbecue	fa=verb:کباب کردن,گریل کردن
@@ -4809,6 +4820,7 @@ günstig	en=adjective:cheap,favorable	fa=adjective:ارزان,مناسب,مسا�
 präzise	en=adjective:precise	fa=adjective:دقیق
 Sorgerecht	en=noun:custody	fa=noun:حضانت,حق سرپرستی
 Gebot	en=noun:commandment,bid	fa=noun:فرمان,حکم,پیشنهاد قیمت
+zurückzahlen	en=verb:pay back,repay	fa=verb:پس دادن,بازپرداخت کردن
 verleihen	en=verb:lend,award,confer	fa=verb:قرض دادن,اعطا کردن
 Deckel	en=noun:lid	fa=noun:درپوش,در قابلمه
 Frechheit	en=noun:cheek,impudence,brashness	fa=noun:گستاخی,پررویی,وقاحت
@@ -4938,6 +4950,7 @@ bitter	en=adjective:bitter	fa=adjective:تلخ
 Schleier	en=noun:veil	fa=noun:روبند,تور عروس,حجاب
 Notarzt	en=noun:emergency doctor	fa=noun:پزشک اورژانس
 Krimineller	en=noun:criminal	fa=noun:مجرم
+durchatmen	en=verb:take a deep breath,breathe deeply	fa=verb:نفس عمیق کشیدن
 stopfen	en=verb:stuff,darn,constipate	fa=verb:چپاندن,رفو کردن,یبوست آوردن
 Übergabe	en=noun:handover,delivery,transfer,surrender	fa=noun:تحویل,واگذاری,تسلیم
 Effekt	en=noun:effect	fa=noun:اثر,تأثیر
@@ -5001,6 +5014,7 @@ letztlich	en=adverb:ultimately,in the end	fa=adverb:در نهایت,سرانجا
 Gehirnerschütterung	en=noun:concussion	fa=noun:ضربه‌ی مغزی
 lehnen	en=verb:lean	fa=verb:تکیه دادن,تکیه کردن
 Partnerschaft	en=noun:partnership	fa=noun:مشارکت,شراکت,همکاری
+tagelang	en=adverb:for days	fa=adverb:چندین روز
 Begleiter	en=noun:companion,escort,accompanist	fa=noun:همراه,یار,همدم
 Ober	en=noun:waiter	fa=noun:پیشخدمت,گارسون
 ober	en=preposition:above	fa=preposition:بالای,روی
@@ -5160,6 +5174,7 @@ zuverlässig	en=adjective:reliable,trustworthy	fa=adjective:قابل اعتما�
 Aufprall	en=noun:impact	fa=noun:برخورد,ضربه,تصادم
 aneinander	en=adverb:to each other,together	fa=adverb:به هم
 Vorwurf	en=noun:reproach,accusation	fa=noun:سرزنش,اتهام,ملامت
+sonntags	en=adverb:on Sundays	fa=adverb:یکشنبه‌ها
 Garde	en=noun:guard	fa=noun:گارد,نگهبان
 Sonde	en=noun:probe	fa=noun:کاوشگر
 Unterhose	en=noun:underpants,pants	fa=noun:شورت
@@ -5604,7 +5619,9 @@ Aufwand	en=noun:effort,expense,expenditure	fa=noun:زحمت,هزینه,تلاش
 Klippe	en=noun:cliff,crag,reef	fa=noun:صخره‌ی ساحلی,پرتگاه,صخره
 Verurteilung	en=noun:conviction,sentence,condemnation	fa=noun:محکومیت,حکم
 Umweg	en=noun:detour	fa=noun:راه دورتر,مسیر انحرافی
+einberufen	en=verb:convene,call,draft	fa=verb:فراخواندن,تشکیل دادن
 Urteilsvermögen	en=noun:discernment	fa=noun:قدرت تشخیص,درایت
+ablaufen	en=verb:expire,run out,proceed	fa=verb:منقضی شدن,پیش رفتن
 simpel	en=adjective:simple	fa=adjective:ساده
 Impfstoff	en=noun:vaccine,vaccine matter	fa=noun:واکسن
 Bestechung	en=noun:bribe,corruption,bribery	fa=noun:رشوه,رشوه‌خواری
@@ -5950,6 +5967,7 @@ Angestellter	en=noun:employee	fa=noun:کارمند
 Anomalie	en=noun:anomaly	fa=noun:ناهنجاری
 aufbewahren	en=verb:keep,store	fa=verb:نگه داشتن,نگهداری کردن
 Diamant	en=noun:diamond	fa=noun:الماس
+herauskommen	en=verb:come out,turn out	fa=verb:بیرون آمدن
 Poster	en=noun:poster	fa=noun:پوستر
 Strick	en=noun:rope,noose,halter	fa=noun:طناب
 Schweinchen	en=noun:piggy,piglet	fa=noun:بچه‌خوک,خوک کوچک
@@ -6858,6 +6876,7 @@ Abrechnung	en=noun:settlement,bill,account	fa=noun:تسویه‌حساب,صور�
 Finanzamt	en=noun:tax office	fa=noun:اداره‌ی مالیات
 Yin	en=noun:yin	fa=noun:یین
 Gasthaus	en=noun:inn,tavern	fa=noun:مهمان‌خانه,رستوران محلی
+zucken	en=verb:twitch,flinch	fa=verb:ناگهان تکان خوردن,پریدن
 verwirklichen	en=verb:realize,implement	fa=verb:تحقق بخشیدن,عملی کردن
 Spiegelbild	en=noun:reflection,mirror image	fa=noun:تصویر در آینه,بازتاب
 herzlos	en=adjective:heartless	fa=adjective:سنگدل,بی‌رحم
@@ -6874,6 +6893,7 @@ verringern	en=verb:reduce,decrease	fa=verb:کاهش دادن,کم کردن
 nachfragen	en=verb:inquire,ask	fa=verb:پرس‌وجو کردن,دوباره پرسیدن
 schlapp	en=adjective:weak,worn out,limp	fa=adjective:بی‌حال,خسته,ضعیف
 mittels	en=preposition:with,by,by means of	fa=preposition:به وسیله‌ی,با
+notfalls	en=adverb:if necessary,if need be	fa=adverb:در صورت لزوم,اگر لازم باشد
 verehren	en=verb:worship,adore,admire	fa=verb:پرستیدن,ستایش کردن
 feuchten	en=verb:moisten	fa=verb:مرطوب کردن
 Pokal	en=noun:goblet,cup	fa=noun:جام قهرمانی,جام
@@ -6934,6 +6954,7 @@ Sauna	en=noun:sauna	fa=noun:سونا
 Geburtsurkunde	en=noun:birth certificate	fa=noun:گواهی تولد,شناسنامه
 Mülltonne	en=noun:dustbin,garbage can	fa=noun:سطل زباله‌ی بزرگ
 Hockey	en=noun:hockey	fa=noun:هاکی
+anerkennen	en=verb:recognize,acknowledge,appreciate	fa=verb:به رسمیت شناختن,پذیرفتن,قدردانی کردن
 Arbeitstag	en=noun:working day	fa=noun:روز کاری
 Pole	en=noun:Pole	fa=noun:اهل لهستان
 Apotheker	en=noun:pharmacist	fa=noun:داروساز
@@ -6957,6 +6978,7 @@ bedrohlich	en=adjective:threatening	fa=adjective:تهدیدآمیز
 Redakteur	en=noun:editor	fa=noun:ویراستار,دبیر تحریریه
 Anschuldigung	en=noun:accusation	fa=noun:اتهام
 Vertretung	en=noun:replacement,substitute	fa=noun:جانشین,نمایندگی
+Schleim	en=noun:mucus,phlegm,slime	fa=noun:خلط,مخاط
 Röntgen	en=noun:X-ray	fa=noun:عکس‌برداری با اشعه‌ی ایکس
 Plakat	en=noun:poster	fa=noun:پوستر
 Allergie	en=noun:allergy	fa=noun:آلرژی,حساسیت
@@ -6967,6 +6989,7 @@ Norm	en=noun:norm,standard	fa=noun:هنجار,معیار
 beruhen	en=verb:be based on	fa=verb:مبتنی بودن بر
 Träne	en=noun:tear	fa=noun:اشک
 Zimmermann	en=noun:carpenter	fa=noun:نجار ساختمان
+kürzen	en=verb:shorten,cut,reduce	fa=verb:کوتاه کردن,کم کردن
 Gurt	en=noun:seat belt,strap	fa=noun:کمربند ایمنی,تسمه
 jährlich	en=adjective:yearly,annual;adverb:yearly,every year	fa=adjective:سالانه;adverb:هر سال
 inspirieren	en=verb:inspire	fa=verb:الهام بخشیدن
@@ -6985,9 +7008,11 @@ Oberschenkel	en=noun:thigh	fa=noun:ران
 missbrauchen	en=verb:abuse,misuse	fa=verb:سوءاستفاده کردن
 Parkhaus	en=noun:multi-storey car park,parking garage	fa=noun:پارکینگ طبقاتی
 Hamster	en=noun:hamster	fa=noun:همستر
+aufkommen	en=verb:arise,come up,pay for	fa=verb:به وجود آمدن,پدید آمدن,هزینه‌ی چیزی را دادن
 Theke	en=noun:counter,bar	fa=noun:پیشخوان
 Propaganda	en=noun:propaganda	fa=noun:تبلیغات سیاسی
 Lehrling	en=noun:apprentice,trainee	fa=noun:کارآموز,شاگرد
+vorbeigehen	en=verb:pass,go by,walk past	fa=verb:گذشتن,رد شدن
 Comic	en=noun:comic,comic strip	fa=noun:کمیک,داستان مصور
 Schwimmbad	en=noun:swimming pool	fa=noun:استخر
 Urkunde	en=noun:certificate,document	fa=noun:سند,گواهی
@@ -7009,6 +7034,7 @@ lohnen	en=verb:be worth	fa=verb:ارزیدن
 erkundigen	en=verb:inquire,ask	fa=verb:پرس‌وجو کردن
 programmieren	en=verb:program	fa=verb:برنامه‌نویسی کردن
 Psychologe	en=noun:psychologist	fa=noun:روان‌شناس
+samstags	en=adverb:on Saturdays	fa=adverb:شنبه‌ها
 anprobieren	en=verb:try on	fa=verb:پرو کردن,امتحان کردن لباس
 Insekt	en=noun:insect	fa=noun:حشره
 Mixer	en=noun:mixer,blender	fa=noun:میکسر,همزن
@@ -7019,17 +7045,20 @@ These	en=noun:thesis,theory	fa=noun:نظریه,فرضیه
 Vorspeise	en=noun:starter,appetizer	fa=noun:پیش‌غذا
 Fotografie	en=noun:photography,photograph	fa=noun:عکاسی,عکس
 Schweinefleisch	en=noun:pork	fa=noun:گوشت خوک
+reizen	en=verb:irritate,provoke,appeal to	fa=verb:تحریک کردن,عصبانی کردن,جذب کردن
 Mutation	en=noun:mutation	fa=noun:جهش
 Trauung	en=noun:wedding ceremony	fa=noun:مراسم عقد
 Verkäuferin	en=noun:shop assistant,saleswoman	fa=noun:فروشنده
 ungesund	en=adjective:unhealthy	fa=adjective:ناسالم,مضر
 klassisch	en=adjective:classical,classic	fa=adjective:کلاسیک
+übertreffen	en=verb:exceed,surpass,outdo	fa=verb:پیشی گرفتن,فراتر رفتن
 Mandarine	en=noun:mandarin,tangerine	fa=noun:نارنگی
 verspäten	en=verb:be late	fa=verb:دیر کردن,تأخیر داشتن
 Wohnheim	en=noun:hostel,hall of residence	fa=noun:خوابگاه
 formulieren	en=verb:formulate,word	fa=verb:بیان کردن,جمله‌بندی کردن
 Stütze	en=noun:support,prop	fa=noun:تکیه‌گاه,پشتیبان
 Zahnpasta	en=noun:toothpaste	fa=noun:خمیردندان
+Schimmel	en=noun:mould,mold	fa=noun:کپک
 Moor	en=noun:bog,moor	fa=noun:باتلاق
 Elektriker	en=noun:electrician	fa=noun:برق‌کار
 Neujahr	en=noun:New Year's Day	fa=noun:روز اول سال نو
@@ -7038,6 +7067,7 @@ Alpen	en=proper noun:Alps	fa=proper noun:کوه‌های آلپ
 Kinderwagen	en=noun:pushchair,pram,stroller	fa=noun:کالسکه‌ی بچه
 Gurke	en=noun:cucumber	fa=noun:خیار
 auslachen	en=verb:laugh at	fa=verb:مسخره کردن,به کسی خندیدن
+freitags	en=adverb:on Fridays	fa=adverb:جمعه‌ها
 Türkisch	en=noun:Turkish	fa=noun:زبان ترکی
 türkisch	en=adjective:Turkish	fa=adjective:ترکی
 Welpe	en=noun:puppy	fa=noun:توله‌سگ
@@ -7116,6 +7146,7 @@ Physiker	en=noun:physicist	fa=noun:فیزیک‌دان
 Erschöpfung	en=noun:exhaustion	fa=noun:خستگی مفرط
 Verwandtschaft	en=noun:relatives,relationship	fa=noun:خویشاوندان,خویشاوندی
 Mineralwasser	en=noun:mineral water	fa=noun:آب معدنی
+Vertrieb	en=noun:sales,distribution	fa=noun:فروش,توزیع,پخش
 Besteck	en=noun:cutlery	fa=noun:قاشق و چنگال
 traditionell	en=adjective:traditional	fa=adjective:سنتی
 Bahnsteig	en=noun:platform	fa=noun:سکوی قطار
@@ -7124,10 +7155,12 @@ Rückfall	en=noun:relapse	fa=noun:عود بیماری,بازگشت
 Schwedisch	en=noun:Swedish	fa=noun:زبان سوئدی
 Torpedo	en=noun:torpedo	fa=noun:اژدر
 jucken	en=verb:itch	fa=verb:خاریدن
+dienstags	en=adverb:on Tuesdays	fa=adverb:سه‌شنبه‌ها
 Shop	en=noun:shop	fa=noun:فروشگاه,مغازه
 digital	en=adjective:digital	fa=adjective:دیجیتال
 speichern	en=verb:save,store	fa=verb:ذخیره کردن
 abschreiben	en=verb:copy	fa=verb:رونویسی کردن,تقلب کردن
+einsammeln	en=verb:collect,gather	fa=verb:جمع کردن,جمع‌آوری کردن
 verbannen	en=verb:banish	fa=verb:تبعید کردن
 Reklame	en=noun:advertisement,advertising	fa=noun:آگهی تبلیغاتی,تبلیغات
 Newcomer	en=noun:newcomer	fa=noun:تازه‌وارد
@@ -7166,7 +7199,9 @@ ungültig	en=adjective:invalid	fa=adjective:نامعتبر,باطل
 Comeback	en=noun:comeback	fa=noun:بازگشت
 Register	en=noun:register,index	fa=noun:دفتر ثبت,فهرست
 Bohne	en=noun:bean	fa=noun:لوبیا
+Spalte	en=noun:column,crack,gap	fa=noun:ستون جدول,شکاف
 Überweisung	en=noun:bank transfer,referral	fa=noun:حواله‌ی بانکی,ارجاع به پزشک متخصص
+flexibel	en=adjective:flexible	fa=adjective:انعطاف‌پذیر,منعطف
 Witwer	en=noun:widower	fa=noun:مرد بیوه
 Haltestelle	en=noun:stop,bus stop	fa=noun:ایستگاه
 aufwärts	en=adverb:upwards,up	fa=adverb:رو به بالا,به بالا
@@ -7176,6 +7211,7 @@ Slogan	en=noun:slogan	fa=noun:شعار
 Badehose	en=noun:swimming trunks	fa=noun:مایو مردانه
 benachteiligen	en=verb:disadvantage	fa=verb:تبعیض قائل شدن
 Flohmarkt	en=noun:flea market	fa=noun:بازار دست‌دوم,بازار کهنه‌فروش‌ها
+vorbeibringen	en=verb:bring over,drop off	fa=verb:سر راه آوردن,آوردن
 Wartezimmer	en=noun:waiting room	fa=noun:اتاق انتظار
 Rippe	en=noun:rib	fa=noun:دنده
 Schwimmer	en=noun:swimmer	fa=noun:شناگر
@@ -7228,6 +7264,7 @@ Aserbaidschan	en=proper noun:Azerbaijan	fa=proper noun:آذربایجان
 Bodensee	en=proper noun:Lake Constance	fa=proper noun:دریاچه‌ی کنستانس
 bunt	en=adjective:colourful,colorful	fa=adjective:رنگارنگ
 Wetterbericht	en=noun:weather report	fa=noun:گزارش هواشناسی
+donnerstags	en=adverb:on Thursdays	fa=adverb:پنج‌شنبه‌ها
 Panda	en=noun:panda	fa=noun:پاندا
 duzen	en=verb:address informally	fa=verb:تو خطاب کردن
 Straßenbahn	en=noun:tram,streetcar	fa=noun:تراموا
@@ -7236,11 +7273,13 @@ beschädigen	en=verb:damage	fa=verb:آسیب رساندن
 Busfahrer	en=noun:bus driver	fa=noun:راننده‌ی اتوبوس
 sparsam	en=adjective:thrifty,economical	fa=adjective:صرفه‌جو,کم‌مصرف
 Wasserhahn	en=noun:tap,faucet	fa=noun:شیر آب
+mittwochs	en=adverb:on Wednesdays	fa=adverb:چهارشنبه‌ها
 Mehrwertsteuer	en=noun:value added tax,VAT	fa=noun:مالیات بر ارزش افزوده
 hohl	en=adjective:hollow	fa=adjective:توخالی,پوک
 Klammer	en=noun:bracket,clip,peg	fa=noun:پرانتز,گیره
 PIN	en=noun:PIN	fa=noun:رمز کارت,پین
 Infusion	en=noun:drip,infusion	fa=noun:سرم
+aufrufen	en=verb:call,call up,call on	fa=verb:صدا زدن,فراخواندن
 Marktplatz	en=noun:market square,marketplace	fa=noun:میدان بازار
 Lack	en=noun:varnish,paint,lacquer	fa=noun:لاک,رنگ براق
 Patrone	en=noun:cartridge	fa=noun:فشنگ,کارتریج
@@ -7251,6 +7290,7 @@ Frustration	en=noun:frustration	fa=noun:سرخوردگی,کلافگی
 Praktikantin	en=noun:intern,trainee	fa=noun:کارآموز زن
 Bronze	en=noun:bronze	fa=noun:برنز
 Opposition	en=noun:opposition	fa=noun:اپوزیسیون,مخالفت
+Lieferant	en=noun:supplier	fa=noun:تأمین‌کننده,عرضه‌کننده
 Tastatur	en=noun:keyboard	fa=noun:صفحه‌کلید,کیبورد
 Teig	en=noun:dough,batter	fa=noun:خمیر
 Verlängerung	en=noun:extension,extra time	fa=noun:تمدید,وقت اضافه
@@ -7264,10 +7304,12 @@ Emotion	en=noun:emotion	fa=noun:احساس,هیجان
 Rückflug	en=noun:return flight	fa=noun:پرواز برگشت
 Geburtsdatum	en=noun:date of birth	fa=noun:تاریخ تولد
 Fläche	en=noun:area,surface	fa=noun:مساحت,سطح
+Filiale	en=noun:branch,branch office	fa=noun:شعبه
 Bauarbeiter	en=noun:construction worker	fa=noun:کارگر ساختمانی
 Handschelle	en=noun:handcuff	fa=noun:دستبند پلیس
 Aushilfe	en=noun:temporary worker,temp	fa=noun:نیروی کمکی موقت
 Enkelkind	en=noun:grandchild	fa=noun:نوه
+Etikett	en=noun:label,tag	fa=noun:برچسب,اتیکت
 Teddybär	en=noun:teddy bear	fa=noun:خرس عروسکی
 Verstopfung	en=noun:constipation,blockage	fa=noun:یبوست,گرفتگی
 Aktie	en=noun:share,stock	fa=noun:سهام
@@ -7276,10 +7318,12 @@ Kassierer	en=noun:cashier	fa=noun:صندوق‌دار
 konkret	en=adjective:concrete,specific	fa=adjective:مشخص,معین
 Zusammenfassung	en=noun:summary	fa=noun:خلاصه
 Kleber	en=noun:glue	fa=noun:چسب
+winden	en=verb:wind,twist	fa=verb:پیچاندن,پیچیدن
 knusprig	en=adjective:crispy	fa=adjective:ترد
 Ameise	en=noun:ant	fa=noun:مورچه
 Zwiebel	en=noun:onion	fa=noun:پیاز
 Investor	en=noun:investor	fa=noun:سرمایه‌گذار
+montags	en=adverb:on Mondays	fa=adverb:دوشنبه‌ها
 Ornament	en=noun:ornament	fa=noun:نقش تزیینی
 Reisebüro	en=noun:travel agency	fa=noun:آژانس مسافرتی
 entziffern	en=verb:decipher	fa=verb:خواندن خط ناخوانا,رمزگشایی کردن
@@ -7380,11 +7424,13 @@ Trauzeugin	en=noun:maid of honour,witness	fa=noun:شاهد عقد (زن)
 blitzen	en=verb:flash,sparkle	fa=verb:برق زدن,درخشیدن
 Kaffeemaschine	en=noun:coffee machine,coffee maker	fa=noun:قهوه‌ساز
 monatlich	en=adjective:monthly;adverb:monthly	fa=adjective:ماهانه;adverb:ماهانه
+Beleg	en=noun:receipt,proof,voucher	fa=noun:رسید,سند
 Vorgesetzte	en=noun:superior,boss	fa=noun:مافوق,رئیس
 befriedigend	en=adjective:satisfactory,satisfying	fa=adjective:رضایت‌بخش,قابل قبول
 unterliegen	en=verb:be subject to,lose	fa=verb:تابع بودن,شکست خوردن
 Pavillon	en=noun:pavilion	fa=noun:آلاچیق
 Steward	en=noun:steward,flight attendant	fa=noun:مهماندار
+inbegriffen	en=adjective:included	fa=adjective:جزو قیمت
 Vollzeit	en=noun:full-time	fa=noun:تمام‌وقت
 Einwand	en=noun:objection	fa=noun:اعتراض,ایراد
 Erdbeere	en=noun:strawberry	fa=noun:توت‌فرنگی
@@ -7393,6 +7439,7 @@ wöchentlich	en=adjective:weekly;adverb:weekly	fa=adjective:هفتگی;adverb:ه
 abwechselnd	en=adverb:alternately	fa=adverb:به‌نوبت,یک‌درمیان
 Metal	en=noun:metal	fa=noun:موسیقی متال
 Wrestling	en=noun:wrestling	fa=noun:کشتی کج
+abräumen	en=verb:clear,clear away	fa=verb:میز را جمع کردن,جمع کردن
 Skateboard	en=noun:skateboard	fa=noun:اسکیت‌برد
 auffordern	en=verb:ask,call on	fa=verb:خواستن از,فرا خواندن
 Agenda	en=noun:agenda	fa=noun:دستور کار,برنامه
@@ -7451,6 +7498,7 @@ Geschäftsfrau	en=noun:businesswoman	fa=noun:تاجر زن,زن تاجر
 Stadtteil	en=noun:district,neighbourhood	fa=noun:محله,منطقه‌ی شهر
 Kopierer	en=noun:copier,photocopier	fa=noun:دستگاه کپی
 Nutzung	en=noun:use	fa=noun:استفاده
+frühestens	en=adverb:at the earliest	fa=adverb:نه زودتر از
 klemmen	en=verb:be stuck,clamp	fa=verb:گیر کردن
 Sketch	en=noun:sketch	fa=noun:نمایش کوتاه طنز
 umtauschen	en=verb:exchange	fa=verb:عوض کردن,تعویض کردن
@@ -7544,6 +7592,7 @@ Marker	en=noun:marker,highlighter	fa=noun:ماژیک,نشانگر
 Rind	en=noun:cow,beef	fa=noun:گاو,گوشت گاو
 Spray	en=noun:spray	fa=noun:اسپری
 zurücklegen	en=verb:put back,set aside,cover	fa=verb:سر جایش گذاشتن,کنار گذاشتن
+entgegennehmen	en=verb:accept,receive,take	fa=verb:تحویل گرفتن,دریافت کردن,پذیرفتن
 Rap	en=noun:rap	fa=noun:رپ
 Hochhaus	en=noun:high-rise,tower block	fa=noun:ساختمان بلند,برج
 Parkett	en=noun:parquet	fa=noun:پارکت
@@ -7601,6 +7650,7 @@ Erosion	en=noun:erosion	fa=noun:فرسایش
 Kassiererin	en=noun:cashier	fa=noun:صندوق‌دار زن
 Geldstrafe	en=noun:fine	fa=noun:جریمه‌ی نقدی
 Newsletter	en=noun:newsletter	fa=noun:خبرنامه
+ungewohnt	en=adjective:unfamiliar,unusual	fa=adjective:نامأنوس
 Eingabe	en=noun:input,entry	fa=noun:ورودی,وارد کردن
 ergänzen	en=verb:complete,add	fa=verb:کامل کردن,تکمیل کردن,اضافه کردن
 Standesamt	en=noun:registry office	fa=noun:دفتر ثبت ازدواج
@@ -7635,6 +7685,7 @@ Immobilie	en=noun:property,real estate	fa=noun:ملک
 britisch	en=adjective:British	fa=adjective:بریتانیایی
 intern	en=adjective:internal	fa=adjective:داخلی
 Inflation	en=noun:inflation	fa=noun:تورم
+Bescherung	en=noun:exchange of Christmas presents	fa=noun:هدیه دادن در شب کریسمس
 Renaissance	en=noun:Renaissance	fa=noun:رنسانس
 Schwerpunkt	en=noun:main focus,emphasis	fa=noun:تمرکز اصلی,محور اصلی
 zukünftig	en=adjective:future	fa=adjective:آینده
@@ -7656,6 +7707,7 @@ entspannend	en=adjective:relaxing	fa=adjective:آرامش‌بخش
 Hausarzt	en=noun:family doctor,GP	fa=noun:پزشک خانواده
 Sicherheitsgurt	en=noun:seat belt	fa=noun:کمربند ایمنی
 Badminton	en=noun:badminton	fa=noun:بدمینتون
+abschicken	en=verb:send off,send,submit	fa=verb:فرستادن,ارسال کردن
 Gehweg	en=noun:pavement,sidewalk	fa=noun:پیاده‌رو
 Hepatitis	en=noun:hepatitis	fa=noun:هپاتیت
 Klebstoff	en=noun:glue	fa=noun:چسب
@@ -7693,6 +7745,7 @@ Probezeit	en=noun:probationary period	fa=noun:دوره‌ی آزمایشی
 Bit	en=noun:bit	fa=noun:بیت
 Sandale	en=noun:sandal	fa=noun:صندل
 Obsession	en=noun:obsession	fa=noun:وسواس فکری
+zurückfliegen	en=verb:fly back	fa=verb:با هواپیما برگشتن
 verschütten	en=verb:spill	fa=verb:ریختن مایعات
 Scheide	en=noun:vagina,sheath	fa=noun:واژن,غلاف
 beige	en=adjective:beige	fa=adjective:بژ
@@ -7713,6 +7766,7 @@ Passion	en=noun:passion	fa=noun:شور و اشتیاق
 Granatapfel	en=noun:pomegranate	fa=noun:انار
 Pollen	en=noun:pollen	fa=noun:گرده‌ی گل
 Plural	en=noun:plural	fa=noun:شکل جمع,جمع
+Nachweis	en=noun:proof,evidence	fa=noun:مدرک,گواهی,اثبات
 pessimistisch	en=adjective:pessimistic	fa=adjective:بدبین
 Blumenstrauß	en=noun:bunch of flowers,bouquet	fa=noun:دسته‌گل
 Dissertation	en=noun:dissertation	fa=noun:پایان‌نامه‌ی دکترا,رساله
@@ -7748,6 +7802,7 @@ Schneiderin	en=noun:dressmaker,tailor	fa=noun:خیاط زن
 mehrerer	en=pronoun:several	fa=pronoun:چند,چندین
 Pigment	en=noun:pigment	fa=noun:رنگدانه
 Lid	en=noun:eyelid	fa=noun:پلک
+durchlesen	en=verb:read through	fa=verb:تا آخر خواندن,کامل خواندن
 Überschwemmung	en=noun:flood	fa=noun:سیل
 Rechtschreibung	en=noun:spelling	fa=noun:املا
 aktualisieren	en=verb:update	fa=verb:به‌روز کردن
@@ -7832,6 +7887,7 @@ Zuschuss	en=noun:subsidy,grant	fa=noun:کمک‌هزینه
 Hauptbahnhof	en=noun:main station,central station	fa=noun:ایستگاه مرکزی قطار
 Vibration	en=noun:vibration	fa=noun:لرزش,ارتعاش
 Muttersprache	en=noun:mother tongue,native language	fa=noun:زبان مادری
+mitschreiben	en=verb:take notes	fa=verb:یادداشت برداشتن
 Essay	en=noun:essay	fa=noun:مقاله
 Lieblingsplatz	en=noun:favourite place,favourite spot	fa=noun:جای محبوب,جای دلخواه
 Geschirrspüler	en=noun:dishwasher	fa=noun:ماشین ظرف‌شویی
@@ -7844,6 +7900,7 @@ beilegen	en=verb:enclose,settle	fa=verb:ضمیمه کردن,حل‌وفصل کر
 Hostess	en=noun:hostess	fa=noun:میزبان زن
 Innenhof	en=noun:courtyard	fa=noun:حیاط داخلی
 Grafik	en=noun:chart,graphics	fa=noun:نمودار,گرافیک
+Bearbeitung	en=noun:processing,handling,editing	fa=noun:رسیدگی,ویرایش
 Touristin	en=noun:tourist	fa=noun:گردشگر,توریست
 beleuchten	en=verb:light,illuminate	fa=verb:روشن کردن,نورپردازی کردن
 bewölkt	en=adjective:cloudy,overcast	fa=adjective:ابری
@@ -8094,8 +8151,13 @@ Das stimmt	en=phrase:that's right,that's true	fa=phrase:درست است
 Grammatik	en=noun:grammar	fa=noun:دستور زبان,گرامر
 auf dem Land	en=phrase:in the country,in the countryside	fa=phrase:در روستا,بیرون از شهر
 Stadtpark	en=noun:city park	fa=noun:پارک شهر
+herausziehen	en=verb:pull out,extract	fa=verb:بیرون کشیدن
+abwechseln	en=verb:take turns,alternate	fa=verb:نوبتی انجام دادن,به نوبت عوض شدن
+Versand	en=noun:shipping,dispatch	fa=noun:ارسال
 Parkbank	en=noun:park bench	fa=noun:نیمکت پارک
 Traumort	en=noun:dream place	fa=noun:جای رؤیایی
+aufspringen	en=verb:jump up,burst open	fa=verb:از جا پریدن
+zuteilen	en=verb:assign,allocate	fa=verb:اختصاص دادن
 skaten	en=verb:skate,skateboard	fa=verb:اسکیت‌سواری کردن
 Sieh mal	en=phrase:look,have a look	fa=phrase:ببین,نگاه کن
 windsurfen	en=verb:windsurf	fa=verb:ویندسرف کردن,موج‌سواری با بادبان کردن
@@ -8114,13 +8176,16 @@ Spitzer	en=noun:sharpener	fa=noun:مدادتراش
 Display	en=noun:display,screen	fa=noun:صفحه‌ی نمایش
 preiswert	en=adjective:good value,inexpensive	fa=adjective:مقرون‌به‌صرفه,ارزان
 Rotation	en=noun:rotation	fa=noun:چرخش,گردش
+Zertifikat	en=noun:certificate	fa=noun:گواهی‌نامه,مدرک
 Vegetation	en=noun:vegetation	fa=noun:پوشش گیاهی
+Teamleiter	en=noun:team leader	fa=noun:سرپرست تیم,سرگروه
 Zebrastreifen	en=noun:zebra crossing,crosswalk	fa=noun:خط عابر پیاده
 zweisprachig	en=adjective:bilingual	fa=adjective:دوزبانه
 wirtschaftlich	en=adjective:economic,economical	fa=adjective:اقتصادی,مقرون‌به‌صرفه
 Veto	en=noun:veto	fa=noun:وتو
 Collage	en=noun:collage	fa=noun:کلاژ
 Strickjacke	en=noun:cardigan	fa=noun:ژاکت بافتنی
+ausrechnen	en=verb:calculate,work out	fa=verb:حساب کردن,محاسبه کردن
 Portfolio	en=noun:portfolio	fa=noun:مجموعه‌ی نمونه‌کار,سبد سهام
 Workshop	en=noun:workshop	fa=noun:کارگاه آموزشی,کارگاه
 schwerfallen	en=verb:be difficult	fa=verb:سخت بودن برای کسی
@@ -8251,6 +8316,7 @@ Konditorei	en=noun:cake shop,pastry shop	fa=noun:شیرینی‌فروشی,قن�
 kulturell	en=adjective:cultural	fa=adjective:فرهنگی
 Halter	en=noun:holder,owner	fa=noun:نگهدارنده,صاحب
 neblig	en=adjective:foggy	fa=adjective:مه‌آلود
+mitessen	en=verb:eat with the others,join for a meal	fa=verb:با کسی غذا خوردن
 Süßigkeit	en=noun:sweet,candy	fa=noun:شیرینی,تنقلات
 Lineal	en=noun:ruler	fa=noun:خط‌کش
 Gewürz	en=noun:spice	fa=noun:ادویه
@@ -8263,11 +8329,14 @@ Verbrauch	en=noun:consumption	fa=noun:مصرف
 Promotion	en=noun:doctorate,promotion	fa=noun:دریافت دکترا,تبلیغ
 Nudelsuppe	en=noun:noodle soup	fa=noun:سوپ رشته‌ای
 Nebenkosten	en=noun:additional costs,utilities	fa=noun:هزینه‌های جانبی مسکن,شارژ ساختمان
+kommend	en=adjective:coming,next,upcoming	fa=adjective:آینده,بعدی
 Neon	en=noun:neon	fa=noun:نئون
 manchem	en=pronoun:some,many a	fa=pronoun:بعضی
+Genossenschaft	en=noun:cooperative	fa=noun:شرکت تعاونی,تعاونی
 Kiwi	en=noun:kiwi	fa=noun:کیوی
 Spülbecken	en=noun:kitchen sink,sink	fa=noun:سینک ظرفشویی
 Buddhist	en=noun:Buddhist	fa=noun:بودایی
+einparken	en=verb:park	fa=verb:پارک کردن
 Satire	en=noun:satire	fa=noun:طنز,هجو
 staubsaugen	en=verb:vacuum	fa=verb:جاروبرقی کشیدن
 Zuverlässigkeit	en=noun:reliability	fa=noun:قابلیت اعتماد
@@ -8283,6 +8352,7 @@ Mieterin	en=noun:tenant	fa=noun:مستأجر زن
 möbliert	en=adjective:furnished	fa=adjective:مبله
 unbeantwortet	en=adjective:unanswered	fa=adjective:بی‌پاسخ
 Syrer	en=noun:Syrian	fa=noun:سوری,اهل سوریه
+Angabe	en=noun:detail,information,statement	fa=noun:اطلاعات,مشخصات
 Resolution	en=noun:resolution	fa=noun:قطعنامه
 Umweltschutz	en=noun:environmental protection	fa=noun:حفاظت از محیط زیست
 Wellness	en=noun:wellness	fa=noun:تندرستی
@@ -8306,12 +8376,14 @@ Thermoskanne	en=noun:thermos flask	fa=noun:فلاسک
 Kriterium	en=noun:criterion	fa=noun:معیار
 Tiefkühltruhe	en=noun:chest freezer,freezer	fa=noun:فریزر
 Location	en=noun:location,venue	fa=noun:مکان,محل برگزاری
+ausspülen	en=verb:rinse,rinse out	fa=verb:آب کشیدن,شستن
 Eigentümerin	en=noun:owner	fa=noun:مالک زن
 Nachforschung	en=noun:investigation	fa=noun:تحقیق,پیگیری
 Erzieherin	en=noun:nursery teacher	fa=noun:مربی مهدکودک (زن)
 Kinderbetreuung	en=noun:childcare	fa=noun:نگهداری از کودک
 Barometer	en=noun:barometer	fa=noun:فشارسنج هوا,بارومتر
 Lebkuchen	en=noun:gingerbread	fa=noun:نان زنجبیلی
+zurückdenken	en=verb:think back	fa=verb:به گذشته فکر کردن
 Flugbegleiterin	en=noun:flight attendant	fa=noun:مهماندار زن هواپیما
 vegan	en=adjective:vegan	fa=adjective:وگان
 Hausordnung	en=noun:house rules	fa=noun:مقررات ساختمان
@@ -8336,6 +8408,7 @@ Starter	en=noun:starter	fa=noun:استارت خودرو
 Leichtathletik	en=noun:athletics	fa=noun:دوومیدانی
 Arbeitsvertrag	en=noun:employment contract	fa=noun:قرارداد کار
 Limette	en=noun:lime	fa=noun:لیموترش سبز
+anlächeln	en=verb:smile at	fa=verb:به کسی لبخند زدن
 Upload	en=noun:upload	fa=noun:بارگذاری,آپلود
 Zeichentrickfilm	en=noun:animated film,cartoon	fa=noun:کارتون,فیلم کارتونی
 Mensa	en=noun:canteen,university cafeteria	fa=noun:سلف دانشگاه,غذاخوری دانشگاه
@@ -8351,8 +8424,10 @@ Bundeskanzler	en=noun:federal chancellor	fa=noun:صدراعظم
 siezen	en=verb:address formally	fa=verb:شما خطاب کردن
 Segment	en=noun:segment	fa=noun:بخش,قطعه
 Rosine	en=noun:raisin	fa=noun:کشمش
+einbehalten	en=verb:withhold,retain	fa=verb:نگه داشتن,کسر کردن
 Politikerin	en=noun:politician	fa=noun:سیاستمدار زن
 europäisch	en=adjective:European	fa=adjective:اروپایی
+vorbeischicken	en=verb:send over	fa=verb:پیش کسی فرستادن
 Himbeere	en=noun:raspberry	fa=noun:تمشک
 herunterladen	en=verb:download	fa=verb:دانلود کردن
 Radiergummi	en=noun:eraser,rubber	fa=noun:پاک‌کن
@@ -8459,3 +8534,93 @@ wie geht's	en=phrase:how are you,how's it going	fa=phrase:چطوری
 wie viel	en=phrase:how much	fa=phrase:چقدر,چند
 wo ist	en=phrase:where is	fa=phrase:کجاست
 zum Beispiel	en=phrase:for example	fa=phrase:برای مثال,مثلاً
+immer noch	en=adverb:still	fa=adverb:هنوز,هنوز هم
+am liebsten	en=adverb:most of all,preferably	fa=adverb:بیشتر از همه,ترجیحاً
+Abholung	en=noun:pickup,collection	fa=noun:تحویل گرفتن
+Abnutzung	en=noun:wear,wear and tear	fa=noun:فرسودگی,ساییدگی
+Statik	en=noun:statics,structural stability	fa=noun:ایستایی,استاتیک
+Sanierung	en=noun:renovation,refurbishment	fa=noun:بازسازی,نوسازی
+Koordinator	en=noun:coordinator	fa=noun:هماهنگ‌کننده
+Interessent	en=noun:interested person,prospective customer	fa=noun:متقاضی,فرد علاقه‌مند
+Gehaltsnachweis	en=noun:proof of salary,payslip	fa=noun:گواهی حقوق,فیش حقوقی
+Aushang	en=noun:notice	fa=noun:اطلاعیه,آگهی
+Einarbeitung	en=noun:training,familiarization	fa=noun:آموزش اولیه‌ی کار,آشنا شدن با کار
+Eingewöhnung	en=noun:settling in	fa=noun:عادت کردن به محیط جدید
+Backstube	en=noun:bakery,bakehouse	fa=noun:کارگاه نانوایی
+Burnout	en=noun:burnout	fa=noun:فرسودگی شغلی
+Berufsgenossenschaft	en=noun:statutory accident insurer	fa=noun:نهاد بیمه‌ی حوادث کار
+Gehaltsabrechnung	en=noun:payslip,salary statement	fa=noun:فیش حقوقی
+Hausverwaltung	en=noun:property management	fa=noun:مدیریت ساختمان
+Nachzahlung	en=noun:additional payment,back payment	fa=noun:پرداخت مابه‌التفاوت
+Weiterfahrt	en=noun:onward journey,continuation of the journey	fa=noun:ادامه‌ی سفر,ادامه‌ی مسیر
+Touchscreen	en=noun:touchscreen	fa=noun:صفحه‌ی لمسی
+Bahncard	en=noun:rail discount card	fa=noun:کارت تخفیف قطار
+Steuer-ID	en=noun:tax ID,tax identification number	fa=noun:شناسه‌ی مالیاتی
+Schufa-Auskunft	en=noun:credit report	fa=noun:گزارش اعتبار مالی
+Strandkorb	en=noun:roofed wicker beach chair	fa=noun:صندلی سبدی ساحلی
+Warteliste	en=noun:waiting list	fa=noun:لیست انتظار,فهرست انتظار
+Pflegekraft	en=noun:nurse,carer,caregiver	fa=noun:پرستار,مراقب بیمار
+Sprachnachricht	en=noun:voice message	fa=noun:پیام صوتی
+Meldebescheinigung	en=noun:proof of residence,registration certificate	fa=noun:گواهی ثبت محل سکونت
+Mieterverein	en=noun:tenants' association	fa=noun:انجمن مستأجران
+stundenweise	en=adverb:by the hour	fa=adverb:ساعتی
+vergilbt	en=adjective:yellowed	fa=adjective:زردشده
+auschecken	en=verb:check out	fa=verb:اتاق هتل را تحویل دادن
+nachreichen	en=verb:hand in later	fa=verb:بعداً تحویل دادن
+ummelden	en=verb:register a change of address,re-register	fa=verb:تغییر نشانی را ثبت کردن
+abfragen	en=verb:quiz,test,query	fa=verb:درس پرسیدن
+abwinken	en=verb:wave aside,decline	fa=verb:با دست رد کردن,نپذیرفتن
+nachrechnen	en=verb:check the calculation,recalculate	fa=verb:دوباره حساب کردن
+vorrechnen	en=verb:show the calculation	fa=verb:جلوی کسی حساب کردن
+hineinschreiben	en=verb:write in	fa=verb:داخل چیزی نوشتن
+herausschauen	en=verb:look out	fa=verb:به بیرون نگاه کردن
+herunterschlucken	en=verb:swallow	fa=verb:قورت دادن,فرو دادن
+hinaufrennen	en=verb:run up	fa=verb:دوان‌دوان بالا رفتن
+wegfallen	en=verb:be dropped,no longer apply	fa=verb:حذف شدن,از بین رفتن
+zuklappen	en=verb:close,shut	fa=verb:بستن
+zuknallen	en=verb:slam,slam shut	fa=verb:محکم بستن,به هم کوبیدن
+zuflüstern	en=verb:whisper to	fa=verb:در گوش کسی گفتن
+leidtun	en=verb:be sorry,feel sorry for	fa=verb:متأسف بودن,دل سوختن
+mitplanen	en=verb:plan together	fa=verb:با هم برنامه‌ریزی کردن
+einplanen	en=verb:plan for,allow for	fa=verb:در برنامه در نظر گرفتن
+zusammenbrechen	en=verb:collapse,break down	fa=verb:فرو ریختن,از پا افتادن
+zusammenhängen	en=verb:be connected	fa=verb:به هم مربوط بودن
+zusammensetzen	en=verb:put together,assemble	fa=verb:سر هم کردن
+wiedergeben	en=verb:give back,reproduce	fa=verb:پس دادن,بازگو کردن
+zurückweisen	en=verb:reject,turn away	fa=verb:رد کردن
+umrühren	en=verb:stir	fa=verb:هم زدن
+hinzugeben	en=verb:add	fa=verb:اضافه کردن
+vorlegen	en=verb:present,submit	fa=verb:ارائه دادن
+auswechseln	en=verb:replace	fa=verb:تعویض کردن
+einbilden	en=verb:imagine	fa=verb:خیال باطل کردن
+auseinandersetzen	en=verb:deal with,explain	fa=verb:به موضوعی پرداختن,توضیح دادن
+vorfallen	en=verb:happen,occur	fa=verb:اتفاق افتادن
+anfallen	en=verb:attack,arise	fa=verb:حمله کردن,پیش آمدن
+abraten	en=verb:advise against	fa=verb:توصیه نکردن
+hereinfallen	en=verb:be taken in	fa=verb:گول خوردن
+umstoßen	en=verb:knock over	fa=verb:چپه کردن
+ausrollen	en=verb:roll out	fa=verb:پهن کردن خمیر
+mitreden	en=verb:join in the conversation,have a say	fa=verb:در گفت‌وگو شرکت کردن
+nachlaufen	en=verb:run after	fa=verb:دنبال کسی دویدن
+durchschlafen	en=verb:sleep through	fa=verb:یکسره خوابیدن
+einarbeiten	en=verb:train,settle into a job	fa=verb:با کار آشنا کردن,با کار آشنا شدن
+zuschicken	en=verb:send	fa=verb:فرستادن
+abtropfen	en=verb:drip off,drain	fa=verb:چکیدن آب
+schnurren	en=verb:purr	fa=verb:خرخر کردن گربه
+zurückliegen	en=verb:be behind,be in the past	fa=verb:عقب بودن,در گذشته بودن
+biologisch	en=adjective:biological,organic	fa=adjective:زیستی,ارگانیک
+chemisch	en=adjective:chemical	fa=adjective:شیمیایی
+zahlreich	en=adjective:numerous	fa=adjective:پرشمار,متعدد
+detailliert	en=adjective:detailed	fa=adjective:با جزئیات
+spezifisch	en=adjective:specific	fa=adjective:مشخص,ویژه
+verlässlich	en=adjective:reliable	fa=adjective:قابل اعتماد
+massiv	en=adjective:solid,massive	fa=adjective:یکپارچه,شدید
+Oberin	en=noun:matron,mother superior	fa=noun:سرپرستار,مدیر صومعه
+Zauberin	en=noun:sorceress,magician	fa=noun:زن جادوگر,شعبده‌باز
+Herrin	en=noun:mistress,lady	fa=noun:ارباب زن
+Stadträtin	en=noun:city councillor	fa=noun:عضو زن شورای شهر
+Bauarbeiten	en=noun:construction work	fa=noun:عملیات ساختمانی
+Hackfleisch	en=noun:minced meat,ground meat	fa=noun:گوشت چرخ‌کرده
+Salzwasser	en=noun:salt water	fa=noun:آب شور,آب‌نمک
+Schlusspfiff	en=noun:final whistle	fa=noun:سوت پایان
+Französin	en=noun:Frenchwoman	fa=noun:زن فرانسوی

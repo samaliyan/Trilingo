@@ -15,6 +15,7 @@
     <string name="from_detected">From %1$s · detected</string>
     <string name="speak_lang">Listen in %1$s</string>
     <string name="copy_lang">Copy %1$s</string>
+    <string name="share_lang">Share %1$s</string>
     <string name="copied">Copied</string>
     <string name="speak_failed">Could not play the sound</string>
     <string name="speak_short">Read aloud in %1$s</string>
@@ -24,6 +25,13 @@
     <string name="did_you_mean">Did you mean</string>
     <string name="also_german">Also a German word: %1$s</string>
     <string name="also_english">Also an English word: %1$s</string>
+    <string name="also_past">Also the past of %1$s</string>
+    <string name="also_form">Also a form of %1$s</string>
+    <string name="also_verb">Also a verb: %1$s</string>
+    <string name="also_adjective">Also an adjective: %1$s</string>
+    <string name="also_word">Also the word %1$s</string>
+    <string name="also_noun">Also a noun: %1$s</string>
+    <string name="also_plural">Also the plural of %1$s</string>
     <string name="unknown_word">“%1$s” is not a word we know</string>
     <string name="unknown_word_hint">It is in no German or English dictionary, so a translation would only be a guess. If it is a name, “Translate it anyway” writes it as it sounds.</string>
     <string name="unknown_show_guess">Translate it anyway (a guess)</string>
@@ -71,6 +79,13 @@
     <string name="error_service_hint">Try again in a moment. If it keeps happening, choose the other service in Settings.</string>
     <string name="retry">Try again</string>
     <string name="recent">Recent</string>
+    <string name="recent_search">Search recent words</string>
+    <string name="recent_search_close">Close the search</string>
+    <string name="recent_search_none">No recent word matches “%1$s”.</string>
+    <plurals name="recent_more">
+        <item quantity="one">Show %d more</item>
+        <item quantity="other">Show %d more</item>
+    </plurals>
     <string name="recent_tip">Tip: select a word in any app and choose Trilingo from the menu.</string>
     <string name="remove">Remove</string>
     <string name="history_off_title">Looked-up words are not being saved</string>
@@ -308,7 +323,7 @@
     <string name="privacy_translate">Text you translate → Google or MyMemory</string>
     <string name="privacy_translate_text">What you type, say, scan, share, select in another app or open with the bubble goes to Google Translate. It goes to MyMemory if you choose that service, or when Google does not answer. While you type, a short pause is enough, and the first suggestion is looked up too. Words and sentences you tap in a text are sent in the same way.\n\nSaved words without a meaning, such as an imported list, are looked up there by the app itself.</string>
     <string name="privacy_word">The word → dictionaries and picture sites</string>
-    <string name="privacy_word_text">For meanings, examples, recordings and pictures, the word you look up or review goes to Wiktionary, Wikipedia, Wikimedia Commons, the Free Dictionary API, Tatoeba, ARASAAC, Pixabay and Unsplash. Once a day the word of the day is sent for its picture; you can turn off this picture and those in Review under Display.</string>
+    <string name="privacy_word_text">For meanings, examples, recordings and pictures, the word you look up or review goes to Wiktionary, Wikipedia, Wikimedia Commons, the Free Dictionary API, Tatoeba, ARASAAC, Pixabay and Unsplash. Once a day the word of the day is sent for its picture. You can turn off all pictures under Display.</string>
     <string name="privacy_check">A sentence you check → LanguageTool</string>
     <string name="privacy_check_text">Only when you tap \"Check\": in Check a sentence, Writing practice, My class and at the end of a grammar lesson.</string>
     <string name="privacy_speak">Your voice → your phone\'s speech service</string>
@@ -458,10 +473,14 @@
         <item quantity="other">%d more meanings</item>
     </plurals>
     <string name="speak_slow_hint">Tap again or hold for slow speech</string>
+    <string name="speak_stop_hint">Tap again to stop, hold for slow speech</string>
+    <string name="speak_needs_net">This voice needs the internet. To use it offline, install its voice data in the phone\'s text-to-speech settings.</string>
     <string name="false_friend">⚠ Watch out: false friend</string>
     <string name="word_of_day">Word of the day · %1$s</string>
     <string name="day_plural">plural: die %1$s</string>
     <string name="day_open_desc">Double-tap to show its meaning and an example</string>
+    <string name="word_pictures">Pictures of looked-up words</string>
+    <string name="word_pictures_hint">Looks for a picture on the internet for each word you translate. Off: fewer services are asked and less data is used</string>
     <string name="daily_pictures">Pictures on the day card and in Review</string>
     <string name="daily_pictures_hint">Looks for a picture on the internet: once a day for the word of the day, and for each word you review</string>
     <string name="word_of_day_short">Word of the day: %1$s</string>
@@ -478,6 +497,7 @@
     <string name="word_family">Word family</string>
     <string name="picture_of">Picture: %1$s. Tap to enlarge</string>
     <string name="picture_credit">Picture: %1$s (Wikimedia Commons)</string>
+    <string name="picture_page">Open the page of this picture</string>
     <string name="review_picture">Picture of %1$s</string>
     <string name="topic_see_all">%1$s · see all %2$d</string>
     <string name="topic_count">%1$d words</string>
@@ -515,6 +535,9 @@
     <string name="dialogue_speak">Speak</string>
     <string name="dialogue_hear">Hear it slowly</string>
     <string name="dialogue_said">I said it</string>
+    <!-- after a line that was heard wrongly: it counts as said, without a score -->
+    <string name="dialogue_said_right">I said it right</string>
+    <string name="dialogue_quit_question">Stop this role? Next time it starts again from the first line.</string>
     <string name="dialogue_score">%1$d%% of the words understood</string>
     <string name="dialogue_not_judged">This line could not be scored; it counts as said.</string>
     <string name="dialogue_summary_avg">Your lines: %1$d%% on average</string>
@@ -665,6 +688,11 @@
     <string name="save_word">Save word</string>
     <string name="unsave_word">Remove from saved words</string>
     <string name="word_saved">Saved</string>
+    <string name="word_saved_as">Saved: %1$s</string>
+    <string name="word_saved_as_to">Saved to “%1$s”: %2$s</string>
+    <string name="meaning_added">Meaning added to: %1$s</string>
+    <string name="meaning_unsaved">Meaning removed. %1$s stays saved.</string>
+    <string name="saved_meaning_changed">The saved word has this meaning now</string>
     <string name="word_unsaved">Removed from saved words</string>
     <string name="bubble_unsaved">Removed from saved words. Tap the star again to put it back.</string>
     <string name="save_to">Save to</string>
@@ -954,6 +982,7 @@
     <string name="key_capitals">Capital letters</string>
     <string name="no_voice">No %1$s voice on this phone</string>
     <string name="no_voice_hint">Listening practice uses the phone\'s text-to-speech. Install the voice data, then come back.</string>
+    <string name="no_voice_page">To hear this language, install its voice data on the phone, then come back.</string>
     <string name="install_voice">Install voice</string>
     <string name="no_voice_settings">Open the phone\'s Settings, search for “Text-to-speech” and install the language there.</string>
 
@@ -1567,6 +1596,8 @@
     <string name="sheet_also">Also: %1$s</string>
     <!-- in place of a meaning, for "Klein" in "Frau Klein" -->
     <string name="sheet_name">A name</string>
+    <!-- under "A name", for a name that is a word too (Frau Klein): %1$s is the word with its meaning ("klein – small") -->
+    <string name="sheet_name_word">As a word: %1$s</string>
     <string name="translate_sentence">Translate sentence</string>
     <string name="sentence_not_translated">The sentence could not be translated. Try again.</string>
     <string name="saved_word">Saved</string>
@@ -1575,7 +1606,7 @@
     <string name="hub_phrases_note">Ready sentences for the doctor, offices, the bank, a flat, a job</string>
     <string name="hub_letter_note">Sender, deadlines and what to do, explained on your phone</string>
     <string name="stories">Stories</string>
-    <string name="stories_intro">Stories in %1$s, easiest first, some told in a series. Tap a word for its meaning; ▶ reads the story aloud. Questions after each part check you understood.</string>
+    <string name="stories_intro">Stories in %1$s, your level first, some told in a series. Tap a word for its meaning; ▶ reads the story aloud. Questions after each part check you understood.</string>
     <string name="stories_none">No stories here.</string>
     <string name="story_read">read ✓</string>
     <string name="story_translations">Translations</string>
@@ -1632,6 +1663,8 @@
     <string name="drill_more">More</string>
     <string name="phrases">Phrases</string>
     <string name="phrases_none">No phrases here.</string>
+    <!-- a conversation found by the search, with its level -->
+    <string name="phrases_talk">Conversation · %1$s</string>
     <string name="phrases_search">Search in German, English or Persian</string>
     <string name="letter_title">Explain a letter</string>
     <string name="letter_intro">Paste or scan a German official letter (Jobcenter, tax office, landlord …). It is explained on your phone: who sent it, what to do, deadlines, appointments and the office words. Nothing is sent anywhere.</string>
@@ -1824,6 +1857,7 @@
     <string name="learn_diff_label">Your answer:</string>
     <string name="learn_diff_desc">You wrote %1$s. Right: %2$s.</string>
     <string name="learn_step_read">Read: %1$s (%2$d of today\'s words)</string>
+    <string name="learn_step_read_done">Read: %1$s</string>
     <!-- Review: der/die/das, retyping a missed word, the plural, saying the word, the session's end -->
     <string name="rv_article_hint">der, die or das?</string>
     <string name="rv_article_chip">%1$s</string>
