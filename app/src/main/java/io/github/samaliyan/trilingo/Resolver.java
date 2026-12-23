@@ -402,6 +402,11 @@ final class Resolver {
         return nouns.exact(c) != null && deDict.exact(c) != null && (capital || deDict.exact(w) == null) ? c : w;
     }
 
+    /** A German word as it is offered ("Did you mean"), whatever its case: schule is the noun Schule, not a form of schulen. */
+    String offered(String w) {
+        return suggested(germanCase(w), false);
+    }
+
     /**
      * A word typed with a capital that is English all the same, as at the start of a sentence: only the English
      * dictionary has it (Food, City, Turkey: the German word list knows them from films), or the German word is

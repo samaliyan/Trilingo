@@ -131,7 +131,18 @@ type_text() {
 # no internet, and back
 net_off() { adb shell cmd connectivity airplane-mode enable 2>/dev/null || { adb shell settings put global airplane_mode_on 1; adb shell am broadcast -a android.intent.action.AIRPLANE_MODE --ez state true; }; adb shell svc wifi disable; adb shell svc data disable; sleep 4; }
 net_on() { adb shell cmd connectivity airplane-mode disable 2>/dev/null || { adb shell settings put global airplane_mode_on 0; adb shell am broadcast -a android.intent.action.AIRPLANE_MODE --ez state false; }; adb shell svc wifi enable; adb shell svc data enable; sleep 8; }
+# connected, but no server answers (a sign-in page, a blocked service): every request goes to a proxy that is not there
+net_dead() { adb shell settings put global http_proxy 127.0.0.1:9; sleep 2; }
+net_alive() { adb shell settings put global http_proxy :0; sleep 2; }
 clear_field() { tap "Clear" > /dev/null || true; }
+# choose ROW OPTION → a row of Settings with a list of choices (once more when a page still moving took the first tap)
+choose() {
+  scroll_to "$1" "^$1$"; sleep 0.5; tap "$1" "^$1$"; sleep 0.5
+  if [ -z "$(nfind "$2" "^$2$")" ]; then
+    sleep 1.5; [ -n "$(nfind "$2" "^$2$")" ] || { tap "$1" "^$1$"; sleep 1; }
+  fi
+  tap "$2" "^$2$"; sleep 1.5
+}
 # scroll_to LABEL [REGEX] → scrolls the screen down in small steps until it is visible (fails if never)
 scroll_to() {
   local i
@@ -1647,7 +1658,8 @@ wait_for "only plain numbers" "^Only plain numbers can be read out.*" 10
 open_app
 type_text "das%sHaus"
 wait_for "das Haus: the noun's own page" "^German noun: das Haus" 20
-wait_for "house" "(?i)^house.*" 20
+keyboard_up 1 && back                                     # it covers the English card
+scroll_to "house" "(?i)^house.*" && log "ok: sees 'house'"
 open_app
 type_text "fast"
 wait_for "read as German" "^From German" 20
@@ -1659,7 +1671,7 @@ wait_for "now as English" "^From English" 20
 #     then German, its parts, the female form
 open_app
 type_text "marketingassitentin"
-wait_for "read as German, whatever the service takes it for" "^From German$" 25
+wait_for "read as German, whatever the service takes it for" "^From German" 25
 wait_for "the right compound" ".*Marketingassistentin.*" 25
 if [ -z "$(nfind "Showing results for" "^Showing results for$")" ]; then
   tap "Did you mean Marketingassistentin? Tap to translate it"
@@ -1672,6 +1684,20 @@ scroll_to "compound meaning" "^MEANING IN GERMAN$"
 adb shell input swipe 540 1500 540 800 400; sleep 0.6   # the heading may sit at the bottom edge, its text below
 wait_for "a meaning, never empty" "^(Meaning of .*|From Wikipedia|Meaning of the English word .*|The words of this text|No dictionary explains this.*|\\d\\..*)$" 25
 shot 06d_compound 1
+
+# 5d. Connected, but the service does not answer: the built-in dictionary's word stays on screen, and an unknown word
+#     says why it has no translation
+net_dead
+open_app
+type_text "Brot"
+wait_for "the dictionary's word" "^From German" 20
+sleep 12
+expect "still there without an answer of the service" "^From German"
+open_app
+type_text "hous"
+wait_for "what the app knows without the service" "^(The translation service did not answer\\..*|No internet.*|Showing results for|Closest word.*)$" 40
+shot 06e_service_silent 1
+net_alive
 
 # 6. Persian text from another app's text menu (PROCESS_TEXT)
 adb shell "am start -a android.intent.action.PROCESS_TEXT -t text/plain --es android.intent.extra.PROCESS_TEXT 'خانه' -n $PKG/.MainActivity" > /dev/null
@@ -2692,7 +2718,7 @@ style_shots() {   # $1: the choice's text, $2: the shots' name
 style_shots "Notebook: calm, paper and ink" notebook
 style_shots "Three colours: one per language" colours
 open_app; back; tab Me; scroll_to "Settings"; tap "Settings"
-scroll_to "Style" "^Style$"; tap "Style" "^Style$"; sleep 0.5; tap "Classic" "^Classic$"; sleep 1.5
+choose "Style" "Classic"
 scroll_to "Classic again" "^Classic$"
 back
 
@@ -2768,12 +2794,12 @@ expect "its meaning in Persian" "^Persian$"
 shot 29_day_card_meaning 0.5
 day_dark() {   # $1: Dark or Light
   open_app; back; tab Me; scroll_to "Settings"; tap "Settings"
-  scroll_to "Theme" "^Theme$"; tap "Theme" "^Theme$"; tap "$1" "^$1$"; sleep 1
+  choose "Theme" "$1"
   back; open_app; keyboard_up 1 && back
 }
 day_style() {  # $1: the style's name in its choice, $2: the shot's name
   open_app; back; tab Me; scroll_to "Settings"; tap "Settings"
-  scroll_to "Style" "^Style$"; tap "Style" "^Style$"; sleep 0.5; tap "$1" "^$1$"; sleep 1.5
+  choose "Style" "$1"
   back; open_app; keyboard_up 1 && back
   scroll_to "the word of the day" "^Word of the day · A1$"
   shot "$2" 1

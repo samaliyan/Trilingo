@@ -352,7 +352,7 @@ final class LookupFlow {
                 // The service "translated" a word no list knows (hous → Haus): a very likely correction is
                 // still offered, without replacing the answer.
                 if (!res.hasSuggestion() && !echoes(res) && fix != null) res = res.withSuggestion(fix.word);
-                if (!corrected) res = Answers.offered(res, umlautHint);
+                if (!corrected) res = Answers.offered(res, umlautHint, Lexicon.resolver()::offered);
                 // a long word with two typos (liblingsplaz): the word meant, offered as "Did you mean"
                 // (also when the service guessed a translation: it reads through typos, the dictionaries do not)
                 if (!unknown && !res.hasSuggestion() && fix == null && !madeWord && prep.split == null && !query.contains(" ")) {
@@ -436,8 +436,7 @@ final class LookupFlow {
                 }
                 if (instant != null) {
                     // the dictionary answer is on screen: replaced only by a real translation of the same word
-                    if (!Answers.replaces(r, umlautHint, fixedWord,
-                            service == Services.GOOGLE && Services.NAMES[Services.MYMEMORY].equals(r.service))) return;
+                    if (!Answers.replaces(r, umlautHint, fixedWord, service)) return;
                     host.showLookup(r, f == null, umlautFixed, true);
                     shownFor = SameLetters.key(Lang.DE, q);
                     scheduleSave(r.withSuggestion(""), now);        // the word is right as typed: kept

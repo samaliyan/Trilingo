@@ -1561,7 +1561,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         Resolver res = Lexicon.resolver();
         Lang other = res.alsoIn(l);
         if (other == null) return null;
-        String word = other == Lang.DE ? res.suggested(res.germanCase(l.query), false) : Text.clean(l.query).toLowerCase(Locale.ROOT);
+        String word = other == Lang.DE ? res.offered(l.query) : Text.clean(l.query).toLowerCase(Locale.ROOT);
         TextView t = ui.text(14, ui.accent, Ui.MEDIUM);
         t.setText(getString(other == Lang.DE ? R.string.also_german : R.string.also_english, word));
         t.setGravity(Gravity.CENTER_VERTICAL);

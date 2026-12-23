@@ -545,7 +545,7 @@ final class LookupAudit {
                     if (near != null) r = r.withSuggestion(near);
                 }
                 if (!r.hasSuggestion() && !echoes(r) && fix != null) r = r.withSuggestion(fix.word);
-                if (!corrected) r = Answers.offered(r, umlautHint);
+                if (!corrected) r = Answers.offered(r, umlautHint, res::offered);
                 if (!unknown && !r.hasSuggestion() && fix == null && !madeWord && prep.split == null && !query.contains(" ")) {
                     String far = longFix(query, f);
                     if (far != null) r = r.withSuggestion(far);

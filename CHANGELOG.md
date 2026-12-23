@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.08 — 2026-12-22
+## 2.08 — 2026-12-23
 
 **Translate**
 - **The right word first**: "danke" is thanks, "schon" is already, "run" is laufen. The built-in dictionary and the translation service are put together so that the German, English and Persian words shown mean the same.

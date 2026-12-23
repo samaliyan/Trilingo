@@ -19,9 +19,16 @@ final class Answers {
     /**
      * The answer with the word the resolver offers ({@code hint}, null for none) as its "Did you mean": when the
      * service offers none, or only cuts the one typed word in two (marketingassitentin: "marketing assistentin").
+     * The service writes its own small (marketingassistentin): a German word is offered as it is written, a noun with
+     * its capital. {@code german}: how German writes a word.
      */
-    static Lookup offered(Lookup l, String hint) {
-        if (hint == null || l.hasSuggestion() && (!l.suggestion.contains(" ") || hint.contains(" ") || l.query.contains(" "))) return l;
+    static Lookup offered(Lookup l, String hint, UnaryOperator<String> german) {
+        if (hint == null || l.hasSuggestion() && !hint.equalsIgnoreCase(l.suggestion)
+                && (!l.suggestion.contains(" ") || hint.contains(" ") || l.query.contains(" "))) {
+            if (l.source != Lang.DE || !l.hasSuggestion() || l.suggestion.contains(" ")) return l;
+            String written = german.apply(l.suggestion);
+            return written.equalsIgnoreCase(l.suggestion) ? l.withSuggestion(written) : l;
+        }
         return l.withSuggestion(hint);
     }
 
@@ -66,10 +73,12 @@ final class Answers {
     /**
      * Whether the service's answer {@code r} takes the place of the dictionary's or a kept one: a real translation of
      * the same word, not the text given back and not an answer to a typo. {@code own}: the app's own "Did you mean"
-     * (fur: für), which says nothing against the answer; {@code backup}: from the backup service, which gives one
-     * word without meanings.
+     * (fur: für), which says nothing against the answer; {@code asked}: the service chosen in Settings, whose
+     * backup gives one word without meanings. {@code r} is null when no service answered.
      */
-    static boolean replaces(Lookup r, String own, boolean corrected, boolean backup) {
-        return r != null && !echoes(r) && !corrected && !backup && (!r.hasSuggestion() || r.suggestion.equals(own));
+    static boolean replaces(Lookup r, String own, boolean corrected, int asked) {
+        if (r == null || corrected || echoes(r)) return false;
+        boolean backup = asked == Services.GOOGLE && Services.NAMES[Services.MYMEMORY].equals(r.service);
+        return !backup && (!r.hasSuggestion() || r.suggestion.equals(own));
     }
 }

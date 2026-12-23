@@ -461,10 +461,9 @@ public final class BubbleActivity extends Activity {
                     return;
                 }
                 boolean none = res != null && MainActivity.echoes(res);
-                // the backup's one word does not take the place of the dictionary's entry with its meanings
-                boolean backup = service == Services.GOOGLE && res != null && Services.NAMES[Services.MYMEMORY].equals(res.service);
+                // (the backup's one word does not take the place of the dictionary's entry with its meanings)
                 if (res != null && !none && !(phone && first != null)
-                        && (first == null || Answers.replaces(res.withSuggestion(""), null, correction != null, backup))) {
+                        && (first == null || Answers.replaces(res.withSuggestion(""), null, correction != null, service))) {
                     show(res, correction == null ? null : getString(R.string.showing_results_for) + " " + correction, typed);
                     store.fresh(q);
                     if (save) keep(res);            // while the word is typed: once it has stayed a moment

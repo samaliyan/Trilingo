@@ -560,10 +560,15 @@ public class OnlineAnswerTest {
         eq(null, WordCheck.germanSlip(rare, "clarinettist", lists), "an English word the service explains");
         // "Did you mean": the resolver's word, unless the service has one of its own
         Lookup l = plain("marketingassitentin", Lang.DE, "marketing assistant", "دستیار بازاریابی");
-        eq("Marketingassistentin", Answers.offered(l, "Marketingassistentin").suggestion, "offered");
-        eq("Marketingassistentin", Answers.offered(l.withSuggestion("marketing assistentin"), "Marketingassistentin").suggestion, "not the word cut in two");
-        eq("Schule", Answers.offered(plain("schuhle", Lang.DE, "…", "…").withSuggestion("Schule"), "Schuhe").suggestion, "the service's own word");
-        eq("", Answers.offered(l, null).suggestion, "nothing to offer");
+        eq("Marketingassistentin", Answers.offered(l, "Marketingassistentin", r::offered).suggestion, "offered");
+        eq("Marketingassistentin", Answers.offered(l.withSuggestion("marketing assistentin"), "Marketingassistentin", r::offered).suggestion, "not the word cut in two");
+        eq("Schule", Answers.offered(plain("schuhle", Lang.DE, "…", "…").withSuggestion("Schule"), "Schuhe", r::offered).suggestion, "the service's own word");
+        eq("", Answers.offered(l, null, r::offered).suggestion, "nothing to offer");
+        // the service writes its word small: offered as German writes it
+        eq("Marketingassistentin", Answers.offered(l.withSuggestion("marketingassistentin"), "Marketingassistentin", r::offered).suggestion, "the noun's capital");
+        eq("Schule", Answers.offered(plain("schuhle", Lang.DE, "…", "…").withSuggestion("schule"), null, r::offered).suggestion, "a noun of the word list");
+        eq("schön", Answers.offered(plain("schönn", Lang.DE, "…", "…").withSuggestion("schön"), null, r::offered).suggestion, "an adjective stays small");
+        eq("house", Answers.offered(plain("hous", Lang.EN, "…", "…").withSuggestion("house"), null, r::offered).suggestion, "English as it is");
     }
 
     static String fa(String q, Lang s, String other, String fa) {
@@ -743,12 +748,17 @@ public class OnlineAnswerTest {
         ok(Answers.refresh(parts, false), "so is one made of the parts");
         ok(!Answers.refresh(google, false), "the service's is kept");
         ok(Answers.refresh(google, true), "a poor one is not");
-        ok(Answers.replaces(google, null, false, false), "the service's answer takes the dictionary's place");
-        ok(Answers.replaces(google.withSuggestion("für"), "für", false, false), "also beside the app's own suggestion");
-        ok(!Answers.replaces(google.withSuggestion("Maus"), null, false, false), "not when the service means another word");
-        ok(!Answers.replaces(google, null, true, false), "nor the answer of a corrected word");
-        ok(!Answers.replaces(google, null, false, true), "nor the backup's single word");
-        ok(!Answers.replaces(plain("Haus", Lang.DE, "Haus", "Haus"), null, false, false), "nor the text given back");
+        ok(Answers.replaces(google, null, false, Services.GOOGLE), "the service's answer takes the dictionary's place");
+        ok(Answers.replaces(google.withSuggestion("für"), "für", false, Services.GOOGLE), "also beside the app's own suggestion");
+        ok(!Answers.replaces(google.withSuggestion("Maus"), null, false, Services.GOOGLE), "not when the service means another word");
+        ok(!Answers.replaces(google, null, true, Services.GOOGLE), "nor the answer of a corrected word");
+        Lookup backup = new Lookup(google.query, google.source, google.results, Services.NAMES[Services.MYMEMORY], 1);
+        ok(!Answers.replaces(backup, null, false, Services.GOOGLE), "nor the backup's single word");
+        ok(Answers.replaces(backup, null, false, Services.MYMEMORY), "unless that service is the chosen one");
+        // the dictionary's answer is on screen and no service answers (too many requests, a broken connection)
+        ok(!Answers.replaces(null, null, false, Services.GOOGLE), "no answer: the dictionary's stays");
+        ok(!Answers.replaces(null, "für", true, Services.MYMEMORY), "no answer, with a word offered");
+        ok(!Answers.replaces(plain("Haus", Lang.DE, "Haus", "Haus"), null, false, Services.GOOGLE), "nor the text given back");
     }
 
     /** Recent keeps a finished lookup though a longer word follows, and drops only what was typed on. */
