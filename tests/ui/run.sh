@@ -1092,8 +1092,9 @@ back
 sleep 3
 scroll_to "English meaning" "(?i)^1\. .*different.*"
 shot 03y_english_meaning 1
-expect "Listen to a recording in English"
-tap "Record yourself saying the word"
+# (the picture above the meaning may have moved them off the screen)
+scroll_top; scroll_to "Listen to a recording in English"
+scroll_to "Record yourself saying the word"; tap "Record yourself saying the word"
 sleep 1
 tap_any "While using the app" "WHILE USING THE APP" "Only this time" "ONLY THIS TIME" "Allow" "ALLOW" || true
 sleep 1
@@ -1689,7 +1690,7 @@ expect "the text comes after the answer" "^(You can read the text after you have
 back
 scroll_to "Writing of set 1" "^Set 1\. Writing \(Schreiben\)\. .*"
 tap "Writing of set 1" "^Set 1\. Writing \(Schreiben\)\. .*"
-wait_for "the form" "^Check the form$" 10 || scroll_to "the form" "^Check the form$"
+sleep 1; scroll_to "the form" "^Check the form$"
 shot 03z18_exam_form 0.5
 back
 scroll_to "Speaking of set 1" "^Set 1\. Speaking \(Sprechen\)\. .*"
@@ -2184,9 +2185,10 @@ open_app; back
 shot 11b_history_off 1
 expect "history off notice" "^Looked-up words are not being saved$"
 expect_not "Recent" "(?i)^recent$"
-tap "Turn on" "^Turn on$"; sleep 1
+# (under the day's card since the card "To do today")
+scroll_to "Turn on" "^Turn on$"; tap "Turn on" "^Turn on$"; sleep 1
 shot 11c_history_on 1
-expect "Recent" "(?i)^recent$"; scroll_to "house"
+scroll_to "Recent" "(?i)^recent$"; scroll_to "house"
 
 # 9. Offline: a known word still works, a new word explains the problem
 net_off
@@ -2198,6 +2200,8 @@ expect "Haus" "Haus"
 # a common word never looked up: from the built-in dictionary (when this emulator really is offline)
 clear_field
 type_text "window"; sleep 3
+# (an emulator that stayed online on a slow line needs longer)
+for i in $(seq 1 12); do [ -n "$(nfind "From the built-in dictionary")" ] || [ -n "$(nfind "PERSIAN")" ] && break; sleep 1; done
 if [ -n "$(nfind "From the built-in dictionary")" ]; then
   shot 12b_offline_dictionary 1
   expect "Fenster" "Fenster"

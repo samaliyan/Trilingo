@@ -225,6 +225,25 @@ final class Topics {
         return out;
     }
 
+    /**
+     * The meaning a card has that was saved from a group's word (tick: ضربدر زدن · ankreuzen, usually the insect), or null when
+     * no group has the word with the card's words.
+     */
+    Senses.Option meant(String word, Lang lang, String meaning) {
+        String q = core(word);
+        for (Topic t : all) for (Word w : t.words) {
+            if (!w.bare(lang).equalsIgnoreCase(q)) continue;
+            boolean same = true;
+            for (String line : meaning.split("\n")) {
+                boolean one = false;
+                for (Lang o : Lang.values()) if (o != lang) for (String f : forms(w.in(o))) one |= Homographs.same(core(f), line.split("[,;\u060C\u00B7]")[0]);
+                same &= one;
+            }
+            if (same) return w.sense(lang);
+        }
+        return null;
+    }
+
     /** Adds the hits of groups not in {@code out} yet. */
     private static void addNew(List<Hit> out, List<Hit> hs) {
         for (Hit h : hs) {
@@ -275,10 +294,17 @@ final class Topics {
     Hit drawn(Lookup l) {
         Hit d = null;
         for (Hit h : find(l)) {
-            if (h.topic.kind == Kind.PLAIN) return null;
-            if (d == null) d = h;
+            if (h.topic.kind == Kind.PLAIN && meantBy(h, l)) return null;
+            if (h.topic.kind != Kind.PLAIN && d == null && meantBy(h, l)) d = h;
         }
         return d;
+    }
+
+    /** Whether the lookup is of the group's word: one of several meanings must say so (کرم is a worm and a cream, and beige). */
+    private static boolean meantBy(Hit h, Lookup l) {
+        if (l.sense.isEmpty() && Homographs.of(l).isEmpty()) return true;
+        for (Lookup.Result r : l.results) if (r.lang != l.source && !Homographs.same(r.text, h.word.bare(r.lang))) return false;
+        return true;
     }
 
     /**

@@ -111,13 +111,25 @@ public final class MeaningsTest {
             Lookup l = lookup(lang, word);
             List<Senses.Option> os = Homographs.of(l);
             eq(os, options(l), word + ": offered");
+            int lit = 0;
+            for (Senses.Option o : os) if (Senses.shown(l, o)) {
+                lit++;
+                if (lang != Lang.FA) for (Lookup.Result r : l.results) ok(o.names(r.lang, r.text), word + " as " + text(l) + ": lit " + o.label);
+            }
+            eq(1, lit, word + ": the dictionary's answer is one of its meanings, " + text(l));
             if (lang == Lang.FA) ok(Senses.shown(l, os.get(0)), word + ": the usual meaning first, got " + text(l));
+            Set<String> senses = new HashSet<>();
             for (Senses.Option o : os) {
                 Lookup c = choose(l, o);
                 for (Lookup.Result r : c.results) eq(o.known.get(r.lang), r.text, word + " as " + o.label);
                 for (Senses.Option x : os) eq(x == o, Senses.shown(c, x), word + " as " + o.label + ": lit " + x.label);
                 for (Lookup.Result r : c.results) eq(o.kind, r.senses.get(0).pos, word + " as " + o.label + ": its kind");
-                eq(c, Senses.asMeant(c, os, Notebook.summary(c), null), word + " as " + o.label + ": stays");
+                String card = Notebook.summary(c);
+                eq(c, Senses.asMeant(c, os, card, null), word + " as " + o.label + ": stays");
+                // saved with this meaning, the page has another one: the card opens with its own
+                ok(senses.add(c.sense), word + " as " + o.label + ": a sense of its own, " + c.sense);
+                ok(Senses.shown(Senses.asMeant(l, os, card, null), o), word + " saved as " + o.label + ", from the usual one");
+                for (Senses.Option x : os) eq(text(c), text(Senses.asMeant(choose(l, x), os, card, null)), word + " saved as " + o.label + ", from " + x.label);
             }
         }
     }
@@ -157,6 +169,13 @@ public final class MeaningsTest {
         Lookup in = l("در", Lang.FA, "in", "in");
         eq("door · Tür", text(Senses.asMeant(in, options(in), "door\nTür", null)), "a saved card");
         eq("door · Tür", text(Senses.asMeant(in, options(in), "gate, door", null)), "one of two words");
+        eq("door · Tür", text(Senses.asMeant(in, options(in), "door, in, at\nTür, in, im", null)), "the other meaning's words behind it");
+        Lookup ball = l("Ball", Lang.DE, "ball", "توپ"), glass = l("glass", Lang.EN, "شیشه", "Glas");
+        eq("dance · مجلس رقص", text(Senses.asMeant(ball, options(ball), "ball\nمجلس رقص", null)), "one word for both in English");
+        eq("لیوان · Glas", text(Senses.asMeant(glass, options(glass), "Glas\nلیوان", null)), "one word for both in German");
+        Lookup volume = Senses.asMeant(l("Band", Lang.DE, "band", "باند"), Homographs.of(Lang.DE, "Band"), "volume\nجلد", null);
+        eq("der", ShownNoun.chosen(volume, nouns.lookup("Band")).articles(), "der Band, when the book is meant");
+        eq(nouns.lookup("Band").articles(), ShownNoun.chosen(l("Band", Lang.DE, "band", "باند"), nouns.lookup("Band")).articles(), "all of them, not chosen");
         ok(in == Senses.asMeant(in, options(in), "in, inside\nin", null), "it is that already");
         ok(in == Senses.asMeant(in, options(in), "my own words", null), "a meaning the learner wrote");
         ok(in == Senses.asMeant(in, options(in), "", null), "none");
@@ -176,12 +195,35 @@ public final class MeaningsTest {
             words++;
             Lookup as = Senses.asMeant(l, options(l), w.meaning(lang), w.sense(lang));
             if (as != l) other++;
-            boolean same = Senses.says(as, w.meaning(lang));
+            boolean same = false;
+            for (String m : w.meaning(lang).split("[\n,]")) for (Lookup.Result r : as.results) same |= Homographs.same(m, r.text);
             // the same meaning by another of its names (قرص: pill, tablet)
-            for (Senses.Option o : Homographs.of(as)) same |= Senses.shown(as, o) && Senses.meant(l("", Lang.FA), java.util.Arrays.asList(o), w.meaning(lang)) == o
+            for (Senses.Option o : Homographs.of(as)) same |= Senses.shown(as, o) && Senses.meant(l("", Lang.FA), Arrays.asList(o), w.meaning(lang)) == o
                     || Senses.shown(as, o) && o.names(Lang.DE, w.bare(Lang.DE));
             ok(same, q + ": " + text(as) + " for " + w.meaning(lang).replace('\n', '/'));
         }
+        Topics topics = Topics.read(asset("topics.txt"));
+        int cards = 0;
+        for (Topics.Topic t : topics.all) for (Topics.Word w : t.words) for (Lang lang : Lang.values()) {
+            // starred on the group's page, opened from the card
+            String q = w.bare(lang);
+            Lookup l = lookup(lang, q);
+            if (l == null) continue;
+            Lookup page = Senses.asMeant(l, options(l), w.meaning(lang), w.sense(lang));
+            String card = Notebook.summary(page);
+            Lookup again = Senses.asMeant(l, options(l), card, topics.meant(q, lang, card));
+            cards++;
+            boolean same = false;
+            for (Lookup.Result r : again.results) same |= Homographs.same(r.text, page.result(r.lang).text);
+            ok(same, q + " saved as " + text(page) + " opens as " + text(again));
+        }
+        ok(cards > 1000, "cards of word groups");
+        Lookup tick = lookup(Lang.EN, "tick");
+        eq("ضربدر زدن · ankreuzen", text(Senses.asMeant(tick, options(tick), "ضربدر زدن, کنه\nankreuzen, Zecke", topics.meant("tick", Lang.EN, "ضربدر زدن, کنه\nankreuzen, Zecke"))), "tick of the tasks");
+        eq(null, topics.meant("tick", Lang.EN, "my own words"), "a meaning the learner wrote");
+        Lookup race = l("race", Lang.EN, "مسابقه", "Rennen");
+        eq("مسابقه دادن · rennen", text(Senses.asMeant(race, Arrays.asList(new Senses.Option("مسابقه", Lang.FA, false, "noun"), new Senses.Option("مسابقه دادن", Lang.FA, false, "verb")),
+                "مسابقه دادن\nrennen", null)), "one word in German, another in Persian");
         System.out.println("word groups: " + words + " words, " + other + " open with another meaning than their usual one");
         ok(words > 1000, "word groups");
     }

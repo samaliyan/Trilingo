@@ -741,7 +741,6 @@ public final class ReviewActivity extends Activity {
         judged = SELF;
         nothingToCount = false;
         frontCounted = false;
-        LATE.clear();
         page.clearFooter();
         shown++;
         heardLine = null;
@@ -1652,9 +1651,6 @@ public final class ReviewActivity extends Activity {
      */
     private int shown;
 
-    /** The picture ("p") or sentence ("s") of a card that came late and stands under everything: it stays there while the card is drawn again. */
-    private static final java.util.Set<String> LATE = new java.util.HashSet<>();
-
     /** Whether the back of the card {@code key} shown as {@code gen} is still on the screen. */
     private boolean still(int gen, String key) {
         return !isFinishing() && !isDestroyed() && gen == shown && !queue.isEmpty() && queue.get(0).key().equals(key);
@@ -1687,15 +1683,7 @@ public final class ReviewActivity extends Activity {
             View says = sentenceSpeakers(f.line.text, lang);
             if (says != null) ex.addView(says, Page.full(ui.dp(2), 0));
             ex.setVisibility(View.VISIBLE);
-            if (now[0] && LATE.contains("s" + key)) {
-                // the card drawn again (the phone turned): where it was
-                box.removeView(ex);
-                ex.setPadding(0, 0, 0, 0);
-                box.post(() -> {
-                    if (still(gen, key)) lateBelow(ex);
-                });
-            } else if (!now[0]) {
-                LATE.add("s" + key);
+            if (!now[0]) {
                 // found later: under everything, so the answer buttons do not move under the finger
                 box.removeView(ex);
                 ex.setPadding(0, 0, 0, 0);
@@ -1741,14 +1729,8 @@ public final class ReviewActivity extends Activity {
         WordPicture.forWord(c.lang, word, online(), (b, url, source) -> {
             if (!still(gen, key) || box.indexOfChild(sep) < 0) return;
             View pic = pictureView(b, url, source, word);
-            if (now[0] && LATE.contains("p" + key)) box.post(() -> {
-                if (still(gen, key)) lateBelow(pic);        // the card drawn again (the phone turned): where it was
-            });
-            else if (now[0]) box.addView(pic, box.indexOfChild(sep) + 1, Page.full(ui.dp(14), 0));
-            else {
-                LATE.add("p" + key);
-                lateBelow(pic);
-            }
+            if (now[0]) box.addView(pic, box.indexOfChild(sep) + 1, Page.full(ui.dp(14), 0));
+            else lateBelow(pic);
         });
         now[0] = false;
     }

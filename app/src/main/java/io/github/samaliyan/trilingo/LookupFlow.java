@@ -94,7 +94,7 @@ final class LookupFlow {
     private Senses.Option sure;
 
     void meant(String word, Lang lang, String meaning, Senses.Option sure) {
-        meantWord = SameLetters.key(lang, word);
+        meantWord = bareKey(lang, word);
         meantLang = lang;
         meant = meaning;
         this.sure = sure;
@@ -105,9 +105,31 @@ final class LookupFlow {
         meant = null;
     }
 
-    private Lookup asMeant(Lookup l) {
-        return l == null || meant == null || l.source != meantLang || !SameLetters.key(l.source, l.query).equals(meantWord) ? l
-                : Lexicon.asMeant(l, meant, sure);
+    /** "die Bank", "sich anziehen" on a card are looked up as Bank, anziehen. */
+    private static String bareKey(Lang lang, String word) {
+        return SameLetters.key(lang, Topics.core(word));
+    }
+
+    /** {@code page}: for the page; false: to remember it (only a meaning "Which meaning?" offers). */
+    private Lookup asMeant(Lookup l, boolean page) {
+        if (l == null || meant == null || l.source != meantLang || !bareKey(l.source, l.query).equals(meantWord)) return l;
+        if (!page) return Lexicon.asMeant(l, meant, null);
+        Topics topics = Topics.get();
+        return Lexicon.asMeant(l, meant, sure != null || topics == null ? sure : topics.meant(l.query, l.source, meant));
+    }
+
+    /** The meaning the word was opened with, kept while the screen is made again (the phone turned). */
+    Object meaning() {
+        return meant == null ? null : new Object[]{meantWord, meantLang, meant, sure};
+    }
+
+    void meaning(Object kept) {
+        if (kept == null) return;
+        Object[] k = (Object[]) kept;
+        meantWord = (String) k[0];
+        meantLang = (Lang) k[1];
+        meant = (String) k[2];
+        sure = (Senses.Option) k[3];
     }
 
     private Lookup pendingSave;
@@ -392,7 +414,7 @@ final class LookupFlow {
         }
 
         @Override public void show(Lookup l, boolean detected, boolean corrected, boolean update) {
-            Lookup as = asMeant(l);
+            Lookup as = asMeant(l, true);
             if (update && as == l) replaced(context, host.shown(), l);
             host.showLookup(as, detected, corrected, update);
             shownFor = SameLetters.key(Lang.DE, typed);
@@ -566,7 +588,11 @@ final class LookupFlow {
     private void scheduleSave(Lookup l, boolean now) {
         handler.removeCallbacks(saveTask);
         // A word that is probably misspelled ("Did you mean …") is not kept in the history.
-        pendingSave = l.hasSuggestion() ? null : asMeant(l);
+        // a meaning that "Which meaning?" offers is remembered, as one chosen there; another one (نه of the numbers: nine) is
+        // only this page's: typed later, the word would open with it and there would be no way back
+        Lookup as = asMeant(l, false);
+        if (as != l && !Senses.several(as, Lexicon.senses(as), store.shownTranslations())) as = l;
+        pendingSave = l.hasSuggestion() ? null : as;
         if (pendingSave == null) return;
         if (now) saveNow();
         else handler.postDelayed(saveTask, SAVE_DELAY);

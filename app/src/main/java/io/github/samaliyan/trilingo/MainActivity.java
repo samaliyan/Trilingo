@@ -456,6 +456,8 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         java.util.Set<String> opened;
         /** The word the learner's recording is of. */
         String voiceFor;
+        /** The meaning the word was opened with (see {@link LookupFlow#meant}). */
+        Object meaning;
     }
 
     /** From the screen before a turn, until the field has its text back. */
@@ -466,6 +468,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         k.undo = undo;
         if (undo != null) undo.draw = null;
         k.longText = longText;
+        k.meaning = flow == null ? null : flow.meaning();
         k.whole = new String[aside.size()];
         for (int i = 0; i < k.whole.length; i++) k.whole[i] = aside.get(i).whole;
         if (flow == null || !flow.lastQueryShown() || busy.getVisibility() == View.VISIBLE
@@ -560,6 +563,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         }
         flow.keepExact(saved.getString("exactKey"));
         updateChips();
+        if (k != null) flow.meaning(k.meaning);
         if (k != null && k.shown != null) showKept(k);
         if (k != null && k.undo != null) showAgain(k.undo);
     }
@@ -3340,7 +3344,8 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
                     && !Character.isUpperCase(q.charAt(0))) return null;
         }
         if (!nounMeaning || ShownNoun.country(l)) return null;
-        Nouns.Info n = germanNoun(q, true);
+        // a meaning chosen that says the article (Band as جلد): that one
+        Nouns.Info n = ShownNoun.chosen(l, germanNoun(q, true));
         if (n == null) return null;
         String shown = Character.toUpperCase(q.charAt(0)) + q.substring(1);
         boolean plural = !n.noun.equalsIgnoreCase(shown) && n.isPlural(shown);
@@ -3465,6 +3470,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             Feel.tick(chip);
             flow.saveNow();
             flow.newGeneration();
+            busy.setVisibility(View.INVISIBLE);     // (an answer still on its way does not come any more)
             showSense(l, o, new java.util.EnumMap<>(o.known));
             return;
         }

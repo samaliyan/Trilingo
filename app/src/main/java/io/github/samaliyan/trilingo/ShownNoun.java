@@ -131,7 +131,16 @@ final class ShownNoun {
         Nouns.Info n = nouns.lookup(w);
         String g = n == null || l == null || l.source == Lang.DE ? null : meant(l, w);
         if (g == null) return n;
-        if (g.equals("-")) return null;
+        return g.equals("-") ? null : with(n, w, g);
+    }
+
+    /** The noun data of the German word looked up, with the article of its meaning when that was chosen; {@code n} otherwise. */
+    static Nouns.Info chosen(Lookup l, Nouns.Info n) {
+        String w = Text.clean(l.query), g = n == null || l.source != Lang.DE || l.sense.isEmpty() ? null : meant(l, n.noun);
+        return g == null || g.equals("-") || !n.noun.equalsIgnoreCase(w) ? n : with(n, n.noun, g);
+    }
+
+    private static Nouns.Info with(Nouns.Info n, String w, String g) {
         int at = n.noun.equals(w) ? n.genders.indexOf(g) : -1;
         return new Nouns.Info(w, Collections.singletonList(g), Collections.singletonList(at < 0 ? "" : n.plurals.get(at)));
     }

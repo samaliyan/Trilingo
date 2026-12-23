@@ -271,7 +271,7 @@ final class Dict {
             if (s == null || s.isEmpty()) return null;
             rs.add(new Lookup.Result(t, s.get(0).terms.get(0), s));
         }
-        Lookup l = new Lookup(Text.clean(query), lang, rs, SERVICE, now);
+        Lookup l = Homographs.agree(new Lookup(Text.clean(query), lang, rs, SERVICE, now));
         Entry twin = twin(query, e);
         return twin == null ? l : joined(l, twin, null, false, "");
     }

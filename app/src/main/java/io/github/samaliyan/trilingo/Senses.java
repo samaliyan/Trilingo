@@ -201,6 +201,11 @@ final class Senses {
         return out;
     }
 
+    /** Whether "Which meaning?" is there for the lookup: two chips or more in the languages {@code shown} (Settings). */
+    static boolean several(Lookup l, List<Option> options, java.util.Set<Lang> shown) {
+        return chips(l, options, Shown.langs(l, shown), o -> shown(l, o)).size() > 1;
+    }
+
     /**
      * What the chip of {@code o} says when only {@code langs} are shown ({@link Shown#langs}): its own word; in a hidden
      * language (Haus as خانه, without Persian) the word of a shown one the dictionaries pair with it, or that
@@ -516,33 +521,78 @@ final class Senses {
      * when those do not have it; as it is when it says that already, or nothing fits.
      */
     static Lookup asMeant(Lookup l, List<Option> options, String meaning, Option sure) {
-        if (l == null || meaning == null || meaning.isEmpty() || l.results.isEmpty() || says(l, meaning)) return l;
+        if (l == null || meaning == null || meaning.isEmpty() || l.results.isEmpty()) return l;
         Option o = meant(l, options, meaning);
-        if (o == null) o = sure;
-        if (o == null || o.listed && shown(l, o)) return l;
+        if (sure != null && (o == null || fit(sure, meaning) > fit(o, meaning))) {
+            boolean said = true;
+            for (Lookup.Result r : l.results) said &= r.lang == l.source || sure.names(r.lang, r.text);
+            if (said) return l;
+            o = sure;
+        } else if (o == null || o.listed && shown(l, o)) return l;
         java.util.Map<Lang, String> by = words(l, o, meaning);
         return complete(l, by) ? choose(l, o, by, sense(l, o, by)) : l;
     }
 
     /**
      * The meaning a word was opened with, among {@code options}: a saved card's, a list's ({@code meaning}: "door\nTür",
-     * "bench, bank\nنیمکت"). Null when the lookup {@code l} shows it already, or when it is none of them.
+     * "bench, bank\nنیمکت"): the one that has the most of its words, those in front first (a card of the door is
+     * "door, in, at": the other meaning's words stand behind). Null when the lookup {@code l} shows it already, or when it is
+     * none of them.
      */
     static Option meant(Lookup l, List<Option> options, String meaning) {
-        List<String> terms = meanings(meaning);
-        if (terms.isEmpty() || says(l, meaning)) return null;
-        for (String t : terms) {
-            for (Option o : options) if (bareNoun(o.label).equalsIgnoreCase(t)) return o;
-            for (Option o : options) for (String k : o.known.values()) if (bareNoun(k).equalsIgnoreCase(t)) return o;
+        Option best = null;
+        int most = 2 * fit(l, options, meaning);
+        if (!options.isEmpty()) for (Lookup.Result r : l.results) if (r.lang == options.get(0).lang && front(r.text, meaning)) most++;
+        for (Option o : options) {
+            // (as good as the page in one language: its own word decides, race as مسابقه دادن · rennen or مسابقه · Rennen)
+            int n = 2 * fit(o, meaning) + (front(o.label, meaning) ? 1 : 0);
+            if (n > most) {
+                most = n;
+                best = o;
+            }
         }
-        return null;
+        return best;
     }
 
-    /** Whether a translation of {@code l} is one of the words of {@code meaning}. */
-    static boolean says(Lookup l, String meaning) {
-        List<String> terms = meanings(meaning);
-        for (Lookup.Result r : l.results) if (r.lang != l.source && containsIgnoreCase(terms, bareNoun(r.text))) return true;
+    /** Whether {@code word} is the first one of a language in {@code meaning}. */
+    private static boolean front(String word, String meaning) {
+        for (String line : meaning.split("\n")) if (Homographs.same(word, line.split("[,;\u060C\u00B7]")[0])) return true;
         return false;
+    }
+
+    /** How well what {@code l} shows fits {@code meaning}; 0: not at all. */
+    static int fit(Lookup l, List<Option> options, String meaning) {
+        List<String> said = new ArrayList<>();
+        for (Lookup.Result r : l.results) if (r.lang != l.source) said.add(r.text);
+        int n = fit(said, meaning);
+        for (Option o : options) if (o.listed && shown(l, o)) n = Math.max(n, fit(o, meaning));
+        return n;
+    }
+
+    private static int fit(Option o, String meaning) {
+        List<String> said = new ArrayList<>(o.known.values());
+        said.add(o.label);
+        for (List<String> a : o.also.values()) said.addAll(a);
+        return fit(said, meaning);
+    }
+
+    /** A line (a language) of {@code meaning} whose first word is one of {@code said} counts ten, one that has another of them one. */
+    private static int fit(List<String> said, String meaning) {
+        int n = 0;
+        for (String line : meaning.split("\n")) {
+            int at = 0;
+            for (String t : line.split("[,;\u060C\u00B7]")) {
+                if (Text.clean(t).isEmpty()) continue;
+                boolean one = false;
+                for (String s : said) one |= Homographs.same(s, t);
+                if (one) {
+                    n += at == 0 ? 10 : 1;
+                    break;
+                }
+                at++;
+            }
+        }
+        return n;
     }
 
     /** What {@link #choose} takes for the languages of the meaning {@code o}: what is known, else the card's own words. */
@@ -563,15 +613,6 @@ final class Senses {
     static boolean complete(Lookup l, java.util.Map<Lang, String> by) {
         for (Lookup.Result r : l.results) if (r.lang != l.source && (by.get(r.lang) == null || by.get(r.lang).isEmpty())) return false;
         return true;
-    }
-
-    private static List<String> meanings(String meaning) {
-        List<String> out = new ArrayList<>();
-        if (meaning != null) for (String t : meaning.split("[\n,;\u060C\u00B7]")) {
-            String c = bareNoun(t);
-            if (!c.isEmpty()) out.add(c);
-        }
-        return out;
     }
 
     private static String bareNoun(String t) {

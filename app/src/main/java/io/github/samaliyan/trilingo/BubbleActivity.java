@@ -772,7 +772,7 @@ public class BubbleActivity extends Activity {
         fromRow.setGravity(Gravity.CENTER_VERTICAL);
         TextView from = ui.text(13, ui.sub, Ui.MEDIUM);
         String word = SaveAs.own(l, Lexicon::germanCase).word;
-        String article = head == null && l.source == Lang.DE ? ReviewModes.articleOf(word, Lexicon.nouns()) : null;
+        String article = head == null && l.source == Lang.DE ? articleOf(l, word) : null;
         android.text.SpannableStringBuilder fb = new android.text.SpannableStringBuilder(
                 head != null ? head : getString(R.string.from_lang, l.source.label));
         if (article != null) {
@@ -888,6 +888,13 @@ public class BubbleActivity extends Activity {
             Toast.makeText(this, R.string.saved_meaning_changed, Toast.LENGTH_SHORT).show();
         keep(chosen);
         show(chosen, null);
+    }
+
+    /** The article of the German word looked up: of the meaning chosen, when it says it (Band as جلد: der). */
+    private static String articleOf(Lookup l, String word) {
+        Nouns nouns = Lexicon.nouns();
+        Nouns.Info n = nouns == null || l.sense.isEmpty() || word == null ? null : nouns.lookup(word), one = ShownNoun.chosen(l, n);
+        return one != n ? one.articles() : ReviewModes.articleOf(word, nouns);
     }
 
     /** "das Haus", "die Häuser": as it is shown (with two articles, the first). */

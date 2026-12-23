@@ -218,12 +218,22 @@ final class MeaningView {
         Net.MAIN.postDelayed(() -> {
             if (!k.equals(shownKey) || act.isDestroyed() || loadingPicture.contains(k)) return;
             loadingPicture.add(k);
-            Net.run(Net.PICTURES, () -> k.equals(shownKey),
-                    () -> MeaningSource.loadPicture(text, l, Net::get, Lexicon.resolver(), MeaningSource.PICTURE_TIME,
-                            () -> k.equals(shownKey)), (p, err) -> {
+            java.util.concurrent.atomic.AtomicBoolean left = new java.util.concurrent.atomic.AtomicBoolean();
+            java.util.function.BooleanSupplier wanted = () -> {
+                boolean here = k.equals(shownKey);
+                if (!here) left.set(true);
+                return here;
+            };
+            Net.run(Net.PICTURES, wanted,
+                    () -> MeaningSource.loadPicture(text, l, Net::get, Lexicon.resolver(), MeaningSource.PICTURE_TIME, wanted), (p, err) -> {
                 loadingPicture.remove(k);
                 if (p != null && !p.image.isEmpty()) keepPicture(k, text, p);
                 if (!k.equals(shownKey) || act.isFinishing() || act.isDestroyed()) return;
+                // given up when another word was shown, and this one is there again: a new search, not "no picture"
+                if (left.get() && (p == null || p.image.isEmpty())) {
+                    loadPicture(l, k, text);
+                    return;
+                }
                 if (p == null || p.image.isEmpty()) closeFrame(shownPicture);
                 else showPicture(l, k, p, shownPicture);
             });
