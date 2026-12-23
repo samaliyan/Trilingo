@@ -41,6 +41,12 @@ public final class GrammarTest {
         return false;
     }
 
+    private static String runs(CharSequence text) {
+        StringBuilder b = new StringBuilder();
+        for (int[] r : Prose.persianRuns(text)) b.append(b.length() > 0 ? " " : "").append(r[0]).append('-').append(r[1]);
+        return b.toString();
+    }
+
     public static void main(String[] args) throws IOException {
         Words en = Words.read(Lang.EN, new FileInputStream(ASSETS + "words_en.txt"));
         Words de = Words.read(Lang.DE, new FileInputStream(ASSETS + "words_de.txt"));
@@ -258,7 +264,7 @@ public final class GrammarTest {
         eq("\u2066fahren → du fährst\u2069", Grammar.isolateLatin("fahren → du fährst"), "arrow inside run");
         eq("فقط فارسی.", Grammar.isolateLatin("فقط فارسی."), "Persian only unchanged");
         // a step's Persian title stands on a right-to-left line of its own, also one that starts with a German word
-        eq("Grammar:\n\u200Fگذشته‌ی نقلی (\u2066Perfekt\u2069): \u2066habe gemacht\u2069", Grammar.ownLine(
+        eq("Grammar:\n\u200Fگذشته‌ی نقلی (\u2066Perfekt\u2069): \u2066habe\u00A0gemacht\u2069", Grammar.ownLine(
                 "Grammar: \u2068گذشته‌ی نقلی (Perfekt): habe gemacht\u2069", "گذشته‌ی نقلی (Perfekt): habe gemacht"), "a Persian title");
         eq("Grammar quiz:\n\u200F\u2066weil\u2069 و \u2066dass\u2069", Grammar.ownLine("Grammar quiz: \u2068weil و dass\u2069", "weil و dass"), "starts in German");
         eq("Grammar: \u2068Perfect\u2069", Grammar.ownLine("Grammar: \u2068Perfect\u2069", "Perfect"), "an English title as before");
@@ -767,6 +773,12 @@ public final class GrammarTest {
         ok(wo.split("\n").length == 4 && wo.contains("Ich bin im Kino\n" + Prose.RLM),
                 "a question word the Persian goes on about stays with the Persian: " + wo);
 
+        // the parts a screen reader says with a Persian voice
+        eq("0-8", runs("کتاب خوب» das Buch"), "Persian before German");
+        eq("4-15", runs("das کتاب ۱۲ خوب, der"), "the digits between two Persian words belong to them");
+        eq("0-4 8-12", runs("کتاب ab خانه"), "two parts");
+        eq("", runs("das Buch 12"), "no Persian");
+        eq("", runs(null), "no text");
         eq(Arrays.asList(0), Prose.persianStarts("du را برای دوستان و خانواده به کار می‌برند."), "Persian that starts with du");
         eq(Arrays.asList(5), Prose.persianStarts("Haus\ndu را برای دوستان و خانواده به کار می‌برند."), "only the Persian paragraph");
         for (String t : new String[]{"das Haus = خانه", "I am going home (دارم می‌روم).", "Hello, how are you?",

@@ -13,7 +13,6 @@ import android.view.ViewGroup;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
 import android.widget.LinearLayout;
-import android.widget.ProgressBar;
 import android.widget.TextView;
 
 import java.io.InputStream;
@@ -203,6 +202,7 @@ public final class WritingActivity extends Activity {
                 level = t.level;
                 TextView h = ui.text(13, ui.sub, Ui.MEDIUM);
                 h.setText(level);
+                Ui.heading(h);
                 h.setPadding(ui.dp(6), ui.dp(16), 0, ui.dp(6));
                 c.addView(h);
                 group = new LinearLayout(this);
@@ -229,7 +229,8 @@ public final class WritingActivity extends Activity {
         Ui.bidi(sub);
         sub.setPadding(0, ui.dp(3), 0, 0);
         row.addView(sub);
-        row.setContentDescription(t.title + ", " + kindName(t.kind) + (done ? ", " + getString(R.string.writing_done) : ""));
+        row.setContentDescription(android.text.TextUtils.concat(Ui.in(t.lang, t.title), ", " + kindName(t.kind)
+                + (done ? ", " + getString(R.string.writing_done) : "")));
         row.setOnClickListener(Ui.once(v -> startActivity(new Intent(this, WritingActivity.class).putExtra(EXTRA_TASK, t.id))));
         return row;
     }
@@ -331,7 +332,7 @@ public final class WritingActivity extends Activity {
                 tick();
             }
         });
-        LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(48));
+        LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         tp.gravity = Gravity.START;
         c.addView(timerView, tp);
 
@@ -347,7 +348,7 @@ public final class WritingActivity extends Activity {
         // no autocorrect: it would hide the learner's own mistakes (as on the Check screen)
         text.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
                 | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
-        text.setBackground(ui.outline(ui.surface, ui.line, 16));
+        text.setBackground(ui.outline(ui.surface, ui.fieldLine, 16));
         text.setPadding(ui.dp(14), ui.dp(12), ui.dp(14), ui.dp(12));
         Ui.bidi(text);
         // a text of a few pages at most: the counter, the check and the saves go over all of it
@@ -383,8 +384,7 @@ public final class WritingActivity extends Activity {
 
         TextView check = ui.pill(getString(R.string.check), true);
         check.setOnClickListener(v -> check());
-        c.addView(check, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(50)));
-        ((LinearLayout.LayoutParams) check.getLayoutParams()).topMargin = ui.dp(12);
+        c.addView(check, Page.full(ui.dp(12), 0));
         TextView privacy = ui.text(12, ui.sub, Ui.REGULAR);
         privacy.setText(R.string.writing_privacy);
         privacy.setGravity(Gravity.CENTER);
@@ -400,7 +400,7 @@ public final class WritingActivity extends Activity {
             modelShown = !modelShown;
             showModel();
         });
-        LinearLayout.LayoutParams mp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(48));
+        LinearLayout.LayoutParams mp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         mp.topMargin = ui.dp(16);
         mp.gravity = Gravity.CENTER_HORIZONTAL;
         c.addView(modelButton, mp);
@@ -532,22 +532,23 @@ public final class WritingActivity extends Activity {
             showModel();
         }
         log.save();
-        ProgressBar p = new ProgressBar(this);
-        p.setIndeterminateTintList(android.content.res.ColorStateList.valueOf(ui.accent));
+        View busy = SentenceCheck.busy(this, ui);
         LinearLayout mistakes = new LinearLayout(this);
         mistakes.setOrientation(LinearLayout.VERTICAL);
         TextView head = ui.text(16, ui.text, Ui.MEDIUM);
         head.setText(R.string.writing_language);
+        Ui.heading(head);
         mistakes.addView(head, Page.full(ui.dp(16), ui.dp(6)));
-        mistakes.addView(p, new LinearLayout.LayoutParams(ui.dp(32), ui.dp(32)));
+        mistakes.addView(busy, Page.full());
         results.addView(mistakes, Page.full());
         android.content.Context app = getApplicationContext();
         Net.run(() -> SentenceCheck.run(app, s, l), (got, err) -> {
             if (gen != generation || isFinishing() || isDestroyed()) return;
-            mistakes.removeView(p);
+            mistakes.removeView(busy);
             if (got == null) {
                 checking = false;              // Check again may try once more
                 SentenceCheck.note(this, ui, mistakes, getString(R.string.sentence_check_failed), ui.danger);
+                Said.result(mistakes, getString(R.string.sentence_check_failed));
                 return;
             }
             SentenceCheck.show(this, ui, mistakes, s, l, got, (i, r) -> {
@@ -560,6 +561,7 @@ public final class WritingActivity extends Activity {
             }, () -> gen == generation);
             if (got.partial) checking = false;      // offline: Check again may try once more
             if (got.partial) SentenceCheck.note(this, ui, mistakes, SentenceCheck.why(this, got, R.string.writing_offline), ui.sub);
+            Said.result(mistakes, SentenceCheck.said(this, l, got, R.string.writing_offline));
         });
     }
 
@@ -568,6 +570,7 @@ public final class WritingActivity extends Activity {
         int green = ui.dark ? 0xFF4ADE80 : 0xFF15803D;
         TextView head = ui.text(16, ui.text, Ui.MEDIUM);
         head.setText(R.string.writing_points_found);
+        Ui.heading(head);
         results.addView(head, Page.full(0, ui.dp(2)));
         TextView probably = ui.text(13, ui.sub, Ui.REGULAR);
         probably.setText(R.string.writing_points_probably);
@@ -587,13 +590,14 @@ public final class WritingActivity extends Activity {
             int n = 0;
             for (boolean u : used) if (u) n++;
             TextView ph = ui.text(16, ui.text, Ui.MEDIUM);
+            Ui.heading(ph);
             ph.setText(getResources().getQuantityString(R.plurals.writing_phrases_used, t.phrases.size(), n, t.phrases.size()));
             results.addView(ph, Page.full(ui.dp(14), ui.dp(2)));
             for (int i = 0; i < used.length; i++) {
                 if (!used[i]) continue;
                 TextView line = ui.text(15, green, Ui.REGULAR);
                 line.setText("✓  " + t.phrases.get(i).text);
-                line.setContentDescription(getString(R.string.writing_phrase_used_desc, t.phrases.get(i).text));
+                line.setContentDescription(Said.with(this, R.string.writing_phrase_used_desc, t.lang, t.phrases.get(i).text));
                 GrammarViews.direction(line, t.lang);
                 results.addView(line, Page.full(ui.dp(4), 0));
             }
@@ -606,6 +610,7 @@ public final class WritingActivity extends Activity {
         }
         TextView formHead = ui.text(16, ui.text, Ui.MEDIUM);
         formHead.setText(R.string.writing_form);
+        Ui.heading(formHead);
         results.addView(formHead, Page.full(ui.dp(14), ui.dp(2)));
         for (WritingCheck.Check f : WritingCheck.form(t, s)) {
             // a greeting the app does not know may be right: a question, no mistake
@@ -634,21 +639,39 @@ public final class WritingActivity extends Activity {
             String point = t.points.get(i).text;
             boolean on = own[i] == 1 || own[i] == 0 && found[i] != null;
             android.widget.CheckBox tick = new android.widget.CheckBox(this);
-            tick.setText(point);
-            tick.setTextColor(on ? green : ui.text);
-            ui.textSize(tick, 15);
-            tick.setMinHeight(ui.dp(48));
             tick.setButtonTintList(android.content.res.ColorStateList.valueOf(ui.accent));
             tick.setChecked(on);
-            tick.setContentDescription(own[i] != 0 ? point : getString(on ? R.string.writing_point_yes : R.string.writing_point_no, point));
-            GrammarViews.direction(tick, t.lang);
-            tick.setOnCheckedChangeListener((b, now) -> {
+            tick.setClickable(false);
+            tick.setFocusable(false);
+            tick.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+            TextView name = ui.text(15, on ? green : ui.text, Ui.REGULAR);
+            name.setText(point);
+            GrammarViews.direction(name, t.lang);
+            name.setGravity(Gravity.CENTER_VERTICAL | (t.lang == Lang.FA ? Gravity.RIGHT : Gravity.LEFT));
+            name.setMinHeight(ui.dp(32));                       // as tall as the tick: one line stands beside it
+            name.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+            LinearLayout line = new LinearLayout(this);
+            line.addView(tick, new LinearLayout.LayoutParams(ui.dp(32), ui.dp(32)));
+            line.addView(name, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+            // at the bottom of its 48 dp: the reason under it stands close to it
+            LinearLayout row = new LinearLayout(this);
+            row.setOrientation(LinearLayout.VERTICAL);
+            row.setGravity(Gravity.BOTTOM);
+            row.setMinimumHeight(ui.dp(48));
+            row.setBackground(ui.ripple(null, 0));
+            row.addView(line, Page.full());
+            row.setAccessibilityDelegate(TextWordsActivity.checkable(tick));
+            row.setContentDescription(own[i] != 0 ? Ui.in(t.lang, point)
+                    : Said.with(this, on ? R.string.writing_point_yes : R.string.writing_point_no, t.lang, point));
+            row.setOnClickListener(v -> {
+                boolean now = !tick.isChecked();
+                tick.setChecked(now);
                 own[at] = now ? 1 : 2;
-                b.setTextColor(now ? green : ui.text);
-                b.setContentDescription(point);
+                name.setTextColor(now ? green : ui.text);
+                row.setContentDescription(Ui.in(t.lang, point));
                 countDone(t, s, found, open);
             });
-            box.addView(tick, Page.full());
+            box.addView(row, Page.full());
             TextView why = ui.text(13, ui.sub, Ui.REGULAR);
             String seen = found[i] == null ? null : found[i].length() > 120 ? found[i].substring(0, 120) + "…" : found[i];
             why.setText(seen == null ? getString(R.string.writing_point_ask) : getString(R.string.writing_point_seen, seen));

@@ -6,6 +6,8 @@
         <exclude domain="sharedpref" path="word_card.xml" />
         <exclude domain="sharedpref" path="autobackup.xml" />
         <exclude domain="sharedpref" path="permissions.xml" />
+        <exclude domain="sharedpref" path="text_words.xml" />
+        <exclude domain="sharedpref" path="letter.xml" />
         <exclude domain="file" path="notebook.json.tmp" />
         <exclude domain="file" path="history.json.tmp" />
         <exclude domain="file" path="course.json.tmp" />
@@ -25,6 +27,8 @@
         <exclude domain="sharedpref" path="word_card.xml" />
         <exclude domain="sharedpref" path="autobackup.xml" />
         <exclude domain="sharedpref" path="permissions.xml" />
+        <exclude domain="sharedpref" path="text_words.xml" />
+        <exclude domain="sharedpref" path="letter.xml" />
         <exclude domain="file" path="notebook.json.tmp" />
         <exclude domain="file" path="history.json.tmp" />
         <exclude domain="file" path="course.json.tmp" />

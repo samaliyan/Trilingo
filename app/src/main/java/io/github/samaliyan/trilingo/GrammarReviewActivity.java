@@ -41,21 +41,32 @@ public final class GrammarReviewActivity extends Activity {
     /** The question shown was answered; all were, and the result is shown. */
     private boolean answered, over;
 
-    /** What a new screen (dark mode, another font size) goes on with. */
-    @Override public Object onRetainNonConfigurationInstance() {
-        return questions.isEmpty() ? null : this;
+    /** What a new screen (dark mode, another font size, the app closed in the background) goes on with. */
+    @Override protected void onSaveInstanceState(Bundle out) {
+        super.onSaveInstanceState(out);
+        if (questions.isEmpty()) return;
+        out.putSerializable("questions", KeptQuestions.pack(questions));
+        out.putStringArrayList("owners", new ArrayList<>(owners));
+        out.putSerializable("perLesson", new HashMap<>(perLesson));
+        out.putInt("right", right);
+        out.putInt("at", at + (answered && !over ? 1 : 0));
+        out.putBoolean("over", over);
     }
 
     /** Goes on where the screen before this one was: the same questions, from the one not answered yet. */
-    private boolean goOn(Object kept) {
-        if (!(kept instanceof GrammarReviewActivity)) return false;
-        GrammarReviewActivity old = (GrammarReviewActivity) kept;
-        questions.addAll(old.questions);
-        owners.addAll(old.owners);
-        perLesson.putAll(old.perLesson);
-        right = old.right;
-        at = old.at + (old.answered && !old.over ? 1 : 0);
-        if (old.over) result();
+    @SuppressWarnings("unchecked")
+    private boolean goOn(Bundle saved) {
+        List<Exercises.Question> kept = saved == null ? null : KeptQuestions.unpack(saved.getSerializable("questions"));
+        List<String> of = saved == null ? null : saved.getStringArrayList("owners");
+        Object counts = saved == null ? null : saved.getSerializable("perLesson");
+        if (kept == null || kept.isEmpty() || of == null || of.size() != kept.size() || !(counts instanceof Map)) return false;
+        for (String id : of) if (Lexicon.grammar() == null || Lexicon.grammar().get(id) == null) return false;
+        questions.addAll(kept);
+        owners.addAll(of);
+        perLesson.putAll((Map<String, int[]>) counts);
+        right = saved.getInt("right");
+        at = saved.getInt("at");
+        if (saved.getBoolean("over")) result();
         else if (at < questions.size()) show();
         else done();
         return true;
@@ -71,10 +82,14 @@ public final class GrammarReviewActivity extends Activity {
         TextView wait = ui.text(15, ui.sub, Ui.REGULAR);
         wait.setText(R.string.loading);
         page.content.addView(wait);
-        Object kept = getLastNonConfigurationInstance();
         Lexicon.load(this, () -> runOnUiThread(() -> {
-            if (!isDestroyed() && !goOn(kept)) start();
+            if (!isDestroyed() && !goOn(saved)) start();
         }));
+    }
+
+    /** Back within the round asks: its answers count, the lessons not finished come again in the next round. */
+    @Override public void onBackPressed() {
+        LeaveRound.ask(this, ui, !over && (at > 0 || answered) && at + (answered ? 1 : 0) < questions.size(), R.string.round_quit_kept, this::finish);
     }
 
     static List<Grammar.Lesson> allLessons(Grammar g) {
@@ -138,7 +153,7 @@ public final class GrammarReviewActivity extends Activity {
         more(c);
         TextView back = ui.pill(getString(R.string.gx_back_to_path), false);
         back.setOnClickListener(v -> finish());
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(48));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.gravity = Gravity.CENTER_HORIZONTAL;
         lp.topMargin = ui.dp(24);
         c.addView(back, lp);
@@ -164,7 +179,8 @@ public final class GrammarReviewActivity extends Activity {
             startActivity(new Intent(this, GrammarReviewActivity.class).putExtra(EXTRA_MORE, true));
             finish();
         }));
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(50));
+        go.setMinHeight(ui.dp(50));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.topMargin = ui.dp(16);
         c.addView(go, lp);
         return true;
@@ -222,8 +238,10 @@ public final class GrammarReviewActivity extends Activity {
             at++;
             if (at < questions.size()) show();
             else done();
+            ScreenReader.focus(over ? page.content.findViewWithTag("result") : page.content.findViewWithTag("question"));
         }));
-        c.addView(next, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(50)));
+        next.setMinHeight(ui.dp(50));
+        c.addView(next, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
     }
 
     private void done() {
@@ -240,6 +258,7 @@ public final class GrammarReviewActivity extends Activity {
         page.title.setText(R.string.gx_daily_title);
         TextView t = ui.text(22, ui.text, Ui.MEDIUM);
         t.setText(getString(R.string.gx_daily_result, right, questions.size()));
+        t.setTag("result");
         t.setGravity(Gravity.CENTER);
         t.setPadding(ui.dp(16), ui.dp(32), ui.dp(16), 0);
         c.addView(t, Page.full());
@@ -255,14 +274,15 @@ public final class GrammarReviewActivity extends Activity {
                 startActivity(new Intent(this, MistakesActivity.class));
                 finish();
             }));
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(48));
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             lp.topMargin = ui.dp(24);
             c.addView(m, lp);
         }
         boolean more = more(c);
         TextView back = ui.pill(getString(R.string.gx_done), !more);
         back.setOnClickListener(v -> finish());
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(50));
+        back.setMinHeight(ui.dp(50));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.topMargin = ui.dp(12);
         c.addView(back, lp);
     }

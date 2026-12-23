@@ -47,6 +47,21 @@ final class TableQuiz {
         return n;
     }
 
+    /**
+     * What stands over and before the cell {@code r}, {@code c} ("Präteritum, ich"), for a screen reader, which reads the
+     * first column and the others apart; "" for the header row and the first column of a table that hides nothing. A row's
+     * name still covered in a test ({@code hidden}, {@code states}; both may be null) is not given away.
+     */
+    static String where(List<String[]> rows, int r, int c, boolean[][] hidden, int[][] states) {
+        if (r <= 0 || r >= rows.size()) return "";
+        String[] head = rows.get(0), row = rows.get(r);
+        String column = c < head.length && filled(head[c]) ? head[c].trim() : "";
+        if (c == 0) return hidden != null && hidden[r].length > 0 && hidden[r][0] ? column : "";
+        boolean covered = hidden != null && states != null && hidden[r].length > 0 && hidden[r][0] && states[r][0] == HIDDEN;
+        String name = covered || row.length == 0 || !filled(row[0]) ? "" : row[0].trim();
+        return column.isEmpty() ? name : name.isEmpty() ? column : column + ", " + name;
+    }
+
     /** The cells of a test: hidden, shown and known, or shown and not known (tapped a second time). */
     static final int HIDDEN = 0, KNEW = 1, MISSED = 2;
 

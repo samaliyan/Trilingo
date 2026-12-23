@@ -29,31 +29,10 @@ public final class PracticeActivity extends Activity {
     private final List<Exercises.Question> current = new ArrayList<>();
     /** What was answered to each question of {@link #current} (null: not yet): each counts once, and comes back. */
     private String[] given = new String[0];
-    /** The set on the screen ({@link #KEPT}). */
-    private long setId;
     private Lang explain;
 
-    /**
-     * The sets on the screens of this run, by id, so that a rotation (or dark mode switched) shows the same
-     * questions with their answers; only the newest few are kept. The questions are not in the saved state.
-     */
-    private static final java.util.Map<Long, Kept> KEPT = new java.util.LinkedHashMap<Long, Kept>() {
-        @Override protected boolean removeEldestEntry(java.util.Map.Entry<Long, Kept> e) {
-            return size() > 4;
-        }
-    };
-    private static long nextSetId = 1;
-
-    /** A set kept for {@link #KEPT}. */
-    private static final class Kept {
-        final List<Exercises.Question> questions;
-        final String[] given;
-
-        Kept(List<Exercises.Question> questions, String[] given) {
-            this.questions = questions;
-            this.given = given;
-        }
-    }
+    /** Typed and not checked yet, by question: kept when the set is drawn again. */
+    private final java.util.HashMap<Integer, String> drafts = new java.util.HashMap<>();
 
     @Override protected void onPause() {
         // (beside another app on a split screen, Android 8 and 9 pause the one not touched: it goes on reading)
@@ -72,26 +51,39 @@ public final class PracticeActivity extends Activity {
         explain = new Store(this).explainLang();
         boolean mistakes = MODE_MISTAKES.equals(getIntent().getStringExtra(EXTRA_MODE));
         page = new Page(this, ui, getString(mistakes ? R.string.find_mistake
-                : getIntent().getStringExtra(EXTRA_LESSON) == null ? R.string.hub_drills : R.string.practice));
+                : getIntent().getStringExtra(EXTRA_LESSON) == null ? R.string.hub_drills : R.string.practice_lesson));
         TextView wait = ui.text(15, ui.sub, Ui.REGULAR);
         wait.setText(R.string.loading);
         page.content.addView(wait);
-        Kept kept = saved == null ? null : KEPT.get(saved.getLong("set", 0));
-        long keptId = saved == null ? 0 : saved.getLong("set", 0);
+        // a level chosen on this screen ("up to B1") is the one after it was made again, too
+        if (saved != null && saved.containsKey("level")) getIntent().putExtra(EXTRA_LEVEL, saved.getString("level"));
         Lexicon.load(this, () -> runOnUiThread(() -> {
             if (isDestroyed()) return;
-            if (kept != null) {
-                // the same set again, its answers as they were
-                current.clear();
-                current.addAll(kept.questions);
-                given = kept.given;
-                setId = keptId;
-                restorePlaced(saved, placing);
-                answered = 0;
-                right = 0;
-                render(lesson());
-            } else next();
+            if (!restore(saved)) next();
         }));
+    }
+
+    /** The set that was on the screen, its answers as they were; false when none was kept. */
+    @SuppressWarnings("unchecked")
+    private boolean restore(Bundle saved) {
+        List<Exercises.Question> kept = saved == null ? null : KeptQuestions.unpack(saved.getSerializable("questions"));
+        String[] was = saved == null ? null : saved.getStringArray("given");
+        if (kept == null || kept.isEmpty() || was == null || was.length != kept.size()) return false;
+        current.clear();
+        current.addAll(kept);
+        given = was;
+        restorePlaced(saved, placing);
+        Object typed = saved.getSerializable("drafts");
+        if (typed instanceof java.util.Map) drafts.putAll((java.util.Map<Integer, String>) typed);
+        answered = 0;
+        right = 0;
+        render(lesson());
+        return true;
+    }
+
+    /** Back, once a question is answered and before all are: asks (the answers count, the set does not come again). */
+    @Override public void onBackPressed() {
+        LeaveRound.ask(this, ui, answered > 0 && answered < current.size(), R.string.round_quit_kept, this::finish);
     }
 
     /** "Put the words in order": the words placed so far, for each question. */
@@ -120,7 +112,12 @@ public final class PracticeActivity extends Activity {
     @Override protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
         out.putSerializable("placing", new java.util.HashMap<>(placing));
-        if (setId != 0) out.putLong("set", setId);
+        out.putSerializable("drafts", new java.util.HashMap<>(drafts));
+        if (!current.isEmpty()) {
+            out.putSerializable("questions", KeptQuestions.pack(current));
+            out.putStringArray("given", given);
+        }
+        if (getIntent().hasExtra(EXTRA_LEVEL)) out.putString("level", getIntent().getStringExtra(EXTRA_LEVEL));
     }
 
     private Exercises exercises() {
@@ -148,6 +145,7 @@ public final class PracticeActivity extends Activity {
         Grammar.Lesson l = lesson();
         current.clear();
         placing.clear();
+        drafts.clear();
         if (mistakes && l == null) current.addAll(ex.mistakesUpTo(lang(), getIntent().getStringExtra(EXTRA_LEVEL), N));
         else if (mistakes) current.addAll(ex.mistakes(lang(), l, N));
         else if (l != null) current.addAll(ex.practice(l, N));
@@ -155,8 +153,6 @@ public final class PracticeActivity extends Activity {
         answered = 0;
         right = 0;
         given = new String[current.size()];
-        setId = nextSetId++;
-        KEPT.put(setId, new Kept(new ArrayList<>(current), given));
         render(l);
     }
 
@@ -195,8 +191,10 @@ public final class PracticeActivity extends Activity {
         more.setOnClickListener(v -> {
             next();
             page.scroll.scrollTo(0, 0);
+            ScreenReader.focus(page.content.findViewWithTag("question"));
         });
-        c.addView(more, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(52)));
+        more.setMinHeight(ui.dp(52));
+        c.addView(more, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
     }
 
     /** Another level for the mixed drills: "up to A1" … "up to C1"; a new set at once. */
@@ -249,8 +247,9 @@ public final class PracticeActivity extends Activity {
             // a sentence to hear (or, with no voice for the language, its meaning) and the written choices
             p.setText(voice ? R.string.lesson_listen_task : R.string.lesson_listen_no_voice);
         } else {
-            p.setText(q.prompt);
+            p.setText(ScreenReader.prompt(q, lang()));
         }
+        p.setTag("question");
         p.setLineSpacing(0, 1.2f);
         GrammarViews.direction(p, Lang.EN);
         b.addView(p, Page.full(ui.dp(6), 0));
@@ -260,10 +259,10 @@ public final class PracticeActivity extends Activity {
             speaker.setBounds(0, 0, ui.dp(20), ui.dp(20));          // an icon has no size of its own
             play.setCompoundDrawablesRelative(speaker, null, null, null);
             play.setCompoundDrawablePadding(ui.dp(8));
-            play.setPadding(ui.dp(16), 0, ui.dp(18), 0);
+            play.setPadding(ui.dp(16), ui.dp(6), ui.dp(18), ui.dp(6));
             int[] plays = {0};
             play.setOnClickListener(v -> Speech.speak(this, q.sentence, lang(), plays[0]++ == 0 ? 1f : 0.8f));
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(48));
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             lp.topMargin = ui.dp(10);
             b.addView(play, lp);
         } else if (q.audio()) {
@@ -300,6 +299,8 @@ public final class PracticeActivity extends Activity {
             TextView open = ui.text(14, ui.accent, Ui.MEDIUM);
             open.setText(getString(R.string.open_lesson, l.title(explain)));
             open.setPadding(0, ui.dp(10), 0, ui.dp(4));
+            open.setMinHeight(ui.dp(48));
+            open.setGravity(Gravity.CENTER_VERTICAL);
             open.setVisibility(Boolean.FALSE.equals(shownOk) ? View.VISIBLE : View.GONE);
             open.setTag("lesson");
             open.setOnClickListener(v -> GrammarViews.open(this, l));
@@ -320,7 +321,7 @@ public final class PracticeActivity extends Activity {
         if (ok) right++;
         // drawn with its answer again after a rotation, the card is not on the page yet: neither said nor counted
         if (b.isAttachedToWindow()) {
-            Feel.say(b, result.getText());
+            ScreenReader.verdict(result, result.getText());
             Store.notebook(this).practiced(ok, System.currentTimeMillis());       // the streak and the progress page
         }
         finished();
@@ -331,7 +332,7 @@ public final class PracticeActivity extends Activity {
         for (int i = 0; i < q.options.size(); i++) {
             final int k = i;
             TextView o = ui.text(16, ui.text, Ui.REGULAR);
-            o.setText(q.options.get(i));
+            o.setText(ScreenReader.own(q.options.get(i), lang()));
             o.setMinHeight(ui.dp(48));
             o.setGravity(Gravity.CENTER_VERTICAL);
             o.setPadding(ui.dp(14), ui.dp(8), ui.dp(14), ui.dp(8));
@@ -408,13 +409,13 @@ public final class PracticeActivity extends Activity {
         in.setMaxLines(4);
         in.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_DONE);
         in.setTextDirection(View.TEXT_DIRECTION_LTR);
-        in.setBackground(ui.outline(ui.bg, ui.line, 12));
+        in.setBackground(ui.outline(ui.bg, ui.fieldLine, 12));
         in.setPadding(ui.dp(12), ui.dp(10), ui.dp(12), ui.dp(10));
         in.setMinHeight(ui.dp(48));
         in.setContentDescription(getString(R.string.lesson_answer_field));
         row.addView(in, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         TextView check = ui.pill(getString(R.string.check), true);
-        LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(48));
+        LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         cp.leftMargin = ui.dp(10);
         row.addView(check, cp);
         b.addView(row, Page.full(ui.dp(10), 0));
@@ -428,6 +429,16 @@ public final class PracticeActivity extends Activity {
             if (!ok) why(b, q, given[qi]);
             return;
         }
+        in.setText(drafts.get(qi));
+        in.addTextChangedListener(new android.text.TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence t, int a, int n, int c) { }
+
+            @Override public void onTextChanged(CharSequence t, int a, int n, int c) { }
+
+            @Override public void afterTextChanged(android.text.Editable e) {
+                drafts.put(qi, e.toString());
+            }
+        });
         Runnable submit = () -> {
             String typed = in.getText().toString().trim();
             if (typed.isEmpty() || given[qi] != null) return;     // answered (Check and Done at once): counted once
@@ -472,7 +483,9 @@ public final class PracticeActivity extends Activity {
         Runnable[] refresh = new Runnable[1];
         refresh[0] = () -> {
             built.setText(String.join(" ", placed));
-            if (placed.size() == q.options.size()) {
+            ScreenReader.order(built, lang(), false);
+            if (placed.size() < q.options.size()) ScreenReader.focus(built);       // the word tapped is gone from under the finger
+            else {
                 if (given[qi] != null) return;
                 given[qi] = String.join(" ", placed);
                 for (TextView t : chips) t.setClickable(false);
@@ -480,6 +493,7 @@ public final class PracticeActivity extends Activity {
                 boolean ok = Exercises.ordered(q, String.join(" ", placed));
                 built.setTextColor(ok ? ui.good : ui.danger);
                 if (ok) built.setText(q.explain);          // with its capital and full stop
+                ScreenReader.order(built, lang(), true);
                 if (ok) Feel.right(built);
                 else {
                     Feel.wrong(built);
@@ -495,6 +509,7 @@ public final class PracticeActivity extends Activity {
         for (String w : q.options) {
             TextView chip = ui.pill(w, false);
             chip.setAllCaps(false);
+            chip.setContentDescription(ScreenReader.with(this, R.string.lesson_word_desc, w, lang()));
             chip.setOnClickListener(v -> {
                 if (given[qi] != null) return;
                 placed.add(w);
@@ -515,11 +530,12 @@ public final class PracticeActivity extends Activity {
             }
             refresh[0].run();
         });
-        built.setContentDescription(getString(R.string.order_desc));
         if (given[qi] == null) showPlaced(placed, chips, built);
+        ScreenReader.order(built, lang(), false);
         if (given[qi] != null) {                       // shown again (a rotation): the order given
             boolean ok = Exercises.ordered(q, given[qi]);
             built.setText(ok ? q.explain : given[qi]);
+            ScreenReader.order(built, lang(), true);
             built.setClickable(false);
             built.setTextColor(ok ? ui.good : ui.danger);
             for (TextView t : chips) {
@@ -544,6 +560,7 @@ public final class PracticeActivity extends Activity {
             Store.notebook(this).rightAfterAll(System.currentTimeMillis());
             built.setTextColor(ui.good);
             result.setText(R.string.correct);
+            result.setContentDescription(null);
             result.setTextColor(ui.good);
             View lesson = b.findViewWithTag("lesson");
             if (lesson != null) lesson.setVisibility(View.GONE);

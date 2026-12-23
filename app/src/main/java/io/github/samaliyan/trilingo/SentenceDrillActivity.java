@@ -104,7 +104,7 @@ public final class SentenceDrillActivity extends Activity {
         // the listening drill waits for the voice: it is said as soon as there is one
         if (!order && Content.loaded() && !queue.isEmpty() && !answered) {
             render();
-            say(false);
+            sayByItself();
         }
     };
 
@@ -121,6 +121,7 @@ public final class SentenceDrillActivity extends Activity {
             out.putInt("right", r.getInt("right"));
             out.putInt("unrecorded", r.getInt("unrecorded", -1));
             out.putBoolean("answered", r.getBoolean("answered"));
+            out.putIntArray("placed", r.getIntArray("placed"));
             return;
         }
         // the round (by place in the sentence list, which is built again the same way)
@@ -130,6 +131,15 @@ public final class SentenceDrillActivity extends Activity {
         out.putInt("right", right);
         out.putInt("unrecorded", unrecorded == null ? -1 : unrecorded ? 1 : 0);
         out.putBoolean("answered", answered);
+        int[] tapped = new int[answered ? 0 : placed.size()];
+        for (int i = 0; i < tapped.length; i++) tapped[i] = placed.get(i);
+        out.putIntArray("placed", tapped);
+    }
+
+    /** Back within the round asks (its answers count); before the first answer and after the last one it leaves. */
+    @Override public void onBackPressed() {
+        int answers = at + (answered ? 1 : 0);
+        LeaveRound.ask(this, ui, answers > 0 && answers < queue.size(), R.string.round_quit_kept, this::finish);
     }
 
     private int[] indices(List<Stories.Line> lines) {
@@ -161,6 +171,12 @@ public final class SentenceDrillActivity extends Activity {
             at++;
         }
         show();
+        // the tiles of the sentence being built (the same seed gives the same tiles)
+        int[] tapped = in.getBoolean("answered") ? null : in.getIntArray("placed");
+        if (order && tapped != null && tapped.length > 0 && at < queue.size()) {
+            for (int i : tapped) if (i >= 0 && i < tiles.size() && !placed.contains(i)) placed.add(i);
+            render();
+        }
         return true;
     }
 
@@ -170,7 +186,7 @@ public final class SentenceDrillActivity extends Activity {
     @Override protected void onStart() {
         super.onStart();
         onScreen = true;
-        if (startedOnce && !order && !queue.isEmpty() && !answered) say(false);          // back: said now
+        if (startedOnce && !order && !queue.isEmpty() && !answered) sayByItself();       // back: said now
         startedOnce = true;
     }
 
@@ -243,7 +259,17 @@ public final class SentenceDrillActivity extends Activity {
             tiles = SentenceDrills.shuffled(l.text, seed + at, also);
         }
         render();
-        if (!order && at < queue.size()) say(false);
+        if (!order && at < queue.size()) sayByItself();
+    }
+
+    /** The sentence to hear, said without a tap: not over a screen reader, whose user taps "Listen again". */
+    private void sayByItself() {
+        if (!Feel.screenReader(this)) say(false);
+    }
+
+    /** A screen reader goes on with {@code tag}'s view of the page drawn anew. */
+    private void focus(String tag) {
+        ScreenReader.focus(page.content.findViewWithTag(tag));
     }
 
     private void say(boolean slow) {
@@ -282,13 +308,14 @@ public final class SentenceDrillActivity extends Activity {
         meaning.setText(l.meaning(explain));
         meaning.setLineSpacing(0, 1.2f);
         Ui.bidi(meaning);
+        meaning.setTag("question");
         c.addView(meaning, Page.full(0, ui.dp(12)));
 
         // the sentence being built
         PracticeActivity.Flow built = new PracticeActivity.Flow(this, ui.dp(8));
         built.setMinimumHeight(ui.dp(52));
         built.setPadding(ui.dp(10), ui.dp(10), ui.dp(10), ui.dp(10));
-        built.setBackground(ui.outline(ui.bg, answered ? (orderRight() ? ui.good : ui.danger) : ui.line, 14));
+        built.setBackground(ui.outline(ui.bg, answered ? (orderRight() ? ui.good : ui.danger) : ui.fieldLine, 14));
         // a wrong order: the tiles out of place are marked
         boolean[] off = null;
         // the right order the learner came closest to, when it is another one than the sentence's and can be shown
@@ -311,11 +338,14 @@ public final class SentenceDrillActivity extends Activity {
                 t.setOnClickListener(v -> {
                     placed.remove(pos);
                     render();
+                    focus(placed.isEmpty() ? "question" : "built");
                 });
                 t.setContentDescription(tiles.get(idx) + ". " + getString(R.string.tile_remove));
             }
             built.addView(t);
         }
+        built.setTag("built");
+        if (!placed.isEmpty()) built.setContentDescription(Ui.in(lang, String.join(" ", chosen())));
         c.addView(built, Page.full(0, ui.dp(14)));
 
         if (!answered) {
@@ -327,12 +357,12 @@ public final class SentenceDrillActivity extends Activity {
                 t.setOnClickListener(v -> {
                     placed.add(idx);
                     render();
+                    focus("built");
                 });
                 bank.addView(t);
             }
             c.addView(bank, Page.full(0, ui.dp(16)));
-            LinearLayout row = new LinearLayout(this);
-            row.setGravity(Gravity.CENTER_VERTICAL);
+            PracticeActivity.Flow row = new PracticeActivity.Flow(this, ui.dp(8));
             TextView check = ui.pill(getString(R.string.check), true);
             boolean full = placed.size() == tiles.size();
             check.setEnabled(full);
@@ -342,8 +372,8 @@ public final class SentenceDrillActivity extends Activity {
                 boolean ok = orderRight();
                 count(ok);
                 render();
-                Feel.say(page.content, ok ? inOrder() ? getString(R.string.correct) : getString(R.string.order_right_too) + " " + l.text : getString(R.string.wrong) + ". " + getString(R.string.gq_right_answer, l.text));
-                if (voiceAnswered && Speech.has(lang)) say(false);
+                ScreenReader.verdict(page.content.findViewWithTag("verdict"), ok ? inOrder() ? getString(R.string.correct) : getString(R.string.order_right_too) + " " + l.text : getString(R.string.wrong) + ". " + getString(R.string.gq_right_answer, l.text));
+                if (voiceAnswered && Speech.has(lang)) sayByItself();
             });
             row.addView(check);
             TextView skip = ui.pill(getString(R.string.skip), false);
@@ -352,15 +382,15 @@ public final class SentenceDrillActivity extends Activity {
                 placed.clear();
                 count(false);
                 render();
+                focus("verdict");
             });
-            LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            sp.leftMargin = ui.dp(8);
-            row.addView(skip, sp);
+            row.addView(skip);
             c.addView(row, Page.full());
             return;
         }
         boolean ok = orderRight();
         TextView verdict = ui.text(17, ok ? ui.good : ui.danger, Ui.MEDIUM);
+        verdict.setTag("verdict");
         verdict.setText(!ok ? R.string.wrong : inOrder() ? R.string.correct : R.string.order_right_too);
         c.addView(verdict, Page.full(0, ui.dp(6)));
         Lang why = store.explainLang() == Lang.FA ? Lang.FA : Lang.EN;
@@ -372,8 +402,7 @@ public final class SentenceDrillActivity extends Activity {
             c.addView(t, Page.full(0, ui.dp(12)));
         }
         if (help != null) c.addView(why(help, why), Page.full(0, ui.dp(12)));
-        LinearLayout row = new LinearLayout(this);
-        row.setGravity(Gravity.CENTER_VERTICAL);
+        PracticeActivity.Flow row = new PracticeActivity.Flow(this, ui.dp(8));
         TextView next = ui.pill(getString(R.string.next), true);
         next.setOnClickListener(Ui.once(v -> next()));
         row.addView(next);
@@ -388,9 +417,7 @@ public final class SentenceDrillActivity extends Activity {
                 else if (recordedWrong == at) Store.notebook(this).rightAfterAll(System.currentTimeMillis());
                 next();
             });
-            LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            sp.leftMargin = ui.dp(8);
-            row.addView(mine, sp);
+            row.addView(mine);
         }
         c.addView(row, Page.full());
     }
@@ -413,7 +440,7 @@ public final class SentenceDrillActivity extends Activity {
 
     private TextView tile(String word, boolean placedTile) {
         TextView t = ui.text(17, ui.text, Ui.MEDIUM);
-        t.setText(word);
+        t.setText(Ui.in(lang, word));
         t.setGravity(Gravity.CENTER);
         t.setMinHeight(ui.dp(48));
         t.setMinWidth(ui.dp(48));
@@ -444,21 +471,20 @@ public final class SentenceDrillActivity extends Activity {
         task.setText(voice ? R.string.listen_task : voiceAnswered ? R.string.listen_no_voice : R.string.loading);
         c.addView(task, Page.full(0, ui.dp(8)));
         if (voice) {
-            LinearLayout row = new LinearLayout(this);
-            row.setGravity(Gravity.CENTER_VERTICAL);
+            PracticeActivity.Flow row = new PracticeActivity.Flow(this, ui.dp(8));
             View play = ui.actionPill(Icons.Kind.PLAY, getString(R.string.listen_again));
             play.setOnClickListener(v -> say(false));
+            play.setTag("question");
             row.addView(play);
             View slowly = ui.actionPill(Icons.Kind.SPEAK, getString(R.string.slow));
             slowly.setOnClickListener(v -> say(true));
-            LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            sp.leftMargin = ui.dp(8);
-            row.addView(slowly, sp);
+            row.addView(slowly);
             c.addView(row, Page.full(0, ui.dp(14)));
         } else if (voiceAnswered) {
             // no voice for the language: the sentence is read instead of heard
             TextView t = ui.text(19, ui.text, Ui.MEDIUM);
-            t.setText(l.text);
+            t.setText(Ui.in(lang, l.text));
+            t.setTag("question");
             c.addView(t, Page.full(0, ui.dp(14)));
         }
         if (choice == null) {
@@ -484,7 +510,8 @@ public final class SentenceDrillActivity extends Activity {
                     picked = idx;
                     count(idx == choice.answer);
                     render();
-                    Feel.say(page.content, idx == choice.answer ? getString(R.string.correct)
+                    // the answer tapped is read again, now with how it was judged
+                    ScreenReader.verdict(page.content.findViewWithTag("verdict"), idx == choice.answer ? getString(R.string.correct)
                             : getString(R.string.wrong) + ". " + getString(R.string.gq_right_answer, choice.options.get(choice.answer)));
                 });
             } else {
@@ -492,6 +519,7 @@ public final class SentenceDrillActivity extends Activity {
                 o.setBackground(isRight ? ui.outline(ui.goodSoft, ui.good, 14)          // right: green, as in every drill
                         : isPicked ? ui.outline(ui.surface, ui.danger, 14) : ui.outline(ui.surface, ui.line, 14));
                 if (isPicked && !isRight) o.setTextColor(ui.danger);
+                if (isPicked) o.setTag("verdict");
                 o.setContentDescription(choice.options.get(i) + (isRight ? ". " + getString(R.string.right_answer)
                         : isPicked ? ". " + getString(R.string.wrong) : ""));
             }
@@ -544,7 +572,7 @@ public final class SentenceDrillActivity extends Activity {
         LinearLayout texts = new LinearLayout(this);
         texts.setOrientation(LinearLayout.VERTICAL);
         TextView t = ui.text(17, ui.text, Ui.MEDIUM);
-        t.setText(withVerb(l.text, verb));
+        t.setText(Ui.in(lang, withVerb(l.text, verb)));
         t.setTextIsSelectable(true);
         texts.addView(t);
         if (verb >= 0 && verb < SentenceDrills.pieces(l.text).size()) {
@@ -597,28 +625,29 @@ public final class SentenceDrillActivity extends Activity {
         at++;
         show();
         page.scroll.post(() -> page.scroll.scrollTo(0, 0));
+        focus(at < queue.size() ? "question" : "score");
     }
 
     private void done(LinearLayout c) {
         int first = queue.size() - again.size();
         TextView t = ui.text(20, ui.text, Ui.MEDIUM);
         t.setText(getString(R.string.score, right, first));
+        t.setTag("score");
         c.addView(t, Page.full(ui.dp(8), ui.dp(6)));
         TextView n = ui.text(14, ui.sub, Ui.REGULAR);
         n.setText(again.isEmpty() ? getString(R.string.drill_all_right) : getString(R.string.drill_repeated, again.size()));
         c.addView(n, Page.full(0, ui.dp(16)));
-        LinearLayout row = new LinearLayout(this);
+        PracticeActivity.Flow row = new PracticeActivity.Flow(this, ui.dp(8));
         TextView more = ui.pill(getString(R.string.drill_more), true);
         more.setOnClickListener(v -> {
             seed++;
             start();
+            focus("question");
         });
         row.addView(more);
         TextView close = ui.pill(getString(R.string.done), false);
         close.setOnClickListener(v -> finish());
-        LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        sp.leftMargin = ui.dp(8);
-        row.addView(close, sp);
+        row.addView(close);
         c.addView(row, Page.full());
     }
 }

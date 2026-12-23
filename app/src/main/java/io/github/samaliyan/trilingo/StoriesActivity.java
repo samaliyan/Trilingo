@@ -10,6 +10,7 @@ import android.os.Bundle;
 import android.text.Layout;
 import android.text.Spannable;
 import android.text.Spanned;
+import android.text.TextUtils;
 import android.text.style.BackgroundColorSpan;
 import android.view.Gravity;
 import android.view.View;
@@ -100,6 +101,8 @@ public final class StoriesActivity extends Activity {
     private Set<String> listRead;
     private BackgroundColorSpan mark;
     private Spannable marked;
+    /** The bar beside the sentence being said. */
+    private TextMarks.Bar markedBar;
 
     /** Where the list was when a story was opened (-1: not shown yet); that story's card and how far under the top it stood. */
     private int listY = -1, cameTop;
@@ -124,6 +127,8 @@ public final class StoriesActivity extends Activity {
         lang = store.learning();
         progress = store.storyProgress();
         page = new Page(this, ui, getString(R.string.stories));
+        page.column(640);
+        page.content.setClipToPadding(false);         // the bar beside the lines read aloud stands in the margin
         frame();
         restore = saved == null ? null : saved.getString(STATE_STORY);
         restoreState = saved;
@@ -293,6 +298,29 @@ public final class StoriesActivity extends Activity {
         super.onPause();
     }
 
+    /** Turned: the lines are cut anew, what stood at the top of the screen stays there. */
+    @Override public void onConfigurationChanged(android.content.res.Configuration c) {
+        super.onConfigurationChanged(c);
+        int y = page.scroll.getScrollY();
+        View top = null;
+        for (int i = 0; y > 0 && top == null && i < page.content.getChildCount(); i++)
+            if (page.content.getChildAt(i).getBottom() > y) top = page.content.getChildAt(i);
+        if (top == null) return;
+        View v = top;
+        int into = y - v.getTop(), k = paragraphView.indexOf(v);
+        TextView t = k < 0 ? null : lineView.get(paragraphFirst.get(k)[0]);
+        Layout l = t == null || into < t.getTop() || into > t.getBottom() ? null : t.getLayout();
+        int letter = l == null ? -1 : l.getLineStart(l.getLineForVertical(into - t.getTop() + ui.dp(4)));
+        page.scroll.getViewTreeObserver().addOnGlobalLayoutListener(new android.view.ViewTreeObserver.OnGlobalLayoutListener() {
+            @Override public void onGlobalLayout() {
+                page.scroll.getViewTreeObserver().removeOnGlobalLayoutListener(this);
+                if (v.getParent() != page.content) return;
+                Layout now = letter < 0 ? null : t.getLayout();
+                watch.to(v.getTop() + (now == null ? Math.min(into, v.getHeight()) : t.getTop() + now.getLineTop(now.getLineForOffset(letter))));
+            }
+        });
+    }
+
     @Override protected void onStop() {
         saveProgress();
         super.onStop();
@@ -407,6 +435,7 @@ public final class StoriesActivity extends Activity {
         TextView h = ui.line(13, ui.accent, Ui.MEDIUM);
         h.setText(text);
         h.setPadding(ui.dp(4), 0, 0, 0);
+        Ui.heading(h);
         return h;
     }
 
@@ -418,26 +447,24 @@ public final class StoriesActivity extends Activity {
         r.setPadding(ui.dp(18), ui.dp(14), ui.dp(18), ui.dp(16));
         TextView k = ui.line(12, ui.onAccent, Ui.MEDIUM);
         k.setText(getString(R.string.story_continue_reading).toUpperCase(java.util.Locale.ROOT));
-        k.setAlpha(0.8f);
         r.addView(k, Page.full(0, ui.dp(4)));
-        TextView t = ui.line(19, ui.onAccent, Ui.MEDIUM);
-        t.setText(s.title);
+        TextView t = ui.lines(2, 19, ui.onAccent, Ui.MEDIUM);
+        t.setText(Ui.in(lang, s.title));
         r.addView(t);
         int at = Math.min(e.sentence, s.lines.size() - 1);
         StringBuilder note = new StringBuilder(s.level);
         if (s.parts > 1) note.append(" · ").append(getString(R.string.story_part, s.lines.get(at).part + 1, s.parts));
         note.append(" · ").append(getString(R.string.story_min_left, minutesLeft(s, at)));
-        TextView n = ui.line(13, ui.onAccent, Ui.REGULAR);
+        TextView n = ui.lines(2, 13, ui.onAccent, Ui.REGULAR);
         n.setText(note);
-        n.setAlpha(0.9f);
         r.addView(n, Page.full(ui.dp(2), ui.dp(10)));
         Bar b = new Bar(this);
         b.track = ui.dark ? 0x33000000 : 0x40FFFFFF;
         b.fill = ui.onAccent;
         b.fraction = e.percent(s.lines.size()) / 100f;
         r.addView(b, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(5)));
-        r.setContentDescription(getString(R.string.story_continue_reading) + ": " + s.title + ". " + note + ". "
-                + getString(R.string.story_read_percent, e.percent(s.lines.size())));
+        r.setContentDescription(TextUtils.concat(getString(R.string.story_continue_reading) + ": ", Ui.in(lang, s.title), ". " + note + ". "
+                + getString(R.string.story_read_percent, e.percent(s.lines.size()))));
         r.setOnClickListener(Ui.once(v -> open(s)));
         return r;
     }
@@ -454,8 +481,8 @@ public final class StoriesActivity extends Activity {
         r.setOrientation(LinearLayout.VERTICAL);
         r.setBackground(ui.round(ui.surface, 18));
         r.setPadding(ui.dp(16), ui.dp(14), ui.dp(16), ui.dp(14));
-        TextView t = ui.line(17, ui.text, Ui.MEDIUM);
-        t.setText(se.name);
+        TextView t = ui.lines(2, 17, ui.text, Ui.MEDIUM);
+        t.setText(Ui.in(lang, se.name));
         r.addView(t);
         String levels = eps.get(0).level.equals(eps.get(eps.size() - 1).level) ? eps.get(0).level
                 : eps.get(0).level + "–" + eps.get(eps.size() - 1).level;
@@ -520,8 +547,8 @@ public final class StoriesActivity extends Activity {
         row.setGravity(Gravity.CENTER_VERTICAL);
         LinearLayout texts = new LinearLayout(this);
         texts.setOrientation(LinearLayout.VERTICAL);
-        TextView t = ui.line(16, ui.text, Ui.MEDIUM);
-        t.setText(s.title);
+        TextView t = ui.lines(2, 16, ui.text, Ui.MEDIUM);
+        t.setText(Ui.in(lang, s.title));
         texts.addView(t);
         TextView n = ui.text(13, ui.sub, Ui.REGULAR);
         String note = s.title(explain) + "  ·  " + getString(R.string.story_minutes, s.minutes())
@@ -550,7 +577,7 @@ public final class StoriesActivity extends Activity {
             bp.topMargin = ui.dp(10);
             r.addView(b, bp);
         }
-        r.setContentDescription(s.title + ". " + note + (done ? ". " + getString(R.string.story_read)
+        r.setContentDescription(TextUtils.concat(Ui.in(lang, s.title), ". ", Ui.marked(note), done ? ". " + getString(R.string.story_read)
                 : started ? ". " + getString(R.string.story_read_percent, e.percent(s.lines.size())) : ""));
         r.setTag(readKey(s));
         r.setOnClickListener(Ui.once(v -> open(s)));
@@ -774,10 +801,10 @@ public final class StoriesActivity extends Activity {
             row.setOrientation(LinearLayout.VERTICAL);
             row.setPadding(ui.dp(14), ui.dp(4), ui.dp(14), ui.dp(8));
             TextView w = ui.text(16, ui.text, Ui.MEDIUM);
-            w.setText(k.word);
+            w.setText(Ui.in(lang, k.word));
             row.addView(ui.withSpeaker(w, k.word, lang), Page.full());
             TextView m = ui.text(14, ui.sub, Ui.REGULAR);
-            m.setText(k.meaning(explain));
+            m.setText(Ui.in(explain, k.meaning(explain)));
             Ui.bidi(m);
             row.addView(m, Page.full());
             box.addView(row, Page.full());
@@ -801,6 +828,7 @@ public final class StoriesActivity extends Activity {
             } while (i < end && !story.lines.get(i).paragraph);
             LinearLayout para = new LinearLayout(this);
             para.setOrientation(LinearLayout.VERTICAL);
+            LinearLayout.LayoutParams pp = Page.full(0, ui.dp(16));
             TextView t = ui.text(size, ui.text, Ui.REGULAR);
             t.setLineSpacing(0, 1.4f);
             String all = text.toString();
@@ -811,13 +839,14 @@ public final class StoriesActivity extends Activity {
                 lineView.put(r[0], t);
                 lineRange.put(r[0], new int[]{r[1], r[2]});
             }
+            TextMarks.Bar.inBox(para, t, ui, pp);
             para.addView(t, Page.full());
             int sel = selected;
             if (sel >= first && sel < i) {
                 ((Spannable) t.getText()).setSpan(new BackgroundColorSpan(ui.accentSoft), lineRange.get(sel)[0], lineRange.get(sel)[1],
                         Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
                 TextView m = ui.text(15, ui.sub, Ui.REGULAR);
-                m.setText(story.lines.get(sel).meaning(explain));
+                m.setText(Ui.in(explain, story.lines.get(sel).meaning(explain)));
                 m.setLineSpacing(0, 1.2f);
                 Ui.bidi(m);
                 m.setBackground(ui.ripple(ui.round(ui.surface, 14), 14));
@@ -830,7 +859,7 @@ public final class StoriesActivity extends Activity {
             }
             paragraphFirst.add(new int[]{first});
             paragraphView.add(para);
-            page.content.addView(para, Page.full(0, ui.dp(16)));
+            page.content.addView(para, pp);
         }
     }
 
@@ -846,15 +875,17 @@ public final class StoriesActivity extends Activity {
             WordSheet.words(this, ui, t, l.text, lang, (w, x) -> tapped(w, at, x));
             lineView.put(i, t);
             lineRange.put(i, new int[]{0, l.text.length()});
+            LinearLayout.LayoutParams rp = Page.full(l.paragraph && i > start ? ui.dp(14) : 0, ui.dp(10));
+            TextMarks.Bar.inBox(row, t, ui, rp);
             row.addView(t, Page.full());
             TextView m = ui.text(Math.max(14, size - 3), ui.sub, Ui.REGULAR);
-            m.setText(l.meaning(explain));
+            m.setText(Ui.in(explain, l.meaning(explain)));
             m.setLineSpacing(0, 1.2f);
             Ui.bidi(m);
             row.addView(m, Page.full(ui.dp(2), 0));
             paragraphFirst.add(new int[]{i});
             paragraphView.add(row);
-            page.content.addView(row, Page.full(l.paragraph && i > start ? ui.dp(14) : 0, ui.dp(10)));
+            page.content.addView(row, rp);
         }
     }
 
@@ -970,12 +1001,16 @@ public final class StoriesActivity extends Activity {
     private void markLine(int i, boolean scroll) {
         if (marked != null && mark != null) marked.removeSpan(mark);
         marked = null;
+        if (markedBar != null) markedBar.read(null);
+        markedBar = null;
         TextView t = lineView.get(i);
         int[] r = lineRange.get(i);
         if (i < 0 || t == null || r == null || !(t.getText() instanceof Spannable)) return;
         if (mark == null) mark = new BackgroundColorSpan(ui.highlight);
         marked = (Spannable) t.getText();
         marked.setSpan(mark, r[0], r[1], Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        markedBar = (TextMarks.Bar) ((View) t.getParent()).getBackground();
+        markedBar.read(r);
         if (scroll) t.post(() -> {
             Layout l = t.getLayout();
             if (l == null) return;
@@ -1200,7 +1235,7 @@ public final class StoriesActivity extends Activity {
             a.setPadding(ui.dp(14), ui.dp(6), ui.dp(14), ui.dp(6));
             if (chosen < 0) {
                 a.setBackground(ui.ripple(ui.outline(ui.bg, ui.line, 12), 12));
-                a.setText(q.answers.get(i));
+                a.setText(Ui.in(lang, q.answers.get(i)));
                 a.setOnClickListener(v -> answer(qi, i));
             } else {
                 boolean right = i == 0, picked = i == chosen;
@@ -1208,7 +1243,8 @@ public final class StoriesActivity extends Activity {
                 tappable(a, right ? "✓  " : picked ? "✗  " : "", q.answers.get(i), right ? ui.good : picked ? ui.danger : ui.text);
                 a.setBackground(right ? ui.outline(ui.goodSoft, ui.good, 12)
                         : picked ? ui.outline(ui.bg, ui.danger, 12) : ui.outline(ui.bg, ui.line, 12));
-                a.setContentDescription(q.answers.get(i) + (right ? ". " + getString(R.string.right_answer) : picked ? ". " + getString(R.string.wrong) : ""));
+                a.setContentDescription(TextUtils.concat(Ui.in(lang, q.answers.get(i)),
+                        right ? ". " + getString(R.string.right_answer) : picked ? ". " + getString(R.string.wrong) : ""));
             }
             box.addView(a, Page.full(0, ui.dp(6)));
         }

@@ -20,6 +20,7 @@ public final class MeActivity extends Activity {
     private Page page;
     private Store store;
     private int themeAtStart, scaleAtStart;
+    private ScrollPlace place;
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
@@ -30,9 +31,15 @@ public final class MeActivity extends Activity {
         scaleAtStart = store.textScale();
         page = new Page(this, ui, getString(R.string.tab_me));
         boolean over = TabBar.overAnother(getIntent());         // above a test: Back leads there, no tab bar
+        place = new ScrollPlace(page, saved);
         page.showBack(over);
         if (!over) page.root.addView(new TabBar(this, ui, TabBar.ME));
-        build();
+        // (drawn in onResume, which follows)
+    }
+
+    @Override protected void onSaveInstanceState(Bundle out) {
+        super.onSaveInstanceState(out);
+        place.save(out);
     }
 
     @Override protected void onResume() {
@@ -68,7 +75,7 @@ public final class MeActivity extends Activity {
     }
 
     private void build() {
-        int scrollY = page.scroll.getScrollY();
+        place.keep();
         LinearLayout c = page.content;
         c.removeAllViews();
         Lang lang = store.learning();
@@ -114,7 +121,6 @@ public final class MeActivity extends Activity {
         about.setText(getString(R.string.me_version, versionName()));
         about.setGravity(Gravity.CENTER);
         c.addView(about, Page.full(ui.dp(10), 0));
-        page.scroll.post(() -> page.scroll.scrollTo(0, scrollY));
     }
 
     private String versionName() {
@@ -131,8 +137,9 @@ public final class MeActivity extends Activity {
     }
 
     private TextView header(String text) {
-        TextView h = ui.line(13, ui.accent, Ui.MEDIUM);
+        TextView h = ui.lines(2, 13, ui.accent, Ui.MEDIUM);
         h.setText(text);
+        Ui.heading(h);
         h.setPadding(ui.dp(4), 0, 0, 0);
         return h;
     }
@@ -150,10 +157,10 @@ public final class MeActivity extends Activity {
         r.setMinimumHeight(ui.dp(60));
         LinearLayout texts = new LinearLayout(this);
         texts.setOrientation(LinearLayout.VERTICAL);
-        TextView n = ui.line(13, ui.sub, Ui.REGULAR);
+        TextView n = ui.lines(2, 13, ui.sub, Ui.REGULAR);
         n.setText(name);
         texts.addView(n);
-        TextView v = ui.line(16, ui.text, Ui.MEDIUM);
+        TextView v = ui.lines(2, 16, ui.text, Ui.MEDIUM);
         v.setText(value);
         LinearLayout.LayoutParams vp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         vp.topMargin = ui.dp(2);
@@ -164,7 +171,7 @@ public final class MeActivity extends Activity {
             b.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
             b.setClickable(false);            // the whole row is the button
             b.setFocusable(false);
-            r.addView(b, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(40)));
+            r.addView(b, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         } else {
             ImageView chev = new ImageView(this);
             chev.setImageDrawable(Icons.of(Icons.Kind.CHEVRON, ui.sub));
@@ -191,7 +198,7 @@ public final class MeActivity extends Activity {
         r.addView(i, new LinearLayout.LayoutParams(ui.dp(24), ui.dp(24)));
         LinearLayout texts = new LinearLayout(this);
         texts.setOrientation(LinearLayout.VERTICAL);
-        TextView t = ui.line(16, ui.text, Ui.MEDIUM);
+        TextView t = ui.lines(2, 16, ui.text, Ui.MEDIUM);
         t.setText(title);
         texts.addView(t);
         TextView n = ui.text(13, ui.sub, Ui.REGULAR);

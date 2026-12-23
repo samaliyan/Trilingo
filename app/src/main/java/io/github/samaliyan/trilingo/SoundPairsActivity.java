@@ -71,6 +71,8 @@ public final class SoundPairsActivity extends Activity {
      * retry cannot start while one runs, so the closed screen's check is the one that usually counts.
      */
     private int readGen;
+    /** What stood at the top of the screen before a rotation ({@link Page#place}), until the page is drawn. */
+    private float savedPlace;
     /** The page of before a rotation (a group, a round), kept while the file could not be read; -1 none. */
     private int savedMode = -1;
 
@@ -145,6 +147,7 @@ public final class SoundPairsActivity extends Activity {
             counted = saved.getBoolean("counted");
             sayAt = saved.getInt("sayAt");
             heard = saved.getStringArrayList("heard");
+            savedPlace = saved.getFloat("place");
         } else {
             // opened on one group (a sound tip): its page, in its language; the list when it is not there
             String g = getIntent().getStringExtra(EXTRA_GROUP);
@@ -240,6 +243,7 @@ public final class SoundPairsActivity extends Activity {
         out.putBoolean("counted", counted);
         out.putInt("sayAt", sayAt);
         out.putStringArrayList("heard", heard);
+        out.putFloat("place", savedPlace > 0 ? savedPlace : page.place());
     }
 
     private boolean resumedOnce;
@@ -286,10 +290,15 @@ public final class SoundPairsActivity extends Activity {
             super.onBackPressed();
             return;
         }
+        // Say it asks nothing: its words are a list to go through, and nothing of it is counted
+        LeaveRound.ask(this, ui, mode == HEAR && round != null && round.asked > 0 && round.current() != null, R.string.round_quit_kept, this::leave);
+    }
+
+    private void leave() {
         generation++;
         Speech.stop();
-        // every word of the round answered, but left before the result: the round still counts
-        if (mode == HEAR && round != null && round.current() == null) count();
+        // the words answered count for the group, also of a round left before its end
+        if (mode == HEAR) count();
         if (mode == GROUP) {
             group = null;
             mode = LIST;
@@ -327,6 +336,10 @@ public final class SoundPairsActivity extends Activity {
             showSay(c);
         }
         page.scroll.scrollTo(0, 0);
+        if (savedPlace <= 0 || !canSpeak()) return;           // (no voice yet: the page itself comes later)
+        float place = savedPlace;
+        savedPlace = 0;
+        page.scroll.post(() -> page.scroll.scrollTo(0, page.yOf(place)));
     }
 
     // ------------------------------------------------------------------ the list
@@ -522,6 +535,7 @@ public final class SoundPairsActivity extends Activity {
         // the pairs, each a tap away from being heard one after the other
         TextView h = ui.text(13, ui.sub, Ui.MEDIUM);
         h.setText(R.string.sounds_all_pairs);
+        Ui.heading(h);
         h.setPadding(ui.dp(6), ui.dp(8), 0, ui.dp(6));
         c.addView(h);
         LinearLayout box = new LinearLayout(this);
@@ -529,12 +543,12 @@ public final class SoundPairsActivity extends Activity {
         box.setBackground(ui.round(ui.surface, 18));
         for (SoundPairs.Pair p : group.pairs) {
             TextView row = ui.text(16, ui.text, Ui.REGULAR);
-            row.setText(p.a + "  ·  " + p.b);
+            row.setText(Ui.in(lang, p.a + "  ·  " + p.b));
             row.setMinHeight(ui.dp(48));
             row.setGravity(Gravity.CENTER_VERTICAL);
             row.setPadding(ui.dp(16), ui.dp(8), ui.dp(16), ui.dp(8));
             row.setBackground(ui.ripple(null, 18));
-            row.setContentDescription(getString(R.string.sounds_hear_both) + ": " + p.a + ", " + p.b);
+            row.setContentDescription(android.text.TextUtils.concat(getString(R.string.sounds_hear_both) + ": ", Ui.in(lang, p.a + ", " + p.b)));
             row.setOnClickListener(v -> sayBoth(p, RATE, null));
             box.addView(row);
         }
@@ -559,16 +573,13 @@ public final class SoundPairsActivity extends Activity {
         ask.setText(chosen < 0 ? R.string.sounds_which : chosen == q[1] ? R.string.sounds_right : R.string.sounds_wrong);
         if (chosen >= 0) ask.setTextColor(chosen == q[1] ? ui.good : ui.danger);
         c.addView(ask, Page.full(0, ui.dp(10)));
-        LinearLayout again = new LinearLayout(this);
+        PracticeActivity.Flow again = new PracticeActivity.Flow(this, ui.dp(8));
         TextView play = ui.pill(getString(R.string.sounds_play), false);
         play.setOnClickListener(v -> sayQuestion(RATE));
         again.addView(play);
         TextView slow = ui.pill(getString(R.string.sounds_slow), false);
         slow.setOnClickListener(v -> sayQuestion(Ui.SLOW_RATE));
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT);
-        lp.leftMargin = ui.dp(8);
-        again.addView(slow, lp);
+        again.addView(slow);
         c.addView(again, Page.full(0, ui.dp(14)));
         for (int w = 0; w < 2; w++) {
             int which = w;
@@ -585,12 +596,9 @@ public final class SoundPairsActivity extends Activity {
         both.setOnClickListener(v -> sayBoth(p, RATE, choices));
         TextView bothSlow = ui.pill(getString(R.string.sounds_slow), false);
         bothSlow.setOnClickListener(v -> sayBoth(p, Ui.SLOW_RATE, choices));
-        LinearLayout row = new LinearLayout(this);
+        PracticeActivity.Flow row = new PracticeActivity.Flow(this, ui.dp(8));
         row.addView(both);
-        LinearLayout.LayoutParams lp2 = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT);
-        lp2.leftMargin = ui.dp(8);
-        row.addView(bothSlow, lp2);
+        row.addView(bothSlow);
         c.addView(row, Page.full(ui.dp(4), ui.dp(16)));
         TextView next = ui.pill(getString(round.left() > 0 ? R.string.next : R.string.sounds_finish), true);
         next.setOnClickListener(Ui.once(v -> next()));
@@ -600,7 +608,7 @@ public final class SoundPairsActivity extends Activity {
     /** One of the two words: the word and its meaning; once answered, the right one green and a wrong choice red. */
     private TextView choice(SoundPairs.Pair p, int which, int asked) {
         TextView b = ui.text(20, ui.text, Ui.MEDIUM);
-        android.text.SpannableStringBuilder s = new android.text.SpannableStringBuilder(p.word(which)).append('\n');
+        android.text.SpannableStringBuilder s = new android.text.SpannableStringBuilder(Ui.in(lang, p.word(which))).append('\n');
         int from = s.length();
         s.append(p.fa(which));
         s.setSpan(new android.text.style.RelativeSizeSpan(0.7f), from, s.length(), 0);
@@ -619,10 +627,8 @@ public final class SoundPairsActivity extends Activity {
         b.setBackground(ui.ripple(ui.outline(fill, stroke, 16), 16));
         // the colours say which word was right: TalkBack says it in words
         if (chosen >= 0) {
-            String said = p.word(which) + ", " + p.fa(which);
-            if (which == asked) said += ". " + getString(R.string.right_answer);
-            else if (chosen == which) said += ". " + getString(R.string.your_wrong_choice);
-            b.setContentDescription(said);
+            b.setContentDescription(android.text.TextUtils.concat(Ui.in(lang, p.word(which)), ", ", Ui.marked(p.fa(which)),
+                    which == asked ? ". " + getString(R.string.right_answer) : chosen == which ? ". " + getString(R.string.your_wrong_choice) : ""));
         }
         b.setClickable(true);
         b.setFocusable(true);
@@ -716,7 +722,7 @@ public final class SoundPairsActivity extends Activity {
         count.setText(getString(R.string.sounds_say_count, sayAt + 1, group.pairs.size() * 2));
         c.addView(count, Page.full(ui.dp(4), ui.dp(10)));
         TextView w = ui.text(30, ui.text, Ui.MEDIUM);
-        w.setText(word);
+        w.setText(Ui.in(lang, word));
         w.setGravity(Gravity.CENTER);
         c.addView(w, Page.full(ui.dp(8), 0));
         TextView m = ui.text(15, ui.sub, Ui.REGULAR);
@@ -727,17 +733,13 @@ public final class SoundPairsActivity extends Activity {
         vs.setText(getString(R.string.sounds_not, other));
         vs.setGravity(Gravity.CENTER);
         c.addView(vs, Page.full(0, ui.dp(16)));
-        LinearLayout row = new LinearLayout(this);
-        row.setGravity(Gravity.CENTER_HORIZONTAL);
+        PracticeActivity.Flow row = new PracticeActivity.Flow(this, ui.dp(8), true);
         TextView speak = ui.pill(getString(R.string.dialogue_speak), true);
         speak.setOnClickListener(Ui.once(v -> listen(word)));
         row.addView(speak);
         TextView hear = ui.pill(getString(R.string.sounds_play), false);
         hear.setOnClickListener(v -> say(word, RATE));
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT);
-        lp.leftMargin = ui.dp(8);
-        row.addView(hear, lp);
+        row.addView(hear);
         c.addView(row, Page.full(0, ui.dp(14)));
         if (heard != null) {
             String top = heard.get(0);
@@ -819,7 +821,7 @@ public final class SoundPairsActivity extends Activity {
             @Override public void onLine(int index) {
                 if (gen != generation || isFinishing() || isDestroyed() || light == null) return;
                 unlight();
-                if (index >= 0 && index < 2 && light[index] != null) light[index].setAlpha(0.55f);
+                if (index >= 0 && index < 2 && light[index] != null) light[index].setForeground(lit());
             }
 
             @Override public void onDone(boolean finished) {
@@ -829,7 +831,14 @@ public final class SoundPairsActivity extends Activity {
         });
     }
 
+    /** The frame of the word being said: thick, so that it differs from the frames of right and wrong by more than colour. */
+    private android.graphics.drawable.Drawable lit() {
+        android.graphics.drawable.GradientDrawable d = ui.round(0, 16);
+        d.setStroke(ui.dp(4), ui.accent);
+        return d;
+    }
+
     private void unlight() {
-        for (TextView t : choices) if (t != null) t.setAlpha(1f);
+        for (TextView t : choices) if (t != null) t.setForeground(null);
     }
 }

@@ -123,6 +123,29 @@ final class SentenceCheck {
         return c.getString(!got.busy ? offline : got.issues.isEmpty() ? R.string.check_busy_none : R.string.check_busy);
     }
 
+    /** What a screen reader says when the result is there: "2 possible mistakes", and whether the check was complete. */
+    static String said(Context c, Lang l, Checked got, int offline) {
+        int n = got.issues.size();
+        String s = n > 0 ? c.getResources().getQuantityString(R.plurals.mistakes_found, n, n) : got.partial ? ""
+                : c.getString(l == Lang.FA ? R.string.check_ok_persian : R.string.check_ok);
+        return got.partial ? (s.isEmpty() ? "" : s + ". ") + why(c, got, offline) : s;
+    }
+
+    /** Where the result comes, while the text is being checked. */
+    static android.view.View busy(Activity a, Ui ui) {
+        LinearLayout row = new LinearLayout(a);
+        row.setGravity(android.view.Gravity.CENTER_VERTICAL);
+        android.widget.ProgressBar p = new android.widget.ProgressBar(a);
+        p.setIndeterminateTintList(android.content.res.ColorStateList.valueOf(ui.accent));
+        p.setImportantForAccessibility(android.view.View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        row.addView(p, new LinearLayout.LayoutParams(ui.dp(32), ui.dp(32)));
+        TextView t = ui.text(15, ui.sub, Ui.REGULAR);
+        t.setText(R.string.check_busy_now);
+        t.setPadding(ui.dp(10), 0, 0, 0);
+        row.addView(t);
+        return row;
+    }
+
     /** Takes a correction: the text with {@code replacement} for the mistake (the screen then checks again). */
     interface Fixer {
         void fix(Exercises.Issue issue, String replacement);
@@ -210,10 +233,11 @@ final class SentenceCheck {
         for (Exercises.Issue i : issues) {
             int a = Math.max(0, Math.min(s.length(), i.offset)), e = Math.max(a, Math.min(s.length(), i.offset + i.length));
             b.setSpan(new BackgroundColorSpan(ui.dark ? 0x55F0605A : 0x33DC3B33), a, e, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-            b.setSpan(new ForegroundColorSpan(ui.danger), a, e, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            // (a stronger red than elsewhere: it stands on a red tint)
+            b.setSpan(new ForegroundColorSpan(ui.dark ? 0xFFF58F8A : 0xFFB2241D), a, e, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         }
         TextView marked = ui.text(18, ui.text, Ui.REGULAR);
-        marked.setText(b);
+        marked.setText(Ui.in(l, b));
         marked.setLineSpacing(0, 1.3f);
         GrammarViews.direction(marked, l);
         LinearLayout card = new LinearLayout(a);
@@ -223,6 +247,7 @@ final class SentenceCheck {
         card.addView(ui.withSpeaker(marked, s, l));
         results.addView(card, Page.full(0, ui.dp(12)));
         note(getResources().getQuantityString(R.plurals.mistakes_found, issues.size(), issues.size()), ui.text);
+        Ui.heading(results.getChildAt(results.getChildCount() - 1));
         // the lesson for the first mistake that has one is suggested on the Grammar screen (once the lessons are read)
         if (Lexicon.grammar() != null) suggest(s, l, issues);
         else {
@@ -241,7 +266,7 @@ final class SentenceCheck {
             int wb = Math.max(wa, (int) Math.min(s.length(), (long) i.offset + i.length));
             String wrong = s.substring(wa, wb);
             TextView w = ui.text(16, ui.danger, Ui.MEDIUM);
-            w.setText(wrong);
+            w.setText(Ui.in(l, wrong));
             GrammarViews.direction(w, l);
             c.addView(w);
             TextView m = ui.text(15, ui.text, Ui.REGULAR);
@@ -261,7 +286,7 @@ final class SentenceCheck {
                 for (String r : i.replacements) {
                     TextView chip = ui.pill(r, false);
                     chip.setAllCaps(false);
-                    chip.setContentDescription(getString(R.string.use_fix, r));
+                    chip.setContentDescription(Said.with(a, R.string.use_fix, l, r));
                     chip.setOnClickListener(v -> {
                         left = new Left(got, s, l, i, r);
                         fixer.fix(i, r);
@@ -276,8 +301,9 @@ final class SentenceCheck {
                 Grammar.Lesson lesson = g.get(lessonId);
                 TextView open = ui.text(14, ui.accent, Ui.MEDIUM);
                 open.setText(getString(R.string.open_lesson, lesson.title(Lang.EN)));
-                open.setPadding(0, ui.dp(10), 0, 0);
-                open.setOnClickListener(v -> GrammarViews.open(a, lesson));
+                open.setGravity(android.view.Gravity.CENTER_VERTICAL);
+                open.setMinHeight(ui.dp(48));
+                open.setOnClickListener(Ui.once(v -> GrammarViews.open(a, lesson)));
                 c.addView(open, Page.full());
             }
             results.addView(c, Page.full(ui.dp(4), ui.dp(8)));

@@ -121,7 +121,19 @@ final class Ui {
             navBg = 0xFFE0E9FA; navLine = 0xFFC7D5EE; navPill = 0xFFC4D7F9; navIcon = 0xFF4A5A76;
             en = 0xFF2F63D8; de = 0xFF966008; fa = 0xFF0B7A6F;
         }
+        read = Feel.screenReader(ctx);
+        fieldLine = between(sub, bg);
         navOn = !dark && style != Store.STYLE_NOTEBOOK && style != Store.STYLE_COLOURS ? 0xFF1D4ED8 : accent;
+    }
+
+    /** The line around a field to write in: darker than a card's, so that the field is found (3:1 on page and card). */
+    final int fieldLine;
+
+    /** Three parts of {@code a}, one of {@code b}. */
+    private static int between(int a, int b) {
+        return android.graphics.Color.rgb((3 * android.graphics.Color.red(a) + android.graphics.Color.red(b)) / 4,
+                (3 * android.graphics.Color.green(a) + android.graphics.Color.green(b)) / 4,
+                (3 * android.graphics.Color.blue(a) + android.graphics.Color.blue(b)) / 4);
     }
 
     /** True for the colours of what stands on a card in one strong colour ({@link #onStrong}). */
@@ -149,6 +161,7 @@ final class Ui {
         good = u.good;
         goodSoft = u.goodSoft;
         navOn = u.navOn;
+        fieldLine = u.fieldLine;
         navBg = u.navBg;
         navLine = u.navLine;
         navPill = u.navPill;
@@ -274,11 +287,15 @@ final class Ui {
         }
     }
 
+    private static final java.util.Locale PERSIAN = java.util.Locale.forLanguageTag("fa");
+
     /** {@code text} with a right-to-left mark before each paragraph that needs one (see Prose.persianStarts). */
     static CharSequence marked(CharSequence text) {
         java.util.List<Integer> starts = Prose.persianStarts(text);
-        if (starts.isEmpty()) return text;
+        java.util.List<int[]> persian = read ? Prose.persianRuns(text) : java.util.Collections.emptyList();
+        if (starts.isEmpty() && persian.isEmpty()) return text;
         android.text.SpannableStringBuilder b = new android.text.SpannableStringBuilder(text);
+        for (int[] r : persian) b.setSpan(new android.text.style.LocaleSpan(PERSIAN), r[0], r[1], android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         for (int i = starts.size() - 1; i >= 0; i--) b.insert((int) starts.get(i), String.valueOf(Prose.RLM));
         return b;
     }
@@ -295,6 +312,62 @@ final class Ui {
         t.setEllipsize(android.text.TextUtils.TruncateAt.END);
         return t;
     }
+
+    /** Text of at most {@code n} lines that ends with "…": a title keeps its words with a large font. */
+    TextView lines(int n, float sp, int color, Typeface face) {
+        TextView t = text(sp, color, face);
+        t.setMaxLines(n);
+        t.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        return t;
+    }
+
+    /**
+     * A screen's title: two lines at most, a heading, and the name a screen reader says for the screen ("Saved words", not
+     * "Trilingo" for each of them). A number that counts on in it ("Review · 12 left") does not name the screen anew.
+     */
+    @SuppressLint("ViewConstructor")
+    final class Title extends Marked {
+        private final Activity activity;
+        private String named;
+
+        Title(float sp, Activity a) {
+            super(a);
+            activity = a;
+            textSize(this, sp);
+            Title.this.setTextColor(Ui.this.text);
+            setTypeface(MEDIUM);
+            setIncludeFontPadding(false);
+            setMaxLines(2);
+            setEllipsize(android.text.TextUtils.TruncateAt.END);
+            heading(this);
+        }
+
+        @Override public void setText(CharSequence text, BufferType type) {
+            super.setText(text, type);
+            if (activity == null || text == null) return;                     // (called while the view is being made)
+            String name = text.toString().replaceAll("[0-9\u06F0-\u06F9]+", "#");
+            if (name.trim().isEmpty() || name.equals(named)) return;
+            named = name;
+            activity.setTitle(text);
+        }
+    }
+
+    /** Marks a title inside a page: a screen reader's user jumps from one to the next. */
+    static void heading(View v) {
+        if (android.os.Build.VERSION.SDK_INT >= 28) v.setAccessibilityHeading(true);
+    }
+
+    /** {@code text}, said by a screen reader with the voice of its language (as text or as a description); as it is when none is on. */
+    static CharSequence in(Lang lang, CharSequence text) {
+        if (!read || text == null || text.length() == 0 || lang == null) return text;
+        android.text.SpannableStringBuilder b = new android.text.SpannableStringBuilder(text);
+        b.setSpan(new android.text.style.LocaleSpan(java.util.Locale.forLanguageTag(lang.code)), 0, b.length(),
+                android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        return b;
+    }
+
+    /** Whether a screen reader is on (looked at when a screen is made): only then Persian is marked in every text. */
+    private static volatile boolean read;
 
     GradientDrawable round(int color, float radiusDp) {
         GradientDrawable g = plain(color, radiusDp);
@@ -548,7 +621,7 @@ final class Ui {
         b.addView(icon, new android.widget.LinearLayout.LayoutParams(dp(22), dp(22)));
         TextView t = text(13, text, MEDIUM);
         t.setText(label);
-        t.setMaxLines(1);
+        t.setMaxLines(2);
         // a label too long for a large font ends in "…" instead of being cut off (the tile reads it whole)
         t.setEllipsize(android.text.TextUtils.TruncateAt.END);
         t.setGravity(Gravity.CENTER);
@@ -580,7 +653,7 @@ final class Ui {
         b.setGravity(Gravity.CENTER);
         b.setMinHeight(dp(48));                 // the smallest height that is easy to tap
         b.setMinWidth(dp(64));
-        b.setPadding(dp(16), 0, dp(16), 0);
+        b.setPadding(dp(16), dp(6), dp(16), dp(6));
         b.setBackground(ripple(round(filled ? accent : accentSoft, 20), 20));
         b.setClickable(true);
         b.setFocusable(true);

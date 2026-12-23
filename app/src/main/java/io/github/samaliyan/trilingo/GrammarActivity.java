@@ -39,6 +39,11 @@ public final class GrammarActivity extends Activity {
     private LinearLayout list, tabs;
     private ScrollView scroll;
     private final TextView[] tab = new TextView[2];
+    private final android.os.Handler handler = new android.os.Handler(android.os.Looper.getMainLooper());
+    private final Runnable find = this::render;
+    /** The search field is filled in; from then on typing searches. */
+    private boolean ready;
+    private static final int PAUSE = 250;
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
@@ -58,7 +63,7 @@ public final class GrammarActivity extends Activity {
         ImageButton back = ui.iconButton(Icons.Kind.BACK, ui.text, getString(R.string.back));
         back.setOnClickListener(v -> finish());
         bar.addView(back, new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
-        TextView title = ui.line(22, ui.text, Ui.MEDIUM);
+        TextView title = ui.new Title(21, this);
         title.setText(R.string.hub_reference);
         title.setPadding(ui.dp(4), 0, 0, 0);
         bar.addView(title, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
@@ -72,7 +77,7 @@ public final class GrammarActivity extends Activity {
         // search field
         LinearLayout field = new LinearLayout(this);
         field.setGravity(Gravity.CENTER_VERTICAL);
-        field.setBackground(ui.outline(ui.surface, ui.line, 24));
+        field.setBackground(ui.outline(ui.surface, ui.fieldLine, 24));
         field.setPadding(ui.dp(14), 0, ui.dp(2), 0);
         ImageView icon = new ImageView(this);
         icon.setImageDrawable(Icons.of(Icons.Kind.SEARCH, ui.sub));
@@ -88,7 +93,6 @@ public final class GrammarActivity extends Activity {
         search.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
         search.setImeOptions(EditorInfo.IME_ACTION_SEARCH);
         search.setPadding(ui.dp(10), ui.dp(12), ui.dp(4), ui.dp(12));
-        search.setContentDescription(getString(R.string.grammar_search_hint));
         Ui.bidi(search);
         search.addTextChangedListener(new TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int a, int b, int c) { }
@@ -96,10 +100,18 @@ public final class GrammarActivity extends Activity {
             @Override public void onTextChanged(CharSequence s, int a, int b, int c) { }
 
             @Override public void afterTextChanged(Editable s) {
-                render();
+                if (!ready) return;
+                // the list once the typing pauses; the cross at once, and the levels when the field is empty again
+                boolean none = Text.clean(s.toString()).isEmpty();
+                clear.setVisibility(none ? View.GONE : View.VISIBLE);
+                handler.removeCallbacks(find);
+                if (none) render();
+                else handler.postDelayed(find, PAUSE);
             }
         });
         search.setOnEditorActionListener((v, id, ev) -> {
+            handler.removeCallbacks(find);
+            render();
             hideKeyboard();
             return true;
         });
@@ -108,14 +120,15 @@ public final class GrammarActivity extends Activity {
         clear.setOnClickListener(v -> search.setText(""));
         field.addView(clear, new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
         LinearLayout.LayoutParams fp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        fp.leftMargin = ui.dp(16);
-        fp.rightMargin = ui.dp(16);
+        int side = ui.sidePadding(720, 16);
+        fp.leftMargin = side;
+        fp.rightMargin = side;
         fp.topMargin = ui.dp(4);
         root.addView(field, fp);
 
         // German | English
         tabs = new LinearLayout(this);
-        tabs.setPadding(ui.dp(16), ui.dp(12), ui.dp(16), ui.dp(4));
+        tabs.setPadding(side, ui.dp(12), side, ui.dp(4));
         String[] names = {getString(R.string.grammar_german), getString(R.string.grammar_english)};
         for (int i = 0; i < 2; i++) {
             final Lang l = i == 0 ? Lang.DE : Lang.EN;
@@ -141,16 +154,19 @@ public final class GrammarActivity extends Activity {
 
         // the levels stay above the list, the one it stands at marked (in a low window they are its first row)
         levelBar = new FrameLayout(this);
-        levelBar.setPadding(ui.dp(16), ui.dp(4), ui.dp(16), ui.dp(4));
+        levelBar.setPadding(side, ui.dp(4), side, ui.dp(4));
         root.addView(levelBar, Page.full());
 
         scroll = new ScrollView(this);
-        scroll.setOnScrollChangeListener((v, x, y, ox, oy) -> markLevel());
         list = new LinearLayout(this);
         list.setOrientation(LinearLayout.VERTICAL);
-        list.setPadding(ui.dp(16), ui.dp(4), ui.dp(16), ui.dp(24));
-        list.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> list.post(this::markLevel));
+        list.setPadding(side, ui.dp(4), side, ui.dp(24));
         scroll.addView(list);
+        // looked at before each picture, whatever moved the list: the mark is never left at another level
+        scroll.getViewTreeObserver().addOnPreDrawListener(() -> {
+            markLevel();
+            return true;
+        });
         root.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
         setContentView(root);
 
@@ -158,7 +174,8 @@ public final class GrammarActivity extends Activity {
         String q = saved == null ? getIntent().getStringExtra(EXTRA_QUERY) : saved.getString("query");
         int at = saved == null ? 0 : saved.getInt("scroll", 0);
         if (q != null) search.setText(q);
-        render();
+        ready = true;
+        if (Lexicon.grammar() == null) render();       // "Loading…"; with the lessons there, the list is drawn once, below
         Lexicon.load(this, () -> {
             // what the search compares is made now, not at the first letter typed
             Grammar loaded = Lexicon.grammar();
@@ -175,6 +192,11 @@ public final class GrammarActivity extends Activity {
         super.onSaveInstanceState(out);
         out.putString("query", search.getText().toString());
         out.putInt("scroll", scroll.getScrollY());
+    }
+
+    @Override protected void onDestroy() {
+        handler.removeCallbacksAndMessages(null);
+        super.onDestroy();
     }
 
     @Override protected void onRestart() {
@@ -294,7 +316,7 @@ public final class GrammarActivity extends Activity {
     private void markLevel() {
         if (levelChips.isEmpty()) return;
         int at = 0;
-        for (int i = 1; i < levelHeaders.size(); i++) if (levelHeaders.get(i).getTop() > 0
+        if (scroll.getScrollY() > 0) for (int i = 1; i < levelHeaders.size(); i++) if (levelHeaders.get(i).getTop() > 0
                 && levelHeaders.get(i).getTop() <= scroll.getScrollY() + ui.dp(48)) at = i;
         if (at == markedLevel) return;
         markedLevel = at;
@@ -329,12 +351,12 @@ public final class GrammarActivity extends Activity {
         return row;
     }
 
-    /** The menu of the top bar: Find my level, My mistakes, today's grammar review. */
+    /** The menu of the top bar: Find my level, today's grammar review (My mistakes is a row of the page). */
     private void menu() {
-        String[] items = {getString(R.string.gx_find_level), getString(R.string.gx_mistakes), getString(R.string.gx_daily_title)};
+        String[] items = {getString(R.string.gx_find_level), getString(R.string.gx_daily_title)};
         new android.app.AlertDialog.Builder(this, ui.dialogTheme())
                 .setItems(items, (d, w) -> {
-                    Class<?> c = w == 0 ? PlacementActivity.class : w == 1 ? MistakesActivity.class : GrammarReviewActivity.class;
+                    Class<?> c = w == 0 ? PlacementActivity.class : GrammarReviewActivity.class;
                     android.content.Intent it = new android.content.Intent(this, c);
                     if (w == 0) it.putExtra(PlacementActivity.EXTRA_LANG, store.grammarLang().code);
                     startActivity(it);
@@ -429,7 +451,8 @@ public final class GrammarActivity extends Activity {
         box.setPadding(ui.dp(4), ui.dp(22), ui.dp(4), ui.dp(10));
         LinearLayout row = new LinearLayout(this);
         row.setGravity(Gravity.CENTER_VERTICAL);
-        TextView name = ui.line(13, ui.text, Ui.MEDIUM);
+        TextView name = ui.lines(2, 13, ui.text, Ui.MEDIUM);
+        Ui.heading(name);
         name.setText(String.join(" / ", part) + " · " + Grammar.levelName(part[part.length - 1], Lang.EN));
         name.setAllCaps(true);
         name.setLetterSpacing(0.06f);
@@ -471,7 +494,7 @@ public final class GrammarActivity extends Activity {
             TextView cb = ui.pill(getString(R.string.gx_certificate), false);
             cb.setContentDescription(getString(R.string.gx_certificate_desc, level));
             cb.setOnClickListener(Ui.once(v -> certificate(cert)));
-            done2.addView(cb, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(48)));
+            done2.addView(cb, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
             box.addView(done2, Page.full(ui.dp(10), 0));
         }
         return box;
@@ -558,7 +581,7 @@ public final class GrammarActivity extends Activity {
         title.setLineSpacing(0, 1.2f);
         texts.addView(title, Page.full());
         if (cur && s != null && s.inProgress()) {
-            TextView sub = ui.line(12, ui.sub, Ui.REGULAR);
+            TextView sub = ui.lines(2, 12, ui.sub, Ui.REGULAR);
             sub.setText(getString(R.string.grammar_in_progress, s.pos, s.cards));
             GrammarViews.direction(sub, explain);
             texts.addView(sub, Page.full(ui.dp(4), 0));
@@ -589,7 +612,7 @@ public final class GrammarActivity extends Activity {
         // the circle and the card are one thing to tap, and one stop for TalkBack
         card.setDuplicateParentStateEnabled(true);
         left.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
-        row.setContentDescription(desc.toString());
+        row.setContentDescription(Ui.marked(desc.toString()));
         row.setOnClickListener(Ui.once(v -> {
             hideKeyboard();
             if (due) GrammarViews.openReview(this, l);
@@ -694,12 +717,12 @@ public final class GrammarActivity extends Activity {
         }
     }
 
-    /** Practice (mixed, up to a level), Find the mistake, Check a sentence — for the language of the tab. */
+    /** Grammar drills (mixed, up to a level), Find the mistake, Check a sentence — for the language of the tab. */
     private View exerciseTiles() {
         Lang lang = store.grammarLang();
         LinearLayout row = new LinearLayout(this);
         row.setPadding(0, ui.dp(10), 0, ui.dp(2));
-        String[] labels = {getString(R.string.practice), getString(R.string.find_mistake), getString(R.string.check_sentence)};
+        String[] labels = {getString(R.string.hub_drills), getString(R.string.find_mistake), getString(R.string.check_sentence)};
         Icons.Kind[] icons = {Icons.Kind.PEN, Icons.Kind.CHECK, Icons.Kind.PROOF};
         for (int i = 0; i < 3; i++) {
             LinearLayout t = ui.actionTile(icons[i], labels[i]);

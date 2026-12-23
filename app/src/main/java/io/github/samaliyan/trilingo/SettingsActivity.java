@@ -50,16 +50,17 @@ public final class SettingsActivity extends Activity {
         ImageButton back = ui.iconButton(Icons.Kind.BACK, ui.text, getString(R.string.back));
         back.setOnClickListener(v -> finish());
         bar.addView(back, new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
-        TextView title = ui.line(22, ui.text, Ui.MEDIUM);
+        TextView title = ui.new Title(21, this);
         title.setText(R.string.settings);
         title.setPadding(ui.dp(4), 0, 0, 0);
-        bar.addView(title);
+        bar.addView(title, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
         root.addView(bar);
 
         sv = new ScrollView(this);
         content = new LinearLayout(this);
         content.setOrientation(LinearLayout.VERTICAL);
-        content.setPadding(0, 0, 0, ui.dp(24));
+        int side = ui.sidePadding(720, 0);              // on a tablet a column in the middle, as the other pages
+        content.setPadding(side, 0, side, ui.dp(24));
         sv.addView(content);
         root.addView(sv, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
         setContentView(root);
@@ -627,6 +628,7 @@ public final class SettingsActivity extends Activity {
         }));
 
         toggle(getString(R.string.haptics), getString(R.string.haptics_hint), store.haptics(), store::setHaptics);
+        toggle(getString(R.string.today_card_setting), getString(R.string.today_card_hint), store.todayCard(), store::setTodayCard);
         toggle(getString(R.string.word_pictures), getString(R.string.word_pictures_hint), store.wordPictures(), store::setWordPictures);
         toggle(getString(R.string.daily_pictures), getString(R.string.daily_pictures_hint), store.dailyPictures(), store::setDailyPictures);
 
@@ -976,8 +978,9 @@ public final class SettingsActivity extends Activity {
     }
 
     private void section(int titleRes) {
-        TextView t = ui.line(13, ui.accent, Ui.MEDIUM);
+        TextView t = ui.lines(2, 13, ui.accent, Ui.MEDIUM);
         t.setText(titleRes);
+        Ui.heading(t);
         t.setPadding(ui.dp(24), ui.dp(20), ui.dp(24), ui.dp(8));
         content.addView(t);
     }
@@ -1029,11 +1032,12 @@ public final class SettingsActivity extends Activity {
         if (cb == null) {                       // cannot be switched now: its hint says why
             row.setEnabled(false);
             sw.setEnabled(false);
-            texts.setAlpha(0.6f);
+            sw.setAlpha(0.5f);
+            t.setTextColor(ui.sub);             // not faded: the hint is to be read
         }
         int[][] states = {{android.R.attr.state_checked}, {}};
         sw.setThumbTintList(new ColorStateList(states, new int[]{ui.accent, ui.dark ? 0xFFB8BEC8 : 0xFFFFFFFF}));
-        sw.setTrackTintList(new ColorStateList(states, new int[]{ui.accent & 0x80FFFFFF, ui.dark ? 0xFF3A414C : 0xFFC5CBD3}));
+        sw.setTrackTintList(new ColorStateList(states, new int[]{ui.accent & 0x80FFFFFF, ui.dark ? 0xFF3A414C : ui.fieldLine}));
         if (cb != null) sw.setOnCheckedChangeListener((b, c) -> {
             used = content.indexOfChild(row);
             cb.on(c);

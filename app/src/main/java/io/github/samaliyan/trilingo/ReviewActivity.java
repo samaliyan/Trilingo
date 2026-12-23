@@ -250,7 +250,7 @@ public final class ReviewActivity extends Activity {
                 Feel.tick(v);
                 start(false);
             });
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(48));
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             lp.rightMargin = ui.dp(8);
             row.addView(chip, lp);
         }
@@ -450,6 +450,8 @@ public final class ReviewActivity extends Activity {
                 extra.setContentDescription(getString(R.string.review_extra_desc));
             }
         }
+        undoLine(c);
+        if (shown > 1) ScreenReader.focus(t);
     }
 
     /** A centred line of the summary. */
@@ -465,7 +467,8 @@ public final class ReviewActivity extends Activity {
     private TextView button(LinearLayout c, String text, boolean main, View.OnClickListener click) {
         TextView b = ui.pill(text, main);
         b.setOnClickListener(Ui.once(click));
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(main ? 52 : 48));
+        b.setMinHeight(ui.dp(main ? 52 : 48));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.topMargin = ui.dp(main ? 24 : 10);
         c.addView(b, lp);
         return b;
@@ -499,13 +502,13 @@ public final class ReviewActivity extends Activity {
         b.addView(s, Page.full(ui.dp(4), ui.dp(12)));
         TextView go = ui.pill(getString(R.string.gx_daily_start), true);
         go.setOnClickListener(Ui.once(v -> startActivity(new android.content.Intent(this, GrammarReviewActivity.class))));
-        b.addView(go, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(48)));
+        b.addView(go, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         b.setOnClickListener(Ui.once(v -> startActivity(new android.content.Intent(this, GrammarReviewActivity.class))));
         return b;
     }
 
     private LinearLayout card(Notebook.Card c, boolean front) {
-        page.title.setText(progressTitle());
+        showProgress();
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);
         box.setGravity(Gravity.CENTER_HORIZONTAL);
@@ -517,7 +520,8 @@ public final class ReviewActivity extends Activity {
         meta.setText(c.lang.label + (level == null ? "" : " · " + level) + (c.isNew() ? " · " + getString(R.string.new_word) : ""));
         box.addView(meta);
         TextView word = ui.text(30, ui.text, Ui.MEDIUM);
-        word.setText(c.word);
+        word.setText(Ui.in(c.lang, c.word));
+        word.setTag("question");
         word.setGravity(Gravity.CENTER);
         Ui.bidi(word);
         word.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
@@ -528,10 +532,13 @@ public final class ReviewActivity extends Activity {
             Nouns.Info info = n.lookup(c.word);
             if (info != null && info.genders.size() == 1) {
                 String a = Nouns.article(info.genders.get(0));
-                TextView art = ui.text(16, ui.sub, Ui.MEDIUM);
-                art.setText(colored(a, info.noun));
-                art.setGravity(Gravity.CENTER);
-                box.addView(art, Page.full(ui.dp(4), 0));
+                if (info.noun.equals(c.word)) word.setText(Ui.in(c.lang, colored(a, c.word)));      // once, with its article
+                else {                                 // a form: its noun under it
+                    TextView art = ui.text(16, ui.sub, Ui.MEDIUM);
+                    art.setText(Ui.in(c.lang, colored(a, info.noun)));
+                    art.setGravity(Gravity.CENTER);
+                    box.addView(art, Page.full(ui.dp(4), 0));
+                }
                 String pl = curMode == ReviewModes.PLURAL ? ReviewModes.pluralOf(c.word, n) : null;
                 if (pl != null) {
                     TextView plural = ui.text(15, ui.sub, Ui.REGULAR);
@@ -705,6 +712,31 @@ public final class ReviewActivity extends Activity {
 
     private void front() {
         if (queue.isEmpty()) return;
+        frontCard();
+        undoLine(page.content);
+        if (shown > 1) ScreenReader.focus(page.content.findViewWithTag("question"));     // (the first page says its own name)
+    }
+
+    /**
+     * The same as the top bar's Undo, in words and next to where the wrong button was tapped: "Undo: Tisch – Again".
+     * Without the word when that very word is asked again now.
+     */
+    private void undoLine(LinearLayout content) {
+        if (last == null) return;
+        String grade = getString(last.answer == Notebook.AGAIN ? R.string.again : last.answer == Notebook.EASY ? R.string.easy : R.string.good);
+        TextView t = ui.text(14, ui.accent, Ui.MEDIUM);
+        t.setText(!queue.isEmpty() && queue.get(0) == last.card ? getString(R.string.review_undo_grade, grade)
+                : getString(R.string.review_undo_line, last.card.word, grade));
+        t.setGravity(Gravity.CENTER);
+        t.setMinHeight(ui.dp(48));
+        t.setPadding(ui.dp(12), ui.dp(6), ui.dp(12), ui.dp(6));
+        t.setBackground(ui.ripple(null, 12));
+        t.setOnClickListener(Ui.once(v -> undo()));
+        content.addView(t, Page.full(ui.dp(12), 0));
+        undoText = t;
+    }
+
+    private void frontCard() {
         onFront = true;
         judged = SELF;
         nothingToCount = false;
@@ -752,7 +784,7 @@ public final class ReviewActivity extends Activity {
             ReviewModes.Cloze z = m == ReviewModes.SENTENCE ? cloze(c) : null;
             String expected = m == ReviewModes.PLURAL ? plural : z == null ? c.word : z.answer;
             content.addView(answerRow(c, expected, z == null ? null : c.word, m), Page.full(ui.dp(16), 0));
-            if (m == ReviewModes.LISTEN) speak(c);
+            if (m == ReviewModes.LISTEN && !Feel.screenReader(this)) speak(c);      // (its Listen button has the focus then)
             return;
         }
         // a German noun's flashcard: der, die or das first, then the back
@@ -770,7 +802,8 @@ public final class ReviewActivity extends Activity {
         show.setOnClickListener(v -> {
             if (!tooSoon()) back(SELF, null, 0);    // graded by the learner: none suggested
         });
-        page.footer().addView(show, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(52)));
+        show.setMinHeight(ui.dp(52));
+        page.footer().addView(show, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         footerAt = android.os.SystemClock.uptimeMillis();
     }
 
@@ -821,7 +854,7 @@ public final class ReviewActivity extends Activity {
                     back(SELF, getString(R.string.rv_article_wrong, noun, a), ui.danger, genderRule(c.word), null, null);
                 }
             });
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ui.dp(48), 1);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1);
             if (row.getChildCount() > 0) lp.leftMargin = ui.dp(10);
             row.addView(chip, lp);
         }
@@ -852,14 +885,15 @@ public final class ReviewActivity extends Activity {
 
     /** "das Haus → die ___?": a well-known German noun asked as its plural (Mixed). */
     private LinearLayout pluralCard(Notebook.Card c, Nouns nouns) {
-        page.title.setText(progressTitle());
+        showProgress();
         LinearLayout box = frontBox();
         TextView meta = ui.line(13, ui.sub, Ui.MEDIUM);
         meta.setText(getString(R.string.rv_plural_hint, c.lang.label));
         box.addView(meta);
         TextView w = ui.text(28, ui.text, Ui.MEDIUM);
         String a = ReviewModes.articleOf(c.word, nouns);
-        w.setText(colored(a == null ? "" : a, c.word));
+        w.setText(Ui.in(c.lang, colored(a == null ? "" : a, c.word)));
+        w.setTag("question");
         w.setGravity(Gravity.CENTER);
         box.addView(w, Page.full(ui.dp(14), 0));
         TextView q = ui.text(22, ui.sub, Ui.MEDIUM);
@@ -914,7 +948,7 @@ public final class ReviewActivity extends Activity {
             if (frontCounted) fronts--;                 // the same card asked anew
             front();
         }));
-        LinearLayout.LayoutParams np = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(48));
+        LinearLayout.LayoutParams np = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         np.gravity = Gravity.CENTER_HORIZONTAL;
         np.topMargin = ui.dp(12);
         content.addView(cant, np);
@@ -1028,7 +1062,7 @@ public final class ReviewActivity extends Activity {
 
     /** The meaning, to recall the word from (meaning first, type the word). */
     private LinearLayout meaningCard(Notebook.Card c) {
-        page.title.setText(progressTitle());
+        showProgress();
         LinearLayout box = frontBox();
         TextView meta = ui.line(13, ui.sub, Ui.MEDIUM);
         meta.setText(getString(R.string.rm_word_in, c.lang.label));
@@ -1036,7 +1070,8 @@ public final class ReviewActivity extends Activity {
         String[] lines = c.back.split("\n");
         for (int i = 0; i < lines.length && i < 3; i++) {
             TextView t = ui.text(i == 0 ? 24 : 18, i == 0 ? ui.text : ui.sub, i == 0 ? Ui.MEDIUM : Ui.REGULAR);
-            t.setText(lines[i]);
+            t.setText(ScreenReader.own(lines[i], Profile.translationLang(new Store(this), c.lang)));
+            if (i == 0) t.setTag("question");
             t.setGravity(Gravity.CENTER);
             Ui.bidi(t);
             t.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
@@ -1047,7 +1082,7 @@ public final class ReviewActivity extends Activity {
 
     /** A speaker to hear the word again (listen and type). */
     private LinearLayout listenCard(Notebook.Card c) {
-        page.title.setText(progressTitle());
+        showProgress();
         LinearLayout box = frontBox();
         TextView meta = ui.line(13, ui.sub, Ui.MEDIUM);
         meta.setText(getString(R.string.rm_listen_hint, c.lang.label));
@@ -1056,6 +1091,7 @@ public final class ReviewActivity extends Activity {
         row.setGravity(Gravity.CENTER);
         LinearLayout play = ui.actionPill(Icons.Kind.SPEAK, getString(R.string.listen));
         play.setOnClickListener(v -> speak(c));
+        play.setTag("question");
         row.addView(play);
         LinearLayout slow = ui.actionPill(Icons.Kind.PLAY, getString(R.string.slowly));
         slow.setOnClickListener(v -> Speech.speak(this, c.word, c.lang, 0.6f));
@@ -1068,13 +1104,14 @@ public final class ReviewActivity extends Activity {
 
     /** The sentence with a gap, and its translation as the hint. */
     private LinearLayout sentenceCard(Notebook.Card c, ReviewModes.Cloze z) {
-        page.title.setText(progressTitle());
+        showProgress();
         LinearLayout box = frontBox();
         TextView meta = ui.line(13, ui.sub, Ui.MEDIUM);
         meta.setText(getString(R.string.rm_fill_gap, c.lang.label));
         box.addView(meta);
         TextView t = ui.text(21, ui.text, Ui.REGULAR);
-        t.setText(z.gapped());
+        t.setText(Ui.in(c.lang, z.gapped()));
+        t.setTag("question");
         t.setLineSpacing(0, 1.25f);
         t.setGravity(Gravity.CENTER);
         t.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
@@ -1168,13 +1205,13 @@ public final class ReviewActivity extends Activity {
         in.setSingleLine(true);
         in.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
         in.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_DONE);
-        in.setBackground(ui.outline(ui.bg, ui.line, 12));
+        in.setBackground(ui.outline(ui.bg, ui.fieldLine, 12));
         in.setPadding(ui.dp(12), ui.dp(10), ui.dp(12), ui.dp(10));
         in.setMinHeight(ui.dp(48));
         in.setContentDescription(hint);
         row.addView(in, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         TextView ok = ui.pill(getString(R.string.check), true);
-        LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(48));
+        LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         cp.leftMargin = ui.dp(10);
         row.addView(ok, cp);
         col.addView(row, Page.full());
@@ -1206,6 +1243,7 @@ public final class ReviewActivity extends Activity {
             went[0] = true;
             link.run();
         });
+        if (Feel.screenReader(this)) return col;       // the question (or the verdict) is read first
         in.requestFocus();
         in.postDelayed(() -> {
             android.view.inputmethod.InputMethodManager im = (android.view.inputmethod.InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
@@ -1360,9 +1398,9 @@ public final class ReviewActivity extends Activity {
         LinearLayout content = page.content;
         content.removeAllViews();
         page.scroll.scrollTo(0, 0);                    // the verdict stands at the top
-        Feel.say(content, result);
+        TextView r = null;
         if (result != null) {
-            TextView r = ui.text(16, resultColor, Ui.MEDIUM);
+            r = ui.text(16, resultColor, Ui.MEDIUM);
             r.setText(result);
             r.setGravity(Gravity.CENTER);
             Ui.bidi(r);
@@ -1383,9 +1421,11 @@ public final class ReviewActivity extends Activity {
         sep.setBackgroundColor(ui.line);
         box.addView(sep, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(1)));
         ((LinearLayout.LayoutParams) sep.getLayoutParams()).topMargin = ui.dp(16);
+        View meaning = null;
         for (String line : c.back.split("\n")) {
             TextView t = ui.text(18, ui.text, Ui.REGULAR);
-            t.setText(line);
+            t.setText(ScreenReader.own(line, Profile.translationLang(new Store(this), c.lang)));
+            if (meaning == null) meaning = t;
             t.setGravity(Gravity.CENTER);
             Ui.bidi(t);
             t.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
@@ -1402,7 +1442,7 @@ public final class ReviewActivity extends Activity {
                 sb.append(z.after);
             }
             TextView ex = ui.text(15, ui.sub, Ui.REGULAR);
-            ex.setText(sb);
+            ex.setText(Ui.in(c.lang, sb));
             ex.setLineSpacing(0, 1.2f);
             ex.setGravity(Gravity.CENTER);
             ex.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
@@ -1424,7 +1464,10 @@ public final class ReviewActivity extends Activity {
         picture(c, box, sep, gen);
         content.addView(box, Page.full(ui.dp(8), 0));
         flip(box);
-        if (Speech.has(c.lang)) speak(c);       // said by itself only when there is a voice
+        if (r != null) ScreenReader.verdict(r, result);
+        else ScreenReader.focus(meaning);
+        // said by itself only when there is a voice, and not while a screen reader speaks
+        if (Speech.has(c.lang) && !Feel.screenReader(this)) speak(c);
         if (retype != null) {
             // in the fixed bar above the keyboard: the field never scrolls what was wrong ("Not quite – you typed …")
             // and the card's word out of sight
@@ -1572,8 +1615,7 @@ public final class ReviewActivity extends Activity {
             answer(suggested);
         }));
         col.addView(go, Page.full());
-        LinearLayout other = new LinearLayout(this);
-        other.setGravity(Gravity.CENTER_HORIZONTAL);
+        ViewGroup other = new PracticeActivity.Flow(this, 0, true);       // side by side, or under each other
         if (suggested == Notebook.AGAIN) {
             // after "I don't know": nothing to count as right
             if (!nothingToCount) otherGrade(other, practice ? getString(R.string.review_count_right_extra)
@@ -1588,7 +1630,7 @@ public final class ReviewActivity extends Activity {
     }
 
     /** A small link under Continue that answers the card with another grade. */
-    private void otherGrade(LinearLayout row, String label, int grade) {
+    private void otherGrade(ViewGroup row, String label, int grade) {
         TextView t = ui.text(14, grade == Notebook.AGAIN ? ui.danger : ui.accent, Ui.MEDIUM);
         t.setText(label);
         t.setGravity(Gravity.CENTER);
@@ -1799,7 +1841,7 @@ public final class ReviewActivity extends Activity {
         }
         TextView go = ui.pill(getString(R.string.rv_recap_type), true);
         go.setOnClickListener(Ui.once(v -> startDrill()));
-        b.addView(go, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(48)));
+        b.addView(go, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         ((LinearLayout.LayoutParams) go.getLayoutParams()).topMargin = ui.dp(14);
         TextView note = ui.text(12, ui.sub, Ui.REGULAR);
         note.setText(R.string.rv_recap_note);
@@ -1856,6 +1898,7 @@ public final class ReviewActivity extends Activity {
                     hideKeyboard(content);
                     drillAnswer(c, getString(R.string.rm_now_you_know), ui.sub);
                 }), Page.full(ui.dp(16), 0));
+        ScreenReader.focus(box.findViewWithTag("question"));
     }
 
     /** How the round's word went, the word itself, and Next. */
@@ -1871,11 +1914,10 @@ public final class ReviewActivity extends Activity {
         Ui.bidi(r);
         r.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
         content.addView(r, Page.full(ui.dp(8), ui.dp(4)));
-        Feel.say(content, result + ". " + c.word);
         LinearLayout box = frontBox();
         TextView w = ui.text(28, ui.text, Ui.MEDIUM);
         String a = c.lang == Lang.DE ? ReviewModes.articleOf(c.word, Lexicon.nouns()) : null;
-        w.setText(a != null ? colored(a, c.word) : c.word);
+        w.setText(Ui.in(c.lang, a != null ? colored(a, c.word) : c.word));
         w.setGravity(Gravity.CENTER);
         Ui.bidi(w);
         box.addView(w, Page.full());
@@ -1886,13 +1928,15 @@ public final class ReviewActivity extends Activity {
         m.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
         box.addView(m, Page.full(ui.dp(8), 0));
         content.addView(box, Page.full(ui.dp(8), 0));
-        if (Speech.has(c.lang)) speak(c);
+        ScreenReader.verdict(r, result + ". " + c.word);
+        if (Speech.has(c.lang) && !Feel.screenReader(this)) speak(c);
         TextView next = ui.pill(getString(R.string.next), true);
         next.setOnClickListener(Ui.once(v -> {
             drillAt++;
             drillFront();
         }));
-        page.footer().addView(next, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(52)));
+        next.setMinHeight(ui.dp(52));
+        page.footer().addView(next, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
     }
 
     /** "4 of 5 right" and back to the session's summary. */
@@ -1910,7 +1954,8 @@ public final class ReviewActivity extends Activity {
         content.addView(t, Page.full());
         TextView back = ui.pill(getString(R.string.done), true);
         back.setOnClickListener(Ui.once(v -> empty()));
-        content.addView(back, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(52)));
+        back.setMinHeight(ui.dp(52));
+        content.addView(back, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         ((LinearLayout.LayoutParams) back.getLayoutParams()).topMargin = ui.dp(24);
     }
 
@@ -1935,6 +1980,8 @@ public final class ReviewActivity extends Activity {
                 .putExtra(MainActivity.EXTRA_TEXT, c.word).putExtra(MainActivity.EXTRA_LANG, c.lang.code))));
         // no CLEAR_TOP: a Translate screen under this one would close the review; Back comes back to it
         page.content.addView(help, Page.full(ui.dp(4), ui.dp(10)));
+        undoLine(page.content);
+        ScreenReader.focus(help);
         TextView next = ui.text(16, ui.onAccent, Ui.MEDIUM);
         next.setText(R.string.next);
         next.setGravity(Gravity.CENTER);
@@ -1959,7 +2006,12 @@ public final class ReviewActivity extends Activity {
                 .setInterpolator(new android.view.animation.DecelerateInterpolator()).start();
     }
 
-    /** "Review · 12 left · 2 again": the cards still to answer in this session (the card shown included), and how many of them came back after Again. */
+    private void showProgress() {
+        page.title.setText(progressTitle());
+        setTitle(R.string.review);
+    }
+
+    /** "12 left · 2 again": the cards still to answer in this session (the card shown included), and how many of them came back after Again. */
     private String progressTitle() {
         int again = 0;
         for (Notebook.Card c : queue) if (missed.containsKey(c.key())) again++;
@@ -2000,8 +2052,12 @@ public final class ReviewActivity extends Activity {
     private Last last;
     private ImageButton undoButton;
 
+    /** The same in words, on the page ({@link #undoLine}). */
+    private TextView undoText;
+
     private void noUndo() {
         last = null;
+        if (undoText != null) undoText.setVisibility(View.GONE);
         if (undoButton != null) undoButton.setVisibility(View.GONE);
     }
 

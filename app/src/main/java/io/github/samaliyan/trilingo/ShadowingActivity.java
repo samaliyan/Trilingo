@@ -10,8 +10,6 @@ import android.text.TextPaint;
 import android.text.method.LinkMovementMethod;
 import android.text.style.ClickableSpan;
 import android.text.style.ForegroundColorSpan;
-import android.text.style.StyleSpan;
-import android.text.style.UnderlineSpan;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -476,7 +474,7 @@ public final class ShadowingActivity extends Activity {
             better(at);
             render();
             // TalkBack does not find the result by itself
-            Feel.say(page.content, !r.judged ? understood(r) : getString(R.string.shadow_score, r.percent, verdict(r)) + ". " + described(queue.get(at).text, r));
+            Feel.say(page.content, !r.judged ? understood(r) : getString(R.string.shadow_score, r.percent, verdict(r)) + ". " + described(this, queue.get(at).text, r));
             page.scroll.post(() -> page.scroll.scrollTo(0, 0));
             // From Persian: said first, now heard as it should be (not over TalkBack, which says the result: Play is there)
             if (fromMeaningHere() && !Feel.screenReader(this)) say(false);
@@ -563,6 +561,14 @@ public final class ShadowingActivity extends Activity {
         Store.notebook(this).rightAfterAll(System.currentTimeMillis());
     }
 
+    /** Back in a round with a sentence tried asks first; not on the last one once it is tried: nothing is cut short. */
+    @Override public void onBackPressed() {
+        boolean begun = false;
+        for (boolean t : tried) begun |= t;
+        boolean over = at >= queue.size() || at == queue.size() - 1 && tried[at];
+        LeaveRound.ask(this, ui, loaded && begun && !over, R.string.round_quit_kept, super::onBackPressed);
+    }
+
     @Override protected void onPause() {
         // not when the speech recogniser opens over this screen: a better try may still come
         if (isFinishing()) record();
@@ -614,24 +620,24 @@ public final class ShadowingActivity extends Activity {
         sentence.setLineSpacing(0, 1.25f);
         String meaning = l.meaning(explain);
         if (last != null) {
-            sentence.setText(marked(last));
-            sentence.setMovementMethod(LinkMovementMethod.getInstance());
-            sentence.setHighlightColor(0);
+            mark(ui, sentence, l.text, last, lang, w -> {
+                if (Speech.has(lang)) Speech.speak(this, w, lang, Ui.SLOW_RATE);
+            });
         } else if (first) {
             // From Persian: only the meaning, the sentence comes after the learner's try
-            sentence.setText(meaning);
+            sentence.setText(Ui.in(explain, meaning));
             Ui.bidi(sentence);
         } else if (hidden()) {
             sentence.setText(R.string.shadow_hidden);
             sentence.setTextColor(ui.sub);
             sentence.setTextSize(16);
         } else {
-            sentence.setText(l.text);
+            sentence.setText(Ui.in(lang, l.text));
         }
         card.addView(sentence, Page.full());
         if (!first && meaning != null && !meaning.isEmpty() && (!hidden() || last != null)) {
             TextView m = ui.text(14, ui.sub, Ui.REGULAR);
-            m.setText(meaning);
+            m.setText(Ui.in(explain, meaning));
             Ui.bidi(m);
             card.addView(m, Page.full(ui.dp(6), 0));
         }
@@ -719,16 +725,6 @@ public final class ShadowingActivity extends Activity {
         c.addView(actions, Page.full(0, ui.dp(8)));
     }
 
-    private LinearLayout.LayoutParams gap() {
-        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        p.leftMargin = ui.dp(8);
-        return p;
-    }
-
-    private int close() {
-        return ui.dark ? 0xFFE6B450 : 0xFFA86A00;
-    }
-
     private String verdict(Shadowing.Result r) {
         int[] verdicts = {R.string.shadow_v0, R.string.shadow_v1, R.string.shadow_v2, R.string.shadow_v3};
         return getString(verdicts[Shadowing.band(r.percent)]);
@@ -738,7 +734,7 @@ public final class ShadowingActivity extends Activity {
         return r.heard.isEmpty() ? getString(R.string.shadow_nothing) : getString(R.string.shadow_heard, r.heard);
     }
 
-    /** The score, its verdict, what was heard and the colours' meaning. */
+    /** The score, its verdict, what was heard and the marks' meaning. */
     private void result(LinearLayout c) {
         if (!last.judged) {
             // nothing in the sentence the app can judge ("B2 C1 3a."): what was understood, no score
@@ -748,9 +744,9 @@ public final class ShadowingActivity extends Activity {
             return;
         }
         int band = Shadowing.band(last.percent);
-        TextView score = ui.text(22, band >= 2 ? ui.good : band == 1 ? close() : ui.danger, Ui.MEDIUM);
+        TextView score = ui.text(22, band >= 2 ? ui.good : band == 1 ? ui.almost() : ui.danger, Ui.MEDIUM);
         score.setText(getString(R.string.shadow_score, last.percent, verdict(last)));
-        score.setContentDescription(score.getText() + ". " + described(queue.get(at).text, last));
+        score.setContentDescription(score.getText() + ". " + described(this, queue.get(at).text, last));
         c.addView(score, Page.full(0, ui.dp(4)));
         if (best[at] > last.percent) {
             TextView b = ui.text(13, ui.sub, Ui.REGULAR);
@@ -815,48 +811,55 @@ public final class ShadowingActivity extends Activity {
     }
 
     /**
-     * The words the sentence's colours mark, said in words for TalkBack (which does not see the colours). On the
+     * The words the sentence's marks are on, said in words for TalkBack (which does not see them). On the
      * score, not the sentence: the sentence keeps its taps on the words not said right.
      */
-    private String described(String text, Shadowing.Result r) {
+    static String described(Activity a, String text, Shadowing.Result r) {
         StringBuilder d = new StringBuilder();
         List<String> missed = Shadowing.wordsMarked(text, r.marks, Shadowing.MISSED);
         List<String> close = Shadowing.wordsMarked(text, r.marks, Shadowing.CLOSE);
-        if (!missed.isEmpty()) d.append(' ').append(getString(R.string.shadow_desc_missed, android.text.TextUtils.join(", ", missed)));
-        if (!close.isEmpty()) d.append(' ').append(getString(R.string.shadow_desc_close, android.text.TextUtils.join(", ", close)));
-        if (!r.extra.isEmpty()) d.append(' ').append(getString(R.string.shadow_extra, android.text.TextUtils.join(", ", r.extra))).append('.');
-        else if (missed.isEmpty() && close.isEmpty()) d.append(' ').append(getString(R.string.shadow_desc_all));
+        if (!missed.isEmpty()) d.append(' ').append(a.getString(R.string.shadow_desc_missed, android.text.TextUtils.join(", ", missed)));
+        if (!close.isEmpty()) d.append(' ').append(a.getString(R.string.shadow_desc_close, android.text.TextUtils.join(", ", close)));
+        if (!r.extra.isEmpty()) d.append(' ').append(a.getString(R.string.shadow_extra, android.text.TextUtils.join(", ", r.extra))).append('.');
+        else if (missed.isEmpty() && close.isEmpty()) d.append(' ').append(a.getString(R.string.shadow_desc_all));
         return d.toString().trim();
     }
 
-    /** The sentence with each word in its colour; a word not said right can be tapped to hear it alone. */
-    private CharSequence marked(Shadowing.Result r) {
-        String text = queue.get(at).text;
-        SpannableStringBuilder b = new SpannableStringBuilder(text);
+    /**
+     * Shows a sentence said: a word understood in green, dots under one nearly understood, a line under one that was not.
+     * With {@code tap} (else null) a word with a mark can be tapped, to hear it alone.
+     */
+    static void mark(Ui ui, TextView t, String text, Shadowing.Result r, Lang lang, java.util.function.Consumer<String> tap) {
+        SpannableStringBuilder b = new SpannableStringBuilder(Ui.in(lang, text));
+        List<int[]> marks = new ArrayList<>();
         java.util.regex.Matcher m = Shadowing.MARKED_WORD.matcher(text);
         int i = 0;
         while (m.find() && i < r.marks.length) {
             int mark = r.marks[i++];
             // not scored: left in the text's own colour, neither right nor wrong
             if (mark == Shadowing.SKIPPED) continue;
-            int colour = mark == Shadowing.RIGHT ? ui.good : mark == Shadowing.CLOSE ? close() : ui.danger;
+            int colour = mark == Shadowing.RIGHT ? ui.good : mark == Shadowing.CLOSE ? ui.almost() : ui.danger;
             b.setSpan(new ForegroundColorSpan(colour), m.start(), m.end(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
             if (mark == Shadowing.RIGHT) continue;
+            marks.add(new int[]{m.start(), m.end(), mark});
             String word = m.group();
-            b.setSpan(new StyleSpan(android.graphics.Typeface.BOLD), m.start(), m.end(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-            b.setSpan(new UnderlineSpan(), m.start(), m.end(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-            b.setSpan(new ClickableSpan() {
+            if (tap != null) b.setSpan(new ClickableSpan() {
                 @Override public void onClick(View v) {
-                    if (Speech.has(lang)) Speech.speak(ShadowingActivity.this, word, lang, Ui.SLOW_RATE);
+                    tap.accept(word);
                 }
 
                 @Override public void updateDrawState(TextPaint ds) {
                     ds.setColor(colour);
-                    ds.setUnderlineText(true);
                 }
             }, m.start(), m.end(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         }
-        return b;
+        t.setText(b, TextView.BufferType.SPANNABLE);
+        if (tap != null) {
+            t.setMovementMethod(LinkMovementMethod.getInstance());
+            t.setHighlightColor(0);
+        }
+        TextMarks said = TextMarks.said(t, ui);
+        for (int[] w : marks) said.word(w[0], w[1], w[2] == Shadowing.CLOSE);
     }
 
     /**
@@ -885,7 +888,7 @@ public final class ShadowingActivity extends Activity {
             n.setText(getString(R.string.shadow_well, well, count));
             c.addView(n, Page.full(0, ui.dp(16)));
         }
-        LinearLayout row = new LinearLayout(this);
+        PracticeActivity.Flow row = new PracticeActivity.Flow(this, ui.dp(8));
         if (pool.size() > 1) {
             // a situation is said again in its order; otherwise eight other sentences
             TextView more = ui.pill(getString(situationName != null ? R.string.again : R.string.drill_more), true);
@@ -897,7 +900,7 @@ public final class ShadowingActivity extends Activity {
         }
         TextView close = ui.pill(getString(R.string.done), pool.size() <= 1);
         close.setOnClickListener(v -> finish());
-        row.addView(close, pool.size() > 1 ? gap() : new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        row.addView(close);
         c.addView(row, Page.full());
     }
 }

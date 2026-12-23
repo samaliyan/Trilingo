@@ -165,10 +165,20 @@ public final class WidgetProvider extends AppWidgetProvider {
     private static void update(Context c, AppWidgetManager m, int id) {
         try {
             if (Build.VERSION.SDK_INT >= 31) {
-                // Android 12+: one layout per size; the launcher picks the one that fits, also while resizing.
+                // Android 12+: one layout per size; the launcher picks the one that fits, also while resizing. As many rows
+                // as fit come first; where there is room left the buttons and the rows are 48 dp, the size easy to tap.
+                // (16 layouts are the most Android takes)
                 Map<SizeF, RemoteViews> map = new ArrayMap<>();
-                map.put(new SizeF(150, 40), flat(c));
-                for (int rows = 0; rows <= MAX_ROWS; rows++) map.put(new SizeF(150, rows == 0 ? 60 : 64 + rows * ROW_DP), views(c, rows));
+                RemoteViews low = flat(c);
+                map.put(new SizeF(150, 40), low);
+                map.put(new SizeF(WIDE_DP, 40), roomy(low, false));
+                for (int rows = 0; rows <= MAX_ROWS; rows++) {
+                    RemoteViews v = views(c, rows);
+                    int h = rows == 0 ? 60 : 64 + rows * ROW_DP;
+                    map.put(new SizeF(150, h), v);
+                    map.put(new SizeF(WIDE_DP, h), roomy(v, false));
+                    if (rows > 0) map.put(new SizeF(WIDE_DP, 64 + rows * TALL_ROW_DP), roomy(v, true));
+                }
                 m.updateAppWidget(id, new RemoteViews(map));
                 return;
             }
@@ -182,6 +192,22 @@ public final class WidgetProvider extends AppWidgetProvider {
         } catch (RuntimeException e) {
             // A launcher that rejects an update must not crash the app; the next change will try again.
         }
+    }
+
+    /** From this width on the search bar keeps its room beside buttons 48 dp wide. */
+    private static final int WIDE_DP = 262, TALL_ROW_DP = 48;
+
+    /** {@code v} with buttons 48 dp wide (44 in the layout), {@code rows}: and rows 48 dp high (40 in the layout). */
+    @android.annotation.TargetApi(31)
+    private static RemoteViews roomy(RemoteViews v, boolean rows) {
+        RemoteViews r = new RemoteViews(v);
+        int dip = android.util.TypedValue.COMPLEX_UNIT_DIP;
+        for (int b : new int[]{R.id.btn_voice, R.id.btn_review, R.id.btn_scan}) r.setViewLayoutWidth(b, 48, dip);
+        if (rows) {
+            r.setViewLayoutHeight(R.id.row0, TALL_ROW_DP, dip);
+            for (int row : ROWS) r.setViewLayoutHeight(row, TALL_ROW_DP, dip);
+        }
+        return r;
     }
 
     static RemoteViews views(Context c, int rows) {

@@ -107,7 +107,7 @@
         <item quantity="one">%1$d more sentence</item>
         <item quantity="other">%1$d more sentences</item>
     </plurals>
-    <string name="reader">Read</string>
+    <string name="reader">Reader</string>
     <string name="shadow_title">Shadowing</string>
     <string name="shadow_task">Listen, then say the sentence just like the voice: same speed, same melody.</string>
     <string name="shadow_again">Try again</string>
@@ -127,7 +127,7 @@
     <string name="heard_no_server">The speech recognition did not answer. Try again in a moment.</string>
     <string name="heard_no_audio">The microphone could not be used. Perhaps another app is recording.</string>
     <string name="shadow_nothing">Nothing was understood. Speak a little louder, close to the phone.</string>
-    <string name="shadow_legend">Green: understood · amber: nearly · red: not understood. Tap a red or amber word to hear it slowly.</string>
+    <string name="shadow_legend">Dots: nearly understood · a line: not understood. Tap a marked word to hear it slowly.</string>
     <string name="shadow_no_recognizer">Speech recognition is not available on this phone, so your speech cannot be scored. You can still listen and repeat.</string>
     <string name="shadow_average">Your average: %1$d%%</string>
     <string name="shadow_well">%1$d of %2$d sentences said well</string>
@@ -138,9 +138,8 @@
     <string name="shadow_desc_missed">Not understood: %1$s.</string>
     <string name="shadow_desc_close">Nearly: %1$s.</string>
     <string name="shadow_desc_all">Every word understood.</string>
-    <string name="reader_tile">Read your own texts</string>
-    <string name="reader_tile_note">An article, a web page, a book (EPUB, PDF): new words in blue, a tap for the meaning</string>
-    <string name="reader_intro">Read anything in German or English. New words are blue, words you are learning are yellow; tap a word for its meaning, save it, or mark it as known.</string>
+    <string name="reader_tile">Reader</string>
+    <string name="reader_intro">Read anything in German or English. New words have a line under them, words you are learning have dots under them. Tap a word for its meaning, save it, or mark it as known.</string>
     <string name="reader_paste">Paste text</string>
     <string name="reader_paste_hint">Paste or type a text</string>
     <string name="reader_link">Open a link</string>
@@ -168,8 +167,8 @@
     <string name="reader_link_too_big">This is too large to open from a link. Download it, then open it here as a file.</string>
     <string name="reader_too_short">The text is too short.</string>
     <string name="reader_no_space">There is not enough free storage on the phone to keep this text. Free some space, then open it again.</string>
-    <string name="reader_full_title">The reader is full</string>
-    <string name="reader_full">The reader keeps %1$d texts. To make room for the new one, the text opened longest ago goes, with its page: \"%2$s\", page %3$d of %4$d.\n\nYou can also remove another text from the list yourself, or save a backup first.</string>
+    <string name="reader_full_title">The Reader is full</string>
+    <string name="reader_full">The Reader keeps %1$d texts. To make room for the new one, the text opened longest ago goes, with its page: \"%2$s\", page %3$d of %4$d.\n\nYou can also remove another text from the list yourself, or save a backup first.</string>
     <string name="reader_full_go">Remove it and open</string>
     <string name="reader_language">Only German and English texts can be read here.</string>
     <string name="reader_known">You know %1$d%% of the words</string>
@@ -183,7 +182,10 @@
     <string name="reader_legend_known">known</string>
     <string name="reader_legend_new">new</string>
     <string name="reader_legend_learning">learning</string>
-    <string name="reader_all_known">I know all %1$d blue words here</string>
+    <plurals name="reader_all_known">
+        <item quantity="one">I know the new word here</item>
+        <item quantity="other">I know all %d new words here</item>
+    </plurals>
     <string name="reader_previous">Previous</string>
     <string name="reader_next">Next page</string>
     <plurals name="reader_marked">
@@ -331,7 +333,7 @@
     <string name="report_problem_hint">Opens GitHub in your browser with only the version of the app and of Android filled in. To send it you need a free GitHub account, and everyone can read it.</string>
     <string name="privacy">Where your texts go</string>
     <string name="privacy_hint">What is sent over the internet, to whom and when</string>
-    <string name="privacy_intro">Your saved words, history, progress and reader texts are kept on this phone. There is no account, no advertising and no analytics. To translate and to look things up, the app sends these over the internet:</string>
+    <string name="privacy_intro">Your saved words, history, progress and Reader texts are kept on this phone, and so is the last text you wrote or pasted in Check a sentence, Words from a text and Explain a letter, until you clear it. There is no account, no advertising and no analytics. To translate and to look things up, the app sends these over the internet:</string>
     <string name="privacy_translate">Text you translate → Google or MyMemory</string>
     <string name="privacy_translate_text">What you type, say, scan, share, select in another app or open with the bubble goes to Google Translate. It goes to MyMemory if you choose that service, or when Google has not answered after a few seconds or asks for a break. A long text is sent whole, part by part. While you type, a short pause is enough, and the first suggestion is looked up too. Words and sentences you tap in a text are sent in the same way.\n\nSaved words without a meaning, such as an imported list, are looked up there by the app itself.</string>
     <string name="privacy_word">The word → dictionaries and picture sites</string>
@@ -342,12 +344,12 @@
     <string name="privacy_speak_text">When you speak, the speech recogniser of your phone listens, usually Google\'s app. It may send your voice to its maker. Trilingo gets only the text. With \"My voice\" the app itself records you: this recording stays on the phone.\n\nWords read aloud go to your phone\'s text-to-speech service, usually also Google\'s, which may use the internet for some voices.</string>
     <string name="privacy_scan">Scan text and offline translation → stay on the phone</string>
     <string name="privacy_scan_text">Pictures are read on the phone by Google ML Kit; only the text you then translate is sent. Offline translation also works on the phone. ML Kit may send Google technical data about itself, and the offline language files are downloaded from Google when you ask for them.</string>
-    <string name="privacy_reader">The reader → the page\'s own site</string>
+    <string name="privacy_reader">The Reader → the page\'s own site</string>
     <string name="privacy_reader_text">A web page you open is loaded from its site. Books and files you open stay on the phone.</string>
     <string name="privacy_update">Updates and problems → GitHub</string>
     <string name="privacy_update_text">GitHub is asked whether there is a new version; you can turn this off under Updates. \"Report a problem\" opens GitHub in your browser, and nothing is sent until you send it there. Everyone can read what you write there.</string>
     <string name="privacy_backup">Backups → where you put them</string>
-    <string name="privacy_backup_text">A backup file goes only to the place you choose. If Android\'s own backup is on, Android also copies the app\'s data to your Google account; you can turn that off in the phone\'s settings.</string>
+    <string name="privacy_backup_text">A backup file goes only to the place you choose. If Android\'s own backup is on, Android also copies the app\'s data to your Google account, but not the last letter in Explain a letter and the last text in Words from a text; you can turn that off in the phone\'s settings.</string>
     <string name="privacy_tip">For something private, such as a letter from a doctor: download \"Translate without internet\" first, then turn the internet off while you translate. Nothing is sent then. Clear the text before you turn the internet on again. In your recent words, a text of more than three words stays as your phone translated it: it is sent only if you tap \"translate it online\" there.</string>
     <string name="privacy_all">The full list with all addresses</string>
     <string name="no_browser">No browser found</string>
@@ -556,7 +558,7 @@
     <string name="dialogue_summary_count">%1$d of your %2$d lines scored</string>
     <string name="dialogue_summary_said">You said all your lines. Well done!</string>
     <string name="dialogue_weak">Say these again:</string>
-    <string name="dialogue_legend">Green: understood · amber: nearly · red: not understood. “Hear it slowly” says the line again.</string>
+    <string name="dialogue_legend">Dots: nearly understood · a line: not understood. “Hear it slowly” says the line again.</string>
     <string name="dialogue_play_again">Play again</string>
     <string name="dialogue_from_phrases">Practise it as a conversation</string>
     <string name="sounds_title">Sound pairs</string>
@@ -738,7 +740,7 @@
     <string name="saved_empty_hint">Tap the star next to a word to save it here.</string>
     <string name="folder_empty">No words in “%1$s” yet</string>
     <string name="no_folder_empty">Every saved word is in a folder</string>
-    <string name="folder_empty_hint">In All, long press a word to select it (and more), then choose Move to folder. Or choose this folder when you save a word.</string>
+    <string name="folder_empty_hint">In All, tap Select, tap the words, then choose Move to folder. Or choose this folder when you save a word.</string>
     <string name="no_meaning_yet">No meaning yet</string>
     <string name="status_new">New</string>
     <string name="status_due">Due now</string>
@@ -766,6 +768,10 @@
     </plurals>
     <string name="select_word">Select</string>
     <string name="unselect_word">Unselect</string>
+    <!-- 2.10: Saved words: selecting without a long press, and what a search leaves out of view -->
+    <string name="select_words_desc">Select words</string>
+    <string name="select_words_tip">Tap words to select them</string>
+    <string name="selected_hidden">%1$d not on this list</string>
     <plurals name="removed_n">
         <item quantity="one">%d word removed</item>
         <item quantity="other">%d words removed</item>
@@ -776,6 +782,17 @@
     </plurals>
     <string name="export_anki">Export for Anki</string>
     <string name="export_failed">Could not export</string>
+
+    <!-- "To do today" on the first page (2.10) -->
+    <string name="today_card">To do today</string>
+    <string name="today_card_invite">Learn your first %1$s words</string>
+    <string name="today_card_lesson">Learn today\'s lesson</string>
+    <string name="today_card_go_on">Go on with today\'s lesson</string>
+    <string name="today_card_class">Go on with Lektion %1$d of My class</string>
+    <string name="today_card_done">All done for today. Well done!</string>
+    <string name="today_card_step_lesson">Lesson</string>
+    <string name="today_card_setting">To do today, on the first page</string>
+    <string name="today_card_hint">Shows on Translate what comes next: words to review, today\'s lesson, your class</string>
 
     <!-- Practice tab and the end of a review (1.95) -->
     <string name="hub_today">Today</string>
@@ -801,11 +818,10 @@
     <string name="review_continue_n">Continue · %1$d more due</string>
     <string name="review_stop">Stop for now</string>
     <string name="review_first_try">%1$d of %2$d right the first time</string>
-    <string name="review_left">Review · %1$d left</string>
-    <string name="review_left_again">Review · %1$d left · %2$d again</string>
+    <string name="review_left">%1$d left</string>
+    <string name="review_left_again">%1$d left · %2$d again</string>
     <string name="hub_listen_speak">Listening and speaking</string>
     <string name="hub_read_write">Reading and writing</string>
-    <string name="hub_tools">Tools</string>
     <string name="hub_review_all">Review all words · %1$d</string>
     <string name="hub_mistakes_none">Nothing to fix right now.</string>
     <string name="tile_listen_write_note">Hear it, write it down.</string>
@@ -817,6 +833,9 @@
     <string name="tile_order_note">Put the words of a sentence in order.</string>
     <string name="tile_writing_note">Exam tasks: emails, letters, opinions.</string>
     <string name="tile_check_note">Write a sentence, get it checked.</string>
+    <string name="tile_reader_note">Your own texts, web pages and books: tap a word.</string>
+    <string name="tile_phrases_note">Ready sentences for the doctor, offices, a flat, a job.</string>
+    <string name="tile_letter_note">Sender, deadlines and what to do, on your phone.</string>
     <string name="tile_drills_note">Mixed questions at your level (%1$s).</string>
     <string name="tile_reference_note">All grammar lessons, with search.</string>
     <string name="tile_plurals_note">das Haus → die Häuser, with the rule.</string>
@@ -844,6 +863,8 @@
     <string name="review_how">How well did you know it?</string>
     <string name="review_how_meaning">And the meaning – how well did you know it?</string>
     <string name="review_undo">Undo the last answer</string>
+    <string name="review_undo_line">Undo: %1$s – %2$s</string>
+    <string name="review_undo_grade">Undo: %1$s</string>
     <string name="review_undone">The last answer is undone</string>
     <string name="review_extra_note">Extra practice: the next review stays on its day</string>
     <string name="again">Again</string>
@@ -896,6 +917,7 @@
     <string name="check_hint">Write a sentence…</string>
     <string name="check">Check</string>
     <string name="check_in">Check %1$s</string>
+    <string name="check_busy_now">Checking your text…</string>
     <string name="check_ok">No mistakes found.</string>
     <string name="sentence_check_failed">Could not check the sentence. Check the internet connection.</string>
     <plurals name="mistakes_found">
@@ -1023,8 +1045,9 @@
     <string name="select_none">Select none</string>
     <string name="times_n">×%1$d</string>
     <string name="text_words_cut">A long text: these are the words of its first %1$,d letters. The Reader takes it whole.</string>
-    <string name="text_words_tip">The most useful words are ticked. Tap a word to tick it or not; long press to open it.</string>
-    <string name="text_words_tip_none">Tap a word to tick it; long press to open it.</string>
+    <string name="text_words_tip">The most useful words are ticked. Tap a word to tick it or not; the arrow opens it.</string>
+    <string name="text_words_tip_none">Tap a word to tick it; the arrow opens it.</string>
+    <string name="text_words_open">Open %1$s</string>
     <string name="choose_words">Choose words to save</string>
     <plurals name="save_n_words">
         <item quantity="one">Save %d word</item>
@@ -1068,14 +1091,14 @@
     <string name="haptics_hint">A short vibration on right and wrong answers</string>
     <string name="section_backup">Backup</string>
     <string name="backup_now">Back up now</string>
-    <string name="backup_hint">Saved words, review progress, recent words, the learning plan, grammar, stories, the reader\'s known words and texts, and settings, in one file</string>
+    <string name="backup_hint">Saved words, review progress, recent words, the learning plan, grammar, stories, the Reader\'s known words and texts, and settings, in one file</string>
     <string name="backup_failed">Could not save the backup. Check the free storage, or choose another place.</string>
     <plurals name="backup_done">
         <item quantity="one">Backup saved (%d word)</item>
         <item quantity="other">Backup saved (%d words)</item>
     </plurals>
     <string name="backup_left_title">Backup saved, without some texts</string>
-    <string name="backup_left">All your words and your progress are in the backup. These texts of the reader are not, because there was no room for them:\n%1$s\n\nKeep their files: on another phone you can open them again.</string>
+    <string name="backup_left">All your words and your progress are in the backup. These texts of the Reader are not, because there was no room for them:\n%1$s\n\nKeep their files: on another phone you can open them again.</string>
     <string name="restore">Restore a backup</string>
     <string name="restore_hint">Adds the words and the progress of a backup file. Nothing on this phone is deleted, and the settings you chose here stay.</string>
     <string name="restore_failed">Could not open the file picker</string>
@@ -1085,14 +1108,14 @@
     <string name="restore_too_big">This file is too big to be a Trilingo backup (more than 30 MB).</string>
     <string name="restore_no_memory">There is not enough free memory to read this backup. Close other apps and try again.</string>
     <string name="restore_unreadable">Could not read this file. If it is in a cloud folder, check the connection and try again.</string>
-    <string name="restore_confirm">Backup from %1$s: %2$d saved words and %3$d recent words, with the learning plan, grammar, stories and the reader\'s known words and texts. They are added to what you have now: nothing on this phone is lost, and the settings you chose here stay.</string>
-    <string name="restore_no_texts">This phone has too little free memory for the books and texts of the reader. They are left out; everything else is restored.</string>
+    <string name="restore_confirm">Backup from %1$s: %2$d saved words and %3$d recent words, with the learning plan, grammar, stories and the Reader\'s known words and texts. They are added to what you have now: nothing on this phone is lost, and the settings you chose here stay.</string>
+    <string name="restore_no_texts">This phone has too little free memory for the books and texts of the Reader. They are left out; everything else is restored.</string>
     <string name="restore_newer_app">It was made by a newer version of Trilingo (%1$s). Anything only that version knows is left out: update the app first to get everything.</string>
     <string name="restore_no_recent">The recent words are left out, because \"Save looked-up words\" is off on this phone.</string>
     <string name="restore_left_title">Some texts were not restored</string>
-    <string name="restore_left">These texts of the reader were not in the backup, or there was no room for them:\n%1$s\n\nYou can open their files again in the reader.</string>
+    <string name="restore_left">These texts of the Reader were not in the backup, or there was no room for them:\n%1$s\n\nYou can open their files again in the Reader.</string>
     <string name="restore_short">Restore</string>
-    <string name="restore_reader_failed">The reader\'s part of this backup could not be restored. Everything else was.</string>
+    <string name="restore_reader_failed">The Reader\'s part of this backup could not be restored. Everything else was.</string>
     <string name="auto_backup">Automatic backup</string>
     <string name="auto_backup_off">Off</string>
     <string name="auto_backup_weekly">Weekly</string>
@@ -1102,7 +1125,7 @@
     <string name="auto_backup_moved_message">Automatic backup was on (%1$s), but its folder does not come along to this phone. Until you choose a folder here, no new backups are made.</string>
     <string name="auto_backup_choose">Choose a folder</string>
     <string name="auto_backup_slow">The folder does not answer yet. The backup goes on in the background.</string>
-    <string name="auto_backup_left">Without these texts of the reader (no room): %1$s</string>
+    <string name="auto_backup_left">Without these texts of the Reader (no room): %1$s</string>
     <string name="auto_backup_last">Last automatic backup: %1$s</string>
     <string name="auto_backup_never">No automatic backup yet</string>
     <string name="auto_backup_failed">Last backup failed — choose the folder again</string>
@@ -1124,9 +1147,9 @@
     <string name="data_recent_words">your recent words</string>
     <string name="data_course">your learning plan</string>
     <string name="data_grammar">your grammar progress</string>
-    <string name="data_reader_texts">the list of texts in the reader</string>
+    <string name="data_reader_texts">the list of texts in the Reader</string>
     <string name="data_writing">your writing drafts</string>
-    <string name="data_reader_known">the words you marked as known in the reader</string>
+    <string name="data_reader_known">the words you marked as known in the Reader</string>
     <string name="data_other">some of your data</string>
     <plurals name="restored_n">
         <item quantity="one">Restored. %d new word added.</item>
@@ -1179,7 +1202,7 @@
     <string name="scan_saved">Saved “%1$s”</string>
     <string name="scan_languages_note">Reads English and German text (Latin letters). Works with screenshots too: share one or more pictures to “Scan text”.</string>
     <string name="scan_tap_or_drag">Tap a word to translate it. To choose lines, hold your finger on one and draw over the others.</string>
-    <string name="scan_legend">Orange: above your level (%1$s) · Green: saved</string>
+    <string name="scan_legend">Orange, with a thick line below: above your level (%1$s) · Green, with a thick frame: saved</string>
     <string name="scan_rotate">Turn photo</string>
     <string name="scan_the_text">The text · %1$s</string>
     <string name="scan_text_desc">The text read from the photo. You can correct it</string>
@@ -1281,8 +1304,8 @@
     <string name="learn_step_grammar">Grammar: \u2068%1$s\u2069</string>
     <string name="learn_step_review">Review · words: %1$d · grammar: %2$d</string>
     <string name="learn_step_review_done">Review</string>
-    <string name="learn_step_weak">Weak spots · words: %1$d</string>
-    <string name="learn_step_weak_done">Weak spots</string>
+    <string name="learn_step_weak">My mistakes · words: %1$d</string>
+    <string name="learn_step_weak_done">My mistakes</string>
     <string name="learn_step_done">done</string>
     <string name="learn_step_todo">to do</string>
     <string name="learn_start">Start</string>
@@ -1307,6 +1330,8 @@
     <string name="learn_level_progress">%1$d of %2$d words of this level met</string>
     <string name="learn_units_done">%1$d earlier steps</string>
     <string name="learn_units_more">%1$d more steps in this level</string>
+    <string name="learn_units_done_hide">Hide the earlier steps</string>
+    <string name="learn_units_more_hide">Hide the steps further on</string>
     <string name="learn_unit">Unit %1$d</string>
     <string name="learn_unit_theme">Unit %1$d · %2$s</string>
     <string name="learn_unit_count">%1$d/%2$d</string>
@@ -1317,8 +1342,8 @@
     <string name="learn_g_todo">Not started</string>
     <string name="learn_g_done">Done</string>
     <string name="learn_g_mastered">Mastered</string>
-    <string name="learn_weak_spots">Your weak spots</string>
-    <string name="learn_weak_words">Weak words (%1$d)</string>
+    <string name="learn_weak_spots">My mistakes</string>
+    <string name="learn_weak_words">Words to get right (%1$d)</string>
     <string name="learn_weak_none">No mistakes yet. They show up here, with what went wrong.</string>
     <string name="learn_progress_note">Streak, weeks, words learned.</string>
     <string name="learn_title_drill">Practice</string>
@@ -1346,6 +1371,8 @@
     <string name="learn_skill_speaking">saying it</string>
     <string name="learn_quit_question">Stop this lesson? Your answers so far are kept.</string>
     <string name="learn_quit">Stop</string>
+    <string name="round_quit_kept">Stop this round? Your answers so far are kept.</string>
+    <string name="round_quit_lost">Stop this round? Next time it starts again from the first question.</string>
     <string name="learn_keep_going">Keep going</string>
     <string name="learn_new_word">New word</string>
     <string name="learn_ask_meaning">What does it mean?</string>
@@ -1563,7 +1590,6 @@
         <item quantity="one">%2$s · %1$d mistake</item>
         <item quantity="other">%2$s · %1$d mistakes</item>
     </plurals>
-    <string name="mx_word_desc">%1$s, %2$s</string>
     <string name="mx_word_remove">Take %1$s off the list</string>
     <string name="mx_words_more">and %1$d more</string>
     <string name="mx_words_empty">No word mistakes yet</string>
@@ -1620,8 +1646,6 @@
     <string name="saved_word">Saved</string>
     <string name="saved_to">Saved to “%1$s”</string>
     <string name="open_translate">Open in Translate</string>
-    <string name="hub_phrases_note">Ready sentences for the doctor, offices, the bank, a flat, a job</string>
-    <string name="hub_letter_note">Sender, deadlines and what to do, explained on your phone</string>
     <string name="stories">Stories</string>
     <string name="stories_intro">Stories in %1$s, your level first, some told in a series. Tap a word for its meaning; ▶ reads the story aloud. Questions after each part check you understood.</string>
     <string name="stories_none">No stories here.</string>
@@ -1688,7 +1712,10 @@
     <string name="letter_hint">The text of the letter</string>
     <string name="letter_explain">Explain</string>
     <string name="letter_explain_scan">Explain this letter</string>
-    <string name="paste_empty">Nothing to paste.</string>
+    <string name="letter_kept">The last letter stays here until you tap Clear: only on this phone, not in a backup.</string>
+    <string name="letter_cleared">Letter cleared</string>
+    <!-- said by a screen reader when the explanation is there -->
+    <string name="letter_said">The letter is explained. Dates and deadlines: %1$d.</string>
     <string name="letter_nothing">Nothing found to explain. Is this a German letter?</string>
     <string name="letter_from">From</string>
     <string name="letter_kind">What it is</string>

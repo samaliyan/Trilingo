@@ -17,8 +17,8 @@ and choosing "English to Persian" or "German to English" every time.
 - **Voice search** — say a word you heard but cannot spell.
 - **Saved words and review** — star words into folders, review them with spaced repetition (FSRS) as flashcards,
   the other way round, by typing, by ear or in a sentence; export to Anki, and import word lists (CSV, tab-separated or Anki files).
-- **Reader** — paste a text, open a web page or a book (EPUB, PDF, TXT): new words in blue, words being learned in
-  yellow, how much of it you know, a tap for the meaning.
+- **Reader** — paste a text, open a web page or a book (EPUB, PDF, TXT): new words underlined, words being
+  learned dotted, how much of it you know, a tap for the meaning.
 - **Scan text** — photo or shared picture → tap any word to translate it (text recognition on the phone).
 - **Check a sentence** and **grammar exercises** — practice questions, "find the mistake", five at a time with new sets on demand.
 - **Conversations** — 44 everyday conversations at levels A1, A2 and B1 (doctor and dentist, pharmacy, offices, bank, flat, work, shops, café and restaurant, bus, train and taxi, hotel, post office, an emergency call, school and nursery, neighbours and friends…): listen to one, then play a role and say your lines, scored word by word.
@@ -61,7 +61,8 @@ review, the word of the day). The app says the same in *Settings → Where your 
   you choose one, is synced by its own app);
 - in Android's own backup to your Google account, if it is turned on on the phone: Android may then copy the
   app's data there and bring it back on a new phone. You turn this on or off in the phone's settings (Backup,
-  under Google or System).
+  under Google or System). The last letter in *Explain a letter* and the last text in *Words from a text* are left
+  out of it, and out of the backup file: they stay on the phone until you clear them.
 
 What leaves the phone, and to whom:
 

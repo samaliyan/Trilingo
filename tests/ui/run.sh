@@ -169,6 +169,12 @@ net_alive() {
   for t in iptables ip6tables; do for p in tcp udp; do adb shell "su 0 $t -D OUTPUT -p $p --dport 443 -j DROP" > /dev/null 2>&1; done; done
   DEAD=""; sleep 2
 }
+# 2.10: Back in a round with an answer given: it asks, and Stop leaves
+stop_round() {
+  back
+  expect "asked before the round is left" "^Stop this round\? (Your answers so far are kept|Next time it starts again from the first question)\.$"
+  tap "Stop" "(?i)^stop$"
+}
 clear_field() { tap "Clear" > /dev/null || true; }
 # pass_intro → past the introduction with its questions as they are (German, A1, Persian): Next on the questions (more
 # than once where they do not fit on one screen), then Skip. Builds before 2.09 have Skip on their first page; without an
@@ -786,7 +792,7 @@ for i in $(seq 1 6); do
   [ -n "$(nfind play "^Play the sentence$")" ] && { log "ok: a listening question"; break; }
   adb shell input swipe 540 1100 540 650 400; sleep 0.5
 done
-back                     # practice
+stop_round               # practice
 scroll_to "related lessons" "(?i)^related lessons$"
 back                     # whole lesson
 tap "Back to path"
@@ -890,7 +896,7 @@ shot 03q4_placement_question 1
 tap "I don't know yet" "^I don't know yet$"       # goes on to the next question by itself
 sleep 1
 expect "second placement question" "^Question 2$"
-back
+stop_round
 sleep 1
 expect "the test can go on" "^Continue the test$"
 expect "or start again" "^Start again$"
@@ -977,7 +983,6 @@ tap "More"
 sleep 1
 shot 03q8_grammar_menu 1
 expect "menu: Find my level" "^Find my level$"
-expect "menu: My mistakes" "^My mistakes$"
 back                     # menu
 scroll_top
 tap "English grammar"
@@ -1250,8 +1255,8 @@ open_app
 open_app
 back
 tab Practice
-scroll_to "Read your own texts" "^Read your own texts$"
-tap "Read your own texts" "^Read your own texts$"
+scroll_to "Reader" "^Reader$"
+tap "Reader" "^Reader$"
 wait_for "reader" "^Paste text$" 10
 shot 03z10b_reader_home 1
 tap "Paste text" "^Paste text$"
@@ -1261,17 +1266,17 @@ if keyboard_up 1; then back; fi
 tap "Read" "^READ$|^Read$"
 wait_for "known share" "^You know [0-9]+% of the words$" 20
 shot 03z10c_reader_text 1
-if [ -n "$(nfind "all blue" "^I know all [0-9]+ blue words here$")" ]; then
-  tap "all blue" "^I know all [0-9]+ blue words here$"
+if [ -n "$(nfind "all blue" "^I know (all [0-9]+ new words|the new word) here$")" ]; then
+  tap "all blue" "^I know (all [0-9]+ new words|the new word) here$"
   t0=$SECONDS
   # 2.09: one slip is taken back. The bar is there for 8 seconds only: a slow emulator may miss it, so it is found and tapped with one look
   p=$(nfind "Undo" "^Undo$")
   if [ -n "$p" ]; then
     adb shell input tap $p
-    if [ $((SECONDS - t0)) -lt 7 ]; then wait_for "the words are new again" "^I know all [0-9]+ blue words here$" 5
+    if [ $((SECONDS - t0)) -lt 7 ]; then wait_for "the words are new again" "^I know (all [0-9]+ new words|the new word) here$" 5
     else log "(Undo was tapped too late to be sure of it)"; fi
   else log "(the Undo bar was gone before it was found)"; fi
-  if [ -n "$(nfind "all blue" "^I know all [0-9]+ blue words here$")" ]; then tap "all blue" "^I know all [0-9]+ blue words here$"; sleep 1; fi
+  if [ -n "$(nfind "all blue" "^I know (all [0-9]+ new words|the new word) here$")" ]; then tap "all blue" "^I know (all [0-9]+ new words|the new word) here$"; sleep 1; fi
   wait_for "all known" "^You know 100% of the words$" 5
 fi
 # 2.09: a tap on one part of a separated verb shows the whole verb ("Sara " is about 40 dp wide, "ruft" about 30)
@@ -1579,7 +1584,7 @@ tap "Skip" "^Skip$"
 sleep 1
 expect "skipped: not quite" "^Not quite\.$"
 expect "next sentence" "^Next$"
-back
+stop_round
 scroll_to "Phrases" "^Phrases$"
 tap "Phrases" "^Phrases$"
 wait_for "a situation" "^پیش پزشک$" 20
@@ -1614,6 +1619,18 @@ scroll_to "a deadline without its year" "^Deadline: 20\.03\.20[0-9][0-9]$"
 scroll_to "the year is the app's" "^The letter gives no year\. Check that 20[0-9][0-9] is right\.$"
 shot 03z14g_letter 1
 back
+# 2.10: the letter is still there after Back; Clear empties the page, with Undo
+scroll_to "Explain a letter" "^Explain a letter$"
+tap "Explain a letter again" "^Explain a letter$"
+wait_for "the letter is kept" ".*Jobcenter Einladung.*" 10
+keyboard_up 1 && back
+scroll_to "Clear" "^Clear$"
+tap "Clear" "^Clear$"
+p=$(nfind "Undo" "^Undo$")
+if [ -n "$p" ]; then adb shell input tap $p; wait_for "the letter is back" ".*Jobcenter Einladung.*" 5
+else log "(the Undo bar was gone before it was found)"; fi
+shot 03z14g2_letter_kept 0.5
+back
 scroll_top
 scroll_to "Plurals" "^Plurals$"
 tap "Plurals" "^Plurals$"
@@ -1625,7 +1642,7 @@ sleep 1
 expect "shown: not quite" "^Not quite\.$"
 expect "plural shown" "^die .+$"
 expect "next noun" "^Next$"
-back
+stop_round
 fi  # part drills
 
 if part learn; then
@@ -1643,7 +1660,7 @@ expect_not "no separate grammar section" "^Grammar of your level$"
 # --- one course end
 shot 03z15b_learn 1
 # the weak spots show once there are mistakes (My mistakes is in the Practice tab all the time)
-if scroll_to "weak spots" "^Your weak spots$" quiet; then shot 03z15b2_learn_weak 1; else log "(no weak words yet: no weak spots row)"; fi
+if scroll_to "weak spots" "^My mistakes$" quiet; then shot 03z15b2_learn_weak 1; else log "(no weak words yet: no weak spots row)"; fi
 open_app
 back
 tab Learn
@@ -1655,10 +1672,10 @@ shot 03z15c_lesson 1
 if [ -n "$(nfind "Got it" "^Got it$")" ]; then
   tap "Got it" "^Got it$"
   wait_for "next exercise" "^2 / \d+$" 10
-fi
-back
-wait_for "stop question" "^Stop this lesson\? Your answers so far are kept\.$" 5
-tap "Stop" "(?i)^stop$"
+  back
+  wait_for "stop question" "^Stop this (lesson|round)\? Your answers so far are kept\.$" 5
+  tap "Stop" "(?i)^stop$"
+else back; fi               # 2.10: nothing answered, nothing asked
 wait_for "learn home again" "^Today's lesson$" 10
 scroll_to "a word met" "^[1-9][0-9]* of [0-9]+ words of this level met$" && log "ok: sees 'a word met'"   # below today's steps
 # 2.04: the word met is gone from today's new words, and the plan goes on with the next ones (nothing blocks it)
@@ -2541,12 +2558,22 @@ expect_not "no tab after leaving" "^(Practice|Today|Me)$"
 fi  # part widgets
 
 if part screen; then
+seed_saved              # a row for the page of saved words with the largest text
 # 13. Large text and landscape
 adb shell settings put system font_scale 1.3
 open_app
 type_text "house"; sleep 2
 shot 24_large_text 1.5
+# 2.10: twice the size: nothing is cut on the pages with the longest words
+adb shell settings put system font_scale 2.0
+open_app; keyboard_up 1 && back
+shot 24b_home_200 1
+tab Learn; sleep 2; shot 24c_learn_200 1
+tab Practice; sleep 1; shot 24d_practice_200 0.5
+tab Me; tap "Saved words"; sleep 1.5; shot 24e_saved_200 0.5
 adb shell settings put system font_scale 1.0
+open_app; keyboard_up 1 || tap "Type a word"
+type_text "house"; sleep 2
 turn 1
 shot 25_landscape 2
 # 1.24: the word group row ("At home · see all") pushes the cards under the keyboard sideways
@@ -2790,7 +2817,8 @@ else
     tap "Next" "^(Next|NEXT)$"
   done
   expect "fourth question" "^Word 4 of [0-9]+"
-  back; back; back
+  stop_round
+  back; back
 fi
 fi  # part import
 
@@ -3125,9 +3153,7 @@ scroll_to "der · die · das" "^der · die · das$"
 tap "der · die · das" "^der · die · das$"
 wait_for "article question" "^Which article\?$" 20
 shot 15g_article_drill 1
-back
-wait_for "stop question" "^Stop this lesson\? Your answers so far are kept\.$" 5
-tap "Stop" "(?i)^stop$"
+back                     # 2.10: nothing answered, nothing asked
 wait_for "back on Practice" "^My mistakes$" 10
 scroll_top
 wait_for "Today: start" "^(Start review|Extra practice|Start the grammar questions)$" 15
@@ -3135,7 +3161,7 @@ shot 15g_practice_today 1
 if [ -n "$(nfind "Start review" "^(Start review|Extra practice)$")" ]; then
   tap "Start review" "^(Start review|Extra practice)$"
   sleep 1.5
-  expect "review counter" "^Review · \d+ left( · \d+ again)?$"
+  expect "review counter" "^\d+ left( · \d+ again)?$"
   for i in $(seq 1 25); do
     [ -n "$(nfind "end" "^(Done|Continue · \d+ more due)$")" ] && break
     p=$(nfind show "^Show answer$"); [ -n "$p" ] && { adb shell input tap $p; sleep 0.8; }
@@ -3185,6 +3211,10 @@ tab Me; tap "Saved words"; sleep 1
 expect "no words yet" "^No saved words yet$"
 tap "Open Translate" "^Open Translate$"; sleep 1
 expect "Translate from the empty page" "^Type a word$"
+# 2.10: what to do today, on top
+expect "to do today" "^To do today$"
+expect "a newcomer is invited" "^Learn your first German words$"
+shot 29_today_new 0.5
 scroll_to "the word of the day" "^Word of the day · A1$"
 expect "its meaning is to be guessed" "^Guess first, then tap to see the meaning$"
 shot 29_day_card 1
@@ -3224,6 +3254,11 @@ shot 29_day_card_online 3
 seed_lookup house; open_app; keyboard_up 1 && back
 wait_for "the word of the day on one line" "^Word of the day.*" 10
 shot 29_day_line 1
+# 2.10: the button of To do today opens Learn; it begins nothing for a newcomer
+tap "Start on To do today" "^Start$"
+wait_for "Learn opened by it" "^Today's lesson$" 20
+back
+expect "Back leads to Translate" "^To do today$"
 # 2.07: at A1 the units of Learn go by theme
 open_app; back; tab Learn
 wait_for "today's lesson" "^Today's lesson$" 20

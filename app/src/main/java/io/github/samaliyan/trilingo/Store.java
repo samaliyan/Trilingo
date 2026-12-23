@@ -53,7 +53,7 @@ final class Store {
      */
     static final String K_AUTO_MODE = "autoBackupMode";
     static final String K_DAILY_PICTURE = "dailyPicture", K_DAILY_WORD = "dailyWord", K_DAILY_PICTURES = "dailyPictures",
-            K_WORD_PICTURES = "wordPictures";
+            K_WORD_PICTURES = "wordPictures", K_TODAY_CARD = "todayCard";
     /**
      * Yesterday's word of the day (a {@link WordOfDay#dayRecord}), the card whose meaning was shown today and the card
      * opened in full today. Day-only, not backed up.
@@ -603,6 +603,15 @@ final class Store {
         p.edit().putBoolean(K_WORD_PICTURES, b).apply();
     }
 
+    /** "To do today" on the first page. */
+    boolean todayCard() {
+        return p.getBoolean(K_TODAY_CARD, true);
+    }
+
+    void setTodayCard(boolean b) {
+        p.edit().putBoolean(K_TODAY_CARD, b).apply();
+    }
+
     /** Whether the word of the day's card looks for a picture of the word on the internet (on by default). */
     boolean dailyPictures() {
         return p.getBoolean(K_DAILY_PICTURES, true);
@@ -830,7 +839,7 @@ final class Store {
         switch (key) {
             case K_SAVE_HISTORY: case K_AUTO_UPD: case K_MEANING_FIRST: case K_REVIEW_RECENT: case K_HAPTICS:
             case K_ONBOARDED: case "storyTranslations": case "offlineWifiOnly": case K_FAMILY_OPEN:
-            case K_AUTO_FAILED: case K_AUTO_TOLD: case K_DAILY_PICTURES: case K_WORD_PICTURES: case K_CLASS_CARD:
+            case K_AUTO_FAILED: case K_AUTO_TOLD: case K_DAILY_PICTURES: case K_WORD_PICTURES: case K_CLASS_CARD: case K_TODAY_CARD:
                 return 'b';
             case K_THEME: case K_STYLE: case K_SERVICE: case K_SCALE: case K_WIDGET_THEME: case K_WIDGET_OPENS: case K_SORT: case "reminder":
             case "weekGoal": case "storyTextSize": case "reviewMode": case K_AUTO: case K_AUTO_MODE: case K_CLASS_LEKTION:

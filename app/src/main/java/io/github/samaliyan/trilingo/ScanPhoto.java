@@ -82,7 +82,6 @@ final class ScanPhoto extends View {
         slop = ViewConfiguration.get(c).getScaledTouchSlop();
         edge = ui.dp(56);
         box.setStyle(Paint.Style.STROKE);
-        box.setStrokeWidth(ui.dp(1.5f));
         setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_YES);
         changed();
     }
@@ -167,8 +166,13 @@ final class ScanPhoto extends View {
                 fill.setColor(0x55000000 | color);
                 c.drawRoundRect(r, ui.dp(3), ui.dp(3), fill);
             }
+            // each kind has a shape of its own too: a thin frame, a thick one (saved), a thick line below (above the level)
             box.setColor(0xCC000000 | color);
+            box.setStrokeWidth(ui.dp(col != null && col == GREEN ? 3 : 1.5f));
             c.drawRoundRect(r, ui.dp(3), ui.dp(3), box);
+            if (col == null || col != ORANGE) continue;
+            fill.setColor(0xFF000000 | color);
+            c.drawRect(r.left, r.bottom - ui.dp(1), r.right, r.bottom + ui.dp(2.5f), fill);
         }
     }
 

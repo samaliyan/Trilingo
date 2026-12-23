@@ -374,10 +374,16 @@ public final class ClassActivity extends Activity {
     @Override public void onBackPressed() {
         quizWaiting = false;                            // a quiz still waiting for the voice engine is not wanted now
         if (quizOn) {
-            hideKeyboard(page.content);                 // the top bar's arrow leaves a typed answer's keyboard open
-            quizOn = false;
-            quiz = null;
-            drawAt(lektionY);                        // the Lektion page where the quiz was started
+            ClassBook.Lektion k = ready ? lektion(shown) : null;
+            int last = k == null ? -1 : questions(k).size() - 1;
+            boolean begun = quizAt > 0 || quizChosen >= 0, over = quizAt > last || quizAt == last && quizChosen >= 0;
+            // (its score is not kept: only the words practised count)
+            LeaveRound.ask(this, ui, begun && !over, R.string.round_quit_lost, () -> {
+                hideKeyboard(page.content);             // the top bar's arrow leaves a typed answer's keyboard open
+                quizOn = false;
+                quiz = null;
+                if (ready) drawAt(lektionY);         // the Lektion page where the quiz was started
+            });
             return;
         }
         // opened at a Lektion from Home: back to Home (the list is a tap away in the Learn tab)
@@ -571,7 +577,7 @@ public final class ClassActivity extends Activity {
             c.addView(none, Page.full());
             TextView again = ui.pill(getString(R.string.retry), true);
             again.setOnClickListener(Ui.once(v -> start()));
-            LinearLayout.LayoutParams ap = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(48));
+            LinearLayout.LayoutParams ap = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             ap.topMargin = ui.dp(12);
             c.addView(again, ap);
             return;
@@ -601,7 +607,7 @@ public final class ClassActivity extends Activity {
             TextView go = ui.pill(getString(R.string.class_continue_button), true);
             go.setContentDescription(getString(R.string.class_continue, cont.number) + ". " + cont.title);
             go.setOnClickListener(Ui.once(v -> open(cont.number)));
-            LinearLayout.LayoutParams gp2 = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(48));
+            LinearLayout.LayoutParams gp2 = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             gp2.topMargin = ui.dp(12);
             box.addView(go, gp2);
             c.addView(box, Page.full(0, ui.dp(14)));
@@ -623,7 +629,7 @@ public final class ClassActivity extends Activity {
         }
         LinearLayout field = new LinearLayout(this);
         field.setGravity(Gravity.CENTER_VERTICAL);
-        field.setBackground(ui.outline(ui.surface, ui.line, 22));
+        field.setBackground(ui.outline(ui.surface, ui.fieldLine, 22));
         field.setPadding(ui.dp(14), 0, ui.dp(2), 0);
         ImageView icon = new ImageView(this);
         icon.setImageDrawable(Icons.of(Icons.Kind.SEARCH, ui.sub));
@@ -647,7 +653,7 @@ public final class ClassActivity extends Activity {
         ImageButton clear = ui.iconButton(Icons.Kind.CLOSE, ui.sub, getString(R.string.clear));
         clear.setVisibility(query.isEmpty() ? View.GONE : View.VISIBLE);
         clear.setOnClickListener(v -> search.setText(""));
-        field.addView(clear, new LinearLayout.LayoutParams(ui.dp(42), ui.dp(42)));
+        field.addView(clear, new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
         search.addTextChangedListener(new android.text.TextWatcher() {
             @Override public void beforeTextChanged(CharSequence a, int b, int c, int d) { }
             @Override public void onTextChanged(CharSequence a, int b, int c, int d) { }
@@ -801,7 +807,7 @@ public final class ClassActivity extends Activity {
         TextView on = null;
         for (int x : ALL_ORDER) {
             TextView chip = allChip(x, x == what);
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(48));
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             lp.rightMargin = ui.dp(8);
             tabs.addView(chip, lp);
             if (x == what) on = chip;
@@ -925,7 +931,7 @@ public final class ClassActivity extends Activity {
                         allOpen.add(pattern);
                         draw(true);
                     });
-                    c.addView(more, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(48)));
+                    c.addView(more, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
                 }
                 i = end;
             }
@@ -956,7 +962,7 @@ public final class ClassActivity extends Activity {
                     allOpen.add(k.number);
                     draw(true);
                 });
-                c.addView(more, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(48)));
+                c.addView(more, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
             }
             i = end;
         }
@@ -1130,7 +1136,7 @@ public final class ClassActivity extends Activity {
         r.addView(num, new LinearLayout.LayoutParams(ui.dp(40), ui.dp(40)));
         LinearLayout texts = new LinearLayout(this);
         texts.setOrientation(LinearLayout.VERTICAL);
-        TextView t = ui.line(16, ui.text, Ui.MEDIUM);
+        TextView t = ui.lines(2, 16, ui.text, Ui.MEDIUM);
         t.setText(getString(R.string.class_lektion_row, k.number, k.title));
         texts.addView(t);
         TextView s = ui.text(13, ui.sub, Ui.REGULAR);
@@ -1139,7 +1145,7 @@ public final class ClassActivity extends Activity {
         s.setEllipsize(android.text.TextUtils.TruncateAt.END);
         Ui.bidi(s);
         texts.addView(s, Page.full(ui.dp(2), 0));
-        TextView pr = ui.line(12, ui.sub, Ui.REGULAR);
+        TextView pr = ui.lines(2, 12, ui.sub, Ui.REGULAR);
         pr.setText(getString(R.string.class_row_progress, p.known, p.words, p.lessonsDone, p.lessons, p.writingDone, p.writing));
         texts.addView(pr, Page.full(ui.dp(4), 0));
         ProgressBar pb = bar(p.percent());
@@ -1177,7 +1183,7 @@ public final class ClassActivity extends Activity {
             home.setContentDescription(home.getText());
         });
         home.setContentDescription(home.getText());
-        c.addView(home, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(48)));
+        c.addView(home, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
     }
 
     // ------------------------------------------------------------------ a Lektion
@@ -1521,7 +1527,7 @@ public final class ClassActivity extends Activity {
         tp.leftMargin = ui.dp(12);
         r.addView(texts, tp);
         showTick(tick, on);
-        t.setAlpha(on ? 0.6f : 1f);
+        t.setTextColor(on ? ui.sub : ui.text);         // known: quieter, but readable
         noteState(r, said, on);
         r.setClickable(true);
         r.setFocusable(true);
@@ -1530,7 +1536,7 @@ public final class ClassActivity extends Activity {
             store.setClassNote(key, now);
             Feel.tick(v);
             showTick(tick, now);
-            t.setAlpha(now ? 0.6f : 1f);
+            t.setTextColor(now ? ui.sub : ui.text);
             noteState(r, said, now);
             changed.run();
             drawnState = drawnFrom();
@@ -1960,7 +1966,7 @@ public final class ClassActivity extends Activity {
                     openThemes.add(gr.theme);
                     draw(true);
                 });
-                c.addView(more, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(48)));
+                c.addView(more, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
             }
         }
     }
@@ -2174,7 +2180,7 @@ public final class ClassActivity extends Activity {
         in.setMinLines(4);
         in.setGravity(Gravity.TOP | Gravity.START);
         in.setTextDirection(View.TEXT_DIRECTION_LTR);
-        in.setBackground(ui.outline(ui.bg, ui.line, 14));
+        in.setBackground(ui.outline(ui.bg, ui.fieldLine, 14));
         in.setPadding(ui.dp(14), ui.dp(12), ui.dp(14), ui.dp(12));
         // no content description: TalkBack reads the typed text (the hint when empty), and the task labels it
         in.setId(View.generateViewId());
@@ -2183,7 +2189,7 @@ public final class ClassActivity extends Activity {
         in.setText(log.draft(id));
         card.addView(in, Page.full(ui.dp(10), 0));
         TextView check = ui.pill(getString(R.string.check), true);
-        LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(48));
+        LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         cp.topMargin = ui.dp(10);
         card.addView(check, cp);
         LinearLayout results = new LinearLayout(this);
@@ -2314,6 +2320,7 @@ public final class ClassActivity extends Activity {
         }
         quizOn = true;
         draw(false);
+        ScreenReader.focus(page.content.findViewWithTag("question"));
     }
 
     /** Whether the phone has speech recognition (the quiz asks no word to be said without it). */
@@ -2366,31 +2373,34 @@ public final class ClassActivity extends Activity {
         if (!answered && kind == ClassPlan.Question.SAY) {
             // the meaning, to say the word for
             TextView big = ui.text(26, ui.text, Ui.MEDIUM);
-            big.setText(ClassPlan.meaning(q.word, explain));
+            big.setText(ScreenReader.own(ClassPlan.meaning(q.word, explain), explain));
+            big.setTag("question");
             Ui.bidi(big);
             c.addView(big, Page.full(ui.dp(24), ui.dp(6)));
         } else if (!answered && heard) {
             // the word only heard: said once by itself, and again at a tap
             if (quizSpokenAt != quizAt) {
                 quizSpokenAt = quizAt;
-                Speech.speak(this, q.word.de, Lang.DE);
+                if (!Feel.screenReader(this)) Speech.speak(this, q.word.de, Lang.DE);     // (its button has the focus then)
             }
             c.addView(listenRow(q.word.de), Page.full(ui.dp(24), ui.dp(6)));
         } else {
             TextView big = ui.text(30, ui.text, Ui.MEDIUM);
             // the article is the question of ARTICLE, the plural of PLURAL: shown once answered
+            big.setTag("question");
             if (kind == ClassPlan.Question.ARTICLE && !answered) big.setText(q.word.bare());
             else if (kind == ClassPlan.Question.PLURAL && !answered) big.setText(shownWord(q.word, false));
             else if (typed != null && typed.grade != Dictation.Grade.RIGHT && !quizTyped.isEmpty())
                 big.setText(marked(q.word.de, typed.missed));       // the letters missed in red
             else big.setText(shownWord(q.word));
+            big.setText(Ui.in(Lang.DE, big.getText()));
             big.setTextDirection(View.TEXT_DIRECTION_LTR);
             String spoken = kind == ClassPlan.Question.ARTICLE && !answered ? q.word.bare() : q.word.de;
             c.addView(ui.withSpeaker(big, spoken, Lang.DE), Page.full(ui.dp(24), ui.dp(6)));
             if (answered && (heard || kind == ClassPlan.Question.SAY)) {
                 // a word heard or said: its meaning too, once answered
                 TextView m = ui.text(15, ui.sub, Ui.REGULAR);
-                m.setText(ClassPlan.meaning(q.word, explain));
+                m.setText(ScreenReader.own(ClassPlan.meaning(q.word, explain), explain));
                 Ui.bidi(m);
                 c.addView(m, Page.full(0, ui.dp(6)));
             }
@@ -2422,7 +2432,7 @@ public final class ClassActivity extends Activity {
             else if (almost) fb.setText(getString(R.string.almost, note(typed.note, q.word)));
             else fb.setText(getString(R.string.class_quiz_wrong, rightOne));
             Ui.bidi(fb);
-            fb.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+            fb.setTag("verdict");
             c.addView(fb, Page.full(ui.dp(8), ui.dp(4)));
             if (typed != null && !right && !quizTyped.isEmpty()) {
                 TextView you = ui.text(14, ui.sub, Ui.REGULAR);
@@ -2447,8 +2457,10 @@ public final class ClassActivity extends Activity {
                 quizHeard = "";
                 quizSayingAt = -1;
                 draw(false);
+                ScreenReader.focus(page.content.findViewWithTag("question"));
             });
-            LinearLayout.LayoutParams np = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(50));
+            next.setMinHeight(ui.dp(50));
+            LinearLayout.LayoutParams np = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             np.topMargin = ui.dp(10);
             c.addView(next, np);
         }
@@ -2459,7 +2471,8 @@ public final class ClassActivity extends Activity {
         LinearLayout c = page.content;
         for (int i = 0; i < q.choices.size(); i++) {
             int idx = i;
-            TextView b = ui.pill(q.choices.get(i), false);
+            boolean german = q.kind == ClassPlan.Question.ARTICLE || q.kind == ClassPlan.Question.PLURAL;
+            TextView b = ui.pill(ScreenReader.own(q.choices.get(i), german ? Lang.DE : explain), false);
             Ui.bidi(b);
             b.setGravity(Gravity.CENTER);
             b.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);      // after bidi, whose start alignment would win
@@ -2474,7 +2487,8 @@ public final class ClassActivity extends Activity {
                     b.setTextColor(ui.text);
                     b.setContentDescription(q.choices.get(i) + ", " + getString(R.string.class_quiz_your_choice));
                 } else {
-                    b.setAlpha(0.6f);
+                    b.setBackground(ui.outline(ui.surface, ui.line, 20));
+                    b.setTextColor(ui.sub);
                 }
                 b.setClickable(false);
             } else {
@@ -2486,16 +2500,14 @@ public final class ClassActivity extends Activity {
 
     /** "Listen again" and "Slowly" for a word heard but not shown. */
     private View listenRow(String word) {
-        LinearLayout row = new LinearLayout(this);
-        row.setGravity(Gravity.CENTER_VERTICAL);
+        PracticeActivity.Flow row = new PracticeActivity.Flow(this, ui.dp(10));       // under each other with a large font
         LinearLayout again = ui.actionPill(Icons.Kind.SPEAK, getString(R.string.listen_again));
         again.setOnClickListener(v -> Speech.speak(this, word, Lang.DE));
-        row.addView(again, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        again.setTag("question");
+        row.addView(again);
         LinearLayout slow = ui.actionPill(Icons.Kind.SPEAK, getString(R.string.slowly));
         slow.setOnClickListener(v -> Speech.speak(this, word, Lang.DE, 0.6f));
-        LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        sp.leftMargin = ui.dp(10);
-        row.addView(slow, sp);
+        row.addView(slow);
         return row;
     }
 
@@ -2514,7 +2526,7 @@ public final class ClassActivity extends Activity {
         in.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
         in.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_DONE);
         in.setTextDirection(View.TEXT_DIRECTION_LTR);
-        in.setBackground(ui.outline(ui.bg, ui.line, 12));
+        in.setBackground(ui.outline(ui.bg, ui.fieldLine, 12));
         in.setPadding(ui.dp(12), ui.dp(10), ui.dp(12), ui.dp(10));
         in.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(60)});
         in.setText(quizTyped);
@@ -2530,7 +2542,7 @@ public final class ClassActivity extends Activity {
         });
         row.addView(in, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         TextView check = ui.pill(getString(R.string.check), true);
-        LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(48));
+        LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         cp.leftMargin = ui.dp(10);
         row.addView(check, cp);
         Runnable run = () -> {
@@ -2571,7 +2583,7 @@ public final class ClassActivity extends Activity {
             h.setText(getString(R.string.rv_heard_try, quizHeard));
             h.setGravity(Gravity.CENTER);
             Ui.bidi(h);
-            h.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+            h.setTag("verdict");
             c.addView(h, Page.full(ui.dp(10), 0));
         }
         dontKnow(() -> answer(q, WordQuiz.WRONG));
@@ -2647,7 +2659,10 @@ public final class ClassActivity extends Activity {
             pendingHeard = got;                         // the screen was made again: used once the plan is read
             return;
         }
-        if (heard(got)) draw(true);
+        if (heard(got)) {
+            draw(true);
+            ScreenReader.focus(page.content.findViewWithTag("verdict"));
+        }
     }
 
     /**
@@ -2664,7 +2679,7 @@ public final class ClassActivity extends Activity {
         quizHeard = as != null ? as : got.get(0);       // the guess that was the word, else the recogniser's best
         if (as != null) {
             record(q, WordQuiz.RIGHT);
-            Speech.speak(this, q.word.de, Lang.DE);
+            if (!Feel.screenReader(this)) Speech.speak(this, q.word.de, Lang.DE);
         }
         return true;
     }
@@ -2679,6 +2694,8 @@ public final class ClassActivity extends Activity {
         if (quizChosen >= 0 || justNext()) return;
         record(q, choice);
         draw(true);
+        ScreenReader.focus(page.content.findViewWithTag("verdict"));
+        if (Feel.screenReader(this)) return;
         // the right word said again; a heard word also after a miss, now that it is shown
         int kind = q.kind;
         boolean right = q.right(choice);
@@ -2700,7 +2717,8 @@ public final class ClassActivity extends Activity {
         LinearLayout box = box(ui.accentSoft);
         TextView t = ui.text(24, ui.text, Ui.MEDIUM);
         t.setText(getString(R.string.class_quiz_done, quizRight, qs.size()));
-        t.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+        Ui.heading(t);
+        t.setTag("question");                                    // (where Next leads after the last one)
         box.addView(t);
         TextView n = ui.text(13, ui.sub, Ui.REGULAR);
         n.setText(R.string.class_quiz_note);
@@ -2728,17 +2746,18 @@ public final class ClassActivity extends Activity {
                             Toast.LENGTH_LONG).show();
                     draw(true);
                 }));
-                c.addView(add, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(48)));
+                c.addView(add, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
             }
         }
         TextView again = ui.pill(getString(R.string.class_quiz_again), true);
         again.setOnClickListener(Ui.once(v -> startQuiz()));
-        LinearLayout.LayoutParams ap = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(50));
+        again.setMinHeight(ui.dp(50));
+        LinearLayout.LayoutParams ap = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         ap.topMargin = ui.dp(10);
         c.addView(again, ap);
         TextView back = ui.pill(getString(R.string.class_quiz_back, k.number), false);
         back.setOnClickListener(Ui.once(v -> onBackPressed()));     // to the place of the page the quiz began at
-        LinearLayout.LayoutParams bp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(48));
+        LinearLayout.LayoutParams bp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         bp.topMargin = ui.dp(8);
         c.addView(back, bp);
     }

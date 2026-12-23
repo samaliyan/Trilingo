@@ -36,6 +36,7 @@ public final class PracticeHubActivity extends Activity implements DueCount.List
     /** The numbers the Today card shows (to draw it again only when they change). */
     private int shownWords = -2, shownGrammar = -2, shownAll = -2;
     private boolean resumed;
+    private ScrollPlace place;
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
@@ -46,6 +47,7 @@ public final class PracticeHubActivity extends Activity implements DueCount.List
         scaleAtStart = store.textScale();
         page = new Page(this, ui, getString(R.string.tab_practice));
         boolean over = TabBar.overAnother(getIntent());         // above a test: Back leads there, no tab bar
+        place = new ScrollPlace(page, saved);
         page.showBack(over);
         if (!over) page.root.addView(new TabBar(this, ui, TabBar.PRACTICE));
         DueCount.listen(this);      // (drawn and counted in onResume, which follows)
@@ -62,6 +64,11 @@ public final class PracticeHubActivity extends Activity implements DueCount.List
         // the counts (a review done) are counted again by the tab bar as the screen comes to the front
         countMistakes();
         DataNotice.onResume(this, ui);
+    }
+
+    @Override protected void onSaveInstanceState(Bundle out) {
+        super.onSaveInstanceState(out);
+        place.save(out);
     }
 
     @Override protected void onPause() {
@@ -93,7 +100,7 @@ public final class PracticeHubActivity extends Activity implements DueCount.List
     }
 
     private void build() {
-        int scrollY = page.scroll.getScrollY();
+        place.keep();
         LinearLayout c = page.content;
         c.removeAllViews();
         Lang lang = store.learning();
@@ -133,10 +140,14 @@ public final class PracticeHubActivity extends Activity implements DueCount.List
                 v -> open(ShadowingActivity.class)));
         ears.add(tile(Icons.Kind.BUBBLE, getString(R.string.dialogue_title), getString(R.string.tile_dialogue_note),
                 v -> open(DialogueActivity.class)));
+        ears.add(tile(Icons.Kind.PERSON, getString(R.string.phrases), getString(R.string.tile_phrases_note),
+                v -> open(PhrasesActivity.class)));
         group(c, R.string.hub_listen_speak, ears);
 
         // reading and writing
         List<View> reading = new ArrayList<>();
+        reading.add(tile(Icons.Kind.GLOBE, getString(R.string.reader_tile), getString(R.string.tile_reader_note),
+                v -> open(ReaderActivity.class)));
         reading.add(tile(Icons.Kind.BOOK, getString(R.string.stories), getString(R.string.tile_stories_note),
                 v -> open(StoriesActivity.class)));
         reading.add(tile(Icons.Kind.LIST, getString(R.string.word_order), getString(R.string.tile_order_note),
@@ -146,6 +157,8 @@ public final class PracticeHubActivity extends Activity implements DueCount.List
                 v -> open(WritingActivity.class)));
         reading.add(tile(Icons.Kind.PROOF, getString(R.string.check_sentence), getString(R.string.tile_check_note),
                 v -> open(CheckActivity.class)));
+        reading.add(tile(Icons.Kind.SHARE, getString(R.string.letter_title), getString(R.string.tile_letter_note),
+                v -> open(LetterActivity.class)));
         group(c, R.string.hub_read_write, reading);
 
         // grammar (the same screens the Grammar reference opens, in the language being learned)
@@ -163,16 +176,7 @@ public final class PracticeHubActivity extends Activity implements DueCount.List
         grammar.add(tile(Icons.Kind.FOLDER, getString(R.string.hub_reference), getString(R.string.tile_reference_note),
                 v -> open(GrammarActivity.class)));
         group(c, R.string.hub_grammar, grammar);
-
-        // tools: not drills, but at hand while practising
-        c.addView(header(getString(R.string.hub_tools)), Page.full(ui.dp(18), ui.dp(6)));
-        add(c, row(Icons.Kind.GLOBE, getString(R.string.reader_tile), getString(R.string.reader_tile_note),
-                v -> open(ReaderActivity.class)));
-        add(c, row(Icons.Kind.PERSON, getString(R.string.phrases), getString(R.string.hub_phrases_note),
-                v -> open(PhrasesActivity.class)));
-        add(c, row(Icons.Kind.SHARE, getString(R.string.letter_title), getString(R.string.hub_letter_note),
-                v -> open(LetterActivity.class)));
-        page.scroll.post(() -> page.scroll.scrollTo(0, scrollY));
+        // (the exam practice's row goes here: add(c, row(…)))
     }
 
     /**
@@ -190,11 +194,11 @@ public final class PracticeHubActivity extends Activity implements DueCount.List
         box.setOrientation(LinearLayout.VERTICAL);
         box.setBackground(ui.round(ui.accentSoft, 22));
         box.setPadding(ui.dp(18), ui.dp(16), ui.dp(18), ui.dp(18));
-        TextView head = ui.line(13, ui.accent, Ui.MEDIUM);
+        TextView head = ui.lines(2, 13, ui.accent, Ui.MEDIUM);
         head.setText(R.string.hub_today);
         box.addView(head);
         TextView big = ui.text(22, ui.text, Ui.MEDIUM);
-        if (android.os.Build.VERSION.SDK_INT >= 28) big.setAccessibilityHeading(true);
+        Ui.heading(big);
         box.addView(big, Page.full(ui.dp(4), 0));
         if (words < 0) {
             big.setText(R.string.hub_counting);
@@ -214,7 +218,8 @@ public final class PracticeHubActivity extends Activity implements DueCount.List
             big.setText(TextUtils.join(" · ", parts));
             TextView go = ui.pill(getString(words > 0 ? R.string.hub_today_start : R.string.hub_today_grammar), true);
             go.setOnClickListener(Ui.once(v -> open(words > 0 ? ReviewActivity.class : GrammarReviewActivity.class)));
-            box.addView(go, button(ui.dp(14), 52));
+            go.setMinHeight(ui.dp(52));
+            box.addView(go, Page.full(ui.dp(14), 0));
             if (words == 0) secondWay(box, all, any);
             return box;
         }
@@ -243,20 +248,14 @@ public final class PracticeHubActivity extends Activity implements DueCount.List
                 store.setReviewScope("");
                 open(ReviewActivity.class);
             }));
-            box.addView(rest, button(ui.dp(10), 48));
+            box.addView(rest, Page.full(ui.dp(10), 0));
         } else if (any) {
             TextView extra = ui.pill(getString(R.string.review_extra), false);
             extra.setContentDescription(getString(R.string.review_extra_desc));
             extra.setOnClickListener(Ui.once(v -> startActivity(new Intent(this, ReviewActivity.class)
                     .putExtra(ReviewActivity.EXTRA_ANYWAY, true))));
-            box.addView(extra, button(ui.dp(10), 48));
+            box.addView(extra, Page.full(ui.dp(10), 0));
         }
-    }
-
-    private LinearLayout.LayoutParams button(int top, int heightDp) {
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(heightDp));
-        lp.topMargin = top;
-        return lp;
     }
 
     /** My mistakes: "12 words · 3 grammar", or nothing to fix. */
@@ -326,15 +325,16 @@ public final class PracticeHubActivity extends Activity implements DueCount.List
         startActivity(new Intent(this, LearnActivity.class).putExtra(LearnActivity.EXTRA_DRILL, skill));
     }
 
+    /** A row of its own width between the groups. */
     private void add(LinearLayout c, View row) {
-        c.addView(row, Page.full(0, ui.dp(8)));
+        c.addView(row, Page.full(ui.dp(8), ui.dp(8)));
     }
 
     private TextView header(String text) {
-        TextView h = ui.line(13, ui.accent, Ui.MEDIUM);
+        TextView h = ui.lines(2, 13, ui.accent, Ui.MEDIUM);
         h.setText(text);
         h.setPadding(ui.dp(4), 0, 0, 0);
-        if (android.os.Build.VERSION.SDK_INT >= 28) h.setAccessibilityHeading(true);
+        Ui.heading(h);
         return h;
     }
 
@@ -355,7 +355,7 @@ public final class PracticeHubActivity extends Activity implements DueCount.List
         }
     }
 
-    /** A drill as a tile: its icon beside its name, and a short note under them (at most three lines). */
+    /** A drill as a tile: its icon beside its name, and a short note under them (three lines; whole with a large font). */
     private View tile(Icons.Kind icon, String title, String note, View.OnClickListener click) {
         LinearLayout t = new LinearLayout(this);
         t.setOrientation(LinearLayout.VERTICAL);
@@ -376,7 +376,7 @@ public final class PracticeHubActivity extends Activity implements DueCount.List
         t.addView(head, Page.full());
         TextView n = ui.text(12, ui.sub, Ui.REGULAR);
         n.setText(note);
-        n.setMaxLines(3);
+        n.setMaxLines(getResources().getConfiguration().fontScale > 1.2f ? 8 : 3);
         n.setEllipsize(TextUtils.TruncateAt.END);
         t.addView(n, Page.full(ui.dp(6), 0));
         t.setContentDescription(title + ". " + note);
@@ -399,7 +399,7 @@ public final class PracticeHubActivity extends Activity implements DueCount.List
         r.addView(i, new LinearLayout.LayoutParams(ui.dp(24), ui.dp(24)));
         LinearLayout texts = new LinearLayout(this);
         texts.setOrientation(LinearLayout.VERTICAL);
-        TextView t = ui.line(16, ui.text, Ui.MEDIUM);
+        TextView t = ui.lines(2, 16, ui.text, Ui.MEDIUM);
         t.setText(title);
         texts.addView(t);
         TextView n = ui.text(13, ui.sub, Ui.REGULAR);

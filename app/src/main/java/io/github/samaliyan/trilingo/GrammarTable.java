@@ -62,12 +62,13 @@ final class GrammarTable {
                         cell.setTextIsSelectable(false);
                         String shown = text;                  // plain: the key part's colour would show through
                         final int rr = r, cc = c;
-                        style(a, ui, cell, shown, states[r][c]);
+                        style(ui, cell, shown, states[r][c]);
                         cell.setClickable(true);
                         cell.setFocusable(true);
                         cell.setOnClickListener(v -> {
                             states[rr][cc] = TableQuiz.tap(states[rr][cc]);
-                            style(a, ui, cell, shown, states[rr][cc]);
+                            style(ui, cell, shown, states[rr][cc]);
+                            describe(a, rowsOf, rr, cells[rr], hidden, states);
                             if (changed != null) changed.run();
                         });
                     }
@@ -79,6 +80,7 @@ final class GrammarTable {
                     word[c] = Math.max(word[c], (int) Math.ceil(cell.getPaint().measureText(w)) + pad);
             }
         }
+        for (int r = 1; r < rows; r++) describe(a, rowsOf, r, cells[r], hidden, states);
         int room = a.getResources().getDisplayMetrics().widthPixels - 2 * ui.sidePadding(640, 16) - ui.dp(inCard ? 52 : 12);
         int[] width = LessonCards.tableWidths(natural, word, Math.max(ui.dp(120), room));
         // row heights: the tallest cell of the row at its column's width (a wrapped first-column cell), so the
@@ -129,17 +131,32 @@ final class GrammarTable {
         return outer;
     }
 
+    /**
+     * The cells of row {@code r} for a screen reader: each with the title of its column and the name of its row, as the
+     * first column and the others are read apart ({@link TableQuiz#where}); a test's cells also with their state.
+     */
+    private static void describe(Activity a, List<String[]> rowsOf, int r, TextView[] cells, boolean[][] hidden, int[][] states) {
+        String[] row = rowsOf.get(r);
+        for (int c = 0; c < cells.length && c < row.length; c++) {
+            if (!TableQuiz.filled(row[c])) continue;
+            boolean asked = hidden != null && states != null && r < hidden.length && c < hidden[r].length && hidden[r][c];
+            String where = TableQuiz.where(rowsOf, r, c, hidden, states);
+            if (!asked && where.isEmpty()) continue;              // a row's own name: read as it is written
+            CharSequence said = !asked ? ScreenReader.own(row[c], null) : states[r][c] == TableQuiz.HIDDEN ? a.getString(R.string.cheat_test_hidden)
+                    : ScreenReader.with(a, states[r][c] == TableQuiz.KNEW ? R.string.cheat_test_knew_desc : R.string.cheat_test_missed_desc, row[c], null);
+            cells[c].setContentDescription(where.isEmpty() ? said : android.text.TextUtils.concat(ScreenReader.own(where, null), ": ", said));
+        }
+    }
+
     /** A test cell as it is now: covered (its text kept for the width, not shown), known, or not known. */
-    private static void style(Activity a, Ui ui, TextView cell, String text, int state) {
+    private static void style(Ui ui, TextView cell, String text, int state) {
         if (state == TableQuiz.HIDDEN) {
             cell.setTextColor(android.graphics.Color.TRANSPARENT);
             cell.setBackground(ui.ripple(ui.round(ui.accentSoft, 8), 8));
-            cell.setContentDescription(a.getString(R.string.cheat_test_hidden));
         } else {
             boolean knew = state == TableQuiz.KNEW;
             cell.setTextColor(knew ? GrammarViews.green(ui) : ui.danger);
             cell.setBackground(ui.ripple(ui.round(knew ? GrammarViews.greenSoft(ui) : GrammarViews.redSoft(ui), 8), 8));
-            cell.setContentDescription(a.getString(knew ? R.string.cheat_test_knew_desc : R.string.cheat_test_missed_desc, text));
         }
         cell.setText(text);
     }

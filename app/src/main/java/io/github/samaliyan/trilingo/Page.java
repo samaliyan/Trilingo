@@ -1,5 +1,6 @@
 package io.github.samaliyan.trilingo;
 
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.view.Gravity;
 import android.view.View;
@@ -26,7 +27,7 @@ final class Page {
         ui48 = ui.dp(48);
         activity = a;
         this.ui = ui;
-        root = new LinearLayout(a);
+        root = new Root(a);
         root.setOrientation(LinearLayout.VERTICAL);
         // a search field on the page does not take the focus (and open the keyboard) by itself
         root.setFocusableInTouchMode(true);
@@ -42,7 +43,7 @@ final class Page {
         // Back as the system Back: a screen may ask first (LearnActivity: "Quit the lesson?")
         back.setOnClickListener(v -> a.onBackPressed());
         bar.addView(back, new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
-        title = ui.line(21, ui.text, Ui.MEDIUM);
+        title = ui.new Title(21, a);
         title.setText(titleText);
         title.setPadding(ui.dp(4), 0, 0, 0);
         bar.addView(title, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
@@ -53,11 +54,57 @@ final class Page {
         scroll.setFillViewport(true);
         content = new LinearLayout(a);
         content.setOrientation(LinearLayout.VERTICAL);
-        int side = ui.sidePadding(720, 16);                // tablets: a readable column in the middle
+        int side = side();
         content.setPadding(side, ui.dp(4), side, ui.dp(28));
         scroll.addView(content);
         root.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
         a.setContentView(root);
+    }
+
+    /** How wide the column is at most (dp). */
+    private int column = 720;
+
+    /** The margin at the sides: on tablets a readable column in the middle. */
+    private int side() {
+        return ui.sidePadding(column, 16);
+    }
+
+    /** What stands at the top of the screen: the row's number, and how much of it is above. Kept when a screen is made anew. */
+    float place() {
+        int y = scroll.getScrollY();
+        for (int i = 0; y > 0 && i < content.getChildCount(); i++) {
+            View v = content.getChildAt(i);
+            if (v.getBottom() > y) return i + Math.max(0, y - v.getTop()) / (float) v.getHeight();
+        }
+        return 0;
+    }
+
+    /** Where {@code place} is now, once the page is laid out. */
+    int yOf(float place) {
+        View v = place <= 0 ? null : content.getChildAt((int) place);
+        return v == null ? 0 : v.getTop() + Math.round((place - (int) place) * v.getHeight());
+    }
+
+    /** A narrower column, for a screen with a running text to read: long lines are hard to follow. */
+    void column(int dp) {
+        column = dp;
+        int side = side();
+        content.setPadding(side, content.getPaddingTop(), side, content.getPaddingBottom());
+    }
+
+    /** The page's frame: turned, folded or made wider, the column gets its new margins (many screens are not made again then). */
+    @SuppressLint("ViewConstructor")
+    private final class Root extends LinearLayout {
+        Root(Activity a) {
+            super(a);
+        }
+
+        @Override protected void onConfigurationChanged(android.content.res.Configuration c) {
+            super.onConfigurationChanged(c);
+            int side = side();
+            if (content != null) content.setPadding(side, content.getPaddingTop(), side, content.getPaddingBottom());
+            if (footer != null) footer.setPadding(side, footer.getPaddingTop(), side, footer.getPaddingBottom());
+        }
     }
 
     /** Shows or hides the Back button of the top bar (a tab's own screen has none: the tab bar is there). */
@@ -77,7 +124,7 @@ final class Page {
         if (footer == null) {
             footer = new LinearLayout(activity);
             footer.setOrientation(LinearLayout.VERTICAL);
-            int side = ui.sidePadding(720, 16);
+            int side = side();
             footer.setPadding(side, ui.dp(8), side, ui.dp(12));
             footer.setBackgroundColor(ui.bg);
             footer.setElevation(ui.dp(6));

@@ -92,7 +92,7 @@ final class GrammarViews {
         show(title, l.title(explain), explain);
         title.setLineSpacing(0, 1.15f);
         texts.addView(title, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        TextView sub = ui.line(13, ui.sub, Ui.REGULAR);
+        TextView sub = ui.lines(2, 13, ui.sub, Ui.REGULAR);
         sub.setText(meta(l, withLanguage));
         direction(sub, explain);
         LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -105,7 +105,7 @@ final class GrammarViews {
         LinearLayout.LayoutParams ap = new LinearLayout.LayoutParams(ui.dp(20), ui.dp(20));
         ap.leftMargin = ui.dp(8);
         row.addView(arrow, ap);
-        row.setContentDescription(l.title(explain) + ", " + meta(l, true));
+        row.setContentDescription(Ui.marked(l.title(explain) + ", " + meta(l, true)));
         row.setOnClickListener(Ui.once(click));            // a quick second tap opens no second lesson
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.bottomMargin = ui.dp(8);
@@ -115,8 +115,9 @@ final class GrammarViews {
 
     /** Small label above a group of lessons ("A1 · Beginner"). */
     static TextView header(Activity a, Ui ui, String text) {
-        TextView h = ui.line(13, ui.accent, Ui.MEDIUM);
+        TextView h = ui.lines(2, 13, ui.accent, Ui.MEDIUM);
         h.setText(text);
+        Ui.heading(h);
         h.setAllCaps(true);
         h.setLetterSpacing(0.06f);
         h.setPadding(ui.dp(6), ui.dp(16), ui.dp(6), ui.dp(8));
@@ -259,7 +260,7 @@ final class GrammarViews {
         TextView mine = ui.pill(a.getString(R.string.order_mine_right), false);
         mine.setTag("mine");
         mine.setOnClickListener(Ui.once(v -> action.run()));
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(48));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.topMargin = ui.dp(12);
         into.addView(mine, lp);
     }

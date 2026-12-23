@@ -130,18 +130,21 @@ final class TabBar extends LinearLayout implements DueCount.Listener {
                 TextView b = ui.line(10, Ui.onColor(ui.danger), Ui.MEDIUM);
                 b.setGravity(Gravity.CENTER);
                 b.setMinWidth(ui.dp(16));
+                b.setMinHeight(ui.dp(16));
                 b.setPadding(ui.dp(4), 0, ui.dp(4), 0);
                 b.setBackground(ui.roundFull(ui.danger, 8));
                 b.setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
                 b.setVisibility(GONE);
                 android.widget.FrameLayout.LayoutParams bp = new android.widget.FrameLayout.LayoutParams(
-                        ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(16), Gravity.TOP | Gravity.END);
+                        ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP | Gravity.END);
                 box.addView(b, bp);
                 item.addView(box, new LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
                 badge = b;
                 practiceItem = item;
             } else item.addView(icon, new LayoutParams(ui.dp(compact ? 44 : 56), ui.dp(28)));
             TextView t = ui.line(12, on ? ui.navOn : ui.navIcon, Ui.MEDIUM);
+            // with a very large font the four names still fit beside each other
+            t.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, Math.min(t.getTextSize(), ui.dp(15)));
             t.setText(label);
             t.setGravity(Gravity.CENTER);
             LayoutParams tp = new LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -154,6 +157,8 @@ final class TabBar extends LinearLayout implements DueCount.Listener {
             final int tab = i;
             item.setOnClickListener(v -> {
                 if (tab != selected) open(a, tab);
+                else if (a.findViewById(R.id.page_scroll) instanceof android.widget.ScrollView)     // the open tab: to its top
+                    ((android.widget.ScrollView) a.findViewById(R.id.page_scroll)).smoothScrollTo(0, 0);
             });
             row.addView(item, new LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         }
@@ -170,8 +175,17 @@ final class TabBar extends LinearLayout implements DueCount.Listener {
     }
 
     /** Shows a tab: its screen comes to the front as it was left (or opens the first time), without animation. */
-    @SuppressWarnings("deprecation")
     static void open(Activity from, int tab) {
+        open(from, tab, false);
+    }
+
+    /** The Learn tab; {@code begin}: with today's next open step begun at once ({@link LearnActivity#EXTRA_GO}). */
+    static void learn(Activity from, boolean begin) {
+        open(from, LEARN, begin);
+    }
+
+    @SuppressWarnings("deprecation")
+    private static void open(Activity from, int tab, boolean begin) {
         // Translate opened for a text another app shared is alone in a task of its own: the other tabs are opened in
         // the app's task, where they may be open already (two Learn pages would ask the same words twice)
         if (tab != TRANSLATE && guest(from)) {
@@ -188,6 +202,7 @@ final class TabBar extends LinearLayout implements DueCount.Listener {
         }
         Intent it = new Intent(from, screen(tab)).putExtra(EXTRA_TAB, true)
                 .addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT);
+        if (begin) it.putExtra(LearnActivity.EXTRA_GO, true);
         from.startActivity(it);
         from.overridePendingTransition(0, 0);
     }

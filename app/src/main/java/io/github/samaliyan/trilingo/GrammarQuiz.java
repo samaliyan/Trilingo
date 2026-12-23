@@ -64,9 +64,11 @@ final class GrammarQuiz {
         LinearLayout b = box(a, ui);
         header(a, ui, b, head, lesson, explain);
         TextView p = ui.text(18, ui.text, Ui.MEDIUM);
-        p.setText(q.prompt);
+        Lang own = lang(q);
+        p.setText(ScreenReader.prompt(q, own));
         p.setLineSpacing(0, 1.2f);
         GrammarViews.direction(p, Lang.EN);
+        p.setTag("question");
         b.addView(p, Page.full(ui.dp(8), 0));
         if (!q.hint.isEmpty()) {
             TextView h = ui.text(14, ui.sub, Ui.REGULAR);
@@ -98,7 +100,7 @@ final class GrammarQuiz {
             });
         };
         if (q.type == Exercises.Question.ORDER) order(a, ui, b, q, reveal);
-        else choice(a, ui, b, q.options, q.answer, reveal);
+        else choice(a, ui, b, q.options, q.answer, own, reveal);
         b.addView(result, Page.full(ui.dp(10), 0));
         b.addView(why, Page.full());
         lessonLink(a, ui, b, lesson, explain, true);
@@ -109,6 +111,12 @@ final class GrammarQuiz {
     private static Grammar.Lesson lessonOf(Exercises.Question q) {
         Grammar g = Lexicon.grammar();
         return g == null || q == null || q.lessonId == null ? null : g.get(q.lessonId);
+    }
+
+    /** The language a question's sentence and answers are in: its lesson's, or null when that is not known. */
+    private static Lang lang(Exercises.Question q) {
+        Grammar.Lesson l = lessonOf(q);
+        return l == null ? null : l.lang;
     }
 
     /** Where the why and the lesson's note go under a wrong answer. */
@@ -130,6 +138,7 @@ final class GrammarQuiz {
         p.setText(question);
         p.setLineSpacing(0, 1.2f);
         Ui.bidi(p);
+        p.setTag("question");
         b.addView(p, Page.full(ui.dp(8), 0));
         EditText field = new EditText(a);
         field.setSingleLine(true);
@@ -139,7 +148,7 @@ final class GrammarQuiz {
         field.setHint(R.string.gq_type_answer);
         field.setHintTextColor(ui.sub);
         field.setContentDescription(a.getString(R.string.gq_type_answer));
-        field.setBackground(ui.outline(ui.surface, ui.line, 14));
+        field.setBackground(ui.outline(ui.surface, ui.fieldLine, 14));
         field.setPadding(ui.dp(14), ui.dp(10), ui.dp(14), ui.dp(10));
         b.addView(field, Page.full(ui.dp(10), 0));
         TextView check = ui.pill(a.getString(R.string.gq_check), true);
@@ -171,7 +180,7 @@ final class GrammarQuiz {
             if (ev == null || ev.getAction() == KeyEvent.ACTION_DOWN) go.run();
             return true;
         });
-        LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(48));
+        LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         cp.topMargin = ui.dp(10);
         b.addView(check, cp);
         b.addView(result, Page.full(ui.dp(10), 0));
@@ -189,10 +198,11 @@ final class GrammarQuiz {
         p.setText(question);
         p.setLineSpacing(0, 1.2f);
         Ui.bidi(p);
+        p.setTag("question");
         b.addView(p, Page.full(ui.dp(8), 0));
         TextView result = result(a, ui);
         LinearLayout why = whyBox(a);
-        choice(a, ui, b, options, answer, (ok, given, correct) -> {
+        choice(a, ui, b, options, answer, lesson == null ? null : lesson.lang, (ok, given, correct) -> {
             show(a, ui, result, ok, ok ? "" : correct);
             if (!ok) {
                 View link = b.findViewWithTag("lesson");
@@ -244,7 +254,7 @@ final class GrammarQuiz {
         result.setText(ok ? a.getString(R.string.correct) : a.getString(R.string.wrong));
         result.setTextColor(ok ? green(ui) : ui.danger);
         result.setVisibility(View.VISIBLE);
-        Feel.say(result, ok || right == null || right.isEmpty() ? result.getText()
+        ScreenReader.verdict(result, ok || right == null || right.isEmpty() ? result.getText()
                 : result.getText() + ". " + a.getString(R.string.gq_right_answer, right));
         if (!ok && right != null && !right.isEmpty()) {
             TextView r = ui.text(15, green(ui), Ui.MEDIUM);
@@ -271,13 +281,13 @@ final class GrammarQuiz {
         b.addView(open, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
     }
 
-    private static void choice(Activity a, Ui ui, LinearLayout b, List<String> options, int answer, Answered done) {
+    private static void choice(Activity a, Ui ui, LinearLayout b, List<String> options, int answer, Lang lang, Answered done) {
         List<TextView> buttons = new ArrayList<>();
         for (int i = 0; i < options.size(); i++) {
             final int k = i;
             TextView o = ui.text(16, ui.text, Ui.REGULAR);
             o.setText(options.get(i));
-            o.setContentDescription(a.getString(R.string.lesson_option_desc, options.get(i)));
+            o.setContentDescription(ScreenReader.with(a, R.string.lesson_option_desc, options.get(i), lang));
             o.setMinHeight(ui.dp(48));
             o.setPadding(ui.dp(14), ui.dp(8), ui.dp(14), ui.dp(8));
             o.setBackground(ui.ripple(ui.outline(ui.surface, ui.line, 14), 14));
@@ -315,7 +325,8 @@ final class GrammarQuiz {
         built.setTag("order");
         built.setHint(R.string.order_hint);
         built.setHintTextColor(ui.sub);
-        built.setContentDescription(a.getString(R.string.order_desc));
+        Lang lang = lang(q);
+        ScreenReader.order(built, lang, false);
         b.addView(built, Page.full(ui.dp(10), 0));
         PracticeActivity.Flow words = new PracticeActivity.Flow(a, ui.dp(8));
         b.addView(words, Page.full(ui.dp(10), 0));
@@ -324,7 +335,10 @@ final class GrammarQuiz {
         Runnable[] refresh = new Runnable[1];
         refresh[0] = () -> {
             built.setText(String.join(" ", placed));
-            if (placed.size() == q.options.size()) {
+            if (placed.size() < q.options.size()) {
+                ScreenReader.order(built, lang, false);
+                ScreenReader.focus(built);                 // the word tapped is gone from under the finger
+            } else {
                 for (TextView t : chips) t.setClickable(false);
                 built.setClickable(false);
                 String given = String.join(" ", placed);
@@ -334,13 +348,14 @@ final class GrammarQuiz {
                     built.setText(q.explain);          // with its capital and full stop
                     Feel.right(built);
                 } else Feel.wrong(built);
+                ScreenReader.order(built, lang, true);
                 done.answered(ok, given, q.explain);
             }
         };
         for (String w : q.options) {
             TextView chip = ui.pill(w, false);
             chip.setAllCaps(false);
-            chip.setContentDescription(a.getString(R.string.lesson_word_desc, w));
+            chip.setContentDescription(ScreenReader.with(a, R.string.lesson_word_desc, w, lang));
             chip.setOnClickListener(v -> {
                 placed.add(w);
                 chip.setVisibility(View.INVISIBLE);

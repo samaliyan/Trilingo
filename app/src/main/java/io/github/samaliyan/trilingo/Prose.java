@@ -110,6 +110,25 @@ final class Prose {
         return b.toString();
     }
 
+    /** {start, end} of the parts in Persian letters, with the spaces, digits and signs between two Persian words. */
+    static List<int[]> persianRuns(CharSequence text) {
+        List<int[]> out = new ArrayList<>();
+        int start = -1, end = 0;
+        for (int i = 0, n = text == null ? 0 : text.length(); i < n; i++) {
+            char c = text.charAt(i);
+            if (!Character.isLetter(c)) continue;
+            if (Character.UnicodeBlock.of(c) == Character.UnicodeBlock.ARABIC) {
+                if (start < 0) start = i;
+                end = i + 1;
+            } else if (start >= 0) {
+                out.add(new int[]{start, end});
+                start = -1;
+            }
+        }
+        if (start >= 0) out.add(new int[]{start, end});
+        return out;
+    }
+
     /**
      * Where a right-to-left mark is needed, for any text on screen: the start of each paragraph that is Persian
      * although its first letter is Latin ("du را برای دوستان … به کار می‌برند"). A word with its meaning, a

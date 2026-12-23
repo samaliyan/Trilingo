@@ -215,11 +215,13 @@ public final class PlacementActivity extends Activity {
                 if (take(kept)) next();
                 else begin();
             }));
-            c.addView(on, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(50)));
+            on.setMinHeight(ui.dp(50));
+            c.addView(on, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         }
         TextView start = ui.pill(getString(kept == null ? R.string.gx_placement_start : R.string.gx_placement_anew), kept == null);
         start.setOnClickListener(Ui.once(v -> begin()));
-        LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(50));
+        start.setMinHeight(ui.dp(50));
+        LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         sp.topMargin = kept == null ? 0 : ui.dp(8);
         c.addView(start, sp);
     }
@@ -254,8 +256,10 @@ public final class PlacementActivity extends Activity {
                 next();
                 return;
             }
-            keep();
-            intro();
+            LeaveRound.ask(this, ui, test.answered() > 0, R.string.round_quit_kept, () -> {
+                keep();
+                intro();
+            });
             return;
         }
         super.onBackPressed();
@@ -320,9 +324,12 @@ public final class PlacementActivity extends Activity {
         c.addView(card, Page.full(0, ui.dp(14)));
         Feel.appear(card);
         next.setOnClickListener(v -> {
-            if (counted[0] && page.content.indexOfChild(next) >= 0) next();     // once: a second tap would skip one
+            if (!counted[0] || page.content.indexOfChild(next) < 0) return;      // once: a second tap would skip one
+            next();
+            focus();
         });
-        c.addView(next, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(50)));
+        next.setMinHeight(ui.dp(50));
+        c.addView(next, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         unsure.setOnClickListener(v -> {
             if (counted[0] || page.content.indexOfChild(unsure) < 0) return;
             counted[0] = true;
@@ -330,8 +337,14 @@ public final class PlacementActivity extends Activity {
             open = "";
             if (q.lessonId != null) missed.add(q.lessonId);
             next();
+            focus();
         });
-        c.addView(unsure, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(48)));
+        c.addView(unsure, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+    }
+
+    /** A screen reader goes on with the question that came, or the result. */
+    private void focus() {
+        ScreenReader.focus(page.content.findViewWithTag(seen ? "result" : "question"));
     }
 
     private void result() {
@@ -349,6 +362,7 @@ public final class PlacementActivity extends Activity {
         TextView big = ui.text(40, ui.accent, Ui.MEDIUM);
         big.setText(level);
         big.setGravity(Gravity.CENTER);
+        big.setTag("result");
         big.setContentDescription(getString(R.string.gx_placement_your_level) + " " + level);
         c.addView(big, Page.full(ui.dp(4), 0));
         TextView name = ui.text(16, ui.text, Ui.REGULAR);
@@ -381,13 +395,14 @@ public final class PlacementActivity extends Activity {
                 levelSet = true;
                 result();
             }));
-            c.addView(take, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(50)));
+            take.setMinHeight(ui.dp(50));
+            c.addView(take, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
             TextView keep = ui.pill(getString(R.string.gx_placement_keep, now), false);
             keep.setOnClickListener(Ui.once(v -> {
                 levelKept = true;
                 result();
             }));
-            LinearLayout.LayoutParams kp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(48));
+            LinearLayout.LayoutParams kp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             kp.topMargin = ui.dp(8);
             kp.bottomMargin = ui.dp(20);
             c.addView(keep, kp);
@@ -403,14 +418,14 @@ public final class PlacementActivity extends Activity {
                         Toast.LENGTH_SHORT).show();
                 result();
             });
-            c.addView(mark, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(50)));
+            mark.setMinHeight(ui.dp(50));
+            c.addView(mark, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         }
         // one main button at a time: first the level is chosen, then the lesson to start at is offered
         boolean fromIntro = getIntent().getBooleanExtra(EXTRA_INTRO, false);
         if (start != null && !fromIntro && (levelSet || levelKept)) {
             final Grammar.Lesson first = start;
             TextView go = ui.pill(getString(R.string.gx_placement_start_at, first.title(explain)), true);
-            go.setMaxLines(2);
             go.setPadding(ui.dp(16), ui.dp(8), ui.dp(16), ui.dp(8));
             go.setOnClickListener(Ui.once(v -> {
                 GrammarViews.open(this, first);
@@ -425,7 +440,8 @@ public final class PlacementActivity extends Activity {
         if (fromIntro && (levelSet || levelKept)) {
             TextView go = ui.pill(getString(R.string.learn_continue), true);
             go.setOnClickListener(Ui.once(v -> finish()));
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(50));
+            go.setMinHeight(ui.dp(50));
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             lp.topMargin = ui.dp(10);
             c.addView(go, lp);
         }
@@ -442,7 +458,7 @@ public final class PlacementActivity extends Activity {
         }
         TextView again = ui.pill(getString(R.string.gx_placement_again), false);
         again.setOnClickListener(v -> intro());
-        LinearLayout.LayoutParams ap = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(48));
+        LinearLayout.LayoutParams ap = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         ap.topMargin = ui.dp(10);
         c.addView(again, ap);
     }

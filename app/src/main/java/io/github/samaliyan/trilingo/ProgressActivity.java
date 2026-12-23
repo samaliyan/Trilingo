@@ -12,7 +12,6 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-
 import android.widget.ImageView;
 
 import java.text.SimpleDateFormat;
@@ -32,12 +31,19 @@ import java.util.function.LongPredicate;
 public final class ProgressActivity extends Activity {
     private Ui ui;
     private Page page;
+    private ScrollPlace place;
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
         ui = Ui.of(this);
         ui.applyWindow(this);
         page = new Page(this, ui, getString(R.string.progress));
+        place = new ScrollPlace(page, saved);
+    }
+
+    @Override protected void onSaveInstanceState(Bundle out) {
+        super.onSaveInstanceState(out);
+        place.save(out);
     }
 
     @Override protected void onResume() {
@@ -59,7 +65,7 @@ public final class ProgressActivity extends Activity {
         GrammarProgress gp = Store.grammarProgress(this);
         Lang lang = Links.learning(this);
         long now = System.currentTimeMillis();
-        int scrollY = page.scroll.getScrollY();
+        place.keep();
         LinearLayout c = page.content;
         c.removeAllViews();
 
@@ -143,7 +149,6 @@ public final class ProgressActivity extends Activity {
         TextView practise = ui.pill(getString(R.string.learn), true);
         practise.setOnClickListener(Ui.once(v -> startActivity(new Intent(this, LearnActivity.class))));
         c.addView(practise, Page.full(ui.dp(4), 0));
-        practise.getLayoutParams().height = ui.dp(48);
 
         // ---------------------------------------------------------------- grammar
         Grammar g = Lexicon.grammar();
@@ -178,14 +183,13 @@ public final class ProgressActivity extends Activity {
             for (GrammarProgress.Certificate cert : certs) c.addView(certificateRow(cert), Page.full(0, ui.dp(10)));
             c.addView(new View(this), Page.full(0, ui.dp(10)));
         }
-        page.scroll.post(() -> page.scroll.scrollTo(0, scrollY));
     }
 
     /** A part's heading. */
     private TextView header(String text) {
-        TextView h = ui.line(13, ui.accent, Ui.MEDIUM);
+        TextView h = ui.lines(2, 13, ui.accent, Ui.MEDIUM);
         h.setText(text);
-        if (android.os.Build.VERSION.SDK_INT >= 28) h.setAccessibilityHeading(true);
+        Ui.heading(h);
         return h;
     }
 
@@ -227,7 +231,7 @@ public final class ProgressActivity extends Activity {
         r.addView(i, new LinearLayout.LayoutParams(ui.dp(24), ui.dp(24)));
         LinearLayout texts = new LinearLayout(this);
         texts.setOrientation(LinearLayout.VERTICAL);
-        TextView t = ui.line(16, ui.text, Ui.MEDIUM);
+        TextView t = ui.lines(2, 16, ui.text, Ui.MEDIUM);
         t.setText(R.string.progress_mistakes);
         texts.addView(t);
         TextView n = ui.text(13, ui.sub, Ui.REGULAR);
@@ -254,7 +258,7 @@ public final class ProgressActivity extends Activity {
     /** Words learned (written right at least once in Learn) per level, of the learning language. */
     private View byLevel(Lang lang) {
         LinearLayout b = box();
-        TextView t = ui.line(14, ui.text, Ui.MEDIUM);
+        TextView t = ui.lines(2, 14, ui.text, Ui.MEDIUM);
         t.setText(getString(R.string.progress_by_level, lang.label));
         b.addView(t);
         CourseThemes themes = Lexicon.themes();
@@ -274,7 +278,7 @@ public final class ProgressActivity extends Activity {
         for (Map.Entry<String, Integer> e : by.entrySet()) {
             LinearLayout row = new LinearLayout(this);
             row.setGravity(Gravity.CENTER_VERTICAL);
-            TextView name = ui.line(14, ui.sub, Ui.REGULAR);
+            TextView name = ui.lines(2, 14, ui.sub, Ui.REGULAR);
             String level = e.getKey(), title = Levels.name(level);
             name.setText(title.isEmpty() ? level : getString(R.string.progress_by_level_row, level, title));
             row.addView(name, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
@@ -300,7 +304,7 @@ public final class ProgressActivity extends Activity {
         r.addView(medal, new LinearLayout.LayoutParams(ui.dp(28), ui.dp(28)));
         LinearLayout texts = new LinearLayout(this);
         texts.setOrientation(LinearLayout.VERTICAL);
-        TextView t = ui.line(16, ui.text, Ui.MEDIUM);
+        TextView t = ui.lines(2, 16, ui.text, Ui.MEDIUM);
         String langName = getString(cert.lang == Lang.DE ? R.string.grammar_german : R.string.grammar_english);
         t.setText(getString(R.string.gx_cert_title, langName, cert.level));
         texts.addView(t);
@@ -437,7 +441,7 @@ public final class ProgressActivity extends Activity {
     /** Bars of {@code values}, the one at {@code mark} in the accent colour, labelled at both ends. */
     private View chart(String title, List<Integer> values, int mark, String first, String last, String order) {
         LinearLayout b = box();
-        TextView t = ui.line(14, ui.text, Ui.MEDIUM);
+        TextView t = ui.lines(2, 14, ui.text, Ui.MEDIUM);
         t.setText(title);
         b.addView(t);
         Bars bars = new Bars(this, values, mark);

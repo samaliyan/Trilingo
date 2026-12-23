@@ -93,7 +93,8 @@ public final class OnboardingActivity extends Activity {
             if (index == Intro.QUESTIONS && !seenAll) sv.smoothScrollBy(0, Math.max(ui.dp(48), sv.getHeight() * 3 / 4));
             else go(Intro.next(index), true);
         });
-        LinearLayout.LayoutParams np = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(52));
+        LinearLayout.LayoutParams np = Page.full();
+        next.setMinHeight(ui.dp(52));
         np.topMargin = ui.dp(6);
         root.addView(next, np);
         setContentView(root);
@@ -169,6 +170,7 @@ public final class OnboardingActivity extends Activity {
             dots.addView(d, dp);
         }
         boolean last = Intro.next(i) == Intro.DONE;
+        setTitle(i == Intro.QUESTIONS ? R.string.intro5_title : TITLES[i - 1]);       // a screen reader says which page it is
         next.setText(last ? R.string.get_started : R.string.next);
         top.setVisibility(Intro.skippable(i) ? View.VISIBLE : View.GONE);       // its room is the questions'
         skip.setVisibility(last ? View.INVISIBLE : View.VISIBLE);
@@ -189,6 +191,7 @@ public final class OnboardingActivity extends Activity {
         TextView t = ui.text(25, ui.text, Ui.MEDIUM);
         t.setText(TITLES[i]);
         t.setGravity(Gravity.CENTER);
+        Ui.heading(t);
         pageBox.addView(t, Page.full());
         TextView b = ui.text(16, ui.sub, Ui.REGULAR);
         b.setText(BODIES[i]);
@@ -209,7 +212,7 @@ public final class OnboardingActivity extends Activity {
         TextView t = ui.text(21, ui.text, Ui.MEDIUM);
         t.setText(R.string.intro5_title);
         t.setGravity(Gravity.CENTER);
-        if (android.os.Build.VERSION.SDK_INT >= 28) t.setAccessibilityHeading(true);
+        Ui.heading(t);
         pageBox.addView(t, Page.full());
         TextView b = ui.text(13, ui.sub, Ui.REGULAR);
         b.setText(R.string.intro5_body);
@@ -293,7 +296,7 @@ public final class OnboardingActivity extends Activity {
     private View choice(String label, int ask, String[] names, java.util.function.IntSupplier current, java.util.function.IntConsumer pick) {
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);
-        TextView l = ui.line(14, ui.sub, Ui.MEDIUM);
+        TextView l = ui.lines(2, 14, ui.sub, Ui.MEDIUM);
         l.setText(label);
         l.setGravity(Gravity.CENTER);
         box.addView(l, Page.full());

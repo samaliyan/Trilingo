@@ -32,6 +32,11 @@ import java.util.Set;
  */
 public final class TextWordsActivity extends Activity {
     static final String EXTRA_TEXT = "text";
+    /** The text is private (a letter): shown, but not written to the phone's storage. */
+    static final String EXTRA_PRIVATE = "private";
+    /** Kept until it is cleared, on this phone only: the text, its ticks and the level (left out of Android's own backup too). */
+    private static final String PREFS = "text_words", P_TEXT = "text", P_TICKS = "ticks", P_CHANGED = "ticksChanged", P_LEVEL = "level";
+    private boolean keep = true;
     /**
      * The longest text looked at (a long article): another app may share megabytes, and a longer list of
      * words would be slow to find and to show.
@@ -105,35 +110,24 @@ public final class TextWordsActivity extends Activity {
         input.setMinLines(5);
         input.setMaxLines(12);
         input.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
-        input.setBackground(ui.outline(ui.surface, ui.line, 16));
+        input.setBackground(ui.outline(ui.surface, ui.fieldLine, 16));
         input.setPadding(ui.dp(14), ui.dp(12), ui.dp(14), ui.dp(12));
         Ui.bidi(input);
         c.addView(input, Page.full());
 
-        LinearLayout buttons = new LinearLayout(this);
-        buttons.setGravity(Gravity.CENTER_VERTICAL);
+        // beside each other, and under each other where a large font leaves no room
+        PracticeActivity.Flow buttons = new PracticeActivity.Flow(this, ui.dp(10));
         LinearLayout paste = ui.actionPill(Icons.Kind.PASTE, getString(R.string.paste));
         paste.setOnClickListener(v -> paste());
         buttons.addView(paste);
         LinearLayout clear = ui.actionPill(Icons.Kind.CLOSE, getString(R.string.clear));
-        clear.setOnClickListener(v -> {
-            gen++;                                    // an analysis still running is not shown
-            input.setText("");
-            found.clear();
-            chosen.clear();
-            restoreTicks = null;
-            ticksChanged = false;
-            results.removeAllViews();
-            page.clearFooter();
-        });
-        LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        cp.leftMargin = ui.dp(10);
-        buttons.addView(clear, cp);
-        buttons.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1));
+        clear.setOnClickListener(v -> clear());
+        buttons.addView(clear);
         TextView find = ui.pill(getString(R.string.find_words), true);
         find.setOnClickListener(v -> analyse(true));
-        buttons.addView(find, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(48)));
+        buttons.addView(find);
         c.addView(buttons, Page.full(ui.dp(10), ui.dp(6)));
+        undoBar = new UndoBar(this, ui, page.root);
 
         results = new LinearLayout(this);
         results.setOrientation(LinearLayout.VERTICAL);
@@ -146,13 +140,27 @@ public final class TextWordsActivity extends Activity {
         }
         if (given != null && given.length() > MAX_TEXT) given = given.substring(0, MAX_TEXT);   // see MAX_TEXT
         if (given != null && saved == null) input.setText(given);
+        keep = saved == null ? !getIntent().getBooleanExtra(EXTRA_PRIVATE, false) : saved.getBoolean("keep", true);
         android.net.Uri file = (given == null || given.trim().isEmpty()) && Intent.ACTION_SEND.equals(getIntent().getAction())
                 ? ReaderActivity.stream(getIntent()) : null;
         if (saved != null) {
             restoreTicks = saved.getStringArrayList(K_TICKS);
             shownLevel = saved.getString(K_SHOWN_LEVEL);
             ticksChanged = saved.getBoolean(K_TICKS_CHANGED);
+        } else if ((given == null || given.trim().isEmpty()) && file == null) {
+            // opened with nothing: on with the text of last time
+            android.content.SharedPreferences p = getSharedPreferences(PREFS, MODE_PRIVATE);
+            String text = p.getString(P_TEXT, "");
+            if (!text.isEmpty()) {
+                input.setText(text);
+                String ticks = p.getString(P_TICKS, null);
+                restoreTicks = ticks == null ? null : new ArrayList<>(java.util.Arrays.asList(ticks.split("\n")));
+                ticksChanged = p.getBoolean(P_CHANGED, false);
+                shownLevel = p.getString(P_LEVEL, null);
+            }
         }
+        Object cleared = getLastNonConfigurationInstance();
+        if (cleared instanceof Cleared) offerUndo((Cleared) cleared, Math.max(4000, ((Cleared) cleared).left));
         // posted: when the lists are already loaded the callback runs at once, and after a rotation the
         // typed text is put back into the box only after onCreate (onRestoreInstanceState)
         Lexicon.load(this, () -> input.post(() -> {
@@ -170,6 +178,79 @@ public final class TextWordsActivity extends Activity {
         else if (restoreTicks != null) out.putStringArrayList(K_TICKS, restoreTicks);
         out.putString(K_SHOWN_LEVEL, shownLevel);
         out.putBoolean(K_TICKS_CHANGED, ticksChanged);
+        out.putBoolean("keep", keep);
+    }
+
+    @Override protected void onStop() {
+        super.onStop();
+        if (!keep) return;
+        String text = input.getText().toString();
+        android.content.SharedPreferences.Editor e = getSharedPreferences(PREFS, MODE_PRIVATE).edit().clear();
+        if (!text.trim().isEmpty()) {
+            e.putString(P_TEXT, text.length() > MAX_TEXT ? text.substring(0, MAX_TEXT) : text)
+                    .putBoolean(P_CHANGED, ticksChanged).putString(P_LEVEL, shownLevel);
+            // (no words found yet: a new text has its default ticks)
+            java.util.Collection<String> ticks = !found.isEmpty() ? chosen : restoreTicks;
+            if (ticks != null) e.putString(P_TICKS, String.join("\n", ticks));
+        }
+        e.apply();
+    }
+
+    /** What Clear took away, for Undo (kept while the screen turns). */
+    private static final class Cleared {
+        final String text, level;
+        final ArrayList<String> ticks;
+        final boolean changed, keep;
+        long left;
+
+        Cleared(String text, String level, ArrayList<String> ticks, boolean changed, boolean keep) {
+            this.text = text;
+            this.level = level;
+            this.ticks = ticks;
+            this.changed = changed;
+            this.keep = keep;
+        }
+    }
+
+    private UndoBar undoBar;
+    private Cleared undoable;
+
+    private void clear() {
+        gen++;                                        // an analysis still running is not shown
+        Cleared was = new Cleared(input.getText().toString(), shownLevel,
+                !found.isEmpty() ? new ArrayList<>(chosen) : restoreTicks, ticksChanged, keep);
+        input.setText("");
+        found.clear();
+        chosen.clear();
+        restoreTicks = null;
+        ticksChanged = false;
+        keep = true;
+        results.removeAllViews();
+        page.clearFooter();
+        if (!was.text.trim().isEmpty()) offerUndo(was, 0);
+    }
+
+    /** {@code ms}: for how long (0: as usual). */
+    private void offerUndo(Cleared was, long ms) {
+        undoable = was;
+        Runnable undo = () -> {
+            undoable = null;
+            if (isFinishing() || isDestroyed() || input.length() > 0) return;      // written on already
+            input.setText(was.text);
+            shownLevel = was.level;
+            restoreTicks = was.ticks;
+            ticksChanged = was.changed;
+            keep = was.keep;
+            analyse(false);
+        };
+        if (ms > 0) undoBar.show(getString(R.string.check_cleared), undo, ms);
+        else undoBar.show(getString(R.string.check_cleared), undo);
+    }
+
+    @Override public Object onRetainNonConfigurationInstance() {
+        if (undoable == null || undoBar.left() == 0) return null;
+        undoable.left = undoBar.left();
+        return undoable;
     }
 
     @Override protected void onDestroy() {
@@ -186,6 +267,7 @@ public final class TextWordsActivity extends Activity {
             return;
         }
         input.setText(cs);
+        keep = true;
         analyse(true);
     }
 
@@ -204,7 +286,7 @@ public final class TextWordsActivity extends Activity {
         final int g = ++gen;
         results.removeAllViews();
         page.clearFooter();
-        message(getString(busy), null);
+        busy(busy);
         Net.run(() -> from.get(() -> g == gen), (r, err) -> {
             if (g != gen || isFinishing() || isDestroyed()) {
                 if (r != null) r.drop();
@@ -254,11 +336,8 @@ public final class TextWordsActivity extends Activity {
             if (user) Toast.makeText(this, R.string.text_words_empty, Toast.LENGTH_SHORT).show();
             return;
         }
-        if (Lexicon.grammar() == null) {
-            message(getString(R.string.loading), null);
-            return;
-        }
-        message(getString(R.string.loading), null);
+        busy(R.string.loading);
+        if (Lexicon.grammar() == null) return;        // (the lists come: onCreate looks again then)
         final String enLevel = store.myLevel(Lang.EN), deLevel = store.myLevel(Lang.DE), filter = shownLevel;
         // a long text has thousands of words, each looked up in several lists: not on the main thread (an ANR)
         new Thread(() -> {
@@ -297,6 +376,13 @@ public final class TextWordsActivity extends Activity {
         }, "text-words").start();
     }
 
+    /** "Loading…" as on the other screens: a quiet line where the result comes. */
+    private void busy(int what) {
+        TextView t = ui.text(15, ui.sub, Ui.REGULAR);
+        t.setText(what);
+        results.addView(t, Page.full(ui.dp(10), 0));
+    }
+
     private void message(String title, String hint) {
         LinearLayout b = new LinearLayout(this);
         b.setOrientation(LinearLayout.VERTICAL);
@@ -318,8 +404,9 @@ public final class TextWordsActivity extends Activity {
         results.removeAllViews();
         page.clearFooter();
         // "German text · My level:" A1 A2 B1 B2 C1
-        TextView head = ui.line(13, ui.accent, Ui.MEDIUM);
+        TextView head = ui.lines(2, 13, ui.accent, Ui.MEDIUM);
         head.setText(getString(R.string.text_lang_level, lang.label));
+        Ui.heading(head);
         results.addView(head, Page.full(ui.dp(10), ui.dp(4)));
         HorizontalScrollView hs = new HorizontalScrollView(this);
         hs.setHorizontalScrollBarEnabled(false);
@@ -360,7 +447,7 @@ public final class TextWordsActivity extends Activity {
         }
         LinearLayout bar = new LinearLayout(this);
         bar.setGravity(Gravity.CENTER_VERTICAL);
-        TextView count = ui.line(15, ui.text, Ui.MEDIUM);
+        TextView count = ui.lines(2, 15, ui.text, Ui.MEDIUM);
         count.setText(getResources().getQuantityString(R.plurals.new_words_found, found.size(), found.size()));
         bar.addView(count, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         TextView all = ui.text(14, ui.accent, Ui.MEDIUM);
@@ -381,14 +468,13 @@ public final class TextWordsActivity extends Activity {
         Runnable update = () -> {
             save.setText(chosen.isEmpty() ? getString(R.string.choose_words) : getResources().getQuantityString(R.plurals.save_n_words, chosen.size(), chosen.size()));
             save.setEnabled(!chosen.isEmpty());
-            save.setAlpha(chosen.isEmpty() ? 0.5f : 1f);
             all.setText(chosen.size() == found.size() ? R.string.select_none : R.string.select_all);
         };
         final java.util.Set<Lang> langs = store.shownTranslations();
         for (TextWords.Item item : found.subList(0, Math.min(rows, found.size()))) {
             LinearLayout r = new LinearLayout(this);
             r.setGravity(Gravity.CENTER_VERTICAL);
-            r.setPadding(ui.dp(8), ui.dp(8), ui.dp(16), ui.dp(8));
+            r.setPadding(ui.dp(8), ui.dp(8), 0, ui.dp(8));
             r.setMinimumHeight(ui.dp(56));
             r.setBackground(ui.ripple(null, 0));
             CheckBox cb = new CheckBox(this);
@@ -401,28 +487,13 @@ public final class TextWordsActivity extends Activity {
             r.addView(cb);
             LinearLayout texts = new LinearLayout(this);
             texts.setOrientation(LinearLayout.VERTICAL);
-            LinearLayout top = new LinearLayout(this);
-            top.setGravity(Gravity.CENTER_VERTICAL);
-            TextView w = ui.line(16, ui.text, Ui.MEDIUM);
-            w.setText(item.word);
-            top.addView(w);
-            if (item.level != null) {
-                TextView lv = ui.text(11, ui.accent, Ui.MEDIUM);
-                lv.setText(item.level);
-                lv.setPadding(ui.dp(6), ui.dp(1), ui.dp(6), ui.dp(1));
-                lv.setBackground(ui.round(ui.accentSoft, 8));
-                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-                lp.leftMargin = ui.dp(8);
-                top.addView(lv, lp);
-            }
-            if (item.count > 1) {
-                TextView n = ui.text(12, ui.sub, Ui.REGULAR);
-                n.setText(getString(R.string.times_n, item.count));
-                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-                lp.leftMargin = ui.dp(8);
-                top.addView(n, lp);
-            }
-            texts.addView(top);
+            // the word, small behind it its level and how often it comes: one text, so nothing is cut with a large font
+            android.text.SpannableStringBuilder named = new android.text.SpannableStringBuilder(item.word);
+            if (item.level != null) small(named, item.level, ui.accent);
+            if (item.count > 1) small(named, getString(R.string.times_n, item.count), ui.sub);
+            TextView w = ui.text(16, ui.text, Ui.MEDIUM);
+            w.setText(named);
+            texts.addView(w);
             // English and Persian on their own lines (mixed in one line, the directions get mixed up)
             String meaning = Shown.meaning(meaningOf(item.word), lang, langs);
             boolean lookUp = meaning.isEmpty() && missing.size() < LOOK_UP && online();
@@ -438,12 +509,9 @@ public final class TextWordsActivity extends Activity {
             LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
             tp.leftMargin = ui.dp(4);
             r.addView(texts, tp);
-            if (Speech.canSpeak(lang)) {
-                r.setPadding(ui.dp(8), ui.dp(8), ui.dp(4), ui.dp(8));
-                r.addView(ui.speakButton(item.word, lang), ui.speakParams());
-            }
-            String desc = item.word + (item.level == null ? "" : ", " + item.level) + (meaning.isEmpty() ? "" : ". " + meaning);
-            r.setContentDescription(desc);
+            if (Speech.canSpeak(lang)) r.addView(ui.speakButton(item.word, lang), ui.speakParams());
+            r.setContentDescription(android.text.TextUtils.concat(Ui.in(lang, item.word), item.level == null ? "" : ", " + item.level,
+                    meaning.isEmpty() ? "" : ". ", Ui.marked(meaning)));
             // TalkBack hears the row as a check box, ticked or not (the box itself is hidden from it)
             r.setAccessibilityDelegate(checkable(cb));
             r.setOnClickListener(v -> {
@@ -454,9 +522,13 @@ public final class TextWordsActivity extends Activity {
                 update.run();
             });
             final Lang wordLang = lang;
+            View.OnClickListener open = Ui.once(v -> startActivity(MainActivity.internal(this).putExtra(MainActivity.EXTRA_TEXT, item.word)
+                    .putExtra(MainActivity.EXTRA_LANG, wordLang.code)));         // Back comes back to the list
+            android.widget.ImageButton arrow = ui.iconButton(Icons.Kind.CHEVRON, ui.sub, Said.with(this, R.string.text_words_open, lang, item.word));
+            arrow.setOnClickListener(open);
+            r.addView(arrow, new LinearLayout.LayoutParams(ui.dp(44), ui.dp(48)));
             r.setOnLongClickListener(v -> {
-                startActivity(MainActivity.internal(this).putExtra(MainActivity.EXTRA_TEXT, item.word)
-                        .putExtra(MainActivity.EXTRA_LANG, wordLang.code));      // Back comes back to the list
+                open.onClick(v);
                 return true;
             });
             list.addView(r);
@@ -485,9 +557,19 @@ public final class TextWordsActivity extends Activity {
         results.addView(tip);
         save.setOnClickListener(v -> chooseFolder());
         // always in sight, however long the list is
-        page.footer().addView(save, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(52)));
+        save.setMinHeight(ui.dp(52));
+        page.footer().addView(save, Page.full());
         update.run();
         lookUp(missing);
+    }
+
+    /** {@code t} smaller and in {@code color} at the end of {@code b}. */
+    private static void small(android.text.SpannableStringBuilder b, String t, int color) {
+        b.append("  ");
+        int from = b.length();
+        b.append(t);
+        b.setSpan(new android.text.style.RelativeSizeSpan(0.75f), from, b.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        b.setSpan(new android.text.style.ForegroundColorSpan(color), from, b.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
     }
 
     /** The word's meaning: the built-in dictionary's, else the one found online here; "" for none. */
@@ -554,7 +636,7 @@ public final class TextWordsActivity extends Activity {
                             // a screen reader reads the meaning found too
                             View r = (View) row.getParent().getParent();
                             if (r != null && r.getContentDescription() != null)
-                                r.setContentDescription(r.getContentDescription() + ". " + said);
+                                r.setContentDescription(android.text.TextUtils.concat(r.getContentDescription(), ". ", Ui.marked(said)));
                         }
                     });
                     if (m == null) break;
@@ -566,7 +648,7 @@ public final class TextWordsActivity extends Activity {
     }
 
     /** A row that TalkBack reads as a check box with the state of {@code cb}. */
-    private static View.AccessibilityDelegate checkable(CheckBox cb) {
+    static View.AccessibilityDelegate checkable(CheckBox cb) {
         return new View.AccessibilityDelegate() {
             @Override public void onInitializeAccessibilityNodeInfo(View host, android.view.accessibility.AccessibilityNodeInfo info) {
                 super.onInitializeAccessibilityNodeInfo(host, info);

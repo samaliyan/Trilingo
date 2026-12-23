@@ -8,9 +8,6 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 import android.text.InputType;
-import android.text.Spannable;
-import android.text.Spanned;
-import android.text.style.BackgroundColorSpan;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -29,8 +26,8 @@ import java.util.Set;
 
 /**
  * Read any text — pasted, from a web link, an EPUB book, a PDF (read on the phone with text recognition) or a
- * text file — with every word coloured by how well it is known (as in LingQ): blue new, yellow being learned,
- * plain known. A tap shows a word's meaning; Save keeps it with its sentence (for review "In a sentence"),
+ * text file — with every word marked by how well it is known (as in LingQ): a line under a new one, dots under one
+ * being learned ({@link TextMarks}), a known one plain. A tap shows a word's meaning; Save keeps it with its sentence (for review "In a sentence"),
  * "I know this word" makes it plain everywhere. Above the text: how much of it the reader knows, which says
  * whether it suits them (about 95% is comfortable reading).
  */
@@ -72,7 +69,9 @@ public final class ReaderActivity extends Activity {
     /** The page's text view, and the sentence being read aloud in it (start, end), or null. */
     private TextView pageView;
     private int[] reading;
-    private BackgroundColorSpan readMark;
+    /** The marks of its words and of that sentence, and the bar beside it. */
+    private TextMarks marks;
+    private TextMarks.Bar readBar;
     /** Holds "Check my words" at the end of the page. */
     private LinearLayout checkHolder;
     /** The menu of an open text (its language), in the top bar; the bar "60 words marked as known · Undo". */
@@ -102,6 +101,8 @@ public final class ReaderActivity extends Activity {
         menu.setVisibility(View.GONE);
         menu.setOnClickListener(v -> options());
         page.action(menu);
+        page.column(640);
+        page.content.setClipToPadding(false);         // the bar beside the lines read aloud stands in the margin
         undo = new UndoBar(this, ui);
         slow = saved != null && saved.getBoolean("slow");
         lib = library(this);
@@ -219,15 +220,20 @@ public final class ReaderActivity extends Activity {
         TextView t = pageView;
         android.text.Layout l = t == null || item == null || pages.isEmpty() ? null : t.getLayout();
         int y = page.scroll.getScrollY();
-        if (l == null || y <= t.getTop()) return 0;
-        return l.getLineStart(l.getLineForVertical(y - t.getTop() + ui.dp(4)));
+        if (l == null || y <= textTop()) return 0;
+        return l.getLineStart(l.getLineForVertical(y - textTop() + ui.dp(4)));
+    }
+
+    /** Where the page's text begins on the scrolled page. */
+    private int textTop() {
+        return pageView.getTop() + ((View) pageView.getParent()).getTop();
     }
 
     /** Scrolls to a {@link #place}. */
     private void goTo(int place) {
         TextView t = pageView;
         android.text.Layout l = t == null ? null : t.getLayout();
-        if (l != null && place > 0 && place <= t.length()) page.scroll.scrollTo(0, t.getTop() + l.getLineTop(l.getLineForOffset(place)));
+        if (l != null && place > 0 && place <= t.length()) page.scroll.scrollTo(0, textTop() + l.getLineTop(l.getLineForOffset(place)));
     }
 
     // ------------------------------------------------------------------ the list of texts
@@ -267,6 +273,7 @@ public final class ReaderActivity extends Activity {
         }
         TextView h = ui.line(13, ui.accent, Ui.MEDIUM);
         h.setText(R.string.reader_your_texts);
+        Ui.heading(h);
         c.addView(h, Page.full(ui.dp(4), ui.dp(8)));
         for (Library.Item i : items) c.addView(row(i), Page.full(0, ui.dp(8)));
     }
@@ -277,7 +284,7 @@ public final class ReaderActivity extends Activity {
         b.setBackground(ui.ripple(ui.round(ui.surface, 16), 16));
         b.setPadding(ui.dp(16), ui.dp(12), ui.dp(16), ui.dp(12));
         TextView t = ui.text(16, ui.text, Ui.MEDIUM);
-        t.setText(i.title);
+        t.setText(Ui.in(i.lang, i.title));
         t.setMaxLines(2);
         t.setEllipsize(android.text.TextUtils.TruncateAt.END);
         b.addView(t);
@@ -752,33 +759,38 @@ public final class ReaderActivity extends Activity {
         return m;
     }
 
-    private int learningColor() {
-        return ui.dark ? 0xFF4A3B12 : 0xFFFCEFC0;
-    }
-
     private void show() {
         if (item == null || pages.isEmpty()) return;
         LinearLayout c = page.content;
         c.removeAllViews();
         page.title.setText(item.title);
-        c.addView(statsCard(), Page.full(ui.dp(4), ui.dp(12)));
 
         String text = pages.get(at);
         TextView t = ui.text(store.textScale() >= 2 ? 19 : 18, ui.text, Ui.REGULAR);
         t.setLineSpacing(ui.dp(4), 1.25f);
         t.setPadding(ui.dp(4), 0, ui.dp(4), 0);
         WordSheet.words(this, ui, t, text, item.lang, (w, pos) -> tapped(w, text, pos));
-        colour(t, text);
+        marks = new TextMarks(t, ui);
+        words.each(text, (w, a, b) -> {
+            Reading.Status st = status.get(w);
+            if (st == Reading.Status.NEW || st == Reading.Status.LEARNING) marks.word(a, b, st == Reading.Status.LEARNING);
+        });
         pageView = t;
+        c.addView(statsCard(), Page.full(ui.dp(4), ui.dp(12)));
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        LinearLayout.LayoutParams bp = Page.full();
+        readBar = TextMarks.Bar.inBox(box, t, ui, bp);
+        box.addView(t, Page.full());
+        c.addView(box, bp);
         if (voice != SILENT && reading != null) markReading(reading, false);
-        c.addView(t, Page.full());
 
         // the page's end: all new words known, and the next page
         LinearLayout row = new LinearLayout(this);
         row.setGravity(Gravity.CENTER_VERTICAL);
         int fresh = newOnPage(text).size();
         if (fresh > 0) {
-            TextView all = ui.pill(getString(R.string.reader_all_known, fresh), false);
+            TextView all = ui.pill(getResources().getQuantityString(R.plurals.reader_all_known, fresh, fresh), false);
             all.setAllCaps(false);
             all.setOnClickListener(v -> {
                 markAll(newOnPage(text));
@@ -789,12 +801,12 @@ public final class ReaderActivity extends Activity {
         if (at > 0) {
             TextView prev = ui.pill(getString(R.string.reader_previous), false);
             prev.setOnClickListener(v -> turn(-1));
-            row.addView(prev, new LinearLayout.LayoutParams(0, ui.dp(48), 1));
+            row.addView(prev, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1));   // as high as the other one
         }
         if (at < pages.size() - 1) {
             TextView next = ui.pill(getString(R.string.reader_next), true);
             next.setOnClickListener(v -> turn(1));
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ui.dp(48), 1);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1);
             if (at > 0) lp.leftMargin = ui.dp(10);
             row.addView(next, lp);
         }
@@ -806,7 +818,7 @@ public final class ReaderActivity extends Activity {
                 if (after == null) readOn();
                 else open(after, after.page);
             }));
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 2);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 2);
             if (at > 0) lp.leftMargin = ui.dp(10);
             row.addView(on, lp);
         }
@@ -870,7 +882,7 @@ public final class ReaderActivity extends Activity {
         Sheet s = new Sheet(this, ui, getString(R.string.recall_check), item.title);
         Library.Item it = item;
         // a word saved by "Not yet" is coloured again on the page
-        s.body.addView(WordSheet.recallCheck(this, ui, item.lang, new ArrayList<>(looked.values()), getString(R.string.reader),
+        s.body.addView(WordSheet.recallCheck(this, ui, item.lang, new ArrayList<>(looked.values()), folder(),
                 w -> {
                     if (!isFinishing() && !isDestroyed()) refresh(it, w);
                 }), Page.full());
@@ -885,7 +897,7 @@ public final class ReaderActivity extends Activity {
         page.scroll.post(() -> page.scroll.scrollTo(0, 0));
     }
 
-    /** "You know 86% of the words · 23 new words · 5 being learned", a bar, and what the colours mean. */
+    /** "You know 86% of the words · 23 new words · 5 being learned", a bar, and what the marks mean. */
     private View statsCard() {
         LinearLayout b = new LinearLayout(this);
         b.setOrientation(LinearLayout.VERTICAL);
@@ -911,18 +923,17 @@ public final class ReaderActivity extends Activity {
         LinearLayout bar = new LinearLayout(this);
         bar.setBackground(ui.round(ui.line, 4));
         int counted = Math.max(1, stats.words - stats.names);
-        int learningBar = ui.dark ? 0xFFE3B341 : 0xFFF2C94C;
         addBar(bar, stats.known, counted, ui.good);
-        addBar(bar, stats.learning, counted, learningBar);
-        addBar(bar, stats.fresh, counted, ui.accent);
+        addBar(bar, stats.learning, counted, marks.learning);
+        addBar(bar, stats.fresh, counted, marks.fresh);
         b.addView(bar, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(6)));
         // the legend in the bar's order: each with the bar's colour, and shown as the words look in the text
         LinearLayout legend = new LinearLayout(this);
         legend.setGravity(Gravity.CENTER_VERTICAL);
         PracticeActivity.Flow keys = new PracticeActivity.Flow(this, ui.dp(6));   // wraps on a narrow screen
-        keys.addView(chip(getString(R.string.reader_legend_known), 0, ui.good));
-        keys.addView(told(chip(getString(R.string.reader_legend_learning), learningColor(), learningBar), Reading.Status.LEARNING));
-        keys.addView(told(chip(getString(R.string.reader_legend_new), ui.accentSoft, ui.accent), Reading.Status.NEW));
+        keys.addView(chip(R.string.reader_legend_known, Reading.Status.KNOWN, ui.good));
+        keys.addView(told(chip(R.string.reader_legend_learning, Reading.Status.LEARNING, marks.learning), Reading.Status.LEARNING));
+        keys.addView(told(chip(R.string.reader_legend_new, Reading.Status.NEW, marks.fresh), Reading.Status.NEW));
         legend.addView(keys, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         LinearLayout.LayoutParams lp = Page.full(ui.dp(10), 0);
         b.addView(legend, lp);
@@ -953,12 +964,13 @@ public final class ReaderActivity extends Activity {
         return b.toString().trim();
     }
 
-    /** The colours in words, for those who hear the screen: "new: Genehmigung, beantragen…" (the words of this page). */
+    /** The marks in words, for those who hear the screen: "new: Genehmigung, beantragen…" (the words of this page). */
     private TextView told(TextView chip, Reading.Status st) {
         List<String> words = wordsOf(pages.get(at), st);
         if (words.isEmpty()) return chip;
         String some = String.join(", ", words.subList(0, Math.min(40, words.size())));
-        chip.setContentDescription(chip.getText() + ": " + some + (words.size() > 40 ? "…" : ""));
+        CharSequence list = some + (words.size() > 40 ? "…" : "");
+        chip.setContentDescription(android.text.TextUtils.concat(chip.getText().toString(), ": ", Ui.in(item.lang, list)));
         return chip;
     }
 
@@ -1038,17 +1050,15 @@ public final class ReaderActivity extends Activity {
     /** Marks the sentence being read aloud on the page ({@code r} start and end; null: none), keeping it in view ({@code follow}). */
     private void markReading(int[] r, boolean follow) {
         TextView t = pageView;
-        if (t == null || !(t.getText() instanceof Spannable)) return;
-        Spannable sp = (Spannable) t.getText();
-        if (readMark != null) sp.removeSpan(readMark);
-        if (r == null || r[1] > sp.length()) return;
-        if (readMark == null) readMark = new BackgroundColorSpan(ui.highlight);
-        sp.setSpan(readMark, r[0], r[1], Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        if (follow) t.post(() -> {
+        if (t == null) return;
+        int[] now = r == null || r[1] > t.length() ? null : r;
+        marks.read(now);
+        readBar.read(now);
+        if (now != null && follow) t.post(() -> {
             android.text.Layout l = t.getLayout();
-            if (l == null || r[1] > t.getText().length()) return;
-            int top = t.getTop() + l.getLineTop(l.getLineForOffset(r[0]));
-            int bottom = t.getTop() + l.getLineBottom(l.getLineForOffset(r[1]));
+            if (l == null || t != pageView || r[1] > t.length()) return;
+            int top = textTop() + l.getLineTop(l.getLineForOffset(r[0]));
+            int bottom = textTop() + l.getLineBottom(l.getLineForOffset(r[1]));
             int y = page.scroll.getScrollY(), h = page.scroll.getHeight();
             if (top < y + ui.dp(24) || bottom > y + h - ui.dp(96)) page.scroll.smoothScrollTo(0, Math.max(0, top - h / 3));
         });
@@ -1105,35 +1115,24 @@ public final class ReaderActivity extends Activity {
         if (n <= 0) return;
         View v = new View(this);
         v.setBackground(ui.round(color, 4));
-        bar.addView(v, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, (float) n / of));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, (float) n / of);
+        if (bar.getChildCount() > 0) lp.leftMargin = ui.dp(2);       // apart, also for who does not see the colours
+        bar.addView(v, lp);
     }
 
-    /** A legend entry: a dot in the bar's colour, then the label on the colour the words have in the text (0: none). */
-    private TextView chip(String label, int color, int dot) {
+    /** A legend entry: a dot in the bar's colour, then the label marked as the words in the text are. */
+    private TextView chip(int label, Reading.Status st, int dot) {
         TextView t = ui.text(13, ui.text, Ui.REGULAR);
-        t.setText(label);
-        if (color != 0) t.setBackground(ui.round(color, 6));
+        t.setText(getString(label), TextView.BufferType.SPANNABLE);
+        if (st != Reading.Status.KNOWN) new TextMarks(t, ui).word(0, t.length(), st == Reading.Status.LEARNING);
         android.graphics.drawable.GradientDrawable d = new android.graphics.drawable.GradientDrawable();
         d.setShape(android.graphics.drawable.GradientDrawable.OVAL);
         d.setColor(dot);
         d.setSize(ui.dp(8), ui.dp(8));
         t.setCompoundDrawablesRelativeWithIntrinsicBounds(d, null, null, null);
         t.setCompoundDrawablePadding(ui.dp(5));
-        t.setPadding(color != 0 ? ui.dp(8) : ui.dp(2), ui.dp(3), ui.dp(8), ui.dp(3));
+        t.setPadding(ui.dp(2), ui.dp(3), ui.dp(8), ui.dp(3));
         return t;
-    }
-
-    /** New words get a blue background, words being learned a yellow one. */
-    private void colour(TextView t, String text) {
-        CharSequence cs = t.getText();
-        if (!(cs instanceof Spannable)) return;
-        Spannable sp = (Spannable) cs;
-        for (BackgroundColorSpan old : sp.getSpans(0, sp.length(), BackgroundColorSpan.class)) sp.removeSpan(old);
-        words.each(text, (w, a, b) -> {
-            Reading.Status st = status.get(w);
-            if (st == Reading.Status.NEW) sp.setSpan(new BackgroundColorSpan(ui.accentSoft), a, b, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-            else if (st == Reading.Status.LEARNING) sp.setSpan(new BackgroundColorSpan(learningColor()), a, b, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        });
     }
 
     private List<String> newOnPage(String text) {
@@ -1193,7 +1192,12 @@ public final class ReaderActivity extends Activity {
             if (dict != null && !k) lib.setKnown(lang, dict.query.replaceFirst("^(der|die|das|to|sich) ", ""), false);
         };
         x.onChange = () -> refresh(it, judged);
-        WordSheet.show(this, ui, word, lang, getString(R.string.reader), x);
+        WordSheet.show(this, ui, word, lang, folder(), x);
+    }
+
+    /** The folder of the words saved here: "Reader"; "Read" for a learner who has that one (its name until 2.09). */
+    private String folder() {
+        return nb.folders().contains("Read") ? "Read" : getString(R.string.reader);
     }
 
     /** A word saved, marked or reviewed in the text {@code it}: its state again (all its forms on the page), drawn. */

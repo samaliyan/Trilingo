@@ -106,6 +106,12 @@ public final class PluralActivity extends Activity {
         return true;
     }
 
+    /** Back within the round asks: its answers count, and the nouns missed come first the next time. */
+    @Override public void onBackPressed() {
+        int answers = at + (result >= 0 ? 1 : 0);
+        LeaveRound.ask(this, ui, answers > 0 && answers < queue.size(), R.string.round_quit_kept, this::finish);
+    }
+
     @Override protected void onStop() {
         Speech.stop();
         super.onStop();
@@ -175,7 +181,8 @@ public final class PluralActivity extends Activity {
         task.setText(R.string.plurals_task);
         c.addView(task, Page.full(0, ui.dp(6)));
         TextView q = ui.text(26, ui.text, Ui.MEDIUM);
-        q.setText(item.article + " " + item.noun + "  →  die …");
+        q.setText(Ui.in(Lang.DE, item.article + " " + item.noun + "  →  die …"));
+        q.setTag("question");
         c.addView(ui.withSpeaker(q, item.article + " " + item.noun, Lang.DE), Page.full(0, ui.dp(4)));
         Dict dict = Lexicon.dict(Lang.DE);
         String meaning = dict == null ? "" : dict.summary(item.noun);
@@ -195,7 +202,7 @@ public final class PluralActivity extends Activity {
         // a plural is a noun: capital first letter; no suggestions that would give it away
         input.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_WORDS | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
         input.setImeOptions(EditorInfo.IME_ACTION_DONE);
-        input.setBackground(ui.outline(ui.surface, result < 0 ? ui.line : result == PluralDrill.WRONG ? ui.danger
+        input.setBackground(ui.outline(ui.surface, result < 0 ? ui.fieldLine : result == PluralDrill.WRONG ? ui.danger
                 : result == PluralDrill.RIGHT ? ui.good : ui.almost(), 14));
         input.setPadding(ui.dp(14), ui.dp(10), ui.dp(14), ui.dp(10));
         input.setMinHeight(ui.dp(52));
@@ -212,7 +219,7 @@ public final class PluralActivity extends Activity {
         c.addView(input, Page.full(0, ui.dp(12)));
 
         if (result < 0) {
-            LinearLayout row = new LinearLayout(this);
+            PracticeActivity.Flow row = new PracticeActivity.Flow(this, ui.dp(8));       // under each other with a large font
             TextView check = ui.pill(getString(R.string.check), true);
             check.setOnClickListener(v -> check());
             row.addView(check);
@@ -221,8 +228,9 @@ public final class PluralActivity extends Activity {
                 typed = "";
                 answer(PluralDrill.WRONG);
             });
-            row.addView(skip, gap());
+            row.addView(skip);
             c.addView(row, Page.full());
+            if (Feel.screenReader(this)) return;             // it reads the question first
             input.requestFocus();
             input.post(() -> {
                 InputMethodManager imm = (InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
@@ -233,9 +241,10 @@ public final class PluralActivity extends Activity {
         PluralDrill.Item now = shown(item);
         TextView verdict = ui.text(17, result == PluralDrill.WRONG ? ui.danger : result == PluralDrill.RIGHT ? ui.good : ui.almost(), Ui.MEDIUM);
         verdict.setText(verdict(now));
+        verdict.setTag("verdict");
         c.addView(verdict, Page.full(0, ui.dp(6)));
         TextView a = ui.text(22, ui.text, Ui.MEDIUM);
-        a.setText("die " + now.plural);
+        a.setText(Ui.in(Lang.DE, "die " + now.plural));
         c.addView(ui.withSpeaker(a, "die " + now.plural, Lang.DE), Page.full(0, ui.dp(8)));
         TextView rule = ui.text(15, ui.text, Ui.REGULAR);
         GrammarViews.explain(rule, PluralDrill.rule(now, explain));
@@ -247,17 +256,12 @@ public final class PluralActivity extends Activity {
         next.setOnClickListener(Ui.once(v -> {
             at++;
             show();
+            ScreenReader.focus(page.content.findViewWithTag(at < queue.size() ? "question" : "score"));
         }));
         c.addView(next, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         // the keyboard goes; the answer is said
         InputMethodManager imm = (InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
         if (imm != null) imm.hideSoftInputFromWindow(input.getWindowToken(), 0);
-    }
-
-    private LinearLayout.LayoutParams gap() {
-        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        p.leftMargin = ui.dp(8);
-        return p;
     }
 
     /** With the plural to show once it is answered: the learner's own when it is the noun's second one. */
@@ -288,8 +292,9 @@ public final class PluralActivity extends Activity {
         else if (!again.contains(queue.get(at))) setMissedRecord(PluralDrill.removeMissed(missedRecord(), item.noun));
         Store.notebook(this).practiced(ok, System.currentTimeMillis());
         render();
-        Feel.say(page.content, ok ? verdict(item) : verdict(item) + ". " + getString(R.string.gq_right_answer, "die " + item.plural));
-        if (Speech.canSpeak(Lang.DE)) Speech.speak(this, "die " + item.plural, Lang.DE);
+        ScreenReader.verdict(page.content.findViewWithTag("verdict"), ok ? verdict(item)
+                : verdict(item) + ". " + getString(R.string.gq_right_answer, "die " + item.plural));
+        if (Speech.canSpeak(Lang.DE) && !Feel.screenReader(this)) Speech.speak(this, "die " + item.plural, Lang.DE);
     }
 
     /** The nouns answered wrong, kept between rounds ({@link PluralDrill#missed}). */
@@ -305,14 +310,18 @@ public final class PluralActivity extends Activity {
         int first = queue.size() - again.size();
         TextView t = ui.text(20, ui.text, Ui.MEDIUM);
         t.setText(getString(R.string.score, right, first));
+        t.setTag("score");
         c.addView(t, Page.full(ui.dp(8), ui.dp(16)));
-        LinearLayout row = new LinearLayout(this);
+        PracticeActivity.Flow row = new PracticeActivity.Flow(this, ui.dp(8));
         TextView more = ui.pill(getString(R.string.drill_more), true);
-        more.setOnClickListener(v -> start());
+        more.setOnClickListener(v -> {
+            start();
+            ScreenReader.focus(page.content.findViewWithTag("question"));
+        });
         row.addView(more);
         TextView close = ui.pill(getString(R.string.done), false);
         close.setOnClickListener(v -> finish());
-        row.addView(close, gap());
+        row.addView(close);
         c.addView(row, Page.full());
         View focus = getCurrentFocus();
         InputMethodManager imm = (InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);

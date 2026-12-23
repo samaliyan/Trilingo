@@ -25,8 +25,9 @@ import java.util.Map;
  * "Explain a letter": a German official letter (pasted, or from Scan) explained on the phone, the way an
  * advice centre would start: who sent it, what kind of letter it is and what to do, the deadlines and
  * appointments (each one to the calendar with a tap), the time to answer, sums of money, reference numbers
- * and the IBAN (to copy), and the office words in it with their meaning. Nothing leaves the phone. It says
- * plainly that it is no legal advice and where to get help.
+ * and the IBAN (to copy), and the office words in it with their meaning. Nothing leaves the phone; the last letter is
+ * kept there until Clear (not in a backup, not in Android's own). It says plainly that it is no legal advice and
+ * where to get help.
  */
 public final class LetterActivity extends Activity {
     static final String EXTRA_TEXT = "text";
@@ -39,6 +40,10 @@ public final class LetterActivity extends Activity {
     private EditText input;
     private LinearLayout report;
     private Lang explain;
+    /** The last letter ("letter.xml" is left out of Android's backup: backup_rules.xml, data_extraction_rules.xml). */
+    private static final String PREFS = "letter", P_TEXT = "text";
+    private View clear;
+    private UndoBar undoBar;
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
@@ -66,34 +71,71 @@ public final class LetterActivity extends Activity {
         input.setMinLines(5);
         input.setMaxLines(12);
         input.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
-        input.setBackground(ui.outline(ui.surface, ui.line, 14));
+        input.setBackground(ui.outline(ui.surface, ui.fieldLine, 14));
         input.setPadding(ui.dp(14), ui.dp(12), ui.dp(14), ui.dp(12));
         c.addView(input, Page.full());
+        TextView kept = ui.text(12, ui.sub, Ui.REGULAR);
+        kept.setText(R.string.letter_kept);
+        kept.setLineSpacing(0, 1.2f);
+        c.addView(kept, Page.full(ui.dp(6), 0));
 
-        LinearLayout row = new LinearLayout(this);
-        row.setGravity(Gravity.CENTER_VERTICAL);
+        // beside each other, and under each other where there is no room
+        PracticeActivity.Flow row = new PracticeActivity.Flow(this, ui.dp(8));
         TextView go = ui.pill(getString(R.string.letter_explain), true);
-        go.setOnClickListener(v -> explain());
+        go.setOnClickListener(v -> {
+            asked = true;
+            explain();
+        });
         row.addView(go);
         View paste = ui.actionPill(Icons.Kind.PASTE, getString(R.string.paste));
         paste.setOnClickListener(v -> paste());
-        row.addView(paste, gap());
+        row.addView(paste);
         View scan = ui.actionPill(Icons.Kind.CAMERA, getString(R.string.scan));
         scan.setOnClickListener(Ui.once(v -> startActivity(new Intent(this, ScanActivity.class))));
-        row.addView(scan, gap());
-        android.widget.HorizontalScrollView hs = new android.widget.HorizontalScrollView(this);
-        hs.setHorizontalScrollBarEnabled(false);
-        hs.addView(row);
-        c.addView(hs, Page.full(ui.dp(10), ui.dp(6)));
+        row.addView(scan);
+        clear = ui.actionPill(Icons.Kind.CLOSE, getString(R.string.clear));
+        clear.setOnClickListener(v -> clear());
+        clear.setVisibility(View.GONE);
+        row.addView(clear);
+        c.addView(row, Page.full(ui.dp(10), ui.dp(6)));
+        input.addTextChangedListener(new android.text.TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence t, int start, int count, int after) { }
+            @Override public void onTextChanged(CharSequence t, int start, int before, int count) { }
+            @Override public void afterTextChanged(android.text.Editable e) {
+                clear.setVisibility(e.length() == 0 ? View.GONE : View.VISIBLE);
+            }
+        });
+        undoBar = new UndoBar(this, ui, page.root);
 
         report = new LinearLayout(this);
         report.setOrientation(LinearLayout.VERTICAL);
         c.addView(report, Page.full());
 
         String text = getIntent().getStringExtra(EXTRA_TEXT);
-        if (saved == null && text != null && !text.trim().isEmpty()) input.setText(clip(text));
-        Content.load(this, () -> {
+        if (saved == null) input.setText(text != null && !text.trim().isEmpty() ? clip(text)
+                : getSharedPreferences(PREFS, MODE_PRIVATE).getString(P_TEXT, ""));
+        // (posted: after the phone ended the app the text is put back only after onCreate)
+        Content.load(this, () -> input.post(() -> {
             if (!isDestroyed() && input.getText().toString().trim().length() > 0) explain();
+        }));
+    }
+
+    @Override protected void onStop() {
+        super.onStop();
+        String text = input.getText().toString();
+        getSharedPreferences(PREFS, MODE_PRIVATE).edit().putString(P_TEXT, text.trim().isEmpty() ? "" : clip(text)).apply();
+    }
+
+    private void clear() {
+        String was = input.getText().toString();
+        input.setText("");
+        explain();                                    // (nothing to explain: the explanation goes)
+        getSharedPreferences(PREFS, MODE_PRIVATE).edit().clear().apply();
+        if (was.trim().isEmpty()) return;
+        undoBar.show(getString(R.string.letter_cleared), () -> {
+            if (isDestroyed() || input.length() > 0) return;       // written on already
+            input.setText(was);
+            explain();
         });
     }
 
@@ -103,29 +145,29 @@ public final class LetterActivity extends Activity {
         if (text == null || text.trim().isEmpty()) return;
         input.setText(clip(text));
         if (Content.loaded()) explain();
+        page.scroll.scrollTo(0, 0);
     }
 
     private static String clip(String t) {
         return t.length() > MAX ? t.substring(0, MAX) : t;
     }
 
-    private LinearLayout.LayoutParams gap() {
-        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        p.leftMargin = ui.dp(8);
-        return p;
-    }
 
     private void paste() {
         ClipboardManager cm = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
         ClipData clip = cm == null ? null : cm.getPrimaryClip();
         CharSequence t = clip == null || clip.getItemCount() == 0 ? null : clip.getItemAt(0).coerceToText(this);
         if (t == null || t.toString().trim().isEmpty()) {
-            Toast.makeText(this, R.string.paste_empty, Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, R.string.clipboard_empty, Toast.LENGTH_SHORT).show();
             return;
         }
         input.setText(clip(t.toString()));
+        asked = true;
         explain();
     }
+
+    /** The learner asked for the explanation (it did not come by itself with the screen): a screen reader says what came. */
+    private boolean asked;
 
     private void explain() {
         InputMethodManager imm = (InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
@@ -163,6 +205,10 @@ public final class LetterActivity extends Activity {
                     c.removeAllViews();
                     disclaimer(c, text);
                 } else show(text, done);
+                if (!asked) return;
+                asked = false;
+                Said.result(c, done == null || done.isEmpty() ? getString(R.string.letter_nothing) : getString(R.string.letter_said,
+                        done.dates.size() + done.times.size() + done.maybe.size()));
             });
         }, "letter").start();
     }
@@ -174,7 +220,7 @@ public final class LetterActivity extends Activity {
         LinearLayout c = report;
         c.removeAllViews();
         if (r.isEmpty()) {
-            TextView t = ui.text(15, ui.sub, Ui.REGULAR);
+            TextView t = ui.text(15, ui.text, Ui.REGULAR);
             t.setText(R.string.letter_nothing);
             c.addView(t, Page.full(ui.dp(8), 0));
             disclaimer(c, text);
@@ -190,8 +236,9 @@ public final class LetterActivity extends Activity {
                 box.addView(para(e.explain(explain), 15, ui.text), Page.full(0, ui.dp(4)));
                 String todo = e.todo(explain);
                 if (!todo.isEmpty()) {
-                    TextView h = ui.line(13, ui.accent, Ui.MEDIUM);
+                    TextView h = ui.text(13, ui.accent, Ui.MEDIUM);
                     h.setText(R.string.letter_todo);
+                    Ui.heading(h);
                     box.addView(h, Page.full(ui.dp(4), ui.dp(2)));
                     box.addView(para(todo, 15, ui.text), Page.full(0, ui.dp(10)));
                 }
@@ -229,7 +276,7 @@ public final class LetterActivity extends Activity {
             LinearLayout box = section(c, getString(R.string.letter_words));
             for (Map.Entry<String, Letters.Entry> e : r.terms.entrySet()) {
                 TextView w = ui.text(15, ui.text, Ui.MEDIUM);
-                w.setText(e.getKey());
+                w.setText(Ui.in(Lang.DE, e.getKey()));
                 box.addView(termRow(w, e.getKey(), e.getValue().explain(explain), text), Page.full());
                 box.addView(para(e.getValue().explain(explain), 14, ui.sub), Page.full(0, ui.dp(8)));
             }
@@ -249,7 +296,7 @@ public final class LetterActivity extends Activity {
         Notebook nb = Store.notebook(this);
         boolean saved = nb.isSaved(Lang.DE, term);
         ImageButton star = ui.iconButton(saved ? Icons.Kind.STAR_ON : Icons.Kind.STAR, saved ? ui.accent : ui.sub,
-                getString(saved ? R.string.letter_term_saved_desc : R.string.letter_term_save_desc, term));
+                Said.with(this, saved ? R.string.letter_term_saved_desc : R.string.letter_term_save_desc, Lang.DE, term));
         int p = ui.dp(12);
         star.setPadding(p, p, p, p);
         star.setOnClickListener(v -> {
@@ -259,7 +306,7 @@ public final class LetterActivity extends Activity {
             String sentence = Reading.sentenceWith(letter, term);
             if (!sentence.isEmpty()) nb.setExample(c, sentence, "");
             star.setImageDrawable(Icons.of(Icons.Kind.STAR_ON, ui.accent));
-            star.setContentDescription(getString(R.string.letter_term_saved_desc, term));
+            star.setContentDescription(Said.with(this, R.string.letter_term_saved_desc, Lang.DE, term));
             Feel.tick(v);
             Toast.makeText(this, getString(R.string.saved_to, folder), Toast.LENGTH_SHORT).show();
         });
@@ -277,8 +324,9 @@ public final class LetterActivity extends Activity {
     }
 
     private LinearLayout section(LinearLayout c, String title) {
-        TextView h = ui.line(13, ui.accent, Ui.MEDIUM);
+        TextView h = ui.lines(2, 13, ui.accent, Ui.MEDIUM);
         h.setText(title);
+        Ui.heading(h);
         h.setPadding(ui.dp(4), 0, 0, 0);
         c.addView(h, Page.full(ui.dp(14), ui.dp(6)));
         LinearLayout box = new LinearLayout(this);
@@ -308,14 +356,14 @@ public final class LetterActivity extends Activity {
         t.setText(getString(label) + ": " + d.date + (d.time.isEmpty() ? "" : ", " + d.time));
         box.addView(t, Page.full());
         TextView ctx = ui.text(13, ui.sub, Ui.REGULAR);
-        ctx.setText("… " + d.context + " …");
+        ctx.setText(Ui.in(Lang.DE, "… " + d.context + " …"));
         box.addView(ctx, Page.full(ui.dp(2), ui.dp(4)));
         int[] ymd = Letters.ymd(d.date);
         if (!d.misread.isEmpty()) box.addView(para(getString(R.string.letter_misread, d.misread), 13, ui.sub), Page.full(0, ui.dp(4)));
         if (d.yearAdded && ymd != null) box.addView(para(getString(R.string.letter_no_year, String.valueOf(ymd[0])), 13, ui.sub), Page.full(0, ui.dp(4)));
         if (d.kind != Letters.Date.OTHER && ymd != null) {
             View add = ui.actionPill(Icons.Kind.PLUS, getString(R.string.letter_calendar));
-            add.setOnClickListener(v -> calendar(d, ymd, r));
+            add.setOnClickListener(Ui.once(v -> calendar(d, ymd, r)));
             box.addView(add, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         }
         return box;
@@ -334,7 +382,7 @@ public final class LetterActivity extends Activity {
         box.addView(para(getString(R.string.letter_period_safe, day, day(p.base)), 14, ui.text), Page.full(0, ui.dp(4)));
         Letters.Date d = new Letters.Date(day, "", p.text, Letters.Date.DEADLINE, false);
         View add = ui.actionPill(Icons.Kind.PLUS, getString(R.string.letter_calendar));
-        add.setOnClickListener(v -> calendar(d, Letters.ymd(day), r));
+        add.setOnClickListener(Ui.once(v -> calendar(d, Letters.ymd(day), r)));
         box.addView(add, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         return box;
     }
@@ -384,7 +432,7 @@ public final class LetterActivity extends Activity {
 
     /** No legal advice, where to get help, and the whole letter translated or its new words. */
     private void disclaimer(LinearLayout c, String text) {
-        LinearLayout row = new LinearLayout(this);
+        PracticeActivity.Flow row = new PracticeActivity.Flow(this, ui.dp(8));
         View tr = ui.actionPill(Icons.Kind.GLOBE, getString(R.string.letter_translate));
         tr.setOnClickListener(Ui.once(v -> startActivity(MainActivity.internal(this)
                 .putExtra(MainActivity.EXTRA_TEXT, text.length() > 4500 ? text.substring(0, 4500) : text)
@@ -392,12 +440,9 @@ public final class LetterActivity extends Activity {
         row.addView(tr);
         View words = ui.actionPill(Icons.Kind.LIST, getString(R.string.find_new_words));
         words.setOnClickListener(Ui.once(v -> startActivity(new Intent(this, TextWordsActivity.class)
-                .putExtra(TextWordsActivity.EXTRA_TEXT, text))));
-        row.addView(words, gap());
-        android.widget.HorizontalScrollView hs = new android.widget.HorizontalScrollView(this);
-        hs.setHorizontalScrollBarEnabled(false);
-        hs.addView(row);
-        c.addView(hs, Page.full(ui.dp(16), ui.dp(12)));
+                .putExtra(TextWordsActivity.EXTRA_TEXT, text).putExtra(TextWordsActivity.EXTRA_PRIVATE, true))));
+        row.addView(words);
+        c.addView(row, Page.full(ui.dp(16), ui.dp(12)));
         TextView d = para(getString(R.string.letter_disclaimer), 13, ui.sub);
         d.setTextIsSelectable(false);
         c.addView(d, Page.full());

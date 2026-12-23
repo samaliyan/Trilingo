@@ -443,7 +443,7 @@ public final class ScanActivity extends Activity implements ScanReader.Listener,
                 read(several.get(to), 0);
             }));
             if (by > 0) row.addView(t, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-            row.addView(b, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(48)));
+            row.addView(b);
         }
         c.addView(row, Page.full(ui.dp(4), ui.dp(4)));
     }
@@ -594,10 +594,10 @@ public final class ScanActivity extends Activity implements ScanReader.Listener,
             several = new ArrayList<>();
             start();
         }));
-        row.addView(again, new LinearLayout.LayoutParams(0, ui.dp(48), 1));
+        row.addView(again, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1));      // as high as the other one
         TextView turn = ui.pill(getString(R.string.scan_rotate), false);
         turn.setOnClickListener(v -> leave(this::turn));
-        LinearLayout.LayoutParams tl = new LinearLayout.LayoutParams(0, ui.dp(48), 1);
+        LinearLayout.LayoutParams tl = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1);
         tl.leftMargin = ui.dp(10);
         row.addView(turn, tl);
         c.addView(row, Page.full(ui.dp(12), 0));
@@ -611,16 +611,17 @@ public final class ScanActivity extends Activity implements ScanReader.Listener,
         LinearLayout c = page.content;
         TextView h = ui.line(13, ui.accent, Ui.MEDIUM);
         h.setText(getString(R.string.scan_the_text, lang.label));
+        Ui.heading(h);
         c.addView(h, Page.full(ui.dp(20), ui.dp(6)));
         textBox = new EditText(this);
-        textBox.setText(typed != null ? typed : read);
+        textBox.setText(Ui.in(lang, typed != null ? typed : read));
         asRead = read;
         typed = null;
         textBox.setTextColor(ui.text);
         ui.textSize(textBox, 16);
         textBox.setLineSpacing(0, 1.25f);
         textBox.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
-        textBox.setBackground(ui.outline(ui.surface, ui.line, 14));
+        textBox.setBackground(ui.outline(ui.surface, ui.fieldLine, 14));
         textBox.setPadding(ui.dp(14), ui.dp(12), ui.dp(14), ui.dp(12));
         textBox.setGravity(Gravity.TOP | Gravity.START);
         textBox.setContentDescription(getString(R.string.scan_text_desc));
@@ -634,8 +635,9 @@ public final class ScanActivity extends Activity implements ScanReader.Listener,
         c.addView(fix, Page.full(ui.dp(4), 0));
 
         LinearLayout tools = new LinearLayout(this);
+        tools.setGravity(Gravity.CENTER_VERTICAL);
         TextView tr = ui.pill(getString(R.string.scan_translate_text), true);
-        tools.addView(tr, new LinearLayout.LayoutParams(0, ui.dp(48), 1));
+        tools.addView(tr, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         ImageButton say = ui.iconButton(Icons.Kind.SPEAK, ui.accent, getString(R.string.read_aloud));
         say.setOnClickListener(v -> say(say, whole(), language(whole())));
         tools.addView(say, new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
@@ -654,7 +656,6 @@ public final class ScanActivity extends Activity implements ScanReader.Listener,
             nw.setOnClickListener(Ui.once(v -> startActivity(new Intent(this, TextWordsActivity.class)
                     .putExtra(TextWordsActivity.EXTRA_TEXT, Text.forReader(whole())))));
             c.addView(nw, Page.full(ui.dp(10), ui.dp(16)));
-            nw.getLayoutParams().height = ui.dp(48);
         }
         // a German official letter: explained (sender, deadlines, what to do)
         // (what it is explained from may still be loading right after the app starts: the button comes when it is there)
@@ -667,7 +668,7 @@ public final class ScanActivity extends Activity implements ScanReader.Listener,
             lt.setOnClickListener(Ui.once(v -> startActivity(new Intent(this, LetterActivity.class)
                     .putExtra(LetterActivity.EXTRA_TEXT, text())
                     .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP))));
-            letterBox.addView(lt, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(48)));
+            letterBox.addView(lt, Page.full());
             ((LinearLayout.LayoutParams) letterBox.getLayoutParams()).bottomMargin = ui.dp(16);
             letterBox.requestLayout();
         }));
@@ -712,8 +713,6 @@ public final class ScanActivity extends Activity implements ScanReader.Listener,
     private void bottom() {
         reading = new LinearLayout(this);
         reading.setGravity(Gravity.CENTER_VERTICAL);
-        int side = ui.sidePadding(720, 16);
-        reading.setPadding(side, ui.dp(10), side, ui.dp(10));
         ProgressBar p = new ProgressBar(this);
         p.setIndeterminateTintList(android.content.res.ColorStateList.valueOf(ui.accent));
         reading.addView(p, new LinearLayout.LayoutParams(ui.dp(20), ui.dp(20)));
@@ -732,15 +731,37 @@ public final class ScanActivity extends Activity implements ScanReader.Listener,
         panel.setElevation(ui.dp(6));
         panel.setClickable(true);                          // a tap beside its buttons is not one on the page
         panel.setVisibility(View.GONE);
-        LinearLayout.LayoutParams lp = Page.full();
-        lp.leftMargin = lp.rightMargin = ui.sidePadding(720, 0);
-        page.root.addView(panel, lp);
+        page.root.addView(panel, Page.full());
+        margins();
         page.scroll.setOnScrollChangeListener((v, x, y, x0, y0) -> {
             if (finger) inView = null;                      // the learner scrolls: the page does not jump back
         });
         // the page above it became lower or higher: what was tapped stays in view
         page.scroll.addOnLayoutChangeListener((v, left, top, right, bottom, l0, t0, r0, b0) -> {
             if (inView != null && bottom - top != b0 - t0) page.scroll.post(this::keepInView);
+        });
+    }
+
+    /** The margins of both, as the page's: at the start and after a turn. */
+    private void margins() {
+        int side = ui.sidePadding(720, 16);
+        reading.setPadding(side, ui.dp(10), side, ui.dp(10));
+        LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams) panel.getLayoutParams();
+        lp.leftMargin = lp.rightMargin = ui.sidePadding(720, 0);
+        panel.setLayoutParams(lp);
+    }
+
+    /** Turned: the picture is wider or narrower, what stood at the top of the screen stays there. */
+    @Override public void onConfigurationChanged(android.content.res.Configuration c) {
+        super.onConfigurationChanged(c);
+        margins();
+        float place = page.place();
+        page.scroll.getViewTreeObserver().addOnGlobalLayoutListener(new android.view.ViewTreeObserver.OnGlobalLayoutListener() {
+            @Override public void onGlobalLayout() {
+                page.scroll.getViewTreeObserver().removeOnGlobalLayoutListener(this);
+                page.scroll.scrollTo(0, page.yOf(place));
+                keepInView();
+            }
         });
     }
 
@@ -814,7 +835,7 @@ public final class ScanActivity extends Activity implements ScanReader.Listener,
     }
 
     /** The panel's first row: {@code title} and its language ({@code null}: not known yet), then its buttons. */
-    private LinearLayout head(String title, float size, Lang l) {
+    private LinearLayout head(CharSequence title, float size, Lang l) {
         LinearLayout head = new LinearLayout(this);
         head.setGravity(Gravity.CENTER_VERTICAL);
         LinearLayout names = new LinearLayout(this);
@@ -828,7 +849,7 @@ public final class ScanActivity extends Activity implements ScanReader.Listener,
         return head;
     }
 
-    private void name(String title, Lang l) {
+    private void name(CharSequence title, Lang l) {
         panelTitle.setText(title);
         panelLang.setText(l == null ? "" : l.label);
         panelLang.setTextColor(l == null ? ui.sub : ui.langColor(l));
@@ -897,7 +918,7 @@ public final class ScanActivity extends Activity implements ScanReader.Listener,
             t = ScanFlow.flow(raw, l, ScanReader.known(l));
             name(getResources().getQuantityString(R.plurals.scan_lines, now.size(), now.size()), l);
             for (int i = 0; i < 2; i++) step[i].setEnabled(picture.page.change(now, i == 0 ? -1 : 1).size() != now.size());
-            text.setText(t);
+            text.setText(Ui.in(l, t));
             stopPanelVoice();
             translation.stop();
             // line after line is added with quick taps: only what is chosen in the end is sent
@@ -974,7 +995,7 @@ public final class ScanActivity extends Activity implements ScanReader.Listener,
      * in on the photo; "" none) as its card's example.
      */
     private void translate(String word, Lang src, String sentence) {
-        LinearLayout head = head(word, 20, src);
+        LinearLayout head = head(Ui.in(src, word), 20, src);
         ImageButton say = button(head, Icons.Kind.SPEAK, ui.sub, R.string.read_aloud);
         say.setContentDescription(getString(R.string.speak_lang, src.label));
         say.setOnClickListener(v -> Speech.speak(this, word, src));
@@ -992,16 +1013,14 @@ public final class ScanActivity extends Activity implements ScanReader.Listener,
         res.setMinLines(answerLines(src));
         res.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         body.addView(res, Page.full(ui.dp(2), 0));
-        LinearLayout row = new LinearLayout(this);
+        PracticeActivity.Flow row = new PracticeActivity.Flow(this, ui.dp(10));
         // opens the word on the main screen: all its meanings, examples and grammar
         TextView open = ui.pill(getString(R.string.scan_open_word), false);
-        row.addView(open, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(48)));
+        row.addView(open);
         TextView retry = ui.pill(getString(R.string.retry), false);
         retry.setVisibility(View.GONE);
         retry.setOnClickListener(v -> translate(word, src, sentence));
-        LinearLayout.LayoutParams rp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(48));
-        rp.leftMargin = ui.dp(10);
-        row.addView(retry, rp);
+        row.addView(retry);
         body.addView(row, Page.full(ui.dp(8), 0));
         opens(open, word, src);
 
@@ -1056,13 +1075,13 @@ public final class ScanActivity extends Activity implements ScanReader.Listener,
     }
 
     /** The translations, a line for each language. */
-    private String answer(Lookup found) {
-        StringBuilder b = new StringBuilder();
+    private CharSequence answer(Lookup found) {
+        android.text.SpannableStringBuilder b = new android.text.SpannableStringBuilder();
         for (Lookup.Result r : found.shownIn(store.shownTranslations())) {
             if (b.length() > 0) b.append('\n');
-            b.append(r.lang.label).append(": ").append(r.summary(3));
+            b.append(r.lang.label).append(": ").append(Ui.in(r.lang, r.summary(3)));
         }
-        return b.toString();
+        return b;
     }
 
     /**

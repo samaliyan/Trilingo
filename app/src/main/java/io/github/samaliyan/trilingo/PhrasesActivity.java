@@ -45,6 +45,10 @@ public final class PhrasesActivity extends Activity {
     /** The search typed, kept while a situation is open and when Android closes the app in the background. */
     private String query = "";
     private UndoBar undoBar;
+    private final android.os.Handler handler = new android.os.Handler(android.os.Looper.getMainLooper());
+    private final Runnable find = () -> {
+        if (situation == null && results != null) fill();
+    };
     /** Cover: a situation's sentences are hidden behind their meanings until tapped. */
     private boolean cover;
     /** The sentences uncovered (by their text) in the situation open. */
@@ -136,7 +140,7 @@ public final class PhrasesActivity extends Activity {
         ui.textSize(search, 16);
         search.setSingleLine(true);
         search.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
-        search.setBackground(ui.outline(ui.surface, ui.line, 14));
+        search.setBackground(ui.outline(ui.surface, ui.fieldLine, 14));
         search.setPadding(ui.dp(14), ui.dp(10), ui.dp(14), ui.dp(10));
         search.setMinHeight(ui.dp(48));
         Ui.bidi(search);
@@ -153,7 +157,8 @@ public final class PhrasesActivity extends Activity {
             }
 
             @Override public void afterTextChanged(Editable e) {
-                fill();
+                handler.removeCallbacks(find);
+                handler.postDelayed(find, e.length() == 0 ? 0 : 250);     // once the typing pauses
             }
         });
         fill();
@@ -205,19 +210,24 @@ public final class PhrasesActivity extends Activity {
         r.setBackground(ui.ripple(ui.round(ui.surface, 18), 18));
         r.setPadding(ui.dp(16), ui.dp(12), ui.dp(16), ui.dp(12));
         r.setMinimumHeight(ui.dp(60));
-        TextView t = ui.line(16, ui.text, Ui.MEDIUM);
+        TextView t = ui.lines(2, 16, ui.text, Ui.MEDIUM);
         t.setText(title);
         Ui.bidi(t);
         r.addView(t, Page.full());
         TextView n = ui.text(13, ui.sub, Ui.REGULAR);
         n.setText(note);
         r.addView(n);
-        r.setContentDescription(title + ". " + note);
+        r.setContentDescription(Ui.marked(title + ". " + note));
         r.setOnClickListener(Ui.once(click));
         return r;
     }
 
     // ------------------------------------------------------------------ one situation
+
+    @Override protected void onDestroy() {
+        handler.removeCallbacksAndMessages(null);
+        super.onDestroy();
+    }
 
     private void open(Phrases.Situation s) {
         if (situation != s) uncovered.clear();

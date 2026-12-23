@@ -46,9 +46,7 @@ public final class MistakesActivity extends Activity {
     /** Makes the new sentences (made once the word lists are read). */
     private Exercises exercises;
     private int at, right, cleared;
-    /** The last removed mistake and its place (for Undo). */
-    private GrammarProgress.Mistake removed;
-    private int removedAt = -1;
+    private UndoBar undoBar;
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
@@ -57,6 +55,7 @@ public final class MistakesActivity extends Activity {
         progress = Store.grammarProgress(this);
         explain = new Store(this).explainLang();
         page = new Page(this, ui, getString(R.string.gx_mistakes));
+        undoBar = new UndoBar(this, ui, page.root);
         TextView wait = ui.text(15, ui.sub, Ui.REGULAR);
         wait.setText(R.string.loading);
         page.content.addView(wait);
@@ -136,7 +135,7 @@ public final class MistakesActivity extends Activity {
         at = keep[keep.length - 1];
         right = b.getInt("right");
         cleared = b.getInt("cleared");
-        removed = null;
+        undoBar.hide();
         if (at < round.size()) ask();
         else result();
         return true;
@@ -152,12 +151,22 @@ public final class MistakesActivity extends Activity {
     }
 
     @Override public void onBackPressed() {
-        if (round != null) {                         // Back in a practice: back to the list
-            round = null;
-            list();
+        if (round == null) {
+            super.onBackPressed();
             return;
         }
-        super.onBackPressed();
+        // Back in a practice: back to the list (each answer is in the mistakes already)
+        boolean over = answeredNow && at + 1 >= round.size();
+        LeaveRound.ask(this, ui, !over && (at > 0 || answeredNow), R.string.round_quit_kept, () -> {
+            if (isDestroyed() || round == null) return;
+            round = null;
+            list();
+        });
+    }
+
+    @Override protected void onDestroy() {
+        if (undoBar != null) undoBar.hide();
+        super.onDestroy();
     }
 
     private Grammar.Lesson lesson(String id) {
@@ -176,7 +185,6 @@ public final class MistakesActivity extends Activity {
         List<GrammarProgress.Mistake> all = progress.mistakes();
         int total = words.size() + all.size();
         page.title.setText(total > 0 ? getString(R.string.mx_title_n, total) : getString(R.string.gx_mistakes));
-        if (removed != null || forgotten != null) c.addView(undoBar(), Page.full(0, ui.dp(10)));
 
         // words
         c.addView(header(getString(R.string.mx_words)), Page.full(ui.dp(4), ui.dp(8)));
@@ -189,7 +197,7 @@ public final class MistakesActivity extends Activity {
             c.addView(n, Page.full(0, ui.dp(10)));
             TextView drill = ui.pill(getString(R.string.mx_practise_words), true);
             drill.setOnClickListener(Ui.once(v -> startActivity(Links.drillWeakWords(this))));
-            c.addView(drill, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(50)));
+            c.addView(drill, Page.full());
             for (int i = 0; i < Math.min(WORDS_SHOWN, words.size()); i++) c.addView(wordRow(words.get(i)), Page.full(ui.dp(10), 0));
             if (words.size() > WORDS_SHOWN) {
                 TextView more = ui.text(13, ui.sub, Ui.REGULAR);
@@ -211,15 +219,15 @@ public final class MistakesActivity extends Activity {
         c.addView(n, Page.full(0, ui.dp(10)));
         TextView practice = ui.pill(getString(R.string.gx_practice_these), true);
         practice.setOnClickListener(v -> practice());
-        c.addView(practice, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(50)));
+        c.addView(practice, Page.full());
         for (GrammarProgress.Mistake m : all) c.addView(row(m), Page.full(ui.dp(10), 0));
     }
 
     /** A part's heading (as on the Progress screen). */
     private TextView header(String text) {
-        TextView h = ui.line(13, ui.accent, Ui.MEDIUM);
+        TextView h = ui.lines(2, 13, ui.accent, Ui.MEDIUM);
         h.setText(text);
-        if (android.os.Build.VERSION.SDK_INT >= 28) h.setAccessibilityHeading(true);
+        Ui.heading(h);
         return h;
     }
 
@@ -265,12 +273,12 @@ public final class MistakesActivity extends Activity {
         LinearLayout top = new LinearLayout(this);
         top.setGravity(Gravity.CENTER_VERTICAL);
         top.addView(k, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-        ImageButton x = ui.iconButton(Icons.Kind.CLOSE, ui.sub, getString(R.string.mx_word_remove, w.display));
+        ImageButton x = ui.iconButton(Icons.Kind.CLOSE, ui.sub, Said.with(this, R.string.mx_word_remove, w.lang, w.display));
         x.setOnClickListener(v -> forget(w));
         top.addView(x, new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
         box.addView(top, Page.full());
         TextView word = ui.text(17, ui.text, Ui.MEDIUM);
-        word.setText(w.display);
+        word.setText(Ui.in(w.lang, w.display));
         Ui.bidi(word);
         box.addView(word, Page.full(ui.dp(2), 0));
         String meaning = w.back == null ? "" : w.back.trim().replace("\n", " · ");
@@ -280,56 +288,36 @@ public final class MistakesActivity extends Activity {
             Ui.bidi(m);
             box.addView(m, Page.full(ui.dp(2), 0));
         }
-        box.setContentDescription(getString(R.string.mx_word_desc, w.display, k.getText()));
+        box.setContentDescription(android.text.TextUtils.concat(Ui.in(w.lang, w.display), ", ", k.getText()));
         return box;
     }
 
-    private View undoBar() {
-        LinearLayout bar = new LinearLayout(this);
-        bar.setGravity(Gravity.CENTER_VERTICAL);
-        bar.setBackground(ui.round(ui.surface, 14));
-        bar.setPadding(ui.dp(14), ui.dp(4), ui.dp(4), ui.dp(4));
-        TextView t = ui.line(14, ui.text, Ui.REGULAR);
-        t.setText(R.string.gx_mistake_removed);
-        bar.addView(t, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-        TextView undo = ui.pill(getString(R.string.undo), false);
-        undo.setOnClickListener(v -> {
-            if (removed != null) progress.restoreMistake(removed, removedAt);
-            if (forgotten != null) {
-                Course course = Store.course(this);
-                Course.WordState w = course.kept(forgotten.lang, forgotten.word);       // as it is now
-                if (w == null) w = forgotten;
-                for (int i = 0; i < forgottenWas.length; i++) w.mistakes[i] += forgottenWas[i];
-                course.keep(w);
-                course.save();
-            }
-            removed = null;
-            forgotten = null;
-            list();
-        });
-        bar.addView(undo, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(48)));
-        return bar;
-    }
-
     private void remove(GrammarProgress.Mistake m) {
-        removedAt = progress.removeMistake(m.question);
-        removed = removedAt >= 0 ? m : null;
-        forgotten = null;
+        int at = progress.removeMistake(m.question);
         list();
+        if (at >= 0) undoBar.show(getString(R.string.gx_mistake_removed), () -> {
+            if (isDestroyed()) return;
+            progress.restoreMistake(m, at);
+            if (round == null) list();
+        });
     }
-
-    /** The word whose mistakes were just taken off the list, and what they were (for Undo). */
-    private Course.WordState forgotten;
-    private int[] forgottenWas;
 
     /** A word known by now: its mistakes are forgotten; the word itself stays where it is in Learn. */
-    private void forget(Course.WordState w) {
-        forgotten = w;
-        forgottenWas = w.mistakes.clone();
-        java.util.Arrays.fill(w.mistakes, 0);
+    private void forget(Course.WordState word) {
+        int[] was = word.mistakes.clone();
+        java.util.Arrays.fill(word.mistakes, 0);
         Store.course(this).save();
-        removed = null;
         list();
+        undoBar.show(getString(R.string.gx_mistake_removed), () -> {
+            if (isDestroyed()) return;
+            Course course = Store.course(this);
+            Course.WordState w = course.kept(word.lang, word.word);       // as it is now
+            if (w == null) w = word;
+            for (int i = 0; i < was.length; i++) w.mistakes[i] += was[i];
+            course.keep(w);
+            course.save();
+            if (round == null) list();
+        });
     }
 
     private View row(GrammarProgress.Mistake m) {
@@ -348,7 +336,7 @@ public final class MistakesActivity extends Activity {
         top.addView(x, new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
         box.addView(top, Page.full());
         TextView q = ui.text(16, ui.text, Ui.MEDIUM);
-        q.setText(m.question);
+        q.setText(l == null ? m.question : Ui.in(l.lang, m.question));
         q.setLineSpacing(0, 1.2f);
         Ui.bidi(q);
         q.setPadding(0, 0, ui.dp(10), 0);
@@ -427,7 +415,7 @@ public final class MistakesActivity extends Activity {
         at = 0;
         right = 0;
         cleared = 0;
-        removed = null;
+        undoBar.hide();
         ask();
     }
 
@@ -500,13 +488,14 @@ public final class MistakesActivity extends Activity {
                 : GrammarQuiz.typing(this, ui, m.question, m.correct, head, l, explain, done);
         c.addView(card, Page.full(0, ui.dp(14)));
         Feel.appear(card);
+        Said.focus(card);                                     // the button tapped is gone: on with the question
         next.setOnClickListener(v -> {
             if (round == null || at != step) return;          // a second tap would skip a question
             at++;
             if (at < round.size()) ask();
             else result();
         });
-        c.addView(next, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(50)));
+        c.addView(next, Page.full());
     }
 
     private void result() {
@@ -525,9 +514,8 @@ public final class MistakesActivity extends Activity {
         c.addView(s, Page.full());
         TextView back = ui.pill(getString(R.string.gx_back_to_list), true);
         back.setOnClickListener(v -> list());
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(50));
-        lp.topMargin = ui.dp(24);
-        c.addView(back, lp);
+        c.addView(back, Page.full(ui.dp(24), 0));
         round = null;
+        Said.focus(c);
     }
 }

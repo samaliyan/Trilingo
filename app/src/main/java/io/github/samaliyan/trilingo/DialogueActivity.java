@@ -6,9 +6,6 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.speech.RecognizerIntent;
-import android.text.SpannableStringBuilder;
-import android.text.Spanned;
-import android.text.style.ForegroundColorSpan;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -71,8 +68,8 @@ public final class DialogueActivity extends Activity {
     private boolean gone;
     /** How long the screen stays on in a role without anything done in it (the phone was put down). */
     private static final long AWAKE_MS = 3 * 60_000;
-    /** Where the list was when the phone was turned. */
-    private int listY;
+    /** What stood at the top of the screen when the phone was turned ({@link Page#place}). */
+    private float place;
     /** Counts what the screen asked for: a voice or a score that comes back after the learner moved on is dropped. */
     private int generation;
     private final Handler handler = new Handler(Looper.getMainLooper());
@@ -159,7 +156,7 @@ public final class DialogueActivity extends Activity {
             hideMine = saved.getBoolean("hide");
             pendingHeard = saved.getStringArrayList("heard");
             turnedAt = saved.getInt("sayAt", -1);
-            listY = saved.getInt("listY");
+            place = saved.getFloat("place");
             summarySaved = saved.getBoolean("summarySaved");
             gone = saved.getBoolean("gone");
         }
@@ -178,8 +175,7 @@ public final class DialogueActivity extends Activity {
             if (isFinishing() || isDestroyed()) return;
             if (id == null) {
                 showList();
-                int y = listY;
-                page.scroll.post(() -> page.scroll.scrollTo(0, y));
+                page.scroll.post(() -> page.scroll.scrollTo(0, page.yOf(place)));
                 return;
             }
             dialogue = Dialogues.byId(all, id);
@@ -197,6 +193,7 @@ public final class DialogueActivity extends Activity {
                 noted = new boolean[0];
             }
             show();
+            if (mode != PLAY) page.scroll.post(() -> watch.to(page.yOf(place)));
             if (mode == LISTEN && turnedAt >= 0) {
                 listenAll(turnedAt);
             } else if (pendingHeard != null) {
@@ -221,7 +218,7 @@ public final class DialogueActivity extends Activity {
         out.putBoolean("hide", hideMine);
         if (last != null) out.putStringArrayList("heard", lastHeard);
         out.putInt("sayAt", turnedAt);
-        out.putInt("listY", page.scroll.getScrollY());
+        out.putFloat("place", page.content.getChildCount() > 0 ? page.place() : place);
         out.putBoolean("summarySaved", summarySaved);
         out.putBoolean("gone", gone);
     }
@@ -265,11 +262,7 @@ public final class DialogueActivity extends Activity {
      */
     @Override public void onBackPressed() {
         if (dialogue != null && (mode == PLAY || mode == SUMMARY)) {
-            if (mode == PLAY && Dialogues.begun(scores)) {
-                new android.app.AlertDialog.Builder(this, ui.dialogTheme()).setMessage(R.string.dialogue_quit_question)
-                        .setPositiveButton(R.string.learn_quit, (d, w) -> leaveRole())
-                        .setNegativeButton(R.string.learn_keep_going, null).show();
-            } else leaveRole();
+            LeaveRound.ask(this, ui, mode == PLAY && Dialogues.begun(scores), R.string.dialogue_quit_question, this::leaveRole);
             return;
         }
         super.onBackPressed();
@@ -341,6 +334,7 @@ public final class DialogueActivity extends Activity {
             TextView h = ui.text(13, ui.sub, Ui.MEDIUM);
             h.setText(level.equals(mine) ? level + " · " + getString(R.string.your_level) : level);
             h.setPadding(ui.dp(6), ui.dp(16), 0, ui.dp(6));
+            Ui.heading(h);
             c.addView(h);
             LinearLayout group = new LinearLayout(this);
             group.setOrientation(LinearLayout.VERTICAL);
@@ -374,7 +368,7 @@ public final class DialogueActivity extends Activity {
         // its first line in the language chosen above: the conversation is played in that language
         if (!d.turns.isEmpty()) {
             TextView first = ui.text(14, ui.text, Ui.REGULAR);
-            first.setText("“" + d.turns.get(0).in(lang) + "”");
+            first.setText(Ui.in(lang, "“" + d.turns.get(0).in(lang) + "”"));
             first.setMaxLines(1);
             first.setEllipsize(android.text.TextUtils.TruncateAt.END);
             first.setPadding(0, ui.dp(4), 0, 0);
@@ -425,6 +419,7 @@ public final class DialogueActivity extends Activity {
 
         TextView playHead = ui.text(16, ui.text, Ui.MEDIUM);
         playHead.setText(R.string.dialogue_play);
+        Ui.heading(playHead);
         c.addView(playHead, Page.full(ui.dp(20), ui.dp(4)));
         TextView how = ui.text(13, ui.sub, Ui.REGULAR);
         how.setText(canListen() ? R.string.dialogue_play_note : R.string.dialogue_no_mic);
@@ -466,11 +461,11 @@ public final class DialogueActivity extends Activity {
         Dialogues.Role ro = dialogue.role(t.role);
         who.setText(mine ? getString(R.string.dialogue_you, ro.name) : ro.name);
         b.addView(who);
-        // never wider than most of the screen: the side shows who speaks
-        int max = (int) (getResources().getDisplayMetrics().widthPixels * 0.68f);
+        // never wider than most of the page (on a tablet a column): the side shows who speaks
+        int max = (int) (Math.min(getResources().getDisplayMetrics().widthPixels, ui.dp(720)) * 0.68f);
         TextView text = ui.text(16, ui.text, Ui.REGULAR);
         Lang own = Profile.translationLang(store, lang);
-        if (hidden) text.setText(t.in(own));
+        if (hidden) text.setText(Ui.in(own, t.in(own)));
         else {
             // each word a tap to its meaning (with the line and its translation); beside the words: the line's meaning
             String line = t.in(lang), tr = t.in(own);
@@ -490,7 +485,7 @@ public final class DialogueActivity extends Activity {
         meaning.setOrientation(LinearLayout.VERTICAL);
         for (Lang l : lang != Lang.DE ? new Lang[]{own} : own == Lang.EN ? new Lang[]{Lang.EN, Lang.FA} : new Lang[]{Lang.FA, Lang.EN}) {
             TextView m = ui.text(14, ui.sub, Ui.REGULAR);
-            m.setText(t.in(l));
+            m.setText(Ui.in(l, t.in(l)));
             m.setMaxWidth(max);
             GrammarViews.direction(m, l);
             meaning.addView(m);
@@ -657,13 +652,13 @@ public final class DialogueActivity extends Activity {
         boolean mine = t.role.equals(role);
         if (!mine) {
             c.addView(bubble(at, false, true), Page.full(ui.dp(4), 0));
-            LinearLayout row = new LinearLayout(this);
+            PracticeActivity.Flow row = new PracticeActivity.Flow(this, ui.dp(8));
             TextView again = ui.pill(getString(R.string.again), false);
             again.setOnClickListener(v -> sayOther());
             row.addView(again);
             TextView next = ui.pill(getString(R.string.next), true);
             next.setOnClickListener(v -> next());
-            row.addView(next, gap());
+            row.addView(next);
             c.addView(row, Page.full(ui.dp(12), 0));
             scrollDown();
             return;
@@ -677,22 +672,25 @@ public final class DialogueActivity extends Activity {
         c.addView(prompt, Page.full(ui.dp(8), ui.dp(4)));
         if (last != null) {
             TextView marked = ui.text(18, ui.text, Ui.REGULAR);
-            marked.setText(marked(t.in(lang), last));
+            ShadowingActivity.mark(ui, marked, t.in(lang), last, lang, null);
             GrammarViews.direction(marked, lang);
             c.addView(marked, Page.full(ui.dp(4), 0));
             TextView score = ui.text(14, ui.sub, Ui.MEDIUM);
-            score.setText(last.judged ? getString(R.string.dialogue_score, last.percent) : getString(R.string.dialogue_not_judged));
+            score.setText(scoreText());
+            if (last.judged) score.setContentDescription(scoreText() + ". " + ShadowingActivity.described(this, t.in(lang), last));
             c.addView(score, Page.full(ui.dp(4), 0));
             if (!last.extra.isEmpty()) {
                 TextView more = ui.text(14, ui.sub, Ui.REGULAR);
                 more.setText(getString(R.string.shadow_extra, android.text.TextUtils.join(", ", last.extra)));
                 c.addView(more, Page.full(ui.dp(2), 0));
             }
-            TextView legend = ui.text(12, ui.sub, Ui.REGULAR);
-            legend.setText(R.string.dialogue_legend);
-            c.addView(legend, Page.full(ui.dp(2), 0));
+            if (last.count(Shadowing.RIGHT) + last.count(Shadowing.SKIPPED) < last.words.size()) {
+                TextView legend = ui.text(13, ui.sub, Ui.REGULAR);
+                legend.setText(R.string.dialogue_legend);
+                c.addView(legend, Page.full(ui.dp(2), 0));
+            }
         }
-        LinearLayout row = new LinearLayout(this);
+        PracticeActivity.Flow row = new PracticeActivity.Flow(this, ui.dp(8));
         boolean listen = canListen();
         if (listen) {
             TextView speak = ui.pill(getString(last == null ? R.string.dialogue_speak : R.string.again), last == null);
@@ -701,9 +699,9 @@ public final class DialogueActivity extends Activity {
         }
         TextView hear = ui.pill(getString(R.string.dialogue_hear), false);
         hear.setOnClickListener(v -> Speech.speak(this, t.in(lang), lang, Ui.SLOW_RATE));
-        row.addView(hear, listen ? gap() : new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        row.addView(hear);
         c.addView(row, Page.full(ui.dp(10), 0));
-        LinearLayout row2 = new LinearLayout(this);
+        PracticeActivity.Flow row2 = new PracticeActivity.Flow(this, ui.dp(8));
         // without a try: "I said it" (no recognition on the phone, or the learner said it without scoring)
         TextView on = ui.pill(getString(last == null ? R.string.dialogue_said : R.string.next), last != null || !listen);
         on.setOnClickListener(v -> {
@@ -720,16 +718,15 @@ public final class DialogueActivity extends Activity {
                 if (at < missedBest.length) missedBest[at] = null;
                 next();
             });
-            row2.addView(right, gap());
+            row2.addView(right);
         }
         c.addView(row2, Page.full(ui.dp(8), 0));
         scrollDown();
     }
 
-    private LinearLayout.LayoutParams gap() {
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        lp.leftMargin = ui.dp(8);
-        return lp;
+    /** The try's score in words. */
+    private String scoreText() {
+        return last.judged ? getString(R.string.dialogue_score, last.percent) : getString(R.string.dialogue_not_judged);
     }
 
     private void scrollDown() {
@@ -807,23 +804,10 @@ public final class DialogueActivity extends Activity {
                 if (r.judged) scores[line] = Math.max(scores[line], r.percent);
                 else scores[line] = Dialogues.said(scores[line]);
                 show();
+                // a screen reader does not find the result by itself
+                Feel.say(page.content, r.judged ? scoreText() + ". " + ShadowingActivity.described(this, text, r) : scoreText());
             });
         }, "dialogue-score").start();
-    }
-
-    /** The line with each word in its colour (as in shadowing). */
-    private CharSequence marked(String text, Shadowing.Result r) {
-        SpannableStringBuilder b = new SpannableStringBuilder(text);
-        java.util.regex.Matcher m = java.util.regex.Pattern.compile("[\\p{L}\\p{N}]+(?:['’\\-][\\p{L}\\p{N}]+)*").matcher(text);
-        int i = 0;
-        int close = ui.dark ? 0xFFE6B450 : 0xFFA86A00;
-        while (m.find() && i < r.marks.length) {
-            int mark = r.marks[i++];
-            if (mark == Shadowing.SKIPPED) continue;
-            int colour = mark == Shadowing.RIGHT ? ui.good : mark == Shadowing.CLOSE ? close : ui.danger;
-            b.setSpan(new ForegroundColorSpan(colour), m.start(), m.end(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        }
-        return b;
     }
 
     // ------------------------------------------------------------------ mistakes for "My mistakes"
@@ -912,11 +896,12 @@ public final class DialogueActivity extends Activity {
         if (!weak.isEmpty()) {
             TextView h = ui.text(15, ui.text, Ui.MEDIUM);
             h.setText(R.string.dialogue_weak);
+            Ui.heading(h);
             c.addView(h, Page.full(ui.dp(8), ui.dp(4)));
             for (int i : weak) c.addView(bubble(i, false, false), Page.full(ui.dp(4), 0));
             c.addView(saveLines(weak));
         }
-        LinearLayout row = new LinearLayout(this);
+        PracticeActivity.Flow row = new PracticeActivity.Flow(this, ui.dp(8));
         TextView again = ui.pill(getString(R.string.dialogue_play_again), true);
         again.setOnClickListener(Ui.once(v -> {
             summarySaved = false;
@@ -929,7 +914,7 @@ public final class DialogueActivity extends Activity {
             summarySaved = false;
             startPlay(other);
         }));
-        row.addView(swap, gap());
+        row.addView(swap);
         c.addView(row, Page.full(ui.dp(16), 0));
         TextView back = ui.pill(getString(R.string.done), false);
         back.setOnClickListener(v -> {

@@ -188,6 +188,11 @@ public final class DictationActivity extends Activity {
         return true;
     }
 
+    /** Back within the round asks: what was checked counts, the rest is not asked any more. */
+    @Override public void onBackPressed() {
+        LeaveRound.ask(this, ui, checked > 0 && checked < items.size(), R.string.round_quit_kept, this::finish);
+    }
+
     private boolean resumedOnce;
 
     @Override protected void onResume() {
@@ -399,8 +404,10 @@ public final class DictationActivity extends Activity {
         more.setOnClickListener(v -> {
             next();
             page.scroll.scrollTo(0, 0);
+            ScreenReader.focus(page.content.findViewWithTag("play0"));
         });
-        c.addView(more, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(52)));
+        more.setMinHeight(ui.dp(52));
+        c.addView(more, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
     }
 
     interface Pick {
@@ -527,16 +534,15 @@ public final class DictationActivity extends Activity {
         num.setText(item.again ? getString(R.string.dictation_again_n, index + 1) : getString(R.string.question_n, index + 1));
         b.addView(num);
 
-        LinearLayout buttons = new LinearLayout(this);
+        PracticeActivity.Flow buttons = new PracticeActivity.Flow(this, ui.dp(10));
         // the same icons as Shadowing and the listening drill: play to listen, the speaker to hear it slowly
         LinearLayout play = ui.actionPill(Icons.Kind.PLAY, getString(R.string.listen));
         play.setOnClickListener(v -> say(item.text, false));
+        play.setTag("play" + index);
         buttons.addView(play);
         LinearLayout slow = ui.actionPill(Icons.Kind.SPEAK, getString(R.string.slowly));
         slow.setOnClickListener(v -> say(item.text, true));
-        LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        sp.leftMargin = ui.dp(10);
-        buttons.addView(slow, sp);
+        buttons.addView(slow);
         b.addView(buttons, Page.full(ui.dp(10), 0));
         String twin = item.word == null ? null : Homophones.of(lang, item.text);
         if (twin != null && item.meaning != null && !item.meaning.isEmpty()) {
@@ -569,13 +575,13 @@ public final class DictationActivity extends Activity {
         in.setSingleLine(true);
         in.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
         in.setImeOptions(EditorInfo.IME_ACTION_DONE);
-        in.setBackground(ui.outline(ui.bg, ui.line, 12));
+        in.setBackground(ui.outline(ui.bg, ui.fieldLine, 12));
         in.setPadding(ui.dp(12), ui.dp(10), ui.dp(12), ui.dp(10));
         in.setMinHeight(ui.dp(48));
         in.setContentDescription(getString(R.string.answer_n, index + 1));
         inputRow.addView(in, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         TextView check = ui.pill(getString(R.string.check), true);
-        LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(48));
+        LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         cp.leftMargin = ui.dp(10);
         inputRow.addView(check, cp);
         b.addView(new LetterKeys(this, ui, in, () -> lang == Lang.DE), Page.full(ui.dp(12), 0));
@@ -608,7 +614,7 @@ public final class DictationActivity extends Activity {
                     : r.grade == Dictation.Grade.ALMOST ? getString(R.string.almost, note(r.note)) : getString(R.string.wrong));
             result.setTextColor(ok ? ui.good : r.grade == Dictation.Grade.ALMOST ? ui.almost() : ui.danger);
             result.setVisibility(View.VISIBLE);
-            answer.setText(marked(item.text, ok ? new boolean[item.text.length()] : r.missed));
+            answer.setText(Ui.in(lang, marked(item.text, ok ? new boolean[item.text.length()] : r.missed)));
             answer.setVisibility(View.VISIBLE);
             rightIs.setVisibility(ok ? View.GONE : View.VISIBLE);
             if (twin == null && item.meaning != null && !item.meaning.isEmpty()) {
@@ -643,7 +649,10 @@ public final class DictationActivity extends Activity {
             done[index] = true;
             boolean ok = reveal.getAsBoolean();
             noteAnswer(item, grade(item.text, t));
-            Feel.say(b, ok ? result.getText() : result.getText() + ". " + getString(R.string.gq_right_answer, item.text));
+            CharSequence verdict = ok ? result.getText() : result.getText() + ". " + getString(R.string.gq_right_answer, item.text);
+            // (the last one of the first pass: the page is drawn again with the ones to write once more)
+            if (checked + 1 < items.size() || item.again) ScreenReader.verdict(result, verdict);
+            else Feel.say(b, verdict);
             if (ok) {
                 if (!item.again) right++;
                 Feel.right(b);
@@ -660,7 +669,7 @@ public final class DictationActivity extends Activity {
                 }
                 InputMethodManager im = (InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
                 if (im != null) im.hideSoftInputFromWindow(in.getWindowToken(), 0);
-            } else {
+            } else if (!Feel.screenReader(this)) {
                 focusNext(index);
             }
         };

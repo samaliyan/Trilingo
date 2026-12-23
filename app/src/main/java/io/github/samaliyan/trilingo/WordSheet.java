@@ -667,7 +667,7 @@ final class WordSheet {
                 }
             }, m.start(), m.end(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         }
-        t.setText(s, TextView.BufferType.SPANNABLE);
+        t.setText(Ui.in(lang, s), TextView.BufferType.SPANNABLE);
         t.setMovementMethod(Taps.INSTANCE);
         t.setHighlightColor(ui.accentSoft);
     }

@@ -65,11 +65,13 @@ final class Sheet {
         head.setPadding(ui.dp(22), 0, ui.dp(8), ui.dp(4));
         LinearLayout texts = new LinearLayout(a);
         texts.setOrientation(LinearLayout.VERTICAL);
-        TextView t = ui.line(20, ui.text, Ui.MEDIUM);
+        TextView t = ui.lines(2, 20, ui.text, Ui.MEDIUM);
         t.setText(title);
+        Ui.heading(t);
         texts.addView(t);
+        dialog.setTitle(title);                            // not seen: a screen reader says which panel opened
         if (subtitle != null && !subtitle.isEmpty()) {
-            TextView s = ui.line(15, ui.sub, Ui.REGULAR);
+            TextView s = ui.lines(2, 15, ui.sub, Ui.REGULAR);
             s.setText(subtitle);
             Ui.bidi(s);
             texts.addView(s, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
@@ -103,8 +105,10 @@ final class Sheet {
         Window w = dialog.getWindow();
         if (w != null) {
             w.setBackgroundDrawable(new ColorDrawable(0));
-            w.setGravity(Gravity.BOTTOM);
-            w.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            w.setGravity(Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
+            // on a tablet and on a phone turned sideways as wide as a text is read well, in the middle
+            boolean wide = a.getResources().getConfiguration().screenWidthDp > 720;
+            w.setLayout(wide ? ui.dp(720) : ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             w.setWindowAnimations(android.R.style.Animation_InputMethod);
             w.addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);
             w.setDimAmount(0.4f);

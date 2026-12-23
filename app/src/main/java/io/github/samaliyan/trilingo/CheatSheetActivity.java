@@ -63,7 +63,7 @@ public final class CheatSheetActivity extends Activity {
         ImageButton back = ui.iconButton(Icons.Kind.BACK, ui.text, getString(R.string.back));
         back.setOnClickListener(v -> finish());
         bar.addView(back, new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
-        TextView title = ui.line(22, ui.text, Ui.MEDIUM);
+        TextView title = ui.new Title(21, this);
         title.setText(R.string.cheat_title);
         title.setPadding(ui.dp(4), 0, 0, 0);
         bar.addView(title, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
@@ -71,7 +71,7 @@ public final class CheatSheetActivity extends Activity {
         root.addView(bar);
 
         tabs = new LinearLayout(this);
-        tabs.setPadding(ui.dp(16), ui.dp(8), ui.dp(16), ui.dp(4));
+        tabs.setPadding(ui.sidePadding(720, 16), ui.dp(8), ui.sidePadding(720, 16), ui.dp(4));
         String[] names = {getString(R.string.grammar_german), getString(R.string.grammar_english)};
         for (int i = 0; i < 2; i++) {
             final Lang l = i == 0 ? Lang.DE : Lang.EN;
@@ -95,6 +95,7 @@ public final class CheatSheetActivity extends Activity {
         root.addView(tabs);
 
         ScrollView scroll = new ScrollView(this);
+        scroll.setId(R.id.page_scroll);                // Android keeps its place over a turn
         list = new LinearLayout(this);
         list.setOrientation(LinearLayout.VERTICAL);
         int side = ui.sidePadding(720, 16);
@@ -210,7 +211,7 @@ public final class CheatSheetActivity extends Activity {
         TextView t = ui.text(16, ui.text, Ui.MEDIUM);
         GrammarViews.show(t, s.title(explain), explain);
         texts.addView(t);
-        TextView n = ui.line(13, ui.sub, Ui.REGULAR);
+        TextView n = ui.text(13, ui.sub, Ui.REGULAR);
         n.setText(getResources().getQuantityString(R.plurals.cheat_tables, s.tables(), s.level, s.tables()));
         texts.addView(n);
         LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
@@ -220,7 +221,7 @@ public final class CheatSheetActivity extends Activity {
         go.setImageDrawable(Icons.of(Icons.Kind.CHEVRON, ui.sub));
         go.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         r.addView(go, new LinearLayout.LayoutParams(ui.dp(20), ui.dp(20)));
-        r.setContentDescription(s.title(explain) + ", " + n.getText());
+        r.setContentDescription(android.text.TextUtils.concat(Ui.marked(s.title(explain)), ", ", n.getText()));
         r.setClickable(true);
         r.setFocusable(true);
         r.setOnClickListener(Ui.once(v -> startActivity(new Intent(this, CheatSheetActivity.class).putExtra(EXTRA_SHEET, s.id))));
@@ -231,8 +232,9 @@ public final class CheatSheetActivity extends Activity {
     private void sheet(CheatSheets.Sheet s, Lang explain) {
         TextView t = ui.text(22, ui.text, Ui.MEDIUM);
         GrammarViews.show(t, s.title(explain), explain);
+        Ui.heading(t);
         list.addView(t, Page.full(ui.dp(8), 0));
-        TextView lv = ui.line(13, ui.sub, Ui.REGULAR);
+        TextView lv = ui.text(13, ui.sub, Ui.REGULAR);
         lv.setText(getString(R.string.cheat_levels, s.level, s.lang == Lang.DE ? getString(R.string.grammar_german) : getString(R.string.grammar_english)));
         list.addView(lv, Page.full(ui.dp(2), ui.dp(4)));
         // test me: the key cells covered
@@ -244,7 +246,7 @@ public final class CheatSheetActivity extends Activity {
             keptStates = null;
             render();
         });
-        LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(48));
+        LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         tp.topMargin = ui.dp(8);
         list.addView(test, tp);
         if (testing) {
@@ -260,6 +262,7 @@ public final class CheatSheetActivity extends Activity {
                 if (!cap.isEmpty()) {
                     TextView c = ui.text(16, ui.text, Ui.MEDIUM);
                     GrammarViews.show(c, cap, explain);
+                    Ui.heading(c);
                     list.addView(c, Page.full(ui.dp(18), ui.dp(8)));
                 }
                 View tv;
@@ -296,7 +299,7 @@ public final class CheatSheetActivity extends Activity {
                 for (int[][] st : states) for (int[] row : st) java.util.Arrays.fill(row, TableQuiz.HIDDEN);
                 render();
             });
-            LinearLayout.LayoutParams ap = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(48));
+            LinearLayout.LayoutParams ap = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             ap.topMargin = ui.dp(10);
             list.addView(again, ap);
         }
@@ -345,7 +348,7 @@ public final class CheatSheetActivity extends Activity {
     }
 
     private void empty(String text) {
-        TextView t = ui.text(16, ui.sub, Ui.REGULAR);
+        TextView t = ui.text(15, ui.sub, Ui.REGULAR);
         t.setText(text);
         t.setGravity(Gravity.CENTER);
         t.setPadding(ui.dp(16), ui.dp(40), ui.dp(16), 0);

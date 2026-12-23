@@ -529,13 +529,28 @@ final class Grammar {
 
     /**
      * "Grammar: title" with a Persian title on a line of its own, right to left: in the middle of the English line it was
-     * broken apart where the line wrapped ("habe" at the end of one, "gemacht" on the next). Another title: as it is.
+     * broken apart where the line wrapped ("habe" at the end of one, "gemacht" on the next); a short German run in the
+     * title stays together too. Another title: as it is.
      */
     static String ownLine(String line, String title) {
         int at = line.lastIndexOf(title);
         if (at < 0 || !Text.hasPersian(title)) return line;
         String label = line.substring(0, at).replace("\u2068", "").trim();
-        return label + "\n\u200F" + isolateLatin(title);             // the mark: also a title that starts with a German word
+        return label + "\n\u200F" + together(isolateLatin(title));   // the mark: also a title that starts with a German word
+    }
+
+    /** Longest German run kept on one line (a longer one may be wider than the line with a large font). */
+    private static final int TOGETHER = 20;
+
+    /** No line break inside the short isolated runs of {@link #isolateLatin}. */
+    private static String together(String s) {
+        StringBuilder b = new StringBuilder(s);
+        for (int from = b.indexOf("\u2066"); from >= 0; from = b.indexOf("\u2066", from + 1)) {
+            int to = b.indexOf("\u2069", from);
+            if (to < 0) break;
+            if (to - from <= TOGETHER) for (int i = from; i < to; i++) if (b.charAt(i) == ' ') b.setCharAt(i, '\u00A0');
+        }
+        return b.toString();
     }
 
     private static boolean isLatinLetter(char c) {

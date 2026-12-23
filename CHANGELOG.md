@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.10 — 2026-12-24
+
+(in work)
+
 ## 2.09 — 2026-12-23
 
 **Faster, also with a weak connection**

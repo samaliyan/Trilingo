@@ -36,10 +36,11 @@ public final class NotebookActivity extends Activity {
     private EditText search;
     private LinearLayout body;
     /**
-     * Words selected (a long press starts it): a tap then selects or not, and the bar at the bottom moves or
-     * removes them all at once. Their keys ({@link Notebook.Card#key}); empty: no selection.
+     * Words selected ("Select" or a long press starts it): a tap then selects or not, and the bar at the bottom moves
+     * or removes them all at once. Their keys ({@link Notebook.Card#key}): a search or another folder keeps them.
      */
     private final java.util.Set<String> selected = new java.util.LinkedHashSet<>();
+    private boolean selecting;
     /** The words listed now, with those behind "Show more" (what Select all takes). */
     private List<Notebook.Card> listed = new ArrayList<>();
 
@@ -57,7 +58,11 @@ public final class NotebookActivity extends Activity {
         if (saved != null && saved.containsKey("folder")) folder = saved.getString("folder");
         if (saved != null) hard = saved.getBoolean("hard");
         if (saved != null && saved.getStringArrayList("selected") != null) selected.addAll(saved.getStringArrayList("selected"));
-        if (saved != null) shown = Math.max(PAGE, saved.getInt("shown", PAGE));   // selected words further down stay
+        if (saved != null) {
+            selecting = saved.getBoolean("selecting") || !selected.isEmpty();
+            shown = Math.max(PAGE, saved.getInt("shown", PAGE));
+            firstRows = Math.max(FIRST, saved.getInt("rowsSeen"));     // the page is scrolled back to them at once
+        }
         if (saved != null && saved.getInt("importProblem") != 0) {
             int problem = saved.getInt("importProblem");
             showProblem(problem);
@@ -83,7 +88,7 @@ public final class NotebookActivity extends Activity {
         // search: stays while the list below is rebuilt
         LinearLayout field = new LinearLayout(this);
         field.setGravity(Gravity.CENTER_VERTICAL);
-        field.setBackground(ui.outline(ui.surface, ui.line, 22));
+        field.setBackground(ui.outline(ui.surface, ui.fieldLine, 22));
         field.setPadding(ui.dp(14), 0, ui.dp(2), 0);
         android.widget.ImageView icon = new android.widget.ImageView(this);
         icon.setImageDrawable(Icons.of(Icons.Kind.SEARCH, ui.sub));
@@ -128,6 +133,12 @@ public final class NotebookActivity extends Activity {
         body = new LinearLayout(this);
         body.setOrientation(LinearLayout.VERTICAL);
         page.content.addView(body, Page.full());
+        list = new LinearLayout(this);
+        list.setOrientation(LinearLayout.VERTICAL);
+        list.setBackground(ui.round(ui.surface, 18));
+        page.content.addView(list, Page.full(ui.dp(4), 0));
+        under = new android.widget.FrameLayout(this);
+        page.content.addView(under, Page.full());
 
         page.content.setPadding(page.content.getPaddingLeft(), page.content.getPaddingTop(),
                 page.content.getPaddingRight(), ui.dp(72));      // room for the bar under the last row
@@ -180,8 +191,8 @@ public final class NotebookActivity extends Activity {
     }
 
     @Override public void onBackPressed() {
-        if (!selected.isEmpty()) {                     // Back ends the selection first
-            selected.clear();
+        if (selecting) {                               // Back ends the selection first
+            endSelection();
             render();
             return;
         }
@@ -191,7 +202,7 @@ public final class NotebookActivity extends Activity {
     @Override protected void onDestroy() {
         if (undoBar != null) undoBar.hide();
         Sheet.closeAll(this);
-        typing.removeCallbacks(searchRender);
+        typing.removeCallbacksAndMessages(null);
         importGen++;                                   // a read still running finds no screen to show
         if (importDialog != null) importDialog.dismiss();
         if (importSub != null) importSub.dismiss();
@@ -207,6 +218,7 @@ public final class NotebookActivity extends Activity {
                     d.dismiss();
                     store.setNotebookSort(i);
                     render();
+                    page.scroll.scrollTo(0, 0);
                 })
                 .setNegativeButton(android.R.string.cancel, null)
                 .show();
@@ -217,7 +229,9 @@ public final class NotebookActivity extends Activity {
         if (folder != null) out.putString("folder", folder);
         out.putBoolean("hard", hard);
         if (!selected.isEmpty()) out.putStringArrayList("selected", new ArrayList<>(selected));
+        out.putBoolean("selecting", selecting);
         out.putInt("shown", shown);
+        out.putInt("rowsSeen", rowsSeen());
         if (importProblem != 0) out.putInt("importProblem", importProblem);
         if (importUri != null) {
             out.putString("importUri", importUri.toString());
@@ -270,8 +284,10 @@ public final class NotebookActivity extends Activity {
     /** @param searchOnly only the search text changed: the counts and the folder's words of the last render stay */
     private void render(boolean searchOnly) {
         typing.removeCallbacks(searchRender);         // this render reads the search text as it is now
+        typing.removeCallbacks(moreRows);
         LinearLayout c = body;
         c.removeAllViews();
+        under.removeAllViews();
         if (folder != null && !folder.isEmpty() && !nb.folders().contains(folder)) folder = null;
         if (!searchOnly || counts == null || folderWords == null) {
             counts = nb.countsByFolder();
@@ -322,7 +338,12 @@ public final class NotebookActivity extends Activity {
 
         String query = search.getText().toString();
         boolean searching = !Text.clean(query).isEmpty();
-        if (folder != null && !folder.isEmpty() && selected.isEmpty() && !searching) c.addView(folderLine(folder));
+        if (folder != null && !folder.isEmpty() && !searching) c.addView(folderLine(folder));
+        if (!selected.isEmpty()) {                   // a word taken off the saved words elsewhere is not selected any more
+            java.util.Set<String> there = new java.util.HashSet<>();
+            for (Notebook.Card w : nb.saved(null)) there.add(w.key());
+            selected.retainAll(there);
+        }
 
         List<Notebook.Card> words = new ArrayList<>(folderWords);   // a copy: the sort below works in place
         everywhere = false;
@@ -334,10 +355,7 @@ public final class NotebookActivity extends Activity {
                 everywhere = !words.isEmpty();
             }
             if (words.isEmpty()) {
-                // nothing listed: nothing selected, and no bar whose Remove would act on words not in view
-                listed = new ArrayList<>();
-                selected.clear();
-                page.clearFooter();
+                nothingListed();
                 TextView t = ui.text(15, ui.sub, Ui.REGULAR);
                 t.setText(getString(R.string.search_none, Text.clean(query)));
                 t.setGravity(Gravity.CENTER);
@@ -349,9 +367,8 @@ public final class NotebookActivity extends Activity {
         // the hard words stay hardest first: that is the point of the filter
         if (!hard || everywhere) Notebook.sort(words, store.notebookSort(), this::level);
         if (words.isEmpty()) {
-            listed = new ArrayList<>();
-            selected.clear();
-            page.clearFooter();
+            if (all == 0) endSelection();
+            nothingListed();
             TextView t = ui.text(16, ui.text, Ui.MEDIUM);
             // a folder with nothing in it while other words are saved: how words get into it
             boolean emptyFolder = all > 0 && folder != null;
@@ -372,9 +389,8 @@ public final class NotebookActivity extends Activity {
                     TabBar.open(this, TabBar.TRANSLATE);
                     finish();
                 }));
-                LinearLayout.LayoutParams gp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(52));
-                gp.topMargin = ui.dp(24);
-                c.addView(go, gp);
+                go.setMinHeight(ui.dp(52));
+                c.addView(go, Page.full(ui.dp(24), 0));
             }
             return;
         }
@@ -393,43 +409,159 @@ public final class NotebookActivity extends Activity {
                     .putExtra(ReviewActivity.EXTRA_FOLDER, folder == null ? ReviewActivity.ALL_SAVED : folder)
                     .putExtra(ReviewActivity.EXTRA_ANYWAY, anyway)
                     .putExtra(ReviewActivity.EXTRA_HARD, hard))));
-            if (toReview > 0) c.addView(review, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(48)));
-        } else {
-            if (everywhere) {
-                TextView where = ui.text(14, ui.text, Ui.REGULAR);
-                where.setText(folder == null || folder.isEmpty() ? getString(R.string.search_elsewhere_here)
-                        : getString(R.string.search_elsewhere, folder));
-                where.setPadding(ui.dp(6), ui.dp(4), ui.dp(6), ui.dp(4));
-                c.addView(where, Page.full());
-            }
-            TextView n = ui.line(13, ui.sub, Ui.MEDIUM);
-            n.setText(getResources().getQuantityString(R.plurals.found_n, words.size(), words.size()));
-            n.setPadding(ui.dp(6), 0, 0, 0);
-            c.addView(n);
+            if (toReview > 0) c.addView(review, Page.full());
+        } else if (everywhere) {
+            TextView where = ui.text(14, ui.text, Ui.REGULAR);
+            where.setText(folder == null || folder.isEmpty() ? getString(R.string.search_elsewhere_here)
+                    : getString(R.string.search_elsewhere, folder));
+            where.setPadding(ui.dp(6), ui.dp(4), ui.dp(6), ui.dp(4));
+            c.addView(where, Page.full());
         }
+        c.addView(listLine(searching, words.size()), Page.full(ui.dp(4), 0));
 
-        LinearLayout list = new LinearLayout(this);
-        list.setOrientation(LinearLayout.VERTICAL);
-        list.setBackground(ui.round(ui.surface, 18));
-        // a long list (an imported file can bring thousands) is built a page at a time: every row is a view
-        int upTo = Math.min(words.size(), shown);
         listed = words;
-        // the selection keeps only words still on the list (a search, another folder)
-        java.util.Set<String> here = new java.util.HashSet<>();
-        for (Notebook.Card w : listed) here.add(w.key());
-        selected.retainAll(here);
-        for (int i = 0; i < upTo; i++) list.addView(wordRow(words.get(i)));
+        listedKeys.clear();
+        for (Notebook.Card w : listed) listedKeys.add(w.key());
         selectionBar();
-        c.addView(list, Page.full(ui.dp(12), 0));
-        if (upTo < words.size()) {
-            int more = Math.min(PAGE, words.size() - upTo);
-            TextView m = ui.pill(getString(R.string.show_more_words, more), false);
-            m.setOnClickListener(v -> {
-                shown += PAGE;
-                render();
-            });
-            c.addView(m, Page.full(ui.dp(12), 0));
+        list.setVisibility(View.VISIBLE);
+        nextRow = 0;
+        // the rows no longer wanted go first; those that stay are not made again (so a small change is one row)
+        java.util.Set<View> wanted = new java.util.HashSet<>();
+        for (int i = 0; i < Math.min(words.size(), shown); i++) {
+            Row r = rows.get(words.get(i).key());
+            if (r != null) wanted.add(r.view);
         }
+        for (int i = list.getChildCount() - 1; i >= 0; i--) if (!wanted.contains(list.getChildAt(i))) list.removeViewAt(i);
+        if (rows.size() > shown + PAGE) rows.values().removeIf(r -> !wanted.contains(r.view));
+        addRows(firstRows);
+        firstRows = FIRST;
+    }
+
+    /** "12 words found" (a search) or "12 words", and "Select" while nothing is being selected. */
+    private View listLine(boolean searching, int n) {
+        LinearLayout row = new LinearLayout(this);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        TextView t = ui.lines(2, 13, ui.sub, Ui.MEDIUM);
+        t.setText(getResources().getQuantityString(searching ? R.plurals.found_n : R.plurals.words_n, n, n));
+        t.setPadding(ui.dp(6), 0, ui.dp(6), 0);
+        row.addView(t, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        row.setMinimumHeight(ui.dp(48));
+        if (selecting) return row;
+        TextView select = ui.text(14, ui.accent, Ui.MEDIUM);
+        select.setText(R.string.select_word);
+        select.setContentDescription(getString(R.string.select_words_desc));
+        select.setGravity(Gravity.CENTER);
+        select.setMinHeight(ui.dp(48));
+        select.setMinWidth(ui.dp(56));
+        select.setPadding(ui.dp(12), 0, ui.dp(12), 0);
+        select.setBackground(ui.ripple(null, 12));
+        select.setOnClickListener(v -> {
+            selecting = true;
+            render(true);
+        });
+        row.addView(select);
+        return row;
+    }
+
+    /** No word on the list: what was selected before stays (the bar says that it is not in view). */
+    private void nothingListed() {
+        listed = new ArrayList<>();
+        listedKeys.clear();
+        list.removeAllViews();
+        list.setVisibility(View.GONE);
+        selectionBar();
+    }
+
+    // ------------------------------------------------------------------ the rows
+
+    /** The list's rows, one below the other, and what stands under them ("Show more"). */
+    private LinearLayout list;
+    private android.widget.FrameLayout under;
+    /** New rows made at once, and then in each small step until the page of {@link #PAGE} is full. */
+    private static final int FIRST = 50, STEP = 12;
+    private int firstRows = FIRST;
+    private int nextRow;
+    private final java.util.Set<String> listedKeys = new java.util.HashSet<>();
+
+    /** The row made for a word, and all that it shows: used again as long as both are the same. */
+    private static final class Row {
+        final Notebook.Card card;
+        final String shows;
+        final View view;
+
+        Row(Notebook.Card card, String shows, View view) {
+            this.card = card;
+            this.shows = shows;
+            this.view = view;
+        }
+    }
+
+    private final java.util.Map<String, Row> rows = new java.util.HashMap<>();
+    private final Runnable moreRows = () -> {
+        if (!isFinishing() && !isDestroyed()) addRows(STEP);
+    };
+
+    /**
+     * Puts the rows of the words listed in their places from {@link #nextRow} on, at most {@code fresh} of them newly
+     * made (a row is a dozen views: hundreds at once stop a small phone for a moment); the rest follows in steps.
+     */
+    private void addRows(int fresh) {
+        int upTo = Math.min(listed.size(), shown);
+        long now = System.currentTimeMillis();
+        for (; nextRow < upTo; nextRow++) {
+            Notebook.Card w = listed.get(nextRow);
+            String shows = shows(w, now);
+            Row r = rows.get(w.key());
+            if (r == null || r.card != w || !r.shows.equals(shows)) {
+                if (fresh-- <= 0) {
+                    typing.post(moreRows);
+                    return;
+                }
+                if (r != null) list.removeView(r.view);
+                r = new Row(w, shows, wordRow(w));
+                rows.put(w.key(), r);
+            } else if (r.view.isSelected() != selected.contains(w.key())) paint(r.view, w);
+            if (list.getChildAt(nextRow) == r.view) continue;
+            if (r.view.getParent() != null) list.removeView(r.view);
+            list.addView(r.view, nextRow);
+        }
+        if (upTo == listed.size()) return;
+        TextView m = ui.pill(getString(R.string.show_more_words, Math.min(PAGE, listed.size() - upTo)), false);
+        m.setOnClickListener(v -> {
+            shown += PAGE;
+            under.removeAllViews();
+            addRows(STEP);
+        });
+        android.widget.FrameLayout.LayoutParams mp = new android.widget.FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        mp.topMargin = ui.dp(12);
+        under.removeAllViews();
+        under.addView(m, mp);
+    }
+
+    /** How many rows reach from the top to the end of what is on the screen. */
+    private int rowsSeen() {
+        int end = page.scroll.getScrollY() + page.scroll.getHeight() - list.getTop(), n = list.getChildCount();
+        int i = 0;
+        while (i < n && list.getChildAt(i).getTop() < end) i++;
+        return i;
+    }
+
+    /** All that a word's row shows, but whether it is selected. */
+    private String shows(Notebook.Card w, long now) {
+        return w.word + '\n' + w.back + '\n' + details(w) + '\n' + Notebook.hard(w) + '\n' + status(w, now);
+    }
+
+    /** "German · B1 · Class": the folder only where words of several folders stand together. */
+    private String details(Notebook.Card w) {
+        String level = level(w);
+        return w.lang.label + (level == null ? "" : " · " + level)
+                + ((folder == null || everywhere) && !w.folder.isEmpty() ? " · " + w.folder : "");
+    }
+
+    private void endSelection() {
+        selecting = false;
+        selected.clear();
     }
 
     /** The words listed come from all folders: the search found none in the folder shown. */
@@ -459,8 +591,9 @@ public final class NotebookActivity extends Activity {
     private View folderLine(String f) {
         LinearLayout row = new LinearLayout(this);
         row.setGravity(Gravity.CENTER_VERTICAL);
-        TextView name = ui.line(16, ui.text, Ui.BOLD);
+        TextView name = ui.lines(2, 16, ui.text, Ui.BOLD);
         name.setText(f);
+        Ui.heading(name);
         Ui.bidi(name);
         name.setPadding(ui.dp(6), 0, ui.dp(6), 0);
         row.addView(name, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
@@ -487,7 +620,7 @@ public final class NotebookActivity extends Activity {
         return b;
     }
 
-    /** Rows built at once in the list; "Show more" adds another page. */
+    /** Rows in the list at first; "Show more" adds another page. */
     private static final int PAGE = 300;
     private int shown = PAGE;
 
@@ -526,53 +659,56 @@ public final class NotebookActivity extends Activity {
         return t;
     }
 
+    /**
+     * A saved word: the word alone on its line (it wraps with a large font), its meaning, and small under them where it
+     * stands in review, its language, level and folder; the speaker beside them.
+     */
     private View wordRow(Notebook.Card w) {
         LinearLayout row = new LinearLayout(this);
-        row.setOrientation(LinearLayout.VERTICAL);
-        row.setPadding(ui.dp(18), ui.dp(12), ui.dp(18), ui.dp(12));
+        row.setGravity(Gravity.CENTER_VERTICAL);
         row.setMinimumHeight(ui.dp(60));
-        row.setBackground(ui.ripple(null, 0));
-        LinearLayout top = new LinearLayout(this);
-        top.setGravity(Gravity.CENTER_VERTICAL);
-        TextView word = ui.line(17, ui.text, Ui.MEDIUM);
+        boolean speaks = Speech.canSpeak(w.lang), hardWord = Notebook.hard(w);
+        row.setPadding(ui.dp(18), ui.dp(12), ui.dp(speaks ? 8 : 18), ui.dp(12));
+        LinearLayout texts = new LinearLayout(this);
+        texts.setOrientation(LinearLayout.VERTICAL);
+        TextView word = ui.text(17, ui.text, Ui.MEDIUM);
         word.setText(named(w));
         Ui.bidi(word);
-        top.addView(word, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-        TextView meta = ui.line(12, ui.sub, Ui.MEDIUM);
-        String level = level(w);
-        meta.setText(w.lang.label + (level == null ? "" : " · " + level) + ((folder == null || everywhere) && !w.folder.isEmpty() ? " · " + w.folder : ""));
-        top.addView(meta);
-        if (Notebook.hard(w)) {
+        texts.addView(word, Page.full());
+        TextView back = ui.lines(2, 14, ui.sub, Ui.REGULAR);
+        String meaning = w.back.isEmpty() ? getString(R.string.no_meaning_yet) : w.back;
+        back.setText(meaning);
+        Ui.bidi(back);
+        texts.addView(back, Page.full(ui.dp(4), 0));
+        LinearLayout last = new LinearLayout(this);
+        last.setGravity(Gravity.CENTER_VERTICAL);
+        if (hardWord) {
             TextView badge = ui.line(11, ui.danger, Ui.MEDIUM);
             badge.setText(R.string.hard_badge);
             badge.setPadding(ui.dp(6), ui.dp(1), ui.dp(6), ui.dp(1));
             badge.setBackground(ui.outline(ui.surface, ui.danger, 8));
             LinearLayout.LayoutParams bp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            bp.leftMargin = ui.dp(6);
-            top.addView(badge, bp);
+            bp.rightMargin = ui.dp(6);
+            last.addView(badge, bp);
         }
-        int end = 0;                                   // the speaker reaches nearer to the edge than the text under it
-        if (Speech.canSpeak(w.lang)) {
+        // where the word stands in review (new, due now, back in 5 days, learned), then language, level and folder
+        String status = status(w, System.currentTimeMillis()), details = details(w);
+        TextView st = ui.text(12, ui.sub, Ui.MEDIUM);
+        android.text.SpannableString line = new android.text.SpannableString(status + " · " + details);
+        line.setSpan(new android.text.style.ForegroundColorSpan(statusColor(w)), 0, status.length(), 0);
+        st.setText(line);
+        last.addView(st, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        texts.addView(last, Page.full(ui.dp(4), 0));
+        row.addView(texts, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        if (speaks) {
             LinearLayout.LayoutParams sp = ui.speakParams();
             sp.leftMargin = ui.dp(4);
-            top.addView(ui.speakButton(w.word, w.lang), sp);
-            row.setPadding(ui.dp(18), ui.dp(8), ui.dp(8), ui.dp(12));
-            end = ui.dp(10);
+            row.addView(ui.speakButton(w.word, w.lang), sp);
         }
-        row.addView(top, Page.full());
-        TextView back = ui.text(14, w.back.isEmpty() ? ui.sub : ui.sub, Ui.REGULAR);
-        back.setText(w.back.isEmpty() ? getString(R.string.no_meaning_yet) : w.back);
-        back.setMaxLines(2);
-        back.setEllipsize(android.text.TextUtils.TruncateAt.END);
-        Ui.bidi(back);
-        back.setPadding(0, 0, end, 0);
-        row.addView(back, Page.full(ui.dp(4), 0));
-        // where the word stands in review: new, due now, back in 5 days, learned
-        TextView st = ui.line(12, statusColor(w), Ui.MEDIUM);
-        st.setText(status(w, System.currentTimeMillis()));
-        row.addView(st, Page.full(ui.dp(4), 0));
+        row.setTag(R.id.row_desc, android.text.TextUtils.concat(Ui.in(w.lang, named(w)), ". ", Ui.marked(meaning),
+                hardWord ? ". " + getString(R.string.hard_badge) : "", ". " + status + ". " + details));
         row.setOnClickListener(v -> {
-            if (!selected.isEmpty()) toggle(w, v);
+            if (selecting) toggle(w, v);
             else wordSheet(w);
         });
         row.setOnLongClickListener(v -> {
@@ -580,8 +716,6 @@ public final class NotebookActivity extends Activity {
             toggle(w, v);
             return true;
         });
-        row.setTag(R.id.row_desc, named(w) + ". " + (w.back.isEmpty() ? getString(R.string.no_meaning_yet) : w.back)
-                + (Notebook.hard(w) ? ". " + getString(R.string.hard_badge) : "") + ". " + st.getText());
         paint(row, w);
         // a screen reader names the long press: "Select", or "Unselect" on a selected row
         row.setAccessibilityDelegate(new View.AccessibilityDelegate() {
@@ -613,7 +747,11 @@ public final class NotebookActivity extends Activity {
     private void toggle(Notebook.Card w, View row) {
         if (!selected.remove(w.key())) selected.add(w.key());
         paint(row, w);
-        selectionBar();
+        if (selecting) selectionBar();
+        else {
+            selecting = true;
+            render(true);
+        }
         row.sendAccessibilityEvent(android.view.accessibility.AccessibilityEvent.TYPE_VIEW_SELECTED);
     }
 
@@ -622,36 +760,40 @@ public final class NotebookActivity extends Activity {
         boolean on = selected.contains(w.key());
         row.setBackground(ui.ripple(on ? new android.graphics.drawable.ColorDrawable(ui.accentSoft) : null, 0));
         row.setSelected(on);
-        String desc = (String) row.getTag(R.id.row_desc);
-        row.setContentDescription(desc);              // "selected" is said by the screen reader from setSelected
+        row.setContentDescription((CharSequence) row.getTag(R.id.row_desc));      // "selected" is said by the screen reader from setSelected
     }
 
-    /** The selected cards, of the words listed. */
+    /** The selected cards, those a search or a folder hides now among them (the bar counts them). */
     private List<Notebook.Card> selectedCards() {
         List<Notebook.Card> out = new ArrayList<>();
-        for (Notebook.Card w : listed) if (selected.contains(w.key())) out.add(w);
+        for (Notebook.Card w : nb.saved(null)) if (selected.contains(w.key())) out.add(w);
         return out;
     }
 
-    /** At the bottom while words are selected: how many, Move, Remove, Select all, and ✕ to stop. */
+    /** At the bottom while words are being selected: how many (and how many of them are not on the list), Move, Remove, Select all, and ✕ to stop. */
     private void selectionBar() {
         page.clearFooter();
-        if (selected.isEmpty()) return;
+        if (!selecting) return;
         undoBar.hide();                               // it sat over Move and Remove
         LinearLayout f = page.footer();
         LinearLayout top = new LinearLayout(this);
         top.setGravity(Gravity.CENTER_VERTICAL);
         android.widget.ImageButton close = ui.iconButton(Icons.Kind.CLOSE, ui.text, getString(R.string.selection_end));
         close.setOnClickListener(v -> {
-            selected.clear();
-            render();
+            endSelection();
+            render(true);
         });
         top.addView(close, new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
-        TextView n = ui.line(16, ui.text, Ui.MEDIUM);
-        n.setText(getResources().getQuantityString(R.plurals.selected_n, selected.size(), selected.size()));
+        int hidden = 0;
+        for (String k : selected) if (!listedKeys.contains(k)) hidden++;
+        boolean any = !selected.isEmpty();
+        TextView n = ui.lines(2, 16, ui.text, Ui.MEDIUM);
+        n.setText(!any ? getString(R.string.select_words_tip)
+                : getResources().getQuantityString(R.plurals.selected_n, selected.size(), selected.size())
+                + (hidden == 0 ? "" : " · " + getString(R.string.selected_hidden, hidden)));
         n.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         top.addView(n, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-        if (selected.size() < listed.size()) {
+        if (selected.size() - hidden < listed.size()) {
             TextView all = ui.text(14, ui.accent, Ui.MEDIUM);
             all.setText(R.string.select_all);
             all.setGravity(Gravity.CENTER);
@@ -669,7 +811,7 @@ public final class NotebookActivity extends Activity {
         LinearLayout move = ui.actionPill(Icons.Kind.FOLDER, getString(R.string.move_to_folder), true);
         move.setOnClickListener(Ui.once(v -> FolderPicker.choose(this, ui, nb, getString(R.string.move_to_folder), "", to -> {
             int moved = nb.moveAll(selectedCards(), to);
-            selected.clear();
+            endSelection();
             render();
             Toast.makeText(this, to.isEmpty() ? getResources().getQuantityString(R.plurals.moved_out_n, moved, moved)
                     : getResources().getQuantityString(R.plurals.moved_n, moved, moved, to), Toast.LENGTH_SHORT).show();
@@ -678,13 +820,17 @@ public final class NotebookActivity extends Activity {
         LinearLayout remove = ui.actionPill(Icons.Kind.CLOSE, getString(R.string.remove));
         remove.setOnClickListener(v -> {
             List<Notebook.Removed> removed = nb.removeAll(selectedCards(), System.currentTimeMillis());
-            selected.clear();
+            endSelection();
             render();
             showUndo(new Undoable(getResources().getQuantityString(R.plurals.removed_n, removed.size(), removed.size()), removed), 0);
         });
         LinearLayout.LayoutParams rp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
         rp.leftMargin = ui.dp(10);
         actions.addView(remove, rp);
+        for (View b : new View[]{move, remove}) {
+            b.setEnabled(any);
+            b.setAlpha(any ? 1f : 0.45f);
+        }
         f.addView(actions, Page.full(ui.dp(4), 0));
     }
 
@@ -694,7 +840,7 @@ public final class NotebookActivity extends Activity {
      */
     private void wordSheet(Notebook.Card w) {
         String level = level(w);
-        Sheet s = new Sheet(this, ui, named(w), w.lang.label + (level == null ? "" : " · " + level)
+        Sheet s = new Sheet(this, ui, Ui.in(w.lang, named(w)), w.lang.label + (level == null ? "" : " · " + level)
                 + (w.folder.isEmpty() ? "" : " · " + w.folder));
         TextView m = ui.text(17, w.back.isEmpty() ? ui.sub : ui.text, Ui.REGULAR);
         m.setText(w.back.isEmpty() ? getString(R.string.no_meaning_yet) : w.back);
@@ -1141,7 +1287,7 @@ public final class NotebookActivity extends Activity {
     }
 
     private TextView choiceRow(String label) {
-        TextView t = ui.line(15, ui.accent, Ui.BOLD);
+        TextView t = ui.lines(2, 15, ui.accent, Ui.BOLD);
         t.setText(label);
         t.setPadding(0, ui.dp(14), 0, ui.dp(4));
         t.setMinHeight(ui.dp(48));

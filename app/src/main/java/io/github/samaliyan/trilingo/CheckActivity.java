@@ -9,9 +9,7 @@ import android.view.ViewGroup;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
 import android.widget.LinearLayout;
-import android.widget.ProgressBar;
 import android.widget.TextView;
-
 
 /**
  * Check a sentence you wrote (German, English or Persian): mistakes are marked, with a short explanation,
@@ -81,7 +79,7 @@ public final class CheckActivity extends Activity {
         // "Ich habe gestern" → "Inch have heater") and hide the learner's own mistakes
         text.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
                 | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
-        text.setBackground(ui.outline(ui.surface, ui.line, 16));
+        text.setBackground(ui.outline(ui.surface, ui.fieldLine, 16));
         text.setPadding(ui.dp(14), ui.dp(12), ui.dp(14), ui.dp(12));
         Ui.bidi(text);
         // the results (and their corrections) belong to the sentence as it was checked: once it is changed they
@@ -138,17 +136,16 @@ public final class CheckActivity extends Activity {
 
         TextView check = ui.pill(getString(R.string.check), true);
         check.setOnClickListener(v -> check());
-        c.addView(check, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(50)));
-        ((LinearLayout.LayoutParams) check.getLayoutParams()).topMargin = ui.dp(6);
+        c.addView(check, Page.full(ui.dp(6), 0));
 
         results = new LinearLayout(this);
         results.setOrientation(LinearLayout.VERTICAL);
         c.addView(results, Page.full(ui.dp(12), 0));
 
         TextView practice = ui.pill(getString(R.string.find_mistake_practice), false);
-        practice.setOnClickListener(v -> startActivity(new Intent(this, PracticeActivity.class)
+        practice.setOnClickListener(Ui.once(v -> startActivity(new Intent(this, PracticeActivity.class)
                 .putExtra(PracticeActivity.EXTRA_MODE, PracticeActivity.MODE_MISTAKES)
-                .putExtra(PracticeActivity.EXTRA_LANG, (lang == Lang.FA ? Lang.DE : lang).code)));
+                .putExtra(PracticeActivity.EXTRA_LANG, (lang == Lang.FA ? Lang.DE : lang).code))));
         LinearLayout.LayoutParams pp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         pp.topMargin = ui.dp(20);
         pp.gravity = Gravity.CENTER_HORIZONTAL;
@@ -208,9 +205,7 @@ public final class CheckActivity extends Activity {
         checked = s;
         Lang l = lang;
         results.removeAllViews();
-        ProgressBar p = new ProgressBar(this);
-        p.setIndeterminateTintList(android.content.res.ColorStateList.valueOf(ui.accent));
-        results.addView(p, new LinearLayout.LayoutParams(ui.dp(32), ui.dp(32)));
+        results.addView(SentenceCheck.busy(this, ui), Page.full());
         android.content.Context app = getApplicationContext();
         Net.run(() -> SentenceCheck.run(app, s, l), (checked, err) -> {
             if (gen != generation || isFinishing() || isDestroyed()) return;
@@ -219,6 +214,7 @@ public final class CheckActivity extends Activity {
             if (other != null) otherLanguage(other);
             if (checked == null) {
                 SentenceCheck.note(this, ui, results, getString(R.string.sentence_check_failed), ui.danger);
+                Said.result(results, getString(R.string.sentence_check_failed));
                 return;
             }
             SentenceCheck.show(this, ui, results, s, l, checked, (i, r) -> {
@@ -230,6 +226,7 @@ public final class CheckActivity extends Activity {
             }, () -> gen == generation);
             // offline: only what the app itself found; the sentence may have more
             if (checked.partial) SentenceCheck.note(this, ui, results, SentenceCheck.why(this, checked, R.string.sentence_check_partial), ui.sub);
+            Said.result(results, SentenceCheck.said(this, l, checked, R.string.sentence_check_partial));
         });
     }
 
