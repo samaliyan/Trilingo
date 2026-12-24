@@ -3,7 +3,7 @@
 ## 2.11 — 2026-12-24
 
 **Clearer**
-- **Which meaning?** When you choose a meaning, the page shows only its words. For در as **door**, words like at, to and about are now behind "Other meanings". This works for all words with several meanings.
+- **Which meaning?** When you choose a meaning, the page shows only its words. For در as **door**, words like at, to and about are now behind "Other meanings". This works for all words with several meanings. The small window leaves them out.
 - **Small words say which one they are**: under "in" stands داخل, under "to · zu" stands به جایی، به کسی. The same for about 35 meanings of words like از, تا, روی, پیش and چرا.
 - **der and den** show all their uses in Persian: der is also feminine Dativ and Genitiv, den is also plural Dativ.
 

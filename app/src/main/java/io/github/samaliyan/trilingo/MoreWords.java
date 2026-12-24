@@ -16,6 +16,11 @@ final class MoreWords {
 
     /** {@code own}: the built-in dictionary's answer for the same word, or null. */
     static List<String> of(Lookup.Result r, Lookup own) {
+        return of(r, own, new ArrayList<>());
+    }
+
+    /** As above, without the words of the meanings not chosen ({@link Senses.Split#others}: no shoulder under comb). */
+    static List<String> of(Lookup.Result r, Lookup own, List<Lookup.Sense> others) {
         Lookup.Result o = own == null ? null : own.result(r.lang);
         List<Lookup.Sense> dict = o == null ? new ArrayList<>() : o.senses;
         Lookup.Sense s = with(dict, r);
@@ -23,13 +28,18 @@ final class MoreWords {
         if (s == null) s = !dict.isEmpty() ? dict.get(0) : r.senses.isEmpty() ? null : r.senses.get(0);
         List<String> out = new ArrayList<>();
         if (s != null) for (String t : s.terms)
-            if (out.size() < MAX && !same(t, r) && !out.contains(t)) out.add(t);
+            if (out.size() < MAX && !same(t, r) && !out.contains(t) && !has(others, t)) out.add(t);
         return out;
     }
 
     private static Lookup.Sense with(List<Lookup.Sense> senses, Lookup.Result r) {
         for (Lookup.Sense s : senses) for (String t : s.terms) if (same(t, r)) return s;
         return null;
+    }
+
+    private static boolean has(List<Lookup.Sense> senses, String term) {
+        for (Lookup.Sense s : senses) for (String t : s.terms) if (bare(t).equalsIgnoreCase(bare(term))) return true;
+        return false;
     }
 
     private static boolean same(String term, Lookup.Result r) {

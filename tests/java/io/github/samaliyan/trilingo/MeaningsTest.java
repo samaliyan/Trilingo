@@ -227,6 +227,16 @@ public final class MeaningsTest {
         s = Senses.split(lion, lion.result(Lang.DE), options(milk));
         eq("noun: Milch", said(s.others), "in German too");
 
+        // the small window: a few more words of the meaning chosen, none of another one
+        Lookup dict = lookup(Lang.FA, "شانه"), shoulder = new Lookup("شانه", Lang.FA, Arrays.asList(new Lookup.Result(Lang.EN, "shoulder",
+                Arrays.asList(sense("noun", "shoulder", "comb", "heckle", "scapula"))), new Lookup.Result(Lang.DE, "Schulter", Arrays.asList(sense("noun", "Schulter", "Kamm")))),
+                Services.NAMES[0], 1, "", "");
+        Lookup comb = choose(shoulder, options(shoulder).get(1));
+        for (Lookup d : new Lookup[]{dict, null}) for (Lookup.Result r : comb.results) {
+            List<String> more = MoreWords.of(r, d, Senses.apart(comb, r, options(shoulder), d));
+            ok(!more.contains("shoulder") && !more.contains("Schulter"), "comb: no word for shoulder, " + more);
+        }
+
         // no word is lost, whatever is chosen
         for (String key : Homographs.get().all()) {
             Lookup l = lookup(Lang.of(key.substring(0, 2)), key.substring(3));

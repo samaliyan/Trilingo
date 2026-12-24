@@ -822,7 +822,7 @@ public class BubbleActivity extends Activity {
             Ui.bidi(main);
             texts.addView(main);
             View instead = link == null ? replace(r) : null;         // (the link would be gone from the text)
-            java.util.List<String> more = MoreWords.of(r, own);
+            java.util.List<String> more = MoreWords.of(r, own, Senses.apart(l, r, Lexicon.senses(l), own));
             if (!more.isEmpty()) {
                 TextView m = ui.text(14, ui.sub, Ui.REGULAR);
                 android.text.SpannableStringBuilder mb = new android.text.SpannableStringBuilder();

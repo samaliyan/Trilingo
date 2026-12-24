@@ -2133,6 +2133,7 @@ adb shell "am start -a android.intent.action.PROCESS_TEXT -t text/plain --es and
 wait_for "shoulder in the small window" "^shoulder · die Schulter, the meaning shown$" 20
 tap "comb" "^Show the meaning comb · der Kamm$"
 wait_for "der Kamm" "^(der )?Kamm$" 10; shot 08c2_window_comb 0.5
+expect_not "words for shoulder under comb" "(?i)^(shoulder|die Schulter|Schulter)(, .*)?$"   # 2.11
 back; sleep 1
 # 2.09: a whole sentence stays in the small window too (more than six words, or two lines, opened the app), and a
 # word broken at the line's end is one word again
