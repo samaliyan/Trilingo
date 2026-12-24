@@ -236,7 +236,16 @@ final class LongText {
         how.wanted = wanted;
         how.again = again;
         how.stays = stays;
-        return engine.translate(p.text, p.lang, service, now, how);
+        Lookup l = engine.translate(p.text, p.lang, service, now, how);
+        if (how.failed != null) lost = how.failed;
+        return l;
+    }
+
+    private volatile Engine.Failure lost;
+
+    /** The online translation was asked for and no service gave one for a part, which the phone translated: why; else null. */
+    Engine.Failure lost() {
+        return online && onPhone ? lost : null;
     }
 
     int next() {

@@ -137,8 +137,7 @@ final class ScanTranslation {
                     button(R.string.translate_online, v -> online());
                     return;
                 }
-                note(activity.getString(LookupFlow.noInternet(activity, err) ? R.string.error_offline
-                        : err instanceof Engine.Failure && ((Engine.Failure) err).refused ? R.string.error_pause : R.string.error_service));
+                note(activity.getString(LookupFlow.why(activity, err)));
                 boolean last = text.next() + 1 >= text.parts.size();
                 button(R.string.retry, v -> {
                     if (last) text.back();               // (with the parts left out before)
@@ -167,7 +166,9 @@ final class ScanTranslation {
         boolean backup = Services.NAMES[Services.MYMEMORY].equals(text.service());
         if (text.onPhone() || backup && order != null && store.service() == Services.GOOGLE) {
             // sent (again) only when asked for
-            TextView t = note(activity.getString(text.onPhone() ? R.string.via_on_device_stays : R.string.via_backup_again, text.service()));
+            Engine.Failure lost = text.lost();
+            TextView t = note(lost != null ? activity.getString(R.string.via_still_on_phone, activity.getString(LookupFlow.why(activity, lost)))
+                    : activity.getString(text.onPhone() ? R.string.via_on_device_stays : R.string.via_backup_again, text.service()));
             t.setTextColor(ui.accent);
             t.setMinHeight(ui.dp(48));
             t.setGravity(Gravity.CENTER_VERTICAL);

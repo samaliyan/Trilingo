@@ -52,6 +52,9 @@ final class LookupFlow {
         /** A text translated on the phone before, which cannot do it now: nothing is sent unless it is asked for. */
         void showStays();
 
+        /** The online translation was asked for and did not come: the line under the phone's says so. */
+        void showStillOnPhone(String line);
+
         /** A word nothing knows: not translated; the words it may be are offered. */
         void showUnknown(String typed, java.util.List<String> near);
 
@@ -443,6 +446,10 @@ final class LookupFlow {
             message(x, prep);
         }
 
+        @Override public void stillOnPhone(Engine.Failure x) {
+            host.showStillOnPhone(context.getString(R.string.via_still_on_phone, context.getString(why(context, x))));
+        }
+
         @Override public void noWords(boolean digits) {
             host.showMessage(context.getString(digits ? R.string.only_numbers : R.string.no_letters), null, false, false);
         }
@@ -478,8 +485,8 @@ final class LookupFlow {
         }
         Lang f = host.forced();
         // no connection, or a network without working internet (a sign-in page, no answer)
-        boolean offlineNow = noInternet(x);
-        boolean pause = !offlineNow && x != null && x.refused;
+        int why = why(context, x);
+        boolean offlineNow = why == R.string.error_offline, pause = why == R.string.error_pause;
         String hint = context.getString(offlineNow ? R.string.error_offline_hint : pause ? R.string.error_pause_hint : R.string.error_service_hint);
         // a compound: the parts the dictionary knows, not put together to a translation of their own
         // (Datenschutz is no "date protection")
@@ -492,7 +499,7 @@ final class LookupFlow {
         Set<Lang> have = OnDevice.known();
         boolean offline = have == null || !have.containsAll(java.util.Arrays.asList(OnDevice.MODELS));
         if (offline) hint += "\n\n" + context.getString(R.string.offline_tip);
-        host.showMessage(context.getString(offlineNow ? R.string.error_offline : pause ? R.string.error_pause : R.string.error_service), hint, true, offline);
+        host.showMessage(context.getString(why), hint, true, offline);
     }
 
     // ------------------------------------------------------------------ prefetching suggestions
@@ -633,6 +640,12 @@ final class LookupFlow {
     /** As above, for the small window. */
     static boolean online(Context context) {
         return network(context) != NET_NONE;
+    }
+
+    /** What to say of a failed translation ({@code err} may be null): no internet, a service that wants a pause, or no answer. */
+    static int why(Context context, Throwable err) {
+        return noInternet(context, err) ? R.string.error_offline
+                : err instanceof Engine.Failure && ((Engine.Failure) err).refused ? R.string.error_pause : R.string.error_service;
     }
 
     /** True when {@code err} (a failed translation, or null) is best shown as "no internet", not a service error. */

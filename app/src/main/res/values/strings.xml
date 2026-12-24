@@ -290,6 +290,8 @@
     <string name="stays_on_phone_hint">Offline translation is not ready now, so there is no translation to show. The text is sent only if you ask for it.</string>
     <string name="translate_online">Translate it online</string>
     <string name="via_on_device_stays">Translated on the phone (offline). Tap here to translate it online.</string>
+    <!-- %1$s: why, a sentence (error_offline, error_pause, error_service) -->
+    <string name="via_still_on_phone">%1$s This is still the phone’s translation. Tap here to try again.</string>
     <string name="via_backup_again">Translated by %1$s, because Google did not answer. Tap here to ask Google again.</string>
     <!-- said by a screen reader when the last part of a long text is translated -->
     <string name="text_translated">The text is translated.</string>

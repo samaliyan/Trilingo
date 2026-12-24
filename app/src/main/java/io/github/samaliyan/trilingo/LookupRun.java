@@ -66,6 +66,12 @@ final class LookupRun {
         /** Neither a service nor the phone has anything for the text. */
         void failed(Engine.Failure x, Resolver.Prepared prep);
 
+        /**
+         * The online translation was asked for ("translate it online"), and no service gave one ({@code x}: why, may be null):
+         * what is shown is the phone's still. Said, for else the tap seems to do nothing.
+         */
+        void stillOnPhone(Engine.Failure x);
+
         /** There is nothing to translate in it (only digits it cannot read, or only signs). */
         void noWords(boolean digits);
 
@@ -240,6 +246,7 @@ final class LookupRun {
             Lookup first = engine.translate(query, source, service, from, how);
             unsettled = how.open;
             defined = first.defined();
+            lost = how.failed;
             v = judge(first);
             // the phone gives back a word it does not know (Mechatroniker): that no service answered is what there is to say
             if (v.unknown && !v.guess && v.near.isEmpty() && OnPhone.is(first) && how.failed != null) {
@@ -262,6 +269,7 @@ final class LookupRun {
             v = null;
             failure = new Engine.Failure(false, e);
         }
+        if (lost == null) lost = failure;
         // given up for a newer lookup: nothing to show (and no failure)
         if (!screen.wanted() || failure != null && failure.cancelled) return;
         if (v != null && v.unknown && !v.guess && !corrected) {
@@ -285,8 +293,14 @@ final class LookupRun {
             }
         }
         final boolean nearIsBase = base;
-        post(() -> last(words, nearIsBase));
+        post(() -> {
+            last(words, nearIsBase);
+            if (online && OnPhone.staysHere(shown)) screen.stillOnPhone(lost);
+        });
     }
+
+    /** Why no service translated it, when the phone did. */
+    private Engine.Failure lost;
 
     /** How the service is asked; {@code second}: for a corrected word, after the first answer. */
     private Engine.How how(boolean second) {
@@ -295,7 +309,7 @@ final class LookupRun {
         how.half = true;
         how.stays = stays;
         how.lost = !home.online();
-        how.again = again;
+        how.again = again || online;         // (in the service's pause a tap that asks for it counts as "Try again")
         // the backup's one word, or the phone's, does not take the place of the dictionary's entry or of a kept answer
         how.others = service != Services.GOOGLE || (instant == null || OnPhone.is(instant)) && spare == null;
         how.early = l -> early(l, second, how);

@@ -578,10 +578,13 @@ public class BubbleActivity extends Activity {
                 results.addView(go, offeredAt());
                 return;
             }
-            String m = getString(LookupFlow.noInternet(BubbleActivity.this, x) ? R.string.error_offline
-                    : x != null && x.refused ? R.string.error_pause : R.string.error_service);
+            String m = getString(LookupFlow.why(BubbleActivity.this, x));
             String parts = LookupFlow.partsOf(prep, store.shownTranslations());
             message(parts.isEmpty() ? m : m + "\n\n" + getString(R.string.parts_known, parts));
+        }
+
+        @Override public void stillOnPhone(Engine.Failure x) {
+            Toast.makeText(BubbleActivity.this, LookupFlow.why(BubbleActivity.this, x), Toast.LENGTH_SHORT).show();
         }
 
         @Override public void noWords(boolean digits) {

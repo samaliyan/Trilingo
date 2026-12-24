@@ -6,6 +6,7 @@
 - **Only words of the meaning you chose, on the page and in the small window too.** For Schloss as **lock**, chateau and manor no longer stand beside it. A word stays there only when the dictionary knows it belongs to that meaning, like padlock.
 - **No word is lost**: on the page all the others are one tap away. That link is now called "Other words" (it was "Other meanings").
 - Saved cards stay as they are.
+- **"Tap here to translate it online" says when it did not work.** For a text translated on the phone: when the service gives no answer, the line now says why, and a tap tries again. Before, nothing seemed to happen.
 
 ## 2.12 — 2026-12-24
 

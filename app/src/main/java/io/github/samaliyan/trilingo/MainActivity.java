@@ -204,6 +204,12 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
                 content.say(title);
             }
 
+            @Override public void showStillOnPhone(String line) {
+                if (staysLine == null || !staysLine.isAttachedToWindow()) return;
+                staysLine.setText(line);
+                content.say(line);
+            }
+
             @Override public void showStays() {
                 String m = getString(R.string.stays_on_phone);
                 MainActivity.this.showMessage(m, getString(R.string.stays_on_phone_hint), R.string.translate_online, v -> flow.lookupOnline());
@@ -1213,6 +1219,9 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
     /**
      * @param corrected the typed text was misspelled and unknown, so {@code l} is the corrected word's lookup
      */
+    /** The line "Tap here to translate it online" under what is shown, or an older one that is gone. */
+    private TextView staysLine;
+
     private void showLookup(Lookup l, boolean detected, boolean corrected) {
         if (shown == null || !shown.key().equals(l.key())) {      // (Essen and essen are two)
             hush();
@@ -1357,6 +1366,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
                 via.setGravity(Gravity.CENTER_VERTICAL);
                 via.setBackground(ui.ripple(null, 0));
                 via.setOnClickListener(Ui.once(v -> flow.lookupOnline()));
+                staysLine = via;
             }
             content.addView(via);
         }

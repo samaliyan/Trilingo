@@ -46,6 +46,9 @@ public final class StaysOnPhoneTest {
         boolean online = true, saves = true;
         /** The translation shown last. */
         String shown = "", service = "";
+        /** What is said when the tap brought nothing; and an answer of the services other than the usual ones. */
+        String still = "";
+        java.util.function.Supplier<LookupNetTest.Reply> instead;
 
         App() {
             desk = new LookupNetTest.Desk(sim);
@@ -57,6 +60,7 @@ public final class StaysOnPhoneTest {
         }
 
         LookupNetTest.Reply online(String q, Lang to, boolean google) {
+            if (instead != null) return instead.get();
             return online ? LongTextTest.marked(q, to, google) : new LookupNetTest.Reply(5, new java.net.UnknownHostException("no internet"));
         }
 
@@ -77,7 +81,7 @@ public final class StaysOnPhoneTest {
                 Lookup l = LongText.find(t.part(), tapped);
                 if (l == null) try {
                     ScanFlow.Part p = t.part();
-                    l = t.ask(p, engine, Services.GOOGLE, sim.now, () -> true, false);
+                    l = t.ask(p, engine, Services.GOOGLE, sim.now, () -> true, tapped && t.next() == 0);   // (as ScanTranslation)
                     LongText.keep(p, l);
                 } catch (Engine.Failure x) {
                     service = "failed" + (x.stays ? ": stays" : "");
@@ -85,6 +89,7 @@ public final class StaysOnPhoneTest {
                 }
                 t.took(l);
             }
+            if (t.lost() != null) still = t.lost().offline ? "no internet" : t.lost().refused ? "wants a pause" : "no answer";
             Lookup whole = t.whole(sim.now);
             if (saves && whole != null) desk.history.add(whole);
             shown = t.in(t.lang.targets()[0]);
@@ -98,6 +103,7 @@ public final class StaysOnPhoneTest {
             LookupRun run = new LookupRun(desk, w, engine, Services.GOOGLE, line, chosen);
             run.online = tapped;
             if (run.begin()) run.ask();
+            still = w.still;
             shown = w.shown == null ? "" : w.shown.results.get(0).text;
             service = w.shown == null ? w.last : w.shown.service;
             if (saves) for (Lookup l : w.saved) desk.history.add(l);
@@ -139,6 +145,36 @@ public final class StaysOnPhoneTest {
             p.setLength(0);
         }
         return b.toString();
+    }
+
+    /** The tap "translate it online": the services are asked also in their pause (as with "Try again"), and when none answers it is said. */
+    static void tapped() {
+        String line = "Ich habe morgen einen Termin.", lines = "Ich habe morgen einen Termin.\n\nWir fahren heute mit dem Bus.";
+        for (String raw : new String[]{line, lines}) {
+            App a = new App();
+            a.engine.rests = true;
+            a.online = false;
+            a.page(raw, null, false);
+            eq("", a.still, "nobody asked for the online translation: nothing is said");
+            a.page(raw, null, true);
+            eq(OnPhone.SERVICE + " no internet", a.service + " " + a.still, "tapped without internet: the phone's, and why");
+            a.online = true;
+            a.instead = () -> new LookupNetTest.Reply(100, new IOException("http 429"));
+            for (int i = 0; i < 3; i++) {
+                a.still = "";
+                a.sim.asked.clear();
+                a.sim.now += Engine.Rest.AGAIN + 10_000;
+                a.page(raw, null, true);
+                ok(!a.sim.asked.isEmpty(), "tapped, time " + (i + 1) + ", in the services' pause: asked all the same");
+                eq(OnPhone.SERVICE + " wants a pause", a.service + " " + a.still, "tapped in the pause: the phone's, and why");
+            }
+            ok(OnPhone.stays(raw), "it did not come: the text stays on the phone still");
+            a.instead = null;
+            a.still = "";
+            a.sim.now += Engine.Rest.AGAIN + 10_000;
+            a.page(raw, null, true);
+            eq("Google Translate ", a.service + " " + a.still, "tapped again when the service is back: Google's, and nothing more is said");
+        }
     }
 
     static void ways(String raw, Lang lang, String what) {
@@ -341,6 +377,7 @@ public final class StaysOnPhoneTest {
         LookupNetTest.load();
         LongTextTest.r = LookupNetTest.resolver;
         rule();
+        tapped();
         between();
         int texts = 0;
         long from = System.nanoTime();

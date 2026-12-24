@@ -2511,11 +2511,21 @@ if scroll_to "Translate without internet" "^Translate without internet$" quiet; 
         adb shell "am start -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT 'Ich habe morgen einen Termin.' -n $PKG/.MainActivity" > /dev/null; sleep 8
         scroll_to "the shared text stays on the phone too" "$STAYS" && log "ok: the shared text stays on the phone too"
         shot 26c4_stays_shared 0.5
-        # (the service may be slow on a test machine: up to 45 s; a screenshot of what stands there says why not)
+        # Either it is translated online, or (2.13) the line says why not and can be tapped again: the services may refuse
+        # a test machine. Never the same line as before, as if nothing had been tapped.
+        STILL="^(No internet connection|The translation service (did not answer|asks for a short break))\. This is still the phone.s translation\. Tap here to try again\.$"
         tap "translate it online" "$STAYS"
-        for i in $(seq 1 15); do sleep 3; [ -z "$(nfind "stays" "$STAYS")" ] && break; done
-        [ -n "$(nfind "stays" "$STAYS")" ] && shot 26c5_not_online 0.5
-        expect_not "the line after it was asked for" "$STAYS"
+        for n in 1 2 3; do
+          for i in $(seq 1 15); do sleep 3; [ -z "$(nfind "stays" "$STAYS")" ] && break; done
+          [ -n "$(nfind "stays" "$STAYS")" ] && shot 26c5_not_online 0.5
+          expect_not "the line after it was asked for" "$STAYS"
+          [ -z "$(nfind "still the phone's" "$STILL")" ] && break
+          log "ok: no service answered (time $n), and the line says so"
+          shot 26c5_still_on_phone 0.5
+          [ "$n" = 3 ] && break
+          sleep 35                                        # (sooner a tap does not ask a service that has refused)
+          tap "try it online again" "$STILL"; sleep 5
+        done
         scroll_top; expect "its translation" "(?i)(appointment|meeting)"
       else
         log "the sentence was not translated on this emulator — not checked that it stays on the phone"

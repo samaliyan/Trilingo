@@ -357,6 +357,14 @@ public final class LookupNetTest {
             step(x != null && Engine.Failure.noInternet(x, true, validated) ? "no internet" : x != null && x.refused ? "wants a pause" : "no answer");
         }
 
+        /** What is said under the phone's translation when the online one was asked for and did not come. */
+        String still = "";
+
+        @Override public void stillOnPhone(Engine.Failure x) {
+            if (!wanted()) worse += 100;
+            still = x != null && Engine.Failure.noInternet(x, true, validated) ? "no internet" : x != null && x.refused ? "wants a pause" : "no answer";
+        }
+
         @Override public void noWords(boolean digits) {
             step("no words");
         }
