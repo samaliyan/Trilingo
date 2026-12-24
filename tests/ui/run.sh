@@ -615,10 +615,10 @@ tap "door" "^Show the meaning door · die Tür$"
 wait_for "die Tür" "^(die )?Tür$" 15
 expect "door is the meaning shown" "^door · die Tür, the meaning shown$"; shot 03g5_meanings_door 1
 # 2.11: the words of "in" (at, to, about) are not open under "door": one tap shows them
-if scroll_to "Other meanings" "^Other meanings, (English|German)$" quiet; then
+if scroll_to "Other words" "^Other words, (English|German)$" quiet; then
   expect_not "the kind of the other meaning" "^Preposition$"
   shot 03g5b_other_meanings 0.5
-  tap "Other meanings" "^Other meanings, (English|German)$"
+  tap "Other words" "^Other words, (English|German)$"
   expect "the words of the other meaning" "^Preposition$"
   scroll_top
 elif [ -n "$(nfind "Translated by MyMemory")" ]; then log "(MyMemory answered: no words by kind)"
@@ -1873,11 +1873,14 @@ if [ -n "$(nfind "the lock" "^Show the meaning قفل$")" ]; then
   tap "the lock" "^Show the meaning قفل$"
   sleep 3; scroll_top
   wait_for "lock in English" "(?i)^(the )?lock$" 25
+  # 2.13: words the dictionary cannot tell the meaning of (chateau) wait behind "Other words" with the castle's
+  expect_not "a castle's word under the lock" "(?i)^(.*, )?(castle|chateau|manor|palace)(,.*)?$"
 else
   expect "the lock first" "^قفل$"
   tap "the castle" "^Show the meaning قلعه$"
   sleep 3; scroll_top
   wait_for "castle in English" "(?i)^(the )?castle$" 25
+  expect_not "a lock's word under the castle" "(?i)^(.*, )?(lock|padlock|clasp)(,.*)?$"
 fi
 shot 03z15h_schloss_lock 1
 # 2.12: saved with the meaning chosen: the card has no word of the other one

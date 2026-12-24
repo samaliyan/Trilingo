@@ -44,6 +44,8 @@ Before you start, make a backup on the phone with the **previous** release: Sett
 - [ ] Star fragen, then look up Fragen (with its capital): its star is off, and starring it makes a second card.
 - [ ] Choose another meaning under "Which meaning?" for a saved word, also in airplane mode: the saved card has it too,
       and Review keeps the card's place. A meaning you wrote yourself stays. The card has no word of the other meanings.
+- [ ] Look up Schloss online and choose قفل: beside lock stand no chateau, manor or castle, on the page and in the small
+      window; "Other words" on the page shows them.
 - [ ] Recent: scroll far down, open a word, go Back: the list is where it was. Search in it; "Show more" goes on past
       100 words.
 - [ ] Write a sentence in the text field: the keyboard offers words from the second word on, also a floating keyboard

@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.13 — 2026-12-24
+
+**Clearer**
+- **Only words of the meaning you chose, on the page and in the small window too.** For Schloss as **lock**, chateau and manor no longer stand beside it. A word stays there only when the dictionary knows it belongs to that meaning, like padlock.
+- **No word is lost**: on the page all the others are one tap away. That link is now called "Other words" (it was "Other meanings").
+- Saved cards stay as they are.
+
 ## 2.12 — 2026-12-24
 
 **Saved words**

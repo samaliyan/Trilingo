@@ -493,8 +493,8 @@ final class Senses {
 
     /**
      * The words of {@code r} besides its translation, for its card: those of the meaning chosen, and those of the word's
-     * other meanings (door chosen for در: at, to, about are of "in"), which the card keeps behind a tap. All are of the
-     * first kind when no meaning was chosen, or it is not known which words are its own.
+     * other meanings (door chosen for در: at, to, about are of "in"), which the card keeps behind a tap, with the words nothing
+     * tells whose they are. All are of the first kind when no meaning was chosen, or it is not known which words are its own.
      */
     static final class Split {
         final List<Lookup.Sense> own = new ArrayList<>(), others = new ArrayList<>();
@@ -515,20 +515,59 @@ final class Senses {
      * the word looked up.
      */
     static boolean paired(Option o, Lookup l, Lang of, String word) {
+        return paired(o, l, of, word, false);
+    }
+
+    /** {@code parts}: also when the meaning's word is one word of the translation (padlock is قفل آویز: a lock too). */
+    private static boolean paired(Option o, Lookup l, Lang of, String word, boolean parts) {
         Lex lex = pairs;
         if (lex == null) return false;
         for (Lang to : Lang.values()) {
             if (to == of || to == l.source) continue;
-            List<String> its = new ArrayList<>(o.also.getOrDefault(to, java.util.Collections.emptyList()));
-            if (o.known.get(to) != null) its.add(o.known.get(to));
-            if (o.lang == to) its.add(o.label);
-            for (String w : its) {
-                if (w.isEmpty()) continue;
-                for (String t : lex.of(of, word, to)) if (alike(t, w)) return true;
+            for (String w : words(o, to)) {
+                for (String t : lex.of(of, word, to)) if (alike(t, w) || parts && hasWord(t, w)) return true;
                 for (String t : lex.of(to, w, of)) if (alike(t, word)) return true;
             }
         }
         return false;
+    }
+
+    /** The words that name the meaning {@code o} in the language {@code l}. */
+    private static List<String> words(Option o, Lang l) {
+        List<String> out = new ArrayList<>(o.also.getOrDefault(l, java.util.Collections.emptyList()));
+        if (o.known.get(l) != null) out.add(o.known.get(l));
+        if (o.lang == l) out.add(o.label);
+        out.removeIf(String::isEmpty);
+        return out;
+    }
+
+    /** Whether {@code phrase}, of a few words, has {@code word} as one of them (pine tree: pine). */
+    private static boolean hasWord(String phrase, String word) {
+        String[] parts = Text.clean(phrase).split("[ \\-]+");
+        if (word.length() < 3 || parts.length < 2 || parts.length > 3) return false;
+        for (String p : parts) if (alike(p, word)) return true;
+        return false;
+    }
+
+    /** Whether {@code word} is made with a word of the meaning {@code o}: pine tree with pine, padlock (pad, lock) with lock. */
+    static boolean madeOf(Option o, Lang of, String word) {
+        Lex lex = pairs;
+        String w = Text.clean(word).toLowerCase(Locale.ROOT);
+        for (String its : words(o, of)) {
+            if (hasWord(word, its)) return true;
+            String last = Text.clean(its).toLowerCase(Locale.ROOT);
+            if (lex == null || of == Lang.FA || last.length() < 4 || w.indexOf(' ') >= 0 || !w.endsWith(last)) continue;
+            // (what stands before it is a word as well: not the c of clock)
+            String first = w.substring(0, w.length() - last.length());
+            if (first.length() >= 3 && (known(lex, of, first) || of == Lang.DE && first.endsWith("s") && first.length() > 3
+                    && known(lex, of, first.substring(0, first.length() - 1)))) return true;
+        }
+        return false;
+    }
+
+    private static boolean known(Lex lex, Lang of, String word) {
+        if (!lex.of(of, word, Lang.FA).isEmpty()) return true;
+        return of == Lang.DE && !lex.of(of, Character.toUpperCase(word.charAt(0)) + word.substring(1), Lang.FA).isEmpty();
     }
 
     private static boolean alike(String a, String b) {
@@ -536,11 +575,22 @@ final class Senses {
     }
 
     /**
-     * Whether a card with the meaning {@code o} chosen may have {@code word} beside its translation: only when it is known to be
-     * a word of this meaning. Without the dictionaries, every word that is not known to be another's.
+     * Whether {@code word} is known to be a word of the meaning {@code o}: only such a one stands on a card with that meaning
+     * chosen. Without the dictionaries, every word that is not known to be another's.
      */
     static boolean sure(Option o, Lookup l, Lang of, String word) {
         return pairs == null || says(o, of, word) || paired(o, l, of, word);
+    }
+
+    /**
+     * Whether {@code word} stands beside the translation on the page and in the small window with the meaning {@code o} chosen:
+     * a sure one, or one made with a word of this meaning (pine tree, padlock). Not so for verbs: withhold is not to hold,
+     * and کردن is in every other Persian verb; only "sich waschen" is waschen.
+     */
+    static boolean near(Option o, Lookup l, Lang of, String word) {
+        if (sure(o, l, of, word)) return true;
+        if (!"verb".equalsIgnoreCase(o.kind)) return paired(o, l, of, word, true) || madeOf(o, of, word);
+        return of == Lang.DE && word.startsWith("sich ") && sure(o, l, of, word.substring(5));
     }
 
     static Split split(Lookup l, Lookup.Result r, List<Option> options) {
@@ -552,6 +602,9 @@ final class Senses {
             out.own.addAll(r.senses);
             return out;
         }
+        // the only meaning of its kind (door beside in): the words of this kind are its own
+        boolean only = true;
+        for (Option o : options) only &= o == chosen || !o.kind.isEmpty() && !o.kind.equalsIgnoreCase(chosen.kind);
         for (Lookup.Sense s : r.senses) {
             if (s.pos != null && !s.pos.isEmpty() && !chosen.kind.equalsIgnoreCase(s.pos)) {
                 out.others.add(s);
@@ -563,8 +616,12 @@ final class Senses {
                 boolean other = false;
                 if (!says(chosen, r.lang, t) && !Homographs.same(t, r.text)) {
                     for (Option o : options) other |= o != chosen && says(o, r.lang, t);
-                    // … or one the dictionaries know as another meaning's (chateau is قلعه: not Schloss as a lock)
-                    if (!other && !paired(chosen, l, r.lang, t)) for (Option o : options) other |= o != chosen && paired(o, l, r.lang, t);
+                    // … or one the dictionaries know as another meaning's (کاخ is palace: not Schloss as a lock), or, with
+                    // another meaning of this kind, one nothing tells whose it is (chateau)
+                    if (!other && !near(chosen, l, r.lang, t)) {
+                        other = !only;
+                        for (Option o : options) other |= o != chosen && paired(o, l, r.lang, t);
+                    }
                 }
                 (other ? others : own).add(t);
             }

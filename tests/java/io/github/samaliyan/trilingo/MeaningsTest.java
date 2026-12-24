@@ -242,7 +242,36 @@ public final class MeaningsTest {
         whole();
         Senses.pairs = Senses.lex(en, de);
         whole();
+        // 2.13: with another meaning of its kind, a word nothing tells whose it is waits behind the tap (chateau beside lock)
+        Lookup castle = new Lookup("Schloss", Lang.DE, Arrays.asList(new Lookup.Result(Lang.EN, "castle",
+                Arrays.asList(sense("noun", "castle", "lock", "chateau", "padlock", "manor"))), new Lookup.Result(Lang.FA, "قلعه", Arrays.asList(sense("noun", "قلعه", "قفل", "کاخ")))),
+                Services.NAMES[0], 1, "", "");
+        eq("noun: castle, lock, chateau, padlock, manor", said(Senses.split(castle, castle.result(Lang.EN), options(castle)).own), "nothing chosen: all as they are");
+        Lookup lock = null;
+        for (Senses.Option o : options(castle)) if (o.label.equals("قفل")) lock = choose(castle, o);
+        s = Senses.split(lock, lock.result(Lang.EN), options(castle));
+        eq("noun: lock, padlock", said(s.own), "the lock: with the padlock, a lock too");
+        eq("noun: castle, chateau, manor", said(s.others), "the lock: the others behind the tap");
+        eq("lock\nقفل", summary(lock), "its card stays as 2.12 saves it");
+        List<String> few = MoreWords.of(lock.result(Lang.EN), null, Senses.apart(lock, lock.result(Lang.EN), options(castle), null));
+        eq("[padlock]", few.toString(), "the small window: no chateau, no manor");
+        s = Senses.split(comb, comb.result(Lang.EN), options(shoulder));
+        eq("noun: comb", said(s.own), "comb: no scapula");
+        // the only meaning of its kind keeps all words of the kind (valve is under door, in is a preposition)
+        s = Senses.split(door, door.result(Lang.EN), os);
+        eq("noun: door, gate, valve", said(s.own), "door: the words of its kind");
+        // a verb made with another one is another verb
+        for (Senses.Option o : options(lookup(Lang.FA, "نگه داشتن")))
+            if (o.label.equals("hold")) ok(!Senses.near(o, lookup(Lang.FA, "نگه داشتن"), Lang.EN, "withhold"), "withhold is not to hold");
         Senses.pairs = null;
+    }
+
+    private static String summary(Lookup l) {
+        java.util.function.Function<Lookup, List<Senses.Option>> before = Notebook.meanings;
+        Notebook.meanings = MeaningsTest::options;
+        String out = Notebook.summary(l);
+        Notebook.meanings = before;
+        return out;
     }
 
     /** Every word of an answer is with the meaning chosen or with the others. */

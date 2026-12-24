@@ -486,8 +486,8 @@
     <string name="meaning_source_en">Meanings: Free Dictionary API and Wiktionary (CC BY-SA)</string>
     <string name="meaning_source_wiktionary">Meanings: Wiktionary (CC BY-SA)</string>
     <!-- the words of the meanings not chosen in "Which meaning?" -->
-    <string name="other_meanings">Other meanings</string>
-    <string name="other_meanings_desc">Other meanings, %1$s</string>
+    <string name="other_meanings">Other words</string>
+    <string name="other_meanings_desc">Other words, %1$s</string>
     <plurals name="more_terms">
         <item quantity="one">%d more</item>
         <item quantity="other">%d more</item>
