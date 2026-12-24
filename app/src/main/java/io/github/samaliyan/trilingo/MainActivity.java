@@ -198,8 +198,9 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
                 content.say(said.toString());
             }
 
-            @Override public void showMessage(String title, String hint, boolean retry) {
-                MainActivity.this.showMessage(title, hint, retry);
+            @Override public void showMessage(String title, String hint, boolean retry, boolean offline) {
+                MainActivity.this.showMessage(title, hint, retry ? R.string.retry : 0, v -> flow.lookupAgain());
+                if (offline) offerOffline();
                 content.say(title);
             }
 
@@ -3600,8 +3601,50 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             if (forms != null) c.addView(forms);
         }
 
+        Senses.Split words = Senses.split(l, r, l.sense.isEmpty() ? java.util.Collections.emptyList() : Lexicon.senses(l));
+        addSenses(c, l, r, words.own);
+        if (!says(words.others, r.text)) {
+            // the words of the meanings not chosen (door for در: in, at, to) are a tap away, not mixed with its own
+            String part = r.lang + ":others";
+            if (opened.contains(part)) addSenses(c, l, r, words.others);
+            else {
+                TextView all = ui.line(13, ui.accent, Ui.MEDIUM);
+                all.setText(R.string.other_meanings);
+                all.setGravity(Gravity.CENTER_VERTICAL);
+                all.setMinHeight(ui.dp(48));
+                all.setPadding(0, 0, ui.dp(12), 0);
+                all.setBackground(ui.ripple(null, 10));
+                all.setContentDescription(getString(R.string.other_meanings_desc, r.lang.label));
+                all.setOnClickListener(v -> {
+                    opened.add(part);
+                    int at = c.indexOfChild(all);
+                    c.removeView(all);
+                    addSenses(c, l, r, words.others);
+                    // the link is gone: TalkBack goes on with what it opened
+                    View first = c.getChildAt(at);
+                    if (first != null) first.post(() -> first.performAccessibilityAction(
+                            android.view.accessibility.AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS, null));
+                });
+                c.addView(all, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            }
+        }
+
+        LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        cp.bottomMargin = ui.dp(12);
+        c.setLayoutParams(cp);
+        return c;
+    }
+
+    /** Whether {@code senses} have no word but {@code main}, which the card shows already. */
+    private static boolean says(List<Lookup.Sense> senses, String main) {
+        for (Lookup.Sense s : senses) for (String t : s.terms) if (!Text.clean(t).equalsIgnoreCase(Text.clean(main))) return false;
+        return true;
+    }
+
+    /** The other words of a translation by their kind, under it in its card. */
+    private void addSenses(LinearLayout c, Lookup l, Lookup.Result r, List<Lookup.Sense> senses) {
         String sep = r.lang == Lang.FA ? "\u060C " : ", ";
-        for (Lookup.Sense s0 : r.senses) {
+        for (Lookup.Sense s0 : senses) {
             // the main word is already shown big above: not again as its own line or at the start of a list
             List<String> rest = new ArrayList<>();
             for (String t : s0.terms) if (!Text.clean(t).equalsIgnoreCase(Text.clean(r.text))) rest.add(t);
@@ -3661,15 +3704,16 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
                 if (opened.contains(part)) open.run();
             }
         }
-
-        LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        cp.bottomMargin = ui.dp(12);
-        c.setLayoutParams(cp);
-        return c;
     }
 
-    private void showMessage(String title, String hint, boolean retry) {
-        showMessage(title, hint, retry ? R.string.retry : 0, v -> flow.lookupAgain());
+    /** Under the message that a word could not be translated: the way to translation on the phone, which would have done it. */
+    private void offerOffline() {
+        LinearLayout box = (LinearLayout) content.getChildAt(0);
+        TextView b = ui.pill(getString(R.string.offline_set_up), false);
+        b.setOnClickListener(Ui.once(v -> startActivity(new Intent(this, SettingsActivity.class).putExtra(SettingsActivity.EXTRA_OFFLINE, true))));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.topMargin = ui.dp(8);
+        box.addView(b, lp);
     }
 
     /** {@code button}: what a tap does about it, 0 for none. */

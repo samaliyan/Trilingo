@@ -7,7 +7,7 @@ nicht	en=particle:not	fa=particle:نه,نشانه‌ی منفی کردن فعل
 die	en=determiner:the	fa=determiner:حرف تعریف مؤنث,حرف تعریف جمع
 es	en=pronoun:it	fa=pronoun:آن,ضمیر سوم شخص خنثی
 und	en=conjunction:and	fa=conjunction:و
-der	en=determiner:the;pronoun:who,which,that one	fa=determiner:حرف تعریف مذکر;pronoun:که,آن
+der	en=determiner:the;pronoun:who,which,that one	fa=determiner:حرف تعریف مذکر,حرف تعریف مؤنث در حالت Dativ و Genitiv,حرف تعریف جمع در حالت Genitiv;pronoun:که,آن
 wir	en=pronoun:we	fa=pronoun:ما
 was	en=pronoun:what,something,which	fa=pronoun:چه,چی,آنچه,چیزی
 zu	en=preposition:to,at;particle:too;adverb:closed	fa=preposition:به,پیش;particle:بیش از حد,زیادی;adverb:بسته
@@ -18,7 +18,7 @@ ja	en=particle:yes;interjection:yes	fa=particle:بله,آره
 mir	en=pronoun:me,to me	fa=pronoun:به من,برای من
 mit	en=preposition:with,by,against	fa=preposition:با,همراه
 wie	en=adverb:how;conjunction:like,as	fa=adverb:چطور,چگونه;conjunction:مثل,مانند
-den	en=determiner:the;pronoun:whom,that,which	fa=determiner:حرف تعریف مذکر در حالت Akkusativ;pronoun:که,او را
+den	en=determiner:the;pronoun:whom,that,which	fa=determiner:حرف تعریف مذکر در حالت Akkusativ,حرف تعریف جمع در حالت Dativ;pronoun:که,او را
 mich	en=pronoun:me	fa=pronoun:مرا,من را
 auf	en=preposition:on,onto,at;adverb:open,up	fa=preposition:روی,به,در;adverb:باز
 dass	en=conjunction:that	fa=conjunction:که

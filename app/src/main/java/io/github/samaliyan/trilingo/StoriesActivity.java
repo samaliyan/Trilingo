@@ -15,7 +15,6 @@ import android.text.style.BackgroundColorSpan;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.FrameLayout;
 import android.widget.ImageButton;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -109,7 +108,8 @@ public final class StoriesActivity extends Activity {
     private String cameFrom;
 
     private Bar bar;
-    private ImageButton fab;
+    /** Reads the story aloud, or pauses: in the top bar, where it is always at hand and covers no text or answer. */
+    private ImageButton say;
 
     private String restore;
     private Bundle restoreState;
@@ -158,32 +158,23 @@ public final class StoriesActivity extends Activity {
         })));
     }
 
-    /** The reading bar under the top bar, and the ▶ button over the content. */
+    /** The reading bar under the top bar, and the ▶ button in it. */
     private void frame() {
         LinearLayout root = page.root;
         bar = new Bar(this);
         bar.setVisibility(View.GONE);
         root.addView(bar, 1, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(3)));
-        root.removeView(page.scroll);
-        FrameLayout f = new FrameLayout(this);
-        f.addView(page.scroll, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-        fab = new ImageButton(this);
-        fab.setBackground(ui.rippleFull(ui.roundFull(ui.accent, 28), 28));
-        fab.setElevation(ui.dp(6));
-        fab.setScaleType(android.widget.ImageView.ScaleType.CENTER_INSIDE);
-        fab.setPadding(ui.dp(16), ui.dp(16), ui.dp(16), ui.dp(16));
-        fab.setVisibility(View.GONE);
-        fab.setOnClickListener(v -> {
+        say = new ImageButton(this);
+        say.setBackground(ui.touchInset(ui.rippleFull(ui.roundFull(ui.accent, 22), 22), 2, 2));      // 48dp to tap, drawn 44dp
+        say.setScaleType(android.widget.ImageView.ScaleType.CENTER_INSIDE);
+        say.setPadding(ui.dp(12), ui.dp(12), ui.dp(12), ui.dp(12));
+        say.setOnClickListener(v -> {
             if (playing) Speech.stop();
             else play(startOfPlay());
         });
-        FrameLayout.LayoutParams fp = new FrameLayout.LayoutParams(ui.dp(56), ui.dp(56), Gravity.BOTTOM | Gravity.END);
-        fp.setMargins(0, 0, ui.dp(20), ui.dp(20));
-        f.addView(fab, fp);
-        root.addView(f, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
         watch = new EndWatch(page.scroll, this::scrolled);
         page.content.addOnLayoutChangeListener((lv, l1, t1, r1, b1, l0, t0, r0, b0) -> paragraphTops = null);
-        setFab();
+        setSay();
     }
 
     private Stories.Story find(String key) {
@@ -356,7 +347,7 @@ public final class StoriesActivity extends Activity {
         page.title.setText(R.string.stories);
         clearActions();
         bar.setVisibility(View.GONE);
-        setFab();
+        setSay();
         lineView.clear();
         paragraphFirst.clear();
         paragraphView.clear();
@@ -638,8 +629,9 @@ public final class StoriesActivity extends Activity {
             page.bar.addView(badge, bp);
         }
         bar.setVisibility(View.VISIBLE);
+        page.action(say);
         playing = false;
-        setFab();
+        setSay();
         watch.page();
         render();
         if (pos > s.partStart(part)) scrollToSentence(pos);
@@ -739,8 +731,6 @@ public final class StoriesActivity extends Activity {
             go.setOnClickListener(v -> goPart(part + 1));
             c.addView(go, Page.full(ui.dp(6), 0));
         } else end(explain);
-        // room under the last line for the ▶ button
-        c.addView(new View(this), new LinearLayout.LayoutParams(1, ui.dp(72)));
 
         if (playing && reading >= 0) markLine(reading, false);
         updateBar();
@@ -941,7 +931,7 @@ public final class StoriesActivity extends Activity {
         for (int i = from; i < end; i++) lines.add(s.lines.get(i).text);
         int first = from, run = ++playRun;
         playing = true;
-        setFab();
+        setSay();
         Speech.speakAll(this, lines, lang, slow ? Ui.SLOW_RATE : 1f, new Speech.Progress() {
             @Override public void onLine(int i) {
                 if (run != playRun || story != s) return;
@@ -973,7 +963,7 @@ public final class StoriesActivity extends Activity {
                     saveProgress();                         // also in the dark: the place is kept
                     watch.again();
                 }
-                setFab();
+                setSay();
             }
         });
     }
@@ -983,18 +973,12 @@ public final class StoriesActivity extends Activity {
         return readOn.stopsAt(Speech.screenOn(this), Speech.locked(this), android.os.SystemClock.uptimeMillis());
     }
 
-    private void setFab() {
-        boolean show = story != null;
-        page.scroll.setKeepScreenOn(show && playing);
-        fab.setVisibility(show ? View.VISIBLE : View.GONE);
-        // room under the last answers for the ▶ button (56dp and its 20dp margin), so it never covers one
-        LinearLayout c = page.content;
-        int bottom = ui.dp(show ? 96 : 28);
-        if (c.getPaddingBottom() != bottom) c.setPadding(c.getPaddingLeft(), c.getPaddingTop(), c.getPaddingRight(), bottom);
-        fab.setImageDrawable(Icons.of(playing ? Icons.Kind.PAUSE : Icons.Kind.PLAY, ui.onAccent));
+    private void setSay() {
+        page.scroll.setKeepScreenOn(story != null && playing);
+        say.setImageDrawable(Icons.of(playing ? Icons.Kind.PAUSE : Icons.Kind.PLAY, ui.onAccent));
         String d = getString(playing ? R.string.story_pause : R.string.story_play);
-        fab.setContentDescription(d);
-        fab.setTooltipText(d);
+        say.setContentDescription(d);
+        say.setTooltipText(d);
     }
 
     /** Marks sentence {@code i} as the one being said (-1: none), scrolling it into view when asked. */

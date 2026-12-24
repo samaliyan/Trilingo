@@ -1,17 +1,18 @@
 # Words with several quite different meanings, for "Which meaning?" (Homographs.java): the language, the word, then each meaning,
 # the most usual one first. A Persian word: English=German:kind; a German or English one: English or German=Persian:kind.
+# After ~: for a small word that says little by itself (in, to · zu), the meaning said otherwise in Persian, shown under it.
 # After a slash: other words an answer may name the same meaning with. German and English words are here only when the
 # dictionaries (Senses.of) do not find their meanings.
-fa	در	in/inside/at=in/in/innen/bei:preposition	door/gate=Tür/Tor:noun
+fa	در	in/inside/at=in/in/innen/bei:preposition~داخل	door/gate=Tür/Tor:noun
 fa	شیر	milk=Milch:noun	lion=Löwe:noun	tap/faucet=Wasserhahn/Hahn:noun
 fa	سیر	garlic=Knoblauch:noun	full/satiated/fed up=satt/gesättigt:adjective
-fa	باز	open/opened=offen/geöffnet/auf:adjective	again=wieder/nochmal/nochmals:adverb	falcon/hawk=Falke/Habicht:noun
-fa	تا	until/to/till/up to=bis/zu:preposition	so that/so/in order to=damit/sodass:conjunction
+fa	باز	open/opened=offen/geöffnet/auf:adjective	again=wieder/nochmal/nochmals:adverb~دوباره	falcon/hawk=Falke/Habicht:noun
+fa	تا	until/to/till/up to=bis/zu:preposition~تا زمانی، تا جایی	so that/so/in order to=damit/sodass:conjunction~برای اینکه
 fa	کرم	worm=Wurm:noun	cream=Creme/Sahne:noun
 fa	مهر	stamp/seal=Stempel/Siegel:noun	affection/love/kindness=Zuneigung/Liebe:noun
 fa	گل	flower/blossom/rose=Blume/Blüte:noun	goal=Tor/Treffer:noun	mud=Schlamm:noun
 fa	بار	load/cargo/burden=Last/Ladung/Fracht:noun	time/times=Mal/Male:noun	bar=Bar:noun
-fa	روی	on/upon/over=auf/über/an:preposition	zinc=Zink:noun
+fa	روی	on/upon/over=auf/über/an:preposition~بالای چیزی	zinc=Zink:noun
 fa	پا	foot=Fuß:noun	leg/legs=Bein/Beine:noun
 fa	شانه	shoulder=Schulter:noun	comb=Kamm:noun
 fa	ساعت	clock/watch/o'clock=Uhr/Armbanduhr:noun	hour=Stunde:noun
@@ -38,7 +39,7 @@ fa	وقت	time=Zeit:noun	appointment=Termin/Verabredung:noun
 fa	جا	place=Ort/Platz/Stelle:noun	space/room=Platz/Raum:noun
 fa	حساب	account=Konto:noun	bill/calculation/arithmetic=Rechnung/Berechnung:noun
 fa	دانه	seed=Samen:noun	grain=Korn:noun
-fa	راست	right=rechts/rechte:adverb	true/truth/right=wahr/richtig/Wahrheit:adjective
+fa	راست	right=rechts/rechte:adverb~سمت راست	true/truth/right=wahr/richtig/Wahrheit:adjective~درست
 fa	سبک	light=leicht:adjective	style=Stil:noun
 fa	سخت	hard/tough=hart/schwer:adjective	difficult=schwierig/schwer:adjective
 fa	گرم	warm=warm:adjective	gram=Gramm:noun
@@ -48,13 +49,13 @@ fa	کشتی	ship/boat=Schiff/Boot:noun	wrestling=Ringen:noun
 fa	نقشه	map=Karte:noun	plan=Plan:noun
 fa	واحد	unit=Einheit:noun	apartment/flat=Wohnung:noun
 fa	بلند	high=hoch:adjective	tall=groß:adjective	long=lang:adjective	loud=laut:adjective
-fa	پشت	behind=hinter:preposition	back=Rücken:noun
-fa	پیش	ago/before=vor:preposition	with=bei:preposition
-fa	کنار	next to/beside/by/alongside=neben/bei:preposition	edge/side=Rand/Seite:noun
-fa	میان	between/among=zwischen/unter:preposition	middle/center/centre=Mitte/Zentrum:noun
-fa	همراه	with/along/together/along with=mit/zusammen:preposition	companion=Begleiter/Begleitung:noun
+fa	پشت	behind=hinter:preposition~عقبِ چیزی	back=Rücken:noun
+fa	پیش	ago/before=vor:preposition~قبل	with=bei:preposition~نزدِ کسی
+fa	کنار	next to/beside/by/alongside=neben/bei:preposition~پهلوی چیزی	edge/side=Rand/Seite:noun
+fa	میان	between/among=zwischen/unter:preposition~بین	middle/center/centre=Mitte/Zentrum:noun
+fa	همراه	with/along/together/along with=mit/zusammen:preposition~با	companion=Begleiter/Begleitung:noun
 fa	توپ	ball=Ball:noun	cannon=Kanone/Geschütz:noun
-fa	تازه	fresh=frisch:adjective	new=neu:adjective	just/recently=gerade/soeben:adverb
+fa	تازه	fresh=frisch:adjective	new=neu:adjective	just/recently=gerade/soeben:adverb~همین الان
 fa	جمع	sum/total/gathering=Summe/Gesamt:noun	plural=Plural:noun
 fa	حرف	letter=Buchstabe:noun	word/speech/talk=Wort/Gerede:noun
 fa	خواب	sleep/asleep=Schlaf/schlafend/schlafen:noun	dream=Traum:noun
@@ -82,7 +83,7 @@ fa	گاز	gas=Gas:noun	bite=Biss:noun
 fa	مدرک	document=Dokument/Unterlage:noun	proof/evidence=Beweis/Nachweis:noun	degree/certificate=Abschluss/Zeugnis:noun
 fa	نقش	role=Rolle:noun	pattern/design=Muster:noun
 fa	دم	tail=Schwanz:noun	breath=Atem:noun
-fa	روشن	bright/light=hell:adjective	on/lit=an/eingeschaltet:adverb	clear=klar:adjective
+fa	روشن	bright/light=hell:adjective	on/lit=an/eingeschaltet:adverb~چراغِ روشن	clear=klar:adjective
 fa	ماشین	car=Auto:noun	machine=Maschine:noun
 fa	دفتر	notebook=Heft/Notizbuch:noun	office/bureau=Büro:noun
 fa	شرکت	company/firm=Firma/Unternehmen:noun	participation=Teilnahme:noun
@@ -95,25 +96,25 @@ fa	خانه	house=Haus:noun	home=Zuhause/Heim:noun	apartment=Wohnung:noun
 fa	ناراحت	sad/upset=traurig/verärgert:adjective	uncomfortable=unbequem:adjective
 fa	راحت	comfortable/comfy=bequem/gemütlich/komfortabel:adjective	easy/easily=einfach/leicht:adjective
 fa	تند	fast/quick/quickly=schnell/rasch:adjective	spicy/hot/sharp=scharf:adjective
-fa	او	he=er:pronoun	she=sie:pronoun
-fa	تو	you=du:pronoun	inside/in=drinnen/drin/in:adverb
-fa	به	to/at=zu/an/auf:preposition	quince=Quitte:noun
-fa	از	from/of/out of=von/aus:preposition	than=als:conjunction
-fa	کی	when=wann:adverb	who=wer:pronoun
-fa	چرا	why=warum/wieso:adverb	yes=doch:particle
-fa	من	I=ich:pronoun	my=mein/meine:determiner	me=mich:pronoun
-fa	ما	we=wir:pronoun	our=unser/unsere:determiner	us=uns:pronoun
+fa	او	he=er:pronoun~مرد	she=sie:pronoun~زن
+fa	تو	you=du:pronoun	inside/in=drinnen/drin/in:adverb~داخل
+fa	به	to/at=zu/an/auf:preposition~به جایی، به کسی	quince=Quitte:noun
+fa	از	from/of/out of=von/aus:preposition~از جایی، از کسی	than=als:conjunction~بزرگ‌تر از
+fa	کی	when=wann:adverb~چه وقت	who=wer:pronoun~چه کسی
+fa	چرا	why=warum/wieso:adverb~به چه دلیل	yes=doch:particle~بله، در جوابِ نه
+fa	من	I=ich:pronoun	my=mein/meine:determiner~مالِ من	me=mich:pronoun~مرا
+fa	ما	we=wir:pronoun	our=unser/unsere:determiner~مالِ ما	us=uns:pronoun~ما را
 fa	آن	that/those=das/jenes/jener:pronoun	it=es:pronoun
-fa	همه	everyone/all/everybody=alle:pronoun	everything/all=alles:pronoun
-fa	هیچ	nothing/none/any=nichts:pronoun	no/any=kein/keine:determiner
-fa	تنها	alone/lonely=allein/einsam:adjective	only/just/sole=nur:adverb
+fa	همه	everyone/all/everybody=alle:pronoun~همهٔ آدم‌ها	everything/all=alles:pronoun~همه‌چیز
+fa	هیچ	nothing/none/any=nichts:pronoun~هیچ‌چیز	no/any=kein/keine:determiner~هیچ‌کدام
+fa	تنها	alone/lonely=allein/einsam:adjective	only/just/sole=nur:adverb~فقط
 fa	استاد	professor=Professor:noun	master=Meister:noun
 fa	پلیس	police=Polizei:noun	police officer=Polizist:noun
 fa	گذشته	past=Vergangenheit:noun	last/previous=letzte/letzter/vergangen:adjective
 fa	آینده	future=Zukunft:noun	next/upcoming/coming=nächste/nächster/kommend:adjective
 fa	آخر	end=Ende:noun	last/final=letzte/letzter/letztes:adjective
 fa	اول	first=erste/erster/erstes:adjective	at first/first=zuerst:adverb
-fa	پست	post=Post:noun	mean/low=gemein/niedrig:adjective
+fa	پست	post=Post:noun	mean/low=gemein/niedrig:adjective~بدجنس
 fa	لباس	clothes/clothing/dress=Kleidung/Kleider:noun	dress=Kleid:noun
 fa	شکار	hunting/hunt=Jagd:noun	prey=Beute:noun
 fa	بیمار	sick/ill=krank:adjective	patient=Patient:noun
@@ -121,11 +122,11 @@ fa	بسته	package/pack/packet=Paket/Packung/Päckchen:noun	closed/shut=geschlo
 fa	صندوق	box/chest/trunk=Kiste/Truhe/Kasten:noun	cash desk/fund/cashier=Kasse/Kassierer/Fonds:noun
 fa	تاریخ	date=Datum:noun	history=Geschichte:noun
 fa	جنس	goods/material/product=Ware/Material:noun	gender/sex=Geschlecht:noun
-fa	نقد	criticism=Kritik:noun	cash=bar:adjective
+fa	نقد	criticism=Kritik:noun	cash=bar:adjective~پول نقد
 fa	لگن	tub/basin/bedpan=Wanne/Becken:noun	pelvis/hip=Becken/Hüfte:noun
 fa	کلفت	thick=dick:adjective	maid=Dienstmädchen:noun
-fa	بعد	then/after/afterwards/next/later=dann/danach/nach/nachher/später:adverb	dimension=Dimension:noun
-fa	مثل	like/as/such as/similar to=wie/als:conjunction	proverb=Sprichwort:noun
+fa	بعد	then/after/afterwards/next/later=dann/danach/nach/nachher/später:adverb~پس از آن	dimension=Dimension:noun
+fa	مثل	like/as/such as/similar to=wie/als:conjunction~مانند	proverb=Sprichwort:noun
 fa	درجه	degree=Grad:noun	rank=Rang:noun
 fa	گونه	cheek=Wange:noun	species/kind/type=Art/Spezies:noun
 fa	پروانه	butterfly=Schmetterling:noun	licence/license/permit=Lizenz:noun
@@ -184,8 +185,8 @@ fa	اثر	effect/impact/influence=Wirkung/Einfluss/Auswirkung:noun	work/artwork=
 fa	برنامه	program/programme/app/show=Programm/Sendung/App:noun	schedule/plan/timetable=Zeitplan/Plan/Stundenplan:noun
 fa	چسب	glue/adhesive=Kleber/Klebstoff:noun	plaster/tape/sticky tape=Pflaster/Klebeband:noun
 fa	حاضر	ready=bereit/fertig:adjective	present=anwesend:adjective
-fa	دور	far/distant=weit/entfernt/weit weg:adjective	around/round=um:preposition
-fa	دیگر	other/another=andere/anderer/anderes:adjective	more/else=mehr/noch:adverb
+fa	دور	far/distant=weit/entfernt/weit weg:adjective	around/round=um:preposition~اطرافِ چیزی
+fa	دیگر	other/another=andere/anderer/anderes:adjective	more/else=mehr/noch:adverb~بیشتر
 fa	زود	early/quickly=früh:adjective	soon=bald:adverb
 fa	کنترل	control=Kontrolle/Steuerung:noun	remote control=Fernbedienung:noun
 fa	کارت	card=Karte:noun	ID card=Ausweis:noun

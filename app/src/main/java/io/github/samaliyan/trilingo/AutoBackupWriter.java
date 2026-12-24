@@ -221,8 +221,7 @@ final class AutoBackupWriter {
             }
             String id = s.autoBackupId();
             List<String> kept = s.autoBackupKept();
-            String name = AutoBackup.name(now, id, kept);
-            write(app.getContentResolver(), Uri.parse(tree), id, name, text, kept, s.autoBackupOld());
+            String name = write(app.getContentResolver(), Uri.parse(tree), id, now, text, kept, s.autoBackupOld());
             // another folder was chosen while this one took its time: what is said in Settings is about that one
             if (!tree.equals(s.autoBackupTree())) return false;
             seen = parts.saves;
@@ -238,41 +237,32 @@ final class AutoBackupWriter {
     }
 
     /**
-     * Writes {@code text} as {@code name} into the folder {@code tree}: first under {@link #tempName}, checked,
-     * and only then put in place of a file of that name from the same day (so a failed write never costs the
-     * backup already there). Afterwards only the newest {@link AutoBackup#KEEP} of the app's own files stay,
-     * the new one always among them. A file that did not arrive whole is deleted.
+     * Writes {@code text} as a new file into the folder {@code tree}: first under {@link #tempName}, read back, and then
+     * under a name of its own ({@link AutoBackup#freshName}). Only when it stands there does the backup of the same day go:
+     * whenever the app is stopped, or whatever the folder refuses, one whole backup of that day is found by a restore.
+     * Afterwards only the newest {@link AutoBackup#KEEP} days of the app's own files stay, the new one always among them. A
+     * file that did not arrive whole is deleted.
+     *
+     * @return the name it was written under
      */
-    private static void write(ContentResolver cr, Uri tree, String id, String name, String text, List<String> kept, List<String> old)
+    private static String write(ContentResolver cr, Uri tree, String id, long at, String text, List<String> kept, List<String> old)
             throws IOException {
-        // a backup kept from before a damage is never replaced (the clock set back to its day)
-        if (kept.contains(name)) throw new IOException(name + " is kept");
         String treeDoc = DocumentsContract.getTreeDocumentId(tree);
         Uri folder = DocumentsContract.buildDocumentUriUsingTree(tree, treeDoc);
         Map<String, String> kids = children(cr, tree, treeDoc);
+        String name = AutoBackup.freshName(at, id, kept, kids.keySet());
+        if (kept.contains(name) || kids.containsKey(name)) throw new IOException("no free name for " + name);
         String left = kids.get(tempName(id));                   // the app was stopped while writing last time
         if (left != null) delete(cr, DocumentsContract.buildDocumentUriUsingTree(tree, left));
         Uri tmp = DocumentsContract.createDocument(cr, folder, "application/octet-stream", tempName(id));
         if (tmp == null) throw new IOException("could not create a file in the folder");
         byte[] bytes = text.getBytes(StandardCharsets.UTF_8);
+        boolean sure;
         try {
-            try (OutputStream o = NotebookActivity.openForWriting(cr, tmp)) {
-                if (o == null) throw new IOException("no stream");
-                o.write(bytes);
-            }
-            // some cloud folders say 0 (or nothing) until they have synced: only a known shorter file is cut off
-            long size = size(cr, tmp);
-            if (size > 0 && size < bytes.length) throw new IOException("incomplete: " + size + " of " + bytes.length);
+            sure = fill(cr, tmp, bytes);
         } catch (IOException | RuntimeException e) {
             delete(cr, tmp);                                  // half a backup is worse than none: it looks whole
             throw e;
-        }
-        // the new file is whole: today's older one goes, the new one takes the name. If the old one cannot go,
-        // the new one would get another name ("… (1).json") that is never found again: given up (tried later)
-        String before = kids.get(name);
-        if (before != null && !delete(cr, DocumentsContract.buildDocumentUriUsingTree(tree, before))) {
-            delete(cr, tmp);
-            throw new IOException("could not replace " + name);
         }
         Uri named = null;
         try {
@@ -285,23 +275,55 @@ final class AutoBackupWriter {
         if (named == null) {
             Uri doc = DocumentsContract.createDocument(cr, folder, "application/json", name);
             if (doc == null) throw new IOException("could not create " + name);
-            try (OutputStream o = NotebookActivity.openForWriting(cr, doc)) {
-                if (o == null) throw new IOException("no stream");
-                o.write(bytes);
+            try {
+                sure = fill(cr, doc, bytes);
             } catch (IOException | RuntimeException e) {
                 delete(cr, doc);
                 throw e;
             }
             delete(cr, tmp);
         }
-        // the oldest of the app's own files go; nothing else in the folder is touched
+        // the ones of today it takes the place of go, then the oldest days; nothing else in the folder is touched
         try {
             Map<String, String> now = children(cr, tree, treeDoc);
+            // (not found under its name: a folder that gave it another one; nothing goes)
+            if (!now.containsKey(name)) return name;
+            List<String> today = AutoBackup.replaced(now.keySet(), name, kept);
+            // a cloud folder that did not give the new file back to look at: the one before it stays for now
+            if (!sure && !today.isEmpty()) now.remove(today.remove(0));
+            for (String gone : today) delete(cr, DocumentsContract.buildDocumentUriUsingTree(tree, now.remove(gone)));
             for (String gone : AutoBackup.toDelete(new ArrayList<>(now.keySet()), AutoBackup.KEEP, name, kept, id, old))
                 delete(cr, DocumentsContract.buildDocumentUriUsingTree(tree, now.get(gone)));
         } catch (IOException | RuntimeException ignored) {
             // the new backup is written; the old ones go next time
         }
+        return name;
+    }
+
+    /**
+     * Writes {@code bytes} into {@code doc} and reads them back. True when they are there, false when the folder does not
+     * say (some cloud folders give nothing back until they have synced).
+     *
+     * @throws IOException when it could not be written, or something else is there
+     */
+    private static boolean fill(ContentResolver cr, Uri doc, byte[] bytes) throws IOException {
+        try (OutputStream o = NotebookActivity.openForWriting(cr, doc)) {
+            if (o == null) throw new IOException("no stream");
+            o.write(bytes);
+        }
+        // some cloud folders say 0 (or nothing) until they have synced: only a known shorter file is cut off
+        long size = size(cr, doc);
+        if (size > 0 && size < bytes.length) throw new IOException("incomplete: " + size + " of " + bytes.length);
+        int same;
+        try (java.io.InputStream in = cr.openInputStream(doc)) {
+            if (in == null) return false;
+            same = AutoBackup.same(in, bytes);
+        } catch (IOException | RuntimeException e) {
+            return false;
+        }
+        if (same == bytes.length) return true;
+        if (same == 0) return false;                          // nothing yet
+        throw new IOException("read back otherwise than written, from byte " + Math.abs(same));
     }
 
     /** False when it could not be deleted (gone already, or not allowed). */

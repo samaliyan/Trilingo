@@ -58,6 +58,7 @@ public class WordInTextTest {
         particles();
         stories();
         reader();
+        notKnown();
         oldCards();
         ownCards();
         allCards();
@@ -452,8 +453,44 @@ public class WordInTextTest {
         ReaderWords rw = new ReaderWords(in, lists, l, w -> lv.of(w, l, nouns));
         List<String> pages = Collections.singletonList(text);
         Map<String, Reading.Status> out = new HashMap<>();
-        rw.stats(pages, w -> out.computeIfAbsent(w, x -> rw.judge(x, saved, known::contains, my)));
+        rw.stats(pages, w -> out.computeIfAbsent(w, x -> rw.judge(x, saved, known::contains, w2 -> false, my)));
         return out;
+    }
+
+    /** "Not known yet" of a word taken for known only because of the learner's level: new from then on, in each of its forms. */
+    static void notKnown() {
+        String text = "Ich ging gestern in den Garten. Heute geht mein Bruder. Das Haus ist alt.";
+        ReaderWords rw = new ReaderWords(in, lists, Lang.DE, w -> deLevels.of(w, Lang.DE, nouns));
+        List<String> pages = Collections.singletonList(text);
+        Map<String, Double> saved = new HashMap<>();
+        Set<String> known = new HashSet<>(), not = new HashSet<>();
+        java.util.function.Function<String, ReaderWords.Basis> by = w -> rw.basis(w, saved, known::contains, not::contains, "B1");
+        eq(ReaderWords.Basis.LEVEL, by.apply("Garten"), "easier than the level");
+        eq(ReaderWords.Basis.LEVEL, by.apply("ging"), "a form of an easy word");
+        eq(ReaderWords.Basis.LEVEL, by.apply("den"), "a smallest word");
+        int before = rw.stats(pages, w -> rw.judge(w, saved, known::contains, not::contains, "B1")).percent();
+        eq(100, before, "all of it seems known");
+        eq("[100, 0, 0, 0]", java.util.Arrays.toString(ReaderWords.shares(rw.bases(pages, by))), "only by the level");
+        not.add(Reading.key("gehen"));
+        eq(ReaderWords.Basis.NEW, by.apply("ging"), "said of gehen: ging is new");
+        eq(ReaderWords.Basis.NEW, by.apply("geht"), "and geht");
+        eq(Reading.Status.NEW, rw.judge("ging", saved, known::contains, not::contains, "B1"), "new in the text");
+        not.add(Reading.key("den"));
+        eq(ReaderWords.Basis.NEW, by.apply("den"), "a smallest word too");
+        // the learner's own words go before it: marked known as it stands, saved, learned
+        known.add(Reading.key("ging"));
+        eq(ReaderWords.Basis.MARKED, by.apply("ging"), "marked known itself");
+        known.add(Reading.key("Haus"));
+        saved.put(Reading.key("Garten"), 3.0);
+        saved.put(Reading.key("Bruder"), 30.0);
+        not.add(Reading.key("Bruder"));
+        eq(ReaderWords.Basis.LEARNING, by.apply("Garten"), "saved");
+        eq(ReaderWords.Basis.REVIEWED, by.apply("Bruder"), "learned in Review");
+        int[] n = ReaderWords.shares(rw.bases(pages, by));
+        int percent = rw.stats(pages, w -> rw.judge(w, saved, known::contains, not::contains, "B1")).percent();
+        eq(percent, n[0] + n[1] + n[2] + n[3], "the parts are the whole share: " + java.util.Arrays.toString(n));
+        ok(percent < before && n[1] > 0 && n[2] > 0 && n[3] > 0, "each part is there");
+        eq("[0, 0, 0, 0]", java.util.Arrays.toString(ReaderWords.shares(new HashMap<>())), "no words");
     }
 
     static void reader() {
@@ -605,7 +642,7 @@ public class WordInTextTest {
     static String asked(Lang l, String text) {
         try {
             ReaderWords rw = new ReaderWords(in, lists, l, w -> (l == Lang.EN ? enLevels : deLevels).of(w, l, nouns));
-            rw.stats(Collections.singletonList(text), w -> rw.judge(w, new HashMap<>(), x -> false, "B1"));
+            rw.stats(Collections.singletonList(text), w -> rw.judge(w, new HashMap<>(), x -> false, x -> false, "B1"));
             in.all(text, l, 0);
             java.util.regex.Matcher m = Reading.WORD.matcher(text);
             while (m.find()) if (in.find(m.group(), l, text, m.start(), 0).word.isEmpty()) return "no title for " + m.group();

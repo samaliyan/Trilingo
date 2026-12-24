@@ -67,12 +67,17 @@ public final class SettingsActivity extends Activity {
         // sent from the notice of a damaged file: a backup is offered at once (the newest automatic one if any)
         if (saved == null && getIntent().getBooleanExtra(EXTRA_RESTORE, false)) restoreFromNotice();
         if (saved == null && getIntent().getBooleanExtra(EXTRA_BACKUP, false)) backup();
+        toOffline = saved == null && getIntent().getBooleanExtra(EXTRA_OFFLINE, false);
     }
 
     /** Opened to restore a backup ({@link DataNotice}: a data file was damaged). */
     static final String EXTRA_RESTORE = "restore";
     /** Opened to save a backup before the app is taken off the phone ({@link Updater}). */
     static final String EXTRA_BACKUP = "backup";
+    /** Opened to set up translation on the phone (a word could not be translated: {@link LookupFlow}). */
+    static final String EXTRA_OFFLINE = "offline";
+    /** {@link #EXTRA_OFFLINE} was asked for and its section is not shown yet. */
+    private boolean toOffline;
     /** With it: the backup is made to change to a version Android cannot install over this one; the next steps are told after. */
     static final String EXTRA_THEN_NEW = "thenNew";
 
@@ -801,6 +806,7 @@ public final class SettingsActivity extends Activity {
 
     /** Translation on the phone (see {@link OnDevice}): download on request, its size first, delete to free it. */
     private void offlineSection() {
+        int row = content.getChildCount();
         section(R.string.section_offline);
         int mb = OnDevice.MB_EACH * OnDevice.MODELS.length;
         java.util.Set<Lang> have = OnDevice.known();
@@ -821,6 +827,14 @@ public final class SettingsActivity extends Activity {
             if (!OnDevice.changeNetwork(b)) Toast.makeText(this, R.string.offline_wifi_next, Toast.LENGTH_LONG).show();
             if (OnDevice.downloading()) build();
         });
+        if (toOffline) {
+            place = new int[]{row, 0};
+            // (which models are here is not known at once: asked when it is)
+            if (have != null) {
+                toOffline = false;
+                if (!ready && !OnDevice.downloading()) confirmOfflineDownload(mb);
+            }
+        }
         if (have == null) OnDevice.refresh(() -> {
             if (!isFinishing() && !isDestroyed() && OnDevice.known() != null) build();
         });

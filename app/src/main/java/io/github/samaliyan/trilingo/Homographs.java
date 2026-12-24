@@ -44,8 +44,10 @@ final class Homographs {
                     int eq = f[i].indexOf('='), k = f[i].lastIndexOf(':');
                     if (eq < 1 || k < eq) continue;
                     String[] a = f[i].substring(0, eq).split("/"), b = f[i].substring(eq + 1, k).split("/");
-                    Senses.Option o = l == Lang.FA ? Senses.Option.listed(left, a[0], right, b[0], f[i].substring(k + 1))
-                            : Senses.Option.listed(right, b[0], left, a[0], f[i].substring(k + 1));
+                    int h0 = f[i].indexOf('~', k);
+                    String kind = f[i].substring(k + 1, h0 < 0 ? f[i].length() : h0);
+                    Senses.Option o = l == Lang.FA ? Senses.Option.listed(left, a[0], right, b[0], kind) : Senses.Option.listed(right, b[0], left, a[0], kind);
+                    if (h0 > 0) o.hint = f[i].substring(h0 + 1);
                     o.also.put(left, java.util.Arrays.asList(a).subList(1, a.length));
                     o.also.put(right, java.util.Arrays.asList(b).subList(1, b.length));
                     all.add(o);

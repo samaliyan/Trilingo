@@ -36,6 +36,12 @@ final class Senses {
         /** Of a list written for the app (Homographs, a word group): the word is of this meaning's kind whatever the service listed. */
         boolean listed;
 
+        /**
+         * For a chip of small words that say little by themselves (to · zu, in): the meaning said otherwise in the language of
+         * the word looked up (داخل for در); "" for most.
+         */
+        String hint = "";
+
         /** Other words an answer may name a listed meaning with (photo: picture · Bild). */
         final java.util.Map<Lang, List<String>> also = new java.util.EnumMap<>(Lang.class);
 
@@ -483,6 +489,51 @@ final class Senses {
         List<Option> all = Homographs.of(l);
         if (!all.contains(o)) all = java.util.Collections.singletonList(o);
         return o == shownOf(all, l);
+    }
+
+    /**
+     * The words of {@code r} besides its translation, for its card: those of the meaning chosen, and those of the word's
+     * other meanings (door chosen for در: at, to, about are of "in"), which the card keeps behind a tap. All are of the
+     * first kind when no meaning was chosen, or it is not known which words are its own.
+     */
+    static final class Split {
+        final List<Lookup.Sense> own = new ArrayList<>(), others = new ArrayList<>();
+    }
+
+    static Split split(Lookup l, Lookup.Result r, List<Option> options) {
+        Split out = new Split();
+        Option chosen = null;
+        if (!l.sense.isEmpty() && options.size() > 1) for (Option o : options) if (shown(l, o)) {
+            chosen = o;
+            break;
+        }
+        boolean has = false;
+        if (chosen != null && !chosen.kind.isEmpty()) for (Lookup.Sense s : r.senses) has |= chosen.kind.equalsIgnoreCase(s.pos);
+        if (!has) {
+            out.own.addAll(r.senses);
+            return out;
+        }
+        for (Lookup.Sense s : r.senses) {
+            if (s.pos != null && !s.pos.isEmpty() && !chosen.kind.equalsIgnoreCase(s.pos)) {
+                out.others.add(s);
+                continue;
+            }
+            // of the same kind: the words that are another meaning's by name (شیر as milk: not lion)
+            List<String> own = new ArrayList<>(), others = new ArrayList<>();
+            for (String t : s.terms) {
+                boolean other = false;
+                if (!says(chosen, r.lang, t)) for (Option o : options) other |= o != chosen && says(o, r.lang, t);
+                (other ? others : own).add(t);
+            }
+            if (!own.isEmpty()) out.own.add(new Lookup.Sense(s.pos, own));
+            if (!others.isEmpty()) out.others.add(new Lookup.Sense(s.pos, others));
+        }
+        return out;
+    }
+
+    /** Whether {@code word} is the word of {@code o} in the language {@code l}. */
+    private static boolean says(Option o, Lang l, String word) {
+        return o.names(l, word) || o.lang == l && Homographs.same(word, o.label);
     }
 
     /** The one of the listed meanings {@code all} the answer is, or null when it is none, or may be two. */

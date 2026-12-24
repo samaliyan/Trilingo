@@ -149,7 +149,7 @@
     <string name="reader_none">No texts yet. Paste a text, open a web page, or open an EPUB or PDF book. You can also share a page or a text from another app to “Read in Trilingo”.</string>
     <string name="reader_your_texts">Your texts</string>
     <string name="reader_page_of">Page %1$d of %2$d</string>
-    <string name="reader_known_short">%1$d%% known</string>
+    <string name="reader_known_short">about %1$d%% familiar</string>
     <string name="reader_delete">Remove “%1$s” from your texts?</string>
     <string name="reader_remove_desc">Remove “%1$s”</string>
     <string name="reader_bad_link">That does not look like a web address.</string>
@@ -171,7 +171,13 @@
     <string name="reader_full">The Reader keeps %1$d texts. To make room for the new one, the text opened longest ago goes, with its page: \"%2$s\", page %3$d of %4$d.\n\nYou can also remove another text from the list yourself, or save a backup first.</string>
     <string name="reader_full_go">Remove it and open</string>
     <string name="reader_language">Only German and English texts can be read here.</string>
-    <string name="reader_known">You know %1$d%% of the words</string>
+    <string name="reader_known">About %1$d%% of the words are probably familiar</string>
+    <string name="reader_how">How is this estimated?</string>
+    <string name="reader_how_level">%1$d%%: easier words than your level (%2$s), and the smallest and most common ones. You have not been asked about these.</string>
+    <string name="reader_how_marked">%1$d%%: words you marked as known</string>
+    <string name="reader_how_reviewed">%1$d%%: words you have learned in Review</string>
+    <string name="reader_how_learning">%1$d%%: saved words you are learning now</string>
+    <string name="reader_how_note">This is an estimate to help you choose a text, not a test. If you do not know one of these words, tap it and choose “Not known yet”. It then counts as new here and in your other texts.</string>
     <string name="reader_fit_easy">Comfortable reading</string>
     <string name="reader_fit_good">Good for learning</string>
     <string name="reader_fit_hard">Hard for now</string>
@@ -278,7 +284,8 @@
     <string name="offline_failed_detail">Details: %1$s</string>
     <string name="offline_wifi">Download on Wi-Fi only</string>
     <string name="offline_wifi_hint">The models are about 60 MB.</string>
-    <string name="offline_tip">Tip: download offline translation in Settings to translate without internet.</string>
+    <string name="offline_tip">With offline translation on the phone, words like this are translated without internet too.</string>
+    <string name="offline_set_up">Set up offline translation</string>
     <string name="stays_on_phone">This text stays on your phone: it was translated offline before.</string>
     <string name="stays_on_phone_hint">Offline translation is not ready now, so there is no translation to show. The text is sent only if you ask for it.</string>
     <string name="translate_online">Translate it online</string>
@@ -478,6 +485,9 @@
     <string name="meaning_none_fa">The Persian dictionary has no entry for this word.</string>
     <string name="meaning_source_en">Meanings: Free Dictionary API and Wiktionary (CC BY-SA)</string>
     <string name="meaning_source_wiktionary">Meanings: Wiktionary (CC BY-SA)</string>
+    <!-- the words of the meanings not chosen in "Which meaning?" -->
+    <string name="other_meanings">Other meanings</string>
+    <string name="other_meanings_desc">Other meanings, %1$s</string>
     <plurals name="more_terms">
         <item quantity="one">%d more</item>
         <item quantity="other">%d more</item>
@@ -1639,15 +1649,15 @@
     </plurals>
     <string name="gx_find_level">Find my level</string>
     <string name="gx_find_level_title">Not sure where to start?</string>
-    <string name="gx_find_level_note">A short test finds your level.</string>
+    <string name="gx_find_level_note">A short test suggests where to start.</string>
     <string name="gx_placement_title">Which level are you?</string>
     <string name="gx_placement_note">About 15 questions on grammar and words, from A1 up to B2. Two wrong answers in a level end the test. Then you can mark the lessons below your level as known and start at the right lesson.</string>
     <string name="gx_placement_note_fa">این آزمون حدود ۱۵ سؤال گرامر و واژه از سطح A1 تا B2 دارد. اگر در یک سطح دو جواب غلط بدهید، آزمون تمام می‌شود و برنامه سطح مناسب شما را پیشنهاد می‌کند.</string>
     <string name="gx_placement_start">Start the test</string>
     <string name="gx_placement_progress">Find my level · %1$d</string>
     <string name="gx_placement_level">Level %1$s · %2$s</string>
-    <string name="gx_placement_your_level">Your level</string>
-    <string name="gx_placement_passed">You know %1$s well.</string>
+    <string name="gx_placement_your_level">Suggested starting point</string>
+    <string name="gx_placement_passed">Your answers for %1$s were mostly right. This short test looks at grammar and words, not at listening, speaking or writing.</string>
     <string name="gx_placement_none_passed">Start from the beginning: the first lessons are quick.</string>
     <plurals name="gx_placement_mark">
         <item quantity="one">Mark %1$d lesson below as known</item>
@@ -1773,7 +1783,7 @@
     <string name="story_finished">Story finished · %1$d min · %2$d words</string>
     <string name="story_percent">%1$d%%</string>
     <string name="story_read_percent">%1$d%% read</string>
-    <string name="story_tap_hint">Tap a word for its meaning and its sentence\'s translation. ▶ reads the story aloud.</string>
+    <string name="story_tap_hint">Tap a word for its meaning and its sentence\'s translation. ▶ at the top reads the story aloud.</string>
     <plurals name="n_sentences">
         <item quantity="one">%1$d sentence</item>
         <item quantity="other">%1$d sentences</item>

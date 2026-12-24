@@ -1,5 +1,26 @@
 # Changelog
 
+## 2.11 — 2026-12-24
+
+**Clearer**
+- **Which meaning?** When you choose a meaning, the page shows only its words. For در as **door**, words like at, to and about are now behind "Other meanings". This works for all words with several meanings.
+- **Small words say which one they are**: under "in" stands داخل, under "to · zu" stands به جایی، به کسی. The same for about 35 meanings of words like از, تا, روی, پیش and چرا.
+- **der and den** show all their uses in Persian: der is also feminine Dativ and Genitiv, den is also plural Dativ.
+
+**Stories**
+- **The play button is at the top** and never covers an answer.
+
+**Reader**
+- **The share of familiar words is called what it is: an estimate.** Tap "How is this estimated?" to see how much comes from your level, your own marks and Review.
+- **"Not known yet"** is now there for every word that only seems known because of your level. The word then counts as new in all your texts, also in its other forms.
+
+**Safer**
+- **Automatic backup**: the backup from earlier today is deleted only after the new one has been written, read back and given its name. If that is interrupted, one complete backup is still there.
+
+**Small things**
+- **No answer from the translation service?** A button under the message leads straight to offline translation.
+- **The level test** gives a "Suggested starting point", and says what it does not test: listening, speaking and writing.
+
 ## 2.10 — 2026-12-24
 
 **Every day**

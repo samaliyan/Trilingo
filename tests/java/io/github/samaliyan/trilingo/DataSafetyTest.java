@@ -51,6 +51,7 @@ public class DataSafetyTest {
         backupProblems();
         damagedBackup();
         autoBackupTwoPhones();
+        autoBackupSameDay();
         autoBackupMoments();
         readerBooks();
         roomInReader();
@@ -349,6 +350,54 @@ public class DataSafetyTest {
         return toDelete(names, keep, null);
     }
 
+    /** The backup of the same day stays until the new one is whole under its own name, wherever the writing is stopped. */
+    static void autoBackupSameDay() {
+        List<String> none = new ArrayList<>();
+        // name → content; what a restore finds after each step
+        java.util.Map<String, String> folder = new java.util.LinkedHashMap<>();
+        for (int d = -5; d < 0; d++) folder.put(AutoBackup.name(T0 + d * DAY, ID), "day " + d);
+        String other = AutoBackup.name(T0, "zzzzzz");
+        folder.put(other, "the other phone's");
+        for (int k = 1; k <= 14; k++) {
+            String before = AutoBackup.toOffer(folder.keySet(), none, ID), had = folder.get(before);
+            String n = AutoBackup.freshName(T0, ID, none, folder.keySet());
+            ok(!folder.containsKey(n) && AutoBackup.mine(n, ID), "a name of its own: " + n);
+            ok(AutoBackup.toDelete(new ArrayList<>(folder.keySet()), AutoBackup.KEEP, null, none, ID, none).size() <= 1, "no pile of old ones");
+            eq(had, folder.get(AutoBackup.toOffer(folder.keySet(), none, ID)), "stopped before the new one stands: the one before is offered");
+            folder.put(n, "today " + k);
+            eq("today " + k, folder.get(AutoBackup.toOffer(folder.keySet(), none, ID)), "stopped before the old one went: the new one is offered");
+            for (String gone : AutoBackup.replaced(folder.keySet(), n, none)) folder.remove(gone);
+            for (String gone : AutoBackup.toDelete(new ArrayList<>(folder.keySet()), AutoBackup.KEEP, n, none, ID, none)) folder.remove(gone);
+            eq(5, folder.size(), "today's, the three days before, the other phone's: " + folder.keySet());
+            ok(folder.containsKey(other), "the other phone's stays");
+        }
+        // the one from before a damage is of the same day: it is not the one replaced
+        String a = AutoBackup.name(T0, ID), b = AutoBackup.freshName(T0, ID, Arrays.asList(a), Arrays.asList(a));
+        eq(new ArrayList<String>(), AutoBackup.replaced(Arrays.asList(a, b), b, Arrays.asList(a)), "kept");
+        // two of the newest day (the folder did not give the new one back to look at) count once
+        List<String> two = new ArrayList<>(Arrays.asList(a, b));
+        for (int d = -4; d < 0; d++) two.add(AutoBackup.name(T0 + d * DAY, ID));
+        eq(Arrays.asList(AutoBackup.name(T0 - 4 * DAY, ID)), AutoBackup.toDelete(two, AutoBackup.KEEP, b, none, ID, none), "three days before today's two");
+        // -10 is newer than -9
+        String nine = a.replace(".json", "-9.json"), ten = a.replace(".json", "-10.json");
+        eq(ten, AutoBackup.freshName(T0, ID, none, Arrays.asList(nine)), "after nine");
+        eq(Arrays.asList(ten, nine, a), AutoBackup.newestFirst(Arrays.asList(a, ten, nine)), "in the order they were written");
+        List<String> full = new ArrayList<>(Arrays.asList(a.replace(".json", "-99.json")));
+        eq(a, AutoBackup.freshName(T0, ID, none, full), "the numbers used up: a free one");
+
+        byte[] x = "{\"a\":1}".getBytes(java.nio.charset.StandardCharsets.UTF_8);
+        try {
+            eq(x.length, AutoBackup.same(new java.io.ByteArrayInputStream(x), x), "read back as written");
+            eq(0, AutoBackup.same(new java.io.ByteArrayInputStream(new byte[0]), x), "nothing given back");
+            ok(AutoBackup.same(new java.io.ByteArrayInputStream(x, 0, 3), x) < 0, "cut off");
+            ok(AutoBackup.same(new java.io.ByteArrayInputStream("{\"a\":2}".getBytes()), x) < 0, "something else");
+            ok(AutoBackup.same(new java.io.ByteArrayInputStream("{\"a\":1}}".getBytes()), x) < 0, "more than was written");
+            ok(AutoBackup.same(new java.io.ByteArrayInputStream("x".getBytes()), x) < 0, "other from the start");
+        } catch (IOException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
     /** Two phones, one synced folder: neither replaces, deletes or offers the other's backups. */
     static void autoBackupTwoPhones() {
         String a = "aaaaaa", b = "bbbbbb";
@@ -384,11 +433,11 @@ public class DataSafetyTest {
         ok(!AutoBackup.own("trilingo-auto-aaaaaa-writing.tmp"), "one being written is not a backup");
 
         // the day of a damage: the kept one is not replaced, the next one gets a name of its own
-        String first = AutoBackup.name(T0, a, new ArrayList<>());
+        String first = AutoBackup.freshName(T0, a, new ArrayList<>(), new ArrayList<>());
         eq(AutoBackup.name(T0, a), first, "no damage: the plain name");
-        String second = AutoBackup.name(T0, a, Arrays.asList(first));
+        String second = AutoBackup.freshName(T0, a, Arrays.asList(first), new ArrayList<>());
         ok(!second.equals(first) && AutoBackup.mine(second, a), "a second name on the day of a damage " + second);
-        String third = AutoBackup.name(T0, a, Arrays.asList(first, second));
+        String third = AutoBackup.freshName(T0, a, Arrays.asList(first, second), new ArrayList<>());
         ok(!third.equals(first) && !third.equals(second) && AutoBackup.mine(third, a), "and a third " + third);
         eq(Arrays.asList(first, second), AutoBackup.split(AutoBackup.keepAlso(first, second)), "both can be kept");
 

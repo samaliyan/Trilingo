@@ -44,8 +44,17 @@ final class SenseChips {
             Senses.Option o = chip.getValue();
             String label = text(l, o, chip.getKey(), langs);
             boolean on = chosen.test(o);
-            TextView c = ui.line(15, on ? ui.onAccent : ui.text, Ui.MEDIUM);
-            c.setText(label);
+            TextView c = ui.lines(2, 15, on ? ui.onAccent : ui.text, Ui.MEDIUM);
+            if (o.hint.isEmpty()) c.setText(label);
+            else {
+                // "in" says little by itself: under it, smaller, which one it is (داخل)
+                android.text.SpannableStringBuilder two = new android.text.SpannableStringBuilder(label).append('\n');
+                int from = two.length();
+                two.append(o.hint);
+                two.setSpan(new android.text.style.RelativeSizeSpan(0.8f), from, two.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                c.setText(two);
+                label = label + " (" + o.hint + ")";
+            }
             c.setGravity(Gravity.CENTER);
             c.setMinHeight(ui.dp(48));                 // drawn 44dp
             c.setPadding(ui.dp(16), 0, ui.dp(16), 0);
@@ -69,12 +78,13 @@ final class SenseChips {
         return by;
     }
 
-    /** "door · die Tür": a Persian word's meaning in both languages, so that the German is chosen too. */
+    /** "door · die Tür": a Persian word's meaning in both languages, so that the German is chosen too; a word they share once ("in"). */
     private static String text(Lookup l, Senses.Option o, String label, Set<Lang> langs) {
         String de = o.known.get(Lang.DE);
         if (l.source != Lang.FA || de == null || o.lang != Lang.EN || !langs.contains(Lang.DE) || !langs.contains(Lang.EN)) return label;
         // (with the article of this meaning: der See, die See)
         Nouns.Info n = ShownNoun.of(Senses.choose(l, o, words(o), o.label), de, Lexicon.nouns());
-        return label + " \u00B7 " + (n == null ? de : n.named(de));
+        String german = n == null ? de : n.named(de);
+        return german.equals(label) ? label : label + " \u00B7 " + german;
     }
 }

@@ -78,16 +78,32 @@ final class ReaderWords {
     /**
      * How well a word is known: marked known; saved (learned after three weeks of good reviews, else being
      * learned), also under its dictionary form (gingen → gehen); a word of a level below the reader's (A1 for
-     * a B1 reader), and the smallest words (und, jeden, it's) for all; a name is not counted. Else new.
+     * a B1 reader), and the smallest words (und, jeden, it's) for all, but not one the learner said they do not know yet
+     * ({@code not}); a name is not counted. Else new.
      *
      * @param saved the saved words by {@link Reading#key}, with their review interval
      * @param my    the reader's level (B1), or null
      */
-    Reading.Status judge(String w, Map<String, Double> saved, Predicate<String> known, String my) {
-        if (w.startsWith(NAME)) return Reading.Status.NAME;
-        if (w.length() < 2 || TITLES.matcher(w).matches()) return Reading.Status.KNOWN;
+    Reading.Status judge(String w, Map<String, Double> saved, Predicate<String> known, Predicate<String> not, String my) {
+        switch (basis(w, saved, known, not, my)) {
+            case NEW: return Reading.Status.NEW;
+            case NAME: return Reading.Status.NAME;
+            case LEARNING: return Reading.Status.LEARNING;
+            default: return Reading.Status.KNOWN;
+        }
+    }
+
+    /**
+     * What {@link #judge} goes by: marked known by the learner, learned in Review, only taken from their level (or one of
+     * the smallest words), nothing to know (an abbreviation of a title, a letter); saved and being learned; new; a name.
+     */
+    enum Basis { MARKED, REVIEWED, LEVEL, NOTHING, LEARNING, NEW, NAME }
+
+    Basis basis(String w, Map<String, Double> saved, Predicate<String> known, Predicate<String> not, String my) {
+        if (w.startsWith(NAME)) return Basis.NAME;
+        if (w.length() < 2 || TITLES.matcher(w).matches()) return Basis.NOTHING;
         String k = Reading.key(w);
-        if (known.test(k)) return Reading.Status.KNOWN;
+        if (known.test(k)) return Basis.MARKED;
         WordInText.Found f = words.kept(w, lang);
         String base = Reading.key(f.word);
         Double iv = saved.get(k);
@@ -96,23 +112,63 @@ final class ReaderWords {
         // lost, saved from "she lost it" as lose
         List<String> forms = lists.forms(w, lang);
         for (String b : forms) if (iv == null && sameCase(b, w)) iv = saved.get(Reading.key(b));
-        if (iv != null) return iv >= 21 ? Reading.Status.KNOWN : Reading.Status.LEARNING;
-        if (known.test(base) || known.test(plain(base))) return Reading.Status.KNOWN;
-        for (String b : forms) if (sameCase(b, w) && known.test(Reading.key(b))) return Reading.Status.KNOWN;
+        if (iv != null) return iv >= 21 ? Basis.REVIEWED : Basis.LEARNING;
+        boolean unknown = not.test(k);
+        if (!unknown) {
+            if (known.test(base) || known.test(plain(base))) return Basis.MARKED;
+            for (String b : forms) if (sameCase(b, w) && known.test(Reading.key(b))) return Basis.MARKED;
+        }
+        // "Not known yet" of gehen is one of ging too
+        unknown |= not.test(base) || not.test(plain(base));
+        for (String b : forms) unknown |= sameCase(b, w) && not.test(Reading.key(b));
+        if (unknown) return Basis.NEW;
         // it's, they've, didn't: as well known as it, they, did
         String host = lang == Lang.EN ? host(k) : null;
-        if (host != null && !host.equals(k)) return judge(Character.isUpperCase(w.charAt(0)) ? Compounds.capital(host) : host, saved, known, my);
+        if (host != null && !host.equals(k)) return basis(Character.isUpperCase(w.charAt(0)) ? Compounds.capital(host) : host, saved, known, not, my);
         String dictionary = plain(f.word), l = level.apply(dictionary);
         if (l == null) l = level.apply(dictionary.contains(" ") ? dictionary.substring(0, dictionary.indexOf(' ')) : w);    // spazieren gehen
         // Hausärztin: as well known as Hausarzt
         if (l == null && lang == Lang.DE && dictionary.endsWith("in")) for (String b : forms) if (l == null && sameCase(b, w)) l = level.apply(b);
         // sonntags, vormittags: as well known as Sonntag
         if (l == null && f.entry == null && f.part != null && k.equals(w) && k.equals(Reading.key(f.part.query) + "s")) l = level.apply(f.part.query);
-        if (l != null && my != null && l.compareTo(my) < 0) return Reading.Status.KNOWN;
-        if (small(f.word, l) || small(f.word, level.apply(w)) || lang == Lang.DE && small(f.word, level.apply(f.word.replaceFirst("[rs]$", "")))) return Reading.Status.KNOWN;
+        if (l != null && my != null && l.compareTo(my) < 0) return Basis.LEVEL;
+        if (small(f.word, l) || small(f.word, level.apply(w)) || lang == Lang.DE && small(f.word, level.apply(f.word.replaceFirst("[rs]$", "")))) return Basis.LEVEL;
         // Köln: Cologne, in the dictionary as a name
         boolean named = f.entry == null ? name(w) : l == null && Character.isUpperCase(w.charAt(0)) && f.proper();
-        return named ? Reading.Status.NAME : Reading.Status.NEW;
+        return named ? Basis.NAME : Basis.NEW;
+    }
+
+    /** How many words of the text (not names) each {@link Basis} stands for. */
+    Map<Basis, Integer> bases(Iterable<String> pages, Function<String, Basis> basis) {
+        Map<String, Integer> n = new LinkedHashMap<>();
+        for (String p : pages) each(p, (k, a, b) -> n.merge(k, 1, Integer::sum));
+        Map<Basis, Integer> out = new java.util.EnumMap<>(Basis.class);
+        for (Map.Entry<String, Integer> w : n.entrySet()) {
+            Basis b = basis.apply(w.getKey());
+            if (b != Basis.NAME) out.merge(b, w.getValue(), Integer::sum);
+        }
+        return out;
+    }
+
+    /**
+     * The parts of the text's known share in percent, in the order level, marked, reviewed, learning: together what
+     * {@link Reading.Stats#percent} says.
+     */
+    static int[] shares(Map<Basis, Integer> n) {
+        int all = 0;
+        for (int x : n.values()) all += x;
+        int[] parts = {n.getOrDefault(Basis.LEVEL, 0) + n.getOrDefault(Basis.NOTHING, 0), n.getOrDefault(Basis.MARKED, 0),
+                n.getOrDefault(Basis.REVIEWED, 0), n.getOrDefault(Basis.LEARNING, 0)};
+        int[] out = new int[parts.length];
+        int sum = 0, said = 0;
+        for (int i = 0; i < parts.length; i++) {
+            sum += parts[i];
+            // (rounded so that they add up)
+            int to = all == 0 ? 0 : Math.round(100f * sum / all);
+            out[i] = to - said;
+            said = to;
+        }
+        return out;
     }
 
     /** Angaben is no form of angeben. */

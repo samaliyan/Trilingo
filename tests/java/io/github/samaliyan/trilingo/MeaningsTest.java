@@ -46,6 +46,8 @@ public final class MeaningsTest {
         door();
         answers();
         openedWith();
+        split();
+        chips();
         groups();
         System.out.println(checks + " checks, " + failures + " failures");
         if (failures > 0) System.exit(1);
@@ -183,6 +185,79 @@ public final class MeaningsTest {
         eq("bench · نیمکت", text(Senses.asMeant(bank, options(bank), "bench\nنیمکت", null)), "die Bank im Park");
         Lookup photo = l("عکس", Lang.FA, "picture", "Bild");
         ok(photo == Senses.asMeant(photo, options(photo), "photo\nFoto", null), "the same meaning with another word");
+    }
+
+    static Lookup.Sense sense(String kind, String... terms) {
+        return new Lookup.Sense(kind, new ArrayList<>(Arrays.asList(terms)));
+    }
+
+    static String said(List<Lookup.Sense> ss) {
+        StringBuilder b = new StringBuilder();
+        for (Lookup.Sense s : ss) b.append(b.length() == 0 ? "" : "; ").append(s.pos).append(": ").append(String.join(", ", s.terms));
+        return b.toString();
+    }
+
+    /** With one meaning chosen, the words of the others are apart from its own. */
+    static void split() {
+        List<Lookup.Sense> en1 = Arrays.asList(sense("preposition", "in", "at", "to", "about", "unto"), sense("noun", "door", "gate", "valve"));
+        Lookup in = new Lookup("در", Lang.FA, Arrays.asList(new Lookup.Result(Lang.EN, "in", en1),
+                new Lookup.Result(Lang.DE, "in", Arrays.asList(sense("preposition", "in", "an", "zu"), sense("noun", "Tür", "Tor")))), Services.NAMES[0], 1, "", "");
+        List<Senses.Option> os = options(in);
+        Senses.Split s = Senses.split(in, in.result(Lang.EN), os);
+        eq(said(en1), said(s.own), "nothing chosen: all as they are");
+        eq("", said(s.others), "none apart");
+        Lookup door = choose(in, os.get(1));
+        s = Senses.split(door, door.result(Lang.EN), os);
+        eq("noun: door, gate, valve", said(s.own), "door: its own words");
+        eq("preposition: in, at, to, about, unto", said(s.others), "door: those of in are apart");
+        s = Senses.split(door, door.result(Lang.DE), os);
+        eq("noun: Tür, Tor", said(s.own), "in German too");
+        Lookup back = choose(door, os.get(0));
+        s = Senses.split(back, back.result(Lang.EN), os);
+        eq("preposition: in, at, to, about, unto", said(s.own), "in again");
+        eq("noun: door, gate, valve", said(s.others), "and door apart");
+
+        // meanings of one kind: a word that names another one
+        Lookup milk = new Lookup("شیر", Lang.FA, Arrays.asList(new Lookup.Result(Lang.EN, "milk", Arrays.asList(sense("noun", "milk", "lion", "tap", "valve", "faucet"))),
+                new Lookup.Result(Lang.DE, "Milch", Arrays.asList(sense("noun", "Milch", "Löwe")))), Services.NAMES[0], 1, "", "");
+        Lookup lion = choose(milk, options(milk).get(1));
+        s = Senses.split(lion, lion.result(Lang.EN), options(milk));
+        eq("noun: lion, valve", said(s.own), "lion: a word of no known meaning stays");
+        eq("noun: milk, tap, faucet", said(s.others), "milk and tap apart");
+        s = Senses.split(lion, lion.result(Lang.DE), options(milk));
+        eq("noun: Milch", said(s.others), "in German too");
+
+        // no word is lost, whatever is chosen
+        for (String key : Homographs.get().all()) {
+            Lookup l = lookup(Lang.of(key.substring(0, 2)), key.substring(3));
+            for (Senses.Option o : options(l)) {
+                Lookup c = choose(l, o);
+                for (Lookup.Result r : c.results) {
+                    Senses.Split x = Senses.split(c, r, options(l));
+                    int all = 0, got = 0;
+                    for (Lookup.Sense t : r.senses) all += t.terms.size();
+                    for (Lookup.Sense t : x.own) got += t.terms.size();
+                    ok(got > 0, key + " as " + o.label + ": its own words first");
+                    for (Lookup.Sense t : x.others) got += t.terms.size();
+                    eq(all, got, key + " as " + o.label + ": every word is there");
+                    for (Lookup.Sense t : x.others) ok(!t.terms.contains(r.text), key + " as " + o.label + ": its word is not apart");
+                }
+            }
+        }
+    }
+
+    /** The chip of a small word that is the same in both languages (in) says which one it is. */
+    static void chips() {
+        Set<String> small = new HashSet<>(Arrays.asList("preposition", "conjunction", "particle", "pronoun", "determiner"));
+        int n = 0;
+        for (String key : Homographs.get().all()) for (Senses.Option o : Homographs.of(Lang.of(key.substring(0, 2)), key.substring(3))) {
+            ok(o.hint.isEmpty() || Text.hasPersian(o.hint) && o.hint.length() <= 24, key + ": " + o.hint);
+            ok(!o.kind.contains("~"), key + ": the kind alone");
+            if (!o.hint.isEmpty()) n++;
+            if (key.startsWith("fa") && o.kind.equals("preposition")) ok(!o.hint.isEmpty(), key + " as " + o.label + ": says which one");
+            if (small.contains(o.kind) && o.label.equalsIgnoreCase(o.known.get(Lang.DE))) ok(!o.hint.isEmpty(), key + " as " + o.label + " in both languages");
+        }
+        ok(n > 25, n + " with a hint");
     }
 
     /** Every word of the word groups ("See all"), tapped: the page has the meaning the group gives. */

@@ -46,7 +46,8 @@ final class LookupFlow {
          */
         void showLookup(Lookup l, boolean detected, boolean corrected, boolean keepScroll);
 
-        void showMessage(String title, String hint, boolean retry);
+        /** {@code offline}: translation on the phone would have helped and is not set up: the way there is offered. */
+        void showMessage(String title, String hint, boolean retry, boolean offline);
 
         /** A text translated on the phone before, which cannot do it now: nothing is sent unless it is asked for. */
         void showStays();
@@ -443,7 +444,7 @@ final class LookupFlow {
         }
 
         @Override public void noWords(boolean digits) {
-            host.showMessage(context.getString(digits ? R.string.only_numbers : R.string.no_letters), null, false);
+            host.showMessage(context.getString(digits ? R.string.only_numbers : R.string.no_letters), null, false, false);
         }
 
         @Override public void save(Lookup l) {
@@ -489,9 +490,9 @@ final class LookupFlow {
         else if (part != null) hint = context.getString(R.string.last_part_known, part) + "\n\n" + hint;
         // no offline translation on the phone yet: where to get it
         Set<Lang> have = OnDevice.known();
-        if (have == null || !have.containsAll(java.util.Arrays.asList(OnDevice.MODELS)))
-            hint += "\n\n" + context.getString(R.string.offline_tip);
-        host.showMessage(context.getString(offlineNow ? R.string.error_offline : pause ? R.string.error_pause : R.string.error_service), hint, true);
+        boolean offline = have == null || !have.containsAll(java.util.Arrays.asList(OnDevice.MODELS));
+        if (offline) hint += "\n\n" + context.getString(R.string.offline_tip);
+        host.showMessage(context.getString(offlineNow ? R.string.error_offline : pause ? R.string.error_pause : R.string.error_service), hint, true, offline);
     }
 
     // ------------------------------------------------------------------ prefetching suggestions

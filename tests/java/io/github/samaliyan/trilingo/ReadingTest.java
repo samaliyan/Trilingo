@@ -523,8 +523,36 @@ public class ReadingTest {
         lib.setKnown(Lang.DE, "Haus", true);
         List<String> added = lib.addKnown(Lang.DE, Arrays.asList("Haus", "Garten", "garten", "Tür"));
         eq(Arrays.asList(Reading.key("Garten"), Reading.key("Tür")), added, "what was not known before");
-        lib.forget(Lang.DE, added);
+        lib.forget(Lang.DE, added, new ArrayList<>());
         ok(lib.isKnown(Lang.DE, "Haus") && !lib.isKnown(Lang.DE, "Garten") && !lib.isKnown(Lang.DE, "Tür"), "undone");
         eq(1, lib.knownCount(Lang.DE), "one word known, as before");
+
+        // "Not known yet": one word is never both, and Undo brings it back
+        lib.setNotKnown(Lang.DE, "Haus", true);
+        ok(lib.isNotKnown(Lang.DE, "haus") && !lib.isKnown(Lang.DE, "Haus") && !lib.isNotKnown(Lang.EN, "Haus"), "not known, in German");
+        List<String> page = Arrays.asList("Haus", "Garten"), not = lib.notKnown(Lang.DE, page);
+        added = lib.addKnown(Lang.DE, page);
+        ok(lib.isKnown(Lang.DE, "Haus") && !lib.isNotKnown(Lang.DE, "Haus"), "all of the page known");
+        lib.forget(Lang.DE, added, not);
+        ok(!lib.isKnown(Lang.DE, "Haus") && lib.isNotKnown(Lang.DE, "Haus") && !lib.isNotKnown(Lang.DE, "Garten"), "undone: not known again");
+        File dir = temp("notknown");
+        Library one = new Library(dir);
+        one.setNotKnown(Lang.EN, "house", true);
+        one.setKnown(Lang.EN, "garden", true);
+        Library again = new Library(dir);
+        ok(again.isNotKnown(Lang.EN, "house") && again.isKnown(Lang.EN, "garden"), "kept over a start");
+        // a backup: the phone's own marks go before it
+        Library other = new Library(temp("notknown2"));
+        other.setKnown(Lang.EN, "house", true);
+        other.setNotKnown(Lang.EN, "garden", true);
+        other.merge(again.toJson(1000, 10_000));
+        ok(other.isKnown(Lang.EN, "house") && !other.isNotKnown(Lang.EN, "house"), "known here stays known");
+        ok(other.isNotKnown(Lang.EN, "garden") && !other.isKnown(Lang.EN, "garden"), "not known here stays so");
+        Library empty = new Library(temp("notknown3"));
+        empty.merge(again.toJson(1000, 10_000));
+        ok(empty.isNotKnown(Lang.EN, "house") && empty.isKnown(Lang.EN, "garden"), "a new phone takes both");
+        ok(!new Library(temp("notknown4")).toJson(1000, 10_000).contains("notKnown"), "none: the backup is as before");
+        one.setKnown(Lang.EN, "house", true);
+        ok(!one.isNotKnown(Lang.EN, "house"), "\"I know this word\" takes it back");
     }
 }

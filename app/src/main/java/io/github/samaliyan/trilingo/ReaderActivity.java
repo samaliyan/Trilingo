@@ -693,7 +693,7 @@ public final class ReaderActivity extends Activity {
         page.title.setText(i.title);
         // the saved words, read here (the notebook belongs to the main thread)
         Map<String, Double> saved = savedWords(i.lang);
-        java.util.function.Predicate<String> known = w -> lib.isKnown(i.lang, w);
+        java.util.function.Predicate<String> known = w -> lib.isKnown(i.lang, w), not = w -> lib.isNotKnown(i.lang, w);
         String my = store.myLevel(i.lang);
         Net.run(() -> {
             String text = lib.text(i);
@@ -702,7 +702,7 @@ public final class ReaderActivity extends Activity {
             Map<String, Reading.Status> st = new HashMap<>();
             ReaderWords rw = new ReaderWords(Lexicon.inText(), Lexicon.resolver(), i.lang, w -> Lexicon.level(w, i.lang));
             Reading.Stats s = rw.stats(ps, w -> {
-                Reading.Status x = rw.judge(w, saved, known, my);
+                Reading.Status x = rw.judge(w, saved, known, not, my);
                 st.put(w, x);
                 return x;
             });
@@ -836,7 +836,7 @@ public final class ReaderActivity extends Activity {
     private void markAll(List<String> words) {
         final Library.Item it = item;
         final Lang lang = it.lang;
-        List<String> fresh = lib.addKnown(lang, words);
+        List<String> not = lib.notKnown(lang, words), fresh = lib.addKnown(lang, words);
         Set<String> now = new HashSet<>();
         for (String w : words) now.add(Reading.key(w));
         // the same word written otherwise on another page ("Haus", "haus") is known too
@@ -848,7 +848,7 @@ public final class ReaderActivity extends Activity {
             }
         redraw();
         undo.show(getResources().getQuantityString(R.plurals.reader_marked, words.size(), words.size()), () -> {
-            lib.forget(lang, fresh);
+            lib.forget(lang, fresh, not);
             if (item != it || pages.isEmpty()) return;
             for (String w : changed) status.put(w, Reading.Status.NEW);
             redraw();
@@ -897,7 +897,7 @@ public final class ReaderActivity extends Activity {
         page.scroll.post(() -> page.scroll.scrollTo(0, 0));
     }
 
-    /** "You know 86% of the words · 23 new words · 5 being learned", a bar, and what the marks mean. */
+    /** "About 86% of the words are probably familiar · 23 new words", how that is worked out, a bar, and what the marks mean. */
     private View statsCard() {
         LinearLayout b = new LinearLayout(this);
         b.setOrientation(LinearLayout.VERTICAL);
@@ -911,7 +911,15 @@ public final class ReaderActivity extends Activity {
         s.setText(getString(p >= 95 ? R.string.reader_fit_easy : p >= 85 ? R.string.reader_fit_good : R.string.reader_fit_hard)
                 + " · " + getResources().getQuantityString(R.plurals.reader_new_words, stats.newWords, stats.newWords));
         s.setLineSpacing(0, 1.15f);
-        b.addView(s, Page.full(ui.dp(2), ui.dp(8)));
+        b.addView(s, Page.full(ui.dp(2), 0));
+        TextView how = ui.text(13, ui.accent, Ui.MEDIUM);
+        how.setText(R.string.reader_how);
+        how.setGravity(Gravity.CENTER_VERTICAL);
+        how.setMinHeight(ui.dp(48));
+        how.setPadding(0, 0, ui.dp(12), 0);
+        how.setBackground(ui.ripple(null, 10));
+        how.setOnClickListener(Ui.once(v -> how()));
+        b.addView(how, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         String part = part();
         if (!part.isEmpty()) {
             TextView n = ui.text(13, ui.sub, Ui.REGULAR);
@@ -951,6 +959,37 @@ public final class ReaderActivity extends Activity {
             legend.addView(listen, sp);
         }
         return b;
+    }
+
+    /** What the share of familiar words is made of: the learner's level, their own marks, Review; and how to put it right. */
+    private void how() {
+        if (item == null || pages.isEmpty() || words == null) return;
+        final Library.Item i = item;
+        final Lang lang = i.lang;
+        final List<String> ps = pages;
+        final ReaderWords rw = words;
+        final String my = store.myLevel(lang);
+        final int percent = stats.percent();
+        Map<String, Double> saved = savedWords(lang);
+        java.util.function.Predicate<String> known = w -> lib.isKnown(lang, w), not = w -> lib.isNotKnown(lang, w);
+        // (a book has many words: not on the main thread)
+        Net.run(() -> ReaderWords.shares(rw.bases(ps, w -> rw.basis(w, saved, known, not, my))), (n, err) -> {
+            if (n == null || item != i || isFinishing() || isDestroyed()) return;
+            Sheet s = new Sheet(this, ui, getString(R.string.reader_how), getString(R.string.reader_known, percent));
+            int[] lines = {R.string.reader_how_level, R.string.reader_how_marked, R.string.reader_how_reviewed, R.string.reader_how_learning};
+            for (int k = 0; k < n.length; k++) {
+                if (n[k] <= 0) continue;
+                TextView t = ui.text(15, ui.text, Ui.REGULAR);
+                t.setText(k == 0 ? getString(lines[k], n[k], my) : getString(lines[k], n[k]));
+                t.setLineSpacing(0, 1.2f);
+                s.body.addView(t, Page.full(0, ui.dp(10)));
+            }
+            TextView note = ui.text(14, ui.sub, Ui.REGULAR);
+            note.setText(R.string.reader_how_note);
+            note.setLineSpacing(0, 1.25f);
+            s.body.addView(note, Page.full(ui.dp(4), ui.dp(8)));
+            s.show();
+        });
     }
 
     /** What the learner should know of a long text or PDF: which part it is, pages that could not be read. "" for a whole one. */
@@ -1182,14 +1221,23 @@ public final class ReaderActivity extends Activity {
         String key = words.at(text, pos);
         Reading.Status st = status.get(key);
         String judged = st == null || st == Reading.Status.NAME ? word : key;
-        // "Not known yet" only undoes the learner's own mark (a word known by its level or reviews stays known)
+        // "Not known yet" of a word marked known, or only taken for known because of the learner's level (one learned in
+        // Review stays known: its reviews say so)
         Lookup dict = WordSheet.find(judged, lang, 0);
-        boolean marked = lib.isKnown(lang, judged) || dict != null && lib.isKnown(lang, dict.query.replaceFirst("^(der|die|das|to|sich) ", ""));
-        x.known = st == Reading.Status.KNOWN && !marked ? null : (Boolean) (st == Reading.Status.KNOWN);
+        String base = dict == null ? judged : dict.query.replaceFirst("^(der|die|das|to|sich) ", "");
+        ReaderWords.Basis by = st != Reading.Status.KNOWN ? null : words.basis(judged, savedWords(lang), w -> lib.isKnown(lang, w),
+                w -> lib.isNotKnown(lang, w), store.myLevel(lang));
+        x.known = by == ReaderWords.Basis.REVIEWED || by == ReaderWords.Basis.NOTHING ? null : (Boolean) (st == Reading.Status.KNOWN);
         Library.Item it = item;
         x.setKnown = k -> {
-            lib.setKnown(lang, judged, k);
-            if (dict != null && !k) lib.setKnown(lang, dict.query.replaceFirst("^(der|die|das|to|sich) ", ""), false);
+            if (k) {
+                lib.setKnown(lang, judged, true);
+                lib.setNotKnown(lang, base, false);
+            } else {
+                // (with its dictionary form: said of ging, it holds for geht too)
+                lib.setNotKnown(lang, judged, true);
+                lib.setNotKnown(lang, base, true);
+            }
         };
         x.onChange = () -> refresh(it, judged);
         WordSheet.show(this, ui, word, lang, folder(), x);
@@ -1205,13 +1253,13 @@ public final class ReaderActivity extends Activity {
         if (item != it || item == null || pages.isEmpty()) return;
         Lang lang = item.lang;
         Map<String, Double> saved = savedWords(lang);
-        java.util.function.Predicate<String> known = w -> lib.isKnown(lang, w);
+        java.util.function.Predicate<String> known = w -> lib.isKnown(lang, w), not = w -> lib.isNotKnown(lang, w);
         String my = store.myLevel(lang);
         // the word as written anywhere in the text, and the words of this page (geht, ging for gehen)
         Set<String> here = new HashSet<>();
         words.each(pages.get(at), (w, a, b) -> here.add(w));
         for (String w : new ArrayList<>(status.keySet()))
-            if (here.contains(w) || Reading.key(w).equals(Reading.key(word))) status.put(w, words.judge(w, saved, known, my));
+            if (here.contains(w) || Reading.key(w).equals(Reading.key(word))) status.put(w, words.judge(w, saved, known, not, my));
         redraw();
     }
 }

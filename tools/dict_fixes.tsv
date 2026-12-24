@@ -4818,7 +4818,7 @@ de	nicht	fa	particle:نه,نـ	particle:نه,نشانه‌ی منفی کردن �
 de	die	fa	determiner:این,آن	determiner:حرف تعریف مؤنث,حرف تعریف جمع	clearer wording (2.04)
 de	Es	fa	pronoun:آن	pronoun:آن,ضمیر سوم شخص خنثی	clearer wording (2.04)
 de	es	fa	pronoun:آن	pronoun:آن,ضمیر سوم شخص خنثی	clearer wording (2.04)
-de	der	fa	determiner:این,آن;pronoun:که	determiner:حرف تعریف مذکر;pronoun:که,آن	clearer wording (2.04)
+de	der	fa	determiner:این,آن;pronoun:که	determiner:حرف تعریف مذکر,حرف تعریف مؤنث در حالت Dativ و Genitiv,حرف تعریف جمع در حالت Genitiv;pronoun:که,آن	clearer wording (2.04); the feminine and the plural (2.11)
 de	was	fa	pronoun:چه,چی,آنچه	pronoun:چه,چی,آنچه,چیزی	clearer wording (2.04)
 de	zu	fa	preposition:به,پیش;adverb:بسته,زیادی	preposition:به,پیش;particle:بیش از حد,زیادی;adverb:بسته	the everyday meaning first (2.08)
 de	er	fa	pronoun:او	pronoun:او,ضمیر سوم شخص مذکر	clearer wording (2.04)

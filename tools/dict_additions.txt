@@ -1,6 +1,6 @@
 # Hand-written entries for very common words the Wiktionary extract misses (dict, then a line of dict_*.txt); tools/build_dict.py adds each one its dictionary does not have
 de	das	en=determiner:the;pronoun:that,this,which	fa=determiner:حرف تعریف خنثی;pronoun:این,آن,که
-de	den	en=determiner:the;pronoun:whom,that,which	fa=determiner:حرف تعریف مذکر در حالت Akkusativ;pronoun:که,او را
+de	den	en=determiner:the;pronoun:whom,that,which	fa=determiner:حرف تعریف مذکر در حالت Akkusativ,حرف تعریف جمع در حالت Dativ;pronoun:که,او را
 de	dem	en=determiner:the;pronoun:him,to whom	fa=determiner:حرف تعریف مذکر و خنثی در حالت Dativ;pronoun:به او,که به او
 de	dir	en=pronoun:you,to you	fa=pronoun:به تو,برای تو
 de	sich	en=pronoun:oneself,himself,herself,themselves	fa=pronoun:خود,خودش,خودشان

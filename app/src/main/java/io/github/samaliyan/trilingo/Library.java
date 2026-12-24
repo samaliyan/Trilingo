@@ -14,7 +14,7 @@ import java.util.Set;
  * file, the list one small JSON file).
  *
  * <p>In a backup ({@link #toJson}, {@link #merge}) the reader is
- * {@code {"known":{"de":[...],"en":[...]},"texts":[{"id","title","source","lang","page","pages","percent","opened","body"}]}}
+ * {@code {"known":{"de":[...],"en":[...]},"notKnown":{"de":[...],"en":[...]},"texts":[{"id","title","source","lang","page","pages","percent","opened","body"}]}}
  * (and, since 2.09, what {@link #more} writes); a text too large for the backup comes without its body.
  */
 final class Library {
@@ -44,6 +44,8 @@ final class Library {
     private final File rests;
     private final List<Item> items = new ArrayList<>();
     private final Set<String> knownDe = new HashSet<>(), knownEn = new HashSet<>();
+    /** Words the learner said they do not know yet, though their level says so (never one that is marked known too). */
+    private final Set<String> notDe = new HashSet<>(), notEn = new HashSet<>();
 
     Library(File dir) {
         this(dir, null);
@@ -68,26 +70,58 @@ final class Library {
         return l == Lang.EN ? knownEn : knownDe;
     }
 
+    private Set<String> not(Lang l) {
+        return l == Lang.EN ? notEn : notDe;
+    }
+
+    /** Whether the learner said "Not known yet" of it: that goes before what their level says. */
+    synchronized boolean isNotKnown(Lang l, String word) {
+        return not(l).contains(Reading.key(word));
+    }
+
+    /** "Not known yet" ({@code on}) of a word, or that taken back; a mark "known" goes with it. */
+    synchronized void setNotKnown(Lang l, String word, boolean on) {
+        String k = Reading.key(word);
+        boolean changed = on ? not(l).add(k) : not(l).remove(k);
+        if (on) changed |= known(l).remove(k);
+        if (changed) saveKnown();
+    }
+
     synchronized boolean isKnown(Lang l, String word) {
         return known(l).contains(Reading.key(word));
     }
 
     synchronized void setKnown(Lang l, String word, boolean on) {
         String k = Reading.key(word);
-        if (on ? known(l).add(k) : known(l).remove(k)) saveKnown();
+        boolean changed = on ? known(l).add(k) : known(l).remove(k);
+        if (on) changed |= not(l).remove(k);
+        if (changed) saveKnown();
     }
 
     /** Many at once ("I know all the blue words on this page"); returns those that were not known before, for {@link #forget}. */
     synchronized List<String> addKnown(Lang l, java.util.Collection<String> words) {
         List<String> fresh = new ArrayList<>();
-        for (String w : words) if (known(l).add(Reading.key(w))) fresh.add(Reading.key(w));
-        if (!fresh.isEmpty()) saveKnown();
+        boolean changed = false;
+        for (String w : words) {
+            if (known(l).add(Reading.key(w))) fresh.add(Reading.key(w));
+            changed |= not(l).remove(Reading.key(w));
+        }
+        if (changed || !fresh.isEmpty()) saveKnown();
         return fresh;
     }
 
-    /** Undo of {@link #addKnown}. */
-    synchronized void forget(Lang l, java.util.Collection<String> keys) {
-        if (known(l).removeAll(new HashSet<>(keys))) saveKnown();
+    /** Those of {@code words} said not to be known, by their keys (asked before {@link #addKnown}, for its Undo). */
+    synchronized List<String> notKnown(Lang l, java.util.Collection<String> words) {
+        List<String> out = new ArrayList<>();
+        for (String w : words) if (not(l).contains(Reading.key(w))) out.add(Reading.key(w));
+        return out;
+    }
+
+    /** Undo of {@link #addKnown}; {@code not}: the words that were said not to be known before it. */
+    synchronized void forget(Lang l, java.util.Collection<String> keys, java.util.Collection<String> not) {
+        boolean changed = known(l).removeAll(new HashSet<>(keys));
+        for (String k : not) if (!known(l).contains(k)) changed |= not(l).add(k);
+        if (changed) saveKnown();
     }
 
     synchronized int knownCount(Lang l) {
@@ -294,25 +328,19 @@ final class Library {
     String toJson(int maxTextChars, int maxTotalChars, java.util.Collection<String> left) {
         // taken under the lock, the texts' files read outside it: the reader screen is not held up meanwhile
         List<Item> list;
-        List<java.util.TreeSet<String>> words = new ArrayList<>();
+        List<java.util.TreeSet<String>> words = new ArrayList<>(), nots = new ArrayList<>();
         synchronized (this) {
             list = new ArrayList<>();
             for (Item i : items) list.add(copy(i));
-            for (Lang l : new Lang[]{Lang.DE, Lang.EN}) words.add(new java.util.TreeSet<>(known(l)));   // sorted: same data, same text
+            for (Lang l : new Lang[]{Lang.DE, Lang.EN}) {
+                words.add(new java.util.TreeSet<>(known(l)));   // sorted: same data, same text
+                nots.add(new java.util.TreeSet<>(not(l)));
+            }
         }
         StringBuilder b = new StringBuilder("{\"known\":{");
-        Lang[] langs = {Lang.DE, Lang.EN};
-        for (int k = 0; k < langs.length; k++) {
-            if (k > 0) b.append(',');
-            b.append(Json.quote(langs[k].code)).append(":[");
-            boolean f2 = true;
-            for (String w : words.get(k)) {
-                if (!f2) b.append(',');
-                f2 = false;
-                b.append(Json.quote(w));
-            }
-            b.append(']');
-        }
+        lists(b, words);
+        // (only when there are some: a backup without them is as it was before 2.11)
+        if (!nots.get(0).isEmpty() || !nots.get(1).isEmpty()) lists(b.append("},\"notKnown\":{"), nots);
         b.append("},\"texts\":[");
         long total = 0;
         for (int k = 0; k < list.size(); k++) {
@@ -426,10 +454,21 @@ final class Library {
             for (Object o : (List<?>) ws) {
                 String w = o instanceof String ? ((String) o).trim() : "";
                 if (known(l).size() >= MAX_KNOWN) break;
-                if (!w.isEmpty() && w.length() <= MAX_WORD && known(l).add(Reading.key(w))) added++;
+                if (!w.isEmpty() && w.length() <= MAX_WORD && !not(l).contains(Reading.key(w)) && known(l).add(Reading.key(w))) added++;
             }
         }
-        if (added > 0) saveKnown();
+        // said not to be known: only where this phone does not say otherwise
+        int nots = 0;
+        Map<String, Object> not = Json.obj(m.get("notKnown"));
+        if (not != null) for (Lang l : new Lang[]{Lang.DE, Lang.EN}) {
+            Object ws = not.get(l.code);
+            if (ws instanceof List) for (Object o : (List<?>) ws) {
+                String w = o instanceof String ? Reading.key(((String) o).trim()) : "";
+                if (not(l).size() >= MAX_KNOWN) break;
+                if (!w.isEmpty() && w.length() <= MAX_WORD && !known(l).contains(w) && not(l).add(w)) nots++;
+            }
+        }
+        if (added > 0 || nots > 0) saveKnown();
         boolean changed = false;
         List<Item> fresh = new ArrayList<>();
         List<String> bodies = new ArrayList<>();
@@ -581,6 +620,11 @@ final class Library {
                 List<Object> ws = Json.arr(m, l.code);
                 if (ws != null) for (Object o : ws) if (o instanceof String) known(l).add((String) o);
             }
+            Map<String, Object> not = m == null ? null : Json.obj(m.get("not"));
+            if (not != null) for (Lang l : new Lang[]{Lang.DE, Lang.EN}) {
+                List<Object> ws = Json.arr(not, l.code);
+                if (ws != null) for (Object o : ws) if (o instanceof String && !known(l).contains(o)) not(l).add((String) o);
+            }
         } catch (IOException | RuntimeException e) {
             FileStore.keepDamaged(knownFile);        // none known; the broken file is kept aside first
         }
@@ -602,20 +646,28 @@ final class Library {
         FileStore.save(list, b.append("]}").toString());
     }
 
-    private void saveKnown() {
-        StringBuilder b = new StringBuilder("{");
-        boolean first = true;
-        for (Lang l : new Lang[]{Lang.DE, Lang.EN}) {
-            if (!first) b.append(',');
-            first = false;
-            b.append(Json.quote(l.code)).append(":[");
-            boolean f2 = true;
-            for (String w : known(l)) {
-                if (!f2) b.append(',');
-                f2 = false;
+    /** {@code "de":["…"],"en":["…"]}: the German words and the English ones. */
+    private static void lists(StringBuilder b, List<? extends java.util.Collection<String>> words) {
+        Lang[] langs = {Lang.DE, Lang.EN};
+        for (int k = 0; k < langs.length; k++) {
+            if (k > 0) b.append(',');
+            b.append(Json.quote(langs[k].code)).append(":[");
+            boolean first = true;
+            for (String w : words.get(k)) {
+                if (!first) b.append(',');
+                first = false;
                 b.append(Json.quote(w));
             }
             b.append(']');
+        }
+    }
+
+    private void saveKnown() {
+        StringBuilder b = new StringBuilder("{");
+        lists(b, java.util.Arrays.asList(knownDe, knownEn));
+        if (!notDe.isEmpty() || !notEn.isEmpty()) {
+            lists(b.append(",\"not\":{"), java.util.Arrays.asList(notDe, notEn));
+            b.append('}');
         }
         dir.mkdirs();
         FileStore.save(knownFile, b.append('}').toString());

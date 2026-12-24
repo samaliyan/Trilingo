@@ -156,6 +156,8 @@ Before you start, make a backup on the phone with the **previous** release: Sett
       writing drafts, best scores and settings come back. Restoring again adds nothing twice.
 - [ ] Restore the backup made with the previous release (see the top of this list).
 - [ ] A file that is not a backup (any other JSON or a picture) is refused with a message.
+- [ ] Automatic backup twice on one day (change something, leave the app, wait, again): one file of today is left, with
+  a higher number in its name, and Restore offers it. In a cloud folder there may be two of today for a while.
 - [ ] Automatic backup: choose a folder (also a cloud folder), set Daily, and check the next day that
       `trilingo-auto-YYYY-MM-DD.json` is there. Only the newest 4 are kept, and other files in the folder are left alone.
 - [ ] Export for Anki and import that file again: the language, folder and meaning come back. Import a CSV made

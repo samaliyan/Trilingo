@@ -598,13 +598,22 @@ expect "the word removed" "^Removed from saved words$"
 # 2.10: a Persian word with two meanings (در: in, door): the other one is a tap away and changes the whole page
 adb shell "am start -a android.intent.action.PROCESS_TEXT -t text/plain --es android.intent.extra.PROCESS_TEXT 'در' -n $PKG/.MainActivity" > /dev/null
 wait_for "From Persian" "^From Persian" 20
-wait_for "in is the meaning shown" "^in · in, the meaning shown$" 15; shot 03g4_meanings_in 1
+wait_for "in is the meaning shown" "^in \(داخل\), the meaning shown$" 15; shot 03g4_meanings_in 1
 tap "door" "^Show the meaning door · die Tür$"
 wait_for "die Tür" "^(die )?Tür$" 15
 expect "door is the meaning shown" "^door · die Tür, the meaning shown$"; shot 03g5_meanings_door 1
+# 2.11: the words of "in" (at, to, about) are not open under "door": one tap shows them
+if scroll_to "Other meanings" "^Other meanings, (English|German)$" quiet; then
+  expect_not "the kind of the other meaning" "^Preposition$"
+  shot 03g5b_other_meanings 0.5
+  tap "Other meanings" "^Other meanings, (English|German)$"
+  expect "the words of the other meaning" "^Preposition$"
+  scroll_top
+elif [ -n "$(nfind "Translated by MyMemory")" ]; then log "(MyMemory answered: no words by kind)"
+else fail "the other meaning's words are not behind a tap"; fi
 # … and is remembered; from the word group ("The house · see all") the word opens with the meaning it has there
-tap "in" "^Show the meaning in · in$"
-wait_for "in again" "^in · in, the meaning shown$" 15
+scroll_to "in" "^Show the meaning in \(داخل\)$"; tap "in" "^Show the meaning in \(داخل\)$"
+wait_for "in again" "^in \(داخل\), the meaning shown$" 15
 scroll_to "the word group" "^.* · see all [0-9]+$"; tap "the word group" "^.* · see all [0-9]+$"; sleep 1
 scroll_down_to "door in the group" ".*die Tür.*"; shot 03g6_group_door 0.5
 tap "door in the group" ".*die Tür.*"
@@ -919,7 +928,7 @@ tap "Continue the test"
 sleep 1
 expect "it goes on at its question" "^Question 2$"
 for i in $(seq 1 90); do
-  [ -n "$(nfind r "^Your level$")" ] && break
+  [ -n "$(nfind r "^Suggested starting point$")" ] && break
   p=$(nfind n "^Next$"); if [ -n "$p" ]; then adb shell input tap $p; sleep 1; continue; fi
   p=$(nfind a "^(Answer|Word): .*"); [ -n "$p" ] && adb shell input tap $p
   sleep 0.6
@@ -927,8 +936,8 @@ for i in $(seq 1 90); do
   [ -z "$(nfind n "^Next$")" ] && [ -n "$(nfind ok "^(Correct!|Not quite\.)$")" ] && { adb shell input swipe 540 1400 540 700 300; sleep 0.5; }
 done
 shot 03q5_placement_result 1
-expect "placement result" "^Your level$"
-expect "suggested level" "^Your level (A1|A2|B1|B2|C1)$"
+expect "placement result" "^Suggested starting point$"
+expect "suggested level" "^Suggested starting point (A1|A2|B1|B2|C1)$"
 # 2.04: one main button at a time: the lesson to start at is offered once the level is chosen
 if [ -n "$(nfind "Make it my level" "^Make (A1|A2|B1|B2|C1) my level$")" ]; then expect_not "no lesson before the level" ".*Start at “.*"; fi
 # --- one course begin
@@ -1289,8 +1298,14 @@ sleep 1
 type_text "Sara%sruft%sden%sArzt%san.%sDer%sHund%sliegt%sim%sGarten.%sDie%sKatze%ssieht%sden%sVogel%sund%swartet%sgeduldig."
 if keyboard_up 1; then back; fi
 tap "Read" "^READ$|^Read$"
-wait_for "known share" "^You know [0-9]+% of the words$" 20
+wait_for "known share" "^About [0-9]+% of the words are probably familiar$" 20
 shot 03z10c_reader_text 1
+# 2.11: how the share is worked out
+tap "how it is estimated" "^How is this estimated\?$"
+expect "by the level" "^[0-9]+%: easier words than your level \(.*"
+expect "an estimate" "^This is an estimate to help you choose a text, not a test\..*"
+shot 03z10c0_reader_how 0.5
+back
 if [ -n "$(nfind "all blue" "^I know (all [0-9]+ new words|the new word) here$")" ]; then
   tap "all blue" "^I know (all [0-9]+ new words|the new word) here$"
   t0=$SECONDS
@@ -1302,8 +1317,20 @@ if [ -n "$(nfind "all blue" "^I know (all [0-9]+ new words|the new word) here$")
     else log "(Undo was tapped too late to be sure of it)"; fi
   else log "(the Undo bar was gone before it was found)"; fi
   if [ -n "$(nfind "all blue" "^I know (all [0-9]+ new words|the new word) here$")" ]; then tap "all blue" "^I know (all [0-9]+ new words|the new word) here$"; sleep 1; fi
-  wait_for "all known" "^You know 100% of the words$" 5
+  wait_for "all known" "^About 100% of the words are probably familiar$" 5
 fi
+# 2.11: a word taken for known only because of the level ("Sara ruft den Arzt": Arzt is about 115 to 145 dp in): "Not known yet", and back
+DPI=$(adb shell wm density | sed -n 's/.*: *\([0-9]*\).*/\1/p' | tail -1)
+word_at() { dump; python3 find_node.py "$OUT/.ui.xml" "" "^Sara ruft den Arzt an\..*geduldig\.$" left:$(( $1 * ${DPI:-420} / 160 )) top:$(( 14 * ${DPI:-420} / 160 )); }
+p=$(word_at 120)
+if [ -n "$p" ]; then
+  adb shell input tap $p; sleep 1.5
+  wait_for "a word's sheet" "^Open in Translate$" 8
+  scroll_down_to "not known yet" "^Not known yet$"; shot 03z10c0_not_known 0.5
+  tap "not known yet" "^Not known yet$"; sleep 1
+  wait_for "one new word" "^I know the new word here$" 5
+  tap "it is known after all" "^I know the new word here$"; sleep 1
+else fail "the text is not on the page"; fi
 # 2.09: a tap on one part of a separated verb shows the whole verb ("Sara " is about 40 dp wide, "ruft" about 30)
 DPI=$(adb shell wm density | sed -n 's/.*: *\([0-9]*\).*/\1/p' | tail -1)
 p=$(dump; python3 find_node.py "$OUT/.ui.xml" "" "^Sara ruft den Arzt an\..*geduldig\.$" left:$(( 56 * ${DPI:-420} / 160 )) top:$(( 14 * ${DPI:-420} / 160 )))
@@ -1596,7 +1623,8 @@ scroll_to "the answer" "^In Berlin$"
 tap "an answer" "^In Berlin$"
 sleep 1
 expect "answer marked right" "^In Berlin\. right answer$"
-shot 03z14d_story_question 0.5
+shot 03z14d_story_question 0.5      # 2.11: no button over an answer (check_layout.py)
+expect "read aloud, also at the end" "^Read aloud$"
 back                     # the story → the list
 expect "back to the list" "^Stories$"
 expect "the list where it was left" "^Mein Tag$"
@@ -2035,6 +2063,14 @@ shot 06e_old_answer 0
 wait_for "said that no service answers" "^(The translation service did not answer\\.|No internet.*)$" 45
 expect "Try again" "^Try again$"
 shot 06e_no_answer 0.5
+# 2.11: the way to translation without internet is one tap from here
+tap "offline translation" "^Set up offline translation$"
+wait_for "its place in Settings, or the download" "^(Without internet|Translate without internet)$" 8
+sleep 1; shot 06e_offline_setup 0.5
+if [ -n "$(nfind "the question" "^(Cancel|CANCEL)$")" ]; then tap "Cancel" "^(Cancel|CANCEL)$"; fi
+expect "the row on screen" "^Translate without internet$"
+back
+wait_for "the message again" "^Try again$" 8
 net_alive
 tap "Try again" "^Try again$"
 wait_for "the answer once the service is back" "(?i).*(bread|today).*" 30

@@ -23,7 +23,7 @@ final class AutoBackup {
      * Exactly the names {@link #name} makes (group 1: the install, null before 2.08; 2: the day; 3: the number of a
      * second file of that day): a file the user put there with a similar name is not ours.
      */
-    private static final Pattern OWN = Pattern.compile("trilingo-auto-(?:(" + ID + ")-)?(\\d{4}-\\d{2}-\\d{2})(?:-(\\d))?\\.json");
+    private static final Pattern OWN = Pattern.compile("trilingo-auto-(?:(" + ID + ")-)?(\\d{4}-\\d{2}-\\d{2})(?:-(\\d{1,2}))?\\.json");
 
     private AutoBackup() { }
 
@@ -105,14 +105,59 @@ final class AutoBackup {
         return PREFIX + id + "-" + f.format(new java.util.Date(now)) + ".json";
     }
 
+    /** The highest number of a file of one day. */
+    static final int MAX_NUMBER = 99;
+
     /**
-     * As above, but not one of {@code kept} (the backups from before a damage, never replaced): on the day of a damage the
-     * next one gets a name of its own ("trilingo-auto-k3x9ab-2026-12-19-2.json").
+     * The name of the backup made at {@code now}, never one that is in the folder ({@code there}) or in {@code kept}: the
+     * backup of the same day stays until the new one is whole under its own name ({@link #replaced}). Its number is
+     * higher than those of the day's other files, so that it is the newest one if the app is stopped in between.
      */
-    static String name(long now, String id, java.util.Collection<String> kept) {
-        String first = name(now, id), n = first;
-        for (int k = 2; kept.contains(n) && k <= 9; k++) n = first.replace(".json", "-" + k + ".json");
-        return n;
+    static String freshName(long now, String id, java.util.Collection<String> kept, java.util.Collection<String> there) {
+        String first = name(now, id);
+        int top = 0;
+        List<String> all = new ArrayList<>(there);
+        all.addAll(kept);
+        for (String n : all) if (sameDay(n, first)) top = Math.max(top, number(n));
+        if (top == 0) return first;
+        for (int k = top + 1; k <= MAX_NUMBER; k++) return numbered(first, k);
+        // all numbers used up (99 backups in a day): the lowest free one
+        if (!all.contains(first)) return first;
+        for (int k = 2; k <= MAX_NUMBER; k++) if (!all.contains(numbered(first, k))) return numbered(first, k);
+        return first;
+    }
+
+    private static String numbered(String first, int k) {
+        return first.replace(".json", "-" + k + ".json");
+    }
+
+    /** 1 for the first file of a day, else the number in its name. */
+    private static int number(String name) {
+        java.util.regex.Matcher m = OWN.matcher(name);
+        return !m.matches() || m.group(3) == null ? 1 : Integer.parseInt(m.group(3));
+    }
+
+    /** The day in a name. */
+    private static String day(String name) {
+        java.util.regex.Matcher m = OWN.matcher(name);
+        return m.matches() ? m.group(2) : name;
+    }
+
+    /** Whether both are files of one install and one day. */
+    private static boolean sameDay(String a, String b) {
+        java.util.regex.Matcher x = OWN.matcher(a), y = OWN.matcher(b);
+        return x.matches() && y.matches() && java.util.Objects.equals(x.group(1), y.group(1)) && x.group(2).equals(y.group(2));
+    }
+
+    /**
+     * The files of the same day that {@code current} (written, with its own name) takes the place of, the newest first. Never
+     * one of {@code kept}. The caller leaves the first one when the new file could not be read back to be sure of it.
+     */
+    static List<String> replaced(java.util.Collection<String> names, String current, java.util.Collection<String> kept) {
+        List<String> out = new ArrayList<>();
+        for (String n : newestFirst(names))
+            if (!n.equals(current) && !kept.contains(n) && !out.contains(n) && sameDay(n, current)) out.add(n);
+        return out;
     }
 
     /** True for a name this class makes, on whichever phone (also one from before 2.08). */
@@ -129,7 +174,7 @@ final class AutoBackup {
     /** The day in a name, with the number of a second file of the day: sorts by time whichever phone wrote it. */
     private static String when(String name) {
         java.util.regex.Matcher m = OWN.matcher(name);
-        return !m.matches() ? "" : m.group(2) + (m.group(3) == null ? "" : "-" + m.group(3));
+        return !m.matches() ? "" : m.group(2) + (m.group(3) == null ? "" : m.group(3).length() == 1 ? "-0" + m.group(3) : "-" + m.group(3));
     }
 
     /** The app's names among {@code names}, the newest first by the day in the name. */
@@ -161,7 +206,13 @@ final class AutoBackup {
         boolean has = current != null && names.contains(current);
         List<String> out = new ArrayList<>();
         int k = has ? 1 : 0;
-        for (String n : ours) if (k++ >= keep) out.add(n);
+        String day = has ? day(current) : "";
+        for (String n : ours) {
+            // (two of one day, where the folder did not let the new one be checked, count once)
+            if (!day(n).equals(day)) k++;
+            day = day(n);
+            if (k > keep) out.add(n);
+        }
         return out;
     }
 
@@ -174,6 +225,19 @@ final class AutoBackup {
         List<String> all = newestFirst(names);
         for (String n : all) if (mine(n, id)) return n;
         return all.isEmpty() ? null : all.get(0);
+    }
+
+    /**
+     * Compares what {@code in} gives with {@code bytes}: their length when it is the same to its end, 0 when nothing came,
+     * else less than 0 (the place of the first difference, or of an end too soon or too late).
+     */
+    static int same(java.io.InputStream in, byte[] bytes) throws java.io.IOException {
+        byte[] b = new byte[16384];
+        int at = 0;
+        for (int n; (n = in.read(b)) >= 0; ) {
+            for (int i = 0; i < n; i++, at++) if (at >= bytes.length || b[i] != bytes[at]) return -Math.max(1, at);
+        }
+        return at == 0 || at == bytes.length ? at : -at;
     }
 
     /** How many backups from before a damage are kept at most (the newest damages'). */
