@@ -1,6 +1,6 @@
 """check_layout.py UI.xml PACKAGE
 Fails (exit 1) when two visible texts of the app overlap, a button lies over a text or another button, a text sticks out of
-the screen, or the dump cannot be read (nothing was checked then)."""
+the screen, buttons of one row stand at different heights (the lower one is then cut off by its row), or the dump cannot be read (nothing was checked then)."""
 import re, sys, xml.etree.ElementTree as ET
 
 
@@ -68,6 +68,15 @@ def main():
             told.add((i, j))
             print(f"  BUTTON OVER: '{name(n)}' {a}  with  '{name(m)}' {b}")
             bad += 1
+    # two chips side by side in one row (the chosen one cannot be tapped), the one at its top, the other lower and down to its very end: not centred, cut off
+    for k, (i, n, a, around) in enumerate(texts):
+        for j, m, b, about in texts[k + 1:]:
+            if not around or around != about or 'true' not in (n.get('clickable'), m.get('clickable')) or min(a[2], b[2]) - max(a[0], b[0]) > 3 or min(a[3], b[3]) - max(a[1], b[1]) <= 3:
+                continue
+            row, up, low = nodes[around[-1]][1], min(a, b, key=lambda r: r[1]), max(a, b, key=lambda r: r[1])
+            if row and low[1] - up[1] > 3 and up[1] == row[1] and low[3] == row[3] and abs(low[1] + low[3] - up[1] - up[3]) > 6:
+                print(f"  NOT IN LINE: '{name(n)}' {a}  with  '{name(m)}' {b}")
+                bad += 1
     return 1 if bad else 0
 
 

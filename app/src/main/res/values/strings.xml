@@ -284,7 +284,7 @@
     <string name="offline_failed_detail">Details: %1$s</string>
     <string name="offline_wifi">Download on Wi-Fi only</string>
     <string name="offline_wifi_hint">The models are about 60 MB.</string>
-    <string name="offline_tip">With offline translation on the phone, words like this are translated without internet too.</string>
+    <string name="offline_tip">With offline translation on the phone, words and sentences are translated without internet too.</string>
     <string name="offline_set_up">Set up offline translation</string>
     <string name="stays_on_phone">This text stays on your phone: it was translated offline before.</string>
     <string name="stays_on_phone_hint">Offline translation is not ready now, so there is no translation to show. The text is sent only if you ask for it.</string>

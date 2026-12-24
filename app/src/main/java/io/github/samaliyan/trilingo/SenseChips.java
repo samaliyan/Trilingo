@@ -40,6 +40,7 @@ final class SenseChips {
         HorizontalScrollView hs = new HorizontalScrollView(a);
         hs.setHorizontalScrollBarEnabled(false);
         LinearLayout row = new LinearLayout(a);
+        row.setBaselineAligned(false);                 // a chip of two lines beside one of one: both whole, of one height
         for (Map.Entry<String, Senses.Option> chip : chips.entrySet()) {
             Senses.Option o = chip.getValue();
             String label = text(l, o, chip.getKey(), langs);
@@ -62,7 +63,7 @@ final class SenseChips {
             c.setContentDescription(a.getString(on ? R.string.meaning_chosen_desc : R.string.meaning_choose_desc, label));
             c.setSelected(on);
             if (!on) c.setOnClickListener(v -> choice.choose(o, c));
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.MATCH_PARENT);
             lp.rightMargin = ui.dp(8);
             row.addView(c, lp);
         }
