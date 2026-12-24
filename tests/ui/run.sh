@@ -325,6 +325,18 @@ seed_saved() {
   back; [ -n "$(nfind "Search saved words")" ] && back
   open_app
 }
+# voice_lost: Google's own voice engine on the test machine lost its German voice: it downloads it twice at once, and the second
+# installation may delete the files of the first (its log: app_voices…/pipeline, No such file). Only with that proof its data
+# is cleared, so that it gets the voice anew, and the step is done again; any other failure of the voice stays a failure.
+VOICE_LOST=0
+voice_lost() {
+  local n
+  [ -n "$(nfind "voice stopped" "^The phone's voice stopped working$")" ] || return 1
+  n=$(grep -c "FileNotFoundException.*com.google.android.tts/app_voices" "$OUT/logcat_live.txt" 2>/dev/null)
+  [ "${n:-0}" -gt "$VOICE_LOST" ] || return 1
+  VOICE_LOST=$n; log "(the test machine's voice engine lost its German voice: its data is cleared, the step is done again)"
+  tap_any "Close" "CLOSE"; adb shell pm clear com.google.android.tts > /dev/null; adb shell am force-stop "$PKG"; sleep 2
+}
 seed_lookup() { open_app; type_text "$1"; wait_result 25; keyboard_up 1 && back; }
 # seed_recent: the words of Recent the part "recent" looks for (house and the misspelt hous, fernsehen, Gift)
 seed_recent() {
@@ -1363,11 +1375,14 @@ wait_for "your texts" "^Your texts$" 5
 back
 
 # 3z10d. Shadowing (1.70): a sentence to say after the voice; the text can be hidden; on to the next
-open_app
-back
-tab Practice
-scroll_to "Shadowing" "^Shadowing$"
-tap "Shadowing" "^Shadowing$"
+for k in 1 2 3; do
+  open_app
+  back
+  tab Practice
+  scroll_to "Shadowing" "^Shadowing$"
+  tap "Shadowing" "^Shadowing$"
+  sleep 6; voice_lost || break
+done
 wait_for "shadow task" "^Listen, then say the sentence just like the voice.*" 15
 expect "say or note" "^(Say it|Speech recognition is not available.*)$"
 expect "1 of 8" "^1 of [0-9]+$"
@@ -1684,14 +1699,17 @@ if [ -n "$p" ]; then adb shell input tap $p; wait_for "the letter is back" ".*Jo
 else log "(the Undo bar was gone before it was found)"; fi
 shot 03z14g2_letter_kept 0.5
 back
-scroll_top
-scroll_to "Plurals" "^Plurals$"
-tap "Plurals" "^Plurals$"
-wait_for "plural task" "^Write the plural:$" 20
-shot 03z14h_plurals 1
-expect "the letter keys, capital at the start of a noun" "^Capital letter Ä$"
-tap "Show" "^Show$"
-sleep 1
+for k in 1 2 3; do
+  scroll_top
+  scroll_to "Plurals" "^Plurals$"
+  tap "Plurals" "^Plurals$"
+  wait_for "plural task" "^Write the plural:$" 20
+  shot 03z14h_plurals 1
+  expect "the letter keys, capital at the start of a noun" "^Capital letter Ä$"
+  tap "Show" "^Show$"
+  sleep 3; voice_lost || break
+  open_app; back; tab Practice
+done
 expect "shown: not quite" "^Not quite\.$"
 expect "plural shown" "^die .+$"
 expect "next noun" "^Next$"
