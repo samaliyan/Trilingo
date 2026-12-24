@@ -1862,6 +1862,14 @@ else
   wait_for "castle in English" "(?i)^(the )?castle$" 25
 fi
 shot 03z15h_schloss_lock 1
+# 2.12: saved with the meaning chosen: the card has no word of the other one
+tap "Save word" "^Save word$"; expect "Schloss saved" "^Remove from saved words$"
+tab Me; tap "Saved words"; sleep 1.5
+expect "Schloss in Saved words" "^(das )?Schloss$"
+expect "the meaning chosen on its card" "(قفل|قلعه)"
+expect_not "castle and lock on one card" "(?s)(قفل.*قلعه|قلعه.*قفل)"
+shot 03z15i_schloss_card 0.5
+back
 # 1.67: when the meaning comes first, the meanings (written in Persian, the translation) wait behind
 # "Show translation" with it; a meaning chosen then keeps the translation shown
 meaning_first on
@@ -2499,6 +2507,10 @@ sleep 3
 shot 26d_backup_picker 0.5
 if tap_any "SAVE" "Save" > /dev/null; then
   sleep 2
+  # 2.12: a card as 2.11 saved it (Schloss as a lock, with the castle's words) and one the learner wrote are put into the file
+  F=$(adb shell 'ls -t /sdcard/Download/trilingo-backup-*.json' 2>/dev/null | tr -d '\r' | head -1); OLD_CARD=""
+  if [ -n "$F" ] && adb pull "$F" "$OUT/.backup.json" > /dev/null 2>&1 && python3 old_cards.py "$OUT/.backup.json" \
+      && adb shell "cat > '$F'" < "$OUT/.backup.json"; then OLD_CARD=1; else log "(the backup file cannot be changed here: the old cards are not checked)"; fi
   scroll_to "Restore a backup"
   tap "Restore a backup"
   sleep 3
@@ -2511,6 +2523,16 @@ if tap_any "SAVE" "Save" > /dev/null; then
     log "ok: backup saved and restored"
     # a restore only adds: the style and theme chosen on this phone stay (the app is still dark here)
     shot 26g_after_restore 0.5
+    if [ -n "$OLD_CARD" ]; then
+      open_app; back; tab Me; tap "Saved words"; sleep 2
+      scroll_down_to "the old card" "^(das )?Schloss$"
+      expect "the card of the lock" "(?s)lock.*قفل"
+      expect_not "the castle on it" "(?s)(castle|قلعه)"
+      scroll_top; scroll_down_to "the learner's card" "^(die )?Bank$"
+      expect "the learner's own text stays" "(?s)bench, bank.*my own"
+      shot 26h_old_cards 0.5
+      back
+    fi
   else
     log "restore: the backup file is not listed in this emulator's picker — restore not driven (the backup itself was saved)"
     back

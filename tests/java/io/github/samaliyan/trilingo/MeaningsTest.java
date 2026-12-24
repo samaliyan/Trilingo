@@ -47,6 +47,7 @@ public final class MeaningsTest {
         answers();
         openedWith();
         split();
+        cards();
         chips();
         groups();
         System.out.println(checks + " checks, " + failures + " failures");
@@ -253,6 +254,88 @@ public final class MeaningsTest {
                     for (Lookup.Sense t : x.others) ok(!t.terms.contains(r.text), key + " as " + o.label + ": its word is not apart");
                 }
             }
+        }
+    }
+
+    /** A card saved with a meaning chosen has words of that meaning only, and so do the cards of before 2.12. */
+    static void cards() throws IOException {
+        java.util.function.Function<Lookup, List<Senses.Option>> before = Notebook.meanings;
+        Lookup shoulder = new Lookup("شانه", Lang.FA, Arrays.asList(new Lookup.Result(Lang.EN, "shoulder",
+                Arrays.asList(sense("noun", "shoulder", "comb", "heckle", "scapula"))), new Lookup.Result(Lang.DE, "Schulter", Arrays.asList(sense("noun", "Schulter", "Kamm")))),
+                Services.NAMES[0], 1, "", "");
+        Lookup comb = choose(shoulder, options(shoulder).get(1));
+        Notebook.meanings = null;
+        String old = Notebook.summary(comb);
+        eq("comb, shoulder, heckle\nKamm, Schulter", old, "until 2.11");
+        try {
+            Notebook.meanings = MeaningsTest::options;
+            String now = Notebook.summary(comb);
+            eq("comb, heckle, scapula\nKamm", now, "comb: no word for shoulder on the card");
+            eq("shoulder, comb, heckle\nSchulter, Kamm", Notebook.summary(shoulder), "nothing chosen: every meaning, as before");
+            // chosen again on the page: the card follows, back and forth
+            java.io.File dir = Files.createTempDirectory("cards").toFile();
+            Notebook nb = new Notebook(new java.io.File(dir, "nb.json"));
+            nb.savePage(SaveAs.own(comb, x -> x), "", 1);
+            eq(now, nb.get(Lang.FA, "شانه").back, "saved from the page");
+            Lookup back = choose(comb, options(comb).get(0));
+            eq(true, nb.choose(Lang.FA, "شانه", now, Notebook.summary(back)), "the other meaning chosen");
+            ok(!nb.get(Lang.FA, "شانه").back.contains("comb"), "shoulder: no comb, " + nb.get(Lang.FA, "شانه").back);
+
+            // cards of an older version: known from Recent, by the dictionary, or left alone
+            java.util.function.Function<CardMeanings.Said, Lookup> dict = c -> lookup(c.lang, c.word);
+            nb.get(Lang.FA, "شانه").back = old;
+            nb.get(Lang.FA, "شانه").reps = 7;
+            nb.save(Lang.FA, "در", "door, in, at\nTür, in, an", "", 2);                  // the learner's own words
+            nb.save(Lang.FA, "شیر", "milk, lion\nMilch, Löwe", "", 3).paged = true;       // the first meaning: maybe none was chosen
+            List<CardMeanings.Said> found = CardMeanings.find(CardMeanings.of(nb), Arrays.asList(comb), Notebook.meanings, dict);
+            eq(1, found.size(), "one card has words of another meaning");
+            eq(now, found.get(0).now, "as it is saved now (Recent)");
+            found = CardMeanings.find(CardMeanings.of(nb), new ArrayList<>(), Notebook.meanings, dict);
+            eq(1, found.size(), "without Recent too");
+            eq("comb, heckle\nKamm", found.get(0).now, "the words of the other meaning are gone");
+            eq(1, CardMeanings.apply(nb, found), "one card changed");
+            nb.save();
+            Notebook.Card c = nb.get(Lang.FA, "شانه");
+            eq("comb, heckle\nKamm 7 true", c.back + " " + c.reps + " " + c.saved, "its reviews stay");
+            eq("door, in, at\nTür, in, an", nb.get(Lang.FA, "در").back, "the learner's own text stays");
+            eq("milk, lion\nMilch, Löwe", nb.get(Lang.FA, "شیر").back, "not sure: stays");
+            eq(0, CardMeanings.find(CardMeanings.of(nb), Arrays.asList(comb), Notebook.meanings, dict).size(), "nothing left to do");
+            c.back = "comb";
+            eq(0, CardMeanings.apply(nb, found), "changed meanwhile: not touched");
+            // the star of a Persian word wrote it: not looked at
+            c.back = old;
+            c.star = Arrays.asList(old);
+            for (CardMeanings.Said x : CardMeanings.of(nb)) ok(!x.word.equals("شانه"), "the star's own lines");
+            // a card that already is the one meaning, or none of the word's
+            eq(null, CardMeanings.without("hairdo\nFrisur", lookup(Lang.FA, "شانه"), options(shoulder)), "another text");
+
+            // every word with several meanings: the words in front stay, those of the other meanings go
+            int cleaned = 0;
+            for (String key : Homographs.get().all()) {
+                Lookup l = lookup(Lang.of(key.substring(0, 2)), key.substring(3));
+                List<Senses.Option> all = options(l);
+                for (Senses.Option o : all) {
+                    Lookup ch = choose(l, o);
+                    String was = Notebook.summary(ch.results), own = Notebook.summary(ch);
+                    String got = CardMeanings.without(was, l, all);
+                    for (String text : got == null ? new String[]{own} : new String[]{own, got}) {
+                        String[] a = was.split("\n"), b = text.split("\n");
+                        eq(a.length, b.length, key + " as " + o.label + ": a line for each language");
+                        for (int i = 0; i < Math.min(a.length, b.length); i++) {
+                            eq(a[i].split("[,،]")[0], b[i].split("[,،]")[0], key + " as " + o.label + ": its word in front");
+                            String[] ts = b[i].split("[,،] ");
+                            for (int k = 1; k < ts.length; k++) for (Senses.Option x : all) if (x != o)
+                                for (Lookup.Result r : ch.results) if (r.lang != l.source && r.text.equals(ts[0]))
+                                    ok(!Senses.says(x, r.lang, ts[k]) || Senses.says(o, r.lang, ts[k]), key + " as " + o.label + ": " + ts[k] + " is " + x.label);
+                        }
+                    }
+                    if (got != null && !got.equals(was)) cleaned++;
+                    if (o == all.get(0)) eq(true, got == null, key + ": the first meaning is left alone");
+                }
+            }
+            ok(cleaned > 50, "cards of an older version put right: " + cleaned);
+        } finally {
+            Notebook.meanings = before;
         }
     }
 

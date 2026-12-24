@@ -96,7 +96,7 @@ final class WordCards {
         if (recent == null) return rec;
         for (Lookup l : recent) {
             String w = Text.clean(l.query);
-            String back = Notebook.summary(l.shownIn(langs));
+            String back = Notebook.summary(Notebook.own(l, l.shownIn(langs)));
             if (w.isEmpty() || w.split(" ").length > 3 || back.isEmpty()) continue;
             Notebook.Card c = new Notebook.Card();
             c.lang = l.source;

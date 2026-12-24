@@ -193,6 +193,8 @@ final class Notebook {
     static volatile java.util.function.BiFunction<Lang, String, String> shown;
     /** The word lists, which tell two words with the same letters from two spellings of one ({@link #oneWord}); null until they are read. */
     static volatile Resolver lists;
+    /** The meanings a lookup's word has ({@link Lexicon#senses}), to know the words of the one chosen; null until the lists are read. */
+    static volatile java.util.function.Function<Lookup, List<Senses.Option>> meanings;
     private static final String[] TYPED = {""}, TYPED_EN = {"", "the "}, TYPED_DE = {"", "ein ", "eine ", "der ", "die ", "das "};
     private static final String[] MARKS = {"", "!", "?", ".", "؟"};
 
@@ -914,6 +916,13 @@ final class Notebook {
     }
 
     /** Saved words that still have no translation. */
+    /** The cards whose text no star of a Persian word wrote, for {@link CardMeanings}. */
+    List<Card> withoutStar() {
+        List<Card> out = new ArrayList<>();
+        for (Card c : cards.values()) if (c.star.isEmpty() && !c.back.trim().isEmpty()) out.add(c);
+        return out;
+    }
+
     /**
      * Saved sentences whose meaning is only the title of the lesson they were written in (as versions before 2.02
      * saved them): the title is taken away, so that they get their translation (Backfill). Returns how many.
@@ -1480,9 +1489,18 @@ final class Notebook {
         return n;
     }
 
-    /** "table · میز" — the translations of a lookup in one line, for the back of a card. */
+    /**
+     * "table · میز" — the translations of a lookup, for the back of a card: with a meaning chosen, only words of that one
+     * (comb chosen for شانه: no shoulder).
+     */
     static String summary(Lookup l) {
-        return summary(l.results);
+        return summary(own(l, l.results));
+    }
+
+    /** {@code results}, some of the translations of {@code l}, without the words of the meanings that were not chosen. */
+    static List<Lookup.Result> own(Lookup l, List<Lookup.Result> results) {
+        java.util.function.Function<Lookup, List<Senses.Option>> of = meanings;
+        return l.sense.isEmpty() || of == null ? results : Senses.own(l, results, of.apply(l));
     }
 
     /** As above, of some of a lookup's translations. */

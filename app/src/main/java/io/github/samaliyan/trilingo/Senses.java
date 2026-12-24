@@ -531,6 +531,13 @@ final class Senses {
         return out;
     }
 
+    /** {@code results} of {@code l} with the words of the meaning chosen only. */
+    static List<Lookup.Result> own(Lookup l, List<Lookup.Result> results, List<Option> options) {
+        List<Lookup.Result> out = new ArrayList<>();
+        for (Lookup.Result r : results) out.add(new Lookup.Result(r.lang, r.text, split(l, r, options).own));
+        return out;
+    }
+
     /** The words of the meanings not chosen, of {@code r} and of the dictionary's answer {@code own} (may be null) in its language. */
     static List<Lookup.Sense> apart(Lookup l, Lookup.Result r, List<Option> options, Lookup own) {
         List<Lookup.Sense> out = new ArrayList<>(split(l, r, options).others);
@@ -540,7 +547,7 @@ final class Senses {
     }
 
     /** Whether {@code word} is the word of {@code o} in the language {@code l}. */
-    private static boolean says(Option o, Lang l, String word) {
+    static boolean says(Option o, Lang l, String word) {
         return o.names(l, word) || o.lang == l && Homographs.same(word, o.label);
     }
 

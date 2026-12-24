@@ -109,6 +109,7 @@ final class Lexicon {
                     resolver = r;
                     Notebook.shown = (l, w) -> r.bare(w, l);
                     Notebook.lists = r;
+                    Notebook.meanings = Lexicon::senses;
                     Polish.persianWords = fa;
                     Engine.polish = new Polish(enDict, deDict, en, de, nouns);
                     OtherWord.english = enDict;

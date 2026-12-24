@@ -509,6 +509,7 @@ public final class SettingsActivity extends Activity {
                         });
                     }, "restore-flush").start();
                     Backfill.formerGerman(this);        // cards of an older version
+                    Lexicon.load(app, () -> Net.MAIN.post(() -> Backfill.cardMeanings(app, true)));
                     Reminder.schedule(this);            // a reminder time from the backup is set at once
                     // Android 13+: the restored reminder needs notifications, asked as when it is set in Learn
                     if (store.reminder() >= 0 && android.os.Build.VERSION.SDK_INT >= 33

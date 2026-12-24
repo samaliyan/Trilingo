@@ -31,7 +31,7 @@ final class Store {
     /** The learning profile: the language being learned (German or English). */
     private static final String K_LEARNING = "learning";
 
-    private static final String K_HAPTICS = "haptics", K_ONBOARDED = "onboarded", K_INTRO_PENDING = "introPending", K_GERMAN_SEEN = "germanSeen", K_LAST_TEXT = "lastText", K_BUBBLE = "bubble";
+    private static final String K_HAPTICS = "haptics", K_ONBOARDED = "onboarded", K_INTRO_PENDING = "introPending", K_GERMAN_SEEN = "germanSeen", K_CARDS_MEANT = "cardsMeant", K_LAST_TEXT = "lastText", K_BUBBLE = "bubble";
     private static final String K_SORT = "notebookSort", K_MY_LEVEL = "myLevel", K_START_LEVEL = "startLevel", K_DICTATION = "dictationLang";
     /** "My class" ({@link ClassActivity}): the Lektion opened last (0: none yet), and whether Home shows its card. */
     private static final String K_CLASS_LEKTION = "classLektion", K_CLASS_CARD = "classCard", K_CLASS_CAN = "classCan",
@@ -60,7 +60,7 @@ final class Store {
      */
     static final String K_DAILY_PREV = "dailyPrev", K_DAILY_SHOWN = "dailyShown", K_DAILY_OPEN = "dailyOpen";
     private static final String AUTO_FILE = "autobackup";
-    private static final java.util.Set<String> LOCAL = new java.util.HashSet<>(java.util.Arrays.asList(K_LAST_UPD, K_INTRO_PENDING, K_GERMAN_SEEN, K_LAST_TEXT + "de", K_LAST_TEXT + "en", K_UPD_SKIPPED, K_UPD_LATER, K_UPD_LATER_AT, K_BUBBLE, K_HISTORY_CODE, K_STALE, K_ON_PHONE, "weekReported", "weekGoalPrev", "weekGoalSince", K_DAILY_PICTURE, K_DAILY_WORD,
+    private static final java.util.Set<String> LOCAL = new java.util.HashSet<>(java.util.Arrays.asList(K_LAST_UPD, K_INTRO_PENDING, K_GERMAN_SEEN, K_CARDS_MEANT, K_LAST_TEXT + "de", K_LAST_TEXT + "en", K_UPD_SKIPPED, K_UPD_LATER, K_UPD_LATER_AT, K_BUBBLE, K_HISTORY_CODE, K_STALE, K_ON_PHONE, "weekReported", "weekGoalPrev", "weekGoalSince", K_DAILY_PICTURE, K_DAILY_WORD,
             K_DAILY_PREV, K_DAILY_SHOWN, K_DAILY_OPEN, K_AUTO, K_AUTO_TREE, K_AUTO_LAST, K_AUTO_HASH, K_AUTO_FAILED, K_AUTO_TOLD, K_AUTO_CHECKED, K_AUTO_KEPT, K_AUTO_LAST_NAME));
 
     private static History history;
@@ -455,6 +455,15 @@ final class Store {
 
     void setGermanSeen(int texts) {
         p.edit().putInt(K_GERMAN_SEEN, texts).apply();
+    }
+
+    /** Whether the cards of before 2.12 were looked through for words of other meanings ({@link CardMeanings}). */
+    boolean cardsMeant() {
+        return p.getBoolean(K_CARDS_MEANT, false);
+    }
+
+    void setCardsMeant() {
+        p.edit().putBoolean(K_CARDS_MEANT, true).apply();
     }
 
     /** True before the app has saved any setting (a new install). */

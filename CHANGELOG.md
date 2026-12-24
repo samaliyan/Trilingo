@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.12 — 2026-12-24
+
+**Saved words**
+- **A card has only the meaning you chose.** شانه saved as **comb** no longer says "comb, shoulder" on its card, in Review, in the list and in the widgets. The same for all words with several meanings.
+- **Your cards from before are put right too**, once after the update and after restoring a backup. Reviews, folders and examples stay. A meaning you wrote yourself is never changed, and a card where it is not sure which meaning you chose stays as it is.
+
 ## 2.11 — 2026-12-24
 
 **Clearer**

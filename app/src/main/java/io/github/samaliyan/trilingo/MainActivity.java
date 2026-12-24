@@ -327,6 +327,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             // a lookup kept from before under a wrong language ("put on" as German) is not shown again
             history.dropMisdetected(Lexicon.words(Lang.EN), Lexicon.words(Lang.DE));
             Backfill.ownSentences(this);
+            Backfill.cardMeanings(this, false);
             // the home page drawn before the lists were there (opened from the widget or the tile, the app not
             // yet running) is drawn again with what needs them: the word of the day, the recent words' levels
             if (shown == null && Text.clean(input.getText().toString()).isEmpty()) showRecent();
@@ -4066,6 +4067,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             if (main == null || Lang.rank(r.lang, l.source, store.learning(), store.explainLang())
                     < Lang.rank(main.lang, l.source, store.learning(), store.explainLang())) main = r;
         if (main == null) main = l.results.get(0);
+        main = Notebook.own(l, java.util.Collections.singletonList(main)).get(0);          // (the meaning chosen alone)
         final CharSequence said = android.text.TextUtils.concat(Ui.in(l.source, name), ". ", Ui.in(main.lang, Text.clean(main.summary(2))));
         s.setText(Text.clean(main.summary(2)));
         Ui.bidi(s);

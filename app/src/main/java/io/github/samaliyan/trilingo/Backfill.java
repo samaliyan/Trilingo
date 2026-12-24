@@ -86,6 +86,28 @@ final class Backfill {
         }, "former-german").start());
     }
 
+    /**
+     * Cards saved before 2.12 with a meaning chosen on the page lose the words of the other meanings
+     * ({@link CardMeanings}): looked through once, and again after a restore ({@code again}). On the main thread, once the
+     * lists are read; the looking is done away from it.
+     */
+    static void cardMeanings(Context context, boolean again) {
+        Context app = context.getApplicationContext();
+        Store store = new Store(app);
+        if (!again && store.cardsMeant() || Notebook.meanings == null) return;
+        Notebook nb = Store.notebook(app);
+        List<CardMeanings.Said> cards = CardMeanings.of(nb);
+        List<Lookup> recent = new ArrayList<>(Store.history(app).items());
+        new Thread(() -> {
+            List<CardMeanings.Said> found = CardMeanings.find(cards, recent, Notebook.meanings,
+                    c -> Lexicon.dictionary(c.word, c.lang, true, 0));
+            Net.MAIN.post(() -> {
+                CardMeanings.apply(nb, found);
+                store.setCardsMeant();
+            });
+        }, "card-meanings").start();
+    }
+
     /** Call on the main thread (the notebook lives there). */
     static synchronized void start(Context context) {
         // words saved while a run is going are taken by another run right after it
