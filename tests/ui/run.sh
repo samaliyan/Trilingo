@@ -1863,7 +1863,9 @@ else
 fi
 shot 03z15h_schloss_lock 1
 # 2.12: saved with the meaning chosen: the card has no word of the other one
-tap "Save word" "^Save word$"; expect "Schloss saved" "^Remove from saved words$"
+tap "Save word" "^Save word$"; sleep 1
+p=$(nfind "Without a folder" "^Without a folder$"); [ -n "$p" ] && { adb shell input tap $p; sleep 1; }     # (asked when there are folders)
+expect "Schloss saved" "^Remove from saved words$"
 tab Me; tap "Saved words"; sleep 1.5
 expect "Schloss in Saved words" "^(das )?Schloss$"
 expect "the meaning chosen on its card" "(قفل|قلعه)"
@@ -2483,8 +2485,12 @@ if scroll_to "Translate without internet" "^Translate without internet$" quiet; 
         adb shell "am start -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT 'Ich habe morgen einen Termin.' -n $PKG/.MainActivity" > /dev/null; sleep 8
         scroll_to "the shared text stays on the phone too" "$STAYS" && log "ok: the shared text stays on the phone too"
         shot 26c4_stays_shared 0.5
-        tap "translate it online" "$STAYS"; sleep 10
+        # (the service may be slow on a test machine: up to 45 s; a screenshot of what stands there says why not)
+        tap "translate it online" "$STAYS"
+        for i in $(seq 1 15); do sleep 3; [ -z "$(nfind "stays" "$STAYS")" ] && break; done
+        [ -n "$(nfind "stays" "$STAYS")" ] && shot 26c5_not_online 0.5
         expect_not "the line after it was asked for" "$STAYS"
+        scroll_top; expect "its translation" "(?i)(appointment|meeting)"
       else
         log "the sentence was not translated on this emulator — not checked that it stays on the phone"
       fi
