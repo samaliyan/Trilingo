@@ -717,7 +717,8 @@ public class DataSafetyTest {
         eq(1, c.items().size(), "the short one is there");
         // a full list
         Library d = new Library(temp("lib-book4"));
-        for (int i = 0; i < Library.MAX_TEXTS; i++) d.add("T" + i, "", Lang.DE, "Text " + i, T0 + i);
+        // (other times than b's texts: two of the same millisecond may get the same id, one time in 1296)
+        for (int i = 0; i < Library.MAX_TEXTS; i++) d.add("T" + i, "", Lang.DE, "Text " + i, T0 + 1000 + i);
         left.clear();
         d.merge(b.toJson(Reading.MAX_CHARS, 8_000_000), left);
         eq(2, left.size(), "no room in the list: told");
