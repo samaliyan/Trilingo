@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.14 — 2026-12-24
+
+**Clearer**
+- **"Which meaning?" for plurals too.** Geschäfte is the plural of Geschäft: now you can choose between shops (مغازه‌ها) and deals (معامله‌ها), as with the singular. This works for more than 300 German plurals like Schlösser, Stimmen and Karten, and for more than 350 English ones like springs, banks and dates.
+- **Only meanings the plural really has.** Geschichten are stories, not history. Banken are banks and Bänke are benches.
+- **Both translations are of the same meaning.** When the service gave معاملات in Persian and "shops" in English, the page now shows the more usual meaning in both.
+
 ## 2.13 — 2026-12-24
 
 **Clearer**

@@ -204,7 +204,9 @@ final class Lexicon {
         if (Resolver.NUMBER.equals(l.service)) return java.util.Collections.emptyList();
         Phrasal ph = phrasal;
         String several = ph == null || l.source != Lang.EN ? null : ph.meaning(Text.clean(l.query).toLowerCase(java.util.Locale.ROOT));
-        return Senses.offered(l, several, dict(l.source), dict(Lang.EN), dict(Lang.DE), words(Lang.DE));
+        List<Senses.Option> out = Senses.offered(l, several, dict(l.source), dict(Lang.EN), dict(Lang.DE), words(Lang.DE));
+        // a noun looked up in its plural (Geschäfte, springs): its meanings in the plural
+        return out.isEmpty() ? PluralMeanings.of(l, nouns, dict(Lang.DE), dict(Lang.EN)) : out;
     }
 
     /**

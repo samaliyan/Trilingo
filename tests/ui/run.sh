@@ -1894,6 +1894,21 @@ expect_not "castle and lock on one card" "(?s)(قفل.*قلعه|قلعه.*قفل
 expect_not "castle and lock on one card, in English" "(?i)(lock.*(castle|chateau|palace|manor)|(castle|chateau|palace|manor).*lock)"
 shot 03z15i_schloss_card 0.5
 back
+# 2.14: a noun in its plural has the meanings of its singular, in the plural: Geschäfte is shops and deals. A chip needs no
+# service: both words stand there at once
+# (shared to the app: "input text" types no ä)
+adb shell "am start -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT 'Geschäfte' -n $PKG/.MainActivity" > /dev/null; sleep 3
+wait_result 25
+if keyboard_up 1; then back; fi
+expect "the plural and its singular" "(?s).*Geschäfte.*Geschäft.*"
+scroll_to "meanings of a plural" "^Which meaning\?$"
+expect "shops among them" "^مغازه.{0,2}ها$"
+expect "deals among them" "^معامل.*"
+shot 03z15j_plural_meanings 0.5
+if [ -n "$(nfind "shops" "^Show the meaning مغازه.*$")" ]; then tap "shops" "^Show the meaning مغازه.*$"; sleep 2; fi
+scroll_top
+wait_for "shops in English" "(?i)^(shops|stores)$" 10
+shot 03z15k_plural_chosen 0.5
 # 1.67: when the meaning comes first, the meanings (written in Persian, the translation) wait behind
 # "Show translation" with it; a meaning chosen then keeps the translation shown
 meaning_first on

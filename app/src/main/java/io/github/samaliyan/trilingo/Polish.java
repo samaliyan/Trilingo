@@ -125,7 +125,7 @@ final class Polish {
             }
         }
         Lookup done = changed ? new Lookup(l.query, l.source, out, l.service, l.time, l.suggestion, l.baseForm, l.sense) : l;
-        return Homographs.agree(ofTheWord(pair(sameKind(done), given)));
+        return PluralMeanings.agree(Homographs.agree(ofTheWord(pair(sameKind(done), given))), nouns, deDict, enDict);
     }
 
     /**

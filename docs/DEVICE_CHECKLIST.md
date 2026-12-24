@@ -46,6 +46,8 @@ Before you start, make a backup on the phone with the **previous** release: Sett
       and Review keeps the card's place. A meaning you wrote yourself stays. The card has no word of the other meanings.
 - [ ] Look up Schloss online and choose قفل: beside lock stand no chateau, manor or castle, on the page and in the small
       window; "Other words" on the page shows them.
+- [ ] Look up Geschäfte: "Which meaning?" has مغازه‌ها and the word for deals; tap each, also in airplane mode. Banken and
+      Bänke have no choice. springs (English) has بهارها, چشمه‌ها and فنرها; "matches" as a verb (he matches) has none.
 - [ ] Recent: scroll far down, open a word, go Back: the list is where it was. Search in it; "Show more" goes on past
       100 words.
 - [ ] Write a sentence in the text field: the keyboard offers words from the second word on, also a floating keyboard
