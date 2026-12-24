@@ -1900,15 +1900,33 @@ back
 adb shell "am start -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT 'Geschäfte' -n $PKG/.MainActivity" > /dev/null; sleep 3
 wait_result 25
 if keyboard_up 1; then back; fi
-expect "the plural and its singular" "(?s).*Geschäfte.*Geschäft.*"
-scroll_to "meanings of a plural" "^Which meaning\?$"
-expect "shops among them" "^مغازه.{0,2}ها$"
-expect "deals among them" "^معامل.*"
-shot 03z15j_plural_meanings 0.5
-if [ -n "$(nfind "shops" "^Show the meaning مغازه.*$")" ]; then tap "shops" "^Show the meaning مغازه.*$"; sleep 2; fi
-scroll_top
-wait_for "shops in English" "(?i)^(shops|stores)$" 10
-shot 03z15k_plural_chosen 0.5
+# (no answer from the service: the page says so and shows the singular; asked again, for the plural's own answer)
+for i in 1 2 3; do
+  [ -n "$(nfind "no answer" "(?s)^The translation service (did not answer|asks for a short break).*")" ] || break
+  log "the service did not answer for the plural: asked again ($i)"; sleep 35
+  tap "the plural again" "^Search instead for Geschäfte$"; sleep 5
+done
+if [ -n "$(nfind "no answer" "(?s)^The translation service (did not answer|asks for a short break).*")" ]; then
+  expect "the singular, said to be a form" "^Geschäft$"
+  log "the service did not answer on this emulator — the plural's meanings not checked"
+else
+  expect "the plural and its singular" "(?s).*Geschäfte.*Geschäft.*"
+  scroll_to "meanings of a plural" "^Which meaning\?$"
+  expect "shops among them" "^مغازه.{0,2}ها$"
+  expect "deals among them" "^معامل.*"
+  shot 03z15j_plural_meanings 0.5
+  # the meaning not shown is tapped, then the other one: each shows its own English
+  if [ -n "$(nfind "deals" "^Show the meaning معامل.*$")" ]; then
+    tap "deals" "^Show the meaning معامل.*$"; sleep 2; scroll_top
+    wait_for "deals in English" "(?i)^deals$" 10
+    expect_not "shops with the deals" "(?i)^(.*, )?(shops?|stores?)(,.*)?$"
+    shot 03z15k_plural_chosen 0.5
+    scroll_to "shops to choose" "^Show the meaning مغازه.*$"
+  fi
+  tap "shops" "^Show the meaning مغازه.*$"; sleep 2; scroll_top
+  wait_for "shops in English" "(?i)^(shops|stores)$" 10
+  shot 03z15k2_plural_other 0.5
+fi
 # 1.67: when the meaning comes first, the meanings (written in Persian, the translation) wait behind
 # "Show translation" with it; a meaning chosen then keeps the translation shown
 meaning_first on
