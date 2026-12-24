@@ -1904,10 +1904,12 @@ if keyboard_up 1; then back; fi
 for i in 1 2 3; do
   [ -n "$(nfind "no answer" "(?s)^The translation service (did not answer|asks for a short break).*")" ] || break
   log "the service did not answer for the plural: asked again ($i)"; sleep 35
-  tap "the plural again" "^Search instead for Geschäfte$"; sleep 5
+  # (first the page of the singular with this link; asked so, a page with "Try again" when it is refused once more)
+  if [ -n "$(nfind "Try again" "^Try again$")" ]; then tap "Try again" "^Try again$"; else tap "the plural again" "^Search instead for Geschäfte$"; fi
+  sleep 5
 done
 if [ -n "$(nfind "no answer" "(?s)^The translation service (did not answer|asks for a short break).*")" ]; then
-  expect "the singular, said to be a form" "^Geschäft$"
+  expect "the singular or another try offered" "^(Geschäft|Try again)$"
   log "the service did not answer on this emulator — the plural's meanings not checked"
 else
   expect "the plural and its singular" "(?s).*Geschäfte.*Geschäft.*"
