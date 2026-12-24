@@ -500,13 +500,52 @@ final class Senses {
         final List<Lookup.Sense> own = new ArrayList<>(), others = new ArrayList<>();
     }
 
+    /** The meaning chosen for {@code l}, one of {@code options}; null: none was, or there is no choice. */
+    private static Option chosen(Lookup l, List<Option> options) {
+        if (!l.sense.isEmpty() && options.size() > 1) for (Option o : options) if (shown(l, o)) return o;
+        return null;
+    }
+
+    /** The dictionaries, to know which meaning a word of a service's answer belongs to; null until they are read. */
+    static volatile Lex pairs;
+
+    /**
+     * Whether the dictionaries give {@code word}, in the language {@code of}, and the word of the meaning {@code o} in another
+     * one as translations of each other (padlock · قفل). The language of {@code l} says nothing: all words are translations of
+     * the word looked up.
+     */
+    static boolean paired(Option o, Lookup l, Lang of, String word) {
+        Lex lex = pairs;
+        if (lex == null) return false;
+        for (Lang to : Lang.values()) {
+            if (to == of || to == l.source) continue;
+            List<String> its = new ArrayList<>(o.also.getOrDefault(to, java.util.Collections.emptyList()));
+            if (o.known.get(to) != null) its.add(o.known.get(to));
+            if (o.lang == to) its.add(o.label);
+            for (String w : its) {
+                if (w.isEmpty()) continue;
+                for (String t : lex.of(of, word, to)) if (alike(t, w)) return true;
+                for (String t : lex.of(to, w, of)) if (alike(t, word)) return true;
+            }
+        }
+        return false;
+    }
+
+    private static boolean alike(String a, String b) {
+        return Homographs.same(a, b) || Text.hasPersian(a) && Notebook.plain(a).equals(Notebook.plain(b));
+    }
+
+    /**
+     * Whether a card with the meaning {@code o} chosen may have {@code word} beside its translation: only when it is known to be
+     * a word of this meaning. Without the dictionaries, every word that is not known to be another's.
+     */
+    static boolean sure(Option o, Lookup l, Lang of, String word) {
+        return pairs == null || says(o, of, word) || paired(o, l, of, word);
+    }
+
     static Split split(Lookup l, Lookup.Result r, List<Option> options) {
         Split out = new Split();
-        Option chosen = null;
-        if (!l.sense.isEmpty() && options.size() > 1) for (Option o : options) if (shown(l, o)) {
-            chosen = o;
-            break;
-        }
+        Option chosen = chosen(l, options);
         boolean has = false;
         if (chosen != null && !chosen.kind.isEmpty()) for (Lookup.Sense s : r.senses) has |= chosen.kind.equalsIgnoreCase(s.pos);
         if (!has) {
@@ -522,7 +561,11 @@ final class Senses {
             List<String> own = new ArrayList<>(), others = new ArrayList<>();
             for (String t : s.terms) {
                 boolean other = false;
-                if (!says(chosen, r.lang, t)) for (Option o : options) other |= o != chosen && says(o, r.lang, t);
+                if (!says(chosen, r.lang, t) && !Homographs.same(t, r.text)) {
+                    for (Option o : options) other |= o != chosen && says(o, r.lang, t);
+                    // … or one the dictionaries know as another meaning's (chateau is قلعه: not Schloss as a lock)
+                    if (!other && !paired(chosen, l, r.lang, t)) for (Option o : options) other |= o != chosen && paired(o, l, r.lang, t);
+                }
                 (other ? others : own).add(t);
             }
             if (!own.isEmpty()) out.own.add(new Lookup.Sense(s.pos, own));
@@ -531,10 +574,20 @@ final class Senses {
         return out;
     }
 
-    /** {@code results} of {@code l} with the words of the meaning chosen only. */
+    /** {@code results} of {@code l} for a card: with a meaning chosen, only the words that are surely of that one. */
     static List<Lookup.Result> own(Lookup l, List<Lookup.Result> results, List<Option> options) {
+        Option chosen = chosen(l, options);
+        if (chosen == null) return results;
         List<Lookup.Result> out = new ArrayList<>();
-        for (Lookup.Result r : results) out.add(new Lookup.Result(r.lang, r.text, split(l, r, options).own));
+        for (Lookup.Result r : results) {
+            List<Lookup.Sense> senses = new ArrayList<>();
+            for (Lookup.Sense s : split(l, r, options).own) {
+                List<String> terms = new ArrayList<>();
+                for (String t : s.terms) if (Homographs.same(t, r.text) || sure(chosen, l, r.lang, t)) terms.add(t);
+                if (!terms.isEmpty()) senses.add(new Lookup.Sense(s.pos, terms));
+            }
+            out.add(new Lookup.Result(r.lang, r.text, senses));
+        }
         return out;
     }
 

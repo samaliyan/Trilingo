@@ -239,6 +239,14 @@ public final class MeaningsTest {
         }
 
         // no word is lost, whatever is chosen
+        whole();
+        Senses.pairs = Senses.lex(en, de);
+        whole();
+        Senses.pairs = null;
+    }
+
+    /** Every word of an answer is with the meaning chosen or with the others. */
+    static void whole() {
         for (String key : Homographs.get().all()) {
             Lookup l = lookup(Lang.of(key.substring(0, 2)), key.substring(3));
             for (Senses.Option o : options(l)) {
@@ -269,8 +277,19 @@ public final class MeaningsTest {
         eq("comb, shoulder, heckle\nKamm, Schulter", old, "until 2.11");
         try {
             Notebook.meanings = MeaningsTest::options;
+            eq("comb, heckle, scapula\nKamm", Notebook.summary(comb), "comb: no word for shoulder on the card");
+            // with the dictionaries only words that are surely of the meaning chosen (the shoulder blade is not)
+            Senses.pairs = Senses.lex(en, de);
             String now = Notebook.summary(comb);
-            eq("comb, heckle, scapula\nKamm", now, "comb: no word for shoulder on the card");
+            eq("comb\nKamm", now, "comb alone");
+            Lookup castle = new Lookup("Schloss", Lang.DE, Arrays.asList(new Lookup.Result(Lang.EN, "castle",
+                    Arrays.asList(sense("noun", "castle", "lock", "chateau", "manor"))), new Lookup.Result(Lang.FA, "قلعه", Arrays.asList(sense("noun", "قلعه", "قفل", "کاخ")))),
+                    Services.NAMES[0], 1, "", "");
+            for (Senses.Option o : options(castle)) if (o.label.equals("قفل")) {
+                Lookup lock = choose(castle, o);
+                eq("lock\nقفل", Notebook.summary(lock), "the lock: no chateau, no manor");
+                eq("noun: قلعه, کاخ", said(Senses.split(lock, lock.result(Lang.FA), options(castle)).others), "کاخ is a castle's word on the page too");
+            }
             eq("shoulder, comb, heckle\nSchulter, Kamm", Notebook.summary(shoulder), "nothing chosen: every meaning, as before");
             // chosen again on the page: the card follows, back and forth
             java.io.File dir = Files.createTempDirectory("cards").toFile();
@@ -292,11 +311,11 @@ public final class MeaningsTest {
             eq(now, found.get(0).now, "as it is saved now (Recent)");
             found = CardMeanings.find(CardMeanings.of(nb), new ArrayList<>(), Notebook.meanings, dict);
             eq(1, found.size(), "without Recent too");
-            eq("comb, heckle\nKamm", found.get(0).now, "the words of the other meaning are gone");
+            eq("comb\nKamm", found.get(0).now, "the words of the other meaning are gone");
             eq(1, CardMeanings.apply(nb, found), "one card changed");
             nb.save();
             Notebook.Card c = nb.get(Lang.FA, "شانه");
-            eq("comb, heckle\nKamm 7 true", c.back + " " + c.reps + " " + c.saved, "its reviews stay");
+            eq("comb\nKamm 7 true", c.back + " " + c.reps + " " + c.saved, "its reviews stay");
             eq("door, in, at\nTür, in, an", nb.get(Lang.FA, "در").back, "the learner's own text stays");
             eq("milk, lion\nMilch, Löwe", nb.get(Lang.FA, "شیر").back, "not sure: stays");
             eq(0, CardMeanings.find(CardMeanings.of(nb), Arrays.asList(comb), Notebook.meanings, dict).size(), "nothing left to do");
@@ -336,6 +355,7 @@ public final class MeaningsTest {
             ok(cleaned > 50, "cards of an older version put right: " + cleaned);
         } finally {
             Notebook.meanings = before;
+            Senses.pairs = null;
         }
     }
 

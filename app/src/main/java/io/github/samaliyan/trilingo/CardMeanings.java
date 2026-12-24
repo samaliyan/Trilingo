@@ -102,7 +102,7 @@ final class CardMeanings {
             if (out.length() > 0) out.append('\n');
             boolean first = true;
             for (String t : lines[i].split(comma)) {
-                if (!first && (other(others, t) || named(options, one, of, t))) continue;
+                if (!first && (other(others, t) || named(options, one, of, t) || !Senses.sure(one, d, of, t))) continue;
                 if (!first) out.append(comma);
                 out.append(t);
                 first = false;

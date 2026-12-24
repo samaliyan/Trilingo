@@ -1870,6 +1870,7 @@ tab Me; tap "Saved words"; sleep 1.5
 expect "Schloss in Saved words" "^(das )?Schloss$"
 expect "the meaning chosen on its card" "(قفل|قلعه)"
 expect_not "castle and lock on one card" "(?s)(قفل.*قلعه|قلعه.*قفل)"
+expect_not "castle and lock on one card, in English" "(?i)(lock.*(castle|chateau|palace|manor)|(castle|chateau|palace|manor).*lock)"
 shot 03z15i_schloss_card 0.5
 back
 # 1.67: when the meaning comes first, the meanings (written in Persian, the translation) wait behind
@@ -2293,6 +2294,10 @@ if [ -n "$(nfind "closest word" "$OFFLINE_GUESS")" ]; then
 elif [ -n "$(nfind "PERSIAN")" ]; then
   log "offline message test skipped: this emulator stayed online"
   net_on
+elif [ -n "$(nfind "another word" "^Search instead for quokka$")" ]; then
+  log "offline message test skipped: this emulator stayed online (the service took quokka for another word)"
+  net_on
+  tap "Search instead" "^Search instead for quokka$"
 elif [ -n "$(nfind "not a word" "^“quokka” is not a word we know$")" ]; then
   log "offline message test skipped: this emulator stayed online (the service gave no explanation of the word)"
   net_on
