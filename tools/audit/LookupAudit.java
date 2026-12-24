@@ -559,6 +559,10 @@ final class LookupAudit {
         @Override public void failed(Engine.Failure x, Resolver.Prepared prep) {
         }
 
+        @Override public void stillOnPhone(Engine.Failure x) {
+            // (only after "translate it online", which the audit never taps)
+        }
+
         @Override public void noWords(boolean digits) {
             rec.errors.add("no letters");
         }
