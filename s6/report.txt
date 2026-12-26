@@ -1,0 +1,89 @@
+[ui] API 34 · s6: import update
+[ui] shot 00_intro_1
+[ui] ok: sees 'Your languages'
+[ui] ok: no 'Skip'
+[ui] ok: no 'More below'
+[ui] ok: sees 'the language in Persian'
+[ui] ok: sees 'learning: German'
+[ui] ok: sees 'level A1'
+[ui] ok: sees 'what A1 means'
+[ui] ok: sees 'test for who is not sure'
+[ui] ok: sees 'explanations: Persian'
+[ui] ok: no 'Your languages'
+[ui] ok: sees 'Your languages'
+[ui] ok: sees 'what A2 means'
+[ui] shot 00_intro_2
+[ui] ok: sees 'Translate in a moment'
+[ui] ok: sees 'Skip'
+[ui] ok: sees 'what is sent'
+[ui] shot 00_intro_3
+[ui] ok: sees 'Keep what you learn'
+[ui] shot 00_intro_4
+[ui] ok: sees 'Learn from real texts'
+[ui] shot 01_first_start
+[ui] ok: keyboard down on first start
+[ui] ok: sees 'Learn tab'
+[ui] ok: sees 'Me tab'
+[ui] ok: keyboard up after a tap on the field
+[ui] ok: sees 'English · German · Persian'
+[ui] ok: sees 'Type a word'
+[ui] == part import
+[ui] (seed: Tisch saved, the folder Class)
+[ui] ok: sees 'a translation'
+[ui] ok: sees 'seed: Tisch saved'
+[ui] ok: sees 'import preview'
+[ui] ok: sees 'quoted meaning kept whole'
+[ui] ok: sees 'article kept'
+[ui] ok: sees 'language'
+[ui] ok: sees 'why a line is skipped'
+[ui] shot 15c_import_preview
+[ui] ok: sees 'imported, and how many'
+[ui] ok: sees 'the import can be undone'
+[ui] ok: sees 'imported word'
+[ui] shot 15c2_imported
+[ui] ok: sees 'writing tasks'
+[ui] ok: sees 'task'
+[ui] ok: no 'no model before a check'
+[ui] typed 'Hallo Karim, kannst du mir am Samstag helfen? Wir treffen uns um 9 Uhr.' but the field shows 'Hallo Karim, kannst du mir am Samstag helfen? Wir treffen uns um 9 U' — typing the rest
+[ui] ok: sees 'length'
+[ui] ok: sees 'a point found'
+[ui] ok: sees 'the sentence it was found in'
+[ui] ok: sees 'a point not found'
+[ui] ok: sees 'not done yet'
+[ui] ok: sees 'model text'
+[ui] shot 15d_writing
+[ui] ok: sees 'task list again'
+[ui] ok: sees 'task again'
+[ui] ok: sees 'draft kept'
+[ui] ok: sees 'conversation'
+[ui] ok: sees 'the conversation read'
+[ui] ok: sees 'conversation again'
+[ui] ok: sees 'Back asks'
+[ui] ok: sees 'summary'
+[ui] shot 15e_dialogue_summary
+[ui] ok: sees 'sounds or no voice'
+[ui] shot 15f_sounds_list
+[ui] ok: sees 'group'
+[ui] ok: sees 'question 1'
+[ui] ok: sees 'marked'
+[ui] shot 15f_sounds_answered
+[ui] ok: sees 'question 2'
+[ui] ok: sees 'marked'
+[ui] ok: sees 'question 3'
+[ui] ok: sees 'marked'
+[ui] ok: sees 'fourth question'
+[ui] ok: sees 'asked before the round is left'
+[ui] ok: no crash
+[ui] ok: never hung
+[ui] == part update
+[ui] old build installed
+[ui] ok: sees 'the first page of a new install'
+[ui] ok: no 'the introduction still open'
+[ui] ok: sees 'Update available'
+[ui] shot 27_update_offered
+[ui] ok: sees 'the size of the download'
+[ui] ok: sees 'Skip this version'
+[ui] shot 27b_update_question
+[ui] shot 28_install_confirm
+[ui] ok: updated in-app to build 239
+[ui] failures: 0

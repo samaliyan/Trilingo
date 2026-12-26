@@ -1,0 +1,280 @@
+[ui] API 34 · s2: words lookups screen
+[ui] shot 00_intro_1
+[ui] ok: sees 'Your languages'
+[ui] ok: no 'Skip'
+[ui] ok: no 'More below'
+[ui] ok: sees 'the language in Persian'
+[ui] ok: sees 'learning: German'
+[ui] ok: sees 'level A1'
+[ui] ok: sees 'what A1 means'
+[ui] ok: sees 'test for who is not sure'
+[ui] ok: sees 'explanations: Persian'
+[ui] ok: no 'Your languages'
+[ui] ok: sees 'Your languages'
+[ui] ok: sees 'what A2 means'
+[ui] shot 00_intro_2
+[ui] ok: sees 'Translate in a moment'
+[ui] ok: sees 'Skip'
+[ui] ok: sees 'what is sent'
+[ui] shot 00_intro_3
+[ui] ok: sees 'Keep what you learn'
+[ui] shot 00_intro_4
+[ui] ok: sees 'Learn from real texts'
+[ui] shot 01_first_start
+[ui] ok: keyboard down on first start
+[ui] ok: sees 'Learn tab'
+[ui] ok: sees 'Me tab'
+[ui] ok: keyboard up after a tap on the field
+[ui] ok: sees 'English · German · Persian'
+[ui] ok: sees 'Type a word'
+[ui] == part words
+[ui] ok: sees 'a translation'
+[ui] shot 02_english_house
+[ui] ok: sees 'From English · detected'
+[ui] ok: sees 'GERMAN'
+[ui] ok: sees 'Haus'
+[ui] ok: sees 'Noun'
+[ui] ok: sees 'Translate dictionary'
+[ui] shot 02a_suggestions
+[ui] ok: sees 'GERMAN'
+[ui] shot 02a2_dictionary_result
+[ui] ok: sees 'das Wörterbuch'
+[ui] ok: sees 'German noun: das Haus'
+[ui] shot 02a3_german_noun
+[ui] ok: sees 'die Häuser'
+[ui] ok: sees 'a correction'
+[ui] shot 02a4_umlaut_fixed
+[ui] ok: sees 'müde'
+[ui] ok: sees 'tired'
+[ui] ok: sees 'a translation'
+[ui] shot 02a5_phrasal_verbs
+[ui] ok: sees 'give up'
+[ui] ok: sees 'From English'
+[ui] shot 02a6_give_up_result
+[ui] ok: sees 'a translation'
+[ui] shot 02a7_prefix_verbs
+[ui] ok: sees 'bekommen'
+[ui] ok: no 'gekommen'
+[ui] ok: sees 'German has no phrasal verbs'
+[ui] ok: sees 'a translation'
+[ui] ok: sees 'English tab'
+[ui] ok: sees 'example sentences'
+[ui] shot 02a8_examples_english_tab
+[ui] ok: sees 'house'
+[ui] ok: sees 'a correction'
+[ui] shot 02b_did_you_mean
+[ui] ok: sees 'house'
+[ui] ok: hous corrected at once (the service suggested house)
+[ui] ok: sees 'Haus'
+[ui] ok: no 'Did you mean'
+[ui] ok: sees 'a correction'
+[ui] shot 02c_corrected_german
+[ui] ok: sees 'Schmetterling'
+[ui] ok: sees 'butterfly'
+[ui] ok: sees 'not a word'
+[ui] ok: sees 'komm offered'
+[ui] ok: no 'no made-up meaning'
+[ui] shot 02d_unknown_word
+[ui] ok: sees 'komm read as German'
+[ui] shot 02d2_komm
+[ui] ok: sees 'komm translated'
+[ui] ok: sees 'two mistakes'
+[ui] ok: sees 'Kühlschrank'
+[ui] shot 02c2_two_mistakes
+[ui] ok: sees 'Termin'
+[ui] ok: sees 'other spellings'
+[ui] shot 02c3_other_spellings
+[ui] ok: sees 'From German · detected'
+[ui] shot 03_german_word
+[ui] ok: sees 'butterfly'
+[ui] ok: sees 'example sentences'
+[ui] shot 03b_examples_german
+[ui] ok: sees 'butterfly|Butterfly'
+[ui] ok: sees 'a translation'
+[ui] shot 03c_habe_result
+[ui] shot 03d_conjugation_german
+[ui] ok: sees 'hast'
+[ui] ok: sees 'Präsens'
+[ui] shot 03e_conjugation_english
+[ui] ok: sees 'has'
+[ui] ok: sees 'Persian tab'
+[ui] shot 03f_conjugation_persian
+[ui] ok: sees 'دارم'
+[ui] shot 03g_conjugation_persian_scrolled
+[ui] ok: sees 'From Persian'
+[ui] ok: sees 'Bank saved'
+[ui] ok: sees 'not saved with this meaning'
+[ui] ok: sees 'saved with it too'
+[ui] ok: sees 'asked first'
+[ui] shot 03g2_star_question
+[ui] ok: sees 'or the word'
+[ui] ok: sees 'only this meaning'
+[ui] ok: sees 'still saved'
+[ui] ok: sees 'the word removed'
+[ui] ok: sees 'From Persian'
+[ui] ok: sees 'in is the meaning shown'
+[ui] shot 03g4_meanings_in
+[ui] ok: sees 'die Tür'
+[ui] ok: sees 'door is the meaning shown'
+[ui] shot 03g5_meanings_door
+[ui] ok: no 'the kind of the other meaning'
+[ui] shot 03g5b_other_meanings
+[ui] ok: sees 'the words of the other meaning'
+[ui] ok: sees 'in again'
+[ui] shot 03g6_group_door
+[ui] ok: sees 'opened as door'
+[ui] shot 03g7_opened_as_door
+[ui] ok: sees 'its answer'
+[ui] ok: sees 'From Persian'
+[ui] ok: sees 'the star of a Persian word'
+[ui] ok: sees 'saved'
+[ui] ok: sees 'not saved any more'
+[ui] shot 03h_conjugation_from_persian
+[ui] ok: sees 'می‌روم'
+[ui] ok: sees 'went'
+[ui] ok: sees 'tense examples'
+[ui] shot 03h2_tense_examples
+[ui] ok: sees 'tense sentences'
+[ui] ok: sees 'examples result'
+[ui] shot 03i_examples_persian
+[ui] ok: sees 'a translation'
+[ui] ok: sees 'Examples'
+[ui] ok: no 'Conjugation'
+[ui] ok: sees 'a translation'
+[ui] ok: sees 'example sentences'
+[ui] shot 03j_examples_tisch
+[ui] ok: sees 'a sentence with Tisch'
+[ui] ok: no 'No examples found'
+[ui] ok: sees 'a translation'
+[ui] ok: sees 'the family's words'
+[ui] ok: no 'no rows while closed'
+[ui] shot 03j2_family_closed
+[ui] ok: sees 'open word family'
+[ui] ok: sees 'freundlich's Persian meaning'
+[ui] ok: sees 'the word itself'
+[ui] shot 03j3_family_open
+[ui] ok: sees 'freundlich translated'
+[ui] ok: sees 'the word looked up'
+[ui] shot 03j4_family_next_word
+[ui] ok: sees 'closed again'
+[ui] == part lookups
+[ui] ok: sees 'PERSIAN|ENGLISH|GERMAN'
+[ui] shot 04_gift_auto
+[ui] ok: sees 'From German'
+[ui] shot 05_gift_forced_german
+[ui] ok: sees 'poison'
+[ui] ok: sees 'a translation'
+[ui] shot 06_sentence
+[ui] ok: sees 'the star of a sentence'
+[ui] ok: sees 'Share'
+[ui] ok: sees 'words of the sentence'
+[ui] shot 06a_sentence_meaning
+[ui] ok: sees 'number row'
+[ui] ok: sees 'eight'
+[ui] ok: sees 'acht'
+[ui] shot 06b_number
+[ui] ok: sees 'eight'
+[ui] shot 06c_persian_digit
+[ui] ok: sees 'only plain numbers'
+[ui] ok: sees 'das Haus: the noun's own page'
+[ui] ok: sees 'house'
+[ui] ok: sees 'read as German'
+[ui] ok: sees 'now as English'
+[ui] ok: sees 'wand is die Wand'
+[ui] ok: sees 'its plural'
+[ui] ok: sees 'the verb with the same letters'
+[ui] shot 06d_wand
+[ui] ok: sees 'the verb's own page'
+[ui] ok: no 'the noun's line, on the verb's page'
+[ui] ok: sees 'Back: die Wand again'
+[ui] ok: sees 'read as German, whatever the service takes it for'
+[ui] ok: sees 'the right compound'
+[ui] ok: sees 'parts'
+[ui] ok: sees 'female form'
+[ui] ok: sees 'part Marketing'
+[ui] ok: sees 'a meaning, never empty'
+[ui] shot 06d_compound
+[ui] ok: sees 'the dictionary's word'
+[ui] ok: sees 'still there without an answer of the service'
+[ui] ok: a screen reader finds the answer
+[ui] ok: the old answer is left out for a screen reader
+[ui] shot 06e_old_answer
+[ui] ok: sees 'said that no service answers'
+[ui] ok: sees 'Try again'
+[ui] shot 06e_no_answer
+[ui] ok: sees 'its place in Settings, or the download'
+[ui] shot 06e_offline_setup
+[ui] ok: sees 'the row on screen'
+[ui] ok: sees 'the message again'
+[ui] ok: sees 'the answer once the service is back'
+[ui] ok: sees 'what the app knows without the service'
+[ui] shot 06e_service_silent
+[ui] ok: sees 'From Persian'
+[ui] shot 07_persian_from_text_menu
+[ui] ok: sees 'house|home'
+[ui] shot 08_copied
+[ui] ok: sees 'a list with its lines'
+[ui] ok: sees 'read as Persian'
+[ui] shot 08a_list
+[ui] ok: sees 'a long Persian text to its end'
+[ui] shot 08a_long_text
+[ui] ok: sees 'small window from the text menu'
+[ui] shot 08b_text_menu_small_window
+[ui] ok: sees 'the language chip'
+[ui] ok: sees 'from German'
+[ui] ok: das Wasser, with its article
+[ui] ok: sees 'Save in the small window'
+[ui] ok: no 'not the whole app'
+[ui] ok: sees 'English chosen'
+[ui] ok: sees 'German chosen'
+[ui] shot 08c_small_window_german
+[ui] ok: sees 'shoulder in the small window'
+[ui] ok: sees 'der Kamm'
+[ui] shot 08c2_window_comb
+[ui] ok: no 'words for shoulder under comb'
+[ui] ok: sees 'a sentence in the small window'
+[ui] ok: sees 'the broken word joined'
+[ui] ok: no 'not the whole app for a sentence'
+[ui] shot 08d_small_window_sentence
+[ui] == part screen
+[ui] (seed: Tisch saved, the folder Class)
+[ui] ok: sees 'a translation'
+[ui] ok: sees 'seed: Tisch saved'
+[ui] shot 24_large_text
+[ui] shot 24b_home_200
+[ui] shot 24c_learn_200
+[ui] shot 24d_practice_200
+[ui] shot 24e_saved_200
+[ui] shot 25_landscape
+[ui] ok: sees 'a card'
+[ui] shot 25b_landscape_two_columns
+[ui] ok: the picture is in the right column
+[ui] ok: sees 'a translation'
+[ui] ok: sees 'the panel, sideways'
+[ui] shot 25c_turned_with_panel
+[ui] ok: sees 'the panel, upright again'
+[ui] ok: no 'the panel is closed'
+[ui] ok: sees 'the word is still there'
+[ui] shot 26_update_check
+[ui] ok: sees 'the privacy page'
+[ui] shot 26h_privacy
+[ui] ok: sees 'LanguageTool named'
+[ui] ok: sees 'the sources'
+[ui] shot 26i_sources
+[ui] ok: sees 'the licence text'
+[ui] shot 26j_licence
+[ui] ok: sees 'Report a problem'
+[ui] ok: sees 'Automatic backup'
+[ui] ok: sees 'folder option'
+[ui] ok: sees 'no folder yet'
+[ui] shot 15a_auto_backup
+[ui] shot 15a_folder_picker
+[ui] ok: sees 'still off after the picker was left'
+[ui] ok: sees 'the app starts after a stop'
+[ui] ok: sees 'option still there'
+[ui] ok: sees 'streak'
+[ui] ok: sees 'forecast'
+[ui] shot 15b_forecast
+[ui] ok: no crash
+[ui] ok: never hung
+[ui] failures: 0
