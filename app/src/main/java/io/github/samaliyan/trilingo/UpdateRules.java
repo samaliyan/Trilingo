@@ -73,6 +73,17 @@ final class UpdateRules {
         return mb >= 9.95 ? Math.round(mb) + " MB" : String.format(Locale.ROOT, "%.1f MB", mb);
     }
 
+    // ------------------------------------------------------------------ which file
+
+    /** The release's files: the app for every phone, and the smaller one with the native code of 64-bit phones only. */
+    static final String FILE = "Trilingo.apk", FILE_64 = "Trilingo-arm64.apk";
+
+    /** The file for a phone that runs the code of {@code abis} (Android's list). */
+    static String file(String[] abis) {
+        if (abis != null) for (String a : abis) if ("arm64-v8a".equals(a)) return FILE_64;
+        return FILE;
+    }
+
     // ------------------------------------------------------------------ a download that goes on
 
     /** What is known of a file partly on the phone: the build it is of, and how the server names and measures it. */

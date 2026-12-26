@@ -28,6 +28,7 @@ public final class UpdateRulesTest {
         parts();
         problem();
         wholeApk();
+        file();
         System.out.println(checks + " checks, " + failures + " failures");
         if (failures > 0) System.exit(1);
     }
@@ -138,6 +139,14 @@ public final class UpdateRulesTest {
     }
 
     /** A file Android does not read: whole (for a newer Android) or damaged. */
+    /** 2.18: the smaller file only for a phone that runs 64-bit code. */
+    static void file() {
+        ok(UpdateRules.file(new String[]{"arm64-v8a", "armeabi-v7a", "armeabi"}).equals("Trilingo-arm64.apk"), "a 64-bit phone");
+        ok(UpdateRules.file(new String[]{"armeabi-v7a", "armeabi"}).equals("Trilingo.apk"), "a 32-bit phone");
+        ok(UpdateRules.file(new String[]{"x86_64", "arm64-v8a"}).equals("Trilingo-arm64.apk"), "another one that runs it too");
+        ok(UpdateRules.file(new String[0]).equals("Trilingo.apk") && UpdateRules.file(null).equals("Trilingo.apk"), "not known");
+    }
+
     static void wholeApk() throws Exception {
         java.io.File f = java.io.File.createTempFile("app", ".apk"), g = java.io.File.createTempFile("app", ".apk");
         byte[] code = new byte[50_000];

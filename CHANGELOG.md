@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.18 — 2026-12-26
+
+**Smaller**
+- **The app is about a third smaller on phones with a 64-bit processor** (nearly all since 2017). The code for older processors, which such a phone never uses, is no longer in its download. Nothing was taken out of the app. This update is still the full size; the next ones are small, or install `Trilingo-arm64.apk` from the release page now.
+
 ## 2.17 — 2026-12-26
 
 **Look**

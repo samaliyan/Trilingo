@@ -46,7 +46,9 @@ final class Updater {
     static final String REPO = "samaliyan/Trilingo";
     static final String REPO_URL = "https://github.com/" + REPO;
     private static final String API = "https://api.github.com/repos/" + REPO + "/releases/latest";
-    private static final String APK_URL = REPO_URL + "/releases/latest/download/Trilingo.apk";
+    private static final String FILES_URL = REPO_URL + "/releases/latest/download/";
+    /** The release's file for this phone; the one for every phone once the release turned out not to have it. */
+    private static volatile String file = UpdateRules.file(android.os.Build.SUPPORTED_ABIS);
     /** Same information as the API answer, as a release file (no API rate limit). */
     private static final String INFO_URL = REPO_URL + "/releases/latest/download/update.txt";
     private static final Pattern VERSION = Pattern.compile("(?m)^version=(\\S+)\\s*$");
@@ -323,20 +325,31 @@ final class Updater {
         if (downloader == this && !ended) showProgress();
     }
 
-    /** The size of the APK in GitHub's answer, or -1. */
+    /** The size of this phone's APK in GitHub's answer, or -1. */
     private static long assetSize(JSONObject release) {
         org.json.JSONArray a = release.optJSONArray("assets");
         for (int i = 0; a != null && i < a.length(); i++) {
             JSONObject x = a.optJSONObject(i);
-            if (x != null && APK.equals(x.optString("name"))) return x.optLong("size", -1);
+            if (x != null && file.equals(x.optString("name"))) return x.optLong("size", -1);
         }
         return -1;
+    }
+
+    /** {@link #open} for this phone's APK; a release without the smaller file gives the one for every phone. */
+    private static HttpURLConnection openApk(int timeoutMs, long from, long to, String etag, Job mine) throws IOException {
+        try {
+            return open(FILES_URL + file, timeoutMs, from, to, etag, mine);
+        } catch (Failure e) {
+            if (file.equals(UpdateRules.FILE) || !"http 404".equals(e.getMessage())) throw e;
+            file = UpdateRules.FILE;
+            return open(FILES_URL + file, timeoutMs, from, to, etag, mine);
+        }
     }
 
     /** The size of the APK asked of the file itself (one byte of it), when the API did not answer; -1: not known. */
     private static long apkSize() {
         try {
-            HttpURLConnection c = open(APK_URL, 8000, 0, 0, "", null);
+            HttpURLConnection c = openApk(8000, 0, 0, "", null);
             try {
                 long[] r = UpdateRules.range(c.getHeaderField("Content-Range"));
                 return r != null ? r[2] : c.getResponseCode() == 200 ? c.getContentLengthLong() : -1;
@@ -619,7 +632,7 @@ final class Updater {
         long from = UpdateRules.from(part, code, tmp.length());
         if (from == 0) dropPart(dir);
         else if (from == part.size) return;                          // all there: only the check was missing
-        HttpURLConnection c = open(APK_URL, 30000, from, -1, from > 0 ? part.etag : "", mine);
+        HttpURLConnection c = openApk(30000, from, -1, from > 0 ? part.etag : "", mine);
         try {
             int st = c.getResponseCode();
             String etag = c.getHeaderField("ETag");

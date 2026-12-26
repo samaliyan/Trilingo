@@ -107,7 +107,8 @@ What leaves the phone, and to whom:
 ## Install
 
 Download `Trilingo.apk` from the [latest release](https://github.com/samaliyan/Trilingo/releases/latest) and open it.
-Android 8.0 or newer.
+Android 8.0 or newer. `Trilingo-arm64.apk` is the same app, about a third smaller, for phones with a 64-bit processor
+(nearly all since 2017); the app's own updates choose the right file.
 
 ## Build
 
