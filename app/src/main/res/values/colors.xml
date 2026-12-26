@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="bg">#FFF4F6F9</color>
+    <color name="bg">#FFF6F4EE</color>
     <color name="accent">#FF2563EB</color>
     <!-- Widget: follows the phone's light/dark mode (see values-night). -->
     <color name="widget_bg">#F2FFFFFF</color>

@@ -3357,6 +3357,9 @@ style_shots() {   # $1: the choice's text, $2: the shots' name
   shot "26s_${2}_learn" 1
   scroll_to "My class" "^My class: .*" && tap "My class" "^My class: .*" && { wait_for "the list" "^Search the book: a word, a question, a subject$" 20; scroll_to "the Lektionen" "^Lektion 1, .*"; shot "26s_${2}_class" 1; back; }
 }
+# 2.17: Notebook is the style until another is chosen
+open_app; back; tab Me; scroll_to "Settings"; tap "Settings"
+scroll_to "Notebook without choosing" "^Notebook: calm, paper and ink$" && log "ok: Notebook is the default style"
 style_shots "Notebook: calm, paper and ink" notebook
 style_shots "Three colours: one per language" colours
 open_app; back; tab Me; scroll_to "Settings"; tap "Settings"

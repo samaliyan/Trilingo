@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.17 — 2026-12-26
+
+**Look**
+- **Notebook is the app's style now** (calm, paper and ink), until you choose another one. If you chose a style yourself in Settings, it stays. Classic and Three colours are still there: Settings → Style.
+
 ## 2.16 — 2026-12-26
 
 **Clearer**

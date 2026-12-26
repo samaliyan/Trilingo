@@ -1088,10 +1088,10 @@ final class Store {
         p.edit().putInt(K_THEME, t).apply();
     }
 
-    /** {@link #STYLE_CLASSIC}, {@link #STYLE_NOTEBOOK} or {@link #STYLE_COLOURS}. */
+    /** {@link #STYLE_CLASSIC}, {@link #STYLE_NOTEBOOK} (until another is chosen) or {@link #STYLE_COLOURS}. */
     int style() {
-        int s = p.getInt(K_STYLE, STYLE_CLASSIC);
-        return Backup.settingOk(K_STYLE, s) ? s : STYLE_CLASSIC;
+        int s = p.getInt(K_STYLE, STYLE_NOTEBOOK);
+        return Backup.settingOk(K_STYLE, s) ? s : STYLE_NOTEBOOK;
     }
 
     void setStyle(int s) {
