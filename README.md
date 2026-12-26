@@ -83,8 +83,7 @@ What leaves the phone, and to whom:
   and Unsplash (`api.unsplash.com`) when the build has their keys. The pictures themselves are then downloaded
   from where these services keep them (`upload.wikimedia.org`, `pixabay.com`, `images.unsplash.com`), and the
   recordings from `upload.wikimedia.org` and `api.dictionaryapi.dev`.
-- **The word of the day**, to the same sites, for a picture of it (looked for once a day; the picture found is
-  downloaded again when the app starts afresh); turn this off in Settings
+- **The word of the day**, to the same sites, for a picture of it (looked for once a day); turn this off in Settings
   (Pictures on the day card and in Review).
 - **A sentence or text you check** (only when you tap *Check*) in Check a sentence, in Writing practice, in the writing
   part of My class and in "Now you" at the end of a grammar lesson: LanguageTool (`api.languagetool.org`). A long text is

@@ -1080,6 +1080,14 @@ picture_above() {
 picture_above "first"
 tab Learn; sleep 2; tab Translate; sleep 2
 picture_above "after another page"; shot 03v1_picture_place 1
+# 2.15: the picture is kept on the phone: there at once after the app was closed, without the internet
+sleep 5                                       # (which picture the word has is written a few seconds later)
+adb shell am force-stop "$PKG"; net_off; open_app
+type_text "Tisch"; wait_for "From German · detected" "" 20; back; sleep 3
+scroll_to "the picture, offline after a new start" "^Picture: Tisch.*"; shot 03v1_picture_offline 1
+net_on; adb shell am force-stop "$PKG"; open_app
+type_text "Tisch"; wait_for "From German · detected" "" 20; back
+wait_for "meaning header" "^MEANING IN GERMAN$" 25; sleep 4
 scroll_top; scroll_to "picture" "^Picture: Tisch.*"
 # 2.10: enlarged, with who it is by; Back closes it
 tap "the picture" "^Picture: Tisch.*"; sleep 2

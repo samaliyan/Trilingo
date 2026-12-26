@@ -13,8 +13,8 @@ import java.util.Map;
  * <p>
  * At most {@link #MAX} words, the least recently used going first; "none" is believed for {@link #NONE_AGE}
  * (a word may get a picture later), a found picture for {@link #FOUND_AGE}. Kept as text, one word per line
- * ({@link #write}, {@link #read}): key, address ("" for none), source and time, tab-separated, tabs, line breaks
- * and backslashes escaped; at most {@link #MAX_BYTES} bytes; broken lines are left out. Not thread-safe: the app
+ * ({@link #write}, {@link #read}): key, address ("" for none), source, time and (when it has one) caption,
+ * tab-separated, tabs, line breaks and backslashes escaped; at most {@link #MAX_BYTES} bytes; broken lines are left out. Not thread-safe: the app
  * uses one on the main thread, and copies ({@link #copy}) to write elsewhere.
  */
 final class PictureMemory {
@@ -24,10 +24,14 @@ final class PictureMemory {
     static final long NONE_AGE = 30 * DAY;
     /** How long a found picture's address is used before the word is looked for again. */
     static final long FOUND_AGE = 180 * DAY;
+    /** As {@link #FOUND_AGE} for a picture found while some source did not answer: a better one may be found soon. */
+    static final long PARTIAL_AGE = 3 * DAY;
     /** The most the text of {@link #write} takes (UTF-8); the least recently used words are left out first. */
     static final int MAX_BYTES = 512 * 1024;
     /** Longest key, address and source kept (characters); a longer one is not remembered. */
     static final int MAX_KEY = 200, MAX_ADDRESS = 2000, MAX_SOURCE = 200;
+    /** A longer caption is cut (two lines of it are shown). */
+    static final int MAX_CAPTION = 300;
     /** The first line of the text: another (a later format) is not read. */
     static final String HEADER = "trilingo-pictures\t1";
 
@@ -49,18 +53,39 @@ final class PictureMemory {
         /** The picture's address; "" when the word has none. */
         final String address;
         final String source;
+        /** What the picture shows, "" when that is not said. */
+        final String caption;
         /** When it was found (ms since 1970). */
         final long savedAt;
 
-        Entry(String address, String source, long savedAt) {
+        Entry(String address, String source, String caption, long savedAt) {
             this.address = address;
             this.source = source;
+            this.caption = caption;
             this.savedAt = savedAt;
         }
 
         boolean none() {
             return address.isEmpty();
         }
+    }
+
+    /**
+     * The key of a word on the meaning page: its picture follows the meaning chosen ({@code sense}, "" for none) and
+     * the {@code translation} shown (Bank as "bank", not as "bench"). Four parts; a review card's key has two.
+     */
+    static String pageKey(Lang lang, String word, String sense, String translation) {
+        return lang.code + "|" + part(word) + "|" + part(sense) + "|" + part(translation);
+    }
+
+    private static String part(String s) {
+        return s == null ? "" : s.replace('|', ' ');
+    }
+
+    /** The word of a key, a meaning page's ({@link #pageKey}) or a review card's ("de|Haus"). */
+    static String wordOf(String key) {
+        String[] p = key.split("\\|", -1);
+        return p.length == 4 ? p[1] : key.substring(key.indexOf('|') + 1);
     }
 
     private final int max;
@@ -102,11 +127,23 @@ final class PictureMemory {
      * False (nothing changed) for an empty key or one, an address or a source too long to keep.
      */
     boolean put(String key, String address, String source, long now) {
+        return put(key, address, source, "", now);
+    }
+
+    /** As above, with the picture's {@code caption} (cut to {@link #MAX_CAPTION}). */
+    boolean put(String key, String address, String source, String caption, long now) {
+        String c = caption == null ? "" : caption;
+        if (c.length() > MAX_CAPTION) c = c.substring(0, c.offsetByCodePoints(0, c.codePointCount(0, MAX_CAPTION) - 1)) + "…";
         String a = address == null ? "" : address;
         String s = source == null ? "" : source;
         if (key == null || key.isEmpty() || key.length() > MAX_KEY || a.length() > MAX_ADDRESS || s.length() > MAX_SOURCE) return false;
-        map.put(key, new Entry(a, s, now));
+        map.put(key, new Entry(a, s, c, now));
         return true;
+    }
+
+    /** As above, for a picture found while a source did not answer: it is believed for {@link #PARTIAL_AGE} only. */
+    boolean putPartial(String key, String address, String source, String caption, long now) {
+        return put(key, address, source, caption, now - FOUND_AGE + PARTIAL_AGE);
     }
 
     void remove(String key) {
@@ -158,7 +195,8 @@ final class PictureMemory {
         for (Map.Entry<String, Entry> me : map.entrySet()) {
             Entry e = me.getValue();
             if (expired(e, now)) continue;
-            lines.add(escape(me.getKey()) + "\t" + escape(e.address) + "\t" + escape(e.source) + "\t" + e.savedAt);
+            lines.add(escape(me.getKey()) + "\t" + escape(e.address) + "\t" + escape(e.source) + "\t" + e.savedAt
+                    + (e.caption.isEmpty() ? "" : "\t" + escape(e.caption)));
         }
         int bytes = utf8Length(HEADER) + 1;
         int from = lines.size();
@@ -189,17 +227,18 @@ final class PictureMemory {
             if (line.endsWith("\r")) line = line.substring(0, line.length() - 1);
             if (line.isEmpty()) continue;
             String[] f = line.split("\t", -1);
-            if (f.length != 4) continue;
+            if (f.length != 4 && f.length != 5) continue;
             String key = unescape(f[0]), address = unescape(f[1]), source = unescape(f[2]);
-            if (key == null || address == null || source == null) continue;
+            String caption = f.length == 5 ? unescape(f[4]) : "";
+            if (key == null || address == null || source == null || caption == null) continue;
             long at;
             try {
                 at = Long.parseLong(f[3]);
             } catch (NumberFormatException e) {
                 continue;
             }
-            if (at <= 0 || expired(new Entry(address, source, at), now)) continue;
-            m.put(key, address, source, at);
+            if (at <= 0 || expired(new Entry(address, source, caption, at), now)) continue;
+            m.put(key, address, source, caption, at);
         }
         return m;
     }

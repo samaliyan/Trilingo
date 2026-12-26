@@ -57,8 +57,6 @@ final class Meaning {
     String image = "", imageCaption = "", imageSource = "";
     /** A search for the picture failed (no answer): this meaning is not kept, so the next look tries again. */
     boolean incomplete;
-    /** When this meaning was loaded (ms; 0: not set): a Pixabay picture's address works for 24 hours only. */
-    long loadedAt;
     /**
      * The explanations in the dictionary's order, when they were put in another for a chosen meaning ("put on"
      * as wear); null otherwise. The picture is looked for with these (see MeaningSource.loadPicture).
@@ -120,13 +118,6 @@ final class Meaning {
 
     boolean isEmpty() {
         return senses.isEmpty();
-    }
-
-    /** A Pixabay picture address is valid for 24 hours: a meaning kept longer than 20 hours is loaded again. */
-    static final long PIXABAY_TTL = 20L * 60 * 60 * 1000;
-
-    boolean expired(long now) {
-        return StockPhotos.SOURCE.equals(imageSource) && loadedAt > 0 && now - loadedAt > PIXABAY_TTL;
     }
 
     /** Senses grouped by word type, in their order. */

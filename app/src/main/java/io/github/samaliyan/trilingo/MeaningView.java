@@ -120,6 +120,13 @@ final class MeaningView {
         shownKey = k;
         shownPicture = pictureBox;
         shownMeaning = meaningBox;
+        shownText = null;
+        // the app just started: the pictures kept on the phone are read in a moment, and this word's is shown then
+        if (!WordPicture.ready()) WordPicture.whenReady(() -> {
+            if (!k.equals(shownKey) || act.isFinishing() || act.isDestroyed()) return;
+            if (shownText != null) loadPicture(l, k, shownText);
+            else if (shownPicture.findViewWithTag(FRAME) != null || shownPicture.getChildCount() == 0) firstPicture(l, k, shownPicture);
+        });
         Meaning cached = TEXTS.get(k);
         if (cached != null) {
             showText(l, cached, pictureBox, meaningBox);
@@ -160,6 +167,7 @@ final class MeaningView {
 
     /** The picture of the meaning {@code text} (shown now): from the cache, or looked for. */
     private void loadPicture(Lookup l, String k, Meaning text) {
+        shownText = text;
         // turned off in Settings: only what the app draws itself (a number, a day, a colour), nothing is asked
         if (!new Store(act).wordPictures() || drawn(l)) {
             showPicture(l, k, new Meaning(l.source, text.word), shownPicture);
@@ -167,28 +175,26 @@ final class MeaningView {
         }
         // (now that its explanations are known: a word of a kind that has no picture)
         if (MeaningSource.unpicturable(text, l)) closeFrame(shownPicture);
-        Meaning cached = PICTURES.get(k);
-        // a Pixabay picture's address expires after a day: an old one is looked for again
-        if (cached != null && cached.expired(System.currentTimeMillis())) {
-            PICTURES.remove(k);
-            cached = null;
-        }
+        if (!WordPicture.ready()) return;                      // called again once they are read (see fill)
+        Meaning cached = known(l, k);
         if (cached != null) {
             showPicture(l, k, cached, shownPicture);
             return;
         }
         if (loadingPicture.contains(k)) return;
         loadingPicture.add(k);
-        Net.run(Net.PICTURES, () -> k.equals(shownKey),
-                () -> MeaningSource.loadPicture(text, l, Net::get, Lexicon.resolver(), MeaningSource.PICTURE_TIME,
-                        () -> k.equals(shownKey)), (p, err) -> {
+        int gen = WordPicture.generation();
+        java.util.concurrent.atomic.AtomicBoolean left = new java.util.concurrent.atomic.AtomicBoolean();
+        java.util.function.BooleanSupplier wanted = wanted(k, left);
+        Net.run(Net.PICTURES, wanted,
+                () -> MeaningSource.loadPicture(text, l, Net::get, Lexicon.resolver(), MeaningSource.PICTURE_TIME, wanted), (p, err) -> {
             loadingPicture.remove(k);
             if (err instanceof java.util.concurrent.CancellationException) {
                 if (k.equals(shownKey) && !act.isDestroyed()) loadPicture(l, k, text);
                 return;
             }
             // kept first, also when the screen is gone by now (turned: not looked for again)
-            keepPicture(k, text, p);
+            keepPicture(l, k, text, p, left.get(), gen);
             if (act.isFinishing() || act.isDestroyed()) return;
             if (!k.equals(shownKey)) return;
             // no answer: its place stays free while it is asked for once more
@@ -198,11 +204,55 @@ final class MeaningView {
         });
     }
 
-    /** Kept when every search answered, for a complete meaning (a picture chosen with all its explanations). */
-    private static void keepPicture(String k, Meaning text, Meaning p) {
-        if (p == null || p.incomplete || text.incomplete) return;
-        p.loadedAt = System.currentTimeMillis();
+    /** Whether the word {@code k} is still on screen; {@code left} is set when it was not at some time. */
+    private java.util.function.BooleanSupplier wanted(String k, java.util.concurrent.atomic.AtomicBoolean left) {
+        return () -> {
+            boolean here = k.equals(shownKey);
+            if (!here) left.set(true);
+            return here;
+        };
+    }
+
+    /**
+     * The picture found before for this word, in this app run or an earlier one ({@link WordPicture#page}); one with
+     * no image: it has none. Null: not looked for yet.
+     */
+    private static Meaning known(Lookup l, String k) {
+        Meaning m = PICTURES.get(k);
+        if (m != null) return m;
+        PictureMemory.Entry e = WordPicture.page(pageKey(l));
+        if (e == null) return null;
+        m = new Meaning(l.source, l.query);
+        m.image = e.address;
+        m.imageSource = e.source;
+        m.imageCaption = e.caption;
+        PICTURES.put(k, m);
+        return m;
+    }
+
+    /** The key a picture is kept under between app runs: it is of the translation shown too. */
+    private static String pageKey(Lookup l) {
+        Lookup.Result r = l.result(l.source == Lang.EN ? Lang.DE : Lang.EN);
+        return PictureMemory.pageKey(l.source, SameLetters.key(l.source, l.query), l.sense, r == null ? "" : Text.key(r.text));
+    }
+
+    /**
+     * Keeps what the search found, on the phone too: that there is no picture only when every search answered, for a
+     * complete meaning (all its explanations); a picture found without some answers for a few days. Nothing when
+     * the word was left while searching ({@code left}: further sources were not asked).
+     */
+    private static void keepPicture(Lookup l, String k, Meaning text, Meaning p, boolean left, int gen) {
+        if (p == null || gen != WordPicture.generation()) return;
+        boolean partial = p.incomplete || text.incomplete;
+        if (partial && (left || p.image.isEmpty())) return;
         PICTURES.put(k, p);
+        WordPicture.rememberPage(pageKey(l), p.image.isEmpty() ? "" : address(p), p.imageSource, p.imageCaption, partial, gen);
+    }
+
+    /** Where the picture is downloaded from: the same address as for a review card, so its file is kept once. */
+    private static String address(Meaning m) {
+        String url = Meaning.fileUrl(m.image, 400);
+        return url.startsWith("http://") ? "https://" + url.substring(7) : url;
     }
 
     /** Words whose picture was asked for again (once each): a search that did not answer may answer now. */
@@ -219,15 +269,12 @@ final class MeaningView {
             if (!k.equals(shownKey) || act.isDestroyed() || loadingPicture.contains(k)) return;
             loadingPicture.add(k);
             java.util.concurrent.atomic.AtomicBoolean left = new java.util.concurrent.atomic.AtomicBoolean();
-            java.util.function.BooleanSupplier wanted = () -> {
-                boolean here = k.equals(shownKey);
-                if (!here) left.set(true);
-                return here;
-            };
+            java.util.function.BooleanSupplier wanted = wanted(k, left);
+            int gen = WordPicture.generation();
             Net.run(Net.PICTURES, wanted,
                     () -> MeaningSource.loadPicture(text, l, Net::get, Lexicon.resolver(), MeaningSource.PICTURE_TIME, wanted), (p, err) -> {
                 loadingPicture.remove(k);
-                if (p != null && !p.image.isEmpty()) keepPicture(k, text, p);
+                if (p != null && !p.image.isEmpty()) keepPicture(l, k, text, p, left.get(), gen);
                 if (!k.equals(shownKey) || act.isFinishing() || act.isDestroyed()) return;
                 // given up when another word was shown, and this one is there again: a new search, not "no picture"
                 if (left.get() && (p == null || p.image.isEmpty())) {
@@ -245,6 +292,13 @@ final class MeaningView {
     /** The word on screen; read by the meaning threads too (a load for another word is not started). */
     private volatile String shownKey = "";
     private LinearLayout shownPicture, shownMeaning;
+    /** The meaning whose picture was asked for, of the word on screen; null: its text is not there yet. */
+    private Meaning shownText;
+    /** The picture being put in its place now, and the place: not downloaded twice at once. */
+    private String comingUrl;
+    private LinearLayout comingBox;
+    /** Words whose picture's address gave none, looked for once more (once each). */
+    private final java.util.Set<String> replaced = new java.util.HashSet<>();
 
     /** The meaning's text; the picture has its place above it from the start ({@link #firstPicture}). */
     private void showText(Lookup l, Meaning m, LinearLayout pictureBox, LinearLayout meaningBox) {
@@ -273,9 +327,11 @@ final class MeaningView {
             showPicture(l, k, new Meaning(l.source, l.query), box);
             return;
         }
-        Meaning known = PICTURES.get(k);
-        if (known != null && !known.expired(System.currentTimeMillis())) {
-            if (!known.image.isEmpty()) frame(box);
+        Meaning known = known(l, k);
+        if (known != null) {
+            if (known.image.isEmpty()) return;
+            frame(box);
+            picture(l, k, known, box);                         // kept on the phone: it does not wait for the text
             return;
         }
         if (MeaningSource.word(l) != null && LookupFlow.online(act) && !MeaningSource.unpicturable(new Meaning(l.source, l.query), l)) frame(box);
@@ -370,7 +426,7 @@ final class MeaningView {
      */
     private void showPicture(Lookup l, String k, Meaning p, LinearLayout pictureBox) {
         if (!p.image.isEmpty()) {
-            picture(k, p, pictureBox);
+            picture(l, k, p, pictureBox);
             return;
         }
         if (!drawn(l)) {
@@ -388,8 +444,9 @@ final class MeaningView {
 
     // ------------------------------------------------------------------ picture
 
-    private void picture(String k, Meaning m, LinearLayout box) {
-        String url = Meaning.fileUrl(m.image, 400);
+    private void picture(Lookup l, String k, Meaning m, LinearLayout box) {
+        String url = address(m);
+        if (url.equals(comingUrl) && box == comingBox) return;
         LinearLayout card = new LinearLayout(act);
         card.setOrientation(LinearLayout.VERTICAL);
         card.setBackground(ui.round(ui.surface, 18));
@@ -421,15 +478,29 @@ final class MeaningView {
             putPicture(card, box);
             showCredit(credit, m.image, m.imageSource);
         } else {
+            comingUrl = url;
+            comingBox = box;
             Net.run(() -> Net.bitmap(url, 700), (b, err) -> {
+                if (url.equals(comingUrl) && box == comingBox) {
+                    comingUrl = null;
+                    comingBox = null;
+                }
+                boolean here = k.equals(shownKey) && box == shownPicture;
                 if (b == null) {
-                    // no picture: nothing is shown, and the choice is forgotten, so the next look searches again
-                    // (else a picture that did not download stayed missing for up to 20 hours)
-                    if (PICTURES.get(k) == m) PICTURES.remove(k);
-                    if (!act.isDestroyed()) closeFrame(box);
+                    // its address gives no picture (a Pixabay address works for a day only): forgotten, and looked for
+                    // again. No internet: the choice stays, and the next look tries it again
+                    boolean gone = err != null && PictureMemory.noPictureThere(err.getMessage());
+                    if (gone) {
+                        if (PICTURES.get(k) == m) PICTURES.remove(k);
+                        WordPicture.forgetPage(pageKey(l));
+                    }
+                    if (act.isFinishing() || act.isDestroyed()) return;
+                    if (gone && here && shownText == null) return;      // its place stays: looked for when the text is there
+                    if (gone && here && replaced.add(k)) loadPicture(l, k, shownText);
+                    else closeFrame(box);
                     return;
                 }
-                if (act.isFinishing() || act.isDestroyed()) return;
+                if (act.isFinishing() || act.isDestroyed() || box == shownPicture && !here) return;
                 img.setImageBitmap(b);
                 putPicture(card, box);
                 showCredit(credit, m.image, m.imageSource);

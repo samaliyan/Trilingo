@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.15 — 2026-12-26
+
+**Faster**
+- **A word's picture is there at once, also after the app was closed.** On a word's page the app forgot which picture belonged to the word each time it was closed, and searched the internet again. Now that is kept on the phone together with the picture: a word seen before shows its picture at once, before its explanation, also offline.
+- **Less searching**: a picture found while one of the sources did not answer is kept for three days instead of not at all, and a word without a picture is not searched again each time.
+- Clear history still deletes all of it. With "Save looked-up words" off, only the choice for saved words is kept after the app is closed.
+
 ## 2.14 — 2026-12-24
 
 **Clearer**

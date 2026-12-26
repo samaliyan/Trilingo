@@ -9,7 +9,8 @@ import java.io.IOException;
  * picture, a drawing for an adverb, a verb or a quality, a photo tagged with exactly that word), for that card
  * and for the back of a review card. The searches run off the main thread (in {@link Net#run}); what was found
  * for a word is kept on the main thread and in a small file between app runs ({@link PictureMemory}, {@link #FILE}),
- * so a word seen before needs no new searches, only its picture file.
+ * so a word seen before needs no new searches, only its picture file. What the meaning page found is kept there too
+ * ({@link #page}, {@link #rememberPage}).
  */
 final class WordPicture {
     private WordPicture() {
@@ -229,6 +230,33 @@ final class WordPicture {
         scheduleSave(SAVE_DELAY);
     }
 
+    /**
+     * What is kept for the meaning page's {@code key} ({@link PictureMemory#pageKey}); an empty address: the word has
+     * no picture; null when nothing (still) fresh is kept or the file was not read yet. Main thread only.
+     */
+    static PictureMemory.Entry page(String key) {
+        return loaded ? kept(key) : null;
+    }
+
+    /**
+     * Keeps the picture the meaning page found ({@code address} "": none), for a short time only when a source did not
+     * answer ({@code partial}); not when Clear history came since {@code gen} was taken. Main thread only.
+     */
+    static void rememberPage(String key, String address, String source, String caption, boolean partial, int gen) {
+        if (gen != GEN.get() || !address.isEmpty() && !address.startsWith("https://")) return;
+        long now = System.currentTimeMillis();
+        if (!(partial ? KEPT.putPartial(key, address, source, caption, now) : KEPT.put(key, address, source, caption, now))) return;
+        dirty = true;
+        scheduleSave(SAVE_DELAY);
+    }
+
+    /** The meaning page's kept address gives no picture any more: the word is looked for again. Main thread only. */
+    static void forgetPage(String key) {
+        KEPT.remove(key);
+        dirty = true;
+        scheduleSave(SAVE_DELAY);
+    }
+
     /** Plans a write {@code delay} ms from now, unless one is planned as soon. Main thread only. */
     private static void scheduleSave(long delay) {
         if (!loaded) return;                          // before the file is read it would be written over
@@ -251,7 +279,7 @@ final class WordPicture {
         PictureMemory copy = new Store(app).saveHistory() ? KEPT.copy() : KEPT.copy(k -> {
             int bar = k.indexOf('|');
             Lang l = bar < 0 ? null : Lang.of(k.substring(0, bar));
-            return l != null && Store.notebook(app).isSaved(l, k.substring(bar + 1));
+            return l != null && Store.notebook(app).isSaved(l, PictureMemory.wordOf(k));
         });
         synchronized (QUEUE) {
             int gen = GEN.get();

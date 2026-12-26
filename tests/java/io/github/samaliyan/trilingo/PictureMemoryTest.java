@@ -33,6 +33,7 @@ public final class PictureMemoryTest {
         merge();
         size();
         failedDownloads();
+        meaningPage();
         System.out.println(checks + " checks, " + failures + " failures");
         if (failures > 0) System.exit(1);
     }
@@ -128,7 +129,7 @@ public final class PictureMemoryTest {
                 + good + "\n"
                 + "only\ttwo\n"
                 + "de|a\thttps://x.org\tsrc\tnot-a-number\n"
-                + "de|b\thttps://x.org\tsrc\t" + NOW + "\textra\n"
+                + "de|b\thttps://x.org\tsrc\t" + NOW + "\textra\tmore\n"
                 + "\thttps://x.org\tsrc\t" + NOW + "\n"
                 + "de|c\\q\thttps://x.org\tsrc\t" + NOW + "\n"
                 + "de|d\\\thttps://x.org\tsrc\t" + NOW + "\n"
@@ -200,6 +201,28 @@ public final class PictureMemoryTest {
         String u = usual.write(NOW);
         eq(PictureMemory.MAX, PictureMemory.read(u, NOW).size(), "usual: all kept");
         ok(u.getBytes(StandardCharsets.UTF_8).length < 300 * 1024, "usual: small");
+    }
+
+    /** What the meaning page keeps: its keys, the caption, and a picture found while a source did not answer. */
+    static void meaningPage() {
+        String bank = PictureMemory.pageKey(Lang.DE, "bank", "", "bank"), bench = PictureMemory.pageKey(Lang.DE, "bank", "bench", "bench");
+        ok(!bank.equals(bench) && !bank.equals(PictureMemory.pageKey(Lang.DE, "bank", "", "bench")), "a picture is of its meaning");
+        eq("bank", PictureMemory.wordOf(bench), "the word of a page's key");
+        eq("Haus", PictureMemory.wordOf("de|Haus"), "the word of a review card's key");
+        eq("a b", PictureMemory.wordOf(PictureMemory.pageKey(Lang.EN, "a|b", "x|y", null)), "a bar in a field");
+        PictureMemory m = new PictureMemory();
+        ok(m.put(bank, "https://x.org/b.jpg", "Wikipedia", "Eine Bank\tin Köln", NOW), "put with a caption");
+        ok(m.putPartial(bench, "https://x.org/s.jpg", "Pixabay", "", NOW), "put partial");
+        PictureMemory back = PictureMemory.read(m.write(NOW), NOW);
+        eq("Eine Bank\tin Köln", back.get(bank, NOW).caption, "caption read back");
+        eq("", back.get(bench, NOW).caption, "no caption");
+        ok(back.get(bench, NOW + PictureMemory.PARTIAL_AGE - DAY) != null, "partial: kept for a while");
+        ok(back.get(bench, NOW + PictureMemory.PARTIAL_AGE + DAY) == null, "partial: then looked for again");
+        ok(back.get(bank, NOW + 100 * DAY) != null, "complete: kept long");
+        StringBuilder longer = new StringBuilder();
+        while (longer.length() < 900) longer.append("Wort ");
+        ok(m.put(bank, "https://x.org/b.jpg", "", longer.toString(), NOW), "a long caption");
+        eq(PictureMemory.MAX_CAPTION, m.get(bank, NOW).caption.length(), "is cut");
     }
 
     /** Which failed downloads mean "no picture at that address" (believed for one app run only). */

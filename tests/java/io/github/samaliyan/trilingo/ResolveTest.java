@@ -414,15 +414,6 @@ public final class ResolveTest {
         eq("https://upload.wikimedia.org/train.jpg", m.image, "snow: no photo found, Wikipedia's stays");
         StockPhotos.key = "";
 
-        // a Pixabay picture's address lasts a day: a kept meaning with one expires after 20 hours
-        m = new Meaning(Lang.DE, "fleißig");
-        m.imageSource = StockPhotos.SOURCE;
-        m.loadedAt = 1_000_000L;
-        ok(!m.expired(1_000_000L + 19L * 3600 * 1000), "19 hours: still good");
-        ok(m.expired(1_000_000L + 21L * 3600 * 1000), "21 hours: loaded again");
-        m.imageSource = "Wikipedia";
-        ok(!m.expired(1_000_000L + 100L * 3600 * 1000), "a Wikimedia picture does not expire");
-
         // the User-Agent names the app's version
         String ua = Meaning.UA;
         ok(ua.startsWith("Trilingo") && !ua.contains("1.6"), "default User-Agent without an old version: " + ua);
