@@ -1,0 +1,172 @@
+[ui] API 26 · s7: class
+[ui] shot 00_intro_1
+[ui] ok: sees 'Your languages'
+[ui] ok: no 'Skip'
+[ui] ok: no 'More below'
+[ui] ok: sees 'the language in Persian'
+[ui] ok: sees 'learning: German'
+[ui] ok: sees 'level A1'
+[ui] ok: sees 'what A1 means'
+[ui] ok: sees 'test for who is not sure'
+[ui] ok: sees 'explanations: Persian'
+[ui] ok: no 'Your languages'
+[ui] ok: sees 'Your languages'
+[ui] ok: sees 'what A2 means'
+[ui] shot 00_intro_2
+[ui] ok: sees 'Translate in a moment'
+[ui] ok: sees 'Skip'
+[ui] ok: sees 'what is sent'
+[ui] shot 00_intro_3
+[ui] ok: sees 'Keep what you learn'
+[ui] shot 00_intro_4
+[ui] ok: sees 'Learn from real texts'
+[ui] shot 01_first_start
+[ui] ok: keyboard down on first start
+[ui] ok: sees 'Learn tab'
+[ui] ok: sees 'Me tab'
+[ui] ok: keyboard up after a tap on the field
+[ui] ok: sees 'English · German · Persian'
+[ui] ok: sees 'Type a word'
+[ui] == part class
+[ui] (seed: Tisch saved, the folder Class)
+[ui] ok: sees 'a translation'
+[ui] ok: sees 'seed: Tisch saved'
+[ui] ok: sees 'the Lektionen'
+[ui] ok: sees 'question 1'
+[ui] shot 26q_quiz_type
+[ui] ok: sees 'a typed word judged'
+[ui] ok: sees 'what was typed'
+[ui] shot 26q_quiz_type_answered
+[ui] ok: sees 'question 2'
+[ui] shot 26q_quiz_meaning
+[ui] ok: sees 'the answer judged'
+[ui] shot 26q_quiz_meaning_answered
+[ui] ok: sees 'question 3'
+[ui] shot 26q_quiz_listen
+[ui] ok: sees 'the answer judged'
+[ui] shot 26q_quiz_listen_answered
+[ui] ok: sees 'question 4'
+[ui] shot 26q_quiz_say
+[ui] ok: sees 'the answer judged'
+[ui] shot 26q_quiz_say_answered
+[ui] ok: sees 'question 5'
+[ui] shot 26q_quiz_article
+[ui] ok: sees 'the answer judged'
+[ui] shot 26q_quiz_article_answered
+[ui] ok: sees 'question 6'
+[ui] ok: sees 'the answer judged'
+[ui] ok: sees 'question 7'
+[ui] shot 26q_quiz_plural
+[ui] ok: sees 'the answer judged'
+[ui] ok: sees 'the plural's rule'
+[ui] shot 26q_quiz_plural_answered
+[ui] ok: sees 'question 8'
+[ui] ok: sees 'the answer judged'
+[ui] ok: sees 'question 9'
+[ui] ok: sees 'a typed word judged'
+[ui] ok: sees 'what was typed'
+[ui] ok: sees 'question 10'
+[ui] ok: sees 'the answer judged'
+[ui] ok: sees 'the plural's rule'
+[ui] quiz kinds seen: type meaning listen say article plural
+[ui] ok: sees 'the quiz summary, ten questions'
+[ui] shot 26q_quiz_done
+[ui] ok: sees 'the list'
+[ui] ok: sees 'found: das Mädchen'
+[ui] ok: sees 'found in Lektion 2'
+[ui] ok: no 'the Lektionen hidden while searching'
+[ui] shot 26t_search_word
+[ui] shot 26t_search_question
+[ui] ok: sees 'found: the word group Weather'
+[ui] ok: sees 'the group Wetter'
+[ui] shot 26t_search_group
+[ui] ok: sees 'its words, under the group's name'
+[ui] ok: sees 'the group's meaning'
+[ui] shot 26t_group_words
+[ui] ok: sees 'the list again'
+[ui] ok: sees 'found: the word um'
+[ui] ok: no 'no question before the notes'
+[ui] shot 26x_search_um
+[ui] ok: sees 'the Lektion's notes'
+[ui] ok: sees 'the note, not ticked yet'
+[ui] shot 26x_note_of_um
+[ui] ok: sees 'the list again'
+[ui] ok: sees 'none ticked yet'
+[ui] shot 26w_notes
+[ui] ok: sees 'one ticked'
+[ui] ok: sees 'the note says so'
+[ui] shot 26w_note_ticked
+[ui] ok: sees 'back on the list'
+[ui] ok: sees 'the notes of the whole book'
+[ui] ok: sees 'one ticked, of all'
+[ui] ok: sees 'under Lektion 1'
+[ui] shot 26y_all_notes
+[ui] shot 26y_notes_small_words
+[ui] ok: no 'no ticked note'
+[ui] shot 26y_notes_open
+[ui] ok: sees 'back on the list'
+[ui] ok: sees 'the questions of the whole book'
+[ui] ok: sees 'under Lektion 1'
+[ui] ok: sees 'a question'
+[ui] shot 26u_all_questions
+[ui] ok: sees 'back on the list'
+[ui] ok: sees 'the verbs with a prefix of the whole book'
+[ui] ok: sees 'prefixes that come off'
+[ui] ok: sees 'the prefix an-'
+[ui] ok: sees 'anrufen'
+[ui] shot 26u_all_prefixes
+[ui] ok: sees 'back on the list'
+[ui] ok: sees 'the plurals of the whole book'
+[ui] ok: sees 'the -e group'
+[ui] ok: sees 'a noun with its plural'
+[ui] shot 26u_all_plurals
+[ui] ok: sees 'back on the list'
+[ui] ok: sees 'the which-word lesson'
+[ui] shot 26u_which_word
+[ui] ok: sees 'back on the list'
+[ui] ok: sees 'the parts of a Lektion'
+[ui] ok: sees 'in this Lektion you learn to'
+[ui] ok: sees 'none ticked yet'
+[ui] shot 26r_lektion_overview
+[ui] shot 26r_lektion_notes_step
+[ui] ok: sees 'the words part'
+[ui] ok: no 'the overview is not under the words'
+[ui] shot 26r_lektion_words
+[ui] ok: no 'no der noun among them'
+[ui] shot 26r_words_die
+[ui] ok: sees 'a question'
+[ui] ok: sees 'an answer'
+[ui] shot 26r_lektion_questions
+[ui] ok: sees 'the lesson: a new word of the Lektion'
+[ui] ok: sees 'the lesson's title'
+[ui] shot 26r_lektion_learn
+[ui] ok: sees 'stop the lesson?'
+[ui] ok: sees 'back on the Lektion'
+[ui] ok: one word fewer to learn (109 → 108)
+[ui] ok: Notebook is the default style
+[ui] shot 26s_notebook_choice
+[ui] shot 26s_notebook_settings
+[ui] ok: sees 'a translation'
+[ui] shot 26s_notebook_home
+[ui] shot 26s_notebook_learn
+[ui] ok: sees 'the list'
+[ui] shot 26s_notebook_class
+[ui] shot 26s_colours_choice
+[ui] shot 26s_colours_settings
+[ui] ok: sees 'a translation'
+[ui] shot 26s_colours_home
+[ui] shot 26s_colours_learn
+[ui] ok: sees 'the list'
+[ui] shot 26s_colours_class
+[ui] ok: sees 'article question'
+[ui] shot 15g_article_drill
+[ui] ok: sees 'back on Practice'
+[ui] ok: sees 'Today: start'
+[ui] shot 15g_practice_today
+[ui] ok: sees 'review counter'
+[ui] shot 15g_review_end
+[ui] ok: sees 'review end: the way on'
+[ui] ok: sees 'first try'
+[ui] ok: no crash
+[ui] ok: never hung
+[ui] failures: 0

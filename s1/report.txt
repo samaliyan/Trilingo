@@ -1,0 +1,147 @@
+[ui] API 26 · s1: grammar placement
+[ui] shot 00_intro_1
+[ui] ok: sees 'Your languages'
+[ui] ok: no 'Skip'
+[ui] ok: no 'More below'
+[ui] ok: sees 'the language in Persian'
+[ui] ok: sees 'learning: German'
+[ui] ok: sees 'level A1'
+[ui] ok: sees 'what A1 means'
+[ui] ok: sees 'test for who is not sure'
+[ui] ok: sees 'explanations: Persian'
+[ui] ok: no 'Your languages'
+[ui] ok: sees 'Your languages'
+[ui] ok: sees 'what A2 means'
+[ui] shot 00_intro_2
+[ui] ok: sees 'Translate in a moment'
+[ui] ok: sees 'Skip'
+[ui] ok: sees 'what is sent'
+[ui] shot 00_intro_3
+[ui] ok: sees 'Keep what you learn'
+[ui] shot 00_intro_4
+[ui] ok: sees 'Learn from real texts'
+[ui] shot 01_first_start
+[ui] ok: keyboard down on first start
+[ui] ok: sees 'Learn tab'
+[ui] ok: sees 'Me tab'
+[ui] ok: keyboard up after a tap on the field
+[ui] ok: sees 'English · German · Persian'
+[ui] ok: sees 'Type a word'
+[ui] == part grammar
+[ui] ok: sees 'a translation'
+[ui] ok: sees 'fernsehen's forms'
+[ui] shot 03k_fernsehen_actions
+[ui] shot 03l_grammar_for_word
+[ui] ok: sees 'Grammar for this word'
+[ui] ok: sees 'separable verbs lesson'
+[ui] shot 03m_guess_first
+[ui] ok: sees 'guess first'
+[ui] shot 03m_lesson_persian
+[ui] ok: sees 'Persian explanation'
+[ui] shot 03n_lesson_scrolled
+[ui] ok: sees 'example sentence'
+[ui] shot 03o_lesson_end
+[ui] shot 03p_lesson_english
+[ui] ok: sees 'Separable verbs (like fernsehen, anrufen)'
+[ui] ok: sees 'progress of the cards'
+[ui] shot 03p1_lesson_card2
+[ui] ok: sees 'card 2'
+[ui] ok: sees 'card 1 again'
+[ui] shot 03p2_lesson_question
+[ui] ok: sees 'a question card'
+[ui] shot 03p3_lesson_answered
+[ui] ok: sees 'answer checked'
+[ui] ok: sees 'Next after an answer'
+[ui] shot 03p4_lesson_done
+[ui] ok: sees 'lesson result'
+[ui] ok: sees 'score'
+[ui] ok: sees 'Back to path'
+[ui] ok: sees 'Next lesson, or the questions again'
+[ui] ok: sees 'what finishes it'
+[ui] shot 03p4b_lesson_summary
+[ui] ok: sees 'summary card'
+[ui] ok: sees 'summary line'
+[ui] ok: sees 'the result again after the summary'
+[ui] shot 03p5_lesson_related
+[ui] shot 03p6_whole_lesson
+[ui] ok: sees 'whole lesson: the summary at the top'
+[ui] ok: whole lesson: explanation
+[ui] ok: sees 'lesson practice'
+[ui] shot 03p7_practice_lesson
+[ui] shot 03p7b_practice_typed
+[ui] ok: sees 'typed answer checked'
+[ui] ok: sees 'asked before the round is left'
+[ui] shot 03p8_back_to_path
+[ui] ok: sees 'German grammar'
+[ui] ok: no 'not done with under half right'
+[ui] shot 03p9_path_done
+[ui] shot 03q_grammar_screen
+[ui] ok: sees 'reference title'
+[ui] ok: sees 'German grammar'
+[ui] ok: sees 'the B1 lessons'
+[ui] ok: sees 'the levels still in sight'
+[ui] shot 03q0_level_jump
+[ui] ok: no 'no Continue card on the reference'
+[ui] ok: no 'no streak on the reference'
+[ui] ok: sees 'Learn: today's lesson'
+[ui] ok: sees 'streak in Learn (words or grammar)'
+[ui] ok: sees 'today: the grammar lesson'
+[ui] ok: Find my level in Learn
+[ui] ok: sees 'the lesson from Learn'
+[ui] shot 03q1_continue_card
+[ui] ok: sees 'closed: back on Learn'
+[ui] ok: lesson in progress on Learn's path
+[ui] ok: sees 'continued at card 2'
+[ui] shot 03q2_path_states
+[ui] ok: a lesson's circle says not started
+[ui] ok: no 'no lesson done yet'
+[ui] ok: the next lesson's circle says so
+[ui] == part placement
+[ui] ok: sees 'level dialog: Find my level'
+[ui] shot 03q3_placement_intro
+[ui] ok: sees 'placement test start'
+[ui] ok: sees 'first placement question'
+[ui] ok: sees 'not known: I don't know yet'
+[ui] shot 03q4_placement_question
+[ui] ok: sees 'second placement question'
+[ui] ok: sees 'asked before the round is left'
+[ui] ok: sees 'the test can go on'
+[ui] ok: sees 'or start again'
+[ui] shot 03q4b_placement_continue
+[ui] ok: sees 'it goes on at its question'
+[ui] shot 03q5_placement_result
+[ui] ok: sees 'placement result'
+[ui] ok: sees 'suggested level'
+[ui] ok: no 'no lesson before the level'
+[ui] ok: sees 'keep my level'
+[ui] shot 03q5a_placement_choose
+[ui] ok: sees 'the result is the learner's level'
+[ui] ok: sees 'the lesson to start at'
+[ui] ok: sees 'Take the test again'
+[ui] ok: sees 'Me shows the level found'
+[ui] ok: sees 'cheat sheet list'
+[ui] shot 03q5b_cheat_sheets
+[ui] ok: sees 'a sheet'
+[ui] shot 03q5c_cheat_sheet
+[ui] shot 03q6_my_mistakes
+[ui] ok: sees 'My mistakes title'
+[ui] ok: sees 'Words part'
+[ui] ok: sees 'words: practise or none yet'
+[ui] shot 03q7_mistakes_practiced
+[ui] ok: sees 'practice result'
+[ui] shot 03q8_grammar_menu
+[ui] ok: sees 'menu: Find my level'
+[ui] shot 03r_grammar_english_list
+[ui] ok: sees 'first English lesson'
+[ui] shot 03s_search_word
+[ui] ok: sees 'Separable verbs (like fernsehen, anrufen)'
+[ui] shot 03t_search_topic
+[ui] ok: sees 'The passive: is made, was built, has been done'
+[ui] ok: sees 'Separable verbs (like fernsehen, anrufen)'
+[ui] shot 03t2_search_two_words
+[ui] ok: sees 'time clauses lesson'
+[ui] shot 03u_search_nothing
+[ui] ok: sees 'No lessons found'
+[ui] ok: no crash
+[ui] ok: never hung
+[ui] failures: 0

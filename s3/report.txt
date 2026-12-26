@@ -1,0 +1,195 @@
+[ui] API 26 · s3: saved textwords learn
+[ui] shot 00_intro_1
+[ui] ok: sees 'Your languages'
+[ui] ok: no 'Skip'
+[ui] ok: no 'More below'
+[ui] ok: sees 'the language in Persian'
+[ui] ok: sees 'learning: German'
+[ui] ok: sees 'level A1'
+[ui] ok: sees 'what A1 means'
+[ui] ok: sees 'test for who is not sure'
+[ui] ok: sees 'explanations: Persian'
+[ui] ok: no 'Your languages'
+[ui] ok: sees 'Your languages'
+[ui] ok: sees 'what A2 means'
+[ui] shot 00_intro_2
+[ui] ok: sees 'Translate in a moment'
+[ui] ok: sees 'Skip'
+[ui] ok: sees 'what is sent'
+[ui] shot 00_intro_3
+[ui] ok: sees 'Keep what you learn'
+[ui] shot 00_intro_4
+[ui] ok: sees 'Learn from real texts'
+[ui] shot 01_first_start
+[ui] ok: keyboard down on first start
+[ui] ok: sees 'Learn tab'
+[ui] ok: sees 'Me tab'
+[ui] ok: keyboard up after a tap on the field
+[ui] ok: sees 'English · German · Persian'
+[ui] ok: sees 'Type a word'
+[ui] == part saved
+[ui] ok: sees 'From German · detected'
+[ui] ok: sees 'meaning header'
+[ui] shot 03v_meaning_first
+[ui] ok: the picture is above the meaning (first)
+[ui] ok: the picture is above the meaning (after another page)
+[ui] shot 03v1_picture_place
+[ui] ok: sees 'From German · detected'
+[ui] shot 03v1_picture_offline
+[ui] ok: the meaning is kept on the phone
+[ui] ok: sees 'From German · detected'
+[ui] ok: sees 'meaning header'
+[ui] ok: sees 'who the picture is by'
+[ui] shot 03v2_picture_large
+[ui] ok: no keyboard after the large picture
+[ui] ok: sees 'Level A1, Beginner'
+[ui] ok: sees 'Remove from saved words'
+[ui] ok: no 'ENGLISH'
+[ui] shot 03w_meaning_scrolled
+[ui] ok: sees 'a translation'
+[ui] shot 03x_translation_first
+[ui] ok: sees 'Undo bar'
+[ui] ok: sees 'saved again'
+[ui] ok: sees 'a translation'
+[ui] shot 03y_english_meaning
+[ui] shot 03z_recording
+[ui] ok: recording started (and stopped)
+[ui] shot 03z2_voice_language
+[ui] shot 03z3_voice_after
+[ui] ok: sees 'Translate tab'
+[ui] ok: sees 'Learn tab'
+[ui] ok: sees 'Practice tab'
+[ui] ok: sees 'Me tab'
+[ui] ok: sees 'tool: Scan text'
+[ui] ok: sees 'tool: Words from a text'
+[ui] ok: sees 'Learn tab: today's lesson'
+[ui] ok: sees 'Practice tab: Today'
+[ui] shot 03z3b_practice_tab
+[ui] ok: sees 'My mistakes row'
+[ui] ok: sees 'Words group'
+[ui] ok: sees 'Me tab: learning profile'
+[ui] ok: sees 'profile: German'
+[ui] shot 03z3c_me_tab
+[ui] ok: sees 'Translate tab again'
+[ui] ok: sees 'Practice tab again'
+[ui] ok: sees 'Back from Practice: Translate'
+[ui] ok: no 'Practice screen gone'
+[ui] shot 03z4_home_tiles
+[ui] shot 03z5_saved_words
+[ui] ok: sees 'Tisch with its article'
+[ui] ok: sees 'Import or export'
+[ui] shot 03z6_folder
+[ui] ok: sees 'folder chip'
+[ui] ok: sees 'rename and delete in sight'
+[ui] ok: sees 'Today: start'
+[ui] shot 03z7_review_front
+[ui] ok: sees 'options line'
+[ui] ok: sees 'options sheet'
+[ui] shot 03z7a_review_options
+[ui] ok: sees 'Mixed is the default'
+[ui] ok: review scope in the options
+[ui] ok: sees 'options sheet again'
+[ui] ok: review modes shown
+[ui] ok: sees 'type field'
+[ui] shot 03z7b_review_type
+[ui] ok: sees 'judged wrong'
+[ui] ok: sees 'typed once more'
+[ui] shot 03z7c_review_typed
+[ui] ok: sees 'count it as right'
+[ui] shot 03z7d_review_continue
+[ui] ok: sees 'Undo the last answer'
+[ui] ok: no 'Undo, after it was used'
+[ui] shot 03z7e_review_undone
+[ui] ok: sees 'asked once more'
+[ui] ok: sees 'options sheet, once more'
+[ui] shot 03z8_review_back
+[ui] ok: sees 'the meaning is asked for too'
+[ui] ok: reviewed one card (article)
+[ui] == part learn
+[ui] ok: sees 'today's lesson'
+[ui] ok: sees 'today: new words first'
+[ui] ok: sees 'units'
+[ui] ok: a grammar lesson on the path
+[ui] ok: no 'no separate grammar section'
+[ui] shot 03z15b_learn
+[ui] (no weak words yet: no weak spots row)
+[ui] ok: sees 'today's lesson again'
+[ui] ok: sees 'lesson exercise'
+[ui] shot 03z15c_lesson
+[ui] ok: sees 'next exercise'
+[ui] ok: sees 'stop question'
+[ui] ok: sees 'learn home again'
+[ui] ok: sees 'a word met'
+[ui] ok: sees 'the plan goes on'
+[ui] ok: sees 'streak'
+[ui] ok: sees 'answers this week'
+[ui] ok: sees 'streak counts words and grammar'
+[ui] ok: sees 'mistakes to practise'
+[ui] ok: sees 'how to set one'
+[ui] ok: sees 'weekly goal'
+[ui] shot 03z15e_progress
+[ui] ok: sees 'Words part'
+[ui] ok: sees 'words per level'
+[ui] ok: sees 'chart'
+[ui] ok: sees 'Grammar part'
+[ui] ok: sees 'grammar lessons done'
+[ui] ok: sees 'grammar stars'
+[ui] ok: sees 'lessons mastered'
+[ui] ok: sees 'Certificates part'
+[ui] ok: sees 'certificates or none yet'
+[ui] shot 03z15e2_progress_grammar
+[ui] ok: sees 'My mistakes from Progress'
+[ui] ok: sees 'put on translated'
+[ui] ok: sees 'wear'
+[ui] ok: sees 'wear in Persian'
+[ui] shot 03z15f_put_on_wear
+[ui] ok: sees 'put on shown'
+[ui] ok: sees 'drawing'
+[ui] ok: no 'German caption'
+[ui] shot 03z15g_put_on_drawing
+[ui] ok: sees 'a translation'
+[ui] ok: sees 'the castle'
+[ui] ok: sees 'lock in English'
+[ui] ok: no 'a castle's word under the lock'
+[ui] shot 03z15h_schloss_lock
+[ui] ok: sees 'Schloss saved'
+[ui] ok: sees 'Schloss in Saved words'
+[ui] ok: sees 'the meaning chosen on its card'
+[ui] ok: no 'castle and lock on one card'
+[ui] ok: no 'castle and lock on one card, in English'
+[ui] shot 03z15i_schloss_card
+[ui] ok: sees 'a translation'
+[ui] ok: sees 'the plural and its singular'
+[ui] ok: sees 'shops among them'
+[ui] ok: sees 'deals among them'
+[ui] shot 03z15j_plural_meanings
+[ui] ok: sees 'deals in English'
+[ui] ok: no 'shops with the deals'
+[ui] shot 03z15k_plural_chosen
+[ui] ok: sees 'shops in English'
+[ui] shot 03z15k2_plural_other
+[ui] ok: sees 'From German · detected'
+[ui] ok: no 'meanings hidden'
+[ui] ok: no 'the translation hidden'
+[ui] ok: no 'no second tap'
+[ui] shot 03z15i_schloss_meaning_first
+[ui] == part textwords
+[ui] ok: sees 'new words'
+[ui] shot 03z16_text_words
+[ui] ok: sees 'German text · Words new at level'
+[ui] shot 03z17_text_words_c1
+[ui] ok: sees 'new words'
+[ui] shot 03z18_text_words_folder
+[ui] ok: sees 'a folder with its words'
+[ui] ok: sees 'new folder option'
+[ui] ok: sees 'No new words at this level'
+[ui] shot 03z19_search
+[ui] ok: sees '1 word found'
+[ui] ok: sees 'Tisch'
+[ui] shot 03z20_sorted
+[ui] ok: sees 'found elsewhere'
+[ui] ok: sees 'Tisch from another folder'
+[ui] shot 03z20b_search_elsewhere
+[ui] ok: no crash
+[ui] ok: never hung
+[ui] failures: 0

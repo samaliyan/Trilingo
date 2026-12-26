@@ -1,0 +1,277 @@
+[ui] API 26 · s4: drills recent dayword
+[ui] shot 00_intro_1
+[ui] ok: sees 'Your languages'
+[ui] ok: no 'Skip'
+[ui] ok: no 'More below'
+[ui] ok: sees 'the language in Persian'
+[ui] ok: sees 'learning: German'
+[ui] ok: sees 'level A1'
+[ui] ok: sees 'what A1 means'
+[ui] ok: sees 'test for who is not sure'
+[ui] ok: sees 'explanations: Persian'
+[ui] ok: no 'Your languages'
+[ui] ok: sees 'Your languages'
+[ui] ok: sees 'what A2 means'
+[ui] shot 00_intro_2
+[ui] ok: sees 'Translate in a moment'
+[ui] ok: sees 'Skip'
+[ui] ok: sees 'what is sent'
+[ui] shot 00_intro_3
+[ui] ok: sees 'Keep what you learn'
+[ui] shot 00_intro_4
+[ui] ok: sees 'Learn from real texts'
+[ui] shot 01_first_start
+[ui] ok: keyboard down on first start
+[ui] ok: sees 'Learn tab'
+[ui] ok: sees 'Me tab'
+[ui] ok: keyboard up after a tap on the field
+[ui] ok: sees 'English · German · Persian'
+[ui] ok: sees 'Type a word'
+[ui] == part drills
+[ui] ok: sees 'question'
+[ui] ok: sees 'at the learner's level'
+[ui] shot 03z9_find_mistake
+[ui] ok: sees 'Question 1'
+[ui] ok: sees 'Question 1'
+[ui] ok: sees 'question'
+[ui] shot 03z10_practice
+[ui] ok: sees 'question again'
+[ui] ok: sees 'level A1'
+[ui] ok: sees 'reader'
+[ui] shot 03z10b_reader_home
+[ui] ok: sees 'known share'
+[ui] shot 03z10c_reader_text
+[ui] ok: sees 'by the level'
+[ui] ok: sees 'an estimate'
+[ui] shot 03z10c0_reader_how
+[ui] ok: sees 'the words are new again'
+[ui] ok: sees 'all known'
+[ui] ok: sees 'a word's sheet'
+[ui] shot 03z10c0_not_known
+[ui] ok: sees 'one new word'
+[ui] ok: sees 'word sheet in the Reader'
+[ui] shot 03z10c1_reader_word
+[ui] ok: ruft … an → anrufen
+[ui] ok: sees 'the other language'
+[ui] ok: paused, can go on
+[ui] shot 03z10c2_reader_aloud
+[ui] ok: sees 'your texts'
+[ui] ok: sees 'shadow task'
+[ui] ok: sees 'say or note'
+[ui] ok: sees '1 of 8'
+[ui] shot 03z10d_shadowing
+[ui] ok: sees 'hidden'
+[ui] ok: sees '2 of 8'
+[ui] ok: sees 'where the text goes'
+[ui] ok: sees 'result'
+[ui] shot 03z11_check
+[ui] ok: sees 'possible mistake'
+[ui] ok: sees 'the app's fix'
+[ui] ok: sees 'right after the fix'
+[ui] ok: sees 'the text is kept'
+[ui] ok: sees 'Undo'
+[ui] ok: sees 'result'
+[ui] ok: sees 'the infinitive'
+[ui] shot 03z11a_check_modal
+[ui] ok: sees 'the other language'
+[ui] shot 03z11c_check_language
+[ui] ok: sees 'checked as German'
+[ui] ok: lesson suggested after Check a sentence
+[ui] shot 03z11b_suggestion
+[ui] ok: no 'suggestion'
+[ui] ok: sees 'the words of the photo'
+[ui] shot 03z12_scan
+[ui] ok: sees 'Tap a word to translate it.'
+[ui] ok: sees 'turn photo'
+[ui] ok: sees 'the translation of Bahnhof, on the screen'
+[ui] ok: sees 'its language'
+[ui] ok: sees 'the word can be opened'
+[ui] ok: Bahnhof is in view above its translation
+[ui] shot 03z13_scan_word
+[ui] ok: no 'Open the word'
+[ui] ok: sees 'one line chosen'
+[ui] ok: sees 'its translation'
+[ui] ok: sees 'two lines chosen'
+[ui] shot 03z13c_scan_lines
+[ui] ok: sees 'one line again'
+[ui] ok: sees 'text translated'
+[ui] shot 03z13b_scan_text
+[ui] ok: sees 'Leave this text?'
+[ui] ok: sees 'the text is still there'
+[ui] ok: no 'the text'
+[ui] ok: sees 'the words of the tall photo'
+[ui] ok: sees 'the translation of Fahrrad, on the screen'
+[ui] ok: sees 'its language'
+[ui] ok: sees 'the word can be opened'
+[ui] ok: Fahrrad is in view above its translation
+[ui] shot 03z13d_scan_tall_top
+[ui] ok: sees 'the translation of Schlüssel, on the screen'
+[ui] ok: sees 'its language'
+[ui] ok: sees 'the word can be opened'
+[ui] ok: Schlüssel is in view above its translation
+[ui] shot 03z13e_scan_tall_low
+[ui] ok: no 'Open the word'
+[ui] ok: sees 'the picture is still there'
+[ui] ok: sees 'the words of the long photo'
+[ui] ok: 201 of 201 words read
+[ui] shot 03z13f_scan_long
+[ui] ok: sees 'the translation of Flughafen, on the screen'
+[ui] ok: sees 'its language'
+[ui] ok: sees 'the word can be opened'
+[ui] ok: Flughafen is in view above its translation
+[ui] shot 03z13g_scan_long_end
+[ui] ok: several pictures can be shared to Scan text
+[ui] shot 03z14_listen_write
+[ui] ok: sees 'Question 1'
+[ui] ok: sees 'the letter written'
+[ui] shot 03z15_listen_write_checked
+[ui] ok: sees 'Not quite.'
+[ui] ok: sees 'the right answer, named'
+[ui] ok: sees 'Question 1'
+[ui] ok: sees 'stories list'
+[ui] shot 03z14b_stories
+[ui] ok: sees 'the story open'
+[ui] ok: sees 'the list where it was left'
+[ui] ok: no 'read, though only opened'
+[ui] ok: sees 'story key words'
+[ui] ok: sees 'read aloud button'
+[ui] shot 03z14c_story_word
+[ui] ok: sees 'word sheet'
+[ui] ok: heiße → heißen
+[ui] ok: sees 'play from here'
+[ui] ok: sees 'answer marked right'
+[ui] shot 03z14d_story_question
+[ui] ok: sees 'read aloud, also at the end'
+[ui] ok: sees 'back to the list'
+[ui] ok: sees 'the list where it was left'
+[ui] ok: sees 'word order task'
+[ui] shot 03z14e_word_order
+[ui] ok: sees 'skipped: not quite'
+[ui] ok: sees 'next sentence'
+[ui] ok: sees 'asked before the round is left'
+[ui] ok: sees 'a situation'
+[ui] ok: sees 'the situation found'
+[ui] ok: no 'the others are not'
+[ui] shot 03z14f0_phrases_search
+[ui] ok: sees 'all the situations again'
+[ui] ok: sees 'a phrase'
+[ui] shot 03z14f_phrases
+[ui] ok: sees 'letter screen'
+[ui] ok: sees 'sender explained'
+[ui] shot 03z14g_letter
+[ui] ok: sees 'the letter is kept'
+[ui] ok: sees 'the letter is back'
+[ui] shot 03z14g2_letter_kept
+[ui] ok: sees 'plural task'
+[ui] shot 03z14h_plurals
+[ui] ok: sees 'the letter keys, capital at the start of a noun'
+[ui] ok: sees 'shown: not quite'
+[ui] ok: sees 'plural shown'
+[ui] ok: sees 'next noun'
+[ui] ok: sees 'asked before the round is left'
+[ui] ok: sees 'the sets'
+[ui] shot 03z18_exam_sets
+[ui] ok: sees 'a letter to read'
+[ui] shot 03z18_exam_reading
+[ui] shot 03z18_exam_reading_answered
+[ui] ok: sees 'asked before the round is left'
+[ui] ok: sees 'the sets again'
+[ui] ok: sees 'a conversation'
+[ui] shot 03z18_exam_listening
+[ui] ok: sees 'the text comes after the answer'
+[ui] shot 03z18_exam_form
+[ui] shot 03z18_exam_speaking
+[ui] ok: sees 'exam mode begins with listening'
+[ui] shot 03z18_exam_mode
+[ui] == part recent
+[ui] (seed: house and hous looked up)
+[ui] ok: sees 'a translation'
+[ui] ok: sees 'a correction'
+[ui] (seed: fernsehen looked up)
+[ui] ok: sees 'a translation'
+[ui] (seed: Gift looked up)
+[ui] ok: sees 'a translation'
+[ui] shot 09_recent_keyboard
+[ui] ok: keyboard open
+[ui] ok: sees 'Learn tab above the keyboard'
+[ui] ok: sees 'Me tab above the keyboard'
+[ui] shot 09b_recent
+[ui] ok: sees 'Recent'
+[ui] ok: no 'hous'
+[ui] ok: no 'Schmeterling'
+[ui] shot 10_remove_dialog
+[ui] ok: undo brought the word back
+[ui] shot 10b_swiped_away
+[ui] ok: sees 'Removed “fernsehen”'
+[ui] ok: no 'fernsehen'
+[ui] shot 10c_swiped_saved
+[ui] ok: sees 'swiped again: off the saved words'
+[ui] ok: no 'the bar, after Undo'
+[ui] ok: sees 'found in Recent'
+[ui] ok: no 'the other words'
+[ui] shot 10d_recent_search
+[ui] ok: sees 'the word found'
+[ui] ok: sees 'the words found, still there'
+[ui] ok: no 'the other words, still not'
+[ui] ok: sees 'Recent again'
+[ui] shot 11_from_history
+[ui] ok: sees 'Haus'
+[ui] ok: their review is off too
+[ui] shot 11b_history_off
+[ui] ok: sees 'history off notice'
+[ui] ok: no 'Recent'
+[ui] shot 11c_history_on
+[ui] shot 12_offline_known
+[ui] ok: sees 'Haus'
+[ui] offline dictionary: this emulator stayed online (answered by the service)
+[ui] shot 13_offline_new
+[ui] offline message test skipped: this emulator stayed online
+[ui] ok: sees 'a translation'
+[ui] shot 14_back_online
+[ui] ok: sees 'number row'
+[ui] shot 15a_number
+[ui] ok: sees 'twelve thousand'
+[ui] shot 15_no_letters
+[ui] ok: sees 'Type a word to translate.'
+[ui] ok: sees 'a translation'
+[ui] ok: sees 'its answer, gone from Recent and without internet'
+[ui] ok: no 'No internet'
+[ui] shot 15b_kept_answer
+[ui] ok: sees 'how many are kept'
+[ui] shot 15c_kept_setting
+[ui] shot 15d_clear_kept
+[ui] ok: no 'nothing left to clear'
+[ui] == part dayword
+[ui] ok: sees 'the first page of a new install'
+[ui] ok: no 'the introduction still open'
+[ui] ok: sees 'no words yet'
+[ui] ok: sees 'Translate from the empty page'
+[ui] ok: sees 'to do today'
+[ui] ok: sees 'a newcomer is invited'
+[ui] shot 29_today_new
+[ui] ok: sees 'Learn opened by it'
+[ui] ok: sees 'Back leads to Translate'
+[ui] ok: sees 'its meaning is to be guessed'
+[ui] shot 29_day_card
+[ui] ok: no 'Guess first, then tap to see the meaning'
+[ui] ok: sees 'its meaning in English'
+[ui] ok: sees 'its meaning in Persian'
+[ui] shot 29_day_card_meaning
+[ui] shot 29_day_card_dark
+[ui] shot 29_day_card_notebook_dark
+[ui] shot 29_day_card_colours_dark
+[ui] shot 29_day_card_notebook
+[ui] shot 29_day_card_colours
+[ui] shot 29_day_card_again
+[ui] shot 29_day_card_online
+[ui] ok: sees 'a translation'
+[ui] ok: sees 'the word of the day on one line'
+[ui] shot 29_day_line
+[ui] ok: sees 'a word to review on To do today'
+[ui] ok: sees 'the lesson as a step'
+[ui] ok: sees 'today's lesson'
+[ui] ok: sees 'units by theme'
+[ui] shot 29_learn_themes
+[ui] ok: no crash
+[ui] ok: never hung
+[ui] failures: 0

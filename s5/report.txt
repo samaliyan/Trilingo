@@ -1,0 +1,115 @@
+[ui] API 26 · s5: settings widgets
+[ui] shot 00_intro_1
+[ui] ok: sees 'Your languages'
+[ui] ok: no 'Skip'
+[ui] ok: no 'More below'
+[ui] ok: sees 'the language in Persian'
+[ui] ok: sees 'learning: German'
+[ui] ok: sees 'level A1'
+[ui] ok: sees 'what A1 means'
+[ui] ok: sees 'test for who is not sure'
+[ui] ok: sees 'explanations: Persian'
+[ui] ok: no 'Your languages'
+[ui] ok: sees 'Your languages'
+[ui] ok: sees 'what A2 means'
+[ui] shot 00_intro_2
+[ui] ok: sees 'Translate in a moment'
+[ui] ok: sees 'Skip'
+[ui] ok: sees 'what is sent'
+[ui] shot 00_intro_3
+[ui] ok: sees 'Keep what you learn'
+[ui] shot 00_intro_4
+[ui] ok: sees 'Learn from real texts'
+[ui] shot 01_first_start
+[ui] ok: keyboard down on first start
+[ui] ok: sees 'Learn tab'
+[ui] ok: sees 'Me tab'
+[ui] ok: keyboard up after a tap on the field
+[ui] ok: sees 'English · German · Persian'
+[ui] ok: sees 'Type a word'
+[ui] == part settings
+[ui] shot 16_settings
+[ui] ok: sees 'Me, from Settings'
+[ui] the row of a reminder that cannot appear: checked on API 33 and later only
+[ui] ok: sees 'the reminder's row with its time'
+[ui] ok: no 'nothing blocks it'
+[ui] ok: sees 'reminder off again'
+[ui] ok: sees 'the page left open, after the app icon'
+[ui] shot 17_service_choice
+[ui] ok: sees 'a result'
+[ui] MyMemory did not answer from this network (daily limit); Google was used instead — ok
+[ui] shot 18_mymemory
+[ui] ok: sees 'the same place after the change'
+[ui] shot 19_settings_dark
+[ui] ok: sees 'From German · detected'
+[ui] shot 20_dark_result
+[ui] ok: no 'Conjugation'
+[ui] ok: sees 'example sentences'
+[ui] shot 20c_dark_examples
+[ui] ok: sees 'a translation'
+[ui] shot 20b_dark_conjugation
+[ui] shot 20d_shown_choice
+[ui] ok: sees 'a translation'
+[ui] shot 20e_english_only
+[ui] ok: sees 'English translation'
+[ui] ok: no 'Persian translation'
+[ui] ok: no 'a Persian meaning to choose'
+[ui] ok: sees 'a translation'
+[ui] ok: sees 'freundlich in English'
+[ui] ok: no 'freundlich in Persian'
+[ui] ok: sees 'all three again'
+[ui] ok: sees 'a translation'
+[ui] shot 26a_bubble_on
+[ui] shot 26b_bubble_home
+[ui] ok: sees 'bubble panel'
+[ui] ok: sees 'translation in the panel'
+[ui] shot 26c_bubble_panel
+[ui] ok: sees 'Vibration'
+[ui] ok: offline models downloaded
+[ui] the sentence was not translated on this emulator — not checked that it stays on the phone
+[ui] shot 26d_backup_picker
+[ui] shot 26e_restore_picker
+[ui] ok: sees 'restore question'
+[ui] shot 26f_restore_confirm
+[ui] ok: backup saved and restored
+[ui] shot 26g_after_restore
+[ui] ok: sees 'the card of the lock'
+[ui] ok: no 'the castle on it'
+[ui] ok: sees 'the learner's own text stays'
+[ui] shot 26h_old_cards
+[ui] == part widgets
+[ui] (seed: Tisch saved, the folder Class)
+[ui] ok: sees 'a translation'
+[ui] ok: sees 'seed: Tisch saved'
+[ui] shot 21_pin_widget_dialog
+[ui] shot 22_home_screen_widget
+[ui] shot 23_opened_from_widget
+[ui] ok: sees 'translate window'
+[ui] app updated in place
+[ui] shot 23a_home_after_update
+[ui] ok: sees 'widget after update'
+[ui] shot 23b_widget_after_update
+[ui] ok: sees 'translate window after update'
+[ui] ok: sees 'widget opens the app (setting)'
+[ui] shot 23c_widget_opens_app
+[ui] ok: sees 'app from the widget'
+[ui] ok: no 'no small window'
+[ui] ok: keyboard up after the widget
+[ui] ok: sees 'the page left open, after Back'
+[ui] ok: sees 'Learn tab above the keyboard (widget)'
+[ui] shot 23d_pin_word_card
+[ui] shot 23e_word_card
+[ui] ok: sees 'what to do'
+[ui] shot 23f_word_card_turned
+[ui] ok: sees 'turned over: the answers'
+[ui] ok: no 'no window over it'
+[ui] ok: sees 'a translation'
+[ui] ok: sees 'home after Back'
+[ui] ok: no 'result after Back'
+[ui] ok: sees 'Practice tab'
+[ui] ok: sees 'Translate tab'
+[ui] ok: Back on Translate's home left the app
+[ui] ok: no 'no tab after leaving'
+[ui] ok: no crash
+[ui] ok: never hung
+[ui] failures: 0
