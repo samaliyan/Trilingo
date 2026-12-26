@@ -408,6 +408,10 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             wantKeyboard = false;
             openKeyboardNow();
         }
+        // only the start opens the keyboard by itself: else it came up again, over the page, each time a panel or the
+        // large picture was closed ("always visible" holds for every return to the window)
+        if (!hasFocus) getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE
+                | WindowManager.LayoutParams.SOFT_INPUT_STATE_HIDDEN);
     }
 
     @Override protected void onPause() {

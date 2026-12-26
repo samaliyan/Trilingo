@@ -4,6 +4,7 @@
 
 **Clearer**
 - **No shortened words as a translation.** For "komm" the translation service sometimes answered "comm." instead of "come". Now the app's own dictionary corrects such an answer, for every word it knows and every form of its verbs, also when the service only repeats the word.
+- **The keyboard no longer comes back by itself.** When the app was opened from its widget or tile, the keyboard came up again over the page each time the large picture or a panel like Conjugation was closed.
 
 ## 2.15 — 2026-12-26
 
