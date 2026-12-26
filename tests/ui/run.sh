@@ -1088,6 +1088,7 @@ scroll_to "the picture, offline after a new start" "^Picture: Tisch.*"; shot 03v
 net_on; adb shell am force-stop "$PKG"; open_app
 type_text "Tisch"; wait_for "From German · detected" "" 20; back
 wait_for "meaning header" "^MEANING IN GERMAN$" 25; sleep 4
+tab Learn; sleep 2; tab Translate; sleep 2     # (else the keyboard comes back when the large picture is closed)
 scroll_top; scroll_to "picture" "^Picture: Tisch.*"
 # 2.10: enlarged, with who it is by; Back closes it
 tap "the picture" "^Picture: Tisch.*"; sleep 2
