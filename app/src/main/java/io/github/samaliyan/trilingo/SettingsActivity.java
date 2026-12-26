@@ -648,10 +648,10 @@ public final class SettingsActivity extends Activity {
             store.setKeepAnswers(b);
             content.post(this::build);
         });
-        long[] kept = AnswerDisk.size(this);
-        int words = (int) kept[0];
+        long[] answers = AnswerDisk.size(this);
+        int words = (int) answers[0];
         if (words > 0) item(getString(R.string.clear_answers), getResources().getQuantityString(R.plurals.answers_kept, words, words,
-                android.text.format.Formatter.formatShortFileSize(this, kept[1])), v ->
+                android.text.format.Formatter.formatShortFileSize(this, answers[1])), v ->
                 new AlertDialog.Builder(this, ui.dialogTheme())
                     .setTitle(R.string.clear_answers_confirm)
                     .setMessage(R.string.clear_answers_body)
