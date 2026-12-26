@@ -1,0 +1,337 @@
+210 checks, 0 failures
+540 checks, 0 failures
+32 checks, 0 failures
+loaded 31537 EN, 37841 DE, 20960 FA words, 51668 nouns in 339 ms
+362 checks, 0 failures
+158 German and 111 English lessons
+116543 checks, 0 failures
+1318 written questions
+73644 checks, 0 failures
+88 questions, 14170 checks, 0 failures
+88173 checks, 0 failures
+Trilingo: could not save notebook.json
+272 checks, 0 failures
+5357 checks, 0 failures
+651 checks, 0 failures
+624 checks, 0 failures
+455 checks, 0 failures
+word family: 5232 rows, without Persian 0 still Persian
+533 checks, 0 failures
+19623 checks, 0 failures
+654 checks, 0 failures
+Trilingo: could not save x.json
+Trilingo: could not save notebook.json
+1345 checks, 0 failures
+146 checks, 0 failures
+308 checks, 0 failures
+118 checks, 0 failures
+18 checks, 0 failures
+37 checks, 0 failures
+29 checks, 0 failures
+174 checks, 0 failures
+shadowing worst case: 5 ms
+1180 checks, 0 failures
+2811 checks, 0 failures
+EN distances: 175 ms plain, 30 ms
+DE distances: 269 ms plain, 34 ms
+FA distances: 136 ms plain, 19 ms
+3456 lookups, at most 9 requests and 15.0 s
+33064 checks, 0 failures
+77 checks, 0 failures
+200 texts, 21 s
+12508 checks, 0 failures
+1126 checks, 0 failures
+199 checks, 0 failures
+316 checks, 0 failures
+points found: A 144/144 B 143/144 C 105/106 D 37/78 N 32/1580 M 21/1004 left 3/66
+1367 checks, 0 failures
+LetterTest: 2973 checks, 0 failures
+63 checks, 0 failures
+a/b/c [15, 15, 14], richtig/falsch [28, 28], offers [10, 10], right one longest 12 / shortest 8 of 44, longer offer 12
+5663 words, 1110 different, 127 allowed
+3213 checks, 0 failures
+74 checks, 0 failures
+notebook.json: 915 KB
+B1 list for the word of the day: 2500 words
+backup file: 962 KB
+
+operation (5000 cards)                                median ms
+serialise (toJson)                                        28.97
+save (toJson + write + fsync)                             25.80
+load (read + parse)                                       60.10
+isSaved x10000 (5000 hits, 5000 misses)                    8.22
+due today (all, no limit)                                  3.08
+due with 300 recent lookups                                6.00
+review scopes (all, DE, EN, each folder)                   8.07
+saved(all), newest first                                   1.76
+folder chips (count all, none, each folder, hard)          4.14
+search "ha" (filter all)                                   9.15
+search as typed: h, ha, hau, haus                          7.40
+sort newest                                                2.73
+sort oldest                                                3.07
+sort A-Z                                                   9.71
+sort level                                                14.24
+sort hardest                                               2.88
+sort due                                                   1.81
+folder counts in one pass (countsByFolder)                 0.90
+hard words + hard review                                   3.00
+Notebook page review button (due, first 20)                1.99
+progress page (learned, forecast 7 days)                   1.72
+words without translation                                  0.61
+reader: saved words by key                                 3.23
+widget card (WordCards.pick)                               1.37
+widget card queue (WordCards.queue)                        2.32
+answer buttons preview                                     0.01
+one answer (grade + save the file)                        13.50
+word of the day (B1, saved skipped)                        0.03
+word of the day, every B1 word saved                       1.23
+Anki export (all)                                         18.28
+print page (HTML, all)                                     7.11
+Anki import: parse 5000 rows                             120.41
+Anki import: already saved count                           5.69
+Anki import into an empty notebook                        34.76
+backup: create                                             9.83
+backup: read                                              40.02
+restore into an empty notebook                            27.94
+restore into the same notebook (no new words)             69.72
+
+114 checks, 0 failures
+18 checks, 0 failures
+43 checks, 0 failures
+  beautiful: Noun: Someone who is beautiful. Can be used as a term of address.
+  house: Noun: A structure built or serving as an abode of human beings.
+  run: Verb: To move swiftly.
+  run: Verb: To move swiftly.
+  house: Noun: A structure built or serving as an abode of human beings. – This is my house and my family's ancestral home.
+  beautiful: Adjective: Possessing beauty, impressing the eye; attractive. – Anyone who has ever met her thought she was absolutely beautiful.
+  distinguish: Verb: To recognize someone or something as different from others based on its characteristics.
+  give_up: Verb: To surrender (someone or something); to inform on (someone). – He was surrounded, so gave himself up.
+2826 checks, 0 failures
+162 checks, 0 failures
+271 checks, 0 failures
+25449 checks, 0 failures
+49 checks, 0 failures
+ReadAloudTest: 113 checks, 0 failures
+ReadingTest: 1890 checks, 0 failures
+WordInTextTest: 386 checks, 0 failures
+61648 checks, 0 failures
+244 checks, 0 failures
+335 checks, 0 failures
+460 checks, 0 failures
+176 notes {grammar=40, words=42, prep=32, time=16, nouns=29, life=17}
+7483 checks, 0 failures
+1720 checks, 0 failures
+336 checks, 0 failures
+92657 checks, 0 failures
+73 checks, 0 failures
+Reasons that name a case (36 examples):
+  Case: an der Ausfahrt (Dativ) – die Ausfahrt is feminine   ← Wir sind schon wieder an der Ausfahrt vorbeigefahren!
+      «Ausfahrt» مؤنث است (die Ausfahrt). بعد از «an» حالت Dativ لازم است و حرف تعریفش der می‌شود: an der Ausfahrt. این حرف اضافه در جواب Wo? و Wann? با Dativ و در جواب Wohin? با Akkusativ می‌آید.
+  Case: an der Ecke (Dativ) – die Ecke is feminine   ← Die kleine Bäckerei an der Ecke ist super.
+      «Ecke» مؤنث است (die Ecke). بعد از «an» حالت Dativ لازم است و حرف تعریفش der می‌شود: an der Ecke. این حرف اضافه در جواب Wo? و Wann? با Dativ و در جواب Wohin? با Akkusativ می‌آید.
+  Case: an der Kirche (Dativ) – die Kirche is feminine   ← Gehen Sie an der Kirche vorbei und dann links.
+      «Kirche» مؤنث است (die Kirche). بعد از «an» حالت Dativ لازم است و حرف تعریفش der می‌شود: an der Kirche. این حرف اضافه در جواب Wo? و Wann? با Dativ و در جواب Wohin? با Akkusativ می‌آید.
+  Case: an der Tür (Dativ) – die Tür is feminine   ← Jemand ist an der Tür.
+      «Tür» مؤنث است (die Tür). بعد از «an» حالت Dativ لازم است و حرف تعریفش der می‌شود: an der Tür. این حرف اضافه در جواب Wo? و Wann? با Dativ و در جواب Wohin? با Akkusativ می‌آید.
+  Case: auf der Liste (Dativ) – die Liste is feminine   ← Die bis Freitag zu erledigenden Aufgaben stehen auf der Liste.
+      «Liste» مؤنث است (die Liste). بعد از «auf» حالت Dativ لازم است و حرف تعریفش der می‌شود: auf der Liste. این حرف اضافه در جواب Wo? و Wann? با Dativ و در جواب Wohin? با Akkusativ می‌آید.
+  Case: auf der Party (Dativ) – die Party is feminine   ← Auf der Party hatten wir viel Spaß.
+      «Party» مؤنث است (die Party). بعد از «auf» حالت Dativ لازم است و حرف تعریفش der می‌شود: auf der Party. این حرف اضافه در جواب Wo? و Wann? با Dativ و در جواب Wohin? با Akkusativ می‌آید.
+  Case: aus der Türkei (Dativ) – die Türkei is feminine   ← Mein Kollege kommt aus der Türkei.
+      «Türkei» مؤنث است (die Türkei). بعد از «aus» حالت Dativ لازم است و حرف تعریفش der می‌شود: aus der Türkei.
+  Case: außerhalb der Stadt (Genitiv) – die Stadt is feminine   ← Außerhalb der Stadt ist die Miete billiger.
+      «Stadt» مؤنث است (die Stadt). بعد از «außerhalb» حالت Genitiv لازم است و حرف تعریفش der می‌شود: außerhalb der Stadt.
+  Case: bei der Abstimmung (Dativ) – die Abstimmung is feminine   ← Bei der Abstimmung enthielten sich drei Mitglieder der Stimme.
+      «Abstimmung» مؤنث است (die Abstimmung). بعد از «bei» حالت Dativ لازم است و حرف تعریفش der می‌شود: bei der Abstimmung.
+  Case: bei der Ankunft (Dativ) – die Ankunft is feminine   ← Bei der Ankunft erhalten Sie einen Schlüssel.
+      «Ankunft» مؤنث است (die Ankunft). بعد از «bei» حالت Dativ لازم است و حرف تعریفش der می‌شود: bei der Ankunft.
+  Case: bei der Post (Dativ) – die Post is feminine   ← Ein Bekannter von mir arbeitet bei der Post.
+      «Post» مؤنث است (die Post). بعد از «bei» حالت Dativ لازم است و حرف تعریفش der می‌شود: bei der Post.
+  Case: bei der Post (Dativ) – die Post is feminine   ← Sie arbeitet bei der Post.
+      «Post» مؤنث است (die Post). بعد از «bei» حالت Dativ لازم است و حرف تعریفش der می‌شود: bei der Post.
+  Case: here der Arbeiten (Genitiv plural) – Arbeiten is plural   ← Nach Abschluss der Arbeiten wird die Straße wieder geöffnet.
+      «Arbeiten» اینجا جمع است و در حالت Genitiv قرار دارد. پس حرف تعریفش der می‌شود: der Arbeiten.
+  Case: here der Stadt (Dativ or Genitiv) – die Stadt is feminine   ← Das ist das beste Restaurant der Stadt.
+      «Stadt» مؤنث است (die Stadt). در این جمله در حالت Dativ یا Genitiv قرار دارد و حرف تعریفش der می‌شود: der Stadt.
+  Case: here der Verantwortung (Dativ or Genitiv) – die Verantwortung is feminine   ← Wir sind uns der Verantwortung bewusst.
+      «Verantwortung» مؤنث است (die Verantwortung). در این جمله در حالت Dativ یا Genitiv قرار دارد و حرف تعریفش der می‌شود: der Verantwortung.
+  Case: in der Küche (Dativ) – die Küche is feminine   ← Wir essen in der Küche Kuchen.
+      «Küche» مؤنث است (die Küche). بعد از «in» حالت Dativ لازم است و حرف تعریفش der می‌شود: in der Küche. این حرف اضافه در جواب Wo? و Wann? با Dativ و در جواب Wohin? با Akkusativ می‌آید.
+  Case: in der Nacht (Dativ) – die Nacht is feminine   ← In der Nacht ist es hier sehr still.
+      «Nacht» مؤنث است (die Nacht). بعد از «in» حالت Dativ لازم است و حرف تعریفش der می‌شود: in der Nacht. این حرف اضافه در جواب Wo? و Wann? با Dativ و در جواب Wohin? با Akkusativ می‌آید.
+  Case: in der Stadt (Dativ) – die Stadt is feminine   ← Ich habe ihn letzte Woche zufällig in der Stadt getroffen.
+      «Stadt» مؤنث است (die Stadt). بعد از «in» حالت Dativ لازم است و حرف تعریفش der می‌شود: in der Stadt. این حرف اضافه در جواب Wo? و Wann? با Dativ و در جواب Wohin? با Akkusativ می‌آید.
+  Case: in der Stadt (Dativ) – die Stadt is feminine   ← In der Stadt ist es laut. Auf dem Land dagegen ist es sehr ruhig.
+      «Stadt» مؤنث است (die Stadt). بعد از «in» حالت Dativ لازم است و حرف تعریفش der می‌شود: in der Stadt. این حرف اضافه در جواب Wo? و Wann? با Dativ و در جواب Wohin? با Akkusativ می‌آید.
+  Case: in der Stadt (Dativ) – die Stadt is feminine   ← Wir wohnen in der Stadt, nicht auf dem Land.
+      «Stadt» مؤنث است (die Stadt). بعد از «in» حالت Dativ لازم است و حرف تعریفش der می‌شود: in der Stadt. این حرف اضافه در جواب Wo? و Wann? با Dativ و در جواب Wohin? با Akkusativ می‌آید.
+  Case: in der Zeitung (Dativ) – die Zeitung is feminine   ← Ich glaube nicht alles, was in der Zeitung steht.
+      «Zeitung» مؤنث است (die Zeitung). بعد از «in» حالت Dativ لازم است و حرف تعریفش der می‌شود: in der Zeitung. این حرف اضافه در جواب Wo? و Wann? با Dativ و در جواب Wohin? با Akkusativ می‌آید.
+  Case: mit der Bahn (Dativ) – die Bahn is feminine   ← Wir fahren mit der Bahn.
+      «Bahn» مؤنث است (die Bahn). بعد از «mit» حالت Dativ لازم است و حرف تعریفش der می‌شود: mit der Bahn.
+  Case: mit der Straßenbahn (Dativ) – die Straßenbahn is feminine   ← Wir fahren mit der Straßenbahn.
+      «Straßenbahn» مؤنث است (die Straßenbahn). بعد از «mit» حالت Dativ لازم است و حرف تعریفش der می‌شود: mit der Straßenbahn.
+  Case: nach der Arbeit (Dativ) – die Arbeit is feminine   ← Nach der Arbeit bin ich sehr müde.
+      «Arbeit» مؤنث است (die Arbeit). بعد از «nach» حالت Dativ لازم است و حرف تعریفش der می‌شود: nach der Arbeit.
+  Case: seit der Schulzeit (Dativ) – die Schulzeit is feminine   ← Lena und ich kennen uns seit der Schulzeit.
+      «Schulzeit» مؤنث است (die Schulzeit). بعد از «seit» حالت Dativ لازم است و حرف تعریفش der می‌شود: seit der Schulzeit.
+  Case: seitens der Regierung (Genitiv) – die Regierung is feminine   ← Seitens der Regierung gab es keine Stellungnahme.
+      «Regierung» مؤنث است (die Regierung). بعد از «seitens» حالت Genitiv لازم است و حرف تعریفش der می‌شود: seitens der Regierung.
+  Case: trotz der Probleme (Genitiv plural) – Probleme is plural   ← Trotz der Probleme sind wir zufrieden.
+      «Probleme» اینجا جمع است و بعد از «trotz» حالت Genitiv لازم است. پس حرف تعریفش der می‌شود: trotz der Probleme.
+  Case: ungeachtet der Kritik (Genitiv) – die Kritik is feminine   ← Ungeachtet der Kritik hält die Regierung an ihrem Plan fest.
+      «Kritik» مؤنث است (die Kritik). بعد از «ungeachtet» حالت Genitiv لازم است و حرف تعریفش der می‌شود: ungeachtet der Kritik.
+  Case: von der Arbeit (Dativ) – die Arbeit is feminine   ← Ich komme gerade von der Arbeit.
+      «Arbeit» مؤنث است (die Arbeit). بعد از «von» حالت Dativ لازم است و حرف تعریفش der می‌شود: von der Arbeit.
+  Case: von der Regierung (Dativ) – die Regierung is feminine   ← Die von der Regierung beschlossenen Maßnahmen gelten ab Montag.
+      «Regierung» مؤنث است (die Regierung). بعد از «von» حالت Dativ لازم است و حرف تعریفش der می‌شود: von der Regierung.
+  Case: vor der Abfahrt (Dativ) – die Abfahrt is feminine   ← Vor der Abfahrt prüfen Sie bitte Ihr Gepäck.
+      «Abfahrt» مؤنث است (die Abfahrt). بعد از «vor» حالت Dativ لازم است و حرف تعریفش der می‌شود: vor der Abfahrt. این حرف اضافه در جواب Wo? و Wann? با Dativ و در جواب Wohin? با Akkusativ می‌آید.
+  Case: vor der Arbeit (Dativ) – die Arbeit is feminine   ← Vor der Arbeit gehe ich schwimmen.
+      «Arbeit» مؤنث است (die Arbeit). بعد از «vor» حالت Dativ لازم است و حرف تعریفش der می‌شود: vor der Arbeit. این حرف اضافه در جواب Wo? و Wann? با Dativ و در جواب Wohin? با Akkusativ می‌آید.
+  Case: vor der Prüfung (Dativ) – die Prüfung is feminine   ← Aus Angst vor der Prüfung hat sie kaum geschlafen.
+      «Prüfung» مؤنث است (die Prüfung). بعد از «vor» حالت Dativ لازم است و حرف تعریفش der می‌شود: vor der Prüfung. این حرف اضافه در جواب Wo? و Wann? با Dativ و در جواب Wohin? با Akkusativ می‌آید.
+  Case: vor der Tür (Dativ) – die Tür is feminine   ← Klaus' Fahrrad steht vor der Tür.
+      «Tür» مؤنث است (die Tür). بعد از «vor» حالت Dativ لازم است و حرف تعریفش der می‌شود: vor der Tür. این حرف اضافه در جواب Wo? و Wann? با Dativ و در جواب Wohin? با Akkusativ می‌آید.
+  Case: wegen der Hitze (Genitiv) – die Hitze is feminine   ← Wegen der Hitze bleiben wir heute zu Hause.
+      «Hitze» مؤنث است (die Hitze). بعد از «wegen» حالت Genitiv لازم است و حرف تعریفش der می‌شود: wegen der Hitze.
+  Case: während der Renovierung (Genitiv) – die Renovierung is feminine   ← Während der Renovierung bleibt das Büro geschlossen.
+      «Renovierung» مؤنث است (die Renovierung). بعد از «während» حالت Genitiv لازم است و حرف تعریفش der می‌شود: während der Renovierung.
+Shown in questions over 12 seeds: 33 case reasons
+13834 checks, 0 failures
+QuestionReasonTest: 44216 checks, 0 failed
+101 checks, 0 failures
+384 checks, 0 failures
+  English A1, 90 %: met 682 of 931, written 650, grammar 22 of 22, days without new words 0 (longest 0), answers a day 28, most 44, most words due 35, move up offered 0
+  German A1, reviews in Practice first: met 900 of 1059, written 864, grammar 67 of 67, days without new words 0 (longest 0), answers a day 10, most 13, most words due 0, move up offered 7
+  German A1, 75 %: met 400 of 1059, written 389, grammar 36 of 67, days without new words 0 (longest 0), answers a day 35, most 51, most words due 46, move up offered 0
+  German A1, all right: met 810 of 1059, written 779, grammar 67 of 67, days without new words 0 (longest 0), answers a day 24, most 28, most words due 20, move up offered 25
+  German A1, 90 %: met 680 of 1059, written 659, grammar 61 of 67, days without new words 0 (longest 0), answers a day 28, most 35, most words due 33, move up offered 1
+  German A1, removes words: met 770 of 1059, written 745, grammar 67 of 67, days without new words 0 (longest 0), answers a day 26, most 37, most words due 32, move up offered 3
+  German A1, ten a day: met 860 of 1059, written 837, grammar 67 of 67, days without new words 0 (longest 0), answers a day 34, most 43, most words due 43, move up offered 0
+  German A1, 40 own words saved at once: met 664 of 1059, written 687, grammar 60 of 67, days without new words 0 (longest 0), answers a day 28, most 39, most words due 36, move up offered 0
+  German A1, never speaks: met 765 of 1059, written 736, grammar 67 of 67, days without new words 0 (longest 0), answers a day 26, most 35, most words due 27, move up offered 3
+  German B1, 90 %: met 689 of 2491, written 669, grammar 8 of 26, days without new words 0 (longest 0), answers a day 28, most 39, most words due 33, move up offered 0
+  German A1, 600 own words saved at once: met 367 of 1059, written 837, grammar 33 of 67, days without new words 0 (longest 0), answers a day 31, most 40, most words due 51, move up offered 2
+  German A1, 600 own words and two article drills a day: met 374 of 1059, written 851, grammar 34 of 67, days without new words 0 (longest 0), answers a day 53, most 65, most words due 48, move up offered 1
+LearnPathTest: 145605 checks, 0 failures
+6381 checks, 0 failures
+DialogueMistakesTest: 15 checks, 0 failures
+39 checks, 0 failures
+281 checks, 0 failures
+1933 checks, 0 failures
+1080 checks, 0 failures
+2770 checks, 0 failures
+2288 checks, 0 failures
+89 checks, 0 failures
+3322 checks, 0 failures
+25 checks, 0 failures
+264396 checks, 0 failures
+105 checks, 0 failures
+335 checks, 0 failures
+1033 checks, 0 failures
+20562 checks, 0 failures
+588 checks, 0 failures
+6320 checks, 0 failures
+6723 checks, 0 failures
+which meaning, without Persian: 13476 words, 2440 with a choice, 2411 keep it
+735 checks, 0 failures
+54 checks, 0 failures
+19328 checks, 0 failures
+3962 checks, 0 failures
+17 checks, 0 failures
+81115 checks, 0 failures
+  BLANK added: MEANING 40508
+  CLASS added: ASK 40506
+  CLASS on: ASK_WORD 2
+  EDITED added: ASK 40504
+  EDITED on: ASK 2
+  EDITED on: ASK_WORD 2
+  IMPORT added: ASK 40508
+  JOINED added: ASK 40506
+  JOINED on: ASK 2
+  LEARN added: ASK 40424
+  LEARN added: WORD 84
+  NONE added: WORD 40508
+  NO_PERSIAN added: ASK 40508
+  ODD_LINES added: ASK 40508
+  OLD added: ASK 40506
+  OLD on: ASK_WORD 2
+  OWN_TEXT added: ASK 40508
+  PAGE added: ASK 40506
+  PAGE on: ASK_WORD 2
+  PERSIAN_CARD on: WORD 40508
+  PERSIAN_FIRST added: ASK 40508
+  REVIEWED added: ASK 40508
+  SPACES added: MEANING 40508
+  class nouns 772, cards of another word beside them 22
+  one notebook with 14450 cards for 20254 words
+7529807 checks, 0 failures
+320310 checks, 0 failures
+2966 checks, 0 failures
+49 checks, 0 failures
+DrillKeepTest: 1894 checks, 0 failures
+82 checks, 0 failures
+word groups: 2339 words, 391 open with another meaning than their usual one
+24941 checks, 0 failures
+677 plurals
+3843 checks, 0 failures
+103 checks, 0 failed
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.9/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :app
+Picture keys: Pixabay set, Unsplash set
+
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preReleaseBuild UP-TO-DATE
+> Task :app:javaPreCompileRelease
+> Task :app:checkReleaseAarMetadata
+> Task :app:generateReleaseResValues
+> Task :app:mapReleaseSourceSetPaths
+> Task :app:generateReleaseResources
+> Task :app:packageReleaseResources
+> Task :app:createReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksRelease
+> Task :app:mergeReleaseResources
+> Task :app:parseReleaseLocalResources
+> Task :app:processReleaseMainManifest
+> Task :app:processReleaseManifest
+> Task :app:extractProguardFiles
+> Task :app:preReleaseUnitTestBuild UP-TO-DATE
+> Task :app:mergeReleaseJniLibFolders
+> Task :app:processReleaseManifestForPackage
+> Task :app:mergeReleaseNativeLibs
+> Task :app:checkReleaseDuplicateClasses
+> Task :app:processReleaseJavaRes NO-SOURCE
+> Task :app:mergeReleaseArtProfile
+> Task :app:processReleaseResources
+
+> Task :app:stripReleaseDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libmlkit_google_ocr_pipeline.so, libtranslate_jni.so.
+
+> Task :app:mergeReleaseJavaResource
+
+> Task :app:compileReleaseJavaWithJavac
+/home/runner/work/Trilingo/Trilingo/app/src/main/java/io/github/samaliyan/trilingo/SettingsActivity.java:651: error: variable kept is already defined in method build()
+        long[] kept = AnswerDisk.size(this);
+               ^
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+1 error
+
+> Task :app:compileReleaseJavaWithJavac FAILED
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798292167741.json
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:compileReleaseJavaWithJavac'.
+> Compilation failed; see the compiler error output for details.
+
+* Try:
+> Run with --info option to get more log output.
+> Run with --scan to get full insights.
+
+BUILD FAILED in 24s
+22 actionable tasks: 22 executed
