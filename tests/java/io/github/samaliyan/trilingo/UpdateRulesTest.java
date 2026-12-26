@@ -139,7 +139,7 @@ public final class UpdateRulesTest {
     }
 
     /** A file Android does not read: whole (for a newer Android) or damaged. */
-    /** 2.18: the smaller file only for a phone that runs 64-bit code. */
+    /** 2.17: the smaller file only for a phone that runs 64-bit code. */
     static void file() {
         ok(UpdateRules.file(new String[]{"arm64-v8a", "armeabi-v7a", "armeabi"}).equals("Trilingo-arm64.apk"), "a 64-bit phone");
         ok(UpdateRules.file(new String[]{"armeabi-v7a", "armeabi"}).equals("Trilingo.apk"), "a 32-bit phone");
