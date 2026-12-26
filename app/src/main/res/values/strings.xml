@@ -321,7 +321,12 @@
     <string name="clear_history">Clear history</string>
     <string name="clear_history_short">Clear</string>
     <string name="clear_history_confirm">Clear the history?</string>
-    <string name="clear_history_body">The list of looked-up words is removed, with the pictures, sounds and answers kept for them, and the practice of words you did not save. Your saved words, their folders and review times stay.</string>
+    <string name="clear_history_body">The list of looked-up words is removed, with the pictures and sounds kept for them, and the practice of words you did not save. Your saved words, their folders and review times stay, and so do the answers kept on the phone (Clear kept answers, in Settings).</string>
+    <string name="keep_answers">Keep answers on the phone</string>
+    <string name="keep_answers_hint">A word you looked up before opens at once and without internet, with its meaning, also when it is no longer in the list. Up to 5,000 words; they stay on this phone.</string>
+    <string name="clear_answers">Clear kept answers</string>
+    <string name="clear_answers_confirm">Clear the kept answers?</string>
+    <string name="clear_answers_body">The answers and meanings kept on this phone are deleted; words you look up again need the internet. The list of recent words and your saved words stay.</string>
     <string name="history_cleared">History cleared</string>
     <string name="widget_add_home">Add widget to home screen</string>
     <string name="widget_add_hint">A search bar on your home screen with voice, review and scan. Translations open in a small window right there. Make it taller to see your recent words.</string>
@@ -1520,6 +1525,10 @@
     <string name="shown_translations_hint">The languages you see for a word you look up: in the result, your recent words, texts, Scan text, the bubble and the widget. A word in one of them still shows the others. Saved words and lessons keep their meaning.</string>
     <string name="shown_translations_all">English · German · Persian</string>
     <string name="shown_translations_none">Choose at least one language</string>
+    <plurals name="answers_kept">
+        <item quantity="one">%1$d word kept · %2$s</item>
+        <item quantity="other">%1$d words kept · %2$s</item>
+    </plurals>
     <plurals name="history_count">
         <item quantity="one">%d word in the history</item>
         <item quantity="other">%d words in the history</item>

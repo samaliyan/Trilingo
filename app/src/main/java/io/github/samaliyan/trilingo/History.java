@@ -34,15 +34,17 @@ final class History {
 
     /** Saved lookup for this text; with {@code forced} only one from that language. */
     Lookup find(String q, Lang forced) {
-        String k = Text.key(q);
-        for (Lookup l : items) {
-            if (Text.key(l.query).equals(k) && (forced == null || l.source == forced)
-                    // (a long text is not its beginning, a list not its words in one line: findText)
-                    && !LongText.kept(l.query)
-                    // "Essen" is not the lookup of "essen"
-                    && SameLetters.key(l.source, l.query).equals(SameLetters.key(l.source, q))) return l;
-        }
+        for (Lookup l : items) if (isFor(l, q, forced)) return l;
         return null;
+    }
+
+    /** Whether {@code l} is the lookup of this text (from {@code forced}, when that is not null). */
+    static boolean isFor(Lookup l, String q, Lang forced) {
+        return Text.key(l.query).equals(Text.key(q)) && (forced == null || l.source == forced)
+                // (a long text is not its beginning, a list not its words in one line: findText)
+                && !LongText.kept(l.query)
+                // "Essen" is not the lookup of "essen"
+                && SameLetters.key(l.source, l.query).equals(SameLetters.key(l.source, q));
     }
 
     /**

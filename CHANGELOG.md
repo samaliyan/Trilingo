@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.18 — 2026-12-26
+
+**Faster, and without internet**
+- **Words you looked up stay on the phone.** The whole answer and the meaning of up to 5,000 words are kept, apart from Recent (which shows the last 300): a word you looked up before opens at once, also without internet. When it is full, the word you have not looked at for the longest time goes first. After an update of the app a kept answer is shown at once and asked for once more when there is internet, so corrections still arrive.
+- In Settings: **Keep answers on the phone** (off by itself if you turned "Save looked-up words" off) and **Clear kept answers**. Clear history leaves these answers; they are never in a backup.
+
 ## 2.17 — 2026-12-26
 
 **Look**

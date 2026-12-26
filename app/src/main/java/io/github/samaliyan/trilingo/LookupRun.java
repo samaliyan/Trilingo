@@ -21,6 +21,21 @@ final class LookupRun {
 
         History history();
 
+        /** The answer the phone kept for the word apart from Recent ({@link AnswerMemory}), or null. */
+        default Lookup remembered(String word, String typed, Lang known) {
+            return null;
+        }
+
+        /** {@code l} is such an answer, and to be asked for again. */
+        default boolean outdated(Lookup l) {
+            return false;
+        }
+
+        /** {@code l} turned out to be no answer: not kept any longer. */
+        default void forget(Lookup l) {
+            history().remove(l);
+        }
+
         /** The answer fetched ahead for a suggested word, or null. */
         Lookup fetched(String query, Lang forced);
 
@@ -176,6 +191,11 @@ final class LookupRun {
         boolean unsure = known == null && !Text.persian(query) && lists.words(Lang.EN) == null;
         // ("Schloss" is not the "schloss" of schließen looked up before)
         Lookup kept = unsure ? null : Answers.kept(home.history(), query, typed, known, lists.resolver()::germanCase);
+        // gone from Recent, or there with less (the built-in dictionary's, looked up without internet)
+        if (!unsure && !online && (kept == null || Answers.refresh(kept, false))) {
+            Lookup before = home.remembered(query, typed, known);
+            if (before != null) kept = before;
+        }
         // a corrected word kept under the typed one is not the typed word
         if (exact && kept != null && !Text.key(kept.query).equals(Text.key(query))) kept = null;
         // nor the noun the verb with its letters (Rücken, rücken)
@@ -217,7 +237,7 @@ final class LookupRun {
 
     /** A kept answer that is asked for again when there is internet. */
     private boolean refreshed(Lookup l) {
-        return needsRefresh(l, service, home.stale(l.query));
+        return needsRefresh(l, service, home.stale(l.query) || home.outdated(l));
     }
 
     /**
@@ -397,13 +417,13 @@ final class LookupRun {
         if (offered != null) {
             // nothing is saved for it; an answer an older version saved for it goes (it was a guess)
             screen.save(null);
-            if (instant != null) home.history().remove(instant);
-            if (oldGuess != null) home.history().remove(oldGuess);
+            if (instant != null) home.forget(instant);
+            if (oldGuess != null) home.forget(oldGuess);
             screen.unknown(WordCheck.asTyped(query, prep), offered);
             return;
         }
         if (guessWords != null) {
-            if (oldGuess != null) home.history().remove(oldGuess);
+            if (oldGuess != null) home.forget(oldGuess);
             guess(answer, guessWords);
             return;
         }

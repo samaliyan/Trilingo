@@ -416,6 +416,24 @@ public final class LookupNetTest {
             return null;
         }
 
+        /** What the phone keeps apart from Recent, or null; whether it is of an older app; what was forgotten. */
+        Lookup memory;
+        boolean old;
+        Lookup forgotten;
+
+        @Override public Lookup remembered(String word, String typed, Lang known) {
+            return memory != null && History.isFor(memory, word, known) ? memory : null;
+        }
+
+        @Override public boolean outdated(Lookup l) {
+            return l == memory && old;
+        }
+
+        @Override public void forget(Lookup l) {
+            history.remove(l);
+            forgotten = l;
+        }
+
         java.util.Set<String> stale = new java.util.HashSet<>();
 
         @Override public boolean stale(String query) {
@@ -665,6 +683,45 @@ public final class LookupNetTest {
     }
 
     /** A kept answer of the backup, or of the phone, is asked for again once there is something better to have. */
+    /** 2.18: a word gone from Recent is shown from the phone's memory. */
+    static void remembered() {
+        List<Lookup.Result> rs = Arrays.asList(new Lookup.Result(Lang.EN, "house, kept", new ArrayList<>()),
+                new Lookup.Result(Lang.FA, "خانه", new ArrayList<>()));
+        Lookup kept = new Lookup("Haus", Lang.DE, rs, "Google Translate", 5);
+        for (boolean online : new boolean[]{true, false}) for (boolean old : new boolean[]{false, true}) for (String recent : new String[]{"none", Dict.SERVICE, "Google Translate"}) {
+            Sim sim = new Sim(google("answers"), memory("answers"));
+            Desk desk = new Desk(sim);
+            desk.file.deleteOnExit();
+            desk.online = online;
+            desk.memory = kept;
+            desk.old = old;
+            Lookup there = new Lookup("Haus", Lang.DE, Arrays.asList(new Lookup.Result(Lang.EN, "house, recent", new ArrayList<>()),
+                    new Lookup.Result(Lang.FA, "خانه", new ArrayList<>())), recent, 5);
+            if (!recent.equals("none")) desk.history.add(there);
+            Watch w = new Watch(sim, -1);
+            LookupRun r = new LookupRun(desk, w, engine(sim, false), Services.GOOGLE, "Haus", null);
+            boolean ask = r.begin();
+            String what = "online " + online + ", old " + old + ", in Recent " + recent;
+            boolean own = recent.equals("Google Translate");
+            eq(own ? "house, recent" : "house, kept", r.instant == null ? null : r.instant.result(Lang.EN).text, what + ": shown at once");
+            eq(online && old && !own, ask, what + ": asked for again only when it is old");
+            if (!ask) continue;
+            r.ask();
+            ok(!w.shown.result(Lang.EN).text.equals("house, kept"), what + ": the new answer takes its place");
+            ok(w.worse == 0 && !w.busy, what);
+        }
+        // no service answers: the old one stays
+        Sim sim = new Sim(google("429"), memory("refuses"));
+        Desk desk = new Desk(sim);
+        desk.file.deleteOnExit();
+        desk.memory = kept;
+        desk.old = true;
+        Watch w = new Watch(sim, -1);
+        run(desk, w, engine(sim, false), Services.GOOGLE, "Haus");
+        eq(kept, w.shown, "no service answers: the old one stays");
+        eq(null, desk.forgotten, "and is not forgotten");
+    }
+
     static void keptAnswers() {
         String text = "Der Bus kommt heute nicht.";
         List<Lookup.Result> rs = Arrays.asList(new Lookup.Result(Lang.EN, "The bus does not come today.", new ArrayList<>()),
@@ -864,6 +921,7 @@ public final class LookupNetTest {
         pages();
         noNetwork();
         keptAnswers();
+        remembered();
         backupsWords();
         longForMyMemory();
         anyOrder();

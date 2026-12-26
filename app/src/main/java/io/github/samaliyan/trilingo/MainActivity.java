@@ -3517,6 +3517,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
     /** Shows the lookup with the chosen meaning ({@code by}: its words per language) and keeps it so. */
     private void showSense(Lookup l, Senses.Option o, java.util.Map<Lang, String> by) {
         Lookup chosen = Senses.choose(l, o, by, Senses.sense(l, o, by));
+        flow.keepChosen(chosen);
         if (store.saveHistory()) history.add(chosen);       // not kept when recent words are turned off
         // a saved word is asked with the meaning chosen now; one whose meaning the learner wrote stays as it is
         Notebook nb = Store.notebook(this);

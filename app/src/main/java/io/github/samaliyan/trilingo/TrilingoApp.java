@@ -28,6 +28,7 @@ public final class TrilingoApp extends Application {
         // (before the history is read: its texts translated on the phone are marked too)
         OnPhone.keptBy(() -> new Store(this).onPhone(), marks -> new Store(this).setOnPhone(marks));
         Store.preload(this);
+        AnswerDisk.start(this);
         Store.whenNotebookLoaded(this, () -> Net.MAIN.post(() -> Backfill.formerGerman(this)));
         // a sheet still open when its screen closes or is turned (made anew) is closed with it, not leaked
         registerActivityLifecycleCallbacks(new ActivityLifecycleCallbacks() {

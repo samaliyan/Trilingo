@@ -139,7 +139,7 @@ final class MeaningView {
         if (loadingText.contains(k)) return;
         loadingText.add(k);
         // not started at all when another word is shown by the time its turn comes (words looked up quickly)
-        Net.run(Net.MEANINGS, () -> k.equals(shownKey), () -> MeaningSource.loadText(l, Net::get, Lexicon.resolver()), (m, err) -> {
+        Net.run(Net.MEANINGS, () -> k.equals(shownKey), () -> text(l, k), (m, err) -> {
             loadingText.remove(k);
             // kept for this session, unless a source did not answer: then the next look tries again. Kept first,
             // also when the screen is gone by now (turned: the new screen shows it at once, not loaded again)
@@ -163,6 +163,25 @@ final class MeaningView {
             showText(l, m, pb, mb);
             loadPicture(l, k, m);
         });
+    }
+
+    /** The meaning's text: as it is kept on the phone, else asked for and kept. Off the screen's thread. */
+    private Meaning text(Lookup l, String k) throws java.io.IOException {
+        boolean keep = applies(l) && new Store(act).keepAnswers();
+        int gen = AnswerDisk.generation();
+        AnswerDisk.KeptMeaning kept = keep ? AnswerDisk.meaning(act, k) : null;
+        if (kept != null && (!kept.old || !LookupFlow.online(act))) return kept.meaning;
+        Meaning m;
+        try {
+            m = MeaningSource.loadText(l, Net::get, Lexicon.resolver());
+        } catch (java.io.IOException e) {
+            if (kept != null) return kept.meaning;
+            throw e;
+        }
+        // a dictionary did not answer: what is kept has all of it
+        if (m.incomplete && kept != null) return kept.meaning;
+        if (keep && !m.incomplete && !m.isEmpty()) AnswerDisk.keepMeaning(act, k, m, gen);
+        return m;
     }
 
     /** The picture of the meaning {@code text} (shown now): from the cache, or looked for. */

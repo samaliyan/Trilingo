@@ -1088,6 +1088,7 @@ sleep 5                                       # (which picture the word has is w
 adb shell am force-stop "$PKG"; net_off; open_app
 type_text "Tisch"; wait_for "From German · detected" "" 20; back; sleep 3
 scroll_to "the picture, offline after a new start" "^Picture: Tisch.*"; shot 03v1_picture_offline 1
+scroll_to "its meaning, offline too" ".*Möbelstück.*" && log "ok: the meaning is kept on the phone"       # 2.18
 net_on; adb shell am force-stop "$PKG"; open_app
 type_text "Tisch"; wait_for "From German · detected" "" 20; back
 wait_for "meaning header" "^MEANING IN GERMAN$" 25; sleep 4
@@ -2390,6 +2391,28 @@ clear_field
 type_text "...%s!!"; sleep 1.5
 shot 15_no_letters
 expect "Type a word to translate."
+# 10b. 2.18: a word's answer stays on the phone also when the word is gone from Recent
+clear_field
+type_text "Dachstuhl"
+wait_result 25; sleep 3
+open_app; back
+scroll_to "Dachstuhl in Recent" "^Dachstuhl$"; into_reach "Dachstuhl" || true
+longpress "Dachstuhl"; tap_any "Remove" "REMOVE"; sleep 1
+adb shell am force-stop "$PKG"; net_off; open_app
+type_text "Dachstuhl"
+wait_for "its answer, gone from Recent and without internet" "^PERSIAN$" 10
+expect_not "No internet" "^No internet.*"
+shot 15b_kept_answer 0.5
+net_on
+open_app; back; tab Me; scroll_to "Settings" "^Settings$"; tap "Settings" "^Settings$"; sleep 1.5
+scroll_down_to "Clear kept answers" "^Clear kept answers$"
+expect "how many are kept" "^[0-9,]+ words? kept · .*"
+shot 15c_kept_setting 0.5
+tap "Clear kept answers" "^Clear kept answers$"; sleep 0.7
+shot 15d_clear_kept 0.3
+tap_any "Clear" "CLEAR"; sleep 2
+expect_not "nothing left to clear" "^Clear kept answers$"
+back; sleep 1
 fi  # part recent
 
 if part settings; then

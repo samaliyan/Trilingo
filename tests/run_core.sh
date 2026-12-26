@@ -20,6 +20,7 @@ for t in tests/java/io/github/samaliyan/trilingo/*Test.java; do
 done
 java -Dstdout.encoding=UTF-8 -cp "$OUT" io.github.samaliyan.trilingo.CoreTest
 java -Dstdout.encoding=UTF-8 -cp "$OUT" io.github.samaliyan.trilingo.VerbTest
+java -Dstdout.encoding=UTF-8 -Dsun.jnu.encoding=UTF-8 -cp "$OUT" io.github.samaliyan.trilingo.AnswerMemoryTest
 java -Dstdout.encoding=UTF-8 -cp "$OUT" io.github.samaliyan.trilingo.WordsTest
 java -Dstdout.encoding=UTF-8 -cp "$OUT" io.github.samaliyan.trilingo.GrammarTest
 java -Dstdout.encoding=UTF-8 -cp "$OUT" io.github.samaliyan.trilingo.PracticeDataTest

@@ -101,6 +101,7 @@ public class BubbleActivity extends Activity {
         super.onCreate(saved);
         ui = Ui.of(this);
         store = new Store(this);
+        memory = new AnswerDisk.Use(this, store);
         themeAtStart = store.look();
         scaleAtStart = store.textScale();
         history = Store.history(this);
@@ -473,6 +474,8 @@ public class BubbleActivity extends Activity {
 
     /** The lookup of the text in the field. */
     private LookupRun lookup;
+    /** The phone's memory of looked-up words, apart from Recent. */
+    private AnswerDisk.Use memory;
 
     /** What the window has at hand for a lookup. */
     private final LookupRun.Home home = new LookupRun.Home() {
@@ -486,6 +489,19 @@ public class BubbleActivity extends Activity {
 
         @Override public History history() {
             return history;
+        }
+
+        @Override public Lookup remembered(String word, String typed, Lang known) {
+            return memory.find(word, typed, known);
+        }
+
+        @Override public boolean outdated(Lookup l) {
+            return memory.old(l);
+        }
+
+        @Override public void forget(Lookup l) {
+            history.remove(l);
+            memory.forget(l);
         }
 
         @Override public Lookup fetched(String query, Lang chosen) {
@@ -603,15 +619,19 @@ public class BubbleActivity extends Activity {
 
         @Override public void fresh(String query) {
             store.fresh(query);
+            // (an answer still to be kept is written as a new one)
+            if (kept == shown) memory.fresh(query);
         }
 
         @Override public void open(String query) {
             store.open(query);
+            memory.open(query);
         }
     }
 
     private void keep(Lookup l) {
         kept = l;
+        memory.keep(l);
         if (!store.saveHistory() || l.hasSuggestion() || Answers.nounKept(history, l, Lexicon::germanCase)) return;
         history.add(l.withTime(System.currentTimeMillis()));
         WidgetProvider.updateAll(this);

@@ -644,6 +644,25 @@ public final class SettingsActivity extends Activity {
             WidgetProvider.updateAll(this);
             content.post(this::build);              // "Review looked-up words" goes with it
         });
+        toggle(getString(R.string.keep_answers), getString(R.string.keep_answers_hint), store.keepAnswers(), b -> {
+            store.setKeepAnswers(b);
+            content.post(this::build);
+        });
+        long[] kept = AnswerDisk.size(this);
+        int words = (int) kept[0];
+        if (words > 0) item(getString(R.string.clear_answers), getResources().getQuantityString(R.plurals.answers_kept, words, words,
+                android.text.format.Formatter.formatShortFileSize(this, kept[1])), v ->
+                new AlertDialog.Builder(this, ui.dialogTheme())
+                    .setTitle(R.string.clear_answers_confirm)
+                    .setMessage(R.string.clear_answers_body)
+                    .setPositiveButton(R.string.clear_history_short, (d, w) -> {
+                        MeaningView.forget();
+                        AnswerDisk.clear(this, () -> {
+                            if (!isFinishing() && !isDestroyed()) build();
+                        });
+                    })
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .show());
         int n = Store.history(this).items().size();
         // also with an empty list: with saving off there are still pictures, sounds and answers of words looked up
         item(getString(R.string.clear_history), getResources().getQuantityString(R.plurals.history_count, n, n), v ->

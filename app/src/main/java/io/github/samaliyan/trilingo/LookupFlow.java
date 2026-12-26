@@ -136,6 +136,14 @@ final class LookupFlow {
         sure = (Senses.Option) k[3];
     }
 
+    /** The phone's memory of looked-up words, apart from Recent. */
+    private final AnswerDisk.Use kept;
+
+    /** Another meaning was chosen for the word on screen: kept with it. */
+    void keepChosen(Lookup l) {
+        kept.keep(l);
+    }
+
     private Lookup pendingSave;
     private final Runnable saveTask = () -> save(false);
     private final Runnable typeTask = () -> lookup(false);
@@ -147,6 +155,7 @@ final class LookupFlow {
         this.store = store;
         this.history = history;
         this.engine = engine;
+        kept = new AnswerDisk.Use(context, store);
     }
 
     // ------------------------------------------------------------------ generations
@@ -369,6 +378,19 @@ final class LookupFlow {
             return history;
         }
 
+        @Override public Lookup remembered(String word, String typed, Lang known) {
+            return kept.find(word, typed, known);
+        }
+
+        @Override public boolean outdated(Lookup l) {
+            return kept.old(l);
+        }
+
+        @Override public void forget(Lookup l) {
+            history.remove(l);
+            kept.forget(l);
+        }
+
         @Override public Lookup fetched(String query, Lang forced) {
             return prefetched.get(prefetchKey(query, forced));
         }
@@ -465,10 +487,13 @@ final class LookupFlow {
 
         @Override public void fresh(String query) {
             store.fresh(query);
+            // (an answer still to be saved is written as a new one)
+            if (pendingSave == null) kept.fresh(query);
         }
 
         @Override public void open(String query) {
             store.open(query);
+            kept.open(query);
         }
     }
 
@@ -535,7 +560,7 @@ final class LookupFlow {
         // service limits how often it may be asked, so nothing is fetched that is not likely to be needed.
         for (String w : lastSuggestions.subList(0, 1)) {
             final String key = prefetchKey(w, f);
-            if (prefetched.containsKey(key) || prefetching.contains(key) || history.find(w, f) != null
+            if (prefetched.containsKey(key) || prefetching.contains(key) || history.find(w, f) != null || kept.has(w, f)
                     || Lexicon.dictionary(w, f, false, 0) != null) continue;
             final Lang source = f != null ? f : Lexicon.guessLatin(w);
             if (source == null) continue;                     // language unknown: it would take three requests
@@ -621,7 +646,9 @@ final class LookupFlow {
         handler.removeCallbacks(saveTask);
         Lookup l = pendingSave;
         pendingSave = null;
-        if (l == null || !store.saveHistory() || Answers.nounKept(history, l, Lexicon::germanCase)) return;
+        if (l == null) return;
+        kept.keep(l);
+        if (!store.saveHistory() || Answers.nounKept(history, l, Lexicon::germanCase)) return;
         history.add(l.withTime(System.currentTimeMillis()), finished);
         WidgetProvider.updateAll(context);
     }

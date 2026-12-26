@@ -66,6 +66,9 @@ review, the word of the day). The app says the same in *Settings → Where your 
   under Google or System). The last letter in *Explain a letter* and the last text in *Words from a text* are left
   out of it, and out of the backup file: they stay on the phone until you clear them.
 
+The answers and meanings of up to 5,000 looked-up words are kept on the phone as well, so they open without internet; they
+are in no backup, and *Settings → Clear kept answers* deletes them.
+
 What leaves the phone, and to whom:
 
 - **Text you translate** — typed, shared or selected in another app, or copied and opened with the bubble —

@@ -53,7 +53,7 @@ final class Store {
      */
     static final String K_AUTO_MODE = "autoBackupMode";
     static final String K_DAILY_PICTURE = "dailyPicture", K_DAILY_WORD = "dailyWord", K_DAILY_PICTURES = "dailyPictures",
-            K_WORD_PICTURES = "wordPictures", K_TODAY_CARD = "todayCard";
+            K_WORD_PICTURES = "wordPictures", K_TODAY_CARD = "todayCard", K_KEEP_ANSWERS = "keepAnswers";
     /**
      * Yesterday's word of the day (a {@link WordOfDay#dayRecord}), the card whose meaning was shown today and the card
      * opened in full today. Day-only, not backed up.
@@ -857,7 +857,7 @@ final class Store {
         switch (key) {
             case K_SAVE_HISTORY: case K_AUTO_UPD: case K_MEANING_FIRST: case K_REVIEW_RECENT: case K_HAPTICS:
             case K_ONBOARDED: case "storyTranslations": case "offlineWifiOnly": case K_FAMILY_OPEN:
-            case K_AUTO_FAILED: case K_AUTO_TOLD: case K_DAILY_PICTURES: case K_WORD_PICTURES: case K_CLASS_CARD: case K_TODAY_CARD:
+            case K_AUTO_FAILED: case K_AUTO_TOLD: case K_DAILY_PICTURES: case K_WORD_PICTURES: case K_CLASS_CARD: case K_TODAY_CARD: case K_KEEP_ANSWERS:
                 return 'b';
             case K_THEME: case K_STYLE: case K_SERVICE: case K_SCALE: case K_WIDGET_THEME: case K_WIDGET_OPENS: case K_SORT: case "reminder":
             case "weekGoal": case "storyTextSize": case "reviewMode": case K_AUTO: case K_AUTO_MODE: case K_CLASS_LEKTION:
@@ -1086,6 +1086,18 @@ final class Store {
 
     void setTheme(int t) {
         p.edit().putInt(K_THEME, t).apply();
+    }
+
+    /**
+     * The answers of looked-up words stay on the phone, apart from Recent ({@link AnswerDisk}). Until it is set, as "Save
+     * looked-up words" is: who does not want a list of them does not get one unasked.
+     */
+    boolean keepAnswers() {
+        return p.getBoolean(K_KEEP_ANSWERS, saveHistory());
+    }
+
+    void setKeepAnswers(boolean b) {
+        p.edit().putBoolean(K_KEEP_ANSWERS, b).apply();
     }
 
     /** {@link #STYLE_CLASSIC}, {@link #STYLE_NOTEBOOK} (until another is chosen) or {@link #STYLE_COLOURS}. */
