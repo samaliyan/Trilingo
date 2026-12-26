@@ -224,6 +224,13 @@ final class Store {
         p.edit().remove(K_STALE).apply();
     }
 
+    /** The kept answers were cleared: only words of the history stay in this list. */
+    void forgetStaleBut(History h) {
+        java.util.Set<String> n = new java.util.HashSet<>(), have = p.getStringSet(K_STALE, java.util.Collections.emptySet());
+        for (Lookup l : h.items()) if (have.contains(Text.key(l.query))) n.add(Text.key(l.query));
+        if (n.size() < have.size()) p.edit().putStringSet(K_STALE, n).apply();
+    }
+
     /** This text's lookup was asked again: no longer stale. */
     void fresh(String q) {
         java.util.Set<String> s = p.getStringSet(K_STALE, java.util.Collections.emptySet());

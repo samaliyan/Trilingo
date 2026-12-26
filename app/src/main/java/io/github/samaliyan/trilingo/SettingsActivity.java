@@ -657,6 +657,7 @@ public final class SettingsActivity extends Activity {
                     .setMessage(R.string.clear_answers_body)
                     .setPositiveButton(R.string.clear_history_short, (d, w) -> {
                         MeaningView.forget();
+                        store.forgetStaleBut(Store.history(this));
                         AnswerDisk.clear(this, () -> {
                             if (!isFinishing() && !isDestroyed()) build();
                         });
