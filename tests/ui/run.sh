@@ -200,10 +200,10 @@ choose() {
 # scroll_to LABEL [REGEX] → scrolls the screen down in small steps until it is visible (fails if never)
 scroll_to() {
   local i
-  for i in $(seq 1 16); do
+  for i in $(seq 1 24); do
     [ -n "$(nfind "$1" "${2:-}")" ] && return 0
     # small swipes in the upper half: the keyboard may cover the lower half
-    if [ "$i" -le 8 ]; then adb shell input swipe 540 1100 540 650 400; else adb shell input swipe 540 650 540 1100 400; fi
+    if [ "$i" -le 12 ]; then adb shell input swipe 540 1100 540 650 400; else adb shell input swipe 540 650 540 1100 400; fi
     sleep 0.6
   done
   [ "${3:-}" = quiet ] || fail "could not scroll to '$1'"; return 1
@@ -218,7 +218,7 @@ scroll_down_to() {
   fail "could not scroll down to '$1'"; return 1
 }
 # scroll_top → back to the top of the screen
-scroll_top() { local i; for i in 1 2 3 4; do adb shell input swipe 540 650 540 1500 300; sleep 0.4; done; }
+scroll_top() { local i; for i in 1 2 3 4 5 6; do adb shell input swipe 540 650 540 1500 300; sleep 0.4; done; }
 # scroll_side_to LABEL REGEX ROW_REGEX → a row that moves sideways (the kinds of My class): swipes it to the left,
 # at the height of a node of the row (ROW_REGEX), until LABEL is on screen
 scroll_side_to() {
@@ -482,6 +482,7 @@ open_app
 type_text "kommen"
 wait_result 20
 back
+scroll_to "Prefix verbs" "^(Phrasal verbs|Prefix verbs)$"      # 2.17: the Notebook style is a little taller
 tap "Prefix verbs" "^(Phrasal verbs|Prefix verbs)$"
 sleep 3
 shot 02a7_prefix_verbs 1
@@ -2295,7 +2296,7 @@ tap "Me tab" "^Me$"; sleep 1
 scroll_to "Settings" "^Settings$"; tap "Settings" "^Settings$"; sleep 1.5
 scroll_to "Save looked-up words" "^Save looked-up words$"; tap "Save looked-up words" "^Save looked-up words$"; sleep 1
 # 2.09: words that are not saved are not reviewed either, and the switch says so
-scroll_top; expect "their review is off too" "^Off while looked-up words are not saved.*"
+scroll_top; scroll_to "their review is off too" "^Off while looked-up words are not saved.*" && log "ok: their review is off too"
 back; sleep 1
 open_app; back
 shot 11b_history_off 1
@@ -2590,7 +2591,7 @@ back
 
 # 11c. Backup to a file and restore it (the phone's file picker)
 open_app; back; tab Me; scroll_to "Settings"; tap "Settings"
-scroll_to "Back up now"
+scroll_down_to "Back up now"
 tap "Back up now"
 sleep 3
 shot 26d_backup_picker 0.5
