@@ -638,6 +638,8 @@ expect "the star of a Persian word" "^Save word$"; tap "Save word" "^Save word$"
 expect "saved" "^Remove from saved words$"
 tap "Remove from saved words" "^Remove from saved words$"; sleep 1
 expect "not saved any more" "^Save word$"
+# the Undo bar stands over the page's foot for 8 seconds, on top of the button when the service's answer is long
+for i in $(seq 1 15); do [ -z "$(nfind "Undo bar" "^Undo$")" ] && break; sleep 1; done
 scroll_to "Conjugation"; tap "Conjugation"
 sleep 1
 shot 03h_conjugation_from_persian 1
