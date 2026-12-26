@@ -59,6 +59,7 @@ final class Polish {
             }
             Lookup.Result x = homograph(l, r);
             if (x == r) x = untranslated(l, r);
+            if (x == r) x = shortened(l, r);
             if (x == r) x = germanInfinitive(l, r);
             if (x == r) x = englishVerbForm(l, r);
             if (x == r) x = unlistedNoun(l, r);
@@ -2692,6 +2693,24 @@ final class Polish {
         for (Lookup.Sense s : d) kinds.add(kind(s));
         for (Lookup.Sense s : r.senses) if (!kinds.contains(kind(s)) && senses.size() < Services.MAX_SENSES) senses.add(s);
         return new Lookup.Result(r.lang, d.get(0).terms.get(0), senses);
+    }
+
+    /**
+     * A word answered with a shortened one, or a verb form that is only repeated (komm → "comm.", "komm"), which the
+     * dictionary does not have for the word nor for the verb it is a form of: the dictionary's word (come).
+     */
+    private Lookup.Result shortened(Lookup l, Lookup.Result r) {
+        String q = Text.clean(l.query), t = Text.clean(r.text);
+        if (q.isEmpty() || q.contains(" ") || q.endsWith(".")) return r;
+        boolean cut = t.matches("\\p{L}{3,}\\.");
+        if (!cut && !t.equalsIgnoreCase(q)) return r;
+        Dict.Entry e = entry(l);
+        if (e == null || e.targets.get(r.lang) == null) e = verbOf(l);
+        List<Lookup.Sense> d = e == null ? null : e.targets.get(r.lang);
+        if (d == null || d.isEmpty() || d.get(0).terms.isEmpty() || listedText(d, t) || listedText(r.senses, t)) return r;
+        // the dictionary's first word the service lists too, else its first
+        for (Lookup.Sense s : d) for (String x : s.terms) if (listedText(r.senses, x)) return new Lookup.Result(r.lang, x, r.senses);
+        return new Lookup.Result(r.lang, d.get(0).terms.get(0), r.senses.isEmpty() ? new ArrayList<>(d) : r.senses);
     }
 
     private String persian(Lookup l, Lookup.Result r, String main) {

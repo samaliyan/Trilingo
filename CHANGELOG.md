@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.16 — 2026-12-26
+
+**Clearer**
+- **No shortened words as a translation.** For "komm" the translation service sometimes answered "comm." instead of "come". Now the app's own dictionary corrects such an answer, for every word it knows and every form of its verbs, also when the service only repeats the word.
+
 ## 2.15 — 2026-12-26
 
 **Faster**

@@ -260,6 +260,18 @@ public class LiveAuditTest {
         eq("رفتن", l.result(Lang.FA).text, "gehst → رفتن");
         l = de("komm", g("come", "[{\"pos\":\"verb\",\"terms\":[\"come\",\"get\"],\"base_form\":\"kommen\"}]"), g("بیا", null));
         eq("بیا", l.result(Lang.FA).text, "komm → بیا");
+        // the service sometimes gives a shortened word, or the word itself: the dictionary's of the verb it is a form of
+        String come = "[{\"pos\":\"verb\",\"terms\":[\"come\",\"get\"],\"base_form\":\"kommen\"}]";
+        for (String en : new String[]{"comm.", "komm"}) for (String dict : new String[]{null, come}) {
+            l = de("komm", g(en, dict), g("بیا", null));
+            eq("come", l.result(Lang.EN).text, "komm → come, not " + en);
+            eq("verb", l.result(Lang.EN).senses.get(0).pos, "komm: a verb");
+            eq("بیا", l.result(Lang.FA).text, "komm → بیا beside " + en);
+        }
+        l = de("geh", g("geh", null), g("برو", null));
+        eq("go", l.result(Lang.EN).text, "geh → go, not geh");
+        eq("etc.", de("usw", g("etc.", null), g("و غیره", null)).result(Lang.EN).text, "usw → etc. stays");
+        eq("Hotel", Text.clean(de("Hotel", g("Hotel", null), g("هتل", null)).result(Lang.EN).text).replace('h', 'H'), "Hotel stays hotel");
         l = de("sag", g("say", "[{\"pos\":\"verb\",\"terms\":[\"say\",\"tell\"],\"base_form\":\"sagen\"}]"), g("بگو", null));
         eq("بگو", l.result(Lang.FA).text, "sag → بگو");
         String be = "[{\"pos\":\"verb\",\"terms\":[\"be\",\"be present\"],\"base_form\":\"sein\"}]";
