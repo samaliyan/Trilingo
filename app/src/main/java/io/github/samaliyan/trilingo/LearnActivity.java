@@ -1182,25 +1182,27 @@ public final class LearnActivity extends Activity {
         return LearnDay.own(nb, course, card, Lexicon.nouns(), d, w -> Lexicon.mainlyVerb(lang(), w));
     }
 
-    /**
-     * What a drill from Practice draws on besides the words met in Learn: every saved word of this language (due
-     * or not) and the words of the learner's level ({@link #entries}), each once. A level word not met yet is
-     * only borrowed ({@link Course#visitor}): Learn still introduces it in its unit.
-     */
-    private List<Course.WordState> drillPool(int skill) {
+    /** The words a drill from Practice asks first (after the mistakes): every saved one of this language, due or not. */
+    private List<Course.WordState> savedWords() {
         List<Course.WordState> out = new ArrayList<>();
-        java.util.Set<String> keys = new java.util.HashSet<>();
         Dict d = Lexicon.dict(lang());
         for (Notebook.Card card : nb.saved(null)) {
             if (card.lang != lang() || card.back == null || card.back.isEmpty() || ReviewModes.sentence(card.word)) continue;
-            Course.WordState s = own(card, d);
-            if (keys.add(s.key())) out.add(s);
+            out.add(own(card, d));
         }
+        return out;
+    }
+
+    /**
+     * What it is filled up with besides the words met in Learn: the words of the learner's level ({@link #entries}).
+     * One not met yet is only borrowed ({@link Course#visitor}): Learn still introduces it in its unit.
+     */
+    private List<Course.WordState> levelWords(int skill) {
+        List<Course.WordState> out = new ArrayList<>();
         for (Course.Entry e : entries()) {
             // only what the drill can ask: nouns for the articles, verbs for the verb forms
             if (skill == Course.ARTICLE && !e.noun || skill == Course.FORM && !e.verb) continue;
-            Course.WordState s = course.visitor(lang(), e);
-            if (keys.add(s.key())) out.add(s);
+            out.add(course.visitor(lang(), e));
         }
         return out;
     }
@@ -1208,9 +1210,10 @@ public final class LearnActivity extends Activity {
     /** Starts a drill of one skill (-1: the weak words); false (and a message) when there is nothing to drill. */
     private boolean drill(int skill) {
         ways();
-        // from Practice: every saved word of the language and the level's words; the weak words: those met only
-        List<Course.WordState> extra = drillOnly != NO_DRILL && skill >= 0 ? drillPool(skill) : due(System.currentTimeMillis());
-        List<Course.Exercise> ex = course.drill(lang(), skill, extra, day != null ? day.near() : entries(), random, LearnDay.WEAK);
+        // from Practice: the saved words, then the level's; the weak words: those met only
+        boolean practice = drillOnly != NO_DRILL && skill >= 0;
+        List<Course.WordState> extra = practice ? levelWords(skill) : due(System.currentTimeMillis());
+        List<Course.Exercise> ex = course.drill(lang(), skill, practice ? savedWords() : null, extra, day != null ? day.near() : entries(), random, LearnDay.WEAK);
         if (ex.isEmpty()) {
             if (drillOnly != NO_DRILL) noDrill(skill);
             else Toast.makeText(this, skill == Course.ARTICLE ? R.string.practice_no_nouns : skill == Course.FORM

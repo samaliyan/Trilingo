@@ -34,6 +34,7 @@ public final class UxTest {
         forecastByScope();
         reviewLesson();
         drillBorrowsLevelWords();
+        drillAsksSavedWordsFirst();
         try {
             classWordsAreA1();
             savedWordsTogether();
@@ -260,6 +261,41 @@ public final class UxTest {
         Course.WordState met = c.adopt(c.candidate(Lang.DE, "Stuhl", "der Stuhl", "chair", true, false));
         Course.WordState again = c.visitor(Lang.DE, new Course.Entry("Stuhl", "der Stuhl", "chair", true, false));
         ok(again == met && !again.visitor, "a met word: the course's own");
+    }
+
+    /** 2.19: a drill asks the mistakes, then the saved words, and the level's only when those are not enough. */
+    static void drillAsksSavedWordsFirst() {
+        for (int skill : new int[]{Course.ARTICLE, Course.FORM, Course.SPEAKING}) for (int own : new int[]{0, 3, 30}) for (int seed = 0; seed < 20; seed++) {
+            String what = "skill " + skill + ", " + own + " saved, order " + seed;
+            boolean noun = skill != Course.FORM;
+            String[] verbs = {"gehen", "kommen", "machen", "sagen", "lernen", "kaufen", "spielen", "wohnen", "arbeiten", "fragen", "suchen", "holen"};
+            Course c = new Course(null);
+            List<Course.WordState> saved = new ArrayList<>(), level = new ArrayList<>();
+            java.util.Set<String> mine = new java.util.HashSet<>();
+            for (int k = 0; k < (noun ? own : Math.min(own, 6)); k++) {
+                String w = noun ? "Eigen" + (char) ('a' + k % 26) + k : verbs[k];
+                mine.add(w);
+                saved.add(c.candidate(Lang.DE, w, noun ? "der " + w : w, "x", noun, !noun));
+                // a saved word of the level is there twice: asked once
+                if (k == 0) level.add(c.visitor(Lang.DE, new Course.Entry(w, noun ? "der " + w : w, "x", noun, !noun)));
+            }
+            // a saved word of the other kind is not asked for an article or a verb form
+            saved.add(c.candidate(Lang.DE, "Anders", "Anders", "x", !noun, noun));
+            for (int k = 0; k < (noun ? 40 : 6); k++) {
+                String w = noun ? "Stufe" + k : verbs[6 + k];
+                level.add(c.visitor(Lang.DE, new Course.Entry(w, noun ? "der " + w : w, "x", noun, !noun)));
+            }
+            Course.WordState wrong = c.adopt(c.candidate(Lang.DE, noun ? "Fehler" : "geben", noun ? "der Fehler" : "geben", "x", noun, !noun));
+            wrong.mistakes[skill] = 1;
+            if (skill == Course.SPEAKING) mine.add("Anders");
+            List<Course.Exercise> ex = c.drill(Lang.DE, skill, saved, level, new ArrayList<>(), new java.util.Random(seed), 10);
+            ok(!ex.isEmpty() && ex.get(0).word == wrong, what + ": the mistake first");
+            java.util.Set<String> asked = new java.util.HashSet<>();
+            for (Course.Exercise e : ex) ok(asked.add(e.word.word), what + ": asked once: " + e.word.word);
+            int first = Math.min(9, mine.size());
+            for (int k = 1; k < ex.size(); k++) eq(k <= first, mine.contains(ex.get(k).word.word), what + ": saved before the level's, at " + k);
+            if (noun) eq(10, ex.size(), what + ": a whole round");
+        }
     }
 
     /**

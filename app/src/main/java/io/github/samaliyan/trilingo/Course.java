@@ -665,8 +665,17 @@ final class Course {
         return out;
     }
 
-    /** A lesson of one kind of practice: words with that kind of mistake first, then words already met. */
+    /** As below, with no saved words told apart. */
     List<Exercise> drill(Lang l, int skill, List<WordState> extra, List<Entry> pool, Random rnd, int max) {
+        return drill(l, skill, null, extra, pool, rnd, max);
+    }
+
+    /**
+     * A lesson of one kind of practice: words with that kind of mistake first, then the learner's {@code saved} words
+     * (those are the ones they want to learn; may be null), and only when these are not enough words already met and
+     * the {@code extra} ones of the level.
+     */
+    List<Exercise> drill(Lang l, int skill, List<WordState> saved, List<WordState> extra, List<Entry> pool, Random rnd, int max) {
         List<WordState> list = new ArrayList<>();
         for (WordState s : words.values()) if (s.lang == l && (skill < 0 ? s.mistakeCount() > 0 : s.mistakes[skill] > 0)) list.add(s);
         list.sort((a, b) -> b.mistakeCount() - a.mistakeCount());
@@ -674,7 +683,10 @@ final class Course {
             // each word once (a set, as the extra words can be thousands)
             java.util.Set<String> taken = new java.util.HashSet<>();
             for (WordState s : list) taken.add(s.key());
-            List<WordState> rest = new ArrayList<>();
+            List<WordState> own = new ArrayList<>(), rest = new ArrayList<>();
+            if (saved != null) for (WordState s : saved) if (taken.add(s.key())) own.add(s);
+            Collections.shuffle(own, rnd);
+            list.addAll(own);
             for (WordState s : words.values()) if (s.lang == l && taken.add(s.key())) rest.add(s);
             if (extra != null) for (WordState s : extra) if (taken.add(s.key())) rest.add(s);
             Collections.shuffle(rest, rnd);

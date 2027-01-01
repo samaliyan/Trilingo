@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.19 — 2027-01-01
+
+**Practice**
+- **der · die · das asks your saved nouns first.** After the nouns you got wrong come the ones you saved; words met in Learn and the nouns of your level only fill up the round. Before, your nouns were mixed in among all the level's and came up rarely. The same for **Verb forms** and for saying words.
+
 ## 2.18 — 2026-12-26
 
 **Faster, and without internet**
