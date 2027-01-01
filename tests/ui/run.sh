@@ -292,14 +292,14 @@ meaning_first() {
 # ------------------------------------------------------------------ parts and shards
 # The test in parts, in the order of this file. Each part is one block below ("if part NAME"); the parallel run
 # gives each shard a few parts, about 20 minutes each on the slower emulator.
-ALL_PARTS="words grammar placement saved drills learn textwords lookups recent settings widgets screen import class dayword update"
+ALL_PARTS="words grammar placement saved drills learn textwords lookups recent settings widgets screen import classdrills class dayword update"
 declare -A SHARDS=(
   [s1]="grammar placement"            # one chain: the lesson's states, then the level found
   [s2]="words lookups screen"
   [s3]="saved textwords learn"        # the word saved and the folder made are used by Words from a text
   [s4]="drills recent dayword"        # dayword clears the app's data: last
   [s5]="settings widgets"
-  [s6]="import update"                # the self-update uninstalls the app: last of all
+  [s6]="import classdrills update"              # the self-update uninstalls the app: last of all
   [s7]="class"
 )
 case "$SPEC" in
@@ -3068,6 +3068,51 @@ else
 fi
 fi  # part import
 
+if part classdrills; then
+seed_saved
+# 2.20: My class is the book only, with a drill of one kind each: on the list of the whole book, in a Lektion of its own
+# words. One article question answered, the next one asked, and Back asks before the round is left
+open_app
+back
+tab Learn
+scroll_to "My class" "^My class: .*"
+tap "My class" "^My class: .*"
+wait_for "the list" "^Search the book: a word, a question, a subject$" 20
+scroll_to "the drills of the whole book" "^Practise the whole book$"
+expect "meanings by themselves" "^Meanings: \d+ of \d+ right.*"
+scroll_to "articles by themselves" "^der, die, das: \d+ of \d+ right.*"
+scroll_to "plurals by themselves" "^Plurals: \d+ of \d+ right.*"
+shot 26v_drills_of_the_book 0.5
+tap "the plurals of the book" "^Plurals: \d+ of \d+ right.*"
+wait_for "a round of plurals" "^What is the plural\?$" 10
+expect "twenty in a round" "^Question 1 of 20$"
+shot 26v_drill_plurals 0.5
+back
+wait_for "back on the list" "^(Practise the whole book|Plurals: \d+ of \d+ right.*)$" 8
+scroll_to "Lektion 3" "^Lektion 3, .*"
+tap "Lektion 3" "^Lektion 3, .*"
+sleep 1.5
+expect_not "only the book: no Read & talk" "^Read & talk.*"
+scroll_to "the drills of the Lektion" "^Practise Lektion 3$"
+scroll_to "its articles" "^der, die, das: 0 of \d+ right.*"
+shot 26v_drills_of_lektion 0.5
+tap "its articles" "^der, die, das: 0 of \d+ right.*"
+wait_for "an article asked" "^der, die or das\?$" 10
+tap "die" "^die$"
+expect "judged" '^(Right!|Not quite: .*)$'
+scroll_to "Next" "^Next$" quiet
+tap "Next" "^Next$"
+wait_for "articles only" "^der, die or das\?$" 5
+shot 26v_drill_articles 0.5
+back
+sleep 1
+wait_for "stop the round?" "^Stop this round\? .*" 5
+tap "Stop" "(?i)^Stop$"      # the button, not the question above it
+wait_for "back on the Lektion" "^(Practise Lektion 3|der, die, das: \d+ of \d+ right.*)$" 8
+back
+back
+fi  # part classdrills
+
 if part class; then
 # the list of My class, wherever it is scrolled to
 ON_LIST='^(Everything in one place|Search the book: a word, a question, a subject|Lektion \d+, .*|(Questions|Notes|Grammar|Plurals|Verbs|Verbs with a prefix|Phrases|Word groups) · \d+|Grammar lesson: .*|Practise the whole book)$'
@@ -3142,47 +3187,6 @@ log "quiz kinds seen:$KINDS"
 case " $KINDS " in *" plural "*|*" article "*) ;; *) log "(no noun question in this quiz: the questions are random)";; esac
 wait_for "the quiz summary, ten questions" '^\d+ of 10 right$' 10
 shot 26q_quiz_done 0.5
-back
-back
-
-# 2.20: My class is the book only, with a drill of one kind each: on the list of the whole book, in a Lektion of its own
-# words. One article question answered, the next one asked, and Back asks before the round is left
-open_app
-back
-tab Learn
-scroll_to "My class" "^My class: .*"
-tap "My class" "^My class: .*"
-wait_for "the list" "^Search the book: a word, a question, a subject$" 20
-scroll_to "the drills of the whole book" "^Practise the whole book$"
-expect "meanings by themselves" "^Meanings: \d+ of \d+ right.*"
-scroll_to "articles by themselves" "^der, die, das: \d+ of \d+ right.*"
-scroll_to "plurals by themselves" "^Plurals: \d+ of \d+ right.*"
-shot 26v_drills_of_the_book 0.5
-tap "the plurals of the book" "^Plurals: \d+ of \d+ right.*"
-wait_for "a round of plurals" "^What is the plural\?$" 10
-expect "twenty in a round" "^Question 1 of 20$"
-shot 26v_drill_plurals 0.5
-back
-wait_for "back on the list" "^(Practise the whole book|Plurals: \d+ of \d+ right.*)$" 8
-scroll_to "Lektion 3" "^Lektion 3, .*"
-tap "Lektion 3" "^Lektion 3, .*"
-sleep 1.5
-expect_not "only the book: no Read & talk" "^Read & talk.*"
-scroll_to "the drills of the Lektion" "^Practise Lektion 3$"
-scroll_to "its articles" "^der, die, das: 0 of \d+ right.*"
-shot 26v_drills_of_lektion 0.5
-tap "its articles" "^der, die, das: 0 of \d+ right.*"
-wait_for "an article asked" "^der, die or das\?$" 10
-tap "die" "^die$"
-expect "judged" '^(Right!|Not quite: .*)$'
-scroll_to "Next" "^Next$" quiet
-tap "Next" "^Next$"
-wait_for "articles only" "^der, die or das\?$" 5
-shot 26v_drill_articles 0.5
-back
-sleep 1
-tap "stop the round" "(?i)^(Stop|Leave|Quit).*"
-wait_for "back on the Lektion" "^(Practise Lektion 3|der, die, das: \d+ of \d+ right.*)$" 8
 back
 back
 
