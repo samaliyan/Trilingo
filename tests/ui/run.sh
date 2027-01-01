@@ -21,7 +21,11 @@ adb() {
 APK=../../app/build/outputs/apk/release/app-release.apk
 FAILS=0
 log() { echo "[ui] $*" | tee -a "$OUT/report.txt"; }
-fail() { log "FAIL: $*"; FAILS=$((FAILS+1)); }
+# after many failures the screen is not where the script thinks: each step only waits, for an hour in all, and says nothing new
+fail() {
+  log "FAIL: $*"; FAILS=$((FAILS+1))
+  [ "$FAILS" -lt 12 ] || { log "stopped: $FAILS failures"; exit 1; }
+}
 [ -n "${RETRY:-}" ] && log "second try: the first emulator stopped by itself"
 # The emulator itself sometimes stops (Android 14 on the test machines: "device offline", then no device). Every
 # step after that would only wait and fail (adb logcat even waits for ever), so the run ends at once and leaves
@@ -3065,6 +3069,8 @@ fi
 fi  # part import
 
 if part class; then
+# the list of My class, wherever it is scrolled to
+ON_LIST='^(Everything in one place|Search the book: a word, a question, a subject|Lektion \d+, .*|(Questions|Notes|Grammar|Plurals|Verbs|Verbs with a prefix|Phrases|Word groups) · \d+|Grammar lesson: .*|Practise the whole book)$'
 seed_saved              # a word due, for the review's end
 # 15g. 1.92: My class, a Lektion's quiz: a mix of questions (meaning, article, plural; a word heard to choose its
 # meaning or to type it, when the phone has a German voice), each answered, then the summary
@@ -3088,7 +3094,7 @@ back
 tab Learn
 scroll_to "My class" "^My class: .*"
 tap "My class" "^My class: .*"
-wait_for "the Lektionen" "^Lektion 1, .*" 20
+wait_for "the list" "$ON_LIST" 20
 scroll_to "Lektion 3" "^Lektion 3, .*"
 tap "Lektion 3" "^Lektion 3, .*"
 sleep 1.5
@@ -3176,7 +3182,7 @@ shot 26v_drill_articles 0.5
 back
 sleep 1
 tap "stop the round" "(?i)^(Stop|Leave|Quit).*"
-wait_for "back on the Lektion" "^Practise Lektion 3$" 8
+wait_for "back on the Lektion" "^(Practise Lektion 3|der, die, das: \d+ of \d+ right.*)$" 8
 back
 back
 
@@ -3227,7 +3233,7 @@ back
 sleep 1
 clear_field
 sleep 1
-wait_for "the list again" "^Everything in one place$" 5
+wait_for "the list again" "$ON_LIST" 5
 scroll_to "the Lektionen again" "^Lektion 1, .*"
 scroll_top
 # 2.02: which small word goes with the time? "um" finds the word, then the notes that teach it, before the questions;
@@ -3251,9 +3257,8 @@ sleep 1
 scroll_top
 clear_field
 sleep 1
-wait_for "the list again" "^Everything in one place$" 5
+wait_for "the list again" "$ON_LIST" 5
 scroll_to "the Lektionen again" "^Lektion 1, .*"
-scroll_top
 # 2.02: the notes of a Lektion are a part of their own: the Persian right to left, each German example on its line; a
 # tap ticks a note
 tap "Lektion 1" "^Lektion 1, .*"
@@ -3268,7 +3273,7 @@ expect "one ticked" "^1 of \d+ notes ticked$"
 expect "the note says so" ".*\. ticked: you know it$"
 shot 26w_note_ticked 0.5
 back
-wait_for "back on the list" "^Search the book: a word, a question, a subject$" 5
+wait_for "back on the list" "$ON_LIST" 5
 scroll_to "the Lektionen again" "^Lektion 1, .*"
 scroll_top
 # 2.00: everything in one place: all the questions of the book, then all the verbs with a prefix
@@ -3294,7 +3299,7 @@ scroll_to "the notes of Lektion 1 not ticked" ".*\. not ticked yet$"
 expect_not "no ticked note" ".*\. ticked: you know it$"
 shot 26y_notes_open 0.5
 back
-wait_for "back on the list" "^Everything in one place$" 5
+wait_for "back on the list" "$ON_LIST" 5
 scroll_to "the kinds" "$KINDS_ROW"
 scroll_side_to "all the questions" "^Questions · \d+$" "$KINDS_ROW"
 tap "all the questions" "^Questions · \d+$"
@@ -3303,7 +3308,7 @@ expect "under Lektion 1" "^Lektion 1 · .*  ·  \d+$"
 expect "a question" "^.+\?\nAnswer: .*"
 shot 26u_all_questions 0.5
 back
-wait_for "back on the list" "^Everything in one place$" 5
+wait_for "back on the list" "$ON_LIST" 5
 # the kinds are one row that moves sideways
 scroll_to "the kinds" "$KINDS_ROW"
 scroll_side_to "the verbs with a prefix" "^Verbs with a prefix · \d+$" "$KINDS_ROW"
@@ -3314,7 +3319,7 @@ expect "the prefix an-" "^an-$"
 expect "anrufen" "^anrufen$"
 shot 26u_all_prefixes 0.5
 back
-wait_for "back on the list" "^Everything in one place$" 5
+wait_for "back on the list" "$ON_LIST" 5
 # 2.00: every noun with its plural, by how the plural is made
 scroll_to "the kinds" "$KINDS_ROW"
 scroll_side_to "the plurals" "^Plurals · \d+$" "$KINDS_ROW"
@@ -3324,7 +3329,7 @@ expect "the -e group" "^Add -e · \d+$"
 expect "a noun with its plural" "^der .+  ·  die .+"
 shot 26u_all_plurals 0.5
 back
-wait_for "back on the list" "^Everything in one place$" 5
+wait_for "back on the list" "$ON_LIST" 5
 # 2.00: the one page of which word goes with what (um, am, bei, nach …)
 scroll_to "which word with what" "^Grammar lesson: (Which word with what|کدام کلمه کجا می‌آید).*"
 tap "which word with what" "^Grammar lesson: (Which word with what|کدام کلمه کجا می‌آید).*"
