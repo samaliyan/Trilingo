@@ -34,8 +34,9 @@ import java.util.Set;
  * "My class": the study plan of the learner's course book ("Starten wir! A1", {@link ClassBook}). First the list of
  * its Lektionen (all open) with each one's progress and "Continue with Lektion N"; then a Lektion's page: what to
  * do before and after class, its words by theme (save one, "Learn 8 new words", "Quiz me"), its grammar lessons,
- * its conversations and stories, word groups and writing tasks (checked as the grammar's "Now you" is); and a
- * short quiz over its words. The plan and the data files are read in the background; the page is drawn again
+ * its questions, notes and writing tasks (checked as the grammar's "Now you" is); a short quiz over its words, and
+ * three drills of one kind each (meanings, der · die · das, plurals) over its words or the whole book's. Only the
+ * book is here: its words have cards of their own ({@link ClassWords}), reviewed here and not with the saved words. The plan and the data files are read in the background; the page is drawn again
  * when the learner comes back from a lesson. {@link #homeCard} is the "Lektion N — continue" card of Home.
  */
 public final class ClassActivity extends Activity {
@@ -57,7 +58,7 @@ public final class ClassActivity extends Activity {
      */
     static void load(Context c, Runnable done) {
         Context app = c.getApplicationContext();
-        Runnable then = () -> Lexicon.load(app, () -> new Handler(Looper.getMainLooper()).post(() -> Content.load(app, done)));
+        Runnable then = () -> Lexicon.load(app, () -> new Handler(Looper.getMainLooper()).post(done));
         synchronized (ClassActivity.class) {
             if (book == null) {
                 WAITING.add(then);
@@ -71,7 +72,7 @@ public final class ClassActivity extends Activity {
                         // null: the screen says the plan could not be read, and offers to try again
                     }
                     try {
-                        Store.notebook(app);
+                        Store.classWords(app);          // (and the saved words)
                         Store.course(app);
                         Store.grammarProgress(app);
                         Store.writing(app);
@@ -152,7 +153,7 @@ public final class ClassActivity extends Activity {
     private final Set<String> openThemes = new HashSet<>();
     /** The part of a Lektion page shown: its overview (what to do next), words, grammar, reading, writing. */
     private int part;
-    private static final int OVERVIEW = 0, WORDS = 1, GRAMMAR = 2, READING = 3, WRITING = 4, QUESTIONS = 5, NOTES = 6;
+    private static final int OVERVIEW = 0, WORDS = 1, GRAMMAR = 2, WRITING = 4, QUESTIONS = 5, NOTES = 6;
     /** The kind of words the Words part shows ({@link ClassPlan#kind}; -1: all). */
     private int wordKind = -1;
     /** The search of the list (the book's words, questions, subjects …): its field, kept while the list is drawn anew. */
@@ -202,6 +203,8 @@ public final class ClassActivity extends Activity {
      * it, so a word saved during the quiz does not reorder them (and the misses) when the screen is made anew.
      */
     private String quizStatus;
+    /** What is asked: -1 a mix of a Lektion's words ("Quiz me"), else one kind ({@link ClassWords#DRILLS}); on the list: of the whole book. */
+    private int quizKind = -1;
     /** The question the speech recogniser was started for: its answer counts only while that one is shown. */
     private int quizSayingAt = -1;
     /** The question last said aloud by itself (a word to hear is said once when its question is shown). */
@@ -254,6 +257,7 @@ public final class ClassActivity extends Activity {
             quizOn = saved.getBoolean("quizOn");
             quizSeed = saved.getLong("quizSeed");
             quizStatus = saved.getString("quizStatus");
+            quizKind = saved.getInt("quizKind", -1);
             quizAt = saved.getInt("quizAt");
             quizRight = saved.getInt("quizRight");
             quizChosen = saved.getInt("quizChosen", -1);
@@ -292,7 +296,7 @@ public final class ClassActivity extends Activity {
         int g = ++gen;
         load(this, () -> {
             if (isFinishing() || isDestroyed() || g != gen) return;
-            nb = Store.notebook(this);
+            nb = Store.classWords(this);
             course = Store.course(this);
             gp = Store.grammarProgress(this);
             log = Store.writing(this);
@@ -319,6 +323,7 @@ public final class ClassActivity extends Activity {
         out.putBoolean("quizOn", quizOn);
         out.putLong("quizSeed", quizSeed);
         out.putString("quizStatus", quizStatus);
+        out.putInt("quizKind", quizKind);
         out.putInt("quizAt", quizAt);
         out.putInt("quizRight", quizRight);
         out.putInt("quizChosen", quizChosen);
@@ -375,7 +380,7 @@ public final class ClassActivity extends Activity {
         quizWaiting = false;                            // a quiz still waiting for the voice engine is not wanted now
         if (quizOn) {
             ClassBook.Lektion k = ready ? lektion(shown) : null;
-            int last = k == null ? -1 : questions(k).size() - 1;
+            int last = !ready || k == null && quizKind < 0 ? -1 : questions(k).size() - 1;
             boolean begun = quizAt > 0 || quizChosen >= 0, over = quizAt > last || quizAt == last && quizChosen >= 0;
             // (its score is not kept: only the words practised count)
             LeaveRound.ask(this, ui, begun && !over, R.string.round_quit_lost, () -> {
@@ -418,9 +423,9 @@ public final class ClassActivity extends Activity {
         ClassBook.Lektion k = lektion(shown);
         if (shown != 0 && k == null) shown = 0;
         if (k == null) openedAtLektion = false;         // on the list now: Back from a Lektion comes back to it
-        if (k == null && allKind >= 0 && book != null) allPage(allKind);
+        if (quizOn && book != null && (k != null || quizKind >= 0)) quizStep(k);
+        else if (k == null && allKind >= 0 && book != null) allPage(allKind);
         else if (k == null) list();
-        else if (quizOn) quizStep(k);
         else lektionPage(k);
         drawnState = drawnFrom();
         page.scroll.post(() -> page.scroll.scrollTo(0, y));
@@ -428,7 +433,7 @@ public final class ClassActivity extends Activity {
 
     /**
      * What the page shown is drawn from, in one string: each word's state and whether it is saved, the grammar
-     * lessons' states, the writing tasks, the conversations and stories done, the folder's review (or, on the
+     * lessons' states, the writing tasks, the drills, the folder's review (or, on the
      * list, each Lektion's progress). Back from another screen the page is drawn again only when this changed.
      */
     private String drawnFrom() {
@@ -450,6 +455,8 @@ public final class ClassActivity extends Activity {
                 b.append(p.known).append(',').append(p.lessonsDone).append(',').append(p.writingDone).append(';');
             }
             grammarState(b, ClassPlan.WHICH_WORD, now);      // the row of "Everything in one place"
+            drillState(b);
+            b.append(nb.count(null)).append(',').append(nb.due(null, Lang.DE, null, now, Integer.MAX_VALUE).size());
             return b.toString();
         }
         for (ClassBook.Word w : k.words) {
@@ -460,22 +467,17 @@ public final class ClassActivity extends Activity {
         for (String id : k.grammar) grammarState(b, id, now);
         for (int i = 0; i < k.writing.size(); i++) b.append(log.done(ClassPlan.writingId(k, i)) ? 'w' : '-');
         b.append('|');
-        DialogueBest best = store.dialogueBest();
-        java.util.Set<String> read = store.storiesRead();
-        for (String id : k.dialogues) {
-            b.append(best.get(id, Dialogues.A, Lang.DE)).append(',').append(best.get(id, Dialogues.B, Lang.DE))
-                    .append(read.contains(Dialogues.readKey(Lang.DE, id)) ? 'r' : '-').append(';');
-        }
-        StoryProgress sp = store.storyProgress();
-        for (Stories.Story x : Content.stories(Lang.DE)) {
-            if (!k.stories.contains(x.title)) continue;
-            b.append(sp.read(Lang.DE, x, read) ? 'r' : '-');
-        }
+        drillState(b);
         String folder = ClassPlan.folder(k);
         int saved = nb.count(folder);
         b.append('|').append(saved).append(',').append(saved == 0 ? 0 : nb.due(folder, Lang.DE, null, now, 1000).size())
                 .append('|').append(store.learning().code);
         return b.toString();
+    }
+
+    /** What the rows of the drills show. */
+    private void drillState(StringBuilder b) {
+        b.append(store.classDrill(true).size()).append(',').append(store.classDrill(false).size()).append('|');
     }
 
     private void open(int number) {
@@ -514,7 +516,16 @@ public final class ClassActivity extends Activity {
     private void tidyShared() {
         if (book == null || nb == null) return;            // the plan could not be read: nothing to tidy
         ClassPlan.tidyShared(nb, book);
+        // a word of the book the learner saved elsewhere comes here too (once; looked for when the saved words changed)
+        Notebook own = Store.notebook(this);
+        if (own.changes == cameAt) return;
+        Set<String> came = ClassWords.adopt(own, nb, book, store.classCame());
+        if (!came.isEmpty()) store.addClassCame(came);
+        cameAt = own.changes;
     }
+
+    /** {@link Notebook#changes} of the saved words when they were looked through for words of the book; -1: not yet. */
+    private static int cameAt = -1;
 
     /** Before {@code w} is saved: its letters freed of the other word's card ({@link ClassPlan#makeRoom}). */
     private boolean makeRoom(ClassBook.Word w) {
@@ -612,11 +623,9 @@ public final class ClassActivity extends Activity {
             box.addView(go, gp2);
             c.addView(box, Page.full(0, ui.dp(14)));
         }
+        c.addView(practiceBox(null), Page.full(0, ui.dp(14)));
         c.addView(allBox(), Page.full(0, ui.dp(14)));
         for (ClassBook.Lektion k : book) c.addView(lektionRow(k, cont != null && k.number == cont.number), Page.full(0, ui.dp(8)));
-        // what the A1 book leads to
-        if (store.learning() == Lang.DE) c.addView(itemRow(Icons.Kind.CHECK, getString(R.string.exam_title), getString(R.string.exam_entry_note), false,
-                v -> startActivity(new Intent(this, ExamActivity.class))), Page.full(ui.dp(6), ui.dp(8)));
         footer(c);
         showFound();
     }
@@ -1215,15 +1224,13 @@ public final class ClassActivity extends Activity {
         c.addView(head, Page.full(0, ui.dp(10)));
 
         Grammar g = Lexicon.grammar();
-        List<View> reading = reading(k, folder);
-        // the parts of the page, as tabs: a Lektion has over a hundred words, fifteen lessons, stories and tasks
+        // the parts of the page, as tabs: a Lektion has over a hundred words, fifteen lessons, and tasks
         List<int[]> parts = new ArrayList<>();
         parts.add(new int[]{OVERVIEW, 0});
         if (!k.tips.isEmpty()) parts.add(new int[]{NOTES, k.tips.size()});
         parts.add(new int[]{WORDS, k.words.size()});
         if (!k.ask.isEmpty()) parts.add(new int[]{QUESTIONS, k.ask.size()});
         if (g != null && !k.grammar.isEmpty()) parts.add(new int[]{GRAMMAR, k.grammar.size()});
-        if (!reading.isEmpty()) parts.add(new int[]{READING, reading.size()});
         if (!k.writing.isEmpty()) parts.add(new int[]{WRITING, k.writing.size()});
         boolean known = false;
         for (int[] x : parts) known |= x[0] == part;
@@ -1252,7 +1259,6 @@ public final class ClassActivity extends Activity {
 
         if (part == WORDS) {
             words(c, k, folder, p);
-            groups(c, k, folder);
             return;
         }
         if (part == NOTES) {
@@ -1268,10 +1274,6 @@ public final class ClassActivity extends Activity {
                 Grammar.Lesson l = g == null ? null : g.get(id);
                 if (l != null) c.addView(grammarRow(l, now), Page.full(0, ui.dp(8)));
             }
-            return;
-        }
-        if (part == READING) {
-            for (View v : reading) c.addView(v, Page.full(0, ui.dp(8)));
             return;
         }
         if (part == WRITING) {
@@ -1297,7 +1299,7 @@ public final class ClassActivity extends Activity {
         c.addView(bb, Page.full(0, ui.dp(10)));
 
         // after class: review the words (the Review of the Lektion's folder; when it is empty but words of the
-        // Lektion are saved in other folders, the Review of all words), a grammar quiz, the writing task
+        // Lektion are in the folder of another Lektion, the Review of the whole book), a grammar quiz, the writing task
         int saved = nb.count(folder);
         int due = saved == 0 ? 0 : nb.due(folder, Lang.DE, null, now, 1000).size();
         ClassPlan.After after = ClassPlan.after(k, saved, due, ClassPlan.savedCount(k.words, this::isSaved), gp::done,
@@ -1309,16 +1311,14 @@ public final class ClassActivity extends Activity {
                     before.newWords > 0 ? Ui.once(v -> learnNow(k)) : v -> showPart(WORDS)), Page.full(0, ui.dp(4)));
         } else if (after.review == ClassPlan.REVIEW_ALL) {
             ab.addView(stepRow(getString(R.string.class_after_review_all), false,
-                    v -> startActivity(new Intent(this, ReviewActivity.class)
-                            .putExtra(ReviewActivity.EXTRA_FOLDER, ReviewActivity.ALL_SAVED))), Page.full(0, ui.dp(4)));
+                    v -> review(ReviewActivity.ALL_SAVED, false)), Page.full(0, ui.dp(4)));
         } else if (after.due > 0) {
             ab.addView(stepRow(getResources().getQuantityString(R.plurals.class_after_review, after.due, after.due), false,
-                    v -> startActivity(new Intent(this, ReviewActivity.class).putExtra(ReviewActivity.EXTRA_FOLDER, folder))),
+                    v -> review(folder, false)),
                     Page.full(0, ui.dp(4)));
         } else {
             ab.addView(stepRow(getString(R.string.class_after_review_done), true,
-                    v -> startActivity(new Intent(this, ReviewActivity.class).putExtra(ReviewActivity.EXTRA_FOLDER, folder)
-                            .putExtra(ReviewActivity.EXTRA_ANYWAY, true))), Page.full(0, ui.dp(4)));
+                    v -> review(folder, true)), Page.full(0, ui.dp(4)));
         }
         Grammar.Lesson quizLesson = g == null || after.quizLesson == null ? null : g.get(after.quizLesson);
         if (quizLesson != null) {
@@ -1337,8 +1337,78 @@ public final class ClassActivity extends Activity {
                     : getResources().getQuantityString(R.plurals.class_after_notes, open, open), open == 0, v -> showPart(NOTES)), Page.full(0, ui.dp(4)));
         }
         c.addView(ab, Page.full(0, ui.dp(10)));
+        c.addView(practiceBox(k), Page.full(0, ui.dp(10)));
         c.addView(actions(k), Page.full(0, ui.dp(6)));
         footer(c);
+    }
+
+    /** The Review of My class's own cards: of a Lektion's folder, or of them all ({@link ReviewActivity#ALL_SAVED}). */
+    private void review(String folder, boolean anyway) {
+        startActivity(new Intent(this, ReviewActivity.class).putExtra(ReviewActivity.EXTRA_CLASS, true)
+                .putExtra(ReviewActivity.EXTRA_FOLDER, folder).putExtra(ReviewActivity.EXTRA_ANYWAY, anyway));
+    }
+
+    // ------------------------------------------------------------------ the three drills
+
+    private static final int[] DRILL_NAMES = {R.string.class_drill_meanings, R.string.class_drill_articles, R.string.class_drill_plurals};
+
+    /**
+     * Meanings, der · die · das and plurals, each practised by itself, over the words of a Lektion, or of the whole book
+     * ({@code k} null: then with the review of all its cards). Each row says how many were answered right last.
+     */
+    private View practiceBox(ClassBook.Lektion k) {
+        LinearLayout box = box(ui.surface);
+        box.addView(heading(k == null ? getString(R.string.class_drill_book) : getString(R.string.class_drill_lektion, k.number)),
+                Page.full(0, ui.dp(6)));
+        if (k == null && nb.count(null) > 0) {
+            int due = nb.due(null, Lang.DE, null, System.currentTimeMillis(), Integer.MAX_VALUE).size();
+            box.addView(stepRow(due == 0 ? getString(R.string.class_review_book_done)
+                            : getResources().getQuantityString(R.plurals.class_review_book, due, due), due == 0,
+                    v -> review(ReviewActivity.ALL_SAVED, due == 0)), Page.full(0, ui.dp(4)));
+        }
+        Set<String> right = store.classDrill(true), wrong = store.classDrill(false);
+        for (int i = 0; i < ClassWords.DRILLS.length; i++) {
+            int kind = ClassWords.DRILLS[i];
+            List<ClassBook.Word> words = drillWords(k, kind);
+            if (words.isEmpty()) continue;
+            int n = known(words, kind, right, wrong);
+            box.addView(stepRow(getString(DRILL_NAMES[i]) + ": " + getString(R.string.class_drill_count, n, words.size()),
+                    n == words.size(), v -> startDrill(kind)), Page.full(0, ui.dp(4)));
+        }
+        return box;
+    }
+
+    private static int known(List<ClassBook.Word> words, int kind, Set<String> right, Set<String> wrong) {
+        int n = 0;
+        for (ClassBook.Word w : words) if (ClassWords.rank(kind, w, right, wrong) == ClassPlan.KNOWN) n++;
+        return n;
+    }
+
+    /** The words a drill can ask of the Lektion, or of the whole book (null), each once; worked out once. */
+    private List<ClassBook.Word> drillWords(ClassBook.Lektion k, int kind) {
+        return drillWords.computeIfAbsent((k == null ? 0 : k.number) + ":" + kind, x -> {
+            List<ClassBook.Word> all = new ArrayList<>();
+            for (ClassBook.Lektion l : book) if (k == null || l == k) all.addAll(l.words);
+            Nouns nouns = Lexicon.nouns();
+            return ClassPlan.drillable(all, explain, w -> ClassPlan.severalArticles(nouns, w), nouns, kind);
+        });
+    }
+
+    private final Map<String, List<ClassBook.Word>> drillWords = new HashMap<>();
+
+    /** Starts a drill of one kind, of the Lektion shown or (on the list) of the whole book. */
+    private void startDrill(int kind) {
+        quizWaiting = false;                             // nothing to hear or say: no wait for the voice engine
+        page.content.removeCallbacks(quizVoice);
+        hideKeyboard(page.content);
+        quizKind = kind;
+        beginQuiz();
+    }
+
+    /** The folder of the first Lektion with this word. */
+    private String folderOf(ClassBook.Word w) {
+        for (ClassBook.Lektion l : book) for (ClassBook.Word x : l.words) if (x.de.equals(w.de)) return ClassPlan.folder(l);
+        return "";
     }
 
     /** "In this Lektion you learn to": the Lektion's can-do lines, each ticked by the learner once they can do it. */
@@ -1613,7 +1683,7 @@ public final class ClassActivity extends Activity {
         boolean on = which == part;
         int name = which == NOTES ? R.string.class_part_notes : which == WORDS ? R.string.class_part_words : which == QUESTIONS ? R.string.class_part_questions
                 : which == GRAMMAR ? R.string.class_part_grammar
-                : which == READING ? R.string.class_part_reading : which == WRITING ? R.string.class_part_writing
+                : which == WRITING ? R.string.class_part_writing
                 : R.string.class_part_overview;
         String label = getString(name);
         TextView t = ui.text(14, on ? ui.onAccent : ui.text, Ui.MEDIUM);
@@ -1663,7 +1733,10 @@ public final class ClassActivity extends Activity {
         }
         actions.addView(learn, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         LinearLayout quizMe = ui.actionPill(Icons.Kind.CARDS, getString(R.string.class_quiz_me));
-        quizMe.setOnClickListener(Ui.once(v -> startQuiz()));
+        quizMe.setOnClickListener(Ui.once(v -> {
+            quizKind = -1;
+            startQuiz();
+        }));
         actions.addView(quizMe, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         return actions;
     }
@@ -1678,67 +1751,6 @@ public final class ClassActivity extends Activity {
             return;
         }
         startActivity(new Intent(this, LearnActivity.class).putExtra(LearnActivity.EXTRA_CLASS, k.number));
-    }
-
-    /** The Lektion's conversations and stories, as rows. */
-    private List<View> reading(ClassBook.Lektion k, String folder) {
-        List<View> reading = new ArrayList<>();
-        DialogueBest best = store.dialogueBest();
-        java.util.Set<String> texts = store.storiesRead();
-        for (String id : k.dialogues) {
-            Dialogues.Dialogue d = null;
-            for (Dialogues.Dialogue x : Content.dialogues()) if (x.id.equals(id)) d = x;
-            if (d == null) continue;
-            int b = Math.max(best.get(d.id, Dialogues.A, Lang.DE), best.get(d.id, Dialogues.B, Lang.DE));
-            String title = explain == Lang.FA && !d.nameFa.isEmpty() ? d.nameFa : d.name;
-            String note = getString(R.string.class_conversation, d.level) + (b >= 0 ? "  ·  " + getString(R.string.dialogue_best, b) : "");
-            String did = d.id;
-            // (played with "I said it", or listened to: gone through, without a score)
-            reading.add(itemRow(Icons.Kind.BUBBLE, title, note, b >= 0 || texts.contains(Dialogues.readKey(Lang.DE, did)), v -> startActivity(new Intent(this, DialogueActivity.class)
-                    .putExtra(DialogueActivity.EXTRA_ID, did).putExtra(DialogueActivity.EXTRA_LANG, Lang.DE.code))));
-        }
-        StoryProgress sp = store.storyProgress();
-        for (String title : k.stories) {
-            Stories.Story s = null;
-            for (Stories.Story x : Content.stories(Lang.DE)) if (x.title.equals(title)) s = x;
-            if (s == null) continue;
-            boolean done = sp.read(Lang.DE, s, texts);
-            String note = getString(R.string.class_story, s.level) + "  ·  " + s.title(explain)
-                    + (done ? "  ·  " + getString(R.string.class_story_read) : "");
-            String key = s.key();
-            reading.add(itemRow(Icons.Kind.BOOK, s.title, note, done, v -> {
-                if (store.learning() != Lang.DE) {
-                    Toast.makeText(this, R.string.class_story_german, Toast.LENGTH_LONG).show();
-                    return;
-                }
-                startActivity(new Intent(this, StoriesActivity.class).putExtra(StoriesActivity.EXTRA_STORY, key));
-            }));
-        }
-        return reading;
-    }
-
-    /** The word groups of the Lektion's topics, under its words. */
-    private void groups(LinearLayout c, ClassBook.Lektion k, String folder) {
-        Topics topics = Topics.get();
-        List<View> groups = new ArrayList<>();
-        if (topics != null) for (String id : k.topics) {
-            Topics.Topic t = null;
-            for (Topics.Topic x : topics.all) if (x.id.equals(id)) t = x;
-            if (t == null) continue;
-            Topics.Topic topic = t;
-            String name = t.name.get(Lang.DE);
-            String other = t.name.get(explain == Lang.FA ? Lang.FA : Lang.EN);
-            groups.add(itemRow(Icons.Kind.LIST, name, other + "  ·  " + getString(R.string.topic_count, t.words.size()), false,
-                    v -> TopicSheet.show(this, ui, topic, null, Lang.DE, (w, l) -> {
-                        WordSheet.Extra x = new WordSheet.Extra();
-                        x.meaning = w.meaning(l);
-                        WordSheet.show(this, ui, w.bare(l), l, folder, x);
-                    })));
-        }
-        if (!groups.isEmpty()) {
-            c.addView(section(getString(R.string.class_groups)));
-            for (View v : groups) c.addView(v, Page.full(0, ui.dp(8)));
-        }
     }
 
     private TextView heading(String s) {
@@ -1798,35 +1810,6 @@ public final class ClassActivity extends Activity {
     private void showTick(TextView tick, boolean done) {
         tick.setText(done ? "✓" : "");
         tick.setBackground(done ? ui.roundFull(ui.accent, 12) : ui.outlineFull(ui.surface, ui.line, 12));
-    }
-
-    /** A row with an icon, a title, a note and a tick when done (a conversation, a story, a word group). */
-    private View itemRow(Icons.Kind icon, String title, String note, boolean done, View.OnClickListener click) {
-        LinearLayout r = new LinearLayout(this);
-        r.setGravity(Gravity.CENTER_VERTICAL);
-        r.setBackground(ui.ripple(ui.round(ui.surface, 18), 18));
-        r.setPadding(ui.dp(16), ui.dp(12), ui.dp(16), ui.dp(12));
-        r.setMinimumHeight(ui.dp(60));
-        ImageView i = new ImageView(this);
-        i.setImageDrawable(Icons.of(done ? Icons.Kind.CHECK : icon, done ? GrammarViews.green(ui) : ui.accent));
-        i.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        r.addView(i, new LinearLayout.LayoutParams(ui.dp(24), ui.dp(24)));
-        LinearLayout texts = new LinearLayout(this);
-        texts.setOrientation(LinearLayout.VERTICAL);
-        TextView t = ui.text(16, ui.text, Ui.MEDIUM);
-        t.setText(title);
-        Ui.bidi(t);
-        texts.addView(t);
-        TextView n = ui.text(13, ui.sub, Ui.REGULAR);
-        n.setText(note);
-        Ui.bidi(n);
-        texts.addView(n, Page.full(ui.dp(2), 0));
-        LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
-        tp.leftMargin = ui.dp(14);
-        r.addView(texts, tp);
-        r.setContentDescription(title + ". " + note);
-        r.setOnClickListener(Ui.once(click));
-        return r;
     }
 
     /** A grammar lesson of the Lektion: its state in a circle (as on Learn's path), its title, state and stars. */
@@ -2138,6 +2121,7 @@ public final class ClassActivity extends Activity {
                 + (where == null ? "" : ". " + where));
         row.setOnClickListener(Ui.once(v -> {
             WordSheet.Extra x = new WordSheet.Extra();
+            x.notebook = nb;                         // saved among the book's cards, not the saved words
             x.onChange = () -> markAll(key);         // saved from the sheet: the star fills, on every row of the word
             // the plan's meaning first (also of a word the dictionary lacks: Gleis, okay), and saved with the word
             KeyWords gloss = new KeyWords(java.util.Collections.emptyList());
@@ -2317,9 +2301,10 @@ public final class ClassActivity extends Activity {
         quizHear = canHear();
         quiz = null;
         ClassBook.Lektion k = lektion(shown);
-        if (k == null) return;
+        if (k == null && quizKind < 0 || book == null) return;
         StringBuilder st = new StringBuilder();
-        for (ClassBook.Word w : k.words) st.append((char) ('0' + status(w)));
+        Set<String> right = store.classDrill(true), wrong = store.classDrill(false);
+        for (ClassBook.Word w : quizWords(k)) st.append((char) ('0' + (quizKind < 0 ? status(w) : ClassWords.rank(quizKind, w, right, wrong))));
         quizStatus = st.toString();
         if (questions(k).isEmpty()) {
             Toast.makeText(this, R.string.class_quiz_none, Toast.LENGTH_LONG).show();
@@ -2339,28 +2324,44 @@ public final class ClassActivity extends Activity {
         return canHear;
     }
 
+    /** The words the quiz asks from: the Lektion's, or the ones of the drill. */
+    private List<ClassBook.Word> quizWords(ClassBook.Lektion k) {
+        return quizKind < 0 ? k.words : drillWords(k, quizKind);
+    }
+
+    /** The questions of the quiz over the Lektion ({@code k} null: a drill over the whole book). */
     private List<ClassPlan.Question> questions(ClassBook.Lektion k) {
         // a noun with two articles in the noun data (der / die See, der / das Joghurt) is asked for its meaning
         Nouns nouns = Lexicon.nouns();
         if (quiz != null) return quiz;
         // the statuses the quiz began with (a quiz from before them: as they are now)
         String began = quizStatus;
-        java.util.function.ToIntFunction<ClassBook.Word> status = this::status;
-        if (began != null && began.length() == k.words.size()) {
+        List<ClassBook.Word> words = quizWords(k);
+        java.util.function.ToIntFunction<ClassBook.Word> now = quizKind < 0 ? this::status : w -> ClassPlan.NEW, status = now;
+        if (began != null && began.length() == words.size()) {
             Map<ClassBook.Word, Integer> at = new java.util.IdentityHashMap<>();
-            for (int i = 0; i < k.words.size(); i++) at.put(k.words.get(i), i);
+            for (int i = 0; i < words.size(); i++) at.put(words.get(i), i);
             status = w -> {
                 Integer i = at.get(w);
-                return i == null ? status(w) : began.charAt(i) - '0';
+                return i == null ? now.applyAsInt(w) : began.charAt(i) - '0';
             };
         }
-        quiz = ClassPlan.quiz(k.words, status, explain, quizSeed, ClassPlan.QUIZ,
-                w -> ClassPlan.severalArticles(nouns, w), new ClassPlan.Can(quizSpeak, quizHear), nouns);
+        java.util.function.Predicate<ClassBook.Word> several = w -> ClassPlan.severalArticles(nouns, w);
+        quiz = quizKind < 0
+                ? ClassPlan.quiz(words, status, explain, quizSeed, ClassPlan.QUIZ, several, new ClassPlan.Can(quizSpeak, quizHear), nouns)
+                : ClassPlan.drill(words, status, explain, quizSeed, ClassWords.ROUND, several, nouns, quizKind);
         return quiz;
     }
 
+    private int drillAt() {
+        for (int i = 0; i < ClassWords.DRILLS.length; i++) if (ClassWords.DRILLS[i] == quizKind) return i;
+        return 0;
+    }
+
     private void quizStep(ClassBook.Lektion k) {
-        page.title.setText(getString(R.string.class_quiz_title, k.number));
+        page.title.setText(quizKind < 0 ? getString(R.string.class_quiz_title, k.number)
+                : getString(R.string.class_drill_title, getString(DRILL_NAMES[drillAt()]),
+                        k == null ? ClassBook.BOOK : getString(R.string.class_lektion, k.number)));
         List<ClassPlan.Question> qs = questions(k);
         LinearLayout c = page.content;
         if (qs.isEmpty() || quizAt >= qs.size()) {
@@ -2716,6 +2717,7 @@ public final class ClassActivity extends Activity {
         boolean right = q.right(choice);
         if (right) quizRight++;
         else quizMissed.add(quizAt);
+        if (quizKind >= 0) store.setClassDrill(ClassWords.answer(quizKind, q.word), right);      // a miss comes first next time
         nb.practiced(right, System.currentTimeMillis());      // the progress page and the streak count it
     }
 
@@ -2728,19 +2730,23 @@ public final class ClassActivity extends Activity {
         t.setTag("question");                                    // (where Next leads after the last one)
         box.addView(t);
         TextView n = ui.text(13, ui.sub, Ui.REGULAR);
-        n.setText(R.string.class_quiz_note);
+        if (quizKind < 0) n.setText(R.string.class_quiz_note);
+        else {
+            List<ClassBook.Word> all = drillWords(k, quizKind);
+            n.setText(getString(R.string.class_drill_note, known(all, quizKind, store.classDrill(true), store.classDrill(false)), all.size()));
+            n.setLineSpacing(0, 1.2f);
+        }
         box.addView(n, Page.full(ui.dp(6), 0));
         c.addView(box, Page.full(0, ui.dp(14)));
         List<ClassBook.Word> missed = new ArrayList<>();
         for (int i : quizMissed) if (i >= 0 && i < qs.size() && !missed.contains(qs.get(i).word)) missed.add(qs.get(i).word);
-        String folder = ClassPlan.folder(k);
         if (!missed.isEmpty()) {
             c.addView(section(getString(R.string.class_quiz_missed)));
             LinearLayout list = new LinearLayout(this);
             list.setOrientation(LinearLayout.VERTICAL);
             list.setBackground(ui.round(ui.surface, 18));
             list.setClipToOutline(true);
-            for (ClassBook.Word w : missed) list.addView(wordRow(w, folder));
+            for (ClassBook.Word w : missed) list.addView(wordRow(w, k == null ? folderOf(w) : ClassPlan.folder(k)));
             c.addView(list, Page.full(0, ui.dp(10)));
             boolean any = false;
             for (ClassBook.Word w : missed) if (!isSaved(w)) any = true;
@@ -2748,21 +2754,27 @@ public final class ClassActivity extends Activity {
                 TextView add = ui.pill(getString(R.string.class_quiz_add_missed), false);
                 add.setOnClickListener(Ui.once(v -> {
                     // a word with a card already (reviewed before, or taken off) keeps its own translation and folder
-                    int added = saveWords(missed, folder);
-                    Toast.makeText(this, getResources().getQuantityString(R.plurals.class_added, added, added, folder),
+                    int added = 0;
+                    if (k != null) added = saveWords(missed, ClassPlan.folder(k));
+                    else for (ClassBook.Word w : missed) added += saveWords(Collections.singletonList(w), folderOf(w));
+                    Toast.makeText(this, getResources().getQuantityString(R.plurals.class_added, added, added,
+                            k == null ? ClassBook.BOOK : ClassPlan.folder(k)),
                             Toast.LENGTH_LONG).show();
                     draw(true);
                 }));
                 c.addView(add, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
             }
         }
-        TextView again = ui.pill(getString(R.string.class_quiz_again), true);
-        again.setOnClickListener(Ui.once(v -> startQuiz()));
+        TextView again = ui.pill(getString(quizKind < 0 ? R.string.class_quiz_again : R.string.class_drill_more), true);
+        again.setOnClickListener(Ui.once(v -> {
+            if (quizKind < 0) startQuiz();
+            else startDrill(quizKind);
+        }));
         again.setMinHeight(ui.dp(50));
         LinearLayout.LayoutParams ap = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         ap.topMargin = ui.dp(10);
         c.addView(again, ap);
-        TextView back = ui.pill(getString(R.string.class_quiz_back, k.number), false);
+        TextView back = ui.pill(k == null ? getString(R.string.class_drill_back) : getString(R.string.class_quiz_back, k.number), false);
         back.setOnClickListener(Ui.once(v -> onBackPressed()));     // to the place of the page the quiz began at
         LinearLayout.LayoutParams bp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         bp.topMargin = ui.dp(8);

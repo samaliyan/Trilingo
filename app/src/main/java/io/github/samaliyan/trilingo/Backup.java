@@ -72,6 +72,12 @@ final class Backup {
     /** As above, with the writing practice's drafts ({@code writingJson}, {@link WritingLog}; may be null). */
     static String create(Map<String, String> settings, String notebookJson, String historyJson, String courseJson,
                          String grammarJson, String readerJson, String writingJson, long now, String version) {
+        return create(settings, notebookJson, historyJson, courseJson, grammarJson, readerJson, writingJson, null, now, version);
+    }
+
+    /** As above, with the cards of My class ({@code classJson}, {@link ClassWords}; may be null). */
+    static String create(Map<String, String> settings, String notebookJson, String historyJson, String courseJson,
+                         String grammarJson, String readerJson, String writingJson, String classJson, long now, String version) {
         StringBuilder b = new StringBuilder();
         b.append("{\"kind\":").append(Json.quote(KIND))
                 .append(",\"format\":").append(FORMAT)
@@ -90,6 +96,7 @@ final class Backup {
         if (grammarJson != null) b.append(",\n\"grammar\":").append(grammarJson);
         if (readerJson != null) b.append(",\n\"reader\":").append(readerJson);
         if (writingJson != null) b.append(",\n\"writing\":").append(writingJson);
+        if (classJson != null) b.append(",\n\"classWords\":").append(classJson);
         b.append("}\n");
         return b.toString();
     }
@@ -109,6 +116,8 @@ final class Backup {
         String readerJson;
         /** The writing practice's drafts ({@link WritingLog#merge}), or null (none in a backup before 1.78). */
         String writingJson;
+        /** The cards of My class, or null (in a backup before 2.20 they are among the saved words). */
+        String classJson;
         /** The version of the app that made it ("2.07"), or "". */
         String app = "";
         /** Read without the texts of the reader, as the phone had no memory for them ({@link #withoutTexts}). */
@@ -275,9 +284,16 @@ final class Backup {
         if (m == null || !KIND.equals(Json.str(m, "kind"))) throw new IllegalArgumentException("not a Trilingo backup");
         if (Json.num(m, "format", 0) > FORMAT) throw new NewerVersion();
         Map<String, Object> nb = Json.obj(m.get("notebook"));
+        Map<String, Object> cls = Json.obj(m.get("classWords"));
+        java.util.Set<String> savedWords = new java.util.HashSet<>();        // a word that is in both counts once
         int saved = 0;
-        List<Object> cards = nb == null ? null : Json.arr(nb, "cards");
-        if (cards != null) for (Object o : cards) if (Json.num(Json.obj(o), "s", 0) == 1) saved++;
+        for (Map<String, Object> x : java.util.Arrays.asList(nb, cls)) {
+            List<Object> cards = x == null ? null : Json.arr(x, "cards");
+            if (cards != null) for (Object o : cards) {
+                Map<String, Object> y = Json.obj(o);
+                if (Json.num(y, "s", 0) == 1 && savedWords.add(Json.str(y, "l") + "|" + Json.str(y, "w"))) saved++;
+            }
+        }
         List<Object> history = Json.arr(m, "history");
         Contents c = new Contents((long) Json.num(m, "created", 0), nb == null ? "{}" : Json.write(nb), history, saved);
         if (Json.str(m, "app") != null) c.app = Json.str(m, "app");
@@ -289,6 +305,7 @@ final class Backup {
         if (reader != null) c.readerJson = Json.write(reader);
         Map<String, Object> writing = Json.obj(m.get("writing"));
         if (writing != null) c.writingJson = Json.write(writing);
+        if (cls != null) c.classJson = Json.write(cls);
         Map<String, Object> s = Json.obj(m.get("settings"));
         if (s != null) for (Map.Entry<String, Object> e : s.entrySet()) if (e.getValue() instanceof String) c.settings.put(e.getKey(), (String) e.getValue());
         return c;

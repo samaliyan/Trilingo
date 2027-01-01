@@ -3139,6 +3139,47 @@ shot 26q_quiz_done 0.5
 back
 back
 
+# 2.20: My class is the book only, with a drill of one kind each: on the list of the whole book, in a Lektion of its own
+# words. One article question answered, the next one asked, and Back asks before the round is left
+open_app
+back
+tab Learn
+scroll_to "My class" "^My class: .*"
+tap "My class" "^My class: .*"
+wait_for "the list" "^Search the book: a word, a question, a subject$" 20
+scroll_to "the drills of the whole book" "^Practise the whole book$"
+expect "meanings by themselves" "^Meanings: \d+ of \d+ right.*"
+scroll_to "articles by themselves" "^der, die, das: \d+ of \d+ right.*"
+scroll_to "plurals by themselves" "^Plurals: \d+ of \d+ right.*"
+shot 26v_drills_of_the_book 0.5
+tap "the plurals of the book" "^Plurals: \d+ of \d+ right.*"
+wait_for "a round of plurals" "^What is the plural\?$" 10
+expect "twenty in a round" "^Question 1 of 20$"
+shot 26v_drill_plurals 0.5
+back
+wait_for "back on the list" "^(Practise the whole book|Plurals: \d+ of \d+ right.*)$" 8
+scroll_to "Lektion 3" "^Lektion 3, .*"
+tap "Lektion 3" "^Lektion 3, .*"
+sleep 1.5
+expect_not "only the book: no Read & talk" "^Read & talk.*"
+scroll_to "the drills of the Lektion" "^Practise Lektion 3$"
+scroll_to "its articles" "^der, die, das: 0 of \d+ right.*"
+shot 26v_drills_of_lektion 0.5
+tap "its articles" "^der, die, das: 0 of \d+ right.*"
+wait_for "an article asked" "^der, die or das\?$" 10
+tap "die" "^die$"
+expect "judged" '^(Right!|Not quite: .*)$'
+scroll_to "Next" "^Next$" quiet
+tap "Next" "^Next$"
+wait_for "articles only" "^der, die or das\?$" 5
+shot 26v_drill_articles 0.5
+back
+sleep 1
+tap "stop the round" "(?i)^(Stop|Leave|Quit).*"
+wait_for "back on the Lektion" "^Practise Lektion 3$" 8
+back
+back
+
 # 15i. 1.99: a Lektion in parts (Overview, Words, Grammar …); "Learn 8 new words" runs Learn's lesson on the
 # Lektion's next words: a word met there ("Got it") is saved in the Lektion's folder, and the Lektion counts it
 open_app
@@ -3312,7 +3353,7 @@ shot 26r_lektion_notes_step 0.5
 scroll_top
 tap "Words part" "^Words  \d+$"
 sleep 1
-expect "the words part" "^\d+ of \d+ known · \d+ in your saved words$"
+expect "the words part" "^\d+ of \d+ known · \d+ in this book's review$"
 expect_not "the overview is not under the words" "^Before class$"
 shot 26r_lektion_words 0.5
 # 2.00: the words of one kind: die nouns only

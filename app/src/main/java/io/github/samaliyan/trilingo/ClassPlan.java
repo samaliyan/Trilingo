@@ -977,6 +977,36 @@ final class ClassPlan {
      */
     static List<Question> quiz(List<ClassBook.Word> words, ToIntFunction<ClassBook.Word> status, Lang explain, long seed,
                                int max, Predicate<ClassBook.Word> noArticle, Can can, Nouns nouns) {
+        return quiz(words, status, explain, seed, max, noArticle, can, nouns, -1);
+    }
+
+    /**
+     * A drill of one kind ({@link Question#MEANING}, {@link Question#ARTICLE} or {@link Question#PLURAL}) over
+     * {@code words}, of one Lektion or of the whole book: the words answered wrong last, then those never asked, then
+     * the ones answered right ({@link ClassWords#rank}).
+     */
+    static List<Question> drill(List<ClassBook.Word> words, ToIntFunction<ClassBook.Word> rank, Lang explain, long seed,
+                                int max, Predicate<ClassBook.Word> noArticle, Nouns nouns, int kind) {
+        return quiz(words, rank, explain, seed, max, noArticle, Can.NONE, nouns, kind);
+    }
+
+    /** The words a drill of this kind can ask, each once. */
+    static List<ClassBook.Word> drillable(List<ClassBook.Word> words, Lang explain, Predicate<ClassBook.Word> noArticle,
+                                          Nouns nouns, int kind) {
+        List<ClassBook.Word> out = new ArrayList<>();
+        Set<String> seen = new java.util.HashSet<>();
+        Random any = new Random(1);
+        for (ClassBook.Word w : words) {
+            boolean can = kind == Question.MEANING ? !namesItself(w, explain)
+                    : !w.article().isEmpty() && !noArticle.test(w) && (kind == Question.ARTICLE || pluralChoices(w, any, nouns) != null);
+            if (can && seen.add(w.de.toLowerCase(Locale.GERMAN))) out.add(w);
+        }
+        return out;
+    }
+
+    /** {@code only}: one kind of question, -1 for a mix. */
+    private static List<Question> quiz(List<ClassBook.Word> words, ToIntFunction<ClassBook.Word> status, Lang explain, long seed,
+                                       int max, Predicate<ClassBook.Word> noArticle, Can can, Nouns nouns, int only) {
         Random rnd = new Random(seed);
         // the words being learned first (saved, or met in Learn), then the known ones, then the words not met
         // yet: a quiz checks what was learned, and a fresh Lektion is still quizzed over its new words
@@ -991,8 +1021,8 @@ final class ClassPlan {
         Collections.shuffle(known, rnd);
         Collections.shuffle(unmet, rnd);
         List<ClassBook.Word> order = new ArrayList<>(learning);
-        order.addAll(known);
-        order.addAll(unmet);
+        order.addAll(only < 0 ? known : unmet);
+        order.addAll(only < 0 ? unmet : known);
         // the meanings to choose from, each once, with their parts ("hello" is in "hello, good day")
         List<String> meanings = new ArrayList<>();
         Map<String, Set<String>> parts = new LinkedHashMap<>();
@@ -1018,7 +1048,7 @@ final class ClassPlan {
             // a meaning with the word itself in it (wohnen: "… (wohnen in: …)") would show the answer
             boolean shown = namesItself(w, explain);
             boolean others = !other.isEmpty() && !shown;
-            List<String> plurals = noun && one ? pluralChoices(w, rnd, nouns) : null;
+            List<String> plurals = noun && one && (only < 0 || only == Question.PLURAL) ? pluralChoices(w, rnd, nouns) : null;
             List<Integer> kinds = new ArrayList<>();
             if (others) kinds.add(Question.MEANING);
             if (noun && one) kinds.add(Question.ARTICLE);
@@ -1028,6 +1058,7 @@ final class ClassPlan {
             // said for its meaning only when no other word of the Lektion would be right for it
             if (can.hear && sayable(w) && !shown && sharing.get(right) == 1 && other.size() == meanings.size() - 1)
                 kinds.add(Question.SAY);
+            if (only >= 0) kinds.retainAll(Collections.singleton(only));
             if (kinds.isEmpty()) continue;                    // a single meaning: nothing to choose from
             int kind = kinds.get(0);
             double least = Double.MAX_VALUE;

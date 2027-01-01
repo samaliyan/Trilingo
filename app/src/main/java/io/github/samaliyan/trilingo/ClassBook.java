@@ -17,8 +17,8 @@ import java.util.function.Predicate;
 
 /**
  * "My class": a study plan that follows the order of the learner's course book ("Starten wir! A1", 12 Lektionen).
- * Each {@link Lektion} links the app's own material to one Lektion of the book: grammar lessons, word groups,
- * conversations and stories that are already in the app, the words the Lektion teaches (with the app's own
+ * Each {@link Lektion} links the app's own material to one Lektion of the book: grammar lessons
+ * that are already in the app, the words the Lektion teaches (with the app's own
  * translations) and writing tasks written for the app. The book's structure is followed; no text comes from it.
  * Pure Java.
  * <p>
@@ -26,9 +26,6 @@ import java.util.function.Predicate;
  * <pre>
  * == 1 | Super! | Persian subject | English subject
  * grammar: de-present-regular, de-questions
- * topics: &#64;countries, &#64;languages
- * dialogues: course-introductions
- * stories: Der erste Kurstag; Ankunft
  * word: der Name | اسم | name | Namen | sich vorstellen
  * write: Persian task | English task
  * can: Persian | English                       what the learner can do after the Lektion
@@ -158,10 +155,8 @@ final class ClassBook {
         final String title;
         /** What the Lektion is about, in Persian and English. */
         final String subjectFa, subjectEn;
-        /** Ids of grammar lessons (assets/grammar), word groups (topics.txt, without "@"), conversations (dialogues.txt). */
-        final List<String> grammar, topics, dialogues;
-        /** German titles of stories in stories_de.txt. */
-        final List<String> stories;
+        /** Ids of grammar lessons (assets/grammar). */
+        final List<String> grammar;
         final List<Word> words;
         final List<Prompt> writing;
         /** What the learner can do after the Lektion ("ask and say where someone comes from"). */
@@ -173,17 +168,13 @@ final class ClassBook {
         /** What each word group (a {@link Word#theme}) is called in Persian and English, by its German name. */
         final Map<String, Prompt> groups;
 
-        Lektion(int number, String title, String subjectFa, String subjectEn, List<String> grammar, List<String> topics,
-                List<String> dialogues, List<String> stories, List<Word> words, List<Prompt> writing, List<Prompt> can,
+        Lektion(int number, String title, String subjectFa, String subjectEn, List<String> grammar, List<Word> words, List<Prompt> writing, List<Prompt> can,
                 List<Question> ask, List<Prompt> tips, Map<String, Prompt> groups) {
             this.number = number;
             this.title = title;
             this.subjectFa = subjectFa;
             this.subjectEn = subjectEn;
             this.grammar = Collections.unmodifiableList(new ArrayList<>(grammar));
-            this.topics = Collections.unmodifiableList(new ArrayList<>(topics));
-            this.dialogues = Collections.unmodifiableList(new ArrayList<>(dialogues));
-            this.stories = Collections.unmodifiableList(new ArrayList<>(stories));
             this.words = Collections.unmodifiableList(new ArrayList<>(words));
             this.writing = Collections.unmodifiableList(new ArrayList<>(writing));
             this.can = Collections.unmodifiableList(new ArrayList<>(can));
@@ -247,15 +238,6 @@ final class ClassBook {
             switch (key) {
                 case "grammar":
                     b.list(key, value, ",", "[a-z0-9-]+", false, b.grammar, line);
-                    break;
-                case "topics":
-                    b.list(key, value, ",", "[a-z0-9_-]+", true, b.topics, line);
-                    break;
-                case "dialogues":
-                    b.list(key, value, ",", "[a-z0-9_-]+", false, b.dialogues, line);
-                    break;
-                case "stories":
-                    b.list(key, value, ";", null, false, b.stories, line);
                     break;
                 case "word": {
                     String[] c = value.split("\\|", -1);
@@ -329,7 +311,7 @@ final class ClassBook {
                     break;
                 }
                 default:
-                    b.bad("line " + line + ": unknown line (grammar, topics, dialogues, stories, word, write, can, ask, tip or group)");
+                    b.bad("line " + line + ": unknown line (grammar, word, write, can, ask, tip or group)");
             }
         }
         if (b != null) b.finish(r);
@@ -368,8 +350,7 @@ final class ClassBook {
      * words, none twice, each one {@code knownWord} accepts; one or two writing tasks; and every grammar lesson,
      * word group, conversation and story it names is in the app ({@code null} for a set skips that check).
      */
-    static List<String> problems(List<Lektion> book, Set<String> grammarIds, Set<String> topicIds,
-                                 Set<String> dialogueIds, Set<String> storyTitles, Predicate<Word> knownWord) {
+    static List<String> problems(List<Lektion> book, Set<String> grammarIds, Predicate<Word> knownWord) {
         List<String> out = new ArrayList<>();
         if (book.isEmpty()) out.add("no Lektion");
         for (int i = 0; i < book.size(); i++) {
@@ -408,9 +389,6 @@ final class ClassBook {
                 if (knownWord != null && !knownWord.test(w)) out.add(at + "the word " + w.de + " is not in the app's word data");
             }
             missing(out, at, "grammar lesson", k.grammar, grammarIds);
-            missing(out, at, "word group", k.topics, topicIds);
-            missing(out, at, "conversation", k.dialogues, dialogueIds);
-            missing(out, at, "story", k.stories, storyTitles);
         }
         return out;
     }
@@ -428,8 +406,7 @@ final class ClassBook {
     private static final class Builder {
         int number, line;
         String title, subjectFa, subjectEn;
-        final List<String> grammar = new ArrayList<>(), topics = new ArrayList<>(), dialogues = new ArrayList<>(),
-                stories = new ArrayList<>();
+        final List<String> grammar = new ArrayList<>();
         final List<Word> words = new ArrayList<>();
         final List<Prompt> writing = new ArrayList<>(), can = new ArrayList<>(), tips = new ArrayList<>();
         final List<Question> ask = new ArrayList<>();
@@ -490,7 +467,7 @@ final class ClassBook {
                 r.errors.addAll(errors);
                 return;
             }
-            r.lektionen.add(new Lektion(number, title, subjectFa, subjectEn, grammar, topics, dialogues, stories, words, writing,
+            r.lektionen.add(new Lektion(number, title, subjectFa, subjectEn, grammar, words, writing,
                     can, ask, tips, groups));
         }
     }

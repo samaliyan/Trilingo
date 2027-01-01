@@ -25,6 +25,8 @@ public final class ReviewActivity extends Activity {
     static final String EXTRA_ANYWAY = "anyway";
     /** True: only the hard words of the folder ({@link Notebook#hard}), from the Hard words filter. */
     static final String EXTRA_HARD = "hard";
+    /** True: the cards of My class ({@link ClassWords}), not the saved words; with {@link #EXTRA_FOLDER}. */
+    static final String EXTRA_CLASS = "class";
     /** Cards in one session at most. */
     static final int SESSION = 20;
 
@@ -76,7 +78,7 @@ public final class ReviewActivity extends Activity {
         Net.start(this);                                 // the disk caches for pictures and meanings
         ui = Ui.of(this);
         ui.applyWindow(this);
-        nb = Store.notebook(this);
+        nb = ofClass() ? Store.classWords(this) : Store.notebook(this);
         page = new Page(this, ui, getString(R.string.review));
         android.widget.ImageButton opts = ui.iconButton(Icons.Kind.SETTINGS, ui.text, getString(R.string.review_options));
         opts.setOnClickListener(Ui.once(v -> options()));
@@ -150,6 +152,11 @@ public final class ReviewActivity extends Activity {
     /** Opened from Practice (not from a folder of Saved words): the words to review can be chosen. */
     private boolean fromHome() {
         return getIntent().getStringExtra(EXTRA_FOLDER) == null;
+    }
+
+    /** Opened from My class: its cards are reviewed. */
+    private boolean ofClass() {
+        return getIntent().getBooleanExtra(EXTRA_CLASS, false) && !fromHome();
     }
 
     /** The chosen scope ("" all, "lang:de", "folder:Class"), from Practice only. */
@@ -485,6 +492,7 @@ public final class ReviewActivity extends Activity {
      * yet (in a review opened from Practice or of all saved words, not of one folder of Saved words). Null otherwise.
      */
     private View grammarCard() {
+        if (ofClass()) return null;
         if (getIntent().getStringExtra(EXTRA_FOLDER) != null && !ALL_SAVED.equals(getIntent().getStringExtra(EXTRA_FOLDER))
                 || hardOnly()) return null;
         int n = GrammarReviewActivity.plan(this).size();
@@ -664,7 +672,7 @@ public final class ReviewActivity extends Activity {
             String f = folder();
             String in = f == null ? null : f.isEmpty() ? getString(R.string.no_folder) : f;
             words = hardOnly() ? (in == null ? getString(R.string.review_hard_words) : getString(R.string.review_hard_in, in))
-                    : in == null ? getString(R.string.review_all_words) : in;
+                    : in == null ? ofClass() ? ClassBook.BOOK : getString(R.string.review_all_words) : in;
         } else {
             String sc = scope();
             words = sc.isEmpty() ? getString(R.string.review_all_words)
@@ -1310,9 +1318,16 @@ public final class ReviewActivity extends Activity {
         String a = c.lang == Lang.DE ? ReviewModes.articleOf(w, Lexicon.nouns()) : null;
         Course course = Store.course(this);
         boolean met = course.state(c.lang, w) != null;
+        if (ofClass()) {
+            // a mistake with the book's words is practised in My class: its drill asks the word first; not in My mistakes
+            classMiss(c, skill == Course.ARTICLE ? ClassPlan.Question.ARTICLE : ClassPlan.Question.MEANING);
+            if (met && !course.state(c.lang, w).book) return;
+        }
         // a recent word that is not saved is only borrowed, as a word of a drill: Learn still introduces it
         Course.WordState s = met || c.saved ? course.adopt(c.lang, w, a != null ? a + " " + w : w, c.back, a != null, false)
                 : course.visitor(c.lang, new Course.Entry(w, a != null ? a + " " + w : w, c.back, a != null, false));
+        boolean book = s.book;
+        s.book = ofClass();
         s.seen = System.currentTimeMillis();
         int wrong = s.wrong, before = s.mistakes[skill];
         if (slip) {
@@ -1325,6 +1340,7 @@ public final class ReviewActivity extends Activity {
         course.save();
         int moreWrong = s.wrong - wrong, more = s.mistakes[skill] - before;
         back.add(() -> {
+            s.book = book;
             s.wrong = Math.max(0, s.wrong - moreWrong);
             s.mistakes[skill] = Math.max(0, s.mistakes[skill] - more);
             if (!met) course.unadopt(s);                    // it joined the course only by this mistake
@@ -1336,8 +1352,22 @@ public final class ReviewActivity extends Activity {
     /** The plural drill's kept missed nouns: PluralActivity's own record. */
     private static final String PLURAL_PREFS = PluralActivity.PREFS, PLURAL_MISSED = PluralActivity.MISSED;
 
+    /** A word of the book missed in the Review of My class comes first in its drill of this kind. */
+    private void classMiss(Notebook.Card c, int kind) {
+        List<ClassBook.Lektion> book = ClassActivity.plan();
+        if (book == null || c.lang != Lang.DE) return;
+        for (ClassBook.Lektion k : book) for (ClassBook.Word w : k.words) if (ClassWords.is(w, c.word)) {
+            new Store(this).setClassDrill(ClassWords.answer(kind, w), false);
+            return;
+        }
+    }
+
     /** A German noun whose plural was missed joins the plural drill's missed nouns. */
     private void pluralMissed(Notebook.Card c) {
+        if (ofClass()) {
+            classMiss(c, ClassPlan.Question.PLURAL);
+            return;
+        }
         String noun = Text.clean(SentenceFinder.stripArticle(c.word, Lang.DE));
         if (noun.isEmpty()) return;
         android.content.SharedPreferences p = getSharedPreferences(PLURAL_PREFS, MODE_PRIVATE);

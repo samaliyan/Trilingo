@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.20 — 2027-01-01
+
+**My class is only the book now**
+- **Three drills, each by itself**: Meanings, der · die · das, and Plurals. In a Lektion they ask that Lektion's words; on the first page of My class, the whole book's. Words you missed come first next time, then the ones not asked yet, so that after a few rounds every word was asked. Each row shows how many you have right ("12 of 86"). "Quiz me", the mix, is still there.
+- **The book's words have their own review.** Words you learn or save in My class are reviewed there only, from its first page or a Lektion. Review in Practice, the reminder and the widgets ask only the words you saved yourself. A word of the book that you saved yourself comes in both.
+- **Nothing is lost**: the words you learned in My class before are moved there once, with their reviews, meanings and folders. A backup keeps both.
+- **Only what the book teaches**: the app's own word groups, conversations, stories and the exam link are no longer in My class. They are where they always were: Learn and Practice.
+- Mistakes made in My class come back in My class, and no longer in "My mistakes" and the drills of Practice.
+
 ## 2.19 — 2027-01-01
 
 **Practice**

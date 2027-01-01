@@ -114,6 +114,7 @@ public final class LearnActivity extends Activity {
         store = new Store(this);
         nb = Store.notebook(this);
         course = Store.course(this);
+        if (getIntent().getIntExtra(EXTRA_CLASS, 0) > 0) nb = Store.classWords(this);      // a lesson of My class: its cards
         // sentence questions use only examples already found (looked for in the background, see prefetchExamples);
         // the course outlives this screen, so the lookup holds the app's context only (not this activity)
         Context app = getApplicationContext();
@@ -566,7 +567,12 @@ public final class LearnActivity extends Activity {
         t.weakDone = store.weakDrillDay(l) == gp.dayKey(now);
         t.readFound = readFound;
         t.readDone = readToday(store, now) != null;
-        t.card = w -> card(nb, course, l, w);
+        // (a word known from My class is known here too; it is reviewed there)
+        Notebook cls = l == Lang.DE ? Store.classWords(c) : null;
+        t.card = w -> {
+            Notebook.Card own = card(nb, course, l, w);
+            return own != null || cls == null ? own : card(cls, course, l, w);
+        };
         String folder = c.getString(R.string.learn_folder, l.label, level);
         t.formerly = w -> {
             // (its card may have been moved or the folder renamed since: then a word of this level's list)
@@ -2042,7 +2048,9 @@ public final class LearnActivity extends Activity {
         if (ok) right++;
         // the article, a verb form and reading aloud do not show that the word is known: its review waits for a question that does
         boolean recalled = Course.recalls(e.kind), article = skill == Course.ARTICLE && e.kind != Course.ARTICLE_Q;
+        boolean book = w.book;
         course.answer(e, verdict, recalled && movedOn.add(w.key()), now, skill);
+        w.book = book && classLektion > 0;       // its mistakes stay with the book's drills
         if (Course.spoken(e.kind) && ok) nb.spoke(now);
         // counted once: as the saved word's review when it is due, else as practice (a wrong article: the word was known, as in Review)
         Notebook.Card card = nb.taught(w.lang, w.word, w.back);

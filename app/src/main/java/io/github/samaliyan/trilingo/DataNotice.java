@@ -92,6 +92,7 @@ final class DataNotice {
     private static int label(String path) {
         switch (path) {
             case "notebook.json": return R.string.data_saved_words;
+            case "class_words.json": return R.string.class_title;
             case "history.json": return R.string.data_recent_words;
             case "course.json": return R.string.data_course;
             case "grammar.json": return R.string.data_grammar;

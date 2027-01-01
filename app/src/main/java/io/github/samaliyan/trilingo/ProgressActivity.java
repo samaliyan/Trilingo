@@ -15,6 +15,7 @@ import android.widget.TextView;
 import android.widget.ImageView;
 
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
@@ -106,8 +107,16 @@ public final class ProgressActivity extends Activity {
 
         // ---------------------------------------------------------------- words
         c.addView(header(getString(R.string.progress_words)), Page.full(ui.dp(18), ui.dp(8)));
+        // the learner's own words and those of My class, a word that is in both once
+        Notebook cls = Store.classWords(this);
+        List<Notebook.Card> both = ClassWords.both(nb, cls), reviewed = new ArrayList<>();
+        int learned = 0;
+        for (Notebook.Card x : both) {
+            if (x.interval >= 21) learned++;
+            if (x.reps > 0) reviewed.add(x);
+        }
         TextView total = ui.text(14, ui.sub, Ui.REGULAR);
-        total.setText(getString(R.string.progress_total, nb.learned(), nb.count(null)));     // count: no list made and sorted
+        total.setText(getString(R.string.progress_total, learned, ClassWords.saved(nb, cls)));
         total.setLineSpacing(0, 1.25f);
         c.addView(total, Page.full(0, ui.dp(12)));
         // what is coming: the same day boundaries as the review itself
@@ -117,7 +126,7 @@ public final class ProgressActivity extends Activity {
         coming.setText(getString(R.string.progress_forecast, ahead[0], ahead[1], week));
         c.addView(coming, Page.full(0, ui.dp(12)));
         // how well the words are kept (FSRS stability): well, fragile, and hard words won back this week
-        MemoryStrength mem = MemoryStrength.of(nb.reviewed(), now);
+        MemoryStrength mem = MemoryStrength.of(reviewed, now);
         if (mem.well + mem.fragile + mem.rescued > 0) {
             TextView strength = ui.text(14, ui.text, Ui.REGULAR);
             strength.setText(getString(R.string.progress_memory, mem.well, mem.fragile, mem.rescued));

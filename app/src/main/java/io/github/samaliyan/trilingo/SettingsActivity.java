@@ -469,6 +469,7 @@ public final class SettingsActivity extends Activity {
                     int theme = store.look(), scale = store.textScale();   // a backup may bring another theme or style
                     store.importSettings(b.settings, b.courseJson);   // first: the history below follows the choice in effect
                     int added = Store.notebook(this).merge(b.notebookJson);
+                    if (b.classJson != null) added += Store.classWords(this).merge(b.classJson);
                     if (store.saveHistory()) Store.history(this).merge(b.history);
                     if (b.courseJson != null) {
                         // the level in effect was decided with the settings: Learn does not go up and back again
@@ -477,6 +478,7 @@ public final class SettingsActivity extends Activity {
                         Store.course(this).merge(b.courseJson, stays);
                     }
                     Store.course(this).learning = store.learning();   // the language in effect after the restore
+                    Store.splitClass(this);              // a backup of an earlier version has the book's words among the saved ones
                     if (b.grammarJson != null) Store.grammarProgress(this).merge(b.grammarJson);
                     else Store.grammarProgress(this).markRead(Backup.readLessons(b), System.currentTimeMillis());
                     if (b.writingJson != null) {

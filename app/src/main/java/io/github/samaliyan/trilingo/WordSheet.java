@@ -88,6 +88,8 @@ final class WordSheet {
          * as found in the dictionary.
          */
         String saveAs, meaning;
+        /** Where the word is saved: null for the saved words (My class keeps its own: {@link ClassWords}). */
+        Notebook notebook;
         /** Asked before Save (false: not saved; the screen has said why); null: always saved. */
         java.util.function.BooleanSupplier canSave;
     }
@@ -112,7 +114,7 @@ final class WordSheet {
         // "heiße → heißen": the word as tapped, then the form the sheet is about
         String subtitle = shown.equalsIgnoreCase(f.written) ? lang.label : a.getString(R.string.sheet_form, f.written, shown, lang.label);
         Sheet s = new Sheet(a, ui, shown, subtitle);
-        Notebook nb = Store.notebook(a);
+        Notebook nb = extra != null && extra.notebook != null ? extra.notebook : Store.notebook(a);
         // due now for a review; not a word saved a moment ago (a new card is due at once, see Reading.recallDue)
         Notebook.Card card = saved(nb, lang, shown, word, meaning), due = extra != null && extra.askRecall && Reading.recallDue(card, now) ? card : null;
         // everything below the question while the learner tries to remember the word

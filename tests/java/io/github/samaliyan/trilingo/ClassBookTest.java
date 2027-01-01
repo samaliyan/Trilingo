@@ -48,9 +48,6 @@ public final class ClassBookTest {
         List<String> l = new ArrayList<>(Arrays.asList(
                 "== " + number + " | Super! | معرفی | Introductions",
                 "grammar: de-questions, de-numbers",
-                "topics: @countries, languages",
-                "dialogues: cafe",
-                "stories: Mein Tag; Der erste Kurstag",
                 "word: der Name | اسم | name",
                 "word: wohnen | زندگی کردن | to live",
                 "write: خودت را معرفی کن. | Introduce yourself.",
@@ -80,9 +77,6 @@ public final class ClassBookTest {
         eq("معرفی", k.subject(Lang.FA), "subject in Persian");
         eq("Introductions", k.subject(Lang.EN), "subject in English");
         eq(Arrays.asList("de-questions", "de-numbers"), k.grammar, "grammar ids");
-        eq(Arrays.asList("countries", "languages"), k.topics, "topic ids without @");
-        eq(Arrays.asList("cafe"), k.dialogues, "dialogue ids");
-        eq(Arrays.asList("Mein Tag", "Der erste Kurstag"), k.stories, "story titles");
         eq(2, k.words.size(), "words");
         eq("der", k.words.get(0).article(), "article");
         eq("Name", k.words.get(0).bare(), "bare noun");
@@ -95,8 +89,8 @@ public final class ClassBookTest {
         eq(null, ClassBook.byNumber(r.lektionen, 2), "by number: none");
         // empty lists are fine
         List<String> empty = sample(1);
-        empty.set(3, "dialogues:");
-        eq(0, ClassBook.parse(empty).lektionen.get(0).dialogues.size(), "an empty list");
+        empty.set(1, "grammar:");
+        eq(0, ClassBook.parse(empty).lektionen.get(0).grammar.size(), "an empty list");
         // CRLF and a BOM
         List<String> crlf = new ArrayList<>();
         for (String x : sample(1)) crlf.add(x + "\r");
@@ -109,8 +103,9 @@ public final class ClassBookTest {
                 "word: der name | اسم | name",           // article + small letter
                 "write: only one part",                   // no English
                 "grammar: de-questions, De Numbers",     // a bad id
-                "topics: @, colors",                      // an empty id
-                "stories: Mein Tag;",                     // an empty title
+                "topics: colors",                         // the plan is the book only: no word groups of the app's
+                "dialogues: cafe",                        // no conversations
+                "stories: Mein Tag",                      // no stories
                 "grammar: de-x",                          // grammar twice
                 "something else",                         // unknown line
                 "colour: red",                            // unknown key
@@ -186,7 +181,7 @@ public final class ClassBookTest {
         }
         List<String> noAsk = new ArrayList<>(sample(1));
         noAsk.removeIf(x -> x.startsWith("ask:"));
-        ok(String.join("\n", ClassBook.problems(ClassBook.parse(noAsk).lektionen, null, null, null, null, null)).contains("questions, not 0"),
+        ok(String.join("\n", ClassBook.problems(ClassBook.parse(noAsk).lektionen, null, null)).contains("questions, not 0"),
                 "a Lektion with no question is reported");
     }
 
@@ -196,44 +191,34 @@ public final class ClassBookTest {
         l.addAll(sample(2));
         List<ClassBook.Lektion> book = ClassBook.parse(l).lektionen;
         Set<String> g = new HashSet<>(Arrays.asList("de-questions", "de-numbers"));
-        Set<String> t = new HashSet<>(Arrays.asList("countries", "languages"));
-        Set<String> d = new HashSet<>(Arrays.asList("cafe"));
-        Set<String> st = new HashSet<>(Arrays.asList("Mein Tag", "Der erste Kurstag"));
-        List<String> p = ClassBook.problems(book, g, t, d, st, w -> true);
+        List<String> p = ClassBook.problems(book, g, w -> true);
         // only the word counts are wrong in the sample (2 words, not 25)
         eq(2, p.size(), "two Lektionen with too few words: " + p);
         ok(p.get(0).contains("words"), "too few words");
         // unknown ids and titles are reported, each once
-        p = ClassBook.problems(book, new HashSet<>(Arrays.asList("de-questions")), new HashSet<>(), new HashSet<>(),
-                new HashSet<>(Arrays.asList("Mein Tag")), w -> !w.de.equals("wohnen"));
-        int grammar = 0, topic = 0, dialogue = 0, story = 0, word = 0;
+        p = ClassBook.problems(book, new HashSet<>(Arrays.asList("de-questions")), w -> !w.de.equals("wohnen"));
+        int grammar = 0, word = 0;
         for (String x : p) {
             if (x.contains("grammar lesson \"de-numbers\"")) grammar++;
-            if (x.contains("word group")) topic++;
-            if (x.contains("conversation \"cafe\"")) dialogue++;
-            if (x.contains("story \"Der erste Kurstag\"")) story++;
             if (x.contains("wohnen is not in")) word++;
         }
         eq(2, grammar, "unknown grammar id (in both Lektionen)");
-        eq(4, topic, "unknown topic ids");
-        eq(2, dialogue, "unknown dialogue id");
-        eq(2, story, "unknown story");
         eq(2, word, "unknown word");
         // numbering, duplicate words, writing tasks
         List<String> one = sample(3);
         one.add("word: der Name | نام | name");
         one.add("write: الف | b");
         one.add("write: ب | c");
-        p = ClassBook.problems(ClassBook.parse(one).lektionen, null, null, null, null, null);
+        p = ClassBook.problems(ClassBook.parse(one).lektionen, null, null);
         String all = String.join("\n", p);
         ok(all.contains("expected number 1"), "numbered from 1: " + all);
         ok(all.contains("der Name is there twice"), "a word twice: " + all);
         ok(all.contains("writing tasks, not 3"), "too many writing tasks: " + all);
         List<String> same = sample(1);
-        same.set(3, "dialogues: cafe, cafe");
-        ok(String.join("\n", ClassBook.problems(ClassBook.parse(same).lektionen, null, null, d, null, null)).contains("named twice"),
+        same.set(1, "grammar: de-questions, de-questions");
+        ok(String.join("\n", ClassBook.problems(ClassBook.parse(same).lektionen, g, null)).contains("named twice"),
                 "an id twice");
-        eq(Arrays.asList("no Lektion"), ClassBook.problems(new ArrayList<>(), null, null, null, null, null), "an empty plan");
+        eq(Arrays.asList("no Lektion"), ClassBook.problems(new ArrayList<>(), null, null), "an empty plan");
     }
 
     static ClassBook.Word firstWord(List<ClassPlan.Hit> hits) {
@@ -327,17 +312,17 @@ public final class ClassBookTest {
         ClassBook.Lektion gk = ClassBook.parse(g).lektionen.get(0);
         ok(gk.group("Wetter") != null && gk.group("Wetter").en.equals("Weather"), "a word group's name");
         ok(gk.group("") == null && gk.group("Farben") == null, "no name for no theme, or a theme not named");
-        ok(!String.join("\n", ClassBook.problems(ClassBook.parse(g).lektionen, null, null, null, null, null)).contains("group"),
+        ok(!String.join("\n", ClassBook.problems(ClassBook.parse(g).lektionen, null, null)).contains("group"),
                 "a named group: no problem with it");
         g.add("group: Wetter | هوا | The weather");
         ok(ClassBook.parse(g).lektionen.isEmpty(), "a word group named twice: the Lektion left out");
         g.remove(g.size() - 1);
         g.add("group: Farben | رنگ‌ها | Colours");
-        ok(String.join("\n", ClassBook.problems(ClassBook.parse(g).lektionen, null, null, null, null, null)).contains("no word has the group Farben"),
+        ok(String.join("\n", ClassBook.problems(ClassBook.parse(g).lektionen, null, null)).contains("no word has the group Farben"),
                 "a group no word has");
         g.remove(g.size() - 1);
         g.add("word: rot | قرمز | red | | Farben");
-        ok(String.join("\n", ClassBook.problems(ClassBook.parse(g).lektionen, null, null, null, null, null)).contains("Farben has no group"),
+        ok(String.join("\n", ClassBook.problems(ClassBook.parse(g).lektionen, null, null)).contains("Farben has no group"),
                 "a theme with no group line");
 
         eq(ClassPlan.KIND_DER, ClassPlan.kind(word("der Name")), "der Name: der");
@@ -531,22 +516,6 @@ public final class ClassBookTest {
         }
         ok(grammar.contains("de-ja-nein-doch") && grammar.contains("de-compound-nouns") && grammar.contains("de-genitive-names"),
                 "the new grammar lessons are read");
-        Set<String> topics = new HashSet<>();
-        try (InputStream in = new FileInputStream(A + "topics.txt")) {
-            for (Topics.Topic t : Topics.read(in).all) topics.add(t.id);
-        }
-        Set<String> dialogues = new HashSet<>();
-        try (InputStream in = new FileInputStream(A + "dialogues.txt")) {
-            for (Dialogues.Dialogue d : Dialogues.read(in).dialogues) dialogues.add(d.id);
-        }
-        for (String id : new String[]{"course-introductions", "greetings-goodbye", "flea-market", "personal-details-phone", "dream-job"}) {
-            ok(dialogues.contains(id), "the new conversation " + id);
-        }
-        Set<String> stories = new HashSet<>();
-        try (InputStream in = new FileInputStream(A + "stories_de.txt")) {
-            for (Stories.Story s : Stories.read(in)) if (s.level.equals("A1") || s.level.equals("A2")) stories.add(s.title);
-        }
-
         // the app's word data: the offline dictionary, the German word list, and the nouns with their articles
         Set<String> dict = new HashSet<>(), notNoun = new HashSet<>();
         for (String line : Files.readAllLines(Paths.get(A + "dict_de.txt"), StandardCharsets.UTF_8)) {
@@ -606,7 +575,7 @@ public final class ClassBookTest {
         List<String> asked = new ArrayList<>();
         for (ClassBook.Question q : r.lektionen.get(0).ask) asked.add(q.de);
         ok(asked.contains("Wie heißen Sie?") && asked.contains("Wie heißt du?"), "Lektion 1 asks the name, formally and not: " + asked);
-        List<String> p = ClassBook.problems(r.lektionen, grammar, topics, dialogues, stories, known);
+        List<String> p = ClassBook.problems(r.lektionen, grammar, known);
         for (String x : p) System.out.println("  " + x);
         for (String x : wrong) System.out.println("  " + x);
         eq(0, p.size(), ClassBook.FILE + ": no problems");
@@ -615,9 +584,6 @@ public final class ClassBookTest {
         int words = 0;
         for (ClassBook.Lektion k : r.lektionen) {
             String at = "Lektion " + k.number + ": ";
-            ok(!k.topics.isEmpty(), at + "word groups");
-            ok(!k.dialogues.isEmpty(), at + "conversations");
-            ok(!k.stories.isEmpty(), at + "stories");
             for (ClassBook.Word w : k.words) {
                 ok(w.fa.matches(".*[\\u0600-\\u06FF].*"), at + w.de + ": Persian in Persian letters");
                 ok(!w.en.matches(".*[\\u0600-\\u06FF].*"), at + w.de + ": English without Persian letters");

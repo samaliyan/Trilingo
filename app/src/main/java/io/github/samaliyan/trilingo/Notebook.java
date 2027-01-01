@@ -70,11 +70,51 @@ final class Notebook {
     private final List<String> folders = new ArrayList<>();
     private final Map<String, Card> cards = new LinkedHashMap<>();
     /** What was done each day (streak, weekly chart). */
-    final Progress progress = new Progress();
+    final Progress progress;
+    /** The notebook of the learner's own words, whose days these cards count in (null: this is that one). */
+    private final Notebook own;
 
     Notebook(File file) {
+        this(file, null);
+    }
+
+    /**
+     * Cards kept apart from the learner's own saved words {@code own} (My class: {@link ClassWords}), in a file of
+     * their own: what is learned here counts in the same days (streak, charts), which are written with {@code own}.
+     */
+    Notebook(File file, Notebook own) {
         this.file = file;
+        this.own = own;
+        progress = own == null ? new Progress() : own.progress;
         load();
+    }
+
+    /** Every card, saved or only reviewed. */
+    List<Card> all() {
+        return new ArrayList<>(cards.values());
+    }
+
+    /** The card kept under exactly this key ({@link Card#key}), or null. */
+    Card at(String key) {
+        return cards.get(key);
+    }
+
+    /** A card moved here from another notebook as it is (its reviews, meaning, folder); not written: {@link #save}. */
+    void put(Card c) {
+        cards.put(c.key(), c);
+        if (!c.folder.isEmpty() && !folders.contains(c.folder)) folders.add(c.folder);
+    }
+
+    /** Takes a card out as if it had never been here (moved to another notebook); not written: {@link #save}. */
+    void drop(Card c) {
+        cards.remove(c.key(), c);
+        savedOn.remove(c.key());
+    }
+
+    /** Takes a folder out that no card is in any more; not written: {@link #save}. */
+    void dropFolder(String name) {
+        for (Card c : cards.values()) if (name.equals(c.folder)) return;
+        folders.remove(name);
     }
 
     // ------------------------------------------------------------------ folders and saved words
@@ -989,7 +1029,7 @@ final class Notebook {
     }
 
     /** Two cards of one word, read from two files, as one ({@code c}): nothing that is on either gets lost. */
-    private static void unite(Card c, Card o) {
+    static void unite(Card c, Card o) {
         if (o.reps > c.reps) {
             c.due = o.due;
             c.interval = o.interval;
@@ -1625,7 +1665,7 @@ final class Notebook {
             if (m == null) return;
             List<Object> fs = Json.arr(m, "folders");
             if (fs != null) for (Object o : fs) if (o instanceof String) folders.add((String) o);
-            progress.read(Json.obj(m.get("log")));
+            if (own == null) progress.read(Json.obj(m.get("log")));
             List<Object> cs = Json.arr(m, "cards");
             if (cs == null) return;
             for (Object o : cs) {
@@ -1679,8 +1719,8 @@ final class Notebook {
 
     void save() {
         changes++;
-        if (file == null) return;
-        FileStore.save(file, toJson());           // a failure is remembered and shown once
+        if (file != null) FileStore.save(file, toJson());           // a failure is remembered and shown once
+        if (own != null) own.save();              // the days, which both count in
     }
 
     /** Everything as JSON (the file's format, also used in backups). */
@@ -1713,8 +1753,9 @@ final class Notebook {
             }
             b.append('}');
         }
-        b.append("],\"log\":").append(progress.toJson(System.currentTimeMillis())).append('}');
-        return b.toString();
+        b.append(']');
+        if (own == null) b.append(",\"log\":").append(progress.toJson(System.currentTimeMillis()));
+        return b.append('}').toString();
     }
 
     /**

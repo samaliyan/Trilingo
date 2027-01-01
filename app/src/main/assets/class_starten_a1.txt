@@ -6,9 +6,6 @@
 # Format (lines starting with # are comments, blank lines are skipped):
 #   == number | German title | Persian subject | English subject     starts a Lektion (numbers 1, 2, 3 … in order)
 #   grammar: de-present-regular, de-questions                          lesson ids of assets/grammar/de_*.txt
-#   topics: @countries, @languages                                     word groups of topics.txt (@ is optional)
-#   dialogues: course-introductions, cafe                              conversation ids of dialogues.txt
-#   stories: Der erste Kurstag; Mein Tag                               German story titles of stories_de.txt (; between)
 #   word: der Name | اسم | name | Namen | sich vorstellen               German (nouns with der/die/das) | Persian | English
 #                                                                      [| plural ("-": none) [| theme of the Lektion]]
 #   write: Persian task | English task                                 a short writing task for homework (1 or 2)
@@ -25,9 +22,6 @@
 
 == 1 | Super! | معرفی خود: اسم، کشور، زبان‌ها، شماره‌ی تلفن و ایمیل | Introducing yourself: name, country, languages, phone number and e-mail
 grammar: de-pronouns-sein-haben, de-present-regular, de-gern-moegen, de-gender-articles, de-word-order-v2, de-questions, de-place-prepositions, de-numbers, de-alphabet-spelling, de-present-stem-change, de-sound-word-stress, de-sound-melody, de-sound-diphthongs, de-sound-letters, de-sound-ch, de-a1-which-word, de-a1-moechte-wuerde
-topics: @countries, @languages, @numbers, @personal, @capitals, @cities, @tasks
-dialogues: course-introductions, phone-number
-stories: Der erste Kurstag; Ankunft
 group: Sich vorstellen | معرفی خود | Introducing yourself
 group: Pronomen | ضمیرها | Pronouns
 group: Begrüßen und verabschieden | سلام و خداحافظی | Hello and goodbye
@@ -217,9 +211,6 @@ tip: انگلیسی با حدود یک و نیم میلیارد نفر بیشت�
 
 == 2 | Menschen | احوال‌پرسی، خداحافظی، خانواده، دوستان و سن | How are you, saying goodbye, family, friends and age
 grammar: de-present-regular, de-possessive, de-pronouns-sein-haben, de-questions, de-numbers, de-genitive-names, de-negation, de-gender-articles, de-gender-endings, de-a1-moechte-wuerde, de-adjectives-sein, de-sound-melody, de-sound-diphthongs, de-sound-word-stress, de-present-stem-change
-topics: @family, @numbers, @countries, @languages
-dialogues: greetings-goodbye, family-photos
-stories: Meine Familie; Der Geburtstag
 group: Weitere Wörter | کلمه‌های دیگر | More words
 group: Tiere | حیوان‌ها | Animals
 group: Artikel und Pronomen | حرف تعریف و ضمیر | Articles and pronouns
@@ -391,9 +382,6 @@ tip: متن‌هایی را که خودتان می‌نویسید در یک دف
 
 == 3 | Essen und Trinken | خوراکی‌ها و نوشیدنی‌ها، خرید، قیمت و مقدار | Food and drink, shopping, prices and quantities
 grammar: de-present-regular, de-pronouns-sein-haben, de-present-stem-change, de-imperative, de-plural, de-word-order-v2, de-questions, de-quantities, de-frequency, de-numbers, de-compound-nouns, de-adjectives-sein, de-sound-vowel-length, de-sound-ig, de-sound-melody, de-gender-endings
-topics: @food, @drinks, @fruits, @vegetables, @colors, @restaurant
-dialogues: supermarket, bakery, cafe, market-stall
-stories: Im Supermarkt; Auf dem Wochenmarkt
 group: Obst und Gemüse | میوه و سبزی | Fruit and vegetables
 group: Getränke | نوشیدنی‌ها | Drinks
 group: Lebensmittel | مواد غذایی | Food
@@ -596,9 +584,6 @@ tip: صبحانه‌ی معمول آلمانی‌ها قهوه با نان یا 
 
 == 4 | Mein Leben | شغل، ساعت، کارهای روزانه و وسایل اداره | Jobs, telling the time, daily routine and office things
 grammar: de-present-stem-change, de-separable-verbs, de-es-gibt-man, de-negation, de-nominative-accusative, de-pronouns-sein-haben, de-time-prepositions, de-time-date, de-numbers, de-jobs, de-prep-accusative, de-questions, de-sound-word-stress, de-present-regular, de-plural, de-alphabet-spelling, de-a1-which-word, de-modal-particles, de-genitive-names
-topics: @jobs, @time, @office, @routine
-dialogues: first-day-at-work, making-plans, classroom-questions, jobs-working-hours
-stories: Mein Tag; Der erste Arbeitstag
 group: Beruf | شغل | Jobs
 group: Termine | قرارها و ساعت | Appointments and times
 group: Nicht verstehen | وقتی چیزی را نمی‌فهمید | When you don't understand
@@ -769,9 +754,6 @@ tip: برای قیمت ماهانه im Monat می‌آید: Der Tarif kostet 12 
 
 == 5 | Freizeit | سرگرمی‌ها، آخر هفته و روزهای هفته | Hobbies, the weekend and the days of the week
 grammar: de-separable-verbs, de-modal-verbs, de-word-order-v2, de-time-prepositions, de-gern-moegen, de-time-date, de-frequency, de-times-of-day, de-a1-dativ-prep, de-sound-vowel-length, de-sound-umlauts, de-present-stem-change, de-questions, de-sound-word-stress, de-place-prepositions, de-present-regular, de-a1-which-word, de-suggestions
-topics: @weekdays, @months, @time, @sports, @music
-dialogues: making-plans, weekend-plans
-stories: Ein Abend mit Freunden
 group: Sport | ورزش | Sport
 group: Ausgehen | بیرون رفتن | Going out
 group: Freizeit | اوقات فراغت | Free time
@@ -952,9 +934,6 @@ tip: هر روز تمرین کنید. مثلاً زبان گوشی و تقویم
 
 == 6 | Meine Stadt, meine Wohnung | شهر و روستا، خانه، اتاق‌ها و اسباب خانه | Town and country, your flat, rooms and furniture
 grammar: de-ja-nein-doch, de-plural, de-place-prepositions, de-es-gibt-man, de-a1-dativ-prep, de-adjectives-sein, de-sound-diphthongs, de-sound-umlauts, de-two-way-prepositions, de-dative, de-nominative-accusative, de-questions, de-a1-which-word, de-modal-particles, de-compound-nouns
-topics: @home, @city, @stay, @townandcountry
-dialogues: flat-viewing, address-registration, landlord-repair, flat-for-rent
-stories: Eine neue Wohnung; Die Anmeldung; Der Hund von nebenan
 group: Gebäude | ساختمان‌ها | Buildings
 group: Wo ist das? | کجاست؟ | Where is it?
 group: Orte | جاها | Places
@@ -1101,9 +1080,6 @@ tip: در Couchsurfing مجانی (gratis) در خانه‌ی کسی مهمان 
 
 == 7 | Wie, wo und wann? | آب و هوا، تاریخ، تحصیلات و زندگی‌نامه | Weather, dates, education and your CV
 grammar: de-time-date, de-numbers, de-time-prepositions, de-place-prepositions, de-a1-war-hatte, de-a1-perfekt, de-a1-dativ-prep, de-weather-regions-born, de-times-of-day, de-perfekt, de-praeteritum-basic, de-sound-word-stress, de-sound-melody, de-questions, de-a1-which-word, de-letters-messages, de-modal-particles
-topics: @weather, @months, @personal
-dialogues: weather-small-talk, personal-details-phone, language-course, last-weekend
-stories: Eine Jacke für den Winter; Ein Konto eröffnen
 group: Wetter | آب و هوا | Weather
 group: Himmelsrichtungen | جهت‌های جغرافیایی: شمال، جنوب، شرق، غرب | Points of the compass: north, south, east, west
 group: Über mich | درباره‌ی من | About me
@@ -1300,9 +1276,6 @@ tip: ترتیب آدرس در آلمانی برعکس فارسی است. اول 
 
 == 8 | Unterwegs | وسایل نقلیه، سفر با قطار و هواپیما و پرسیدن راه | Transport, travelling by train and plane, and asking the way
 grammar: de-a1-dativ-prep, de-a1-pronouns-akk-dat, de-a1-conjunctions, de-place-prepositions, de-separable-verbs, de-imperative, de-letters-messages, de-adjectives-sein, de-sound-word-stress, de-sound-vowel-length, de-pronouns-cases, de-conjunctions, de-prep-accusative, de-prep-dative, de-present-stem-change, de-es-gibt-man, de-nominative-accusative, de-questions, de-sound-melody, de-a1-perfekt, de-a1-which-word, de-time-prepositions, de-ja-nein-doch, de-modal-particles
-topics: @transport, @directions, @city, @cities
-dialogues: train-ticket, bus-ticket, taxi, directions, station-pickup, phone-call-friend
-stories: Am Bahnhof
 group: Von A nach B | رفتن از جایی به جای دیگر | Getting from A to B
 group: Verkehrsmittel | وسایل نقلیه | Means of transport
 group: Den Weg beschreiben | آدرس دادن: چپ، راست، مستقیم | Giving directions: left, right, straight on
@@ -1482,9 +1455,6 @@ tip: کلمه‌ی doch فقط برای جواب دادن به سؤال منفی
 
 == 9 | Unter Freunden | قرار با دوستان، بازار دست‌دوم، رستوران و مهمانی | Meeting friends, the flea market, the restaurant and parties
 grammar: de-gern-moegen, de-nominative-accusative, de-negation, de-modal-verbs, de-compound-nouns, de-a1-conjunctions, de-alle-viele-ich-auch, de-suggestions, de-present-stem-change, de-sound-glottal-stop, de-sound-h, de-sound-word-stress, de-conjunctions, de-separable-verbs, de-imperative, de-a1-dativ-prep, de-sound-melody, de-ja-nein-doch
-topics: @food, @drinks, @clothes, @restaurant, @things
-dialogues: flea-market, restaurant, birthday-party, party-small-talk
-stories: Im Restaurant; Ein Paket für die Nachbarin
 group: Flohmarkt | بازار دست‌دوم | The flea market
 group: Unter Freunden | در جمع دوستان | Among friends
 group: Begeisterung zeigen | نشان دادن ذوق و هیجان | Showing enthusiasm
@@ -1691,9 +1661,6 @@ tip: نوع غذا همراه essen و kochen با حرف کوچک و بدون �
 
 == 10 | Ich war noch nie … | فصل‌ها، تعطیلات، سفر و محل اقامت | Seasons, holidays, travel and places to stay
 grammar: de-welcher-was-fuer, de-time-prepositions, de-place-prepositions, de-a1-perfekt, de-a1-moechte-wuerde, de-a1-war-hatte, de-times-of-day, de-sound-sp-st, de-perfekt, de-prep-dative, de-negation, de-a1-dativ-prep, de-es-gibt-man, de-weather-regions-born, de-compound-nouns, de-a1-conjunctions, de-a1-which-word, de-word-order-v2
-topics: @seasons, @weather, @nature, @countries, @townandcountry, @stay
-dialogues: hotel-check-in, hotel-complaint, holiday-report
-stories: Urlaub in den Bergen
 group: Urlaub machen | تعطیلات و سفر | Going on holiday
 group: Jahreszeiten | فصل‌ها | Seasons
 group: Übernachten | محل اقامت | Places to stay
@@ -1846,9 +1813,6 @@ tip: در آگهی هتل، ab 80 Euro یعنی «از ۸۰ یورو به بال
 
 == 11 | Bist du fit? | ورزش، بدن، سلامتی و رفتن پیش پزشک | Sport, the body, health and going to the doctor
 grammar: de-modal-verbs, de-imperative, de-possessive, de-a1-pronouns-akk-dat, de-a1-dativ-prep, de-health, de-frequency, de-gern-moegen, de-alle-viele-ich-auch, de-times-of-day, de-word-order-v2, de-sound-final-devoicing, de-sound-strong-soft, de-sound-vowel-length, de-dative-verbs, de-pronouns-cases, de-prep-dative, de-sound-melody, de-present-stem-change, de-separable-verbs, de-perfekt, de-a1-which-word
-topics: @body, @sports, @health, @opposites
-dialogues: doctor-appointment, doctor-visit, pharmacy, gym, doctor-cold, sport-free-time
-stories: Beim Arzt
 group: Körper | بدن | The body
 group: Sportarten | رشته‌های ورزشی | Kinds of sport
 group: Beim Sport | موقع ورزش | Doing sport
@@ -2060,9 +2024,6 @@ tip: این اسم‌ها در جمع تغییر نمی‌کنند: der Spanier�
 
 == 12 | Beruf und Leben | شغل رؤیایی، محل کار، کار و زندگی | Dream jobs, the workplace, work and life
 grammar: de-modal-verbs, de-genitive-names, de-time-prepositions, de-a1-war-hatte, de-a1-perfekt, de-a1-dativ-prep, de-a1-conjunctions, de-jobs, de-letters-messages, de-sound-endings, de-sound-strong-soft, de-praeteritum-basic, de-perfekt, de-times-of-day, de-prep-accusative, de-imperative, de-word-order-v2, de-a1-moechte-wuerde, de-a1-which-word
-topics: @jobs, @office
-dialogues: dream-job, first-day-at-work, calling-in-sick
-stories: Ein Job im Café; Der erste Arbeitstag
 group: Berufe | شغل‌ها | Jobs
 group: Über die Arbeit | درباره‌ی کار | About work
 group: Arbeitsorte | محل‌های کار | Workplaces

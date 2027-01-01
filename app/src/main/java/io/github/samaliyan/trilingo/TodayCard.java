@@ -217,7 +217,7 @@ final class TodayCard extends LinearLayout implements DueCount.Listener {
         }
         ClassBook.Lektion l = ClassBook.byNumber(book, k.lektion);
         if (l == null) return;
-        Notebook nb = Store.notebook(a);
+        Notebook nb = Store.classWords(a);
         for (String id : l.grammar) k.lektionToday |= doneToday(gp, id, gp.dayKey(now));
         for (ClassBook.Word w : l.words) {
             if (k.lektionToday) break;

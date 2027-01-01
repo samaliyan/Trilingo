@@ -36,6 +36,9 @@ final class Store {
     /** "My class" ({@link ClassActivity}): the Lektion opened last (0: none yet), and whether Home shows its card. */
     private static final String K_CLASS_LEKTION = "classLektion", K_CLASS_CARD = "classCard", K_CLASS_CAN = "classCan",
             K_CLASS_NOTES = "classNotes";
+    /** What My class's drills were answered last ({@link ClassWords#answer}), the saved words that came there, and whether its cards are apart. */
+    private static final String K_CLASS_RIGHT = "classDrillRight", K_CLASS_WRONG = "classDrillWrong", K_CLASS_CAME = "classCame",
+            K_CLASS_SPLIT = "classSplit";
     /** Keys that describe this phone, not the user's choices: not part of a backup. */
     private static final String K_HISTORY_CODE = "historyCode", K_STALE = "staleLookups", K_ON_PHONE = "onPhone";
     /**
@@ -60,7 +63,7 @@ final class Store {
      */
     static final String K_DAILY_PREV = "dailyPrev", K_DAILY_SHOWN = "dailyShown", K_DAILY_OPEN = "dailyOpen";
     private static final String AUTO_FILE = "autobackup";
-    private static final java.util.Set<String> LOCAL = new java.util.HashSet<>(java.util.Arrays.asList(K_LAST_UPD, K_INTRO_PENDING, K_GERMAN_SEEN, K_CARDS_MEANT, K_LAST_TEXT + "de", K_LAST_TEXT + "en", K_UPD_SKIPPED, K_UPD_LATER, K_UPD_LATER_AT, K_BUBBLE, K_HISTORY_CODE, K_STALE, K_ON_PHONE, "weekReported", "weekGoalPrev", "weekGoalSince", K_DAILY_PICTURE, K_DAILY_WORD,
+    private static final java.util.Set<String> LOCAL = new java.util.HashSet<>(java.util.Arrays.asList(K_CLASS_SPLIT, K_LAST_UPD, K_INTRO_PENDING, K_GERMAN_SEEN, K_CARDS_MEANT, K_LAST_TEXT + "de", K_LAST_TEXT + "en", K_UPD_SKIPPED, K_UPD_LATER, K_UPD_LATER_AT, K_BUBBLE, K_HISTORY_CODE, K_STALE, K_ON_PHONE, "weekReported", "weekGoalPrev", "weekGoalSince", K_DAILY_PICTURE, K_DAILY_WORD,
             K_DAILY_PREV, K_DAILY_SHOWN, K_DAILY_OPEN, K_AUTO, K_AUTO_TREE, K_AUTO_LAST, K_AUTO_HASH, K_AUTO_FAILED, K_AUTO_TOLD, K_AUTO_CHECKED, K_AUTO_KEPT, K_AUTO_LAST_NAME));
 
     private static History history;
@@ -300,8 +303,53 @@ final class Store {
     /** Saved words and review progress, one object per process. */
     static Notebook notebook(Context c) {
         synchronized (NOTEBOOK_LOCK) {
-            if (notebook == null) notebook = new Notebook(new File(c.getApplicationContext().getFilesDir(), "notebook.json"));
+            if (notebook == null) {
+                notebook = new Notebook(new File(c.getApplicationContext().getFilesDir(), "notebook.json"));
+                // once: the book's words that an earlier version kept among them
+                if (!c.getApplicationContext().getSharedPreferences(FILE, Context.MODE_PRIVATE).getBoolean(K_CLASS_SPLIT, false)) splitClass(c);
+            }
             return notebook;
+        }
+    }
+
+    private static Notebook classWords;
+
+    /** The cards of My class, reviewed there only ({@link ClassWords}); one object per process. */
+    static Notebook classWords(Context c) {
+        synchronized (NOTEBOOK_LOCK) {
+            Notebook own = notebook(c);
+            if (classWords == null) classWords = new Notebook(new File(c.getApplicationContext().getFilesDir(), "class_words.json"), own);
+            return classWords;
+        }
+    }
+
+    /**
+     * Moves the book's words out of the saved words ({@link ClassWords#split}): once after the update, and after a backup
+     * of an earlier version was restored. When the plan cannot be read it is tried again at the next start.
+     */
+    static void splitClass(Context c) {
+        final Context app = c.getApplicationContext();
+        synchronized (NOTEBOOK_LOCK) {
+            Notebook own = notebook(app);
+            if (ClassWords.toSplit(own)) {
+                List<ClassBook.Lektion> plan = ClassActivity.plan();
+                if (plan == null) try (java.io.InputStream in = app.getAssets().open(ClassBook.FILE)) {
+                    plan = ClassBook.read(in).lektionen;
+                } catch (java.io.IOException | RuntimeException e) {
+                    return;
+                }
+                List<Notebook.Card> moved = ClassWords.split(own, classWords(app), plan);
+                // their mistakes are practised in My class too
+                if (!moved.isEmpty()) {
+                    Course k = course(app);
+                    for (Notebook.Card x : moved) {
+                        Course.WordState s = k.state(Lang.DE, x.word);
+                        if (s != null && s.introduced > 0 && !own.isSaved(Lang.DE, x.word)) s.book = true;
+                    }
+                    k.save();
+                }
+            }
+            app.getSharedPreferences(FILE, Context.MODE_PRIVATE).edit().putBoolean(K_CLASS_SPLIT, true).apply();
         }
     }
 
@@ -793,6 +841,29 @@ final class Store {
         if (known ? s.add(key) : s.remove(key)) learned(p.edit().putStringSet(K_CLASS_NOTES, s));
     }
 
+    /** "My class": the words answered right, or wrong, in its drills last ({@link ClassWords#answer}). */
+    java.util.Set<String> classDrill(boolean right) {
+        return new java.util.HashSet<>(p.getStringSet(right ? K_CLASS_RIGHT : K_CLASS_WRONG, new java.util.HashSet<>()));
+    }
+
+    void setClassDrill(String answer, boolean right) {
+        java.util.Set<String> in = classDrill(right), out = classDrill(!right);
+        boolean changed = in.add(answer);
+        changed |= out.remove(answer);
+        if (changed) learned(p.edit().putStringSet(right ? K_CLASS_RIGHT : K_CLASS_WRONG, in)
+                .putStringSet(right ? K_CLASS_WRONG : K_CLASS_RIGHT, out));
+    }
+
+    /** "My class": the learner's own saved words that came there ({@link ClassWords#adopt}). */
+    java.util.Set<String> classCame() {
+        return new java.util.HashSet<>(p.getStringSet(K_CLASS_CAME, new java.util.HashSet<>()));
+    }
+
+    void addClassCame(java.util.Set<String> keys) {
+        java.util.Set<String> s = classCame();
+        if (s.addAll(keys)) p.edit().putStringSet(K_CLASS_CAME, s).apply();
+    }
+
     /** Whether Home shows the "My class" card (once a Lektion was opened); hidden from the card itself. */
     boolean classCard() {
         return p.getBoolean(K_CLASS_CARD, true);
@@ -875,7 +946,7 @@ final class Store {
             case RestoreRules.PLURAL_MISSED:
             case "storyProgress": case "dialogueBest": case "examResults": case "soundStats": case "reviewScope": case K_AUTO_TREE: case K_AUTO_HASH: case K_AUTO_KEPT: case K_AUTO_LAST_NAME:
                 return 's';
-            case "readLessons": case "storiesRead": case K_CLASS_CAN: case K_CLASS_NOTES:
+            case "readLessons": case "storiesRead": case K_CLASS_CAN: case K_CLASS_NOTES: case K_CLASS_RIGHT: case K_CLASS_WRONG: case K_CLASS_CAME:
                 return 'S';
             default:
                 return key.startsWith(K_MY_LEVEL) || key.startsWith(RestoreRules.PLACEMENT) ? 's' : 0;

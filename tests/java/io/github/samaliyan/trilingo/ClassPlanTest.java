@@ -502,7 +502,7 @@ public final class ClassPlanTest {
         List<ClassBook.Lektion> thirteen = new ArrayList<>();
         for (int n = 1; n <= 13; n++) thirteen.add(ClassBook.parse(Arrays.asList("== " + n + " | A | a | a")).lektionen.get(0));
         boolean flagged = false;
-        for (String x : ClassBook.problems(thirteen, null, null, null, null, null)) if (x.contains("the book has 12")) flagged = true;
+        for (String x : ClassBook.problems(thirteen, null, null)) if (x.contains("the book has 12")) flagged = true;
         ok(flagged, "a plan with a 13th Lektion is flagged");
     }
 

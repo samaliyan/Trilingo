@@ -92,6 +92,11 @@ final class Course {
          * has a mistake; {@link #state} does not know it.
          */
         boolean visitor;
+        /**
+         * Learned in My class and not asked outside it since: its mistakes are practised there, not in "My mistakes",
+         * the daily lesson or the drills of Practice.
+         */
+        boolean book;
 
         String key() {
             return key(lang, word);
@@ -573,7 +578,7 @@ final class Course {
         // 2. weak words
         List<WordState> weak = new ArrayList<>();
         for (WordState s : words.values())
-            if (s.lang == l && !s.visitor && s.mistakeCount() > 0 && s.stage < MASTERED && !used.contains(s.key())) weak.add(s);
+            if (s.lang == l && !s.visitor && !s.book && s.mistakeCount() > 0 && s.stage < MASTERED && !used.contains(s.key())) weak.add(s);
         weak.sort((a, b) -> b.mistakeCount() - a.mistakeCount());
         for (WordState s : weak.subList(0, Math.min(3, weak.size()))) {
             used.add(s.key());
@@ -677,7 +682,7 @@ final class Course {
      */
     List<Exercise> drill(Lang l, int skill, List<WordState> saved, List<WordState> extra, List<Entry> pool, Random rnd, int max) {
         List<WordState> list = new ArrayList<>();
-        for (WordState s : words.values()) if (s.lang == l && (skill < 0 ? s.mistakeCount() > 0 : s.mistakes[skill] > 0)) list.add(s);
+        for (WordState s : words.values()) if (s.lang == l && !s.book && (skill < 0 ? s.mistakeCount() > 0 : s.mistakes[skill] > 0)) list.add(s);
         list.sort((a, b) -> b.mistakeCount() - a.mistakeCount());
         if (skill >= 0) {
             // each word once (a set, as the extra words can be thousands)
@@ -687,7 +692,7 @@ final class Course {
             if (saved != null) for (WordState s : saved) if (taken.add(s.key())) own.add(s);
             Collections.shuffle(own, rnd);
             list.addAll(own);
-            for (WordState s : words.values()) if (s.lang == l && taken.add(s.key())) rest.add(s);
+            for (WordState s : words.values()) if (s.lang == l && !s.book && taken.add(s.key())) rest.add(s);
             if (extra != null) for (WordState s : extra) if (taken.add(s.key())) rest.add(s);
             Collections.shuffle(rest, rnd);
             list.addAll(rest);
@@ -1087,6 +1092,7 @@ final class Course {
         words.put(s.key(), s);
         newDay(s.lang, now);
         if (count) track(s.lang).newToday++;
+        s.book = !count;
         s.seen = now;
     }
 
@@ -1168,6 +1174,7 @@ final class Course {
 
     /** As above, the mistake (or the slip) of another kind than the exercise's own: the wrong article of a word typed. */
     void answer(Exercise e, int verdict, boolean firstThisLesson, long now, int skill) {
+        e.word.book = false;                      // (a lesson of My class marks it again)
         judge(e, verdict, firstThisLesson, now, skill);
         keep(e.word);
     }
@@ -1274,7 +1281,7 @@ final class Course {
     /** The words with mistakes, most first. */
     List<WordState> weak(Lang l) {
         List<WordState> out = new ArrayList<>();
-        for (WordState s : words.values()) if (s.lang == l && s.mistakeCount() > 0) out.add(s);
+        for (WordState s : words.values()) if (s.lang == l && !s.book && s.mistakeCount() > 0) out.add(s);
         out.sort((a, b) -> b.mistakeCount() - a.mistakeCount());
         return out;
     }
@@ -1312,7 +1319,7 @@ final class Course {
                     .append(",\"d\":").append(Json.quote(s.display)).append(",\"b\":").append(Json.quote(s.back))
                     .append(",\"s\":").append(s.stage).append(",\"r\":").append(s.right).append(",\"x\":").append(s.wrong)
                     .append(",\"i\":").append(s.introduced).append(",\"t\":").append(s.seen)
-                    .append(",\"n\":").append(s.noun ? 1 : 0).append(",\"v\":").append(s.verb ? 1 : 0).append(s.visitor ? ",\"o\":1" : "").append(",\"m\":[");
+                    .append(",\"n\":").append(s.noun ? 1 : 0).append(",\"v\":").append(s.verb ? 1 : 0).append(s.visitor ? ",\"o\":1" : "").append(s.book ? ",\"c\":1" : "").append(",\"m\":[");
             for (int i = 0; i < SKILLS; i++) b.append(i > 0 ? "," : "").append(s.mistakes[i]);
             b.append("]}");
         }
@@ -1429,6 +1436,7 @@ final class Course {
             s.noun = Json.num(x, "n", 0) == 1;
             s.verb = Json.num(x, "v", 0) == 1;
             s.visitor = Json.num(x, "o", 0) == 1;
+            s.book = Json.num(x, "c", 0) == 1;
             List<Object> mm = Json.arr(x, "m");
             if (mm != null) for (int i = 0; i < Math.min(SKILLS, mm.size()); i++)
                 if (mm.get(i) instanceof Number) s.mistakes[i] = ((Number) mm.get(i)).intValue();

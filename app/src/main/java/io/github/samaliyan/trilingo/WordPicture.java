@@ -279,7 +279,7 @@ final class WordPicture {
         PictureMemory copy = new Store(app).saveHistory() ? KEPT.copy() : KEPT.copy(k -> {
             int bar = k.indexOf('|');
             Lang l = bar < 0 ? null : Lang.of(k.substring(0, bar));
-            return l != null && Store.notebook(app).isSaved(l, PictureMemory.wordOf(k));
+            return l != null && (Store.notebook(app).isSaved(l, PictureMemory.wordOf(k)) || Store.classWords(app).isSaved(l, PictureMemory.wordOf(k)));
         });
         synchronized (QUEUE) {
             int gen = GEN.get();

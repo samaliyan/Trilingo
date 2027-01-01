@@ -54,28 +54,30 @@ final class AutoBackupWriter {
     /** The parts of a backup that live in objects of the main thread, taken there ({@link #parts}). */
     static final class Parts {
         final Map<String, String> settings;
-        final String notebook, history, course, grammar, writing;
+        final String notebook, history, course, grammar, writing, classWords;
         final int savedWords;
         /** {@link FileStore#saves} when they were taken: what is saved later is not in them. */
         final long saves = FileStore.saves();
 
         Parts(Map<String, String> settings, String notebook, String history, String course, String grammar, String writing,
-              int savedWords) {
+              String classWords, int savedWords) {
             this.settings = settings;
             this.notebook = notebook;
             this.history = history;
             this.course = course;
             this.grammar = grammar;
             this.writing = writing;
+            this.classWords = classWords;
             this.savedWords = savedWords;
         }
     }
 
     /** The data in memory as text. On the main thread: the data's objects are used there only. */
     static Parts parts(Context c) {
-        Notebook nb = Store.notebook(c);
+        Notebook nb = Store.notebook(c), cls = Store.classWords(c);
         return new Parts(new Store(c).exportSettings(), nb.toJson(), Store.history(c).toJson(), Store.course(c).toJson(),
-                Store.grammarProgress(c).toJson(), Store.writing(c).toJson(), nb.count(null));
+                Store.grammarProgress(c).toJson(), Store.writing(c).toJson(), cls.toJson(),
+                ClassWords.saved(nb, cls));
     }
 
     /**
@@ -93,7 +95,7 @@ final class AutoBackupWriter {
                 } catch (RuntimeException e) {
                     left.add(c.getString(R.string.data_reader_texts));   // the rest is backed up all the same
                 }
-                return Backup.create(p.settings, p.notebook, p.history, p.course, p.grammar, reader, p.writing, now, versionName(c));
+                return Backup.create(p.settings, p.notebook, p.history, p.course, p.grammar, reader, p.writing, p.classWords, now, versionName(c));
             } catch (OutOfMemoryError e) {
                 if (max == 0) throw e;
             }
@@ -133,6 +135,7 @@ final class AutoBackupWriter {
                 if (!worthChecking(app, System.currentTimeMillis(), leaving)) return;
                 // the data files are read here (in the background), then taken as text on the main thread
                 Store.notebook(app);
+                Store.classWords(app);
                 Store.history(app);
                 Store.course(app);
                 Store.grammarProgress(app);
