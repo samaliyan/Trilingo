@@ -1,0 +1,51 @@
+[ui] API 26 · classdrills: classdrills
+[ui] shot 00_intro_1
+[ui] ok: sees 'Your languages'
+[ui] ok: no 'Skip'
+[ui] ok: no 'More below'
+[ui] ok: sees 'the language in Persian'
+[ui] ok: sees 'learning: German'
+[ui] ok: sees 'level A1'
+[ui] ok: sees 'what A1 means'
+[ui] ok: sees 'test for who is not sure'
+[ui] ok: sees 'explanations: Persian'
+[ui] ok: no 'Your languages'
+[ui] ok: sees 'Your languages'
+[ui] ok: sees 'what A2 means'
+[ui] shot 00_intro_2
+[ui] ok: sees 'Translate in a moment'
+[ui] ok: sees 'Skip'
+[ui] ok: sees 'what is sent'
+[ui] shot 00_intro_3
+[ui] ok: sees 'Keep what you learn'
+[ui] shot 00_intro_4
+[ui] ok: sees 'Learn from real texts'
+[ui] shot 01_first_start
+[ui] ok: keyboard down on first start
+[ui] ok: sees 'Learn tab'
+[ui] ok: sees 'Me tab'
+[ui] ok: keyboard up after a tap on the field
+[ui] ok: sees 'English · German · Persian'
+[ui] ok: sees 'Type a word'
+[ui] == part classdrills
+[ui] (seed: Tisch saved, the folder Class)
+[ui] ok: sees 'a translation'
+[ui] ok: sees 'seed: Tisch saved'
+[ui] ok: sees 'the list'
+[ui] ok: sees 'meanings by themselves'
+[ui] shot 26v_drills_of_the_book
+[ui] ok: sees 'a round of plurals'
+[ui] ok: sees 'twenty in a round'
+[ui] shot 26v_drill_plurals
+[ui] ok: sees 'back on the list'
+[ui] ok: no 'only the book: no Read & talk'
+[ui] shot 26v_drills_of_lektion
+[ui] ok: sees 'an article asked'
+[ui] ok: sees 'judged'
+[ui] ok: sees 'articles only'
+[ui] shot 26v_drill_articles
+[ui] ok: sees 'stop the round?'
+[ui] ok: sees 'back on the Lektion'
+[ui] ok: no crash
+[ui] ok: never hung
+[ui] failures: 0
